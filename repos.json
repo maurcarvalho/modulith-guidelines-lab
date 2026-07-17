@@ -1,0 +1,841 @@
+{
+  "meta": {
+    "generated": "2026-07-17",
+    "updated": "2026-07-17 (merged REPO_CANDIDATES.md seeds; added group X; EXPERIMENT_DESIGN.md is the canonical protocol)",
+    "purpose": "Machine-readable sampling frame for the lab. Groups A/B/C feed the 30-repo corpus; D calibrates the instrument; X is the optional stress-test annex; TOOL entries are instruments.",
+    "groups": {
+      "A": "GitLab-scale claimants, explicit modularity claim (corpus subjects, time-boxed)",
+      "B": "Large production apps (~100k-2M LOC), modularity claim (corpus subjects)",
+      "C": "No or explicitly anti-modular claim (control group; inclusion criteria still apply)",
+      "D": "Reference modular monoliths, designed to be modular (instrument calibration, outside the corpus)",
+      "X": "Annex giants that are not single-deployable applications (kernel, IDE, browser, orchestrator); out of population, optional separately reported annex",
+      "TOOL": "Tools/instruments - not experiment subjects"
+    },
+    "loc_note": "LOC values are approximate tiers; running cloc/tokei on each clone is step 1 of the pipeline",
+    "seed_note": "Entries whose notes start with 'Seed from REPO_CANDIDATES.md' carry best-effort mechanism/ground-truth guesses; re-verify every field live at screening"
+  },
+  "repos": [
+    {
+      "repo": "gitlabhq/gitlabhq",
+      "group": "A",
+      "language": "Ruby (Rails) + JS",
+      "loc_tier": "~2.2M Ruby",
+      "mechanism": "bounded contexts (Ruby namespaces) + RuboCop Gitlab/BoundedContexts cop",
+      "ground_truth": "config/bounded_contexts.yml; rubocop/cop/gitlab/bounded_contexts.rb; doc/architecture/blueprints/modular_monolith/",
+      "claim_source": "https://handbook.gitlab.com/handbook/engineering/architecture/design-documents/modular_monolith/",
+      "notes": "Packwerk was proposed (issue #427133) but NOT adopted. The cop exempts the application layer (controllers/views). GitHub mirror of gitlab-org/gitlab."
+    },
+    {
+      "repo": "JetBrains/intellij-community",
+      "group": "X",
+      "language": "Java/Kotlin",
+      "loc_tier": "~5M+",
+      "mechanism": "IntelliJ Platform plugins/modules",
+      "ground_truth": "plugin.xml files; per-directory module structure",
+      "claim_source": "https://plugins.jetbrains.com/docs/intellij/intellij-platform.html",
+      "notes": "The IDE itself is built on the same plugin model exposed to third parties. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "apache/netbeans",
+      "group": "X",
+      "language": "Java",
+      "loc_tier": "~5M+",
+      "mechanism": "NetBeans Module System (declared dependencies, versioned APIs)",
+      "ground_truth": "OpenIDE-Module manifests per module; project.xml",
+      "claim_source": "https://cwiki.apache.org/confluence/display/NETBEANS/NetBeans+Platform+Architecture",
+      "notes": "Probably the strongest modularity claim among giant codebases. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "eclipse-platform/eclipse.platform",
+      "group": "X",
+      "language": "Java",
+      "loc_tier": "millions (split across several repos)",
+      "mechanism": "OSGi bundles",
+      "ground_truth": "MANIFEST.MF per bundle (Require-Bundle/Import-Package)",
+      "claim_source": "https://eclipse.dev/eclipse/",
+      "notes": "Define your unit of analysis first: the platform is multi-repo (eclipse.platform, eclipse.platform.ui, ...). Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "elastic/kibana",
+      "group": "A",
+      "language": "TypeScript",
+      "loc_tier": "~3M",
+      "mechanism": "plugins + packages (new platform architecture)",
+      "ground_truth": "kibana.jsonc per plugin/package; src/plugins/, x-pack/plugins/, packages/",
+      "claim_source": "https://www.elastic.co/blog/introducing-a-new-architecture-for-kibana",
+      "notes": "Publicly re-architected into plugins; machine-readable boundaries."
+    },
+    {
+      "repo": "elastic/elasticsearch",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "~2-3M",
+      "mechanism": "modules/ and plugins/ directories + Gradle modules",
+      "ground_truth": "modules/*, plugins/*, per-module build.gradle",
+      "claim_source": "https://github.com/elastic/elasticsearch",
+      "notes": "AGPL again since 2024."
+    },
+    {
+      "repo": "home-assistant/core",
+      "group": "A",
+      "language": "Python",
+      "loc_tier": "~2M+ (incl. integrations)",
+      "mechanism": "integrations/components with a manifest per integration",
+      "ground_truth": "homeassistant/components/*/manifest.json",
+      "claim_source": "https://developers.home-assistant.io/docs/architecture_components/",
+      "notes": "Thousands of integrations in one repo - great for measuring core-integration coupling."
+    },
+    {
+      "repo": "microsoft/vscode",
+      "group": "X",
+      "language": "TypeScript",
+      "loc_tier": "~1.5-2M",
+      "mechanism": "'everything is an extension' + internal layering (src/vs)",
+      "ground_truth": "built-in extensions/ folder; layering rules in src/vs (layer lint)",
+      "claim_source": "https://github.com/microsoft/vscode/wiki/Source-Code-Organization",
+      "notes": "Native features ship as extensions using the same public API. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "kubernetes/kubernetes",
+      "group": "X",
+      "language": "Go",
+      "loc_tier": "~3-4M",
+      "mechanism": "components + staging repos (published Go modules)",
+      "ground_truth": "staging/src/k8s.io/* (go.mod per module)",
+      "claim_source": "https://github.com/kubernetes/kubernetes/tree/master/staging",
+      "notes": "Borderline: distributed system, not a classic app monolith. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "LibreOffice/core",
+      "group": "X",
+      "language": "C++",
+      "loc_tier": "~10M",
+      "mechanism": "top-level 'module' directories",
+      "ground_truth": "README.md per top-level module (sw/, sc/, vcl/, ...)",
+      "claim_source": "https://wiki.documentfoundation.org/Development/Code_Overview",
+      "notes": "Old, organic, huge - great stress test. GitHub mirror. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "odoo/odoo",
+      "group": "A",
+      "language": "Python + JS",
+      "loc_tier": "~3M+",
+      "mechanism": "addons/modules on a shared framework",
+      "ground_truth": "addons/*/__manifest__.py (depends field)",
+      "claim_source": "https://www.odoo.com/documentation/",
+      "notes": "Modularity by construction - declared dependency graph ready to validate."
+    },
+    {
+      "repo": "moodle/moodle",
+      "group": "A",
+      "language": "PHP",
+      "loc_tier": "~2-3M",
+      "mechanism": "plugin architecture (~30 plugin types)",
+      "ground_truth": "version.php per plugin; mod/, blocks/, ... directories",
+      "claim_source": "https://moodledev.io/docs/apis/plugintypes",
+      "notes": "20+ years old; already widely used in software engineering research."
+    },
+    {
+      "repo": "liferay/liferay-portal",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "~5M+",
+      "mechanism": "OSGi modules",
+      "ground_truth": "bnd.bnd per module under modules/",
+      "claim_source": "https://learn.liferay.com/",
+      "notes": "Migrated to OSGi specifically to claim runtime modularity."
+    },
+    {
+      "repo": "torvalds/linux",
+      "group": "X",
+      "language": "C",
+      "loc_tier": "~40M",
+      "mechanism": "kernel modules + subsystems with maintainers",
+      "ground_truth": "MAINTAINERS; Kconfig/Makefiles per subsystem",
+      "claim_source": "https://www.kernel.org/doc/html/latest/",
+      "notes": "The canonical monolith debate (Tanenbaum-Torvalds). A kernel, not an application. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "chromium/chromium",
+      "group": "X",
+      "language": "C++",
+      "loc_tier": "~30M",
+      "mechanism": "componentization: GN targets + checkdeps",
+      "ground_truth": "DEPS files with include_rules (checkdeps); BUILD.gn per component; components/",
+      "claim_source": "https://www.chromium.org/developers/design-documents/cookbook/",
+      "notes": "VERY large: use shallow/sparse clone (see experiment README). checkdeps provides declared, verifiable boundaries - excellent ground truth. Retagged to annex tier X (not a single-deployable application; out of corpus population)."
+    },
+    {
+      "repo": "magento/magento2",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~1-2M",
+      "mechanism": "module system",
+      "ground_truth": "app/code and vendor: etc/module.xml + composer.json per module",
+      "claim_source": "https://developer.adobe.com/commerce/php/architecture/",
+      "notes": "Famously accused of tight coupling in practice - an ideal subject."
+    },
+    {
+      "repo": "shopware/shopware",
+      "group": "B",
+      "language": "PHP (Symfony)",
+      "loc_tier": "~1M",
+      "mechanism": "modules/bundles, API-first",
+      "ground_truth": "src/Core/* (Checkout, Content, Framework, System)",
+      "claim_source": "https://developer.shopware.com/docs/concepts/framework/architecture/",
+      "notes": ""
+    },
+    {
+      "repo": "Sylius/Sylius",
+      "group": "B",
+      "language": "PHP (Symfony)",
+      "loc_tier": "~500k",
+      "mechanism": "decoupled components + bundles",
+      "ground_truth": "src/Sylius/Component/*, src/Sylius/Bundle/*",
+      "claim_source": "https://docs.sylius.com/",
+      "notes": "Designed modular - the 'deliberate' counterpart to Magento."
+    },
+    {
+      "repo": "PrestaShop/PrestaShop",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~1M",
+      "mechanism": "modules",
+      "ground_truth": "modules/ structure + composer",
+      "claim_source": "https://devdocs.prestashop-project.org/",
+      "notes": "More organic than Sylius."
+    },
+    {
+      "repo": "nextcloud/server",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~1M",
+      "mechanism": "apps on a shared core",
+      "ground_truth": "apps/*/appinfo/info.xml",
+      "claim_source": "https://docs.nextcloud.com/server/latest/developer_manual/",
+      "notes": ""
+    },
+    {
+      "repo": "apache/ofbiz-framework",
+      "group": "B",
+      "language": "Java",
+      "loc_tier": "~1-2M",
+      "mechanism": "component architecture",
+      "ground_truth": "ofbiz-component.xml per component",
+      "claim_source": "https://ofbiz.apache.org/",
+      "notes": "~20-year-old ERP."
+    },
+    {
+      "repo": "openmrs/openmrs-core",
+      "group": "B",
+      "language": "Java",
+      "loc_tier": "~500k",
+      "mechanism": "module system",
+      "ground_truth": "module config.xml; api/ vs web/",
+      "claim_source": "http://www.gregoryschmidt.ca/writing/openmrs-3-modularity-principles",
+      "notes": "Widely used in academic research."
+    },
+    {
+      "repo": "dnnsoftware/Dnn.Platform",
+      "group": "B",
+      "language": "C#",
+      "loc_tier": "~1M",
+      "mechanism": "modular CMS (extensions)",
+      "ground_truth": ".dnn manifests",
+      "claim_source": "https://docs.dnncommunity.org/",
+      "notes": "Since 2002."
+    },
+    {
+      "repo": "nopSolutions/nopCommerce",
+      "group": "B",
+      "language": "C#",
+      "loc_tier": "~500k",
+      "mechanism": "plugins",
+      "ground_truth": "src/Plugins/* + plugin.json",
+      "claim_source": "https://docs.nopcommerce.com/",
+      "notes": ""
+    },
+    {
+      "repo": "OrchardCMS/OrchardCore",
+      "group": "B",
+      "language": "C#",
+      "loc_tier": "~500k",
+      "mechanism": "modular, multi-tenant application framework",
+      "ground_truth": "src/OrchardCore.Modules/* + Manifest.cs per module",
+      "claim_source": "https://docs.orchardcore.net/",
+      "notes": "Modularity is literally the tagline."
+    },
+    {
+      "repo": "dolibarr/dolibarr",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~1M",
+      "mechanism": "modules",
+      "ground_truth": "htdocs/core/modules + modXxx.class.php descriptors",
+      "claim_source": "https://wiki.dolibarr.org/",
+      "notes": "Organic; likely a low scorer."
+    },
+    {
+      "repo": "joomla/joomla-cms",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~500k-1M",
+      "mechanism": "extensions (components/modules/plugins)",
+      "ground_truth": "XML manifests per extension",
+      "claim_source": "https://manual.joomla.org/",
+      "notes": "20+ years old."
+    },
+    {
+      "repo": "vendure-ecommerce/vendure",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~200-500k",
+      "mechanism": "plugins",
+      "ground_truth": "packages/* + VendurePlugin decorators",
+      "claim_source": "https://docs.vendure.io/",
+      "notes": ""
+    },
+    {
+      "repo": "medusajs/medusa",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~500k",
+      "mechanism": "modules",
+      "ground_truth": "packages/modules/*",
+      "claim_source": "https://docs.medusajs.com/",
+      "notes": ""
+    },
+    {
+      "repo": "spree/spree",
+      "group": "B",
+      "language": "Ruby",
+      "loc_tier": "~200-500k",
+      "mechanism": "gems in a monorepo (core, api, admin...)",
+      "ground_truth": "gemspec per gem",
+      "claim_source": "https://docs.spreecommerce.org/",
+      "notes": ""
+    },
+    {
+      "repo": "solidusio/solidus",
+      "group": "B",
+      "language": "Ruby",
+      "loc_tier": "~200-500k",
+      "mechanism": "gems in a monorepo",
+      "ground_truth": "gemspecs (core, api, backend, ...)",
+      "claim_source": "https://docs.solidus.io/",
+      "notes": "Spree fork with more deliberate engineering."
+    },
+    {
+      "repo": "discourse/discourse",
+      "group": "B",
+      "language": "Ruby (Rails) + Ember",
+      "loc_tier": "~500k",
+      "mechanism": "plugins",
+      "ground_truth": "plugins/* + plugin.rb",
+      "claim_source": "https://meta.discourse.org/",
+      "notes": "The 'high quality' Rails reference."
+    },
+    {
+      "repo": "zulip/zulip",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "~500k",
+      "mechanism": "well-factored Django apps",
+      "ground_truth": "zerver/ + apps",
+      "claim_source": "https://zulip.readthedocs.io/",
+      "notes": "'Well-factored' baseline."
+    },
+    {
+      "repo": "frappe/erpnext",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "~500k (+frappe framework)",
+      "mechanism": "apps on Frappe",
+      "ground_truth": "modules per doctype; hooks.py",
+      "claim_source": "https://docs.frappe.io/",
+      "notes": "Odoo's comparison pair."
+    },
+    {
+      "repo": "instructure/canvas-lms",
+      "group": "B",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~1-2M",
+      "mechanism": "internal engines/gems",
+      "ground_truth": "gems/ and internal engines",
+      "claim_source": "https://github.com/instructure/canvas-lms",
+      "notes": "Huge and organic - 'worst case' specimen."
+    },
+    {
+      "repo": "backstage/backstage",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~1-2M",
+      "mechanism": "plugin architecture (the whole product)",
+      "ground_truth": "plugins/* and packages/* (workspaces)",
+      "claim_source": "https://backstage.io/docs/overview/architecture-overview/",
+      "notes": "Spotify; CNCF."
+    },
+    {
+      "repo": "grafana/grafana",
+      "group": "B",
+      "language": "Go + TypeScript",
+      "loc_tier": "~2M",
+      "mechanism": "plugins (datasources/panels) + pkg structure",
+      "ground_truth": "plugin.json per plugin; pkg/",
+      "claim_source": "https://grafana.com/docs/grafana/latest/developers/",
+      "notes": "On the Tier A boundary."
+    },
+    {
+      "repo": "PostHog/posthog",
+      "group": "B",
+      "language": "Python + TypeScript",
+      "loc_tier": "~1M",
+      "mechanism": "apps/products + plugin system",
+      "ground_truth": "products/*; plugin-server",
+      "claim_source": "https://posthog.com/handbook/engineering",
+      "notes": "Company builds in the open."
+    },
+    {
+      "repo": "keycloak/keycloak",
+      "group": "B",
+      "language": "Java",
+      "loc_tier": "~1-2M",
+      "mechanism": "SPI (service provider interfaces)",
+      "ground_truth": "Maven modules + SPIs",
+      "claim_source": "https://www.keycloak.org/docs/latest/server_development/",
+      "notes": "Red Hat."
+    },
+    {
+      "repo": "calcom/cal.com",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~500k-1M",
+      "mechanism": "package monorepo + app store",
+      "ground_truth": "packages/*, apps/*",
+      "claim_source": "https://cal.com/blog",
+      "notes": ""
+    },
+    {
+      "repo": "twentyhq/twenty",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~500k",
+      "mechanism": "modules",
+      "ground_truth": "packages/*",
+      "claim_source": "https://docs.twenty.com/",
+      "notes": ""
+    },
+    {
+      "repo": "TryGhost/Ghost",
+      "group": "B",
+      "language": "JavaScript",
+      "loc_tier": "~500k",
+      "mechanism": "decomposed into packages while staying a monolith",
+      "ground_truth": "ghost/* (workspaces)",
+      "claim_source": "https://ghost.org/docs/",
+      "notes": ""
+    },
+    {
+      "repo": "metabase/metabase",
+      "group": "B",
+      "language": "Clojure + TypeScript",
+      "loc_tier": "~1M",
+      "mechanism": "drivers/plugins",
+      "ground_truth": "modules/drivers/*",
+      "claim_source": "https://www.metabase.com/docs/latest/developers-guide/",
+      "notes": ""
+    },
+    {
+      "repo": "basecamp/once-campfire",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~20k",
+      "mechanism": "NONE - 'majestic monolith', deliberately vanilla Rails",
+      "ground_truth": "n/a (the absence of boundaries is the point)",
+      "claim_source": "https://world.hey.com/dhh/once-again-3e99f755",
+      "notes": "Control group: anti-modularization philosophy. 37signals/Basecamp."
+    },
+    {
+      "repo": "basecamp/fizzy",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~30k",
+      "mechanism": "NONE - deliberately vanilla Rails",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/basecamp/fizzy",
+      "notes": "37signals kanban tool, open-sourced 2025."
+    },
+    {
+      "repo": "mastodon/mastodon",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~200k",
+      "mechanism": "no modularity claim; organic growth",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/mastodon/mastodon",
+      "notes": "Control: Rails monolith with no claim."
+    },
+    {
+      "repo": "chatwoot/chatwoot",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~200k",
+      "mechanism": "no strong modularity claim",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/chatwoot/chatwoot",
+      "notes": "Clean/small control."
+    },
+    {
+      "repo": "forem/forem",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~200k",
+      "mechanism": "no strong claim",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/forem/forem",
+      "notes": "The dev.to codebase."
+    },
+    {
+      "repo": "kgrzybek/modular-monolith-with-ddd",
+      "group": "D",
+      "language": "C#",
+      "loc_tier": "~50k",
+      "mechanism": "DDD modules + events, canonical reference",
+      "ground_truth": "src/Modules/*; architecture tests (NetArchTest)",
+      "claim_source": "https://github.com/kgrzybek/modular-monolith-with-ddd",
+      "notes": "Baseline: should score HIGH. Has executable architecture tests."
+    },
+    {
+      "repo": "abpframework/abp",
+      "group": "D",
+      "language": "C#",
+      "loc_tier": "~500k",
+      "mechanism": "framework for modular monoliths",
+      "ground_truth": "modules/* with an AbpModule per module",
+      "claim_source": "https://abp.io/architecture/modular-monolith",
+      "notes": "Framework + its own modules."
+    },
+    {
+      "repo": "evolutionary-architecture/evolutionary-architecture-by-example",
+      "group": "D",
+      "language": "C#",
+      "loc_tier": "~30k",
+      "mechanism": "same system at increasing modularity levels",
+      "ground_truth": "Chapters (1-3) - an almost ready-made experiment",
+      "claim_source": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example",
+      "notes": "Use as instrument validation: the score must increase chapter over chapter."
+    },
+    {
+      "repo": "fullstackhero/dotnet-starter-kit",
+      "group": "D",
+      "language": "C#",
+      "loc_tier": "~50k",
+      "mechanism": "modular clean architecture",
+      "ground_truth": "src/api/modules/*",
+      "claim_source": "https://github.com/fullstackhero/dotnet-starter-kit",
+      "notes": ""
+    },
+    {
+      "repo": "meysamhadeli/booking-modular-monolith",
+      "group": "D",
+      "language": "C#",
+      "loc_tier": "~30k",
+      "mechanism": "vertical slices + DDD + CQRS",
+      "ground_truth": "src/Modules or equivalent",
+      "claim_source": "https://github.com/meysamhadeli/booking-modular-monolith",
+      "notes": ""
+    },
+    {
+      "repo": "mgce/modular-monolith-nodejs",
+      "group": "D",
+      "language": "TypeScript",
+      "loc_tier": "~10k",
+      "mechanism": "modular monolith in Node",
+      "ground_truth": "src/modules/*",
+      "claim_source": "https://github.com/mgce/modular-monolith-nodejs",
+      "notes": ""
+    },
+    {
+      "repo": "avosalmon/modular-monolith-laravel",
+      "group": "D",
+      "language": "PHP (Laravel)",
+      "loc_tier": "~10k",
+      "mechanism": "Laravel modules",
+      "ground_truth": "app-modules/*",
+      "claim_source": "https://github.com/avosalmon/modular-monolith-laravel",
+      "notes": ""
+    },
+    {
+      "repo": "xsreality/spring-modulith-with-ddd",
+      "group": "D",
+      "language": "Java (Spring)",
+      "loc_tier": "~10k",
+      "mechanism": "Spring Modulith + DDD",
+      "ground_truth": "module verification via Spring Modulith tests",
+      "claim_source": "https://github.com/xsreality/spring-modulith-with-ddd",
+      "notes": "Test-verifiable boundaries."
+    },
+    {
+      "repo": "opf/openproject",
+      "group": "B",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~500k-1M",
+      "mechanism": "in-app modules + internal gems/engines",
+      "ground_truth": "modules/* (each an engine with engine.rb)",
+      "claim_source": "https://www.openproject.org/docs/development/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "redmine/redmine",
+      "group": "B",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~200-500k",
+      "mechanism": "plugin system on a long-lived (20y) Rails core",
+      "ground_truth": "plugins/* + lib/redmine/plugin.rb",
+      "claim_source": "https://www.redmine.org/projects/redmine/wiki/Plugins",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "alphagov/whitehall",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~200k",
+      "mechanism": "no strong modularity claim (GOV.UK publishing monolith)",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/alphagov/whitehall",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Control candidate."
+    },
+    {
+      "repo": "documenso/documenso",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~100-200k",
+      "mechanism": "turborepo packages",
+      "ground_truth": "packages/*, apps/*",
+      "claim_source": "https://github.com/documenso/documenso",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "n8n-io/n8n",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~500k",
+      "mechanism": "pnpm workspace packages",
+      "ground_truth": "packages/*",
+      "claim_source": "https://docs.n8n.io/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "strapi/strapi",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~500k",
+      "mechanism": "monorepo packages + plugin system",
+      "ground_truth": "packages/*",
+      "claim_source": "https://docs.strapi.io/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "outline/outline",
+      "group": "C",
+      "language": "TypeScript",
+      "loc_tier": "~100-200k",
+      "mechanism": "no strong modularity claim (Node/React knowledge base)",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/outline/outline",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Control candidate."
+    },
+    {
+      "repo": "appsmithorg/appsmith",
+      "group": "B",
+      "language": "Java + TypeScript",
+      "loc_tier": "~500k-1M",
+      "mechanism": "claimed modular platform; monolith status to verify",
+      "ground_truth": "app/server modules; app/client packages",
+      "claim_source": "https://github.com/appsmithorg/appsmith",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Verify monolith status before inclusion."
+    },
+    {
+      "repo": "saleor/saleor",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "~200-500k",
+      "mechanism": "Django apps per domain",
+      "ground_truth": "saleor/* app packages",
+      "claim_source": "https://docs.saleor.io/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Verify current architecture (API-first split state)."
+    },
+    {
+      "repo": "wagtail/wagtail",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "~200-500k",
+      "mechanism": "app-modular Django CMS",
+      "ground_truth": "wagtail/* app packages",
+      "claim_source": "https://docs.wagtail.org/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "django-oscar/django-oscar",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "~100-200k",
+      "mechanism": "app-per-domain commerce with overridable apps",
+      "ground_truth": "src/oscar/apps/*",
+      "claim_source": "https://django-oscar.readthedocs.io/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "getsentry/sentry",
+      "group": "B",
+      "language": "Python + TypeScript",
+      "loc_tier": "~1-2M",
+      "mechanism": "historically monolithic Django platform",
+      "ground_truth": "src/sentry/*",
+      "claim_source": "https://develop.sentry.dev/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Verify current split state; heavy: time-box or demote to stretch."
+    },
+    {
+      "repo": "netbox-community/netbox",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "~100-200k",
+      "mechanism": "Django apps + plugin framework",
+      "ground_truth": "netbox/* app packages",
+      "claim_source": "https://docs.netbox.dev/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "ietf-tools/datatracker",
+      "group": "C",
+      "language": "Python (Django)",
+      "loc_tier": "~200k",
+      "mechanism": "long-lived Django monolith, no strong modularity claim",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/ietf-tools/datatracker",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Control candidate."
+    },
+    {
+      "repo": "pimcore/pimcore",
+      "group": "B",
+      "language": "PHP (Symfony)",
+      "loc_tier": "~500k-1M",
+      "mechanism": "Symfony bundles",
+      "ground_truth": "bundles/*",
+      "claim_source": "https://pimcore.com/docs/",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "monicahq/monica",
+      "group": "C",
+      "language": "PHP (Laravel)",
+      "loc_tier": "~100-200k",
+      "mechanism": "no strong modularity claim (Laravel CRM)",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/monicahq/monica",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Control candidate."
+    },
+    {
+      "repo": "koel/koel",
+      "group": "C",
+      "language": "PHP (Laravel)",
+      "loc_tier": "~50k",
+      "mechanism": "no modularity claim (Laravel app)",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/koel/koel",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Small; screening decides (size gate)."
+    },
+    {
+      "repo": "plausible/analytics",
+      "group": "B",
+      "language": "Elixir (Phoenix)",
+      "loc_tier": "~100-200k",
+      "mechanism": "Phoenix contexts as module boundaries",
+      "ground_truth": "lib/plausible/* context modules",
+      "claim_source": "https://github.com/plausible/analytics",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening."
+    },
+    {
+      "repo": "hexpm/hexpm",
+      "group": "C",
+      "language": "Elixir (Phoenix)",
+      "loc_tier": "~50k",
+      "mechanism": "no strong modularity claim",
+      "ground_truth": "n/a",
+      "claim_source": "https://github.com/hexpm/hexpm",
+      "notes": "Seed from REPO_CANDIDATES.md; re-verify every field at screening. Screening decides."
+    },
+    {
+      "repo": "Shopify/packwerk",
+      "group": "TOOL",
+      "language": "Ruby",
+      "loc_tier": "-",
+      "mechanism": "boundary enforcement for Rails (package.yml)",
+      "ground_truth": "-",
+      "claim_source": "https://shopify.engineering/enforcing-modularity-rails-apps-packwerk",
+      "notes": "Instrument: any Rails repo containing package.yml has machine-readable boundaries."
+    },
+    {
+      "repo": "alexevanczuk/packs",
+      "group": "TOOL",
+      "language": "Rust",
+      "loc_tier": "-",
+      "mechanism": "fast packwerk reimplementation",
+      "ground_truth": "-",
+      "claim_source": "https://github.com/alexevanczuk/packs",
+      "notes": "Use for fast violation checks."
+    },
+    {
+      "repo": "rubyatscale/pack_stats",
+      "group": "TOOL",
+      "language": "Ruby",
+      "loc_tier": "-",
+      "mechanism": "modularization metrics (Gusto)",
+      "ground_truth": "-",
+      "claim_source": "https://engineering.gusto.com/a-how-to-guide-to-ruby-packs-gustos-gem-ecosystem-for-modularizing-ruby-applications-e236126b8c2c",
+      "notes": "Ready-made metrics - reuse instead of reinventing."
+    },
+    {
+      "repo": "spring-projects/spring-modulith",
+      "group": "TOOL",
+      "language": "Java",
+      "loc_tier": "-",
+      "mechanism": "module boundary verification in tests",
+      "ground_truth": "-",
+      "claim_source": "https://github.com/spring-projects/spring-modulith",
+      "notes": "Instrument for the Java/Spring subjects."
+    }
+  ],
+  "private_writeups_context": [
+    {
+      "company": "Shopify",
+      "source": "https://shopify.engineering/enforcing-modularity-rails-apps-packwerk",
+      "mechanism": "packwerk components (private monolith)"
+    },
+    {
+      "company": "Gusto",
+      "source": "https://engineering.gusto.com/gusto-gradual-modularization-destination/",
+      "mechanism": "packs (private monolith)"
+    },
+    {
+      "company": "Pennylane",
+      "source": "https://medium.com/pennylane-engineering/scaling-our-ruby-on-rails-monolith-using-packwerk-part-1-b787aaa218ff",
+      "mechanism": "packwerk + packs-rails (private)"
+    },
+    {
+      "company": "Wealthsimple",
+      "source": "https://medium.com/wealthsimple/tidying-up-with-wealthsimple-355d006ea70c",
+      "mechanism": "packwerk components + pub-sub (private)"
+    },
+    {
+      "company": "Doximity",
+      "source": "https://technology.doximity.com/articles/modularizing-rails-monoliths-one-bite-at-a-time",
+      "mechanism": "phased packwerk (private)"
+    },
+    {
+      "company": "Global App Testing",
+      "source": "https://www.globalapptesting.com/engineering/implementing-packwerk-to-delimit-bounded-contexts",
+      "mechanism": "packwerk, ~7 bounded contexts (private)"
+    }
+  ]
+}
