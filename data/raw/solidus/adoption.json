@@ -1,0 +1,24 @@
+{
+  "boundary_decl": "other",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "gemspec-declared dependencies among 7 monorepo gems (core/solidus_core.gemspec, api/solidus_api.gemspec, backend/solidus_backend.gemspec, admin/solidus_admin.gemspec, promotions/solidus_promotions.gemspec, legacy_promotions/solidus_legacy_promotions.gemspec, sample/solidus_sample.gemspec); no packwerk/packs config anywhere in repo",
+    "boundary_ci_blocking": ".github/workflows/test.yml runs one job per gem via test_solidus.yml which does `cd <lib_name>` and bundles/tests each gem in isolation with only its declared deps; an unguarded undeclared cross-gem constant reference raises NameError and fails the pipeline. Structural (bundler) enforcement, not a boundary linter.",
+    "codeowners_per_module": ".github/CODEOWNERS is a single line `* @solidusio/core-team`; no per-module ownership",
+    "lint_budgets_per_module": "single root .rubocop.yml (plus storefront/.rubocop.yml for the excluded starter template); no per-engine lint config or violation budgets",
+    "schema_separation": "per-engine migration ownership: core/db/migrate, api/db/migrate, promotions/db/migrate, legacy_promotions/db/migrate; all engines share one runtime database (shared-DB caveat)",
+    "versioned_contracts": "core uses the omnes event bus (core/solidus_core.gemspec: omnes ~> 0.2.2) but no event/schema version fields or registry found (grep schema_version|event_version)",
+    "compensation_logic": "grep -riE 'saga|outbox|compensat' over core/app core/lib api/app returned no matches",
+    "ci_scope": ".github/workflows/test.yml triggers on push/pull_request with no path filters; all per-gem jobs run on every PR",
+    "observability": "grep -riE 'prometheus|statsd|ddtrace|opentelemetry|yabeda|newrelic|datadog' over Gemfile and all gemspecs: no matches",
+    "observability_module_attributed": "null because observability = none"
+  }
+}

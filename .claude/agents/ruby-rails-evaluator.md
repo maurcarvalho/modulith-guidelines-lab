@@ -41,9 +41,13 @@ be stated in caveats every time.
 - Without packwerk: constant-scan approach: (1) map each module to the constants it
   defines (`rg "^\s*(class|module)\s+([A-Z][\w:]*)" --only-matching` per module path);
   (2) scan each module's sources for references to other modules' top-level constants
-  (`rg "\b<TopConst>(::|\.)"`). Precision limits to declare: metaprogramming
-  (`const_get`, `constantize`), monkey patches, and string-based Rails references are
-  invisible.
+  (`rg "\b<TopConst>(::|\.)"`). STRIP `#` comment lines before the reference scan
+  (the pilot showed comment/template hits inflating edge site counts); build a
+  Zeitwerk path-camelization index and resolve by longest prefix (handles shared
+  namespaces like Spree across gems; pilot achieved 0 unresolved of 5245 references
+  this way). Precision limits to declare: metaprogramming (`const_get`,
+  `constantize`), monkey patches, and string-based Rails references are invisible.
+  Reference reusable pilot scripts: `scripts/solidus_graph.py`, `scripts/solidus_cci.py`.
 - ActiveRecord couplings that a constant scan misses, grep separately and count:
   `belongs_to`/`has_many` with `class_name:` strings crossing modules, and
   `foreign_key` migrations. Note them in caveats if not counted as edges.

@@ -41,24 +41,29 @@ must change in the same commit.
 | out-of-population | group X/TOOL entry screened only for the record |
 | not-selected-stratification | passed all gates but not drawn in the ecosystem/enforcement stratification to 30 |
 
-## data/module-maps/<repo>.md (one per included repo, frozen at screening)
+## data/module-maps/<repo>.md + <repo>.json (one pair per included repo, frozen at screening)
 
-Free-form log with mandatory sections: chosen method; module list (name -> path
-globs); exclusions (vendored, generated, tests policy); adapter deltas from the paper's
-metric definitions, if any.
+The .md is the free-form log with mandatory sections: chosen method; module list
+(name -> path globs); exclusions (vendored, generated, tests policy); residual-module
+decision and coverage; guarded-edge annotations; adapter deltas from the paper's
+metric definitions, if any. The .json is the machine-readable map
+({"modules": {name: [globs]}, "exclude": [globs], "residual": name-or-null}) consumed
+by every downstream computation (LOC scoping, graph, CCI): one canonical exclusion
+list, zero drift.
 
 ## data/raw/<repo>/adoption.json (Study A)
 
 | Field | Type | Definition |
 |---|---|---|
-| boundary_decl | enum | packwerk, nx-boundaries, dep-cruiser, import-linter, archunit, spring-modulith, eslint-boundaries, deptrac, other, none |
-| boundary_ci_blocking | bool/null | true if a boundary check fails the pipeline; null when boundary_decl = none |
+| boundary_decl | enum | packwerk, nx-boundaries, dep-cruiser, import-linter, archunit, spring-modulith, eslint-boundaries, deptrac, gemspec, manifest, csproj, other, none |
+| boundary_enforcement | enum | dedicated-tool (a boundary checker runs), structural (build/compile system enforces references: per-gem CI isolation, csproj references, hassfest), none |
+| boundary_ci_blocking | bool/null | true if the enforcement (dedicated or structural) fails the pipeline; null when boundary_enforcement = none |
 | codeowners_per_module | bool | CODEOWNERS (or equivalent) maps owners to module paths |
 | lint_budgets_per_module | bool | per-module lint/violation budgets tracked |
 | schema_separation | bool | per-module DB schemas, databases, or migration ownership |
-| versioned_contracts | bool | event/schema version fields or registries present |
+| versioned_contracts | bool | INTER-MODULE event/schema version fields or registries present; versioning of the external client-facing API alone does NOT count |
 | compensation_logic | bool | saga, compensation, or outbox patterns present |
-| ci_scope | enum | affected-only, whole-repo |
+| ci_scope | enum | affected-only (module-graph-driven), path-filtered (language/area path filters, not module-scoped), whole-repo |
 | observability | enum | otel, prometheus, statsd, other, none |
 | observability_module_attributed | bool/null | instrumentation carries module identity; null when observability = none |
 | evidence | object | per-field pointer to the file(s) that ground the answer |
@@ -78,9 +83,14 @@ All numeric fields are either a number or an object `{"nc": "<reason-code>"}`. N
 | contract_stability | retained exports / previous exports between the two latest minor releases |
 | isi.value | contract-level classifications / total classified sample |
 | isi.sample_size / isi.verified_share | sample size and researcher-verified share |
+| sha | pinned commit the metrics refer to (traceability duplicate of repos.csv) |
+| loc_total / loc_application | repo-wide minus vendored / size-gate scope (excl. tests, locales, fixtures, data assets) |
+| module_map_coverage | files in named modules / all mapped files (1.0 when no residual module) |
 | modules_declared / modules_detected | module counts from ground truth vs module map |
 | edges_declared / edges_actual | module-graph edge counts |
-| violations / violation_rate | actual edges absent from the declared graph; rate over edges_actual |
+| violations / violation_rate | actual edges absent from the DIRECT declared graph; rate over edges_actual |
+| declared_unused_edges | declared edges with no observed reference |
+| string_reference_channels | object of counted runtime-coupling channels invisible to the static graph (string FKs, signals, hooks registries, DI wiring); counts only, never merged into edges silently |
 | cycles / largest_cycle_size | SCCs with > 1 module; size of the largest |
 | fan_in_max / fan_in_median / fan_out_max / fan_out_median | module-graph degrees |
 | instability_mean | mean Martin instability Ce / (Ca + Ce) |
@@ -110,5 +120,6 @@ Long format: `name,group,ecosystem,enforced,metric,window,value,computable,nc_re
 | tooling-failed | extractor errored on this codebase (details in commands.sh) |
 | timeboxed-out | effort budget exhausted before the metric completed |
 | sampled-out | outside the sampling frame on a giant repo (sampling criteria in metrics.json) |
+| metric-degenerate | the metric's rule is structurally inert or meaningless at this repo's scale (e.g., god_modules below 8 modules or median fan < 1) |
 
 Adding a code requires editing this file in the same commit that first uses it.

@@ -36,14 +36,15 @@
           { "name": "name", "type": "string", "constraints": { "required": true } },
           { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
           { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
-          { "name": "boundary_decl", "type": "string", "constraints": { "required": true, "enum": ["packwerk", "nx-boundaries", "dep-cruiser", "import-linter", "archunit", "spring-modulith", "eslint-boundaries", "deptrac", "other", "none"] } },
-          { "name": "boundary_ci_blocking", "type": "boolean", "description": "empty when boundary_decl=none" },
+          { "name": "boundary_decl", "type": "string", "constraints": { "required": true, "enum": ["packwerk", "nx-boundaries", "dep-cruiser", "import-linter", "archunit", "spring-modulith", "eslint-boundaries", "deptrac", "gemspec", "manifest", "csproj", "other", "none"] } },
+          { "name": "boundary_enforcement", "type": "string", "constraints": { "required": true, "enum": ["dedicated-tool", "structural", "none"] } },
+          { "name": "boundary_ci_blocking", "type": "boolean", "description": "empty when boundary_enforcement=none" },
           { "name": "codeowners_per_module", "type": "boolean", "constraints": { "required": true } },
           { "name": "lint_budgets_per_module", "type": "boolean", "constraints": { "required": true } },
           { "name": "schema_separation", "type": "boolean", "constraints": { "required": true } },
           { "name": "versioned_contracts", "type": "boolean", "constraints": { "required": true } },
           { "name": "compensation_logic", "type": "boolean", "constraints": { "required": true } },
-          { "name": "ci_scope", "type": "string", "constraints": { "required": true, "enum": ["affected-only", "whole-repo"] } },
+          { "name": "ci_scope", "type": "string", "constraints": { "required": true, "enum": ["affected-only", "path-filtered", "whole-repo"] } },
           { "name": "observability", "type": "string", "constraints": { "required": true, "enum": ["otel", "prometheus", "statsd", "other", "none"] } },
           { "name": "observability_module_attributed", "type": "boolean", "description": "empty when observability=none" }
         ],
@@ -67,7 +68,7 @@
           { "name": "window", "type": "string", "constraints": { "enum": ["n50", "n200", "months12", "per_pr"] }, "description": "empty for windowless metrics" },
           { "name": "value", "type": "number", "description": "empty when computable=false" },
           { "name": "computable", "type": "boolean", "constraints": { "required": true } },
-          { "name": "nc_reason", "type": "string", "constraints": { "enum": ["no-declared-graph", "no-public-surface-convention", "no-pr-linkage", "no-release-tags", "insufficient-history", "tooling-failed", "timeboxed-out", "sampled-out"] }, "description": "required when computable=false" }
+          { "name": "nc_reason", "type": "string", "constraints": { "enum": ["no-declared-graph", "no-public-surface-convention", "no-pr-linkage", "no-release-tags", "insufficient-history", "tooling-failed", "timeboxed-out", "sampled-out", "metric-degenerate"] }, "description": "required when computable=false" }
         ],
         "foreignKeys": [
           { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
