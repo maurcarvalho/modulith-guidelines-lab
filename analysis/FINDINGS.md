@@ -23,6 +23,10 @@ paper-candidates; everything else is artifact-only depth.
 | T5 | table | Sensitivity: per-threshold verdict (confirm / reframe / revise) | paper + artifact |
 | F5 | figure | Granularity views: metric vs module count | artifact |
 | T6 | table | Reliability: module-map agreement, ISI human-LLM agreement | artifact (paper cites values) |
+| F6 | figure | Metric agreement: Spearman correlation matrix across threshold metrics | artifact (paper cites the dissociation) |
+| T7 | table | Operationalization matrix: metric x ecosystem, method + graph_precision tier | artifact (paper cites summary) |
+| T8 | table | Invisible-channel counts by ecosystem (string_reference_channels summary) | artifact |
+| — | cards | Auto-generated repo cards, one per corpus repo | artifact appendix |
 
 ## 1. Corpus (RQ criteria audit)
 
@@ -43,6 +47,14 @@ declared+blocking / declared+advisory / structural-only / absent split.]
 
 [F2, F3. Per metric: n computable (with n/c reasons), median, IQR, P5-P95, and where
 the proposed default falls. CCI reported per window and alongside merge conventions.]
+
+## 4b. Metric agreement across dimensions
+
+[F6, T7. Spearman correlations among threshold metrics; the pilot preview: change
+coupling and structural coupling dissociate (low CCI with failing structural gates
+and vice versa), which is the empirical case for composite gates. Operationalization
+matrix reported alongside so cross-ecosystem comparability is explicit. T8 summarizes
+counted invisible channels per ecosystem.]
 
 ## 5. RQ3: Discrimination by enforcement
 

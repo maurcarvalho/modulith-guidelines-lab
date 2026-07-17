@@ -31,6 +31,9 @@ aggregate:
 figures:
 	scripts/figures.py
 
+reproduce:
+	scripts/reproduce.sh $(REPO)
+
 # ---- maintainer-only targets (excluded from the public artifact) ----
 
 artifact:

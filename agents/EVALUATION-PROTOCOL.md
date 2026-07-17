@@ -90,7 +90,9 @@ plugin lists that declare units but not edges).
 ```json
 {
   "repo": "owner/name",
+  "url": "clone URL",
   "sha": "full 40-char pinned commit",
+  "clone_date": "YYYY-MM-DD",
   "group": "A|B|C|D|X",
   "loc_total": 0,
   "loc_application": 0,
@@ -123,6 +125,10 @@ plugin lists that declare units but not edges).
   "adoption_json_path": "data/raw/<name>/adoption.json",
   "module_map_path": "data/module-maps/<name>.md",
   "commands_path": "data/raw/<name>/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {},
+  "graph_precision": "tool-resolved|scan-verified|heuristic",
+  "measurement_minutes": { "map": 0, "graph": 0, "cci": 0, "adoption": 0, "isi": 0, "total": 0 },
   "sampled": false,
   "sampling_criteria": null,
   "tools_used": [],
@@ -147,6 +153,23 @@ plugin lists that declare units but not edges).
   paths (home directories, machine-specific locations) into anything under data/ or
   scripts/: these files ship in a public anonymized artifact and an absolute path
   leaks the researcher's identity. commands.sh assumes execution from the lab root.
+- SELF-CONTAINED ARTIFACTS: every per-repo file (module-map .md, metrics.json,
+  adoption.json, isi-sample.md, commands.sh header comment) opens with the repo's
+  clone URL, pinned SHA, and clone date. A reader holding one file must never need
+  another file to know what was measured.
+- INVISIBLE CHANNELS ARE QUANTIFIED, NOT JUST NAMED: for each of the ecosystem's
+  known runtime-coupling channels (your stack section lists them), COUNT the wiring
+  sites and record them in `string_reference_channels` (e.g., {"string_fk": 3,
+  "signals": 89, "hooks_registry": 134}). Zero is a value; absence of the key is a
+  protocol violation. Channels are counted, reported, and NEVER silently merged into
+  graph edges (merging rules, if any, are logged in the module map).
+- GRADE YOUR GRAPH: set `graph_precision` to tool-resolved (a real resolver built the
+  graph: packwerk, grimp, dependency-cruiser, nx, deptrac, go list), scan-verified
+  (regex/constant scan with edges manually spot-verified), or heuristic (scan without
+  verification). Analyses will weight and filter by this tier.
+- ACCOUNT FOR EFFORT: record wall-clock minutes per stage in `measurement_minutes`
+  (map, graph, cci, adoption, isi, total). This feeds the paper's adoption-cost
+  evidence; rough is fine, missing is not.
 - One repo per invocation. Delete the clone at the end if disk is tight.
 - Group C repos are controls: missing ground truth is expected, not an error.
 - Group D repos are calibration: a low score is an instrument problem; say so

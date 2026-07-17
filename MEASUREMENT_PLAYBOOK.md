@@ -22,6 +22,7 @@ Priority order:
 1. **Explicit boundary config**: `packwerk.yml`/`package.yml` set (Rails), `nx.json` + project graph (Nx), `.dependency-cruiser.js` rules, `importlinter` contracts, ArchUnit tests, Spring Modulith `@ApplicationModule`, `deptrac.yaml`.
 2. **Documented modules**: architecture docs naming bounded contexts/modules mapped to directories.
 3. **Structural convention**: top-level `packages/*`, `app/components/*`, `engines/*`, `apps/*`+`libs/*`, Django apps, PHP `src/<Domain>/`.
+Header (mandatory, self-contained artifact): repo, clone URL, pinned SHA, clone date, evaluator agent, protocol state (lab commit).
 Log: chosen method, module list (name → path globs), exclusions (vendored code, generated code, tests policy: EXCLUDE test dirs from cross-module edges but note the choice).
 The map is ALSO written as machine-readable JSON (`data/module-maps/<repo>.json`: modules → globs, exclude globs, residual marker); LOC scoping, graph extraction, and CCI all consume this one JSON: one canonical exclusion list, three consumers, zero drift.
 Minimum 3 NAMED modules to qualify; else exclude the repo. A residual module (unnamespaced remainder) is legal, marked `residual`, excluded from the 3-named minimum; report `module_map_coverage` = files in named modules / all mapped files.

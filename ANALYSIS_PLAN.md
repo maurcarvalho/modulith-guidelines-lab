@@ -15,6 +15,15 @@ The paper's validation chapter commits to descriptive claims only; the lab keeps
 5. **Sensitivity** (RQ4): threshold sweeps; report where the proposed defaults sit (e.g., "CCI <= 0.2 admits X/30 repos; the enforced-group median is Y"). Three possible verdicts per threshold, all publishable: (a) default sits at a meaningful break; (b) default is stricter than practice: reframe as aspirational target with the observed medians as adoption-entry values; (c) default is meaningless in the wild: revise it.
 6. **Case vignettes** (2-3 repos): one enforced exemplar, one unenforced with high CCI, one surprise. Concrete texture for the paper.
 7. **Reliability report**: module-map second-pass agreement (percent + kappa on 5 repos) and ISI human-LLM agreement on the verified sample, as pre-registered in the construct-validity threats. Reported in FINDINGS.md §9 regardless of how the numbers come out.
+8. **Metric agreement analysis** (pre-registered; motivated by the pilot): Spearman correlations among the threshold-bearing metrics across the corpus. The pilot showed the dimensions dissociating (wagtail: CCI under the default while the structural metrics fail their gates; solidus: the reverse pattern on violations). Low inter-metric correlation is direct evidence FOR the paper's composite-gate design (one metric cannot proxy the others); high correlation would argue for gate simplification. Either way it is reportable.
+9. **Operationalization matrix**: one table, metric x ecosystem, stating the extraction method and its graph_precision tier, aggregated from the adapter deltas in the module-map logs. This is the honest summary of how comparable cross-ecosystem values are; reviewers will ask exactly this.
+10. **Invisible-channel quantification**: per-repo counted runtime-coupling channels (string_reference_channels) summarized by ecosystem; turns the static-analysis limitation from a stated threat into measured data.
+11. **Repo cards**: one auto-generated page per corpus repo (metrics, adoption row, verdict, caveats, effort), produced by script from data/ at aggregation time; the case vignettes draw from these, and they ship as artifact appendix material.
+
+Reproducibility spot-check: `make reproduce REPO=<name>` re-executes a repo's
+commands.sh against its pinned SHA and diffs the regenerated metrics against the
+committed ones; run it on >= 3 randomly drawn repos before the data freeze and report
+the outcome in FINDINGS.md §10.
 
 The report skeleton, figure/table inventory, and draft captions are pre-committed in
 `analysis/FINDINGS.md`; figures follow `docs/FIGURE-SPEC.md` and are generated

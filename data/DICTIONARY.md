@@ -83,14 +83,17 @@ All numeric fields are either a number or an object `{"nc": "<reason-code>"}`. N
 | contract_stability | retained exports / previous exports between the two latest minor releases |
 | isi.value | contract-level classifications / total classified sample |
 | isi.sample_size / isi.verified_share | sample size and researcher-verified share |
-| sha | pinned commit the metrics refer to (traceability duplicate of repos.csv) |
+| url / sha / clone_date | clone URL, pinned commit, and clone date (every per-repo artifact is self-contained; traceability duplicate of repos.csv) |
 | loc_total / loc_application | repo-wide minus vendored / size-gate scope (excl. tests, locales, fixtures, data assets) |
 | module_map_coverage | files in named modules / all mapped files (1.0 when no residual module) |
 | modules_declared / modules_detected | module counts from ground truth vs module map |
 | edges_declared / edges_actual | module-graph edge counts |
 | violations / violation_rate | actual edges absent from the DIRECT declared graph; rate over edges_actual |
 | declared_unused_edges | declared edges with no observed reference |
-| string_reference_channels | object of counted runtime-coupling channels invisible to the static graph (string FKs, signals, hooks registries, DI wiring); counts only, never merged into edges silently |
+| string_reference_channels | REQUIRED object of counted runtime-coupling channels invisible to the static graph (string FKs, signals, hooks registries, DI wiring); zero is a value, absence is a protocol violation; counts only, never merged into edges silently |
+| guarded_violations | violation edges that are guarded/optional integrations (defined?-style idioms); subset of violations |
+| graph_precision | enum: tool-resolved (real resolver), scan-verified (regex scan, edges spot-verified), heuristic (unverified scan); analyses weight and filter by this tier |
+| measurement_minutes | object: wall-clock minutes per stage {map, graph, cci, adoption, isi, total}; feeds the adoption-cost evidence |
 | cycles / largest_cycle_size | SCCs with > 1 module; size of the largest |
 | fan_in_max / fan_in_median / fan_out_max / fan_out_median | module-graph degrees |
 | instability_mean | mean Martin instability Ce / (Ca + Ce) |
