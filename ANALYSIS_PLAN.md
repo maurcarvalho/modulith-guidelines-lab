@@ -24,7 +24,7 @@ The paper's validation chapter commits to descriptive claims only; the lab keeps
 - **Abstract + contributions**: add the corpus evidence claim, keeping the descriptive register.
 - **Cover letter**: this study is the pre-emptive answer to the predicted C1 objection.
 
-## Timeline sketch (for planning with the advisors)
+## Timeline sketch (effort planning)
 
 - Screening + module maps: the long pole (judgment work), ~30-60 min/repo
 - Study A collection: mostly mechanical after maps

@@ -16,7 +16,7 @@
 | redmine/redmine | Long-lived (20y) Rails monolith, plugin system |
 | alphagov/whitehall | GOV.UK publishing monolith |
 
-## TypeScript / JavaScript (target ~8) — Nx/turbo tooling comparable to Tiny Store
+## TypeScript / JavaScript (target ~8) — Nx/turbo tooling comparable to the paper's reference implementation
 | Repo | Why |
 |---|---|
 | calcom/cal.com | Turborepo modular monolith |

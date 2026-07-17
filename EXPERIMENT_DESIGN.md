@@ -80,7 +80,7 @@ Stratify the final 30 across ecosystems (target: ~8 Ruby/Rails, ~8 TS/JS, ~5 Pyt
 
 - Module-map subjectivity → protocol + per-repo log + a second-pass consistency check on 5 random repos
 - OSS != the paper's target context (startups) → framed as ecosystem evidence, not target-population sampling; state it
-- Metric operationalizations approximate the Tiny Store originals → each adapter documents its deltas from the paper definition
+- Metric operationalizations approximate the paper's reference-implementation originals → each adapter documents its deltas from the paper definition
 - Selection bias toward famous repos → criteria applied mechanically; candidate list includes non-famous entries; exclusions logged
 - CCI window (last 50 commits in the paper) vs repo scale → compute at 50, 200, and 12-month windows; report all three (this is itself sensitivity evidence)
 - CCI vs commit conventions → a squash-merge repo lands one wide commit per PR, a merge-commit repo lands many narrow ones, so raw CCI partly measures git culture; log each repo's dominant merge convention at screening, report it alongside CCI, and compute a per-PR aggregated CCI as a sensitivity variant where the platform exposes PR linkage

@@ -1,90 +1,95 @@
-# Modulith Guidelines Lab — Entry Point
+# Replication Package: Guideline Metrics in Open-Source Monoliths
 
-Empirical study measuring how real open-source monoliths approach the six guidelines
-(G1-G6) of the IEEE Access paper, and how modular the codebases that **claim**
-modularity actually are. **The canonical protocol is `EXPERIMENT_DESIGN.md`**; this
-README is the orientation page plus practical cloning/tooling notes.
+This repository is the replication package for the empirical study accompanying the paper
+*Architectural Guidelines for Preserving Modularity in Evolving Monolithic Applications*
+(under review; author identities withheld). The study measures, across 30 active
+open-source monolithic codebases, (a) how far the practices the paper's six guidelines
+(G1-G6) prescribe are already adopted, and (b) where the paper's proposed metric
+thresholds fall within real-world distributions.
 
-Reading order: `HISTORIC_CONTEXT.md` (why this exists) → `EXPERIMENT_DESIGN.md`
-(RQs, groups, criteria) → `MEASUREMENT_PLAYBOOK.md` (per-metric how) →
-`ANALYSIS_PLAN.md` (how results land in the paper). Sampling frame: `repos.json`
-(machine-readable, group-tagged); rationale per ecosystem: `REPO_CANDIDATES.md`.
+## Research questions
 
-## Group structure (defined in EXPERIMENT_DESIGN.md; summary here)
+- **RQ1 (adoption):** To what extent do active open-source monoliths adopt the practices the guidelines prescribe (declared and CI-enforced boundaries, health tracking, staged scalability, migration preparation, module-aware pipelines, module-scoped observability)?
+- **RQ2 (distributions):** What values do the guidelines' computable metrics take across real codebases, and where do the proposed defaults sit?
+- **RQ3 (discrimination):** Do the metrics separate repositories with enforced boundaries from repositories without them?
+- **RQ4 (sensitivity):** How do gate outcomes change as thresholds vary around the proposed defaults?
+
+## Package layout
+
+```
+EXPERIMENT_DESIGN.md      Canonical protocol: RQs, corpus groups, inclusion criteria,
+                          pre-registered calibration and blind-screening rules, threats
+MEASUREMENT_PLAYBOOK.md   Per-metric operationalization, commands, output schemas
+ANALYSIS_PLAN.md          Analysis sequence, sensitivity design, success criteria
+REPO_CANDIDATES.md        Per-ecosystem rationale for the candidate seeds
+repos.json                Machine-readable sampling frame (group-tagged, 79 entries)
+docs/HOWTO-REPLICATE.md   Step-by-step replication guide
+data/DICTIONARY.md        Data dictionary: every column, every reason code
+data/                     repos.csv, module maps, raw per-repo outputs, derived tables
+scripts/                  Measurement scripts + pinned tool versions (ENVIRONMENT.md)
+analysis/                 CALIBRATION.md, FINDINGS.md, figures
+agents/                   LLM evaluator agent definition (disclosed AI-assisted step)
+Makefile                  Entry points for each pipeline stage
+```
+
+## Corpus structure
 
 | Group | Role | In the 30-repo corpus? |
 |---|---|---|
-| **A** — GitLab-scale claimants | Primary subjects, strongest claims at largest scale | Yes (criteria pass; time-boxed) |
-| **B** — Large production claimants (100k-2M) | Primary subjects | Yes |
-| **C** — Majestic monolith / no claim | **Control group** | Yes (criteria still apply) |
-| **D** — Designed references | **Instrument calibration** | No; measured first, separately |
-| **X** — Annex giants (kernel, IDE, browser, orchestrator) | Optional stress-test annex | No |
-| **TOOL** | Instruments | Never measured |
+| **A** | Very large codebases with explicit modularity claims | Yes (time-boxed) |
+| **B** | Large production applications with modularity claims | Yes |
+| **C** | Monoliths with no modularity claim | Yes (control group) |
+| **D** | Designed reference modular monoliths | No: instrument calibration |
+| **X** | Non-application giants (kernel, IDE, browser) | No: optional annex |
+| **TOOL** | Boundary-enforcement instruments | Never measured |
 
-Calibration contract: group D must score HIGH, and `evolutionary-architecture-by-example`
-must score monotonically better chapter over chapter, or the instrument is wrong.
-Control expectation: any C repo beating the A/B median is a headline finding.
+Calibration is pre-registered (EXPERIMENT_DESIGN.md): group D must satisfy ordering
+checks against group C, and a staged reference system must score monotonically better
+at each designed modularity level, before any subject is measured. Screening is blind:
+inclusion decisions and module maps are frozen before any Study B metric is computed.
 
-## Ground truth per repo
+## Requirements
 
-The `ground_truth` column in `repos.json` points to the **machine-readable** artifact that
-declares the boundaries each project claims to have. The five most valuable:
+- git >= 2.40, Python >= 3.11, a POSIX shell
+- `cloc` (or `tokei`) for size gates
+- Per-ecosystem dependency extractors, installed only as needed: `dependency-cruiser`/`madge` (TS/JS), `grimp`/`pydeps`/`import-linter` (Python), `packwerk`/`packs` (Ruby), `deptrac` (PHP), `jdeps` (JVM), `go list` (Go)
+- Exact versions used for the published numbers are pinned in `scripts/ENVIRONMENT.md`
+- Disk: full-history clones of the corpus require roughly 40-80 GB in `workdir/` (never committed)
 
-1. **GitLab**: `config/bounded_contexts.yml` (official bounded-context registry) + the `Gitlab/BoundedContexts` RuboCop cop. Caveat: packwerk was proposed but NOT adopted; the application layer (controllers/views) is exempt from the cop.
-2. **Chromium** (annex tier): `DEPS` files with `include_rules` (the `checkdeps` tool) + `BUILD.gn` targets. Declared, verifiable boundaries per component.
-3. **Kibana**: `kibana.jsonc` per plugin/package.
-4. **Odoo**: `__manifest__.py` with `depends` per addon — a complete declared graph.
-5. **Home Assistant**: `manifest.json` per integration.
-
-Core Study B additions from these artifacts: **violations = edges in the ACTUAL
-dependency graph that are absent from the DECLARED graph** (+ cycles, fan-in/fan-out,
-Martin instability, Newman Q, co-change via `git log`). Full operationalizations in
-MEASUREMENT_PLAYBOOK.md §4.
-
-## Cloning — commands by size
+## Quick start
 
 ```bash
-# Normal size (Tiers B, C, D)
-git clone --depth 1 https://github.com/<owner>/<repo>.git
-
-# Giants (GitLab, Kibana, Elasticsearch, and annex-tier entries)
-git clone --depth 1 --filter=blob:none https://github.com/<owner>/<repo>.git
-
-# Chromium (annex only) — do NOT clone the whole thing:
-git clone --depth 1 --filter=blob:none --sparse https://github.com/chromium/chromium.git
-cd chromium && git sparse-checkout set components content chrome base
-
-# CCI needs real history: for corpus repos, clone full history with
-# --filter=blob:none (no old trees), or deepen (--depth 5000) before git-log metrics.
+make env-check     # verify required tooling is present
+make calibrate     # run the metric suite on the group D references (precondition)
+make screen        # screen candidates, pin SHAs, write data/repos.csv + module maps
+make measure       # per-repo Study A + Study B collection into data/raw/
+make aggregate     # build data/derived/study_a.csv and study_b_long.csv
+make figures       # regenerate analysis figures from derived tables
 ```
 
-## Pipeline (per repo; detail in MEASUREMENT_PLAYBOOK.md)
+The full step-by-step guide, including expected outputs and per-stage runtimes, is in
+`docs/HOWTO-REPLICATE.md`.
 
-1. `cloc`/`tokei` → real LOC (replaces the approximate tiers in repos.json); pin SHA into `data/repos.csv`.
-2. Module map per the protocol (playbook §2), logged in `data/module-maps/<repo>.md`.
-3. Study A adoption checklist → `data/raw/<repo>/adoption.json`.
-4. Declared graph from the ground-truth artifact; actual graph via the per-language tool:
-   - Ruby: `packwerk check` / `packs check` (if package.yml exists), else constant analysis
-   - Python: `pydeps` / `grimp` / `import-linter`
-   - Java: `jdeps`, ArchUnit
-   - C#: NetArchTest, Roslyn
-   - TypeScript: `dependency-cruiser`, `madge`
-   - C/C++: `#include` parsing + checkdeps (annex tier)
-   - PHP: `deptrac` (built exactly for this)
-   - Go: `go list -deps`
-5. Study B metrics (playbook §4) → `data/raw/<repo>/metrics.json`; n/c with reason codes, never guesses.
-6. Normalize by LOC and language before comparing across groups.
+## Reproducibility contract
 
-## Evaluator agents
+1. Every analyzed repository is pinned to a commit SHA in `data/repos.csv`; all metrics are recomputable from SHA + script + pinned tool version, with no LLM in the loop.
+2. Every command that produced a recorded value is persisted, in order, in `data/raw/<repo>/commands.sh`.
+3. A metric that cannot be computed for a repository is recorded as `n/c` with a reason code from the closed vocabulary in `data/DICTIONARY.md`, never silently dropped.
+4. Module mapping is a logged decision per repository (`data/module-maps/<repo>.md`), following the priority protocol in MEASUREMENT_PLAYBOOK.md §2.
+5. Instrument changes after first calibration results are numbered, dated amendments in `analysis/CALIBRATION.md`; the git history of this package is the pre-registration trail.
 
-- `.claude/agents/modularity-evaluator.md` — per-repo evaluator subagent (one repo per invocation).
-- Orchestration: one agent per repo in parallel; each returns the JSON in the agent's
-  schema; aggregate into `data/derived/` at the end.
-- Order: **D (calibration) first** → C (control) → B → A → annex X last, if at all.
+## Use of AI assistance (disclosed)
 
-## Industry context (for the paper/report)
+Two steps are LLM-assisted, mirroring the AI-use controls declared in the paper:
+(1) the per-repo evaluator agent (`agents/modularity-evaluator.md`) orchestrates
+measurement, but every recorded value must originate from an executed command persisted
+in `commands.sh`; (2) Integration Strength Index classification of sampled cross-module
+dependencies uses an LLM first pass, with every classification logged alongside its
+code snippet and a 10% sample verified by the researchers. No metric value is
+LLM-generated.
 
-Companies with PRIVATE monoliths that publish the practice (not measurable, but citable):
-Shopify (packwerk), Gusto (packs), Pennylane, Wealthsimple, Doximity, Global App Testing —
-links in `private_writeups_context` inside repos.json. GitLab is the only case where the claim,
-the enforcement mechanism, and the code are all public and verifiable.
+## License
+
+See `LICENSE`. Code is released under the MIT license; derived data tables under
+CC BY 4.0. The copyright holder line is withheld during anonymous review and will be
+completed upon acceptance.

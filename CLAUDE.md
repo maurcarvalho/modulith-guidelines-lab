@@ -16,6 +16,7 @@ A simulated 5-reviewer IEEE peer review of the paper converged (4/5 reviewers, h
 6. **Budget compute**: clone shallow (`--filter=blob:none` where possible, full history ONLY for the git-log metrics which need it: use `--filter=tree:0` alternatives carefully; CCI needs real commit history, so clone with full history but no checkout of old trees).
 7. **Calibrate before measuring**: run the metric suite on the group D references first, against the pre-registered pass criteria in EXPERIMENT_DESIGN.md (monotonicity + orderings, never absolute "high" values); instrument changes after seeing D results are numbered amendments in `analysis/CALIBRATION.md` and re-run the whole D set. If calibration fails, fix the instrument, not the data. Group C repos are controls: a missing declared graph there is expected data, not an error.
 8. **Screen blind**: inclusion decisions and module maps are finalized and logged before any Study B metric is computed for that repo, and never revisited afterward; no exclusion may cite a metric value.
+9. **Public/internal split (the repo becomes the anonymized IEEE artifact)**: identifying content (names, institutions, personal URLs, the dissertation, prior venues, the reference implementation's repo name, paths to sibling paper dirs) may exist ONLY in CLAUDE.md, HISTORIC_CONTEXT.md, PAPER_INTEGRATION.md, `.claude/`, and `.anonblocklist`. Every other file is artifact-public and must stay anonymization-clean, written in the artifact voice (American English, no em-dashes, "the paper" / "the authors"). Run `make check-anon` before committing changes to public files; build the submission snapshot with `make artifact` (exports a whitelisted fresh tree, no git history, into `dist/`). Keep the whitelist in `scripts/build_artifact.sh` and the PUBLIC_PATHS list in `scripts/check_anonymization.sh` in sync.
 
 ## File map
 
@@ -26,9 +27,13 @@ A simulated 5-reviewer IEEE peer review of the paper converged (4/5 reviewers, h
 - `repos.json` — machine-readable sampling frame, group-tagged; screening consumes it
 - `REPO_CANDIDATES.md` — per-ecosystem rationale for the seeds (merged into repos.json)
 - `ANALYSIS_PLAN.md` — calibration precondition, distributions, threshold sensitivity, how results land in the paper
-- `README.md` — orientation page, cloning commands, per-language tooling
-- `.claude/agents/modularity-evaluator.md` — per-repo evaluator subagent (mirror in `agents/`)
-- `data/`, `scripts/`, `analysis/` — created as work proceeds
+- `README.md` — the public artifact README (artifact voice; keep it anonymization-clean)
+- `docs/HOWTO-REPLICATE.md` — step-by-step replication guide (public)
+- `data/DICTIONARY.md` — schemas + the closed n/c reason-code vocabulary (public; new codes require editing it in the same commit)
+- `LICENSE`, `Makefile` — public; Makefile targets map to pipeline stages
+- `.claude/agents/modularity-evaluator.md` — per-repo evaluator subagent (mirror in `agents/`, which ships as the AI-use disclosure)
+- `scripts/` — measurement scripts + `ENVIRONMENT.md` (pinned tool versions, public) + maintainer-only `build_artifact.sh` / `check_anonymization.sh` (internal)
+- `data/`, `analysis/` — created as work proceeds
 
 ## Definition of done for the lab
 
@@ -38,3 +43,4 @@ A simulated 5-reviewer IEEE peer review of the paper converged (4/5 reviewers, h
 4. Study B distributions: every computable metric's per-repo values, including the graph-health family (violation rate, cycles, instability, Newman Q) where a declared graph exists, plus the threshold sensitivity analysis against the paper's proposed defaults (CCI 0.2, Sync Ratio 30%, Dependency Attraction 0.8, ISI 0.8 where computable).
 5. `analysis/FINDINGS.md`: the write-up that the paper session will distill into the manuscript (expected: a new results subsection + revised threshold rationale + updated threats).
 6. Everything above reproducible by re-running `scripts/` against the pinned SHAs. (Annex X analysis is optional and reported separately; it is not part of done.)
+7. `make artifact` builds the anonymized submission snapshot cleanly and `make check-anon` passes; the Makefile pipeline targets (calibrate, screen, measure, aggregate, figures) all run against the shipped scripts.

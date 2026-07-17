@@ -1,0 +1,35 @@
+# Pipeline entry points. Each target maps to a stage in docs/HOWTO-REPLICATE.md.
+# Stages are implemented in scripts/ as the study proceeds; a target whose script
+# does not exist yet fails loudly rather than pretending.
+
+.PHONY: env-check calibrate screen measure aggregate figures artifact check-anon
+
+env-check:
+	@command -v git >/dev/null || { echo "MISSING: git"; exit 1; }
+	@command -v python3 >/dev/null || { echo "MISSING: python3"; exit 1; }
+	@command -v cloc >/dev/null || command -v tokei >/dev/null || { echo "MISSING: cloc or tokei"; exit 1; }
+	@git --version && python3 --version
+	@echo "env-check: ok (per-ecosystem extractors are checked at the measure stage)"
+
+calibrate:
+	scripts/calibrate.sh
+
+screen:
+	scripts/screen.sh
+
+measure:
+	scripts/measure.sh $(REPO)
+
+aggregate:
+	scripts/aggregate.py
+
+figures:
+	scripts/figures.py
+
+# ---- maintainer-only targets (excluded from the public artifact) ----
+
+artifact:
+	scripts/build_artifact.sh
+
+check-anon:
+	scripts/check_anonymization.sh
