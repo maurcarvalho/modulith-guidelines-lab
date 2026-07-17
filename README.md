@@ -31,7 +31,10 @@ data/datapackage.json     Enforced machine-readable schema (Frictionless) for th
 data/                     repos.csv, module maps, raw per-repo outputs, derived tables
 scripts/                  Measurement scripts + pinned tool versions (ENVIRONMENT.md)
 analysis/                 CALIBRATION.md, FINDINGS.md, figures
-agents/                   LLM evaluator agent definition (disclosed AI-assisted step)
+agents/                   LLM evaluator agents (disclosed AI-assisted step): a shared
+                          EVALUATION-PROTOCOL.md plus one stack-expert agent per
+                          ecosystem (ruby-rails, ts-js, python, php, jvm, dotnet) and
+                          a generic fallback; dispatch by the repo's ecosystem field
 Makefile                  Entry points for each pipeline stage
 ```
 
@@ -85,12 +88,14 @@ The full step-by-step guide, including expected outputs and per-stage runtimes, 
 ## Use of AI assistance (disclosed)
 
 Two steps are LLM-assisted, mirroring the AI-use controls declared in the paper:
-(1) the per-repo evaluator agent (`agents/modularity-evaluator.md`) orchestrates
-measurement, but every recorded value must originate from an executed command persisted
-in `commands.sh`; (2) Integration Strength Index classification of sampled cross-module
-dependencies uses an LLM first pass, with every classification logged alongside its
-code snippet and a 10% sample verified by the researchers. No metric value is
-LLM-generated.
+(1) per-repo evaluator agents (`agents/`) orchestrate measurement: one stack-expert
+agent per ecosystem carrying that ecosystem's extraction knowledge (e.g., Ruby
+constant resolution vs Python import graphs), all bound to the same shared protocol
+(`agents/EVALUATION-PROTOCOL.md`) and output schema; every recorded value must
+originate from an executed command persisted in `commands.sh`; (2) Integration
+Strength Index classification of sampled cross-module dependencies uses an LLM first
+pass, with every classification logged alongside its code snippet and a 10% sample
+verified by the researchers. No metric value is LLM-generated.
 
 ## Data availability
 

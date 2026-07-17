@@ -38,3 +38,7 @@ artifact:
 
 check-anon:
 	scripts/check_anonymization.sh
+
+sync-agents:
+	cp .claude/agents/*.md agents/
+	@echo "agents/ mirror synced (EVALUATION-PROTOCOL.md lives only in agents/)"
