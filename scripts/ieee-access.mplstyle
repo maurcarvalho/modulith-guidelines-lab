@@ -1,0 +1,30 @@
+# Matplotlib style for publication-ready figures (see docs/FIGURE-SPEC.md)
+figure.figsize: 3.5, 2.2
+figure.dpi: 150
+savefig.format: pdf
+savefig.bbox: tight
+savefig.pad_inches: 0.02
+
+font.family: sans-serif
+font.size: 8
+axes.titlesize: 8
+axes.labelsize: 8
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 7
+
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+grid.linewidth: 0.3
+grid.alpha: 0.4
+
+lines.linewidth: 1.0
+lines.markersize: 3.5
+
+# Grayscale-safe: series differ by linestyle/marker, not color
+axes.prop_cycle: cycler('color', ['000000', '555555', '999999', '000000']) + cycler('linestyle', ['-', '--', ':', '-.'])
+
+legend.frameon: False
+pdf.fonttype: 42
+ps.fonttype: 42

@@ -6,7 +6,8 @@ first used or upgraded; the reproduction target is SHA + commands.sh + this file
 | Tool | Version | Pinned on | Used for |
 |---|---|---|---|
 | git | (pin at first measurement) | | cloning, CCI, co-change |
-| python3 | (pin at first measurement) | | aggregation, analysis |
+| python3 | (pin at first measurement) | | aggregation, analysis, validation |
+| matplotlib | (pin at first figure) | | figures (loads scripts/ieee-access.mplstyle) |
 | cloc or tokei | (pin at first measurement) | | LOC size gates |
 | dependency-cruiser | (pin at first use) | | TS/JS import graphs |
 | madge | (pin at first use) | | TS/JS fallback |

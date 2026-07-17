@@ -76,15 +76,25 @@ Stratify the final 30 across ecosystems (target: ~8 Ruby/Rails, ~8 TS/JS, ~5 Pyt
 
 **Blind screening rule (pre-registered):** the inclusion decision and the module map for a repo are finalized and logged before any Study B metric is computed on it, and are not revisited afterward. Exclusions discovered mid-measurement (clone failure, tooling cannot parse the source) are logged with a dated reason; no exclusion may cite a metric value. Screening for Study A facts (enforcement presence) is allowed pre-inclusion since RQ3 stratification needs it; Study B values are the ones screening must stay blind to. Apply the criteria mechanically to controls too: group C anchors that fall below the size gate (e.g., basecamp/once-campfire at ~20k LOC) are excluded and logged; their anti-modularization philosophy remains citable context but not corpus data. The measurable controls are the C repos that pass (mastodon, chatwoot, forem class).
 
-## Threats to design (write these down before collecting)
+## Threats to validity (pre-registered, organized by the standard taxonomy)
 
-- Module-map subjectivity → protocol + per-repo log + a second-pass consistency check on 5 random repos
-- OSS != the paper's target context (startups) → framed as ecosystem evidence, not target-population sampling; state it
-- Metric operationalizations approximate the paper's reference-implementation originals → each adapter documents its deltas from the paper definition
-- Selection bias toward famous repos → criteria applied mechanically; candidate list includes non-famous entries; exclusions logged
-- CCI window (last 50 commits in the paper) vs repo scale → compute at 50, 200, and 12-month windows; report all three (this is itself sensitivity evidence)
-- CCI vs commit conventions → a squash-merge repo lands one wide commit per PR, a merge-commit repo lands many narrow ones, so raw CCI partly measures git culture; log each repo's dominant merge convention at screening, report it alongside CCI, and compute a per-PR aggregated CCI as a sensitivity variant where the platform exposes PR linkage
+### Construct validity (do the measurements capture what the paper defines?)
+- Metric operationalizations approximate the paper's reference-implementation originals → each adapter documents its deltas from the paper definition in the module-map log
+- Module-map subjectivity: the "module" construct itself is inferred → priority protocol + per-repo log + **quantified agreement**: for 5 randomly drawn included repos, a second independent pass re-derives the map; report percent agreement on file-to-module assignment and Cohen's kappa over module labels
+- CCI vs commit conventions → a squash-merge repo lands one wide commit per PR, a merge-commit repo lands many narrow ones, so raw CCI partly measures git culture; log each repo's dominant merge convention at screening, report it alongside CCI, and compute a per-PR aggregated CCI as a sensitivity variant where PR linkage exists
 - Module granularity confound → the thresholds were set on a 4-module system; the corpus spans ~4 to thousands of modules, and Dependency Attraction (max inbound / module count) shrinks mechanically as module count grows; record module count as a first-class covariate and pre-register a metric-vs-module-count plot per threshold-bearing metric (a granularity-dependent default is a finding, not a nuisance)
+- ISI classification is LLM-assisted → every classification logged with its snippet; researcher verifies a 10% sample; report human-LLM agreement (percent + kappa) on that sample
+
+### Internal validity (could something else explain the observed differences?)
 - Enforcement-ecosystem confound (RQ3) → enforced repos cluster in Rails/packwerk and Nx/TS, so the raw enforced-vs-unenforced contrast partly measures ecosystem; report the within-Rails contrast (packwerk vs none) alongside the pooled one, and state the confound explicitly
-- Post-hoc exclusion risk → the blind screening rule above; the dated screening log is the evidence
-- Calibration circularity → orderings instead of absolute pass values, plus the amendment log in analysis/CALIBRATION.md
+- Post-hoc exclusion risk → the blind screening rule above; the dated screening log and the git history are the evidence
+- Calibration circularity → orderings instead of absolute pass values, plus the numbered amendment log in analysis/CALIBRATION.md
+
+### External validity (whom do the results speak for?)
+- OSS != the paper's target context (startups) → framed as ecosystem evidence, not target-population sampling; the population statement stays "30 active open-source monolithic codebases meeting the stated criteria"
+- Selection bias toward famous repos → criteria applied mechanically; candidate list includes non-famous entries; every exclusion logged with a closed-vocabulary reason; selection flow reported as a figure
+
+### Conclusion validity (are the analytic conclusions sound?)
+- CCI window (last 50 commits in the paper) vs repo scale → compute at 50, 200, and 12-month windows; report all three (this is itself sensitivity evidence)
+- Small strata (n around 8-15 per comparison group) → descriptive stance only: rank-based effect sizes (Cliff's delta) with overlap description, no hypothesis tests, no generalization language
+- Silent-cap and n/c handling errors → closed reason-code vocabulary, schema validation (make validate), and prevalence of n/c reported per metric

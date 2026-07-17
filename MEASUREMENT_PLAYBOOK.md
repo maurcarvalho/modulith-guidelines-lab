@@ -24,6 +24,7 @@ Priority order:
 3. **Structural convention**: top-level `packages/*`, `app/components/*`, `engines/*`, `apps/*`+`libs/*`, Django apps, PHP `src/<Domain>/`.
 Log: chosen method, module list (name → path globs), exclusions (vendored code, generated code, tests policy: EXCLUDE test dirs from cross-module edges but note the choice).
 Minimum 3 modules to qualify; else exclude the repo.
+**Reliability check (after screening freezes, before analysis)**: draw 5 included repos at random; a second independent pass re-derives each map from the same protocol without seeing the first. Report percent agreement on file-to-module assignment and Cohen's kappa over module labels in `analysis/FINDINGS.md`; disagreements are resolved by the protocol's priority order and logged. The first-pass map remains the frozen one used for metrics (the check measures reliability; it does not revise frozen decisions).
 
 ## 3. Study A checklist (per repo, data/raw/<repo>/adoption.json)
 
@@ -73,7 +74,7 @@ Only computable where a public-surface convention exists (packwerk `public/`, Nx
 Two latest minor release tags: diff of the public surface per module (exported symbol lists). Stability = retained exports / previous exports (>= 0.9). Computable wherever the public surface is (see above); else n/c.
 
 ### Integration Strength Index (ISI) — sampled + assisted
-Stratified sample: up to 20 cross-module dependency sites per repo (random by module pair). Classify on Khononov's four levels (contract / model / functional / intrusive) with an LLM first pass; log every classification with the code snippet; author verifies a 10% sample. ISI = contract-level / total (>= 0.8). Report with its sampling CI.
+Stratified sample: up to 20 cross-module dependency sites per repo (random by module pair). Classify on Khononov's four levels (contract / model / functional / intrusive) with an LLM first pass; log every classification with the code snippet; the researchers verify a 10% sample and the human-LLM agreement on it (percent + Cohen's kappa) is reported in FINDINGS.md. ISI = contract-level / total (>= 0.8). Report with its sampling CI.
 
 ### Sync Ratio, Data Ownership, Abstraction Coverage — targeted subset only
 Honest scoping: compute only where the ecosystem makes classification defensible (e.g., Data Ownership via per-module schema/migration ownership in Rails engines and Django apps). Elsewhere: n/c with reason. Expect these to be Study A presence-signals more than Study B distributions.

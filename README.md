@@ -24,6 +24,8 @@ ANALYSIS_PLAN.md          Analysis sequence, sensitivity design, success criteri
 REPO_CANDIDATES.md        Per-ecosystem rationale for the candidate seeds
 repos.json                Machine-readable sampling frame (group-tagged, 79 entries)
 docs/HOWTO-REPLICATE.md   Step-by-step replication guide
+docs/STANDARDS-CHECKLIST.md  Self-assessment against the SIGSOFT Empirical Standards
+docs/FIGURE-SPEC.md       Publication figure spec (grayscale-safe, vector, column width)
 data/DICTIONARY.md        Data dictionary: every column, every reason code
 data/datapackage.json     Enforced machine-readable schema (Frictionless) for the tables
 data/                     repos.csv, module maps, raw per-repo outputs, derived tables
@@ -89,6 +91,13 @@ in `commands.sh`; (2) Integration Strength Index classification of sampled cross
 dependencies uses an LLM first pass, with every classification logged alongside its
 code snippet and a 10% sample verified by the researchers. No metric value is
 LLM-generated.
+
+## Data availability
+
+This package is archived as an immutable deposit with a DOI at submission time:
+**DOI: [to be minted at deposit]**. The paper's Data Availability statement references
+that DOI. Until then, this repository tree is the authoritative version; the deposit
+is produced by the maintainers from the same tree.
 
 ## License
 
