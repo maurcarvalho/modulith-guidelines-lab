@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example.git",
+  "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "archunit",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "Chapter-1-initial-architecture/Src/Fitnet.ArchitectureTests/*.cs (NetArchTest.Rules 1.3.2 per Fitnet.ArchitectureTests.csproj; per-module dependency-forbidding rules + events-only exemptions)",
+    "boundary_enforcement": "NetArchTest rules run as xunit tests; single csproj means the compiler enforces nothing between modules at this stage",
+    "boundary_ci_blocking": ".github/workflows/chapter-1-workflow.yml test job runs 'dotnet test' on Src (includes Fitnet.ArchitectureTests); job failure fails the pipeline. NOT executed locally (no dotnet SDK on measurement host); read-verified only",
+    "codeowners_per_module": "no CODEOWNERS file in repo",
+    "lint_budgets_per_module": "no per-module lint budget config found (rg 'budget|threshold' over CI + editorconfig)",
+    "schema_separation": "per-module PostgreSQL schemas via HasDefaultSchema in Contracts/Data, Passes/Data, Offers/Data persistence classes (e.g. Chapter-1-initial-architecture/Src/Fitnet/Offers/Data/Database/OffersPersistence.cs)",
+    "versioned_contracts": "in-memory integration events (Common/Events) carry no version field and no registry",
+    "compensation_logic": "InMemoryEventBus without outbox/saga/compensation (Chapter-1-initial-architecture/Src/Fitnet/Common/Events/EventBus/InMemory/)",
+    "ci_scope": ".github/workflows/chapter-1-workflow.yml triggers on paths 'Chapter-1-initial-architecture/**' (per-chapter path filter; whole-chapter build within)",
+    "observability": "no OpenTelemetry/Prometheus/StatsD packages in any chapter csproj (rg 'OpenTelemetry|prometheus|StatsD')"
+  }
+}

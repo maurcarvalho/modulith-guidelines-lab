@@ -1,0 +1,124 @@
+{
+  "repo": "meysamhadeli/booking-modular-monolith",
+  "url": "https://github.com/meysamhadeli/booking-modular-monolith.git",
+  "sha": "37104461815d230a1311f734664603ded7a94305",
+  "clone_date": "2026-07-17",
+  "group": "D",
+  "loc_total": 30757,
+  "loc_application": 11534,
+  "loc_by_language": {
+    "C#": 15152,
+    "JSON": 12919,
+    "INI": 829,
+    "YAML": 705,
+    "MSBuild script": 315,
+    "Protocol Buffers": 184,
+    "application_scope_note": "loc_application = C# 11350 + proto 184 under src/, excluding tests, Migrations, obj/bin; loc_total = repo-wide cloc minus package-lock.json (generated); JSON is dominated by Grafana dashboards under deployments/"
+  },
+  "mechanism_claimed": "vertical slices + DDD + CQRS",
+  "ground_truth_found": true,
+  "modules_declared": 4,
+  "modules_detected": 4,
+  "mapped_graph_nodes": 8,
+  "module_map_coverage": 1.0,
+  "edges_declared": 11,
+  "edges_actual": 12,
+  "violations": 1,
+  "violation_rate": 0.0833,
+  "declared_unused_edges": 0,
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "fan_in_max": 6,
+  "fan_in_median": 1,
+  "fan_out_max": 6,
+  "fan_out_median": 1,
+  "instability_mean": 0.5446,
+  "newman_q": 0.212,
+  "dependency_attraction": 0.75,
+  "dependency_attraction_note": "max inbound = BuildingBlocks (6, shared kernel) / 8 mapped nodes; domain-only variant degenerate: 0 compile-time edges among the 4 domain modules",
+  "complexity_concentration": 2.2275,
+  "complexity_concentration_variants": {
+    "domain_modules": 2.2275,
+    "all_mapped_nodes": 3.673,
+    "public_surface_counts": {
+      "Booking": 31,
+      "Flight": 142,
+      "Identity": 37,
+      "Passenger": 45,
+      "Api": 2,
+      "BuildingBlocks": 219,
+      "ServiceDefaults": 1,
+      "AppHost": 0
+    }
+  },
+  "api_boundary_ratio": 1.0,
+  "api_boundary_ratio_note": "all 10 cross-domain-module integration sites target declared contract surface (duplicated .proto files, BuildingBlocks.Contracts.EventBus.Messages); compile-time module-to-module references = 0; C# internal/public enforced by compiler, cross-module InternalsVisibleTo = 0",
+  "contract_stability": {
+    "nc": "no-release-tags"
+  },
+  "contract_stability_note": "tags v1.0.0 and v1.0.1 are patch releases of a single minor; fewer than two minor releases",
+  "isi": {
+    "value": 1.0,
+    "sample_size": 10,
+    "verified_share": 1.0
+  },
+  "isi_note": "census of the entire 10-site non-test cross-module integration population; all contract-level (see isi-sample.md)",
+  "god_modules": [
+    "Api",
+    "BuildingBlocks"
+  ],
+  "god_modules_note": "8 mapped nodes, median fan 1; Api fan-out 6 and BuildingBlocks fan-in 6 exceed 3x median, but both are the designed host/shared-kernel roles, not decayed domain modules; none of the 4 domain modules qualifies",
+  "cci": {
+    "n50": 0.7407,
+    "n200": {
+      "nc": "insufficient-history"
+    },
+    "months12": 0.5,
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 27,
+      "n200": 27,
+      "months12": 6,
+      "per_pr_units": 0
+    },
+    "notes": "primary variant: co-change across the 4 domain modules only. n50 window UNDERFILLED: only 27 domain-touching non-merge commits exist in the whole 88-commit history (value = whole-history CCI). months12 = 3/6 since 2025-07-17. PR linkage share 0.455 < 0.5 threshold (merge-commit convention, linkage via merge topology); sensitivity per-PR value over 21 units incl. direct commits = 0.8095. All-nodes variant (BuildingBlocks/Api/Aspire included): n50 0.8276 (24/29), months12 0.8571 (6/7)."
+  },
+  "merge_convention": "merge-commit",
+  "adoption_json_path": "data/raw/booking-modular-monolith/adoption.json",
+  "module_map_path": "data/module-maps/booking-modular-monolith.md",
+  "commands_path": "data/raw/booking-modular-monolith/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {
+    "grpc_client_call_sites": 4,
+    "grpc_client_di_registrations": 2,
+    "grpc_proto_contract_copies": 2,
+    "masstransit_consumer_classes": 1,
+    "integration_event_publish_sites": 3,
+    "event_mapper_mappings": 19,
+    "di_module_registration_sites": 12,
+    "mediatr_send_sites_in_module": 18,
+    "internals_visible_to_cross_module": 0
+  },
+  "graph_precision": "scan-verified",
+  "measurement_minutes": {
+    "map": 2,
+    "graph": 4,
+    "cci": 2,
+    "adoption": 2,
+    "isi": 3,
+    "total": 14
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3 3.9.4 (stdlib only)",
+    "grep (BSD)"
+  ],
+  "verdict": "modular",
+  "rationale": "Group D calibration reference scores HIGH on every structural instrument, as expected: 0 declared and 0 actual compile-time edges between the 4 domain modules, 1/12 violation (Api composition root using BuildingBlocks via transitive reference, benign), 0 cycles, ISI 1.0 over a 10-site census (all integration via duplicated gRPC protos or shared integration-event contracts behind an outbox), api_boundary_ratio 1.0, cross-module InternalsVisibleTo 0. The one out-of-band number is CCI (n50 0.74 vs the paper's 0.2 default): this is an INSTRUMENT artifact, not modular decay; the history is 88 solo-author commits dominated by repo-wide maintenance sweeps (framework upgrades, global formatting, CI fixes) with an underfilled window (27 domain-touching commits), so CCI here measures template maintenance style, not feature-change coupling.",
+  "caveats": "CCI windows underfilled (27 of 50; n200 n/c insufficient-history) and per-PR n/c at 45.5% linkage; contract_stability n/c (one minor release). newman_q from a namespace-resolved file graph (heuristic tier: no compiler symbol resolution; dotnet SDK unavailable, and the repo has no architecture tests to run). dependency_attraction/fan/instability computed on the 8-node mapped graph where the hub is the designed shared kernel (BuildingBlocks), not a domain module. Invisible channels quantified but static analysis still cannot ground runtime DI resolution, in-memory MassTransit topology, or gRPC URL wiring beyond the counted sites. Repo is ~11.5k LOC application code (below the 50k corpus gate; legal for group D calibration, outside the corpus)."
+}

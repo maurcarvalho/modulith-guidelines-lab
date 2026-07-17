@@ -1,0 +1,306 @@
+{
+ "declared_module_edges": [
+  [
+   "Administration",
+   "Meetings"
+  ],
+  [
+   "Administration",
+   "Registrations"
+  ],
+  [
+   "Administration",
+   "UserAccess"
+  ],
+  [
+   "Meetings",
+   "Administration"
+  ],
+  [
+   "Meetings",
+   "Payments"
+  ],
+  [
+   "Meetings",
+   "Registrations"
+  ],
+  [
+   "Meetings",
+   "UserAccess"
+  ],
+  [
+   "Payments",
+   "Administration"
+  ],
+  [
+   "Payments",
+   "Meetings"
+  ],
+  [
+   "Payments",
+   "Registrations"
+  ],
+  [
+   "Payments",
+   "UserAccess"
+  ],
+  [
+   "Registrations",
+   "UserAccess"
+  ],
+  [
+   "UserAccess",
+   "Meetings"
+  ]
+ ],
+ "declared_project_edges": [
+  [
+   "src/Modules/Administration/Application/CompanyName.MyMeetings.Modules.Administration.Application.csproj",
+   "src/Modules/Meetings/IntegrationEvents/CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Administration/Application/CompanyName.MyMeetings.Modules.Administration.Application.csproj",
+   "src/Modules/Registrations/IntegrationEvents/CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Administration/Application/CompanyName.MyMeetings.Modules.Administration.Application.csproj",
+   "src/Modules/UserAccess/IntegrationEvents/CompanyName.MyMeetings.Modules.UserAccess.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Meetings/Application/CompanyName.MyMeetings.Modules.Meetings.Application.csproj",
+   "src/Modules/Administration/IntegrationEvents/CompanyName.MyMeetings.Modules.Administration.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Meetings/Application/CompanyName.MyMeetings.Modules.Meetings.Application.csproj",
+   "src/Modules/Payments/IntegrationEvents/CompanyName.MyMeetings.Modules.Payments.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Meetings/Application/CompanyName.MyMeetings.Modules.Meetings.Application.csproj",
+   "src/Modules/Registrations/IntegrationEvents/CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Meetings/Application/CompanyName.MyMeetings.Modules.Meetings.Application.csproj",
+   "src/Modules/UserAccess/IntegrationEvents/CompanyName.MyMeetings.Modules.UserAccess.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Payments/Application/CompanyName.MyMeetings.Modules.Payments.Application.csproj",
+   "src/Modules/Administration/IntegrationEvents/CompanyName.MyMeetings.Modules.Administration.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Payments/Application/CompanyName.MyMeetings.Modules.Payments.Application.csproj",
+   "src/Modules/Meetings/IntegrationEvents/CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Payments/Application/CompanyName.MyMeetings.Modules.Payments.Application.csproj",
+   "src/Modules/Registrations/IntegrationEvents/CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Payments/Application/CompanyName.MyMeetings.Modules.Payments.Application.csproj",
+   "src/Modules/UserAccess/IntegrationEvents/CompanyName.MyMeetings.Modules.UserAccess.IntegrationEvents.csproj"
+  ],
+  [
+   "src/Modules/Registrations/Infrastructure/CompanyName.MyMeetings.Modules.Registrations.Infrastructure.csproj",
+   "src/Modules/UserAccess/Application/CompanyName.MyMeetings.Modules.UserAccess.Application.csproj"
+  ],
+  [
+   "src/Modules/Registrations/Infrastructure/CompanyName.MyMeetings.Modules.Registrations.Infrastructure.csproj",
+   "src/Modules/UserAccess/Infrastructure/CompanyName.MyMeetings.Modules.UserAccess.Infrastructure.csproj"
+  ],
+  [
+   "src/Modules/UserAccess/Application/CompanyName.MyMeetings.Modules.UserAccess.Application.csproj",
+   "src/Modules/Meetings/IntegrationEvents/CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents.csproj"
+  ]
+ ],
+ "declared_cross_module_refs_are_integration_events_only": false,
+ "actual_module_edges": {
+  "Administration->Meetings": 2,
+  "Administration->Registrations": 2,
+  "Meetings->Administration": 2,
+  "Meetings->Payments": 3,
+  "Meetings->Registrations": 2,
+  "Payments->Administration": 1,
+  "Payments->Meetings": 2,
+  "Payments->Registrations": 2,
+  "Registrations->UserAccess": 4,
+  "UserAccess->Meetings": 1
+ },
+ "surface_hits": {
+  "Administration->Meetings": 2,
+  "Administration->Registrations": 2,
+  "Meetings->Administration": 2,
+  "Meetings->Payments": 3,
+  "Meetings->Registrations": 2,
+  "Payments->Administration": 1,
+  "Payments->Meetings": 2,
+  "Payments->Registrations": 2,
+  "UserAccess->Meetings": 1
+ },
+ "nonsurface_sites": {
+  "Registrations->UserAccess": [
+   [
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Contracts"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.UserAccess.Infrastructure"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Contracts"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Users.CreateUser"
+   ]
+  ]
+ },
+ "module_to_buildingblocks_using_counts": {
+  "Administration": 62,
+  "Meetings": 185,
+  "Payments": 139,
+  "Registrations": 59,
+  "UserAccess": 52
+ },
+ "api_to_module_using_counts": {
+  "Administration": 7,
+  "Meetings": 42,
+  "Payments": 22,
+  "Registrations": 4,
+  "UserAccess": 14
+ },
+ "edge_sites": {
+  "Administration->Meetings": [
+   [
+    "src/Modules/Administration/Application/MeetingGroupProposals/MeetingGroupProposedIntegrationEventHandler.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Administration/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents"
+   ]
+  ],
+  "Administration->Registrations": [
+   [
+    "src/Modules/Administration/Application/Members/NewUserRegisteredIntegrationEventHandler.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Administration/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    4,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ]
+  ],
+  "Meetings->Administration": [
+   [
+    "src/Modules/Meetings/Application/MeetingGroupProposals/MeetingGroupProposalAcceptedIntegrationEventHandler.cs",
+    1,
+    "CompanyName.MyMeetings.Modules.Administration.IntegrationEvents.MeetingGroupProposals"
+   ],
+   [
+    "src/Modules/Meetings/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Administration.IntegrationEvents.MeetingGroupProposals"
+   ]
+  ],
+  "Meetings->Payments": [
+   [
+    "src/Modules/Meetings/Application/MemberSubscriptions/SubscriptionExpirationDateChangedIntegrationEventHandler.cs",
+    4,
+    "CompanyName.MyMeetings.Modules.Payments.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Meetings/Application/Meetings/MeetingFeePaidIntegrationEventHandler.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.Payments.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Meetings/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    4,
+    "CompanyName.MyMeetings.Modules.Payments.IntegrationEvents"
+   ]
+  ],
+  "Meetings->Registrations": [
+   [
+    "src/Modules/Meetings/Application/Members/CreateMember/NewUserRegisteredIntegrationEventHandler.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Meetings/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    5,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ]
+  ],
+  "Payments->Administration": [
+   [
+    "src/Modules/Payments/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Administration.IntegrationEvents.MeetingGroupProposals"
+   ]
+  ],
+  "Payments->Meetings": [
+   [
+    "src/Modules/Payments/Application/MeetingFees/MeetingAttendeeAddedIntegrationEventHandler.cs",
+    1,
+    "CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Payments/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    4,
+    "CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents"
+   ]
+  ],
+  "Payments->Registrations": [
+   [
+    "src/Modules/Payments/Application/Payers/CreatePayer/NewUserRegisteredIntegrationEventHandler.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ],
+   [
+    "src/Modules/Payments/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    5,
+    "CompanyName.MyMeetings.Modules.Registrations.IntegrationEvents"
+   ]
+  ],
+  "Registrations->UserAccess": [
+   [
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Contracts"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.UserAccess.Infrastructure"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs",
+    2,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Contracts"
+   ],
+   [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.UserAccess.Application.Users.CreateUser"
+   ]
+  ],
+  "UserAccess->Meetings": [
+   [
+    "src/Modules/UserAccess/Infrastructure/Configuration/EventsBus/EventsBusStartup.cs",
+    3,
+    "CompanyName.MyMeetings.Modules.Meetings.IntegrationEvents"
+   ]
+  ]
+ },
+ "files_mapped_nontest_cs": 912,
+ "files_in_named_modules_nontest_cs": 807,
+ "n_csproj": 46
+}

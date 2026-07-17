@@ -1,0 +1,29 @@
+{
+  "repo": "avosalmon/modular-monolith-laravel",
+  "url": "https://github.com/avosalmon/modular-monolith-laravel.git",
+  "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "deptrac",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "deptrac.yaml (root); qossmic/deptrac-shim ^0.24.0 in composer.json require-dev",
+    "boundary_enforcement": "deptrac.yaml layers + ruleset over src/ and app/",
+    "boundary_ci_blocking": ".github/workflows/pull-request.yml step 'Deptrac' runs vendor/bin/deptrac with no continue-on-error; pull_request trigger only (direct pushes to main bypass it, see module-map log)",
+    "codeowners_per_module": "no CODEOWNERS file anywhere in repo",
+    "lint_budgets_per_module": "laravel/pint runs repo-wide (pint.json), no per-module budgets",
+    "schema_separation": "per-module migration dirs src/<M>/Infrastructure/Database/Migrations loaded via loadMigrationsFrom() in each module ServiceProvider; database/migrations holds only framework scaffolding tables",
+    "versioned_contracts": "contract events (src/Order/Contracts/Events/OrderFulfilled.php, src/Shipping/Contracts/Events/ParcelShipped.php) carry no version fields; ProductDto/ProductDtoOld is a PHP-syntax demo, not schema versioning",
+    "compensation_logic": "no saga/outbox/compensation grep hits; OrderController.store wraps cross-module ProductService.decrementStock + PaymentService.charge in a single DB::transaction",
+    "ci_scope": "single CI job runs pint + deptrac + full pest suite on every PR; no path filters or affected-only logic",
+    "observability": "no otel/prometheus/statsd/vendor-APM references outside vendor/; only framework Log facade"
+  }
+}

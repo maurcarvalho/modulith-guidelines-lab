@@ -18,9 +18,17 @@ record any newly installed per-ecosystem tool here on first use.
 | networkx | 3.6.1 | 2026-07-17 (pilot) | graph metrics (SCC, modularity) |
 | matplotlib | (pin at first figure) | | figures (loads scripts/ieee-access.mplstyle) |
 | dependency-cruiser | (pin at first use) | | TS/JS import graphs |
+| Apache Maven | 3.9.16 (tarball from dlcdn.apache.org, temp-dir install) | 2026-07-17 (spring-modulith-with-ddd) | executing Spring Modulith verify()/Documenter tests |
+| OpenJDK | 25.0.1 (Homebrew) | 2026-07-17 (spring-modulith-with-ddd) | JVM for Maven test runs |
+| Spring Modulith | 2.0.5 (repo-pinned via pom.xml BOM) | 2026-07-17 (spring-modulith-with-ddd) | ground-truth verification + framework-resolved module graph |
 | madge | (pin at first use) | | TS/JS fallback |
 | pydeps | (pin at first use) | | Python fallback |
 | packwerk / packs | (pin at first use) | | Ruby boundary graphs (constant-scan fallback: scripts/solidus_graph.py pattern) |
 | deptrac | (pin at first use) | | PHP graphs |
 | jdeps (JDK) / dotnet SDK | (pin at first use) | | JVM graphs / .NET architecture tests |
+| dotnet SDK | NOT AVAILABLE on measurement machine | 2026-07-17 (modular-monolith-with-ddd) | .NET arch tests recorded present-but-not-executed (tooling-failed: no-dotnet-sdk) |
 | go | (pin at first use) | | Go graphs |
+
+**Deviation (booking-modular-monolith, 2026-07-17):** python3 3.9.4 (pyenv) used instead of the python3.13 pin; all three per-repo scripts (graph.py, cci.py, surface_q.py under data/raw/booking-modular-monolith/) are stdlib-only and version-insensitive. dotnet SDK not installed on the measurement host (repo has no architecture tests to run; declared graph parsed from csproj directly).
+
+**Deviation (abp, 2026-07-17):** python3 3.9.4 (pyenv) used instead of the python3.13 pin; scripts/csproj_graph.py, scripts/abp_dependson.py, scripts/cci.py, scripts/abp_using_sites.py are stdlib-only and version-insensitive. dotnet SDK not available (abp has no NetArchTest/ArchUnitNET tests to execute; declared graph parsed from [DependsOn] attributes and csproj ProjectReferences directly). Blobless-clone quirk: `git log --name-only` required `-c core.commitGraph=false --no-renames` to avoid promisor fetch failures.

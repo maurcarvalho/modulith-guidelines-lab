@@ -1,0 +1,307 @@
+{
+ "_meta": {
+  "repo": "fullstackhero/dotnet-starter-kit",
+  "url": "https://github.com/fullstackhero/dotnet-starter-kit.git",
+  "sha": "6f381db433dbf317f5a1bdf993df3ffbc99768af",
+  "clone_date": "2026-07-17"
+ },
+ "modules": [
+  "Auditing",
+  "Billing",
+  "Catalog",
+  "Chat",
+  "Files",
+  "Identity",
+  "Multitenancy",
+  "Notifications",
+  "Tickets",
+  "Webhooks"
+ ],
+ "declared_edges": [
+  [
+   "Auditing",
+   "Identity"
+  ],
+  [
+   "Billing",
+   "Multitenancy"
+  ],
+  [
+   "Catalog",
+   "Files"
+  ],
+  [
+   "Chat",
+   "Files"
+  ],
+  [
+   "Chat",
+   "Identity"
+  ],
+  [
+   "Identity",
+   "Auditing"
+  ],
+  [
+   "Multitenancy",
+   "Billing"
+  ],
+  [
+   "Notifications",
+   "Billing"
+  ],
+  [
+   "Notifications",
+   "Chat"
+  ],
+  [
+   "Notifications",
+   "Multitenancy"
+  ]
+ ],
+ "actual_edges": [
+  [
+   "Auditing",
+   "Identity"
+  ],
+  [
+   "Billing",
+   "Multitenancy"
+  ],
+  [
+   "Catalog",
+   "Files"
+  ],
+  [
+   "Chat",
+   "Files"
+  ],
+  [
+   "Chat",
+   "Identity"
+  ],
+  [
+   "Identity",
+   "Auditing"
+  ],
+  [
+   "Multitenancy",
+   "Billing"
+  ],
+  [
+   "Notifications",
+   "Billing"
+  ],
+  [
+   "Notifications",
+   "Chat"
+  ],
+  [
+   "Notifications",
+   "Multitenancy"
+  ]
+ ],
+ "violations": [],
+ "declared_unused_edges": [],
+ "noncontract_cross_module_sites": [],
+ "cross_module_sites_total": 24,
+ "api_boundary_ratio": 1.0,
+ "sccs": [
+  [
+   "Auditing",
+   "Identity"
+  ],
+  [
+   "Billing",
+   "Multitenancy"
+  ]
+ ],
+ "fan_in": {
+  "Auditing": 1,
+  "Billing": 2,
+  "Catalog": 0,
+  "Chat": 1,
+  "Files": 2,
+  "Identity": 2,
+  "Multitenancy": 2,
+  "Notifications": 0,
+  "Tickets": 0,
+  "Webhooks": 0
+ },
+ "fan_out": {
+  "Auditing": 1,
+  "Billing": 1,
+  "Catalog": 1,
+  "Chat": 2,
+  "Files": 0,
+  "Identity": 1,
+  "Multitenancy": 1,
+  "Notifications": 3,
+  "Tickets": 0,
+  "Webhooks": 0
+ },
+ "median_fan_in": 1.0,
+ "median_fan_out": 1.0,
+ "instability_mean": 0.5208,
+ "dependency_attraction": 0.2,
+ "god_modules": [],
+ "newman_q": 0.8231,
+ "public_types_per_module": {
+  "Billing": 128,
+  "Notifications": 28,
+  "Webhooks": 42,
+  "Auditing": 88,
+  "Files": 65,
+  "Multitenancy": 91,
+  "Catalog": 126,
+  "Chat": 136,
+  "Identity": 294,
+  "Tickets": 67
+ },
+ "complexity_concentration": 2.7606,
+ "framework_refs_by_module_pkg": {
+  "Auditing->Core": 5,
+  "Auditing->Persistence": 5,
+  "Auditing->Shared": 18,
+  "Auditing->Web": 3,
+  "Billing->Core": 27,
+  "Billing->Eventing": 5,
+  "Billing->Persistence": 2,
+  "Billing->Quota": 1,
+  "Billing->Shared": 58,
+  "Billing->Web": 10,
+  "Catalog->Core": 31,
+  "Catalog->Persistence": 9,
+  "Catalog->Shared": 44,
+  "Catalog->Web": 7,
+  "Chat->Core": 58,
+  "Chat->Eventing": 2,
+  "Chat->Persistence": 3,
+  "Chat->Shared": 27,
+  "Chat->Web": 17,
+  "Files->Core": 19,
+  "Files->Eventing": 2,
+  "Files->Persistence": 3,
+  "Files->Quota": 3,
+  "Files->Shared": 16,
+  "Files->Storage": 9,
+  "Files->Web": 2,
+  "Identity->Caching": 3,
+  "Identity->Core": 74,
+  "Identity->Eventing": 10,
+  "Identity->Jobs": 2,
+  "Identity->Mailing": 6,
+  "Identity->Persistence": 4,
+  "Identity->Quota": 2,
+  "Identity->Shared": 101,
+  "Identity->Storage": 7,
+  "Identity->Web": 9,
+  "Multitenancy->Caching": 1,
+  "Multitenancy->Core": 7,
+  "Multitenancy->Eventing": 10,
+  "Multitenancy->Jobs": 1,
+  "Multitenancy->Persistence": 5,
+  "Multitenancy->Shared": 57,
+  "Multitenancy->Storage": 2,
+  "Multitenancy->Web": 4,
+  "Notifications->Core": 9,
+  "Notifications->Eventing": 6,
+  "Notifications->Mailing": 6,
+  "Notifications->Persistence": 3,
+  "Notifications->Shared": 10,
+  "Notifications->Web": 3,
+  "Tickets->Core": 20,
+  "Tickets->Persistence": 6,
+  "Tickets->Shared": 21,
+  "Tickets->Web": 9,
+  "Webhooks->Core": 3,
+  "Webhooks->Eventing": 2,
+  "Webhooks->Persistence": 3,
+  "Webhooks->Shared": 15,
+  "Webhooks->Web": 3
+ },
+ "declared_project_edges_count": 76,
+ "isi_sample": [
+  {
+   "file": "src/Modules/Chat/Modules.Chat/ChatModule.cs",
+   "line": 69,
+   "src": "Chat",
+   "dst": "Files",
+   "contracts": true,
+   "text": "builder.Services.AddScoped<FSH.Modules.Files.Contracts.IFileAccessPolicy, Authorization.ChatChannelFileAccessPolicy>();"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Services/MentionResolver.cs",
+   "line": 1,
+   "src": "Chat",
+   "dst": "Identity",
+   "contracts": true,
+   "text": "using FSH.Modules.Identity.Contracts.Services;"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/TenantExpiredEmailHandler.cs",
+   "line": 3,
+   "src": "Notifications",
+   "dst": "Multitenancy",
+   "contracts": true,
+   "text": "using FSH.Modules.Multitenancy.Contracts.Events;"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/InvoiceIssuedEmailHandler.cs",
+   "line": 5,
+   "src": "Notifications",
+   "dst": "Billing",
+   "contracts": true,
+   "text": "using FSH.Modules.Billing.Contracts.Events;"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/ChatModule.cs",
+   "line": 69,
+   "src": "Chat",
+   "dst": "Files",
+   "contracts": true,
+   "text": "builder.Services.AddScoped<FSH.Modules.Files.Contracts.IFileAccessPolicy, Authorization.ChatChannelFileAccessPolicy>();"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/IntegrationEventHandlers/TenantRenewedIntegrationEventHandler.cs",
+   "line": 4,
+   "src": "Billing",
+   "dst": "Multitenancy",
+   "contracts": true,
+   "text": "using FSH.Modules.Multitenancy.Contracts.Events;"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/TenantExpiredEmailHandler.cs",
+   "line": 3,
+   "src": "Notifications",
+   "dst": "Multitenancy",
+   "contracts": true,
+   "text": "using FSH.Modules.Multitenancy.Contracts.Events;"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/IntegrationEventHandlers/TenantRenewedIntegrationEventHandler.cs",
+   "line": 4,
+   "src": "Billing",
+   "dst": "Multitenancy",
+   "contracts": true,
+   "text": "using FSH.Modules.Multitenancy.Contracts.Events;"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/DeleteMessage/DeleteMessageCommandHandler.cs",
+   "line": 8,
+   "src": "Chat",
+   "dst": "Identity",
+   "contracts": true,
+   "text": "using FSH.Modules.Identity.Contracts.Services;"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/TenantExpiredEmailHandler.cs",
+   "line": 3,
+   "src": "Notifications",
+   "dst": "Multitenancy",
+   "contracts": true,
+   "text": "using FSH.Modules.Multitenancy.Contracts.Events;"
+  }
+ ],
+ "cs_files_scanned": 1032
+}

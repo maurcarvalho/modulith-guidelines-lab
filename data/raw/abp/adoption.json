@@ -1,0 +1,29 @@
+{
+  "repo": "abpframework/abp",
+  "url": "https://github.com/abpframework/abp.git",
+  "sha": "b86ef96606a00ef533ecbf9d3680ca1be4f736b6",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "modules/*/src/*/*.csproj <ProjectReference> elements (294 csproj under modules/); plus ABP [DependsOn] module attributes (declared module graph, e.g. modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo/Abp/Identity/AbpIdentityApplicationContractsModule.cs)",
+    "boundary_enforcement": "MSBuild: a reference absent from the csproj cannot compile; ABP runtime additionally requires [DependsOn] for module service wiring (framework/src/Volo.Abp.Core/Volo/Abp/Modularity). No dedicated architecture-test tool: grep for NetArchTest/ArchUnitNET across modules/, framework/, test/ found nothing",
+    "boundary_ci_blocking": ".github/workflows/build-and-test.yml: 'Build All' (build/build-all.ps1) + 'Test All' (build/test-all.ps1) run on pull_request to dev/rel-*; compile failure fails the pipeline",
+    "codeowners_per_module": "no CODEOWNERS file at .github/CODEOWNERS or repo root",
+    "lint_budgets_per_module": "no per-module lint or violation budget config found (.github/workflows, common.props)",
+    "schema_separation": "per-module EntityFrameworkCore/MongoDB projects with module DbContexts and per-module table prefixes, e.g. modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/AbpIdentityDbProperties.cs (DbTablePrefix), modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/",
+    "versioned_contracts": "inter-module ETOs exist (25 *Eto classes in modules/*/src, e.g. modules/identity/src/Volo.Abp.Identity.Domain.Shared/Volo/Abp/Identity/IdentityRoleEto.cs) but carry IHasEntityVersion (optimistic entity version), not contract schema versions; no schema registry",
+    "compensation_logic": "outbox/inbox implementation in framework/src/Volo.Abp.EventBus/Volo/Abp/EventBus/Distributed/ (OutboxSender.cs, InboxProcessor.cs, AbpEventBusBoxesOptions.cs); framework-level capability consumed by modules via the distributed event bus",
+    "ci_scope": ".github/workflows/build-and-test.yml paths filters (framework/**, modules/**, templates/** source globs); language/area path filters, not module-graph-scoped",
+    "observability": "no OpenTelemetry/prometheus-net/App.Metrics/statsd package in Directory.Packages.props; opentelemetry matches only CLI microservice-template scaffolding under framework/src/Volo.Abp.Cli.Core"
+  }
+}

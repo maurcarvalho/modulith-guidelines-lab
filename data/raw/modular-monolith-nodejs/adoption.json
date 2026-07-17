@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/mgce/modular-monolith-nodejs.git",
+  "sha": "83adcbcf87f66668b4509c743a8907a7d35a0743",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": false,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "rush.json (10 workspace projects) + per-package package.json @travelhoop/* dependencies (e.g. src/modules/booking/package.json)",
+    "boundary_enforcement": "Rush/pnpm workspace linking: a package can only resolve @travelhoop/* packages declared in its own package.json (structural, install/build-time); no dedicated boundary checker (no dependency-cruiser/eslint-boundaries config in repo)",
+    "boundary_ci_blocking": "no CI configuration exists anywhere in the repo (no .github/workflows, no travis/circle/gitlab files); enforcement is local-build only",
+    "codeowners_per_module": "no CODEOWNERS file",
+    "lint_budgets_per_module": "per-package .eslintrc.js + lint scripts exist but no violation budgets",
+    "schema_separation": "single PostgreSQL database; modules own their MikroORM entity-schema dirs (src/modules/*/src/**/mikro-orm/entity-schemas) but migrations are centralized in src/app/travelhoop/src/migrations and db-config.ts glob-loads all modules' entities into one ORM instance",
+    "versioned_contracts": "integration events are unversioned classes duplicated per module (docs/adr/0005-use-local-contract-for-integration-events.md); no version fields or registry",
+    "compensation_logic": "no saga/outbox/compensation pattern found (grep outbox|saga|compensat over src)",
+    "ci_scope": "no CI; builds run whole-repo via rush build locally",
+    "observability": "winston logging only (src/shared/infrastructure/src/logger); no otel/prometheus/statsd clients",
+    "observability_module_attributed": null
+  }
+}

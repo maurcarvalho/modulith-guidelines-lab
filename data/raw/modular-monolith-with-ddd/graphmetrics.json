@@ -1,0 +1,106 @@
+{
+ "edges_actual_unweighted": [
+  [
+   "Administration",
+   "Meetings"
+  ],
+  [
+   "Administration",
+   "Registrations"
+  ],
+  [
+   "Meetings",
+   "Administration"
+  ],
+  [
+   "Meetings",
+   "Payments"
+  ],
+  [
+   "Meetings",
+   "Registrations"
+  ],
+  [
+   "Payments",
+   "Administration"
+  ],
+  [
+   "Payments",
+   "Meetings"
+  ],
+  [
+   "Payments",
+   "Registrations"
+  ],
+  [
+   "Registrations",
+   "UserAccess"
+  ],
+  [
+   "UserAccess",
+   "Meetings"
+  ]
+ ],
+ "violations": [],
+ "declared_unused_edges": [
+  [
+   "Administration",
+   "UserAccess"
+  ],
+  [
+   "Meetings",
+   "UserAccess"
+  ],
+  [
+   "Payments",
+   "UserAccess"
+  ]
+ ],
+ "fan_in": {
+  "Administration": 2,
+  "Meetings": 3,
+  "Payments": 1,
+  "Registrations": 3,
+  "UserAccess": 1
+ },
+ "fan_out": {
+  "Administration": 2,
+  "Meetings": 3,
+  "Payments": 3,
+  "Registrations": 1,
+  "UserAccess": 1
+ },
+ "median_fan_in": 2,
+ "median_fan_out": 2,
+ "instability": {
+  "Administration": 0.5,
+  "Meetings": 0.5,
+  "Payments": 0.75,
+  "Registrations": 0.25,
+  "UserAccess": 0.5
+ },
+ "instability_mean": 0.5,
+ "sccs_gt1": [
+  [
+   "UserAccess",
+   "Registrations",
+   "Payments",
+   "Meetings",
+   "Administration"
+  ]
+ ],
+ "cycles": 1,
+ "largest_cycle_size": 5,
+ "dependency_attraction": 0.6,
+ "newman_q": 0.6969,
+ "newman_q_nodes": 807,
+ "newman_q_edges": 1963,
+ "public_surface_per_module": {
+  "Administration": 9,
+  "Meetings": 11,
+  "Payments": 10,
+  "Registrations": 12,
+  "UserAccess": 10
+ },
+ "complexity_concentration": 1.1538
+}

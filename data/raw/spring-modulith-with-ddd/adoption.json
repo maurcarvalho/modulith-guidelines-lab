@@ -1,0 +1,29 @@
+{
+  "repo": "xsreality/spring-modulith-with-ddd",
+  "url": "https://github.com/xsreality/spring-modulith-with-ddd.git",
+  "sha": "bbbabe06d3af9ddd78c5699ca7b4dab36792ee8c",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "spring-modulith",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": false,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "src/main/java/example/useraccount/package-info.java (@ApplicationModule), src/main/java/example/LibraryApplication.java (@Modulithic sharedModules), src/main/java/example/useraccount/web/package-info.java (@NamedInterface); pom.xml spring-modulith-starter-core 2.0.5",
+    "boundary_enforcement": "src/test/java/example/SpringModulithTests.java (ApplicationModules.verify()); jMolecules ArchUnit rules in src/test/java/example/catalog/CatalogJMoleculesTests.java and src/test/java/example/borrow/BorrowJMoleculesTests.java; verify() EXECUTED during this measurement and PASSED (surefire: 1 test, 0 failures)",
+    "boundary_ci_blocking": "no CI workflows exist: .github/ contains only dependabot.yml; the verification test blocks nothing because no pipeline runs it",
+    "codeowners_per_module": "no CODEOWNERS file anywhere in the repo",
+    "lint_budgets_per_module": "no lint/budget configuration present",
+    "schema_separation": "single H2 datasource in src/main/resources/application.yaml; no per-module schemas or migration tool; per-module SQL files exist only as test fixtures (src/test/resources/borrow.sql, catalog_books.sql)",
+    "versioned_contracts": "the single inter-module event src/main/java/example/catalog/BookAddedToCatalog.java carries no version field; no schema registry",
+    "compensation_logic": "outbox pattern via Spring Modulith event publication registry: pom.xml spring-modulith-starter-jpa; three @ApplicationModuleListener sites in src/main/java/example/borrow/application/CirculationDesk.java consume events transactionally/asynchronously (eventual consistency across borrow<-catalog)",
+    "ci_scope": "no CI configured (.github/ has only dependabot.yml); the only build entry point is repo-wide `mvn test`, so any build is whole-repo",
+    "observability": "pom.xml contains no actuator/micrometer/otel/prometheus dependency; spring-modulith-observability not used"
+  }
+}

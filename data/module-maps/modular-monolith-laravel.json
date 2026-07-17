@@ -1,0 +1,35 @@
+{
+  "repo": "avosalmon/modular-monolith-laravel",
+  "url": "https://github.com/avosalmon/modular-monolith-laravel.git",
+  "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+  "clone_date": "2026-07-17",
+  "modules": {
+    "Inventory": ["src/Inventory/**"],
+    "Order": ["src/Order/**"],
+    "Payment": ["src/Payment/**"],
+    "Shipping": ["src/Shipping/**"],
+    "Common": ["app/**"]
+  },
+  "residual": "Common",
+  "exclude": [
+    "vendor/**",
+    "node_modules/**",
+    "storage/**",
+    "public/**",
+    "bootstrap/**",
+    "config/**",
+    "database/**",
+    "resources/**",
+    "routes/**",
+    "tests/**",
+    "docker/**",
+    ".github/**",
+    "composer.lock",
+    "src/*/Tests/**"
+  ],
+  "notes": {
+    "psr4": {"Laracon\\": "src/", "App\\": "app/"},
+    "tests_policy": "top-level tests/ and src/<M>/Tests/ excluded from loc_application and graph; src/<M>/Tests/ files count as module files for CCI (test co-change is co-change)",
+    "cci_extra_mapping": "src/<M>/Tests/** -> <M> for CCI only"
+  }
+}

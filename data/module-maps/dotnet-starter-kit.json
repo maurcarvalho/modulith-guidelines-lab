@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "repo": "fullstackhero/dotnet-starter-kit",
+    "url": "https://github.com/fullstackhero/dotnet-starter-kit.git",
+    "sha": "6f381db433dbf317f5a1bdf993df3ffbc99768af",
+    "clone_date": "2026-07-17",
+    "method": "explicit-config",
+    "note": "modules = module folders under src/Modules/<Name>, each grouping two csproj projects (Modules.<Name> + Modules.<Name>.Contracts); the csproj ProjectReference set is the declared graph"
+  },
+  "modules": {
+    "Auditing": ["src/Modules/Auditing/**"],
+    "Billing": ["src/Modules/Billing/**"],
+    "Catalog": ["src/Modules/Catalog/**"],
+    "Chat": ["src/Modules/Chat/**"],
+    "Files": ["src/Modules/Files/**"],
+    "Identity": ["src/Modules/Identity/**"],
+    "Multitenancy": ["src/Modules/Multitenancy/**"],
+    "Notifications": ["src/Modules/Notifications/**"],
+    "Tickets": ["src/Modules/Tickets/**"],
+    "Webhooks": ["src/Modules/Webhooks/**"]
+  },
+  "exclude": [
+    "**/bin/**",
+    "**/obj/**",
+    "**/Migrations/**",
+    "src/Tests/**",
+    "src/Host/**",
+    "src/BuildingBlocks/**",
+    "src/Tools/**",
+    "clients/**",
+    "templates/**",
+    "docs/**",
+    "deploy/**",
+    "superpowers/**",
+    "**/node_modules/**"
+  ],
+  "residual": null
+}

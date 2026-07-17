@@ -1,0 +1,83 @@
+{
+  "repo": "xsreality/spring-modulith-with-ddd",
+  "url": "https://github.com/xsreality/spring-modulith-with-ddd.git",
+  "sha": "bbbabe06d3af9ddd78c5699ca7b4dab36792ee8c",
+  "clone_date": "2026-07-17",
+  "files_mapped": 28,
+  "files_named": 26,
+  "modules": [
+    "app-root",
+    "borrow",
+    "catalog",
+    "useraccount"
+  ],
+  "named_modules": [
+    "borrow",
+    "catalog",
+    "useraccount"
+  ],
+  "module_edges": [
+    {
+      "from": "app-root",
+      "to": "useraccount",
+      "import_sites": 1
+    },
+    {
+      "from": "borrow",
+      "to": "catalog",
+      "import_sites": 1
+    },
+    {
+      "from": "borrow",
+      "to": "useraccount",
+      "import_sites": 2
+    }
+  ],
+  "fan_in": {
+    "app-root": 0,
+    "borrow": 0,
+    "catalog": 1,
+    "useraccount": 2
+  },
+  "fan_out": {
+    "app-root": 1,
+    "borrow": 2,
+    "catalog": 0,
+    "useraccount": 0
+  },
+  "fan_in_median_named": 1,
+  "fan_out_median_named": 0,
+  "instability": {
+    "app-root": 1.0,
+    "borrow": 1.0,
+    "catalog": 0.0,
+    "useraccount": 0.0
+  },
+  "instability_mean_named": 0.3333,
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "newman_q": 0.45,
+  "file_graph_edges_undirected": 30,
+  "cross_module_import_sites": [
+    {
+      "file": "src/main/java/example/LibraryWebSecurityConfiguration.java",
+      "target": "src/main/java/example/useraccount/KeycloakJwtAuthenticationConverter.java",
+      "import": "example.useraccount.KeycloakJwtAuthenticationConverter"
+    },
+    {
+      "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+      "target": "src/main/java/example/catalog/BookAddedToCatalog.java",
+      "import": "example.catalog.BookAddedToCatalog"
+    },
+    {
+      "file": "src/main/java/example/borrow/infrastructure/CirculationDeskController.java",
+      "target": "src/main/java/example/useraccount/UserAccount.java",
+      "import": "example.useraccount.UserAccount"
+    },
+    {
+      "file": "src/main/java/example/borrow/infrastructure/CirculationDeskController.java",
+      "target": "src/main/java/example/useraccount/web/Authenticated.java",
+      "import": "example.useraccount.web.Authenticated"
+    }
+  ]
+}

@@ -1,0 +1,624 @@
+{
+  "chapter": 4,
+  "files_mapped": 133,
+  "module_map_coverage": 0.9774,
+  "modules": [
+    "Common",
+    "Contracts",
+    "Host",
+    "Offers",
+    "Passes",
+    "Reports"
+  ],
+  "declared_edges": [
+    "Contracts->Common",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts",
+    "Reports->Common"
+  ],
+  "declared_evidence": {
+    "Host->Offers": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj"
+    ],
+    "Host->Passes": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj"
+    ],
+    "Host->Reports": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj"
+    ],
+    "Reports->Common": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure"
+    ],
+    "Passes->Common": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/Fitnet.Passes.IntegrationEvents.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure"
+    ],
+    "Passes->Contracts": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.contracts.integrationevents"
+    ],
+    "Offers->Passes": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj -> Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/Fitnet.Passes.IntegrationEvents.csproj"
+    ],
+    "Offers->Common": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core"
+    ],
+    "Contracts->Common": [
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Application/Fitnet.Contracts.Application.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Fitnet.Contracts.Core.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.IntegrationEvents/Fitnet.Contracts.IntegrationEvents.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure",
+      "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts/Fitnet.Contracts.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api"
+    ]
+  },
+  "actual_edges": [
+    "Contracts->Common",
+    "Host->Common",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts",
+    "Reports->Common"
+  ],
+  "violations": [
+    "Host->Common"
+  ],
+  "declared_unused_edges": [],
+  "events_only_breaches": [],
+  "cycles": [],
+  "fan_in": {
+    "Contracts": 1,
+    "Offers": 1,
+    "Passes": 2,
+    "Reports": 1,
+    "Common": 5,
+    "Host": 0
+  },
+  "fan_out": {
+    "Contracts": 1,
+    "Offers": 2,
+    "Passes": 2,
+    "Reports": 1,
+    "Common": 0,
+    "Host": 4
+  },
+  "instability_mean": 0.5278,
+  "dependency_attraction": 0.8333,
+  "newman_q": 0.4073,
+  "newman_q_domain_only": 0.4866,
+  "file_graph": {
+    "nodes": 133,
+    "edges": 178
+  },
+  "file_edge_mass": {
+    "intra": {
+      "Contracts": 96,
+      "Offers": 9,
+      "Passes": 20,
+      "Reports": 15,
+      "Common": 7,
+      "Host": 0
+    },
+    "inter": 31
+  },
+  "public_surface": {
+    "Contracts": 24,
+    "Offers": 4,
+    "Passes": 7,
+    "Reports": 3,
+    "Common": 17
+  },
+  "complexity_concentration": 2.1818,
+  "api_boundary_ratio": 1.0,
+  "cross_module_sites": [
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs",
+      "line": 6,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/PassRegisteredEvent.cs",
+      "line": 5,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/ContractSignedEventConsumer.cs",
+      "line": 10,
+      "src": "Passes",
+      "dst": "Contracts",
+      "type": "ContractSignedEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.IntegrationEvents/ContractSignedEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/PassExpiredEventConsumer.cs",
+      "line": 11,
+      "src": "Offers",
+      "dst": "Passes",
+      "type": "PassExpiredEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/OfferPrepareEvent.cs",
+      "line": 5,
+      "src": "Offers",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Annex.cs",
+      "line": 6,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "Entity",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/Entity.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "line": 10,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "Entity",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/Entity.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "line": 49,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleValidator",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessRuleValidator.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/BindingContract.cs",
+      "line": 10,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "Entity",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/Entity.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/BindingContract.cs",
+      "line": 47,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleValidator",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessRuleValidator.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Api/Common/Errors/ProblemResults.cs",
+      "line": 14,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/ContractPreparedEvent.cs",
+      "line": 9,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IDomainEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/IDomainEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/TerminateBindingContract/BindingContractTerminatedEvent.cs",
+      "line": 8,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IDomainEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/IDomainEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BindingContractStartedEvent.cs",
+      "line": 9,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IDomainEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/IDomainEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/AnnexAttachedToBindingContractEvent.cs",
+      "line": 10,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IDomainEvent",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/IDomainEvent.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyBeAttachedToActiveBindingContractRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyBeAttachedToActiveBindingContractRule.cs",
+      "line": 23,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyStartDuringBindingContractPeriodRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyStartDuringBindingContractPeriodRule.cs",
+      "line": 20,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractMustNotBeAlreadySignedRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractMustNotBeAlreadySignedRule.cs",
+      "line": 8,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparationRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparationRule.cs",
+      "line": 24,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/TerminateBindingContract/BusinessRules/TerminationIsPossibleOnlyAfterThreeMonthsHavePassedRule.cs",
+      "line": 6,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/TerminateBindingContract/BusinessRules/TerminationIsPossibleOnlyAfterThreeMonthsHavePassedRule.cs",
+      "line": 26,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "line": 13,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "line": 13,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "line": 15,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleError",
+      "target_file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Common/Fitnet.Common.Core/BussinessRules/BusinessErrors.cs"
+    }
+  ],
+  "using_sites": [
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Offers",
+      "using": "EvolutionaryArchitecture.Fitnet.Offers.Api"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Passes",
+      "using": "EvolutionaryArchitecture.Fitnet.Passes.Api"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Infrastructure.Clock"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Reports",
+      "using": "EvolutionaryArchitecture.Fitnet.Reports"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.ErrorHandling"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/ReportsApiPaths.cs",
+      "src": "Reports",
+      "dst": "Common",
+      "using": "Common.Api"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Reports/Fitnet.Reports/ReportsModule.cs",
+      "src": "Reports",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesApiPaths.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Api"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesModule.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Mediator"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesModule.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/PassRegisteredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/ContractSignedEventConsumer.cs",
+      "src": "Passes",
+      "dst": "Contracts",
+      "using": "Contracts.IntegrationEvents"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/OffersModule.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Mediator"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/OffersModule.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/PassExpiredEventConsumer.cs",
+      "src": "Offers",
+      "dst": "Passes",
+      "using": "Passes.IntegrationEvents"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/OfferPrepareEvent.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts/Program.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Infrastructure.Clock"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts/Program.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.ErrorHandling"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Annex.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/BindingContract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/BindingContract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Api/ContractsApiPaths.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Fitnet.Common.Api"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Api/PrepareContract/PrepareContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.Validations"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Api/SignContract/SignContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.Validations"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Api/Common/Errors/ProblemResults.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Fitnet.Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/ContractPreparedEvent.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/TerminateBindingContract/BindingContractTerminatedEvent.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BindingContractStartedEvent.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/AnnexAttachedToBindingContractEvent.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyBeAttachedToActiveBindingContractRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/AttachAnnexToBindingContract/BusinessRules/AnnexCanOnlyStartDuringBindingContractPeriodRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractMustNotBeAlreadySignedRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparationRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/TerminateBindingContract/BusinessRules/TerminationIsPossibleOnlyAfterThreeMonthsHavePassedRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    },
+    {
+      "file": "Chapter-4-applying-tactical-domain-driven-design/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BussinessRules"
+    }
+  ],
+  "domain_pair_sites": 2,
+  "surface_hits": 2,
+  "ambiguous_dropped": 0,
+  "string_reference_channels": {
+    "di_registrations": 7,
+    "event_publish_sites": 4,
+    "event_handler_impls": 2,
+    "cross_schema_sql": 3,
+    "internals_visible_to": 9
+  }
+}

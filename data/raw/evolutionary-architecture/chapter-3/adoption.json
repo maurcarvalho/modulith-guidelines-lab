@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example.git",
+  "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "ProjectReference graph inside each deployable + internal NuGet PackageReference across deployables (EvolutionaryArchitecture.Fitnet.Common.*, EvolutionaryArchitecture.Fitnet.Contracts.IntegrationEvents)",
+    "boundary_enforcement": "compiler + package boundary (Contracts consumable only through the published IntegrationEvents package)",
+    "boundary_ci_blocking": ".github/workflows/chapter-3-workflow.yml + chapter-3-contracts-workflow.yml build/test jobs fail the pipeline",
+    "codeowners_per_module": "no CODEOWNERS file in repo",
+    "lint_budgets_per_module": "no per-module lint budget config found",
+    "schema_separation": "per-module schemas retained; Contracts service owns its own database",
+    "versioned_contracts": "Fitnet.Contracts.IntegrationEvents.csproj carries <Version>1.0.8</Version>; published by .github/workflows/chapter-3-contracts-package-workflow.yml (dotnet pack + nuget push)",
+    "compensation_logic": "MassTransit EF outbox: Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/Common/EventBus/Outbox/OutboxExtensions.cs + AddOutbox migration in Fitnet.Passes.DataAccess",
+    "ci_scope": "per-chapter and per-deployable path-filtered workflows (chapter-3-workflow, chapter-3-contracts-workflow, chapter-3-package-workflow, chapter-3-contracts-package-workflow)",
+    "observability": "no OpenTelemetry/Prometheus/StatsD packages",
+    "scope": "out-of-monolith-scope: distributed stage (monolith + extracted Contracts service)"
+  }
+}

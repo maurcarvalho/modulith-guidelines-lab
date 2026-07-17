@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "repo": "fullstackhero/dotnet-starter-kit",
+    "url": "https://github.com/fullstackhero/dotnet-starter-kit.git",
+    "sha": "6f381db433dbf317f5a1bdf993df3ffbc99768af",
+    "clone_date": "2026-07-17"
+  },
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "src/Modules/*/Modules.*/*.csproj ProjectReference sets (implementation projects reference only other modules' .Contracts projects); compiler-enforced",
+    "boundary_enforcement": "src/Tests/Architecture.Tests/ (ModuleArchitectureTests.cs, ContractsPurityTests.cs, CircularReferenceTests.cs, LayerDependencyTests.cs, BuildingBlocksIndependenceTests.cs, TenantIsolationTests.cs, 16 test classes) on top of structural csproj enforcement",
+    "boundary_ci_blocking": ".github/workflows/backend.yml 'Run unit tests with coverage' loop includes Architecture.Tests; dotnet build -warnaserror; job gates required status check",
+    "codeowners_per_module": "no CODEOWNERS file in repo or .github/",
+    "lint_budgets_per_module": "src/Directory.Build.props sets repo-wide TreatWarningsAsErrors + SonarAnalyzer; global, not per-module budgets",
+    "schema_separation": "one DbContext per module (src/Modules/*/…/…DbContext.cs, 10 found) + per-module PostgreSQL schemas via HasDefaultSchema(\"billing\"|\"catalog\"|\"chat\"|\"files\"|\"notifications\"|\"tickets\"|\"webhooks\"…) + per-module migration folders under src/Host/FSH.Starter.Migrations.PostgreSQL/<Module>/",
+    "versioned_contracts": "src/BuildingBlocks/Eventing.Abstractions/IIntegrationEvent.cs has Id/OccurredOnUtc/TenantId/CorrelationId/Source but NO version field; no schema registry found",
+    "compensation_logic": "transactional outbox + inbox: src/BuildingBlocks/Eventing/Outbox/EfCoreOutboxStore.cs, OutboxDispatcherHostedService.cs, Inbox/EfCoreInboxStore.cs; dead-letter recovery (commit d2d741f0)",
+    "ci_scope": ".github/workflows/backend.yml + frontend.yml use dorny/paths-filter (backend: src/**); area-level path filters, not module-graph-driven",
+    "observability": "OpenTelemetry: src/BuildingBlocks/Web/Observability/OpenTelemetry/Extensions.cs; OpenTelemetry packages in Web.csproj",
+    "observability_module_attributed": "module-named meters/sources: AuditingTelemetry MeterName 'FSH.Modules.Auditing' (metrics fsh.audit.*), EventingTelemetry 'FSH.Eventing', CachingTelemetry; wired via metrics.AddMeter in OpenTelemetry/Extensions.cs"
+  }
+}

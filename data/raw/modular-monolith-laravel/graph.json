@@ -1,0 +1,163 @@
+{
+  "repo": "avosalmon/modular-monolith-laravel",
+  "url": "https://github.com/avosalmon/modular-monolith-laravel.git",
+  "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+  "clone_date": "2026-07-17",
+  "files_mapped": 86,
+  "module_map_coverage": 0.7907,
+  "file_counts": {
+    "Inventory": 17,
+    "Order": 36,
+    "Payment": 7,
+    "Shipping": 8,
+    "Common": 18
+  },
+  "reference_sites_total": 136,
+  "cross_module_sites": 12,
+  "cross_module_sites_named_pairs": 8,
+  "edges_actual": 6,
+  "edges_actual_list": [
+    [
+      "Inventory",
+      "Common"
+    ],
+    [
+      "Order",
+      "Common"
+    ],
+    [
+      "Order",
+      "Inventory"
+    ],
+    [
+      "Order",
+      "Payment"
+    ],
+    [
+      "Order",
+      "Shipping"
+    ],
+    [
+      "Shipping",
+      "Order"
+    ]
+  ],
+  "edges_declared": 16,
+  "declared_unused_edges": 10,
+  "declared_unused_list": [
+    [
+      "Inventory",
+      "Order"
+    ],
+    [
+      "Inventory",
+      "Payment"
+    ],
+    [
+      "Inventory",
+      "Shipping"
+    ],
+    [
+      "Payment",
+      "Inventory"
+    ],
+    [
+      "Payment",
+      "Order"
+    ],
+    [
+      "Payment",
+      "Shipping"
+    ],
+    [
+      "Shipping",
+      "Inventory"
+    ],
+    [
+      "Shipping",
+      "Payment"
+    ],
+    [
+      "Payment",
+      "Common"
+    ],
+    [
+      "Shipping",
+      "Common"
+    ]
+  ],
+  "violations": 1,
+  "violation_edges": [
+    [
+      "Order",
+      "Inventory"
+    ]
+  ],
+  "violation_sites": [
+    {
+      "file": "src/Order/Domain/Models/CartItem.php",
+      "line": 10,
+      "target": "Laracon\\Inventory\\Domain\\Models\\Product"
+    }
+  ],
+  "violation_rate": 0.1667,
+  "guarded_violations": 0,
+  "cycles": 1,
+  "largest_cycle_size": 2,
+  "cycle_members": [
+    [
+      "Order",
+      "Shipping"
+    ]
+  ],
+  "fan_in": {
+    "Inventory": 1,
+    "Order": 1,
+    "Payment": 1,
+    "Shipping": 1,
+    "Common": 2
+  },
+  "fan_out": {
+    "Inventory": 1,
+    "Order": 4,
+    "Payment": 0,
+    "Shipping": 1,
+    "Common": 0
+  },
+  "median_fan_in": 1,
+  "median_fan_out": 1,
+  "instability": {
+    "Inventory": 0.5,
+    "Order": 0.8,
+    "Payment": 0.0,
+    "Shipping": 0.5,
+    "Common": 0.0
+  },
+  "instability_mean": 0.36,
+  "newman_q": 0.5142,
+  "file_graph_edges": 61,
+  "dependency_attraction": 0.4,
+  "contracts_surface_files": {
+    "Inventory": 6,
+    "Order": 1,
+    "Payment": 2,
+    "Shipping": 1
+  },
+  "complexity_concentration": 2.4,
+  "api_boundary_ratio": 0.875,
+  "string_reference_channels": {
+    "config_provider_registrations": 4,
+    "di_container_bindings": 4,
+    "event_listener_wiring_cross_module": 2,
+    "string_class_literals": 5,
+    "facade_aliases_module_classes": 0
+  },
+  "cross_sites_by_pair": {
+    "Inventory->Common": 1,
+    "Order->Common": 3,
+    "Order->Inventory": 3,
+    "Order->Payment": 1,
+    "Order->Shipping": 2,
+    "Shipping->Order": 2
+  }
+}

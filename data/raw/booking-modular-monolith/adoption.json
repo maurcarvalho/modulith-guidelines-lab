@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/meysamhadeli/booking-modular-monolith.git",
+  "sha": "37104461815d230a1311f734664603ded7a94305",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "whole-repo",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "src/Modules/*/src/*.csproj ProjectReference elements: each domain module references only src/BuildingBlocks/BuildingBlocks.csproj; zero module-to-module ProjectReference; compiler rejects undeclared references",
+    "boundary_enforcement": "MSBuild/Roslyn: cross-project references require a declared ProjectReference; 12 InternalsVisibleTo occurrences are all module->own-test (src/Modules/*/src/AssemblyInfo.cs), cross-module 0. No dedicated architecture-test project (no NetArchTest/ArchUnitNET anywhere in src)",
+    "boundary_ci_blocking": ".github/workflows/ci.yml: four sequential build-test jobs, one per module (project-path src/Modules/<M>/src/, tests-path src/Modules/<M>/tests/) via .github/actions/build-test; a compile failure from an undeclared reference fails the pipeline",
+    "codeowners_per_module": "no CODEOWNERS file anywhere in the repo",
+    "lint_budgets_per_module": "Directory.Build.props applies StyleCop/Roslynator/Meziantou analyzers repo-wide (EnforceCodeStyleInBuild=true, CodeAnalysisTreatWarningsAsErrors=false); no per-module budgets",
+    "schema_separation": "per-module stores: Flight FlightDbContext + src/Modules/Flight/src/Data/Migrations (Postgres) + Mongo read db; Identity IdentityContext + Duende stores; Passenger PassengerDbContext + Data/Migrations + Mongo read db; Booking EventStoreDB write model + BookingReadDbContext (Mongo)",
+    "versioned_contracts": "integration events in src/BuildingBlocks/Contracts/EventBus.Messages/*.cs are plain records (e.g. UserCreated(Guid,string,string)) with no version field or registry; V1 appears only in handler/endpoint namespaces (REST versioning via Asp.Versioning HasApiVersion(1.0) is client-facing, does not count); gRPC protos (package flight/passenger) unversioned",
+    "compensation_logic": "outbox present: src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs (persist-then-publish via IPublishEndpoint), wired in Api SharedInfrastructureExtensions AddPersistMessageProcessor(); no saga found in application code",
+    "ci_scope": ".github/workflows/ci.yml runs on every push/PR to main (paths-ignore only README.md); all four module jobs always run, so whole-repo, though jobs are module-partitioned",
+    "observability": "src/BuildingBlocks/OpenTelemetryCollector/ (OTel resource tags, diagnostics behaviors); deployments/configs/{otel-collector-config,prometheus,tempo,loki}.yaml; Aspire ServiceDefaults wires OTel",
+    "observability_module_attributed": "single service.name for the whole monolith ('Booking Modular Monolith Service', src/Api/src/appsettings.json ObservabilityOptions.ServiceName); modules share one process and one service identity; no per-module telemetry tag"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "repo": "abpframework/abp",
+  "url": "https://github.com/abpframework/abp.git",
+  "sha": "b86ef96606a00ef533ecbf9d3680ca1be4f736b6",
+  "clone_date": "2026-07-17",
+  "total_sites": 152,
+  "pair_weights": {
+    "account->identity": 40,
+    "account->identityserver": 1,
+    "account->openiddict": 2,
+    "account->users": 3,
+    "basic-theme->users": 1,
+    "blogging->users": 9,
+    "cms-kit->setting-management": 7,
+    "cms-kit->users": 16,
+    "feature-management->setting-management": 7,
+    "identity->permission-management": 13,
+    "identity->users": 24,
+    "identityserver->identity": 6,
+    "openiddict->identity": 4,
+    "openiddict->users": 1,
+    "permission-management->users": 1,
+    "setting-management->users": 4,
+    "tenant-management->feature-management": 13
+  },
+  "sample": [
+    {
+      "file": "modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo/Abp/Identity/AbpIdentityApplicationContractsModule.cs",
+      "using": "Volo.Abp.PermissionManagement",
+      "from": "identity",
+      "to": "permission-management"
+    },
+    {
+      "file": "modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo/Abp/Identity/IIdentityUserLookupAppService.cs",
+      "using": "Volo.Abp.Users",
+      "from": "identity",
+      "to": "users"
+    },
+    {
+      "file": "modules/account/src/Volo.Abp.Account.Application/Volo/Abp/Account/Emailing/IAccountEmailer.cs",
+      "using": "Volo.Abp.Identity",
+      "from": "account",
+      "to": "identity"
+    },
+    {
+      "file": "modules/identity/src/Volo.Abp.Identity.HttpApi.Client/ClientProxies/Volo/Abp/Identity/Integration/IdentityUserIntegrationClientProxy.Generated.cs",
+      "using": "Volo.Abp.Users",
+      "from": "identity",
+      "to": "users"
+    },
+    {
+      "file": "modules/account/src/Volo.Abp.Account.Web/Areas/Account/Controllers/AccountController.cs",
+      "using": "Volo.Abp.Identity.AspNetCore",
+      "from": "account",
+      "to": "identity"
+    },
+    {
+      "file": "modules/account/src/Volo.Abp.Account.Application/Volo/Abp/Account/AbpAccountApplicationMappers.cs",
+      "using": "Volo.Abp.Identity",
+      "from": "account",
+      "to": "identity"
+    },
+    {
+      "file": "modules/account/src/Volo.Abp.Account.Web/Pages/Account/AccountPageModel.cs",
+      "using": "Volo.Abp.Identity",
+      "from": "account",
+      "to": "identity"
+    },
+    {
+      "file": "modules/identity/src/Volo.Abp.Identity.Blazor.MudBlazor/Pages/Identity/UserManagement.razor.cs",
+      "using": "Volo.Abp.PermissionManagement.Blazor.MudBlazor.Components",
+      "from": "identity",
+      "to": "permission-management"
+    },
+    {
+      "file": "modules/account/src/Volo.Abp.Account.Web/Pages/Account/Manage.cshtml.cs",
+      "using": "Volo.Abp.Identity",
+      "from": "account",
+      "to": "identity"
+    },
+    {
+      "file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Users/CmsUser.cs",
+      "using": "Volo.Abp.Users",
+      "from": "cms-kit",
+      "to": "users"
+    }
+  ],
+  "seed": 42
+}

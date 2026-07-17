@@ -1,0 +1,28 @@
+{
+  "url": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example.git",
+  "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "per-module project folders with <ProjectReference> graph (Chapter-2-modules-separation/Src/{Contracts,Offers,Passes,Reports,Common}/*/*.csproj); the chapter-1 architecture tests were RETIRED at this stage (no *ArchitectureTests project)",
+    "boundary_enforcement": "compiler enforces the ProjectReference graph (structural); no dedicated boundary checker",
+    "boundary_ci_blocking": ".github/workflows/chapter-2-workflow.yml build job ('dotnet build') fails the pipeline on an undeclared reference",
+    "codeowners_per_module": "no CODEOWNERS file in repo",
+    "lint_budgets_per_module": "no per-module lint budget config found",
+    "schema_separation": "per-module schemas via HasDefaultSchema (e.g. Chapter-2-modules-separation/Src/Offers/Fitnet.Offers.DataAccess/Database/OffersPersistence.cs, .../Contracts/Fitnet.Contracts.Infrastructure/Database/ContractsPersistence.cs)",
+    "versioned_contracts": "IntegrationEvents projects exist (Fitnet.Contracts.IntegrationEvents, Fitnet.Passes.IntegrationEvents) but events carry no version fields and the projects are not independently versioned at this stage",
+    "compensation_logic": "in-memory event bus in Common.Infrastructure; no outbox/saga (rg 'Outbox|Saga' empty for this chapter)",
+    "ci_scope": ".github/workflows/chapter-2-workflow.yml paths filter 'Chapter-2-modules-separation/**'",
+    "observability": "no OpenTelemetry/Prometheus/StatsD packages"
+  }
+}

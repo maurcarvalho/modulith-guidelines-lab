@@ -1,0 +1,94 @@
+{
+  "repo": "abpframework/abp",
+  "url": "https://github.com/abpframework/abp.git",
+  "sha": "b86ef96606a00ef533ecbf9d3680ca1be4f736b6",
+  "clone_date": "2026-07-17",
+  "modules": {
+    "account": [
+      "modules/account/**"
+    ],
+    "audit-logging": [
+      "modules/audit-logging/**"
+    ],
+    "background-jobs": [
+      "modules/background-jobs/**"
+    ],
+    "basic-theme": [
+      "modules/basic-theme/**"
+    ],
+    "blob-storing-database": [
+      "modules/blob-storing-database/**"
+    ],
+    "blogging": [
+      "modules/blogging/**"
+    ],
+    "client-simulation": [
+      "modules/client-simulation/**"
+    ],
+    "cms-kit": [
+      "modules/cms-kit/**"
+    ],
+    "docs": [
+      "modules/docs/**"
+    ],
+    "feature-management": [
+      "modules/feature-management/**"
+    ],
+    "identity": [
+      "modules/identity/**"
+    ],
+    "identityserver": [
+      "modules/identityserver/**"
+    ],
+    "openiddict": [
+      "modules/openiddict/**"
+    ],
+    "permission-management": [
+      "modules/permission-management/**"
+    ],
+    "setting-management": [
+      "modules/setting-management/**"
+    ],
+    "tenant-management": [
+      "modules/tenant-management/**"
+    ],
+    "users": [
+      "modules/users/**"
+    ],
+    "virtual-file-explorer": [
+      "modules/virtual-file-explorer/**"
+    ]
+  },
+  "exclude": [
+    "docs/**",
+    "framework/**",
+    "templates/**",
+    "studio/**",
+    "npm/**",
+    "abp_io/**",
+    "tools/**",
+    "test/**",
+    "build/**",
+    "deploy/**",
+    "apiSpec/**",
+    "schemas/**",
+    "source-code/**",
+    "ai-rules/**",
+    "nupkg/**",
+    "**/node_modules/**",
+    "**/wwwroot/libs/**",
+    "**/bin/**",
+    "**/obj/**",
+    "**/Migrations/**",
+    "**/*.min.js",
+    "**/*.min.css"
+  ],
+  "residual": null,
+  "notes": "Module system = modules/* (18 named modules). framework/ scoped OUT as platform substrate (every module depends on it by construction; including it as a module would trivially saturate fan-in/attraction). Top-level docs/ is repo documentation, distinct from modules/docs (the Docs module). Tests policy: module-owned test projects excluded from cross-module edges, included as module files for CCI. Harness trees (modules/*/{test,host,app,demo}) excluded from graph edges and public-surface counts; INCLUDED as module-owned files for CCI (test/harness co-change is co-change). Graph precision: ProjectReference csproj graph is compiler-enforced (tool-resolved); using-directive scan used only to probe within-reference namespace crossings. Namespace caveat: Volo.Abp.Users namespace is SPLIT between framework (Volo.Abp.Security: ICurrentUser) and the users module; Volo.Abp.BackgroundJobs namespace shared between framework runtime and the background-jobs module; using-directive resolution alone over-counts these pairs (4 false-positive edges dismissed by type-level inspection). Guarded/optional edges: none observed.",
+  "graph_exclude": [
+    "modules/*/test/**",
+    "modules/*/host/**",
+    "modules/*/app/**",
+    "modules/*/demo/**"
+  ]
+}

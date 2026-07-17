@@ -1,0 +1,482 @@
+{
+  "repo": "abpframework/abp",
+  "url": "https://github.com/abpframework/abp.git",
+  "sha": "b86ef96606a00ef533ecbf9d3680ca1be4f736b6",
+  "clone_date": "2026-07-17",
+  "projects_total": 671,
+  "module_projects_nontest": 201,
+  "project_cross_module_edges": [
+    {
+      "from": "modules/identityserver/src/Volo.Abp.PermissionManagement.Domain.IdentityServer/Volo.Abp.PermissionManagement.Domain.IdentityServer.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo.Abp.PermissionManagement.Domain.csproj",
+      "from_module": "identityserver",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo.Abp.IdentityServer.Domain.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.Domain/Volo.Abp.Identity.Domain.csproj",
+      "from_module": "identityserver",
+      "to_module": "identity",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Domain/Volo.Abp.Identity.Domain.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Domain/Volo.Abp.Users.Domain.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Domain.Shared/Volo.Abp.Identity.Domain.Shared.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Domain.Shared/Volo.Abp.Users.Domain.Shared.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": true
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo.Abp.Identity.Application.Contracts.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Application.Contracts/Volo.Abp.PermissionManagement.Application.Contracts.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": true
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo.Abp.Identity.Application.Contracts.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Abstractions/Volo.Abp.Users.Abstractions.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Application/Volo.Abp.Identity.Application.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Application/Volo.Abp.PermissionManagement.Application.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor/Volo.Abp.Identity.Blazor.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor/Volo.Abp.PermissionManagement.Blazor.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor.MudBlazor.WebAssembly/Volo.Abp.Identity.Blazor.MudBlazor.WebAssembly.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor.MudBlazor.WebAssembly/Volo.Abp.PermissionManagement.Blazor.MudBlazor.WebAssembly.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Web/Volo.Abp.Identity.Web.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Web/Volo.Abp.PermissionManagement.Web.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor.MudBlazor/Volo.Abp.Identity.Blazor.MudBlazor.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor.MudBlazor/Volo.Abp.PermissionManagement.Blazor.MudBlazor.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.PermissionManagement.Domain.Identity/Volo.Abp.PermissionManagement.Domain.Identity.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Abstractions/Volo.Abp.Users.Abstractions.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.PermissionManagement.Domain.Identity/Volo.Abp.PermissionManagement.Domain.Identity.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo.Abp.PermissionManagement.Domain.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor.MudBlazor.Server/Volo.Abp.Identity.Blazor.MudBlazor.Server.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor.MudBlazor.Server/Volo.Abp.PermissionManagement.Blazor.MudBlazor.Server.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor.Server/Volo.Abp.Identity.Blazor.Server.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor.Server/Volo.Abp.PermissionManagement.Blazor.Server.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.MongoDB/Volo.Abp.Identity.MongoDB.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.MongoDB/Volo.Abp.Users.MongoDB.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo.Abp.Identity.EntityFrameworkCore.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.EntityFrameworkCore/Volo.Abp.Users.EntityFrameworkCore.csproj",
+      "from_module": "identity",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/identity/src/Volo.Abp.Identity.Blazor.WebAssembly/Volo.Abp.Identity.Blazor.WebAssembly.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Blazor.WebAssembly/Volo.Abp.PermissionManagement.Blazor.WebAssembly.csproj",
+      "from_module": "identity",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/cms-kit/src/Volo.CmsKit.Admin.Web/Volo.CmsKit.Admin.Web.csproj",
+      "to": "modules/setting-management/src/Volo.Abp.SettingManagement.Web/Volo.Abp.SettingManagement.Web.csproj",
+      "from_module": "cms-kit",
+      "to_module": "setting-management",
+      "surface": false
+    },
+    {
+      "from": "modules/cms-kit/src/Volo.CmsKit.MongoDB/Volo.CmsKit.MongoDB.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.MongoDB/Volo.Abp.Users.MongoDB.csproj",
+      "from_module": "cms-kit",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo.CmsKit.EntityFrameworkCore.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.EntityFrameworkCore/Volo.Abp.Users.EntityFrameworkCore.csproj",
+      "from_module": "cms-kit",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo.CmsKit.Domain.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Domain/Volo.Abp.Users.Domain.csproj",
+      "from_module": "cms-kit",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo.CmsKit.Domain.csproj",
+      "to": "modules/setting-management/src/Volo.Abp.SettingManagement.Domain/Volo.Abp.SettingManagement.Domain.csproj",
+      "from_module": "cms-kit",
+      "to_module": "setting-management",
+      "surface": false
+    },
+    {
+      "from": "modules/blogging/src/Volo.Blogging.Domain/Volo.Blogging.Domain.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Domain/Volo.Abp.Users.Domain.csproj",
+      "from_module": "blogging",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo.Blogging.EntityFrameworkCore.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.EntityFrameworkCore/Volo.Abp.Users.EntityFrameworkCore.csproj",
+      "from_module": "blogging",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/blogging/src/Volo.Blogging.MongoDB/Volo.Blogging.MongoDB.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.MongoDB/Volo.Abp.Users.MongoDB.csproj",
+      "from_module": "blogging",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/feature-management/src/Volo.Abp.FeatureManagement.Web/Volo.Abp.FeatureManagement.Web.csproj",
+      "to": "modules/setting-management/src/Volo.Abp.SettingManagement.Web/Volo.Abp.SettingManagement.Web.csproj",
+      "from_module": "feature-management",
+      "to_module": "setting-management",
+      "surface": false
+    },
+    {
+      "from": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.MudBlazor/Volo.Abp.FeatureManagement.Blazor.MudBlazor.csproj",
+      "to": "modules/setting-management/src/Volo.Abp.SettingManagement.Blazor.MudBlazor/Volo.Abp.SettingManagement.Blazor.MudBlazor.csproj",
+      "from_module": "feature-management",
+      "to_module": "setting-management",
+      "surface": false
+    },
+    {
+      "from": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor/Volo.Abp.FeatureManagement.Blazor.csproj",
+      "to": "modules/setting-management/src/Volo.Abp.SettingManagement.Blazor/Volo.Abp.SettingManagement.Blazor.csproj",
+      "from_module": "feature-management",
+      "to_module": "setting-management",
+      "surface": false
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.Application/Volo.Abp.Account.Application.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.Application/Volo.Abp.Identity.Application.csproj",
+      "from_module": "account",
+      "to_module": "identity",
+      "surface": false
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.Web.IdentityServer/Volo.Abp.Account.Web.IdentityServer.csproj",
+      "to": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo.Abp.IdentityServer.Domain.csproj",
+      "from_module": "account",
+      "to_module": "identityserver",
+      "surface": false
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.HttpApi/Volo.Abp.Account.HttpApi.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.HttpApi/Volo.Abp.Identity.HttpApi.csproj",
+      "from_module": "account",
+      "to_module": "identity",
+      "surface": false
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.Application.Contracts/Volo.Abp.Account.Application.Contracts.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.Application.Contracts/Volo.Abp.Identity.Application.Contracts.csproj",
+      "from_module": "account",
+      "to_module": "identity",
+      "surface": true
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.Web.OpenIddict/Volo.Abp.Account.Web.OpenIddict.csproj",
+      "to": "modules/openiddict/src/Volo.Abp.OpenIddict.AspNetCore/Volo.Abp.OpenIddict.AspNetCore.csproj",
+      "from_module": "account",
+      "to_module": "openiddict",
+      "surface": false
+    },
+    {
+      "from": "modules/account/src/Volo.Abp.Account.Web/Volo.Abp.Account.Web.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.AspNetCore/Volo.Abp.Identity.AspNetCore.csproj",
+      "from_module": "account",
+      "to_module": "identity",
+      "surface": false
+    },
+    {
+      "from": "modules/openiddict/src/Volo.Abp.OpenIddict.Domain/Volo.Abp.OpenIddict.Domain.csproj",
+      "to": "modules/identity/src/Volo.Abp.Identity.Domain/Volo.Abp.Identity.Domain.csproj",
+      "from_module": "openiddict",
+      "to_module": "identity",
+      "surface": false
+    },
+    {
+      "from": "modules/openiddict/src/Volo.Abp.PermissionManagement.Domain.OpenIddict/Volo.Abp.PermissionManagement.Domain.OpenIddict.csproj",
+      "to": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo.Abp.PermissionManagement.Domain.csproj",
+      "from_module": "openiddict",
+      "to_module": "permission-management",
+      "surface": false
+    },
+    {
+      "from": "modules/setting-management/src/Volo.Abp.SettingManagement.Application/Volo.Abp.SettingManagement.Application.csproj",
+      "to": "modules/users/src/Volo.Abp.Users.Abstractions/Volo.Abp.Users.Abstractions.csproj",
+      "from_module": "setting-management",
+      "to_module": "users",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor.WebAssembly/Volo.Abp.TenantManagement.Blazor.WebAssembly.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.WebAssembly/Volo.Abp.FeatureManagement.Blazor.WebAssembly.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.HttpApi/Volo.Abp.TenantManagement.HttpApi.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.HttpApi/Volo.Abp.FeatureManagement.HttpApi.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor.MudBlazor.WebAssembly/Volo.Abp.TenantManagement.Blazor.MudBlazor.WebAssembly.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.MudBlazor.WebAssembly/Volo.Abp.FeatureManagement.Blazor.MudBlazor.WebAssembly.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Web/Volo.Abp.TenantManagement.Web.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Web/Volo.Abp.FeatureManagement.Web.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor.Server/Volo.Abp.TenantManagement.Blazor.Server.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.Server/Volo.Abp.FeatureManagement.Blazor.Server.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor.MudBlazor.Server/Volo.Abp.TenantManagement.Blazor.MudBlazor.Server.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.MudBlazor.Server/Volo.Abp.FeatureManagement.Blazor.MudBlazor.Server.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor.MudBlazor/Volo.Abp.TenantManagement.Blazor.MudBlazor.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor.MudBlazor/Volo.Abp.FeatureManagement.Blazor.MudBlazor.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    },
+    {
+      "from": "modules/tenant-management/src/Volo.Abp.TenantManagement.Blazor/Volo.Abp.TenantManagement.Blazor.csproj",
+      "to": "modules/feature-management/src/Volo.Abp.FeatureManagement.Blazor/Volo.Abp.FeatureManagement.Blazor.csproj",
+      "from_module": "tenant-management",
+      "to_module": "feature-management",
+      "surface": false
+    }
+  ],
+  "module_edges": [
+    [
+      "account",
+      "identity"
+    ],
+    [
+      "account",
+      "identityserver"
+    ],
+    [
+      "account",
+      "openiddict"
+    ],
+    [
+      "blogging",
+      "users"
+    ],
+    [
+      "cms-kit",
+      "setting-management"
+    ],
+    [
+      "cms-kit",
+      "users"
+    ],
+    [
+      "feature-management",
+      "setting-management"
+    ],
+    [
+      "identity",
+      "permission-management"
+    ],
+    [
+      "identity",
+      "users"
+    ],
+    [
+      "identityserver",
+      "identity"
+    ],
+    [
+      "identityserver",
+      "permission-management"
+    ],
+    [
+      "openiddict",
+      "identity"
+    ],
+    [
+      "openiddict",
+      "permission-management"
+    ],
+    [
+      "setting-management",
+      "users"
+    ],
+    [
+      "tenant-management",
+      "feature-management"
+    ]
+  ],
+  "edge_weights": {
+    "account->identity": 4,
+    "account->identityserver": 1,
+    "account->openiddict": 1,
+    "blogging->users": 3,
+    "cms-kit->setting-management": 2,
+    "cms-kit->users": 3,
+    "feature-management->setting-management": 3,
+    "identity->permission-management": 10,
+    "identity->users": 6,
+    "identityserver->identity": 1,
+    "identityserver->permission-management": 1,
+    "openiddict->identity": 1,
+    "openiddict->permission-management": 1,
+    "setting-management->users": 1,
+    "tenant-management->feature-management": 8
+  },
+  "platform_edge_sites": 268,
+  "fan_in": {
+    "account": 0,
+    "audit-logging": 0,
+    "background-jobs": 0,
+    "basic-theme": 0,
+    "blob-storing-database": 0,
+    "blogging": 0,
+    "client-simulation": 0,
+    "cms-kit": 0,
+    "docs": 0,
+    "feature-management": 1,
+    "identity": 3,
+    "identityserver": 1,
+    "openiddict": 1,
+    "permission-management": 3,
+    "setting-management": 2,
+    "tenant-management": 0,
+    "users": 4,
+    "virtual-file-explorer": 0
+  },
+  "fan_out": {
+    "account": 3,
+    "audit-logging": 0,
+    "background-jobs": 0,
+    "basic-theme": 0,
+    "blob-storing-database": 0,
+    "blogging": 1,
+    "client-simulation": 0,
+    "cms-kit": 2,
+    "docs": 0,
+    "feature-management": 1,
+    "identity": 2,
+    "identityserver": 2,
+    "openiddict": 2,
+    "permission-management": 0,
+    "setting-management": 1,
+    "tenant-management": 1,
+    "users": 0,
+    "virtual-file-explorer": 0
+  },
+  "median_fan_in": 0.0,
+  "median_fan_out": 0.5,
+  "instability": {
+    "account": 1.0,
+    "audit-logging": null,
+    "background-jobs": null,
+    "basic-theme": null,
+    "blob-storing-database": null,
+    "blogging": 1.0,
+    "client-simulation": null,
+    "cms-kit": 1.0,
+    "docs": null,
+    "feature-management": 0.5,
+    "identity": 0.4,
+    "identityserver": 0.6666666666666666,
+    "openiddict": 0.6666666666666666,
+    "permission-management": 0.0,
+    "setting-management": 0.3333333333333333,
+    "tenant-management": 1.0,
+    "users": 0.0,
+    "virtual-file-explorer": null
+  },
+  "instability_mean": 0.5969696969696969,
+  "sccs": [],
+  "dependency_attraction": 0.2222222222222222,
+  "api_boundary_ratio": 0.06521739130434782,
+  "api_hits": 3,
+  "cross_refs_total": 46,
+  "newman_q_project_level": 0.7270278930664062,
+  "newman_edges": 256
+}

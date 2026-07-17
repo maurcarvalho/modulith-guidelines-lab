@@ -1,0 +1,392 @@
+{
+  "chapter": 3,
+  "files_mapped": 103,
+  "module_map_coverage": 0.9709,
+  "modules": [
+    "Common",
+    "Contracts",
+    "Host",
+    "Offers",
+    "Passes",
+    "Reports"
+  ],
+  "declared_edges": [
+    "Contracts->Common",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts",
+    "Reports->Common"
+  ],
+  "declared_evidence": {
+    "Host->Offers": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj"
+    ],
+    "Host->Passes": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj"
+    ],
+    "Host->Reports": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Fitnet.csproj -> Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj"
+    ],
+    "Reports->Common": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/Fitnet.Reports.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure"
+    ],
+    "Passes->Common": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/Fitnet.Passes.IntegrationEvents.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure"
+    ],
+    "Passes->Contracts": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/Fitnet.Passes.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.contracts.integrationevents"
+    ],
+    "Offers->Passes": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj -> Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/Fitnet.Passes.IntegrationEvents.csproj"
+    ],
+    "Offers->Common": [
+      "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Fitnet.Offers.Api.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core"
+    ],
+    "Contracts->Common": [
+      "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Application/Fitnet.Contracts.Application.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api",
+      "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Fitnet.Contracts.Core.csproj -> pkg:evolutionaryarchitecture.fitnet.common.core",
+      "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.IntegrationEvents/Fitnet.Contracts.IntegrationEvents.csproj -> pkg:evolutionaryarchitecture.fitnet.common.infrastructure",
+      "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts/Fitnet.Contracts.csproj -> pkg:evolutionaryarchitecture.fitnet.common.api"
+    ]
+  },
+  "actual_edges": [
+    "Contracts->Common",
+    "Host->Common",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts",
+    "Reports->Common"
+  ],
+  "violations": [
+    "Host->Common"
+  ],
+  "declared_unused_edges": [],
+  "events_only_breaches": [],
+  "cycles": [],
+  "fan_in": {
+    "Contracts": 1,
+    "Offers": 1,
+    "Passes": 2,
+    "Reports": 1,
+    "Common": 5,
+    "Host": 0
+  },
+  "fan_out": {
+    "Contracts": 1,
+    "Offers": 2,
+    "Passes": 2,
+    "Reports": 1,
+    "Common": 0,
+    "Host": 4
+  },
+  "instability_mean": 0.5278,
+  "dependency_attraction": 0.8333,
+  "newman_q": 0.6273,
+  "newman_q_domain_only": 0.6464,
+  "file_graph": {
+    "nodes": 103,
+    "edges": 107
+  },
+  "file_edge_mass": {
+    "intra": {
+      "Contracts": 42,
+      "Offers": 9,
+      "Passes": 20,
+      "Reports": 15,
+      "Common": 10,
+      "Host": 0
+    },
+    "inter": 11
+  },
+  "public_surface": {
+    "Contracts": 10,
+    "Offers": 4,
+    "Passes": 7,
+    "Reports": 3,
+    "Common": 15
+  },
+  "complexity_concentration": 1.9231,
+  "api_boundary_ratio": 1.0,
+  "cross_module_sites": [
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs",
+      "line": 6,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/PassRegisteredEvent.cs",
+      "line": 5,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/ContractSignedEventConsumer.cs",
+      "line": 10,
+      "src": "Passes",
+      "dst": "Contracts",
+      "type": "ContractSignedEvent",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.IntegrationEvents/ContractSignedEvent.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/PassExpiredEventConsumer.cs",
+      "line": 11,
+      "src": "Offers",
+      "dst": "Passes",
+      "type": "PassExpiredEvent",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/OfferPrepareEvent.cs",
+      "line": 5,
+      "src": "Offers",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Infrastructure/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "line": 36,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleValidator",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Core/BusinessRules/BusinessRuleValidator.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparation.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Core/BusinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Core/BusinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Core/BusinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Core/BusinessRules/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Application/Sign/SignContractCommandHandler.cs",
+      "line": 16,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "ResourceNotFoundException",
+      "target_file": "Chapter-3-microservice-extraction/Fitnet.Common/Fitnet.Common.Api/ErrorHandling/ResourceNotFoundException.cs"
+    }
+  ],
+  "using_sites": [
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Offers",
+      "using": "EvolutionaryArchitecture.Fitnet.Offers.Api"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Passes",
+      "using": "EvolutionaryArchitecture.Fitnet.Passes.Api"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Infrastructure.Clock"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Reports",
+      "using": "EvolutionaryArchitecture.Fitnet.Reports"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.ErrorHandling"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/ReportsApiPaths.cs",
+      "src": "Reports",
+      "dst": "Common",
+      "using": "Common.Api"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Reports/Fitnet.Reports/ReportsModule.cs",
+      "src": "Reports",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.IntegrationEvents/PassExpiredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesApiPaths.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Api"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesModule.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Mediator"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/PassesModule.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/PassRegisteredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "Fitnet.Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Passes/Fitnet.Passes.Api/RegisterPass/ContractSignedEventConsumer.cs",
+      "src": "Passes",
+      "dst": "Contracts",
+      "using": "Contracts.IntegrationEvents"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/OffersModule.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Mediator"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/OffersModule.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Modules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/PassExpiredEventConsumer.cs",
+      "src": "Offers",
+      "dst": "Passes",
+      "using": "Passes.IntegrationEvents"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet/Src/Offers/Fitnet.Offers.Api/Prepare/OfferPrepareEvent.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Infrastructure.Events"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts/Program.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Infrastructure.Clock"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts/Program.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Api.ErrorHandling"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/Contract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BusinessRules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Api/ContractsApiPaths.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Api"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Api/Prepare/PrepareContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Api.Validations"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Api/Sign/SignContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Api.Validations"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparation.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BusinessRules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BusinessRules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BusinessRules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Core/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Core.BusinessRules"
+    },
+    {
+      "file": "Chapter-3-microservice-extraction/Fitnet.Contracts/Src/Fitnet.Contracts.Application/Sign/SignContractCommandHandler.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Api.ErrorHandling"
+    }
+  ],
+  "domain_pair_sites": 2,
+  "surface_hits": 2,
+  "ambiguous_dropped": 0,
+  "string_reference_channels": {
+    "di_registrations": 6,
+    "event_publish_sites": 4,
+    "event_handler_impls": 2,
+    "cross_schema_sql": 3,
+    "internals_visible_to": 9
+  }
+}

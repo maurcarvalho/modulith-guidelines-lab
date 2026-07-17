@@ -1,0 +1,407 @@
+{
+  "chapter": 1,
+  "files_mapped": 78,
+  "module_map_coverage": 0.9615,
+  "modules": [
+    "Common",
+    "Contracts",
+    "Host",
+    "Offers",
+    "Passes",
+    "Reports"
+  ],
+  "declared_edges": [
+    "Contracts->Common",
+    "Host->Common",
+    "Host->Contracts",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts",
+    "Reports->Common"
+  ],
+  "declared_evidence": {},
+  "actual_edges": [
+    "Contracts->Common",
+    "Host->Common",
+    "Host->Contracts",
+    "Host->Offers",
+    "Host->Passes",
+    "Host->Reports",
+    "Offers->Common",
+    "Offers->Passes",
+    "Passes->Common",
+    "Passes->Contracts"
+  ],
+  "violations": [],
+  "declared_unused_edges": [
+    "Reports->Common"
+  ],
+  "events_only_breaches": [],
+  "cycles": [],
+  "fan_in": {
+    "Contracts": 2,
+    "Offers": 1,
+    "Passes": 2,
+    "Reports": 1,
+    "Common": 4,
+    "Host": 0
+  },
+  "fan_out": {
+    "Contracts": 1,
+    "Offers": 2,
+    "Passes": 2,
+    "Reports": 0,
+    "Common": 0,
+    "Host": 5
+  },
+  "instability_mean": 0.4167,
+  "dependency_attraction": 0.6667,
+  "newman_q": 0.6026,
+  "newman_q_domain_only": 0.7033,
+  "file_graph": {
+    "nodes": 78,
+    "edges": 91
+  },
+  "file_edge_mass": {
+    "intra": {
+      "Contracts": 20,
+      "Offers": 9,
+      "Passes": 16,
+      "Reports": 18,
+      "Common": 11,
+      "Host": 0
+    },
+    "inter": 17
+  },
+  "public_surface": {
+    "Contracts": 2,
+    "Offers": 0,
+    "Passes": 1,
+    "Reports": 2,
+    "Common": 0
+  },
+  "complexity_concentration": 2.0,
+  "api_boundary_ratio": 1.0,
+  "cross_module_sites": [
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "line": 12,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEventHandler",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEventHandler.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "line": 12,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IEventBus",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/EventBus/IEventBus.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "line": 12,
+      "src": "Passes",
+      "dst": "Contracts",
+      "type": "ContractSignedEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/Events/ContractSignedEvent.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/MarkPassAsExpired/MarkPassAsExpiredEndpoint.cs",
+      "line": 15,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IEventBus",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/EventBus/IEventBus.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/MarkPassAsExpired/Events/PassExpiredEvent.cs",
+      "line": 5,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/Events/PassRegisteredEvent.cs",
+      "line": 5,
+      "src": "Passes",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/SignContractEndpoint.cs",
+      "line": 13,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IEventBus",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/EventBus/IEventBus.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/Data/Contract.cs",
+      "line": 36,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "BusinessRuleValidator",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/BusinessRulesEngine/BusinessRuleValidator.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparation.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/BusinessRulesEngine/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/Events/ContractSignedEvent.cs",
+      "line": 11,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEvent.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/BusinessRulesEngine/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/BusinessRulesEngine/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "line": 5,
+      "src": "Contracts",
+      "dst": "Common",
+      "type": "IBusinessRule",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/BusinessRulesEngine/IBusinessRule.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "line": 12,
+      "src": "Offers",
+      "dst": "Common",
+      "type": "IIntegrationEventHandler",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEventHandler.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "line": 10,
+      "src": "Offers",
+      "dst": "Common",
+      "type": "IEventBus",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/EventBus/IEventBus.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "line": 12,
+      "src": "Offers",
+      "dst": "Passes",
+      "type": "PassExpiredEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/MarkPassAsExpired/Events/PassExpiredEvent.cs"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/OfferPrepareEvent.cs",
+      "line": 5,
+      "src": "Offers",
+      "dst": "Common",
+      "type": "IIntegrationEvent",
+      "target_file": "Chapter-1-initial-architecture/Src/Fitnet/Common/Events/IIntegrationEvent.cs"
+    }
+  ],
+  "using_sites": [
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Contracts",
+      "using": "EvolutionaryArchitecture.Fitnet.Contracts"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.ErrorHandling"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Validation.Requests"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events.EventBus"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Offers",
+      "using": "EvolutionaryArchitecture.Fitnet.Offers"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Clock"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Reports",
+      "using": "EvolutionaryArchitecture.Fitnet.Reports"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Passes",
+      "using": "EvolutionaryArchitecture.Fitnet.Passes"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Program.cs",
+      "src": "Host",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Documentation"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events.EventBus"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/RegisterEndpoint.cs",
+      "src": "Passes",
+      "dst": "Contracts",
+      "using": "Contracts.SignContract.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/MarkPassAsExpired/MarkPassAsExpiredEndpoint.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events.EventBus"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/MarkPassAsExpired/Events/PassExpiredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Passes/RegisterPass/Events/PassRegisteredEvent.cs",
+      "src": "Passes",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/PrepareContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Validation.Requests"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/SignContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events.EventBus"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/SignContractEndpoint.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.Validation.Requests"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/Data/Contract.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.BusinessRulesEngine"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/BusinessRules/ContractCanOnlyBeSignedWithin30DaysFromPreparation.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.BusinessRulesEngine"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/SignContract/Events/ContractSignedEvent.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "EvolutionaryArchitecture.Fitnet.Common.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/ContractCanBePreparedOnlyForAdultRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.BusinessRulesEngine"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/PreviousContractHasToBeSignedRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.BusinessRulesEngine"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Contracts/PrepareContract/BusinessRules/CustomerMustBeSmallerThanMaximumHeightLimitRule.cs",
+      "src": "Contracts",
+      "dst": "Common",
+      "using": "Common.BusinessRulesEngine"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Events.EventBus"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/PassExpiredEventHandler.cs",
+      "src": "Offers",
+      "dst": "Passes",
+      "using": "Passes.MarkPassAsExpired.Events"
+    },
+    {
+      "file": "Chapter-1-initial-architecture/Src/Fitnet/Offers/Prepare/OfferPrepareEvent.cs",
+      "src": "Offers",
+      "dst": "Common",
+      "using": "Common.Events"
+    }
+  ],
+  "domain_pair_sites": 2,
+  "surface_hits": 2,
+  "ambiguous_dropped": 0,
+  "string_reference_channels": {
+    "di_registrations": 6,
+    "event_publish_sites": 5,
+    "event_handler_impls": 2,
+    "cross_schema_sql": 3,
+    "internals_visible_to": 3
+  }
+}

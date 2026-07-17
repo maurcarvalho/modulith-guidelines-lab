@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example.git",
+  "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "csproj",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "same mechanism as chapter 3 (ProjectReference + internal packages)",
+    "boundary_enforcement": "compiler + package boundary",
+    "boundary_ci_blocking": ".github/workflows/chapter-4-workflow.yml + chapter-4-contracts-workflow.yml build/test jobs fail the pipeline",
+    "codeowners_per_module": "no CODEOWNERS file in repo",
+    "lint_budgets_per_module": "no per-module lint budget config found",
+    "schema_separation": "per-module schemas retained; Contracts service owns its database",
+    "versioned_contracts": "IntegrationEvents package versioning as in chapter 3 (chapter-4-package-workflow.yml)",
+    "compensation_logic": "MassTransit EF outbox: Chapter-4-applying-tactical-domain-driven-design/Fitnet/Src/Passes/Fitnet.Passes.Api/Common/EventBus/Outbox/OutboxExtensions.cs + 20231107192159_AddOutbox migration",
+    "ci_scope": "per-chapter and per-deployable path-filtered workflows (chapter-4-workflow, chapter-4-contracts-workflow, chapter-4-package-workflow)",
+    "observability": "no OpenTelemetry/Prometheus/StatsD packages",
+    "scope": "out-of-monolith-scope: distributed stage (chapter-3 topology + tactical DDD in Contracts)"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "repo": "evolutionary-architecture/evolutionary-architecture-by-example#chapter-1",
+  "url": "https://github.com/evolutionary-architecture/evolutionary-architecture-by-example.git",
+  "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+  "clone_date": "2026-07-17",
+  "group": "D",
+  "loc_total": 3573,
+  "loc_application": 1044,
+  "loc_by_language": {
+    "C#": 2834,
+    "AsciiDoc": 299,
+    "INI": 131,
+    "MSBuild script": 127,
+    "JSON": 93,
+    "Text": 64,
+    "XML": 25
+  },
+  "mechanism_claimed": "same system at increasing modularity levels: single project, namespace-folder modules, NetArchTest architecture tests",
+  "ground_truth_found": true,
+  "modules_declared": 4,
+  "modules_detected": 5,
+  "module_map_coverage": 0.9615,
+  "edges_declared": 11,
+  "edges_actual": 10,
+  "violations": 0,
+  "violation_rate": 0.0,
+  "violation_edges": [],
+  "declared_unused_edges": 1,
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "median_fan_in": 1.5,
+  "median_fan_out": 1.5,
+  "fan_in_max": 4,
+  "fan_out_max": 5,
+  "instability_mean": 0.4167,
+  "newman_q": 0.6026,
+  "newman_q_domain_only": 0.7033,
+  "dependency_attraction": 0.6667,
+  "complexity_concentration": 2.0,
+  "api_boundary_ratio": 1.0,
+  "contract_stability": 1.0,
+  "isi": {
+    "value": 1.0,
+    "sample_size": 17,
+    "verified_share": 0.0
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
+  "cci": {
+    "n50": {
+      "nc": "metric-degenerate"
+    },
+    "n200": {
+      "nc": "metric-degenerate"
+    },
+    "months12": {
+      "nc": "metric-degenerate"
+    },
+    "per_pr": {
+      "nc": "metric-degenerate"
+    },
+    "commits_counted": {
+      "n50": 0,
+      "n200": 0,
+      "months12": 0,
+      "per_pr_units": 0
+    }
+  },
+  "merge_convention": null,
+  "adoption_json_path": "data/raw/evolutionary-architecture/chapter-1/adoption.json",
+  "module_map_path": "data/module-maps/evolutionary-architecture-ch1.md",
+  "commands_path": "data/raw/evolutionary-architecture/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {
+    "di_registrations": 6,
+    "event_publish_sites": 5,
+    "event_handler_impls": 2,
+    "cross_schema_sql": 3,
+    "internals_visible_to": 3
+  },
+  "graph_precision": "scan-verified",
+  "measurement_minutes": {
+    "map": 4,
+    "graph": 14,
+    "cci": 0,
+    "adoption": 4,
+    "isi": 6,
+    "total": 28
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "python3.13 (3.13.0)",
+    "networkx 3.6.1",
+    "cloc 2.10",
+    "ripgrep 14.1.1",
+    "git 2.50.1",
+    "scripts/evolutionary_architecture_graph.py",
+    "scripts/evolutionary_architecture_isi.py"
+  ],
+  "verdict": "modular",
+  "rationale": "0 violations against the NetArchTest-declared graph over 10 actual edges, 0 cycles, ISI 1.0 (17/17 contract-level), ABR 1.0, per-module DB schemas. Group D reference behaves as designed at its first stage: modules are namespace folders integrated exclusively via in-memory integration events.",
+  "caveats": "Enforcement is test-based (NetArchTest), not compiler-based: dotnet SDK unavailable on the measurement host, so the architecture tests were read, not executed (self-test check pending a dotnet-equipped run). Reports reads the Passes DB schema via raw Dapper SQL: invisible to the static graph, counted in string_reference_channels.cross_schema_sql, and exactly the coupling the chapter's own docs call out for later extraction. Group D calibration subject: one system at four designed stages sharing one git history, so CCI is metric-degenerate per chapter (a commit that ports the same change across chapter directories would measure the authors' pedagogical workflow, not intra-system co-change); merge convention not classified (depth-1 clone, CCI n/c anyway). Actual graph is a type-reference + using-directive scan (scan-verified), not a compiler resolution: dotnet SDK unavailable on the measurement host. Known .NET invisible channels counted (not merged into edges): DI registrations, in-memory event bus / MassTransit wiring, cross-schema raw SQL, InternalsVisibleTo. god_modules metric-degenerate below 8 modules. Public-surface counts are small (single-digit types), so complexity_concentration is reported but fragile."
+}
