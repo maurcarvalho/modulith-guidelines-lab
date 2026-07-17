@@ -1,0 +1,78 @@
+{
+  "name": "modulith-guidelines-study",
+  "title": "Guideline Metrics in Open-Source Monoliths: tabular data",
+  "profile": "tabular-data-package",
+  "description": "Enforced schema for the study's flat tables. Human explanation in DICTIONARY.md; the two must change in the same commit. Validate with scripts/validate.py (stdlib-only) or any Frictionless-compatible tool.",
+  "missingValues": [""],
+  "resources": [
+    {
+      "name": "repos",
+      "path": "repos.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true, "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }, "description": "owner/repo" },
+          { "name": "url", "type": "string", "constraints": { "required": true }, "description": "clone URL" },
+          { "name": "sha", "type": "string", "constraints": { "pattern": "^[0-9a-f]{40}$" }, "description": "pinned full commit SHA" },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C", "D", "X"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "loc", "type": "integer", "constraints": { "minimum": 0 } },
+          { "name": "commits24mo", "type": "integer", "constraints": { "minimum": 0 } },
+          { "name": "modules", "type": "integer", "constraints": { "minimum": 0 }, "description": "granularity covariate" },
+          { "name": "map_method", "type": "string", "constraints": { "enum": ["explicit-config", "documented", "structural"] } },
+          { "name": "merge_convention", "type": "string", "constraints": { "enum": ["squash", "merge-commit", "rebase", "mixed"] } },
+          { "name": "included", "type": "boolean", "constraints": { "required": true } },
+          { "name": "exclusion_reason", "type": "string", "constraints": { "enum": ["fails-monolith-criterion", "fails-activity-gate", "fails-history-gate", "fails-size-gate", "no-defensible-module-map", "license-restriction", "clone-failed", "out-of-population", "not-selected-stratification"] }, "description": "empty when included=true" }
+        ],
+        "primaryKey": ["name"]
+      }
+    },
+    {
+      "name": "study_a",
+      "path": "derived/study_a.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "boundary_decl", "type": "string", "constraints": { "required": true, "enum": ["packwerk", "nx-boundaries", "dep-cruiser", "import-linter", "archunit", "spring-modulith", "eslint-boundaries", "deptrac", "other", "none"] } },
+          { "name": "boundary_ci_blocking", "type": "boolean", "description": "empty when boundary_decl=none" },
+          { "name": "codeowners_per_module", "type": "boolean", "constraints": { "required": true } },
+          { "name": "lint_budgets_per_module", "type": "boolean", "constraints": { "required": true } },
+          { "name": "schema_separation", "type": "boolean", "constraints": { "required": true } },
+          { "name": "versioned_contracts", "type": "boolean", "constraints": { "required": true } },
+          { "name": "compensation_logic", "type": "boolean", "constraints": { "required": true } },
+          { "name": "ci_scope", "type": "string", "constraints": { "required": true, "enum": ["affected-only", "whole-repo"] } },
+          { "name": "observability", "type": "string", "constraints": { "required": true, "enum": ["otel", "prometheus", "statsd", "other", "none"] } },
+          { "name": "observability_module_attributed", "type": "boolean", "description": "empty when observability=none" }
+        ],
+        "primaryKey": ["name"],
+        "foreignKeys": [
+          { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
+        ]
+      }
+    },
+    {
+      "name": "study_b_long",
+      "path": "derived/study_b_long.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C", "D", "X"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "enforced", "type": "boolean", "constraints": { "required": true }, "description": "boundary_decl != none AND boundary_ci_blocking = true" },
+          { "name": "metric", "type": "string", "constraints": { "required": true, "enum": ["cci", "dependency_attraction", "complexity_concentration", "api_boundary_ratio", "contract_stability", "isi", "violations", "violation_rate", "cycles", "largest_cycle_size", "fan_in_max", "fan_in_median", "fan_out_max", "fan_out_median", "instability_mean", "newman_q"] } },
+          { "name": "window", "type": "string", "constraints": { "enum": ["n50", "n200", "months12", "per_pr"] }, "description": "empty for windowless metrics" },
+          { "name": "value", "type": "number", "description": "empty when computable=false" },
+          { "name": "computable", "type": "boolean", "constraints": { "required": true } },
+          { "name": "nc_reason", "type": "string", "constraints": { "enum": ["no-declared-graph", "no-public-surface-convention", "no-pr-linkage", "no-release-tags", "insufficient-history", "tooling-failed", "timeboxed-out", "sampled-out"] }, "description": "required when computable=false" }
+        ],
+        "foreignKeys": [
+          { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
+        ]
+      }
+    }
+  ]
+}

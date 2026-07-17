@@ -29,7 +29,8 @@ A simulated 5-reviewer IEEE peer review of the paper converged (4/5 reviewers, h
 - `ANALYSIS_PLAN.md` — calibration precondition, distributions, threshold sensitivity, how results land in the paper
 - `README.md` — the public artifact README (artifact voice; keep it anonymization-clean)
 - `docs/HOWTO-REPLICATE.md` — step-by-step replication guide (public)
-- `data/DICTIONARY.md` — schemas + the closed n/c reason-code vocabulary (public; new codes require editing it in the same commit)
+- `data/DICTIONARY.md` — schemas + the closed vocabularies (screening exclusions, metric n/c codes); public; new codes require editing it in the same commit
+- `data/datapackage.json` — the enforced Frictionless schema for the flat tables; MUST change in the same commit as DICTIONARY.md; `make validate` (scripts/validate.py, stdlib-only) enforces it and runs after screen and aggregate
 - `LICENSE`, `Makefile` — public; Makefile targets map to pipeline stages
 - `.claude/agents/modularity-evaluator.md` — per-repo evaluator subagent (mirror in `agents/`, which ships as the AI-use disclosure)
 - `scripts/` — measurement scripts + `ENVIRONMENT.md` (pinned tool versions, public) + maintainer-only `build_artifact.sh` / `check_anonymization.sh` (internal)

@@ -25,6 +25,7 @@ REPO_CANDIDATES.md        Per-ecosystem rationale for the candidate seeds
 repos.json                Machine-readable sampling frame (group-tagged, 79 entries)
 docs/HOWTO-REPLICATE.md   Step-by-step replication guide
 data/DICTIONARY.md        Data dictionary: every column, every reason code
+data/datapackage.json     Enforced machine-readable schema (Frictionless) for the tables
 data/                     repos.csv, module maps, raw per-repo outputs, derived tables
 scripts/                  Measurement scripts + pinned tool versions (ENVIRONMENT.md)
 analysis/                 CALIBRATION.md, FINDINGS.md, figures
@@ -50,7 +51,7 @@ inclusion decisions and module maps are frozen before any Study B metric is comp
 
 ## Requirements
 
-- git >= 2.40, Python >= 3.11, a POSIX shell
+- git >= 2.40, Python >= 3.9, a POSIX shell
 - `cloc` (or `tokei`) for size gates
 - Per-ecosystem dependency extractors, installed only as needed: `dependency-cruiser`/`madge` (TS/JS), `grimp`/`pydeps`/`import-linter` (Python), `packwerk`/`packs` (Ruby), `deptrac` (PHP), `jdeps` (JVM), `go list` (Go)
 - Exact versions used for the published numbers are pinned in `scripts/ENVIRONMENT.md`
@@ -75,8 +76,9 @@ The full step-by-step guide, including expected outputs and per-stage runtimes, 
 1. Every analyzed repository is pinned to a commit SHA in `data/repos.csv`; all metrics are recomputable from SHA + script + pinned tool version, with no LLM in the loop.
 2. Every command that produced a recorded value is persisted, in order, in `data/raw/<repo>/commands.sh`.
 3. A metric that cannot be computed for a repository is recorded as `n/c` with a reason code from the closed vocabulary in `data/DICTIONARY.md`, never silently dropped.
-4. Module mapping is a logged decision per repository (`data/module-maps/<repo>.md`), following the priority protocol in MEASUREMENT_PLAYBOOK.md §2.
-5. Instrument changes after first calibration results are numbered, dated amendments in `analysis/CALIBRATION.md`; the git history of this package is the pre-registration trail.
+4. All flat tables conform to the machine-readable schema in `data/datapackage.json`; `make validate` (a stdlib-only validator, also runnable with any Frictionless tool) enforces types, enums, keys, and the cross-field rules, and runs automatically after the screen and aggregate stages.
+5. Module mapping is a logged decision per repository (`data/module-maps/<repo>.md`), following the priority protocol in MEASUREMENT_PLAYBOOK.md §2.
+6. Instrument changes after first calibration results are numbered, dated amendments in `analysis/CALIBRATION.md`; the git history of this package is the pre-registration trail.
 
 ## Use of AI assistance (disclosed)
 

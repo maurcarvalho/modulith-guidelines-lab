@@ -2,7 +2,10 @@
 # Stages are implemented in scripts/ as the study proceeds; a target whose script
 # does not exist yet fails loudly rather than pretending.
 
-.PHONY: env-check calibrate screen measure aggregate figures artifact check-anon
+.PHONY: env-check validate calibrate screen measure aggregate figures artifact check-anon
+
+validate:
+	python3 scripts/validate.py
 
 env-check:
 	@command -v git >/dev/null || { echo "MISSING: git"; exit 1; }
@@ -16,12 +19,14 @@ calibrate:
 
 screen:
 	scripts/screen.sh
+	python3 scripts/validate.py
 
 measure:
 	scripts/measure.sh $(REPO)
 
 aggregate:
 	scripts/aggregate.py
+	python3 scripts/validate.py
 
 figures:
 	scripts/figures.py

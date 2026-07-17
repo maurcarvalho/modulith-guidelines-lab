@@ -74,8 +74,15 @@ make aggregate
 
 Collects all `data/raw/**` outputs into `data/derived/study_a.csv` (adoption census)
 and `data/derived/study_b_long.csv` (one row per repo x metric x window). Column
-definitions: `data/DICTIONARY.md`. Aggregation is a pure function of `data/raw/`; it
-never recomputes metrics.
+definitions: `data/DICTIONARY.md`; the enforced machine-readable schema is
+`data/datapackage.json`, and `make validate` runs automatically after this stage
+(types, enums, primary and foreign keys, cross-field rules such as
+"computable=false requires an nc_reason"). Aggregation is a pure function of
+`data/raw/`; it never recomputes metrics. You can also validate at any time:
+
+```bash
+make validate
+```
 
 ## Stage 5: Analysis and figures
 

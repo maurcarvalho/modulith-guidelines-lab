@@ -3,6 +3,13 @@
 Every file under `data/` conforms to the schemas below. Fields not listed here do not
 exist; consumers should treat unknown fields as errors.
 
+The flat tables are additionally governed by the machine-readable schema in
+`datapackage.json` (standard Frictionless tabular-data-package: types, enums,
+patterns, primary and foreign keys). `make validate` (stdlib-only,
+`scripts/validate.py`) enforces it plus the cross-field rules stated here, and runs
+automatically after the screen and aggregate stages. This file and `datapackage.json`
+must change in the same commit.
+
 ## data/repos.csv (one row per screened candidate, included or not)
 
 | Column | Type | Definition |
@@ -18,7 +25,21 @@ exist; consumers should treat unknown fields as errors.
 | map_method | enum | explicit-config, documented, structural (playbook §2 priority order) |
 | merge_convention | enum | squash, merge-commit, rebase, mixed |
 | included | boolean | corpus membership decision, frozen at screening |
-| exclusion_reason | code | empty when included; else one code from the reason vocabulary below |
+| exclusion_reason | code | empty when included; else one code from the screening-exclusion vocabulary below |
+
+### Closed screening-exclusion vocabulary (repos.csv only)
+
+| Code | Meaning |
+|---|---|
+| fails-monolith-criterion | not a single-deployable application/platform at HEAD |
+| fails-activity-gate | fewer than 200 commits in the last 24 months |
+| fails-history-gate | less than 2 years of commit history |
+| fails-size-gate | under 50k LOC of application code |
+| no-defensible-module-map | no mapping method of the protocol applies with >= 3 modules |
+| license-restriction | license or terms prevent the analysis |
+| clone-failed | repository unavailable or clone failed at screening |
+| out-of-population | group X/TOOL entry screened only for the record |
+| not-selected-stratification | passed all gates but not drawn in the ecosystem/enforcement stratification to 30 |
 
 ## data/module-maps/<repo>.md (one per included repo, frozen at screening)
 
@@ -77,7 +98,7 @@ Long format: `name,group,ecosystem,enforced,metric,window,value,computable,nc_re
 `enforced` = true when boundary_decl != none AND boundary_ci_blocking = true.
 `window` is empty for windowless metrics.
 
-## Closed n/c reason vocabulary (the only valid codes)
+## Closed n/c reason vocabulary (metric non-computability, metrics.json and study_b_long.csv)
 
 | Code | Meaning |
 |---|---|
