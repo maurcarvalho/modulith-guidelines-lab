@@ -1,0 +1,32 @@
+{
+  "name": "pimcore/pimcore",
+  "url": "https://github.com/pimcore/pimcore.git",
+  "sha": "8c45ef1975025a63565cd4766ce259d0301581dd",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "php",
+  "loc_total": 170403,
+  "loc_application": 117742,
+  "commits24mo": 995,
+  "history_years": 15.3,
+  "modules_named": 7,
+  "map_method": "explicit-config",
+  "merge_convention": "mixed",
+  "bot_authors": ["Pimcore Deployments Bot"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse first commit 2011-03-24; HEAD commit 2026-07-17",
+    "activity": "995 non-merge commits since 2024-07-17 after excluding standard bot pattern plus service account 'Pimcore Deployments Bot' (author audit)",
+    "monolith": "single platform codebase (CMS/PIM/DAM) deployed as one Symfony application; composer.json type=library because the platform core installs into the pimcore/skeleton host app; no service decomposition at HEAD (judgment logged in module map)",
+    "size": "cloc 2.10 canonical invocation in data/raw/pimcore/commands.sh: PHP 117609 + Twig 133 = 117742 (tests/, doc/, bin/, stubs/, translations, public assets, YAML/SQL/JSON data excluded)",
+    "module_map": "7 named Symfony bundles under bundles/* with bundle classes and dedicated PSR-4 prefixes in root composer.json; residual 'core' = lib/ + models/ (coverage 0.278); data/module-maps/pimcore.{md,json}",
+    "boundary_decl": "Symfony bundle manifests (e.g. bundles/SeoBundle/src/PimcoreSeoBundle.php) + PSR-4 autoload map; no per-bundle composer.json, so units are declared but no dependency graph",
+    "boundary_enforcement": "no deptrac/boundary config anywhere (grep across *.neon/*.yml/*.yaml); phpstan.neon is generic static analysis without layer rules; no structural per-bundle build isolation",
+    "merge_convention": "132/200 recent non-merge commits squash-suffixed (#NNNN); 218/1215 commits in 24mo are merges"
+  },
+  "notes": "Seed fields re-verified: mechanism 'Symfony bundles' and ground_truth 'bundles/*' confirmed present, but the seed loc_tier '~500k-1M' is wrong at HEAD (~118k application LOC after the v11+ extraction of most bundles to satellite repos). Key stratification datum: the bundle claim covers only 27.8% of PHP files; the majority lives in the unpartitioned lib/ + models/ core (mapped as residual). Bundles declare unit identity only, not edges; expect edges_declared n/c no-declared-graph in Phase 3 unless a lab-authored deptrac config is used (and flagged as ours). Blind rule honored: no graph/CCI/ISI computed."
+}

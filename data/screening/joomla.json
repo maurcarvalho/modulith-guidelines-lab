@@ -1,0 +1,34 @@
+{
+  "name": "joomla/joomla-cms",
+  "url": "https://github.com/joomla/joomla-cms.git",
+  "sha": "32122f5d747dcf485e6c4e944a426f18b44e1fc9",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "php",
+  "loc_total": 421397,
+  "loc_application": 340135,
+  "commits24mo": 1315,
+  "history_years": 20.8,
+  "modules_named": 242,
+  "map_method": "explicit-config (XML <extension> manifest per extension: 242 manifests parsed at HEAD = 36 components (one module across site/administrator/api client dirs, single manifest) + 25 site modules + 24 admin modules + 155 plugins + 2 templates; residual joomla-framework-core (libraries/src, layouts, includes, installation, cli), coverage 0.652)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "joomla-translation-bot <87496051+joomla-translation-bot@users.noreply.github.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2005-09-15, HEAD 2026-07-17 (~20.8y); git log --reverse; 52923 commits total",
+    "activity": "1397 non-merge commits since 2024-07-17 minus 82 bot-authored (joomla-translation-bot only; Amendment 2 pattern + repo audit, no dependabot/renovate authors despite renovate.json) = 1315; PASS >= 200",
+    "monolith": "single deployable CMS at HEAD: one install tree with root index.php front controller plus administrator/, api/, installation/ sub-applications sharing libraries/src and one composer.json; .drone.yml packager builds one distributable package; PASS",
+    "size": "cloc 2.10: loc_application 340135 = in-tree PHP 236165 + XML 47957 (manifests + form definitions, inclusion logged) + SQL 5990 + Vue 3064 + JS 1639 + SCSS 439 + HTML 118, plus build/media_source frontend source JS 32122 + SCSS 11377 + CSS 1248 + HTML 16; excludes tests/, locale INI dirs (30.6k), images/, vendored libraries/php-encryption + phpass, build tooling, JSON/YAML/MD/SVG data; loc_total 421397. Seed tier '~500k-1M' overstates: actual application code is ~340k. PASS >= 50k",
+    "module_map": "242 named extensions from XML manifests (grep -rl '<extension' over extension dirs); component com_x = one module spanning components/, administrator/components/, api/components/ and build/media_source/com_x (manifest declares all client folders + PSR-4 namespace); site and admin display modules are separate extensions (own manifests, disambiguated site/mod_x vs admin/mod_x); plugins plg_<group>_<name>; templates cassiopeia + atum. Residual joomla-framework-core = libraries/src (963 files, Joomla\\CMS framework), layouts/, includes/, cli/, installation/, system templates; module_map_coverage 0.652 (2850/4374 application-scope files). Frozen in data/module-maps/joomla.{md,json}",
+    "boundary_decl": "per-extension XML manifest (<extension type> + <namespace> + owned folders); manifests declare units only, NO cross-extension dependency field: edges_declared will be n/c no-declared-graph in Phase 3",
+    "boundary_enforcement": "none: no deptrac/boundary checker; phpstan.neon level 0 (style/deprecation only), ruleset.xml is PHPCS; the generated namespace map autoloads every extension into one process, nothing prevents cross-extension class references",
+    "commands": "data/raw/joomla/commands.sh"
+  },
+  "notes": "Group B claim verified: 20-year extension-based CMS whose manifests declare 242 in-tree extensions on a shared framework core (residual, 35% of files). Phase 3 flags: module count 242 > 200 triggers the giant sampling rule (10 central + 10 random; stratify by extension type, 155/242 are plugins, many single-class); manifests give units without edges, so a deptrac config would be ours, not theirs; invisible channels to count: string-named plugin events via dispatcher, bootComponent('com_x') string boot, HTMLHelper string service lookups, form-XML string class refs, cross-extension #__ table access. Blind rule respected: no dependency graph, no CCI value, no ISI."
+}

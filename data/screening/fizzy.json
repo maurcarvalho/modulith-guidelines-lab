@@ -1,0 +1,29 @@
+{
+  "name": "basecamp/fizzy",
+  "url": "https://github.com/basecamp/fizzy.git",
+  "sha": "595ebf58a4cbdce0ea516df649da557929d58288",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ruby-rails",
+  "loc_total": 56386,
+  "loc_application": 27520,
+  "commits24mo": 7982,
+  "history_years": 2.1,
+  "modules_named": null,
+  "map_method": null,
+  "merge_convention": null,
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "fails-size-gate",
+  "evidence": {
+    "history": "git log --reverse: first commit 2024-06-21, HEAD commit 2026-07-16 -> 2.1 years, narrowly passes gate (a); note public open-sourcing was 2025 but the repo ships full internal history from 2024-06",
+    "activity": "7982 non-merge commits since 2024-07-18 after excluding the standard bot pattern; author audit found only dependabot[bot] (125 commits), no other service accounts",
+    "monolith": "single Rails deployable: one Dockerfile + Kamal config/deploy.yml; saas/ is an in-repo overlay of the same app (Gemfile.saas), not a second service",
+    "size": "cloc 2.10 --fullpath --not-match-d on app/, lib/, saas/app, saas/lib excluding tests/vendor: application code 27520 (Ruby 11626, CSS 7148, ERB 5468, JavaScript 3278; SVG 291 + JSON 189 excluded as data assets) < 50000 -> FAIL, screening stopped at gate (d); loc_total 56386 is repo-wide minus vendored and includes tests, db schemas, config, docs",
+    "boundary": "no packwerk in Gemfile/Gemfile.lock, no package.yml, no engines; flat layer-first app/models (59 entries, model.rb + per-model concern subdirs)"
+  },
+  "notes": "CONTROL, screened for the record: deliberately vanilla Rails kanban tool open-sourced by 37signals in 2025. Anti-modular by philosophy: STYLE.md codifies the 37signals aesthetic (rich models, concerns, no boundary tooling); organization is layer-first Rails dirs with per-model concern subdirectories (e.g. app/models/card/), which are layers and rich-model decomposition, not domain modules. Definitive failure at the size gate (~27.5k application LOC vs 50k required); gates (a)-(c) passed before the stop, gate (e) module-map viability not evaluated. Blind rule honored: no dependency graph, CCI, or ISI computed; no module-map files written per FAIL protocol."
+}

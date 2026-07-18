@@ -1,0 +1,33 @@
+{
+  "name": "moodle/moodle",
+  "url": "https://github.com/moodle/moodle.git",
+  "sha": "23f47c2e4349231defd8cf56935558e41242ea8e",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "ecosystem": "php",
+  "loc_total": 1942598,
+  "loc_application": 1047305,
+  "commits24mo": 4569,
+  "history_years": 24.6,
+  "modules_named": 468,
+  "map_method": "explicit-config (lib/components.json registry: 45 plugin types + 80 subsystems; version.php census -> 326 top-level plugins + 84 subplugins via db/subplugins.json + 58 subsystem dirs as core_* modules; residual core, coverage 0.7939)",
+  "merge_convention": "merge-commit",
+  "bot_authors": ["AMOS bot <amos@moodle.org>"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2001-11-22, HEAD 2026-07-14 (git log --reverse | head -1); 24.6 years",
+    "activity": "4695 non-merge commits in 24 months minus 126 by AMOS bot <amos@moodle.org> (installer lang-file sync, only Amendment-2 service account; standard bot pattern zero hits, users.noreply addresses audited as human) = 4569",
+    "monolith": "single PHP deployable at HEAD: one webroot public/ with one config.php and index.php (post-MDL restructure, composer.json extra.haspublicdir=true), composer type moodle-core providing moodle/lms 5.2; no service decomposition, no per-component deployables",
+    "loc": "cloc 2.10 list-file method; loc_total = git ls-files minus 124 vendored locations from Moodle's own thirdpartylibs.xml manifests (41039 files, e.g. public/lib/google2-service 31631) = 1942598; loc_application further excludes tests/fixtures, lang/, amd/build (1614 files), yui/build (144), compiled theme CSS (boost+classic style/moodle.css, 99520 lines), counting code languages only (PHP 860509, JS 121747, Mustache 33380, SCSS 16922, CSS 11755, TS 1654, +misc) = 1047305; commands in data/raw/moodle/commands.sh",
+    "module_map": "mechanical census from lib/components.json (the registry \\core\\component autoloads from): 410 plugin units (440 version.php under public/ minus 22 test fixtures minus 8 vendored false positives; reconciliation zero missing) + 58 subsystem dirs = 468 named modules; longest-prefix-wins for nested plugintypes/subplugins; frozen in data/module-maps/moodle.{md,json}",
+    "boundary_decl": "lib/components.json (45 plugintypes, 80 subsystems) + per-plugin version.php ($plugin->component; 33 plugins also declare $plugin->dependencies) + db/subplugins.json + lib/plugins.json standard-plugin registry",
+    "boundary_enforcement": "none: no deptrac/phpstan/psalm boundary config in tree (git ls-files grep; only vendored composer/pcre PHPStan helpers); \\core\\component resolves components at runtime and the plugin manager checks version.php dependencies at install/upgrade, but no build/CI mechanism blocks undeclared cross-component references",
+    "boundary_ci_blocking": ".github/workflows/push.yml (name: Core) runs grunt build-freshness, Jest, PHPUnit matrix; no boundary job -> null per dictionary (enforcement = none)",
+    "merge_convention": "2726 merge commits / 7421 total in 24 months (36.7%); integrator merges of MDL-* topic branches; 0 of 4695 non-merge subjects carry (#NNNN) squash suffixes"
+  },
+  "notes": "Flagship group-A plugin-architecture specimen. Boundary declaration is rich (framework component registry consumed at runtime) but reference-level enforcement is absent: the expected Enforcement Gap datum, not an instrument error. Giant-sampling WILL trigger in Phase 3: 468 modules > 200 (loc_application 1.05M is under the 3M arm); composition skew for the stratified draw logged in the module map (40 block_*, 23 mod_*, 21 repository_*, 20 qbank_*, 18 qtype_*; mass sits in mod_* and core_* subsystems). Partial declared edge graph exists (33 version.php dependency declarations + subplugin->owner edges); expect high violation counts against it. Per-PR CCI will be n/c no-pr-linkage (MDL tracker workflow, merge-commit convention). Known invisible channels for Phase 3 quantification: db/hooks.php callbacks, legacy component_callback/lib.php functions, db/events.php observers, db/services.php externals, get_string cross-component references. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

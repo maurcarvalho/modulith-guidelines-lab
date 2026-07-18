@@ -1,0 +1,35 @@
+{
+  "name": "PrestaShop/PrestaShop",
+  "url": "https://github.com/PrestaShop/PrestaShop.git",
+  "sha": "8e637c529c3e2426ec11b9e1da93afa2155ce864",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "php",
+  "loc_total": 2372898,
+  "loc_application": 502167,
+  "commits24mo": 3896,
+  "history_years": 15.3,
+  "modules_named": 0,
+  "map_method": null,
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "dependabot[bot]",
+    "github-actions[bot]",
+    "prestonBot <prestonBot@users.noreply.github.com>"
+  ],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "no-defensible-module-map",
+  "evidence": {
+    "history": "git log --reverse: first commit 2011-04-12, HEAD 2026-07-15 (~15.3y); PASS",
+    "activity": "4165 non-merge commits since 2024-07-17; minus 254 standard-pattern bot commits (dependabot[bot] 248, github-actions[bot] 6) and 15 from service account prestonBot (found by author audit) = 3896; PASS",
+    "monolith": "single PHP application at HEAD: one composer.json (prestashop/prestashop, type project), one vendor tree; index.php, admin-dev/, admin-api/, webservice/, install-dev/ are front controllers of the same deployable; docker-compose.yml runs one app container + mysql + maildev; PASS",
+    "size": "cloc 2.10 --fullpath --not-match-d: loc_total 2372898 (XML 1345402 dominated by localization/ country packs); loc_application 502167 = PHP 370686 + TS 28033 + Twig 24464 + JS 23614 + SCSS 22468 + Smarty 12851 + Vue 9585 + CSS 5812, excluding tests/localization/translations/mails/img/docs/download/upload/cache/var and vendored js libs; data formats (JSON/YAML/XML/SVG/MD/TXT) excluded from the sum; PASS >= 50k; raw outputs data/raw/prestashop/cloc_total.json and cloc_app.json",
+    "module_map": "The claimed mechanism ships ZERO in-tree module instances at HEAD: modules/ tracks only .htaccess + index.php, .gitignore line 157 ignores modules/*; the ~70 native modules (ps_mainmenu, ps_facetedsearch, psgdpr, stats*...) are 74 prestashop/* composer packages of type 'prestashop-module' living in separate repos and installed into modules/ by composer/installers at build time (themes likewise: prestashop/classic, prestashop/hummingbird). The remaining core is layered, not partitioned: src/ = {Adapter, Core, PrestaShopBundle} (layers per protocol, not modules); domain names (Cart, Order, Product...) recur as slices ACROSS the layers (src/Core/Domain has 65 CQRS namespaces, parallel trees under Core/*, Adapter/*, PrestaShopBundle/*) plus a flat legacy classes/ (126 files, no domain subdirs) and controllers/{admin,front}. No deptrac config; phpstan.neon.dist is level-5 general analysis with modules/ commented out of its paths; in-repo docs/DEVELOPMENT.md describes docker services, not a module partition. Constructing per-domain modules would require researcher-invented cross-layer gluing, which none of the three mapping methods (explicit config > documented > structural) sanctions; no method yields >= 3 named in-tree domain modules",
+    "merge_convention": "6-month window: 582 merge vs 1339 non-merge commits, merge subjects 'Merge pull request #NNNNN'; only 5/1339 non-merge subjects carry a squash-style (#NNNN) suffix",
+    "commands": "data/raw/prestashop/commands.sh"
+  },
+  "notes": "Group B claim re-verified and failed on the redmine pattern: the module mechanism (composer-installers into modules/, hook system in src/Core/Hook + classes/Hook.php) is real and heavily used by the product, but every module instance is composer-external, so the single-repo unit of analysis contains an empty module set plus a layered Symfony+legacy hybrid core. Measuring the shipped shop would require composing ~70 third-party module repos into the tree, which violates the single-repo unit of analysis. Ground-truth field 'modules/ structure + composer': structure found empty, composer declares the instances as external packages. If the study later wants a PHP marketplace-modularity vignette, PrestaShop's composer.lock pins exact module versions and would support a multi-repo composition, out of scope here."
+}

@@ -1,0 +1,37 @@
+{
+  "name": "nextcloud/server",
+  "url": "https://github.com/nextcloud/server.git",
+  "sha": "89adeb73423b48d82bca13830b4eca567f75cf3d",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "PHP (+ Vue/TS frontend)",
+  "loc_total": 1284927,
+  "loc_application": 352663,
+  "commits24mo": 6735,
+  "history_years": 16.4,
+  "modules_named": 31,
+  "map_method": "explicit-boundary-config (appinfo/info.xml manifest per apps/* directory; shared core = residual)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "dependabot[bot]",
+    "copilot-swe-agent[bot]",
+    "nextcloud-command <nextcloud-command@users.noreply.github.com>",
+    "Nextcloud bot <bot@nextcloud.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2010-03-10, HEAD 2026-07-18 -> 16.4 years",
+    "activity": "6735 non-merge bot-excluded commits in 24 months (Amendment 2 pattern + service accounts nextcloud-command, bot@nextcloud.com)",
+    "monolith": "single PHP deployable: index.php/remote.php/public.php/occ entry points, one root composer.json; apps loaded into the same process by the core app manager (lib/, OC\\App); frontend compiled into dist/ of the same deployable",
+    "loc": "data/raw/nextcloud/cloc_total.json (repo minus 3rdparty/dist/vendor-bin/node_modules/apps/*/composer) and cloc_app.json (source languages only; tests, l10n, fixtures, build, contribute, apps/testing also excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "32/32 apps/* dirs carry appinfo/info.xml; apps/testing excluded as test scaffolding -> 31 named modules; map frozen in data/module-maps/nextcloud.{md,json}; module_map_coverage 0.4796, residual core holds 52.0% of mapped source files",
+    "merge_convention": "4545 merge vs 8989 non-merge commits in 24mo; 0/2516 six-month non-merge subjects end in (#NNNN); merge subjects are 'Merge pull request #NNNNN'",
+    "boundary_decl": "apps/<name>/appinfo/info.xml manifests (identity + platform version constraints only; <dependencies> holds <nextcloud>/<lib>/<command>, no app-to-app element exists in the schema or at HEAD: expect edges_declared nc no-declared-graph)",
+    "boundary_enforcement": "no deptrac or reference checker; psalm.xml type-checks core+apps and psalm-ocp.xml + build/psalm/OcpSinceChecker.php enforce annotation discipline on the OCP public surface in CI (static-code-analysis.yml), but nothing restricts app->OC-internal or app->app references; classified none per dictionary enum, OCP/OC convention logged as boundary-adjacent practice"
+  },
+  "notes": "Key map decision logged in data/module-maps/nextcloud.md: shared core and apps measured as one system; 31 production apps are the named modules, the platform core (lib/OC+OCP, core/, ocs/, entry points) is the residual (52.0% of mapped source files). info.xml dependency declarations checked per invocation: complete for platform constraints, empty for inter-app edges (units declared, edges not). Public-surface convention exists (OCP namespace, lib/public) and is CI-checked for annotation discipline: API Boundary Ratio computable at measurement time. Known invisible channels for measurement: OCP typed-event dispatcher, IBootstrap DI container registration, info.xml string class references (background-jobs, commands, repair-steps), \\OC::$server->get() service lookups, appManager->isEnabledForUser()-guarded cross-app calls (the guarded-edge idiom). loc_total 1.28M matches the ~1M tier; loc_application 353k after removing generated l10n (the bulk of JSON/JS lines) and tests."
+}

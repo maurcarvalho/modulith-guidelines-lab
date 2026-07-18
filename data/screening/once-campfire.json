@@ -1,0 +1,32 @@
+{
+  "name": "basecamp/once-campfire",
+  "url": "https://github.com/basecamp/once-campfire.git",
+  "sha": "df5ed25e14300a1722659a8038a0cc1ddf6fa8d9",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ruby-rails",
+  "loc_total": 26105,
+  "loc_application": 11299,
+  "commits24mo": 127,
+  "history_years": 0.9,
+  "modules_named": null,
+  "map_method": null,
+  "merge_convention": "merge-commit",
+  "bot_authors": ["dependabot[bot] (3 commits in the 24-month window; only bot/service account found by the full author|email audit)"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "fails-history-gate",
+  "evidence": {
+    "history": "git log: first public commit df76a22 dated 2025-08-15, HEAD 2026-07-16 (~0.92 years); FAIL < 2 years. Campfire shipped commercially via ONCE in early 2024 but was open-sourced (MIT) in August 2025 with a fresh history root, so the pre-release development history is not in the repository and cannot be measured",
+    "activity": "run for the record after the stop: 127 non-merge, bot-excluded commits since 2024-07-17 (130 raw minus 3 dependabot[bot]; Amendment 2 pattern plus full author|email audit found no other service accounts); also FAIL < 200, and 127 is the all-time total since history is shorter than the window",
+    "monolith": "not formally adjudicated (screen stopped at the history gate). Noted for the record: plainly a single deployable; one Dockerfile packages web app, background jobs, caching, file serving, and SSL for single-machine deployment (README 'Running your own Campfire instance')",
+    "size": "run for the record after the stop (the seed expected this gate to be the failure): canonical cloc 2.10 --fullpath --not-match-d on app/lib/config/db/script excluding vendor, test, tmp, log, public, db/migrate gives loc_application 11299 (Ruby 3548, JavaScript 3070, CSS 2720, ERB 1961; SVG/YAML data excluded); FAIL < 50k by >4x. loc_total 26105 includes a single 10001-line test fixture (test/performance/cookies.txt); without it the whole repo is ~16.1k lines, confirming the seed's ~20k tier",
+    "module_map": "gate not evaluated (stopped earlier); viability noted for the record: app/ contains only vanilla Rails layer directories (models, controllers, views, helpers, jobs, channels, javascript, assets); the subdirectories under app/models (account/, message/, room/, ...) are ActiveRecord concern folders per model, not domain modules; no domain partition with >= 3 named modules exists, so the repo would also be honestly unmappable (no-defensible-module-map) had it reached gate (e). No map files written per FAIL protocol",
+    "boundary": "boundary_decl none: no packwerk.yml, no packwerk/packs-rails in Gemfile or Gemfile.lock, no engines or gems-in-repo, no RuboCop boundary cops; CI is .github/workflows/ci.yml + publish-image.yml (tests, lint, image publish; no boundary job), so boundary_enforcement none, boundary_ci_blocking null",
+    "merge_convention": "35 merge commits vs 130 non-merge (~21% merge density); only 8/130 non-merge subjects end in (#NNNN); merge-commit dominant",
+    "commands": "data/raw/once-campfire/commands.sh"
+  },
+  "notes": "Control-group (group C) seed chosen precisely for its explicit ANTI-modular philosophy: 37signals/Basecamp's 'majestic monolith' stance (claim source: DHH, https://world.hey.com/dhh/once-again-3e99f755; mechanism field in repos.json: NONE, deliberately vanilla Rails). The philosophy is not stated inside the repo (grep for monolith/vanilla/majestic/omakase over README, CONTRIBUTING, docs finds nothing) but is structurally embodied at HEAD: pure Rails layer directories, no boundary tooling of any kind, no-build frontend (importmap-rails + propshaft, Gemfile), single-container deployment, and DHH himself is the third-most-active author (20 commits). Excluded at the first gate: the public history begins 2025-08-15 (~0.9 years), because the 2024 commercial ONCE release was open-sourced with a re-rooted history, so both the history gate and the activity gate (127 commits, which is also the all-time total) fail, and the size gate run for the record fails by >4x (11.3k application LOC vs 50k). The expected failure was the size gate; the actual first definitive failure is the history gate, cheaper in the gate order. The repo remains citable context as the canonical public artifact of the anti-modular control philosophy even though it cannot enter the corpus. Blind rule respected: no dependency graph, CCI, or ISI computed. Screening wall-clock ~15 min."
+}

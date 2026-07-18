@@ -1,0 +1,32 @@
+{
+  "name": "dolibarr/dolibarr",
+  "url": "https://github.com/dolibarr/dolibarr.git",
+  "sha": "07db77f07132a55c943bcee6a162ce7b1b9a1d0f",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "php",
+  "loc_total": 1326012,
+  "loc_application": 935055,
+  "commits24mo": 14297,
+  "history_years": 24.2,
+  "modules_named": 79,
+  "map_method": "explicit-config",
+  "merge_convention": "mixed",
+  "bot_authors": ["github-actions[bot]", "dependabot[bot]"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2002-04-29, HEAD 2026-07-17 (~24.2y); git log --reverse",
+    "activity": "14406 non-merge commits since 2024-07-17 minus 109 bot commits (github-actions[bot] 93, dependabot[bot] 16; Amendment 2 pattern, no per-repo service accounts in top-100 author audit) = 14297; PASS",
+    "monolith": "single PHP web application served from one htdocs/ webroot with a shared bootstrap (main.inc.php, master.inc.php, filefunc.inc.php), one installer (htdocs/install/), one config (htdocs/conf/); scripts/ are CLI utilities of the same codebase; no service decomposition at HEAD; PASS",
+    "size": "cloc 2.10: loc_total 1326012 (repo minus vendored htdocs/includes); loc_application 935055 = PHP 845072 + JS 57623 + CSS 19105 + SCSS 4758 + LESS 4738 + TS 3313 + HTML 446, excluding htdocs/includes (vendored), htdocs/langs (i18n), htdocs/custom, htdocs/install/mysql + doctemplates (schema/data), test/, dev/, doc/, and data-asset languages (JSON/YAML/SVG/SQL/Markdown); PASS >= 50k, matches ~1M roster tier",
+    "module_map": "ground truth found as claimed: 95 modXxx.class.php descriptor classes under htdocs/core/modules (37 with non-empty $this->depends). 79 map to source directories (58 scripted name-to-dir matches + 21 verified alias mappings for legacy French/nested paths); 16 are core-resident feature modules with no dedicated dir. Residual 'Core' module (htdocs/core, admin, public, theme, install, shared comm/compta remainders, scripts/) holds 56.4% of source files: module_map_coverage 0.436. PASS >= 3 named domain modules",
+    "boundary": "boundary_decl manifest: descriptors declare identity + activation depends; enforcement none: depends checked only at runtime module activation, no deptrac/phparkitect anywhere in repo or CI; PHPStan level 10 in CI is type analysis, not boundary rules",
+    "commands": "data/raw/dolibarr/commands.sh",
+    "map_files": "data/module-maps/dolibarr.md + .json (frozen)"
+  },
+  "notes": "Roster predicted a low scorer; screening confirms the shape without prejudging metrics: the declared module system is real and unusually explicit for its age (95 manifests, partial declared depends graph), but coverage of the declared partition over the source tree is only 0.436, with a 20-year framework core as residual and nested legacy locations (invoicing under compta/, proposals under comm/) that required 21 documented alias mappings. Enforcement is runtime-activation only. Known invisible channels for Phase 3: hookmanager->executeHooks, core/triggers, dol_include_once string includes, $conf->global flags."
+}

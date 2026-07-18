@@ -1,0 +1,38 @@
+{
+  "repo": "koel/koel",
+  "url": "https://github.com/koel/koel.git",
+  "sha": "81a3ca88d727bbe51ccb4054b2a2ff3a796e19a4",
+  "clone_date": "2026-07-17",
+  "modules": {
+    "subsonic": ["app/Values/Subsonic/**", "app/Exceptions/Subsonic/**", "app/Services/Subsonic/**", "app/Http/Responses/Subsonic/**", "app/Http/Requests/Subsonic/**", "app/Http/Controllers/Subsonic/**", "app/Console/Commands/Subsonic/**"],
+    "integrations": ["app/Http/Integrations/**", "app/Services/Integrations/**"],
+    "playlist": ["app/Values/Playlist/**", "app/Values/SmartPlaylist/**", "app/Services/Playlist/**", "app/Http/Requests/API/Playlist/**"],
+    "auth": ["app/Services/Auth/**", "app/Http/Requests/API/Auth/**", "app/Http/Controllers/API/Auth/**"],
+    "scanning": ["app/Values/Scanning/**", "app/Services/Scanners/**"],
+    "song-storage": ["app/Services/SongStorages/**"],
+    "streamer": ["app/Services/Streamer/**"],
+    "podcast": ["app/Casts/Podcast/**", "app/Values/Podcast/**", "app/Services/Podcast/**", "app/Http/Controllers/API/Podcast/**", "app/Http/Requests/API/Podcast/**"],
+    "core": ["app/**/*.php"]
+  },
+  "residual": "core",
+  "module_precedence": ["subsonic", "integrations", "playlist", "auth", "scanning", "song-storage", "streamer", "podcast", "core"],
+  "exclude": [
+    "vendor/**",
+    "node_modules/**",
+    "tests/**",
+    "resources/**",
+    "public/**",
+    "storage/**",
+    "bootstrap/**",
+    "config/**",
+    "routes/**",
+    "database/**",
+    "docs/**",
+    "api-docs/**",
+    "scripts/**",
+    "**/*.spec.ts",
+    "**/*.test.ts",
+    "**/__tests__/**"
+  ],
+  "notes": "First-match precedence assigns each app/**/*.php file to exactly one module; precedence order matters only for auth vs integrations (app/Http/Integrations/Lastfm/Auth/** belongs to integrations, matched first). Residual core catches the unnamespaced Laravel remainder (Models, flat Services like SongService/AlbumService, API controllers, Repositories, Events, Jobs, Listeners, Pipelines). Sub-threshold domain namespaces folded into core and logged in the .md: transcoding (9 files), radio (7), license (6). Frontend SPA (resources/assets/js, ~30.7k LOC TS+Vue) counts in loc_application but is scoped out of the module map (logged). File counts at SHA: subsonic 108, integrations 42, playlist 17, auth 16, scanning 15, song-storage 13, streamer 13, podcast 13, core 662 (640 + 22 sub-threshold); coverage 237/899 = 0.264."
+}

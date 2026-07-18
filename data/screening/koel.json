@@ -1,0 +1,30 @@
+{
+  "name": "koel/koel",
+  "url": "https://github.com/koel/koel.git",
+  "sha": "81a3ca88d727bbe51ccb4054b2a2ff3a796e19a4",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "php",
+  "loc_total": 121590,
+  "loc_application": 63083,
+  "commits24mo": 773,
+  "history_years": 10.6,
+  "modules_named": 8,
+  "map_method": "structural",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2015-12-06, HEAD 2026-07-13 (10.6 years)",
+    "activity": "773 non-merge commits since 2024-07-17 after excluding standard Amendment 2 bot pattern (dependabot[bot], 31 commits); no per-repo service accounts found; single dominant human author Phan An (745)",
+    "monolith": "single Laravel deployable: artisan + server.php + composer.json type=project; nginx.conf.example/Caddyfile.example serve one public/ docroot; Vue SPA embedded at resources/assets and built into the same deployable via vite.config.ts; no service split",
+    "size": "cloc 2.10: loc_application 63083 = PHP 32189 + Vue SFC 21375 + TypeScript 9253 + Blade 162 + JS 104, excluding tests/ (backend), co-located .spec.ts/__tests__ (frontend, 392+ files), resources/lang, database/factories+seeders, docs/, api-docs/, scripts/; loc_total 121590 repo-wide minus vendor/node_modules/storage/public. SEED EXPECTED fails-size-gate: not confirmed, the embedded Vue SPA (30.7k) plus PHP (32.2k) clears 50k; PHP alone would fail",
+    "module_map": "data/module-maps/koel.md + .json: 8 named domain-namespace modules via >= 10-file census (subsonic 108, integrations 42, playlist 17, auth 16, scanning 15, song-storage 13, streamer 13, podcast 13) + residual core (662); coverage 237/899 = 0.264; sub-threshold candidates transcoding (9), radio (7), license (6) folded into core",
+    "boundary": "no deptrac.yaml, no per-module composer.json, no Modules/ layout, single PSR-4 root App\\ -> app/; composer.json tooling is phpstan (types) and mago (format/lint); .github/workflows has lint/test/release jobs only, no boundary job"
+  },
+  "notes": "Control confirmed at screening: layer-first vanilla Laravel with no boundary declaration or enforcement; domain namespaces exist only where features grew large (Subsonic API compatibility surface, 108 files) or wrap external services (integrations). The seed entry predicted a size-gate failure; the gate passes because frontend application code inside the deployable counts per protocol step 2. Vue SPA (resources/assets/js) counts in loc_application but is scoped out of the module map (logged). Laravel DI container bindings, facades, event wiring, and ::class config references are the known invisible channels to quantify in Phase 3. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

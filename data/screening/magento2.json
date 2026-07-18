@@ -1,0 +1,35 @@
+{
+  "name": "magento/magento2",
+  "url": "https://github.com/magento/magento2.git",
+  "sha": "515d3dd3f21d961885d965a4dbea36c818ef0779",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "PHP (Magento module system)",
+  "loc_total": 2683010,
+  "loc_application": 1107132,
+  "commits24mo": 7564,
+  "history_years": 14.6,
+  "modules_named": 222,
+  "map_method": "explicit-boundary-config (registration.php + etc/module.xml + composer.json per app/code/Magento/* directory; framework/platform = residual)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "magento-devops-queue-mgr-svc <139211740+magento-devops-queue-mgr-svc@users.noreply.github.com> (452 commits in 24mo, all merges; excluded by no-merges filter, logged per Amendment 2)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": false,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2011-11-30, HEAD 2026-07-17 (14.6 years)",
+    "activity": "7564 non-merge commits in 24 months; Amendment 2 bot pattern matched 0 non-merge authors; service-account audit found magento-devops-queue-mgr-svc (merges only) and engcom-* Adobe Community Engineering vendor-worker group accounts (human-operated, 226 commits, not excluded; gate holds either way)",
+    "monolith": "root composer.json = magento/magento2ce, type project, single web entry pub/index.php + bin/magento CLI; vendor/ not committed; composer.json 'replace' lists all 222 magento/module-* packages, so the 222 modules live IN-REPO at app/code/Magento/* at HEAD and are composer-vendored only in downstream installs; setup/ installer ships in the same tree",
+    "loc": "data/raw/magento2/cloc_total.json (repo minus vendor/generated/var/node_modules and vendored lib/web libs: 2,683,010) and cloc_app.json (also minus dev/, **/Test/, **/i18n/, setup/performance-toolkit, .github; source languages only: PHP 809,326 + XML 94,853 + JS 87,764 + LESS 60,324 + HTML 28,184 + XSD 12,552 + CSS 10,637 + GraphQL 3,450 + XHTML 42 = 1,107,132); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "222/222 app/code/Magento/* dirs carry registration.php + etc/module.xml + composer.json; declared names Magento_<Dir> parsed mechanically, 1:1 with directories; map frozen in data/module-maps/magento2.{md,json}; module_map_coverage 0.8016; residual magento-platform (lib/internal framework 2,948 files, app/design themes, setup/, lib/web mage, pub/) holds 19.8% of mapped files",
+    "merge_convention": "6319 merge vs 7564 non-merge commits in 24mo (45.5% merge density); 625 'Merge pull request #' merges; only 16 non-merge subjects end in (#NNNN)",
+    "boundary_decl": "etc/module.xml <sequence> (load order, soft deps) + per-module composer.json require of magento/module-* (hard deps; e.g. Catalog declares 29 requires): declared dependency GRAPH exists, so Phase 3 edges_declared is computable (unlike identity-only manifests)",
+    "boundary_enforcement": "dev/tests/static/testsuite/Magento/Test/Integrity/DependencyTest.php ('Scan source code for incorrect or undeclared modules dependencies', declared/found/redundant maps via PhpRule, DiRule, DbRule, LayoutRule extractors) + CircularDependencyTest, DeclarativeDependencyTest, GraphQlDependencyTest, wired into the 'Code Integrity Tests' suite of dev/tests/static/phpunit.xml.dist: a first-party dedicated boundary checker",
+    "boundary_ci_blocking": "false on visible evidence: the sole GitHub workflow .github/workflows/pr-quality-gates.yml runs coding-standard checks only (php-lint/phpcs/phpmd/eslint), is itself gated behind repository variables, and does not invoke the static Integrity suite; no Travis/Jenkins/GitLab/Azure CI files in-repo; Adobe's internal pipeline (where the Integrity suite historically runs) is not observable from the repository"
+  },
+  "notes": "Ideal group B subject: full declared dependency graph (module.xml sequence + per-module composer requires) AND a first-party boundary checker (DependencyTest distinguishes declared vs found vs redundant deps, exactly the study's violations construct), against a reputation for tight coupling: high violation counts, if found, are the datum. Modules live at app/code/Magento/* at HEAD (not vendored); root composer replace confirms repo as canonical module source. 222 modules > 200 triggers the giant-repo sampling rule in Phase 3 (10 most central + 10 random; stratify the 40 *GraphQl companion modules). Residual magento-platform includes the Magento Framework (lib/internal), the interception/DI substrate: di.xml plugins, events.xml observers, layout XML, webapi.xml, and GraphQL stitching are the invisible channels to quantify at measurement. Soft (sequence) vs hard (composer require) dependency distinction maps onto guarded-violation annotation. engcom-* accounts judged human-operated group accounts, not bots (audit logged in module map)."
+}

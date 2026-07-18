@@ -1,0 +1,32 @@
+{
+  "name": "monicahq/monica",
+  "url": "https://github.com/monicahq/monica.git",
+  "sha": "e08e91734170b6bbd582cb578532c3948196124e",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "php",
+  "loc_total": 182224,
+  "loc_application": 77579,
+  "commits24mo": 79,
+  "history_years": 3.7,
+  "modules_named": 3,
+  "map_method": null,
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot] (78 of 157 raw commits in the 24-month window; only bot/service account found by the full author|email audit)"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "fails-activity-gate",
+  "evidence": {
+    "history": "git log: first commit 2021-12-04 (main is the v5 'Chandler' rewrite; the pre-2021 v4 history is not on this branch), HEAD 2025-08-30 (~3.7 years); PASS",
+    "activity": "79 non-merge, bot-excluded commits since 2024-07-17 (157 raw minus 78 dependabot[bot]; Amendment 2 pattern plus full author|email audit found no other service accounts); FAIL < 200. Not borderline: the last commit is 2025-08-30, ~10.5 months before the pin date, and even the most generous 24-month window ending at that last commit yields only 145",
+    "monolith": "not formally adjudicated (screen stopped at the activity gate). Noted for the record: single Laravel deployable (artisan, composer.json, docker-compose.yml, fortrabbit.yml, Inertia/Vue frontend built into the same app); would very likely PASS",
+    "size": "run for the record after the stop: cloc 2.10 (--fullpath --not-match-d) on app/ routes/ config/ database/ resources/ excluding tests, lang/ i18n (57,988), factories/seeders, public assets gives loc_application 77579 (PHP 44483, Vuejs Component 32804, the Vue frontend counts as it lives inside the deployable); would PASS >= 50k. loc_total 182224 excludes vendor/node_modules/storage/lockfiles; the seed's ~100-200k tier is reproduced only by counting lang/ and tests/ (42,258)",
+    "module_map": "gate not formally evaluated (stopped earlier); viability noted for the record: app/Domains/{Contact,Settings,Vault} holds 582 of 747 app PHP files, exactly 3 named domain namespaces at the top level (sub-dirs are ManageX feature slices), with a large layered residual (Models, Services, Http, Actions, ...); would sit exactly at the 3-named minimum, borderline. No map files written per FAIL protocol",
+    "boundary": "no deptrac/phparkitect anywhere (grep composer.json + workflows); app/Domains is a namespace convention only, no boundary declaration or checker; CI workflows are lint (pint), static_analysis (phpstan/psalm), tests, deploy, docker, release; boundary_decl none, boundary_enforcement none",
+    "merge_convention": "0 merge commits vs 157 non-merge in 24 months; 157/157 subjects end in (#NNNN); squash",
+    "commands": "data/raw/monica/commands.sh"
+  },
+  "notes": "Seed entry re-verified live; excluded at gate (b). Group C control candidate whose control semantics were partially wrong at HEAD: the seed expected a plain layered Laravel app/, but the v5 rewrite on main organizes most PHP under app/Domains (3 domains). Moot for the corpus: development has effectively stalled (last commit 2025-08-30; 79 bot-excluded commits in the pin-date 24-month window, and only 145 even in the most favorable window ending at the last commit). Blind rule respected: no dependency graph, CCI, or ISI computed. Screening wall-clock ~15 min."
+}

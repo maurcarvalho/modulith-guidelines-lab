@@ -1,0 +1,40 @@
+{
+  "name": "shopware/shopware",
+  "url": "https://github.com/shopware/shopware.git",
+  "sha": "c3c746c98dd61c81d43977866d6c3ed77521184c",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "PHP (Symfony) + Vue/JS",
+  "loc_total": 1867244,
+  "loc_application": 741464,
+  "commits24mo": 5346,
+  "history_years": 8.2,
+  "modules_named": 12,
+  "map_method": "explicit-config (two tiers: per-bundle composer.json + PHPat forbidden-edge rules for the 4 packages; config/bundles.php registers each Core domain as its own Symfony bundle class)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "shopware-octo-sts-app[bot]",
+    "shopware-octo-sts-app-2[bot]",
+    "octo-sts[bot]",
+    "dependabot[bot]",
+    "devin-ai-integration[bot]",
+    "github-actions[bot]"
+  ],
+  "boundary_decl": "other",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2018-04-19, HEAD 2026-07-17 (8.2 years)",
+    "activity": "5346 non-merge bot-excluded commits in 24 months (5402 total; Amendment 2 pattern; author audit found no non-pattern service accounts)",
+    "monolith": "single Symfony kernel (src/Core/Kernel.php); config/bundles.php registers Core.Framework/System/Content/Checkout/DevOps/Maintenance/Service/Profiling + Administration + Storefront + Elasticsearch into one application; root composer.json 'replace' subsumes shopware/{core,storefront,administration,elasticsearch}; Administration Vue app and Storefront JS compiled into the same deployable",
+    "loc": "data/raw/shopware/cloc_total.json (repo minus vendor/node_modules/dist/var/public-bundles) and cloc_app.json (src/ only, source languages, tests/snippets/fixtures/Demodata/spec-files excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "12 named modules (3 satellite bundles + 9 Core domain bundles) frozen in data/module-maps/shopware.{md,json}; module_map_coverage 0.9051; residual core-shared = src/Core/Migration (1025 files) + 7 Core root files",
+    "merge_convention": "0 merges vs 1521 non-merge commits in last 6 months; 400/400 recent subjects end in (#NNNN); the 934 merges in the 24mo window are older GitLab-era 'Merge branch ... into trunk' and backport merges",
+    "boundary_decl": "PHPat forbidden-edge rules in src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php (Core must not depend on Administration/Storefront/Elasticsearch, etc.); per-bundle composer.json with 'shopware/core' requires; enum 'other' = PHPat (PHP analogue of archunit); scope caveat: declared edges cover only the 4 bundle-tier packages, not Core's 9 internal domains",
+    "boundary_enforcement": "PHPat runs as PHPStan extension in 'composer run phpstan'; plus PackageAnnotationRule (every class needs #[Package(...)]), InternalClassRule/InternalMethodRule (@internal public-surface convention), ShipMonk composer-dependency-analyser step",
+    "boundary_ci_blocking": ".github/workflows/php.yml: 'phpstan' job runs composer run phpstan; final gate job lists phpstan as required (allowed-skips only for markdown-only changes)"
+  },
+  "notes": "Two-tier explicit map: bundle tier (Core, Administration, Storefront, Elasticsearch) has a declared+enforced dependency graph via PHPat; Core's 9 domain bundles are explicitly registered in config/bundles.php but carry no declared inter-domain edges (expect partial declared graph at measurement). Third boundary-adjacent channel logged but not path-mappable: mandatory #[Package('...')] class attribute naming 13 team-ownership domains that cross-cut directories, enforced by PHPStan. @internal annotations are the public-surface convention (API Boundary Ratio computable at measurement). Known invisible channels for measurement phase: Symfony DI XML wiring per module, event dispatcher subscribers, Flow/Webhook/App hooks, DAL string entity names, cross-bundle Twig template overrides, Administration Vue string-identifier module registry."
+}

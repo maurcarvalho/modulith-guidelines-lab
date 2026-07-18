@@ -1,0 +1,38 @@
+{
+  "name": "Sylius/Sylius",
+  "url": "https://github.com/Sylius/Sylius.git",
+  "sha": "9ab28ca4b5ad5797216fe14e72e4d6cfe29c3fdb",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "PHP (Symfony)",
+  "loc_total": 483488,
+  "loc_application": 114535,
+  "commits24mo": 4355,
+  "history_years": 14.9,
+  "modules_named": 41,
+  "map_method": "explicit-config (composer.json per package: 17 Components + 23 Bundles + Abstraction/StateMachine; phparkitect.php layer rules over the same partition)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "Sylius Bot <bot@sylius.org>",
+    "Sylius Bot <bot@sylius.com>",
+    "SyliusBot <bot@sylius.com>",
+    "dependabot[bot]"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2011-09-09, HEAD 2026-07-17 (~14.9 years)",
+    "activity": "4469 non-merge commits in 24 months minus 114 bot commits (Amendment 2 pattern + per-repo service account bot@sylius.*) = 4355",
+    "monolith": "single Symfony application at HEAD: root composer.json sylius/sylius, src/Kernel.php, bin/console, public/index.php, config/, docker-compose.yml; all 41 packages loaded into the one app (config/bundles.php); packages_split.yaml pushes read-only mirrors, the monorepo is the deployable",
+    "loc": "data/raw/sylius/cloc_total.json (483488, vendored/var/.github excluded) and cloc_app.json (114535 = PHP 99529 + Twig 12251 + SCSS 1755 + JS 1000; tests/spec/Behat/features/translations excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "41 packages each with composer.json (find src/Sylius -maxdepth 3 -name composer.json = 41); 2759 non-test PHP files mapped, 11 app-shell files outside, module_map_coverage 0.996, residual null; frozen in data/module-maps/sylius.{md,json}",
+    "merge_convention": "2081 merges vs 4469 non-merge in 24mo; maintainers merge with PR-titled merge commits ((#NNNN) suffix); 0/400 non-merge subjects carry (#NNNN)",
+    "boundary_decl": "per-package composer.json require sections declare the inter-package graph; monorepo-builder validate checks version interdependencies in CI; phparkitect.php additionally declares boundary rules (Component !-> Bundle; stand-alone Components/Bundles !-> Core/CoreBundle; Shop/Admin/Api mutually isolated) with named exemptions for Core, CoreBundle, Admin, Shop, Api, Payum",
+    "boundary_enforcement": "vendor/bin/phparkitect check runs in .github/workflows/ci_static-checks.yaml (no continue-on-error; only the symfony security:check step is advisory), alongside composer validate --strict, monorepo-builder validate, and bin/console lint:container",
+    "boundary_ci_blocking": "ci__minimal.yaml triggers on pull_request and calls ci_static-checks.yaml; all e2e/package jobs declare needs: static-checks, so a PHPArkitect failure fails the pipeline"
+  },
+  "notes": "Designed-modular counterpart to Magento, as expected: the ground-truth artifact (src/Sylius/{Component,Bundle}/* per-package composer.json) exists exactly as claimed, plus an unclaimed bonus: PHPArkitect boundary rules enforced blocking in PR CI, one of the few PHP subjects with a dedicated boundary checker. Declared graph for Study B = union of per-package composer requires with phparkitect exemptions treated as declared edges. Known invisible channels for the measurement phase (quantify then): Symfony DI container XML/YAML wiring, Twig string template paths, event dispatcher, doctrine mapping XML, API Platform resource config. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}
