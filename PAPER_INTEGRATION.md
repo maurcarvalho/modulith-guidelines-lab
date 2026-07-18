@@ -117,6 +117,21 @@ as the two tables; F2/F3/F6/F7 and T4/T6-T8 stay artifact-only and are cited by
 value. The corpus table (T1) can compress to one summary row per ecosystem with a
 pointer to the artifact.
 
+## H2. Name recognition as positioning (use it, carefully)
+
+The corpus contains systems every reviewer knows: GitLab, Kibana, Elasticsearch,
+Home Assistant, Discourse, Backstage, Magento 2, Keycloak, Ghost, n8n, Strapi,
+PostHog, Mastodon, Canvas LMS, OpenProject; the screened pool adds Grafana, Odoo,
+Moodle, Sentry, Nextcloud, Metabase, Liferay. All subjects are public repositories,
+so naming them is legitimate and every per-repo claim stays attributable to the
+artifact. Recommended placements:
+
+- **Abstract**: one clause, e.g. "across 30 active open-source monoliths including GitLab, Kibana, and Elasticsearch". Three names maximum; more reads as name-dropping.
+- **Corpus table T1**: full names (it will carry them anyway); the recognizability does the credibility work there.
+- **Vignettes**: named per the FINDINGS vignettes (spree/solidus, openproject, home-assistant); names make the Enforcement Gap forms concrete and memorable.
+- **Introduction**: at most one sentence noting the corpus spans widely deployed systems; do not enumerate there.
+- **Do not** imply endorsement by or collaboration with any named project, and do not rank named projects against each other outside the measured values; verdict labels stay vignette-internal per the standing rule.
+
 ## H. Cover-letter bullets, now with numbers
 
 - Predicted objection C1 answered by design: 59 screened, 30 measured, thresholds tested against practice, and the manuscript enacts the two revisions the data demands.

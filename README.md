@@ -21,6 +21,23 @@ which ones practice confirms, which need reframing, and which need revision.
 **Every number here is reproducible**: pinned SHAs, persisted commands, schema-validated
 tables, byte-identical regeneration demonstrated on a random spot-check.
 
+**Measured systems include** [GitLab](https://github.com/gitlabhq/gitlabhq) (1.2M LOC,
+53 bounded contexts), [Kibana](https://github.com/elastic/kibana) (4.8M LOC, 1,230
+declared plugins), [Elasticsearch](https://github.com/elastic/elasticsearch) (2.2M LOC,
+182 modules), [Home Assistant](https://github.com/home-assistant/core) (1,355
+integrations), [Discourse](https://github.com/discourse/discourse),
+[Backstage](https://github.com/backstage/backstage) (229 packages),
+[Magento 2](https://github.com/magento/magento2), [Keycloak](https://github.com/keycloak/keycloak),
+[Ghost](https://github.com/TryGhost/Ghost), [n8n](https://github.com/n8n-io/n8n),
+[Strapi](https://github.com/strapi/strapi), [PostHog](https://github.com/PostHog/posthog),
+[Mastodon](https://github.com/mastodon/mastodon), [Canvas LMS](https://github.com/instructure/canvas-lms),
+and [OpenProject](https://github.com/opf/openproject); the screened pool of 59 also
+covers [Grafana](https://github.com/grafana/grafana), [Odoo](https://github.com/odoo/odoo),
+[Moodle](https://github.com/moodle/moodle), [Sentry](https://github.com/getsentry/sentry),
+[Nextcloud](https://github.com/nextcloud/server), [Metabase](https://github.com/metabase/metabase),
+[cal.com](https://github.com/calcom/cal.com), and [Liferay](https://github.com/liferay/liferay-portal)
+(all screening rows retained with reasons in [`data/repos.csv`](data/repos.csv)).
+
 ---
 
 ## Navigate
