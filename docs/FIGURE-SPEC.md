@@ -43,3 +43,33 @@ Figures must survive grayscale printing without information loss:
 Figures are pure functions of `data/derived/` tables: `make figures` regenerates
 byte-comparable output (fixed random seeds for jitter). Any figure whose numbers
 cannot be traced to a derived table row does not ship.
+
+## Web variants (`analysis/figures/png/`)
+
+The figure set ships in two targets with different specs:
+
+- **Print PDFs** (`analysis/figures/*.pdf`): the spec above. Produced by
+  `scripts/figures.py` and `scripts/sensitivity.py`, IEEE single-column sizes,
+  grayscale-only, no titles. These are the paper deliverable and are never
+  written by the web script.
+- **Web PNGs** (`analysis/figures/png/*.png`): produced by
+  `scripts/figures_web.py`, one PNG per print figure, sized for README embedding
+  (1800 px wide: 12 in at 150 dpi, height per content; base font 12-13 pt).
+  Color and annotation are allowed here: figure titles, plain-language axis
+  labels that state each metric's definition, named repo annotations on
+  outliers, per-panel n and n/c counts, and explicit legend boxes with arm
+  counts spelled out.
+
+Web-variant conventions:
+
+- Palette is the colorblind-safe pair #0173B2 (blue, enforced in CI) and
+  #DE8F05 (orange, unenforced), PLUS marker-shape redundancy (enforced =
+  filled circle, unenforced = open triangle) so the figures still read in
+  grayscale.
+- Proposed defaults are a labeled dashed line ("default 0.2") plus a light
+  shaded band over the passing region with a "passes" annotation.
+- Same reproducibility contract as the print set: pure function of
+  `data/repos.csv` + `data/derived/` tables, jitter seed 20260718,
+  SOURCE_DATE_EPOCH pinned, so reruns are byte-comparable.
+- Annotated values (extremes, deltas, pass shares) are read from the derived
+  tables at render time, never hand-entered.
