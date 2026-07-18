@@ -1,0 +1,30 @@
+{
+  "name": "redmine/redmine",
+  "url": "https://github.com/redmine/redmine.git",
+  "sha": "6f3e103efa044c3c35c1f2e438b97de08bf4ba62",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ruby-rails",
+  "loc_total": 239193,
+  "loc_application": 76885,
+  "commits24mo": 1297,
+  "history_years": 20.1,
+  "modules_named": 0,
+  "map_method": null,
+  "merge_convention": "rebase",
+  "bot_authors": [],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "no-defensible-module-map",
+  "evidence": {
+    "history": "first commit 2006-06-28, HEAD 2026-07-15 (~20.1y); git log --reverse",
+    "activity": "1297 non-merge commits since 2024-07-17; only two human committers (Go MAEDA 808, Marius Balteanu 489), no bot authors found",
+    "monolith": "single Rails deployable at HEAD (config.ru, one app/ tree, one Gemfile); PASS",
+    "size": "cloc 2.10: loc_application 76885 = Ruby 48155 + ERB 17685 + JS 6636 + CSS 4373 + HTML 36, excluding test/, vendor/, tmp/, log/, files/, node_modules and i18n YAML (config/locales alone = 75878 LOC); PASS >= 50k. Seed tier '~200-500k' only holds when counting tests plus locale YAML (loc_total 239193)",
+    "module_map": "plugins/ contains only a README ('Put your Redmine plugins here.'): the claimed mechanism (lib/redmine/plugin.rb + plugin_loader.rb, verified present) is an extension point that declares ZERO modules at HEAD; real plugins live in third-party repos. Core is flat vanilla-Rails layers: app/models has no domain subdirs (only repository/ STI subclasses and concerns/), app/controllers only context_menus/. lib/redmine/* namespaces (scm, export, twofa, hook, field_format) are infrastructure utilities, not a domain partition of app/. Redmine's own 'modules' (10x project_module in lib/redmine/preparation.rb: issue_tracking, time_tracking, news, documents, files, wiki, repository, boards, calendar, gantt) are runtime permission/feature toggles mapping to controller actions, not to source-tree partitions. No packwerk, no engines/gemspecs, no bounded_contexts.yml. Constructing modules from filename prefixes (issue_*, wiki_*) would invent a partition the project does not claim; per protocol, layers are not modules and no mapping method yields >= 3 named domain modules",
+    "commands": "data/raw/redmine/commands.sh"
+  },
+  "notes": "Group B claim re-verified: the plugin system exists and is exercised only by test fixtures (test/fixtures/plugins/). At HEAD the deployable ships no plugins, so the boundary artifact declares an empty module set and the remainder is one unpartitioned 20-year Rails core: honestly unmappable rather than mappable-with-residual. If the study later wants a plugin-ecosystem vignette, measurement would require composing third-party plugin repos into the tree, which violates the single-repo unit of analysis. Ground-truth field 'plugins/* + lib/redmine/plugin.rb': mechanism file found, module instances absent."
+}

@@ -1,0 +1,36 @@
+{
+  "name": "opf/openproject",
+  "url": "https://github.com/opf/openproject.git",
+  "sha": "deefa5d02dcc079dd9f184e1560be3d8cee92788",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ruby-rails",
+  "loc_total": 1834873,
+  "loc_application": 396804,
+  "commits24mo": 17975,
+  "history_years": 20.1,
+  "modules_named": 30,
+  "map_method": "explicit-config",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "dependabot[bot]",
+    "copilot-swe-agent[bot]",
+    "OpenProject Actions CI <operations+ci@openproject.com>",
+    "OpenProject CI <operations+ci@openproject.com>"
+  ],
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2006-06-28, HEAD 2026-07-17",
+    "activity": "17975 non-merge bot-excluded commits since 2024-07-17 (audit: dependabot[bot], copilot-swe-agent[bot], operations+ci@openproject.com service account)",
+    "monolith": "Procfile (web/worker from one Rails app); docker/prod/Dockerfile all-in-one image; 30 engines loaded as path gems via Gemfile.modules group :opf_plugins; extensions/op-blocknote-hocuspocus Node sidecar (~423 LOC TS) is bundled into the same prod image under supervisord",
+    "size": "cloc 2.10 canonical invocations in data/raw/openproject/commands.sh; loc_application sums source languages only (Ruby 240381, TS 83618, ERB 45246, Sass/SCSS 17930, HTML 9352, JS 277)",
+    "module_map": "data/module-maps/openproject.md + .json: 30 named engines (modules/<name>/**, each with <name>.gemspec + lib/**/engine.rb) + residual core (app/,lib/,lib_static/,db/), coverage 0.398 of non-test .rb files",
+    "boundary_decl": "per-module gemspec + engine.rb (e.g. modules/costs/costs.gemspec, modules/costs/lib/costs/engine.rb); module set declared in Gemfile.modules; sparse inter-module add_dependency edges (grids x2, openproject-webhooks x2, costs, openproject-auth_plugins)",
+    "boundary_enforcement": "no packwerk.yml/package.yml/package_todo.yml anywhere; no packwerk in Gemfile.lock; no boundary cop in .rubocop.yml; all 30 engines load into one bundle with globally visible constants; no per-gem CI isolation (.github/workflows has rubocop-core/eslint-core/test-core, no boundary job)"
+  },
+  "notes": "Seed entry re-verified live: ground_truth 'modules/* each an engine with engine.rb' holds exactly (30/30 with gemspec + engine.rb). Seed loc_tier ~500k-1M refers to raw Ruby+TS including tests (Ruby alone 682k); source-only loc_application is 397k. Central Angular workspace (frontend/src, ~84k LOC TS) counted in loc_application but scoped out of the module graph; module-owned frontend (modules/*/frontend) stays in module globs. Residual core is 60% of mapped non-test .rb files: the engines partition the periphery, not the Redmine-descended core. Declared inter-module gemspec graph exists but is sparse; no boundary checker of any kind, so the Phase 3 declared-vs-actual comparison will measure the Enforcement Gap directly. Blind rule honored: no graph/CCI/ISI computed."
+}

@@ -1,0 +1,66 @@
+{
+  "repo": "alphagov/whitehall",
+  "url": "https://github.com/alphagov/whitehall.git",
+  "sha": "de262c088dd6114f67b3e62065e07ccb1657235f",
+  "clone_date": "2026-07-17",
+  "modules": {
+    "publishing-api-integration": [
+      "app/presenters/publishing_api.rb",
+      "app/presenters/publishing_api/**/*.rb",
+      "lib/whitehall/publishing_api.rb",
+      "lib/whitehall/publishing_api/**/*.rb",
+      "app/sidekiq/publishing_api_*.rb",
+      "app/sidekiq/present_page_to_publishing_api_job.rb",
+      "app/sidekiq/patch_links_publishing_api_job.rb",
+      "lib/present_page_to_publishing_api.rb",
+      "lib/publishes_to_publishing_api.rb"
+    ],
+    "asset-manager-integration": [
+      "app/services/asset_manager.rb",
+      "app/services/asset_manager/**/*.rb",
+      "app/sidekiq/asset_manager_*.rb",
+      "app/sidekiq/publish_attachment_asset_job.rb",
+      "app/sidekiq/delete_attachment_asset_job.rb",
+      "lib/asset_manager_access_limitation.rb",
+      "lib/whitehall/asset_manager_storage.rb"
+    ],
+    "authority": [
+      "lib/whitehall/authority.rb",
+      "lib/whitehall/authority/**/*.rb"
+    ],
+    "taxonomy": [
+      "lib/taxonomy.rb",
+      "lib/taxonomy/**/*.rb",
+      "lib/tasks/taxonomy/**/*.rb"
+    ],
+    "configurable-documents": [
+      "app/models/configurable_content_blocks/**/*.rb",
+      "app/models/configurable_document_type.rb",
+      "app/models/standard_edition.rb",
+      "app/models/standard_edition/**/*.rb",
+      "app/services/standard_edition/**/*.rb",
+      "app/services/standard_edition_migrator.rb",
+      "app/services/standard_edition_migrator/**/*.rb",
+      "app/sidekiq/standard_edition_migrator_job.rb"
+    ],
+    "whitehall-core": [
+      "app/**/*.rb",
+      "lib/**/*.rb"
+    ]
+  },
+  "exclude": [
+    "vendor/**",
+    "node_modules/**",
+    "test/**",
+    "spec/**",
+    "features/**",
+    "tmp/**",
+    "log/**",
+    "public/**",
+    "db/**",
+    "config/locales/**",
+    "app/assets/**"
+  ],
+  "residual": "whitehall-core",
+  "notes": "whitehall-core globs are the universe remainder: a file belongs to the first named module whose globs match; otherwise, if it matches app/**/*.rb or lib/**/*.rb and no exclusion, it is residual. module_map_coverage = 139/672 = 0.2068."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "forem/forem",
+  "url": "https://github.com/forem/forem.git",
+  "sha": "37f7fa603dbf924ccdadc5862f4c46f4090ebf6e",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "Ruby (Rails)",
+  "loc_total": 434863,
+  "loc_application": 157164,
+  "commits24mo": 1287,
+  "history_years": 8.4,
+  "modules_named": 26,
+  "map_method": "structural-convention: domain-namespace mapping (namespace under >= 2 Rails layer dirs, domain-oriented), residual module 'core', coverage 0.366",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]", "dependabot-preview[bot]", "depfu[bot]", "exe-dev-github-integration[bot]", "Copilot"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2018-02-28, HEAD 2026-07-17",
+    "activity": "1287 non-merge commits since 2024-07-17 after excluding standard bot pattern + per-repo service account 'Copilot' (21 commits)",
+    "monolith": "Procfile: web=puma + sidekiq_worker off single Rails codebase; single Dockerfile/Containerfile; no in-tree engines or separate deployables",
+    "loc": "cloc 2.10 --fullpath --not-match-d; application = Ruby 64254 + JS 20856 + JSX 16819 + ERB 34514 + SCSS 20061 + CSS 649 + HTML 11 (tests/e2e/public/docs/swagger/db/locales excluded; frontend app/javascript counted per protocol)",
+    "module_map": "data/module-maps/forem.md + .json; 26 named domain namespaces (articles, users, notifications, admin, comments, ...), residual 'core' holds all flat top-level AR models; coverage 712/1945 = 0.366",
+    "boundary": "no packwerk in Gemfile, no engines/gemspecs, no bounded-context config; .github/workflows/ci.yml runs rspec, no boundary-check job"
+  },
+  "notes": "Group C control behaves as expected: no boundary claim, no enforcement. Domain partition exists only in the service/worker/controller layers; ActiveRecord models are flat and fall into the residual, which depresses coverage to 0.366 and predicts shared-AR coupling as the dominant channel at full evaluation. 'admin' (304 files) is a UI-area namespace kept as a named module (judgment logged in map). app/javascript (~66k LOC Preact) counts toward loc_application but is scoped out of the module graph. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

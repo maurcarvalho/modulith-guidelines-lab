@@ -1,0 +1,38 @@
+{
+  "name": "discourse/discourse",
+  "url": "https://github.com/discourse/discourse.git",
+  "sha": "30d8364f0abba8599fc0b82df0d9017b54d85d21",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "Ruby (Rails) + Ember",
+  "loc_total": 2431676,
+  "loc_application": 875232,
+  "commits24mo": 9786,
+  "history_years": 13.4,
+  "modules_named": 44,
+  "map_method": "explicit-boundary-config (plugin.rb manifest per plugins/* directory; core = residual)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "dependabot[bot]",
+    "github-actions[bot]",
+    "discourse-patch-triage[bot]",
+    "Discourse Translator Bot <discourse.translator.bot@gmail.com>",
+    "discoursebot <team@discourse.org>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2013-02-05, HEAD 2026-07-17",
+    "activity": "9786 non-merge bot-excluded commits in 24 months (Amendment 2 pattern + service accounts discourse.translator.bot@gmail.com, team@discourse.org)",
+    "monolith": "config.ru runs Discourse::Application; single Gemfile; 44 plugins loaded into the same Rails process via lib/plugin/instance.rb; frontend/ Ember workspace compiled into the same deployable",
+    "loc": "data/raw/discourse/cloc_total.json (all languages minus vendor/node_modules/public) and cloc_app.json (source languages only, tests/locales/fixtures/images also excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "44/44 plugins/* dirs carry plugin.rb; map frozen in data/module-maps/discourse.{md,json}; module_map_coverage 0.3763, residual core holds 62.4% of mapped source files",
+    "merge_convention": "6 merge vs 11812 non-merge commits in 24mo; 3657/3827 six-month subjects end in (#NNNN)",
+    "boundary_decl": "plugins/<name>/plugin.rb manifests (identity only, no dependency declarations: expect edges_declared nc no-declared-graph)",
+    "boundary_enforcement": "no packwerk/packs or reference checker; Discourse/Plugins/* rubocop cops (.rubocop.yml) enforce plugin namespace hygiene only, run blocking in .github/workflows/linting.yml; classified none per dictionary enum, logged as boundary-adjacent practice"
+  },
+  "notes": "Key map decision logged in data/module-maps/discourse.md: core and plugins measured as one system; 44 bundled plugins are the named modules, core is the residual monolith (62.4% of mapped source files), themes/ assigned to core, migrations/ importer toolkit excluded. awesomerobot is a human despite the name. Known invisible channels for measurement phase: DiscoursePluginRegistry hooks, SiteSetting-gated wiring, defined?-guarded cross-plugin references, Ember resolver string lookups."
+}

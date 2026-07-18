@@ -1,0 +1,31 @@
+{
+  "name": "alphagov/whitehall",
+  "url": "https://github.com/alphagov/whitehall.git",
+  "sha": "de262c088dd6114f67b3e62065e07ccb1657235f",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ruby-rails",
+  "loc_total": 143636,
+  "loc_application": 51033,
+  "commits24mo": 2995,
+  "history_years": 14.8,
+  "modules_named": 5,
+  "map_method": "structural",
+  "merge_convention": "merge-commit",
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2011-09-19, HEAD 2026-07-17 (git log --reverse)",
+    "activity": "2995 non-merge bot-excluded commits since 24 months ago; only bot author dependabot[bot] (710 commits excluded)",
+    "monolith": "single Rails deployable: one Dockerfile (govuk-ruby-base image), Procfile web=unicorn + worker=sidekiq from the same tree; no engines/gemspecs at HEAD",
+    "size": "cloc 2.10 canonical run: Ruby 31561 + ERB 16468 + JS 1791 + SCSS 1213 = 51033 application LOC; loc_total 143636 minus vendor/node_modules",
+    "module_map": "5 named domain/integration namespaces (publishing-api-integration 83, asset-manager-integration 13, authority 18, taxonomy 6, configurable-documents 19 files) + residual whitehall-core (533); coverage 139/672 = 0.2068; frozen in data/module-maps/whitehall.{md,json}",
+    "merge_convention": "24mo: 1945 merges / 5650 total, 1 squash-style (#NNNN) subject suffix among 3705 non-merge commits",
+    "boundary": "no packwerk.yml/package.yml, no gemspecs, no packwerk in Gemfile or CI; ci.yml jobs are lint/security/test only"
+  },
+  "notes": "Control passes all gates but the size gate is narrow: seed's ~200k tier reflects the whole repo (143.6k total, ~75k of Ruby is test code); application LOC is 51.0k, just above the 50k gate under the canonical exclusions (db/ and config/locales excluded; including hand-written db migrations would add ~4k and does not change the decision). Vanilla Rails layer layout with a flat ~150-model ActiveRecord core; the 5 named modules are peripheral subdomain/integration namespaces, so module_map_coverage is low (0.21), the expected shape for a group C control under the residual-module rule. A Rails engine (content block manager, ADR 0004) existed in history but was extracted before HEAD."
+}

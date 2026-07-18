@@ -1,0 +1,33 @@
+{
+  "name": "spree/spree",
+  "url": "https://github.com/spree/spree.git",
+  "sha": "3b2a8625f1009f9ff9d12468c039702bf2697baf",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ruby-rails",
+  "loc_total": 436388,
+  "loc_application": 136998,
+  "commits24mo": 3268,
+  "history_years": 18.4,
+  "modules_named": 5,
+  "map_method": "explicit-config",
+  "merge_convention": "mixed",
+  "bot_authors": ["mintlify[bot]", "github-actions[bot]", "dependabot[bot]"],
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2008-02-25 (git log --reverse), HEAD 2026-07-17",
+    "activity": "3268 non-merge bot-excluded commits since 2024-07-17; bots: mintlify[bot] 147, github-actions[bot] 42, dependabot[bot] 12",
+    "monolith": "spree/README.md (gems mount into one Rails app via meta-gem + template.rb); packages/README.md shows packages/ is npm client SDKs/tooling plus the dashboard SPA served by the deployable through the spree_dashboard gem (its gemspec: 'dashboard and the Admin API share one origin')",
+    "size": "cloc 2.10 canonical invocation in data/raw/spree/commands.sh; loc_application 136998 (Ruby 62813, TypeScript 51620, ERB 13422, JS 5679, CSS 3437); Ruby-only already clears the 50k gate",
+    "module_map": "5 gems each with own gemspec under spree/ (core, api, admin, dashboard, emails); meta-gem spree excluded from map (installer only, 3 lib files); coverage 3362/3372 = 0.997; frozen in data/module-maps/spree.{md,json}",
+    "boundary_decl": "spree/core/spree_core.gemspec, spree/api/spree_api.gemspec, spree/admin/spree_admin.gemspec, spree/dashboard/spree_dashboard.gemspec, spree/emails/spree_emails.gemspec; declared inter-gem deps: api->core, spree(meta)->core+api, admin/emails/dashboard->spree(meta)",
+    "boundary_enforcement": ".github/workflows/tests.yml: per-gem matrix (core/api/admin/emails/dashboard), each suite bundles and builds a test app from its own gem directory, so undeclared cross-gem references fail structurally; no packwerk found",
+    "boundary_ci_blocking": "tests.yml runs on pull_request for spree/** paths; failing jobs block the standard GitHub merge flow",
+    "merge_convention": "99 merges vs 3469 non-merge commits in 24mo; 86/200 recent subjects carry (#NNNN) squash suffix; heavy direct pushes (top author 2600 commits/24mo)"
+  },
+  "notes": "Repo restructured at HEAD into a dual monorepo: Ruby gems under spree/ (the deployable platform) and a pnpm/Turbo TypeScript workspace under packages/ (npm SDKs, CLI, scaffolder, docs bundle, and the in-development React dashboard SPA that will replace the spree/admin engine in Spree 6). Scope decision logged: TS packages excluded from the module graph; packages/dashboard{,-core,-ui} counted in loc_application as frontend code inside the deployable. Meta-gem 'spree' is not a module; Phase 3 declared graph must expand admin/emails/dashboard -> spree(meta) transitively to core+api. Blind rule respected: no dependency graph, CCI, or ISI computed. Screening wall-clock ~30 min (gates 10, map 10, stratification 5, artifacts 5)."
+}

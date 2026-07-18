@@ -1,0 +1,35 @@
+{
+  "repo": "mastodon/mastodon",
+  "url": "https://github.com/mastodon/mastodon.git",
+  "sha": "9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456",
+  "clone_date": "2026-07-17",
+  "match_rule": "first-match in listed module order; nested namespaces resolve to the innermost (most specific) domain namespace, so admin/fasp and admin/trends paths belong to fasp and trends, not admin",
+  "modules": {
+    "activitypub": ["app/**/activitypub/**"],
+    "fasp": ["app/**/fasp/**"],
+    "trends": ["app/**/trends/**"],
+    "webhooks": ["app/**/webhooks/**", "app/models/webhook.rb"],
+    "annual_report": ["app/**/annual_report/**", "app/lib/annual_report.rb"],
+    "account_suggestions": ["app/models/account_suggestions/**", "app/models/account_suggestions.rb"],
+    "admin": ["app/**/admin/**"],
+    "core": ["app/**/*.rb", "app/views/**"]
+  },
+  "residual": "core",
+  "exclude": [
+    "spec/**",
+    "vendor/**",
+    "node_modules/**",
+    "config/locales/**",
+    "db/migrate/**",
+    "app/javascript/**",
+    "streaming/**",
+    "public/**",
+    "dist/**",
+    "chart/**",
+    "log/**",
+    "tmp/**"
+  ],
+  "module_map_coverage": 0.3365,
+  "coverage_basis": "app/ .rb + .haml files excluding app/javascript; 524 of 1557 files in named modules; residual core = 1033 files",
+  "bot_authors": ["renovate[bot]", "github-actions[bot]"]
+}

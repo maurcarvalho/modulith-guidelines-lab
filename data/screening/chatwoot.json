@@ -1,0 +1,30 @@
+{
+  "name": "chatwoot/chatwoot",
+  "url": "https://github.com/chatwoot/chatwoot.git",
+  "sha": "a61a8bfbc63bbfee1c981b8e80748a1bae87fde6",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ruby-rails",
+  "loc_total": 1064749,
+  "loc_application": 235210,
+  "commits24mo": 2015,
+  "history_years": 6.9,
+  "modules_named": 12,
+  "map_method": "structural",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]", "Chatwoot Bot (92152627+chatwoot-bot@users.noreply.github.com, also authors as 'Captain')"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2019-08-14, HEAD 2026-07-17",
+    "activity": "2015 non-merge commits since 2024-07-17 after excluding standard bot pattern plus chatwoot-bot service account (65 commits)",
+    "monolith": "docker-compose.production.yaml: rails + sidekiq run from one chatwoot/chatwoot image; Procfile/app.json single Rails deployable; enterprise/ is in-process edition code, not a service",
+    "size": "cloc 2.10 on app+enterprise+lib excluding tests/mocks/stories/fixtures/locales, code languages only: 235210 (Ruby 59052, Vue SFC 127193, JS 42902, ERB/SCSS/liquid/TS rest); loc_total is repo minus vendored dirs and includes 608k JSON locale/fixture lines",
+    "module_map": "data/module-maps/chatwoot.md + .json: 12 named domain-namespace modules (captain 129 files, conversations 42, integrations 40, whatsapp 37, messages 24, twilio 22, instagram 13, data_import 13, channel 12, notification 11, crm 10, voice 8) + residual core (775 files); coverage 0.318",
+    "boundary": "no packwerk.yml/package.yml, no packwerk/packs in Gemfile, no engines; rubocop/ holds 4 style-level custom cops only; .github/workflows has lint/spec/docker jobs, no boundary job"
+  },
+  "notes": "Control confirmed at screening: layer-first vanilla Rails with no boundary declaration or enforcement; domain-namespace map is viable but covers only 31.8% of backend .rb files, the rest is unnamespaced core (Conversation/Message/Contact/Inbox/Account and api controllers). Vue SPA (app/javascript, ~170k LOC) counts in loc_application but is scoped out of the module map (logged). Enterprise:: prepend overlay, Wisper-style listeners/dispatchers, and ActiveRecord class_name strings are the known invisible channels to quantify in Phase 3. Per-repo bot regex must add 'chatwoot-bot'. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

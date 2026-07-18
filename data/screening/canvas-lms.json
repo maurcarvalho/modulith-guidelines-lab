@@ -1,0 +1,32 @@
+{
+  "name": "instructure/canvas-lms",
+  "url": "https://github.com/instructure/canvas-lms.git",
+  "sha": "1c9f0bb8013ed69c4f2efe11fd483025469b7e6c",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "Ruby (Rails)",
+  "loc_total": 4486505,
+  "loc_application": 1050747,
+  "commits24mo": 12186,
+  "history_years": 15.2,
+  "modules_named": 58,
+  "map_method": "explicit-boundary-config (gems-in-monorepo: 52 gemspec gems + 6 Rails plugin engines under gems/plugins; residual host app, coverage 0.105)",
+  "merge_convention": "rebase",
+  "bot_authors": ["Jenkins <svc.cloudjenkins@instructure.com>"],
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2011-01-31, HEAD 2026-04-30 (git log --reverse | head -1)",
+    "activity": "15752 non-merge commits in 24 months minus 3566 by svc.cloudjenkins (translation-sync service account; only Amendment-2 hit) = 12186",
+    "monolith": "single Rails deployable: config.ru runs Rails.application; all gems path-loaded into the one process via Gemfile.d/app.rb; Dockerfile.production builds one image",
+    "loc": "cloc 2.10; loc_application = Ruby 300509 + ERB 43136 + TS 378547 + JS 153541 + JSX 119028 + SCSS 39075 + CSS 1520 + Handlebars 9005 + GraphQL 6386 (tests, locales, public/, doc/, vendored excluded); commands in data/raw/canvas-lms/commands.sh",
+    "module_map": "58 named units: every gems/<name>/ with a .gemspec (52) + gems/plugins/<name>/ Rails engines (6); no packwerk anywhere; frozen in data/module-maps/canvas-lms.{md,json}",
+    "boundary_decl": "58 gemspecs with spec.add_dependency; inter-gem edges declared as gem \"x\", path: \"../x\" in per-gem Gemfiles (e.g. gems/bookmarked_collection/Gemfile)",
+    "boundary_enforcement": "per-gem CI isolation: gems/test_all_gems.sh runs each gem's test.sh in its own bundle; undeclared sibling references fail to load",
+    "boundary_ci_blocking": "Jenkinsfile stage 'Vendored Gems' (line 603) dispatches /Canvas/test-suites/vendored-gems -> build/new-jenkins/test-gems.sh (errexit); gate runs on Instructure's internal Gerrit+Jenkins queue (Change-Id trailers, zero merge commits), not visible as a GitHub check"
+  },
+  "notes": "Worst-case organic specimen, as expected: the gem/engine mechanism is real and structurally enforced but covers only ~10.5% of backend Ruby files; the residual host app (app/, lib/) holds the other 89.5%. Frontend (ui/, packages/) is scoped out of the module system but counted in loc_application (~707k of it). Enforcement is one-directional: gems cannot reach undeclared code, but the host app freely references every gem. Domain/utility split of the 58 units is logged in the module map for analysis slicing; the >=3 named domain modules gate is met by the 6 plugin engines plus domain gems (live_events, incoming_mail_processor, lti_outbound, ...). Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

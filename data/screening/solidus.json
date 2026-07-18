@@ -1,0 +1,32 @@
+{
+  "name": "solidusio/solidus",
+  "url": "https://github.com/solidusio/solidus.git",
+  "sha": "d4463ad0109036caf507624ad521dd9879406bd9",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ruby-rails",
+  "loc_total": 189287,
+  "loc_application": 67218,
+  "commits24mo": 1419,
+  "history_years": 18.4,
+  "modules_named": 7,
+  "map_method": "explicit-config",
+  "merge_convention": "merge-commit",
+  "bot_authors": ["dependabot[bot] (21 commits, all before the 24-month window; 0 bot commits in window)"],
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log: first commit 2008-02-25, HEAD 2026-07-17 (~18.4 years)",
+    "activity": "1419 non-merge, bot-excluded commits since 2024-07-17 (Amendment 2 pattern matched 0; full-history service-account audit found only dependabot[bot], pre-window)",
+    "monolith": "single e-commerce platform released as co-versioned engine gems from one repo: umbrella solidus.gemspec pins solidus_api/backend/core/legacy_promotions/sample at s.version; one root Gemfile wires all gems by path:; docker-compose.yml + Procfile.dev boot a single dev app",
+    "size": "canonical cloc 2.10 invocation (--fullpath --not-match-d spec/vendor/node_modules/fixtures/docs/config-locales, code languages only): loc_application 67218 (Ruby 42127, ERB 16355, JS 4912, SCSS 2969); loc_total 189287",
+    "module_map": "7 gems with gemspecs (core, api, backend, admin, promotions, legacy_promotions, sample); storefront scoped out (no gemspec, app template); module_map_coverage 0.915; frozen in data/module-maps/solidus.{md,json}",
+    "boundary_decl": "per-gem *.gemspec add_dependency declarations (e.g. backend/solidus_backend.gemspec -> solidus_api, solidus_core)",
+    "boundary_enforcement": ".github/workflows/test.yml runs one test_solidus.yml job per gem; each job cds into the gem, builds a per-gem dummy app (rake test_app) and runs that gem's spec suite, so references outside the gem's declared dependency closure fail its suite",
+    "boundary_ci_blocking": "test.yml triggers on push to main and pull_request; a failing per-gem RSpec job fails the workflow check (branch-protection required-check settings not verifiable from the clone)"
+  },
+  "notes": "Re-screened fresh after the discarded Phase 0 pilot; module map re-derived from scratch. repos.json ~200-500k tier reflects spec-inclusive raw line counting (238479 total lines; Ruby specs alone are 69083 code lines); canonical loc_application is 67218 and the pilot's ~100k figure is not reproduced by the canonical definition. Merge convention is merge-commit (375 merges vs 1419 non-merge in window), so per-PR CCI aggregation should be feasible in the evaluation phase. Blind rule respected: no dependency graph, CCI, or ISI computed; declared gemspec edges transcribed into the module-map log for later phases only."
+}

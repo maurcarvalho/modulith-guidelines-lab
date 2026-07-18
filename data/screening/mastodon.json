@@ -1,0 +1,31 @@
+{
+  "name": "mastodon/mastodon",
+  "url": "https://github.com/mastodon/mastodon.git",
+  "sha": "9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ruby-rails",
+  "loc_total": 637742,
+  "loc_application": 168718,
+  "commits24mo": 3533,
+  "history_years": 10.4,
+  "modules_named": 7,
+  "map_method": "structural",
+  "merge_convention": "squash",
+  "bot_authors": ["renovate[bot]", "github-actions[bot]"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2016-02-20, HEAD 2026-07-17",
+    "activity": "3533 non-merge bot-excluded commits since 2024-07-17 (5212 raw; renovate[bot] 1228 + github-actions[bot] 451 excluded)",
+    "monolith": "docker-compose.yml: single Rails image ghcr.io/mastodon/mastodon run as puma web + sidekiq worker; Procfile web+worker; streaming/ is a 1.3k-LOC Node websocket push-relay sidecar sharing Postgres/Redis, judged auxiliary to the single platform (judgment logged in module map)",
+    "size": "cloc 2.10 on app+lib+streaming+db+config excl. spec/locales/migrations/vendored; code languages only (Ruby 59021 + TS 61892 + JSX 12178 + JS 8363 + SCSS 19255 + Haml 7401 + CSS 312 + ERB 296)",
+    "module_map": "data/module-maps/mastodon.md + .json: 7 named cross-layer domain namespaces (activitypub 138, admin 286, trends 40, fasp 34, webhooks 11, account_suggestions 8, annual_report 7 files) + labeled residual core (1033 files), coverage 0.3365 over app .rb+.haml excl. app/javascript",
+    "boundary": "no packwerk.yml, no package.yml outside node_modules, no engine gemspecs, no CODEOWNERS; .github/workflows has lint-ruby.yml (rubocop style) but no boundary check",
+    "commands": "data/raw/mastodon/commands.sh"
+  },
+  "notes": "Control (group C): vanilla Rails monolith with no modularity claim; residual-module rule applies (7 named domain namespaces, residual core holds 66% of backend files, which is itself the control datum). Fresh clone and fresh map; Phase 0 pilot outputs discarded per instruction. Frontend app/javascript (~82k LOC TS/JSX) and streaming sidecar count toward loc_application but are scoped out of the module map (logged). Screening blind rule honored: no graph/CCI/ISI computed."
+}
