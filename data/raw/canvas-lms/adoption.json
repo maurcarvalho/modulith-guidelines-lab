@@ -1,0 +1,30 @@
+{
+  "repo": "instructure/canvas-lms",
+  "url": "https://github.com/instructure/canvas-lms.git",
+  "sha": "1c9f0bb8013ed69c4f2efe11fd483025469b7e6c",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "statsd",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "58 gemspecs under gems/ and gems/plugins/; inter-gem deps via spec.add_dependency plus per-gem Gemfile `gem \"x\", path: \"../x\"` (e.g. gems/bookmarked_collection/Gemfile); host declares 55 of 58 units in Gemfile.d/app.rb `path \"../gems\"` block, Gemfile.d/plugins.rb inline_plugins, Gemfile.d/i18n_tools_and_rake_tasks.rb, Gemfile.d/rubocop.rb",
+    "boundary_enforcement": "per-gem bundle isolation: gems/test_all_gems.sh runs each gems/**/test.sh in its own bundle; a gem referencing an undeclared sibling fails to load. One-directional: the host loads every gem and is not checked against them; gems cannot declare the host (13 gem->host reference edges measured in graph.json are structurally undeclarable)",
+    "boundary_ci_blocking": "Jenkinsfile stage 'Vendored Gems' (line 595, when-gated via shouldStageRun('Vendored')) dispatches /Canvas/test-suites/vendored-gems -> build/new-jenkins/test-gems.sh (bash errexit) -> gems/test_all_gems.sh; runs on Instructure's Gerrit+Jenkins commit queue (Change-Id trailers, zero merge commits in 24mo), not visible as a GitHub check (.github/workflows: frontend.yml, claude*.yml, stale.yml only)",
+    "codeowners_per_module": "CODEOWNERS (574 lines) covers ui/features/ and ui/shared/ frontend teams only, zero gems/ entries; config/code_ownership.yml (rubyatscale/code_ownership gem): skip_codeowners_validation: true, owned_globs: [] ('nothing is required to be owned yet'), config/teams/*.yml (5 team files) cover ui paths for Sentry attribution",
+    "lint_budgets_per_module": "single root .rubocop.yml (requires gems/rubocop-canvas); no per-gem .rubocop.yml files; linting is diff-scoped per change (script/rlint + gems/dr_diff), not per-module budget tracking",
+    "schema_separation": "single host-owned db/migrate; no gems/plugins/*/db or migration dirs in any gem (find gems -type d -name migrate: empty); gems/canvas_partman is a table-partitioning utility, not module schema ownership",
+    "versioned_contracts": "no version fields or schema registry in gems/live_events/lib or lib/canvas/live_events.rb (grep version/schema_version/SchemaRegistry: none); external REST API v1 versioning exists but client-facing API versioning does not count per DICTIONARY",
+    "compensation_logic": "no saga/outbox/compensation patterns in app/models or lib (grep -ilE 'saga|outbox|compensating': empty); async work is inst-jobs (delayed jobs) without compensation orchestration",
+    "ci_scope": "Jenkinsfile filesChangedStage computes HAS_BUNDLE_FILES/HAS_YARN_FILES/HAS_JS_FILES (path filters, lines 269-273); build/new-jenkins/js-changes.sh and spec-changes.sh diff HEAD^..HEAD; Crystalball predictive spec selection (SKIP_CRYSTALBALL flag, line 310/625); filters are language/area-scoped, not module-graph-scoped",
+    "observability": "Gemfile.d/app.rb: inst_statsd ~> 3.0 (line 68), inst-jobs-statsd ~> 4.0 (line 71), datadog ~> 2.1 APM (line 51); config/initializers/inst_statsd.rb loads via ConfigFile",
+    "observability_module_attributed": "host statsd keys are feature/request-scoped, not module-tagged; exception: a few gems self-namespace their own keys (gems/incoming_mail_processor/lib/incoming_mail_processor/instrumentation.rb emits 'incoming_mail_processor.mailbox_queue_size.*'; canvas_cache, event_stream, turnitin_api also call InstStatsd) - a minority pattern, so recorded false"
+  }
+}

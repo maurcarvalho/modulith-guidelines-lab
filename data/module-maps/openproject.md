@@ -102,3 +102,43 @@ constants; no boundary checker exists).
 **merge-commit.** 24 months to 2026-07-17: 27,107 total commits of which 6,444
 merges (~24% merge density); only 1,263 of 20,663 non-merge commits carry a
 `(#NNNN)` squash suffix (~6%). Branch-merge workflow dominates.
+
+## Phase 3 annotations (full evaluation, 2026-07-18; frozen map consumed unchanged)
+
+- **Declared graph**: the 6 sibling-gem `add_dependency` edges
+  (github_integration->webhooks, gitlab_integration->webhooks,
+  openid_connect->auth_plugins, my_page->grids, reporting->costs,
+  overviews->grids). All 6 observed in the actual graph (declared_unused = 0).
+  Gemspecs cannot declare a dependency on the host app (core is not a gem), so
+  the mechanism is structurally unable to express the dominant module->core
+  edge class; recorded as violations per the DIRECT-declared-graph rule, with
+  this asymmetry stated here and in metrics.json caveats.
+- **Guarded/optional violation edges**: none found. All 30 engines load
+  unconditionally via Gemfile.modules; no `defined?(Const)`-style guards at any
+  audited cross-module site (core->module inversions in app/models/journal.rb,
+  app/workers/principals/delete_job.rb, lib/redmine/menu_manager/
+  wiki_menu_helper.rb are unguarded). guarded_violations = 0.
+- **String-token merging rule**: string-embedded constant tokens
+  (`class_name: "Storages::FileLink"`, polymorphic type strings like
+  `linked_type: "Sprint"`) are counted as scan reference sites (they are real
+  couplings); pub-sub (OpenProject::Notifications), Redmine-style hooks
+  (call_hook), constantize/const_get, and ActsAsOpEngine registrations are
+  counted ONLY in string_reference_channels, never merged into edges.
+- **Scan precision audit**: every edge with <= 3 sites had all its sites
+  source-verified; 2 false-positive edges removed (English prose inside string
+  literals colliding with indexed constants: ldap_groups->costs "Entry",
+  storages->documents "Document"); exclusions recorded in
+  scripts/openproject_graph.py FALSE_POSITIVE_SITES. One indexed-constant
+  collision (Entry: costs vs reporting, first-definer-wins). Known residual
+  imprecision: compact-style namespacing (`module Grids::Copy`) can misresolve
+  bare constants to path-derived nested candidates (one such site found in the
+  ISI draw and documented in isi-sample.md); site counts on heavy edges may
+  include residual prose-string tokens (edge existence audited, per-site counts
+  not exhaustively).
+- **Namespace interleaving note**: core owns files inside module namespaces
+  (e.g., app/services/grids/copy/** in core under Grids::), so shared
+  namespaces cross the module boundary in both directions.
+- **Adapter deltas from paper definitions**: complexity_concentration and
+  contract_stability use the path-derived defined-constant surface (no packwerk
+  public/ convention in the repo); api_boundary_ratio n/c
+  no-public-surface-convention (itself a Study A enforcement-gap datum).

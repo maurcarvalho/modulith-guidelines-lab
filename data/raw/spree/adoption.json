@@ -1,0 +1,29 @@
+{
+  "repo": "spree/spree",
+  "url": "https://github.com/spree/spree.git",
+  "sha": "3b2a8625f1009f9ff9d12468c039702bf2697baf",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "spree/{core,api,admin,dashboard,emails}/*.gemspec declare add_dependency edges (api -> spree_core; admin/emails/dashboard -> spree meta-gem = spree_core + spree_api per spree/spree.gemspec)",
+    "boundary_enforcement": "no packwerk/packs anywhere (no packwerk.yml, no package.yml); enforcement is structural: .github/workflows/tests.yml runs each gem's suite from its own directory with its own Gemfile and per-gem dummy test app (matrix project: core|api|admin|emails|dashboard), so undeclared gems are not loaded in that gem's suite",
+    "boundary_ci_blocking": ".github/workflows/tests.yml triggers on pull_request (paths spree/**); test jobs are required matrix jobs, failures fail the pipeline",
+    "codeowners_per_module": "no CODEOWNERS file at repo root, .github/, or docs/",
+    "lint_budgets_per_module": "no .rubocop* anywhere in the repo (find at pinned SHA returned 0 files); no per-module lint budget config",
+    "schema_separation": "all 169 migrations live in spree/core/db/migrate; api/admin/dashboard/emails have no db/ directory: single-module schema ownership, no separation",
+    "versioned_contracts": "internal event bus (spree/core/lib/spree/events*, Registry with pattern/subscriber/options) carries no version field; Spree::Api::V3 serializer namespace versions the external client-facing REST API only, which does not count per data/DICTIONARY.md",
+    "compensation_logic": "no saga/outbox/compensation pattern in spree/*/app or lib (grep hits were payment-icon SVG filenames only)",
+    "ci_scope": "tests.yml path-filters on spree/** at workflow level but every gem's matrix job runs on any spree/** change: path-filtered, not module-graph-driven",
+    "observability": "no prometheus/statsd/opentelemetry/yabeda/ddtrace/newrelic in any Gemfile or gemspec; internal Spree::Events + event_log_subscriber is domain eventing, not metrics instrumentation"
+  }
+}

@@ -1,0 +1,115 @@
+{
+ "modules": [
+  "core",
+  "api",
+  "admin",
+  "dashboard",
+  "emails"
+ ],
+ "defined_constants_per_module": {
+  "core": 751,
+  "api": 278,
+  "admin": 179,
+  "dashboard": 4,
+  "emails": 20
+ },
+ "collisions": [],
+ "edges_actual": [
+  {
+   "from": "admin",
+   "to": "api",
+   "sites": 4,
+   "files": 1
+  },
+  {
+   "from": "admin",
+   "to": "core",
+   "sites": 2422,
+   "files": 542
+  },
+  {
+   "from": "admin",
+   "to": "emails",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "api",
+   "to": "core",
+   "sites": 1015,
+   "files": 273
+  },
+  {
+   "from": "core",
+   "to": "admin",
+   "sites": 5,
+   "files": 2
+  },
+  {
+   "from": "core",
+   "to": "api",
+   "sites": 10,
+   "files": 9
+  },
+  {
+   "from": "core",
+   "to": "emails",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "dashboard",
+   "to": "core",
+   "sites": 4,
+   "files": 3
+  },
+  {
+   "from": "emails",
+   "to": "core",
+   "sites": 183,
+   "files": 39
+  }
+ ],
+ "fan_in": {
+  "core": 4,
+  "api": 2,
+  "admin": 1,
+  "dashboard": 0,
+  "emails": 2
+ },
+ "fan_out": {
+  "core": 3,
+  "api": 1,
+  "admin": 3,
+  "dashboard": 1,
+  "emails": 1
+ },
+ "median_fan_in": 2,
+ "median_fan_out": 1,
+ "instability": {
+  "core": 0.42857142857142855,
+  "api": 0.3333333333333333,
+  "admin": 0.75,
+  "dashboard": 1.0,
+  "emails": 0.3333333333333333
+ },
+ "instability_mean": 0.569047619047619,
+ "cycles": 1,
+ "largest_cycle": 4,
+ "cycle_members": [
+  [
+   "emails",
+   "api",
+   "admin",
+   "core"
+  ]
+ ],
+ "newman_q": 0.1964,
+ "newman_nodes": 1861,
+ "newman_edges": 2560,
+ "resolution_counts": {
+  "ns-fallback": 4623,
+  "index": 3687
+ },
+ "top_unresolved": []
+}

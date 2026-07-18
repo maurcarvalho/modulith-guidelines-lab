@@ -1,0 +1,166 @@
+{
+ "seed": 20260718,
+ "design": "two-stage: pair ~ site-weight (with replacement), site uniform within pair, dedup",
+ "sites": [
+  {
+   "file": "app/policies/work_items/saved_views/saved_view_policy.rb",
+   "line": 5,
+   "src": "WorkItems",
+   "dst": "AppResidual",
+   "const": "BasePolicy",
+   "text": "class SavedViewPolicy < BasePolicy"
+  },
+  {
+   "file": "app/controllers/projects/work_items_controller.rb",
+   "line": 6,
+   "src": "Projects",
+   "dst": "AppResidual",
+   "const": "WorkItemsCollections",
+   "text": "include WorkItemsCollections"
+  },
+  {
+   "file": "lib/api/composer_packages.rb",
+   "line": 56,
+   "src": "AppResidual",
+   "dst": "Packages",
+   "const": "Packages::Composer::PackagesPresenter",
+   "text": "@presenter ||= ::Packages::Composer::PackagesPresenter.new(find_authorized_group!, packages, composer_v2?)"
+  },
+  {
+   "file": "app/controllers/application_controller.rb",
+   "line": 6,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::Middleware::ActionControllerStaticContext",
+   "text": "use Gitlab::Middleware::ActionControllerStaticContext"
+  },
+  {
+   "file": "app/graphql/resolvers/design_management/version_resolver.rb",
+   "line": 12,
+   "src": "AppResidual",
+   "dst": "DesignManagement",
+   "const": "DesignManagement::Version",
+   "text": "argument :id, ::Types::GlobalIDType[::DesignManagement::Version],"
+  },
+  {
+   "file": "app/services/releases/create_service.rb",
+   "line": 116,
+   "src": "Releases",
+   "dst": "AppResidual",
+   "const": "Feature",
+   "text": "::Feature.enabled?(:ci_release_cli_catalog_publish_option, project) ? params[:legacy_catalog_publish] : true"
+  },
+  {
+   "file": "app/services/tags/destroy_service.rb",
+   "line": 55,
+   "src": "AppResidual",
+   "dst": "Ci",
+   "const": "Ci::RefDeleteUnlockArtifactsWorker",
+   "text": "Ci::RefDeleteUnlockArtifactsWorker.perform_async(project.id, current_user.id, \"#{::Gitlab::Git::TAG_REF_PREFIX}#{tag_name}\")"
+  },
+  {
+   "file": "app/services/import/offline/exports/process_service.rb",
+   "line": 42,
+   "src": "Import",
+   "dst": "AppResidual",
+   "const": "BulkImports::ExportService",
+   "text": "response = ::BulkImports::ExportService.new("
+  },
+  {
+   "file": "app/controllers/concerns/kas_cookie.rb",
+   "line": 21,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::Session",
+   "text": "public_session_id = Gitlab::Session.current&.id&.public_id"
+  },
+  {
+   "file": "lib/api/helpers/packages_helpers.rb",
+   "line": 187,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::Tracking",
+   "text": "Gitlab::Tracking.event("
+  },
+  {
+   "file": "app/controllers/projects/legacy_archive_controller.rb",
+   "line": 14,
+   "src": "Projects",
+   "dst": "AppResidual",
+   "const": "ApplicationController",
+   "text": "class LegacyArchiveController < ::ApplicationController"
+  },
+  {
+   "file": "app/services/import/offline/exports/process_service.rb",
+   "line": 112,
+   "src": "Import",
+   "dst": "AppResidual",
+   "const": "BulkImports::Export",
+   "text": "::BulkImports::Export"
+  },
+  {
+   "file": "app/services/notes/create_service.rb",
+   "line": 5,
+   "src": "Notes",
+   "dst": "Gitlab",
+   "const": "Gitlab::InternalEventsTracking",
+   "text": "include Gitlab::InternalEventsTracking"
+  },
+  {
+   "file": "app/models/alert_management/alert.rb",
+   "line": 171,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::AlertManagement::Payload",
+   "text": "Gitlab::AlertManagement::Payload.parse(project, payload, monitoring_tool: monitoring_tool)"
+  },
+  {
+   "file": "app/graphql/types/project_type.rb",
+   "line": 34,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::Graphql::Extensions::ForwardOnlyExternallyPaginatedArrayExtension",
+   "text": "connection_extension: Gitlab::Graphql::Extensions::ForwardOnlyExternallyPaginatedArrayExtension,"
+  },
+  {
+   "file": "app/controllers/projects/merge_requests/diffs_controller.rb",
+   "line": 89,
+   "src": "Projects",
+   "dst": "Gitlab",
+   "const": "Gitlab::Metrics",
+   "text": "Gitlab::Metrics.measure(:diffs_unfold) do"
+  },
+  {
+   "file": "app/workers/container_expiration_policies/cleanup_container_repository_worker.rb",
+   "line": 136,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::CurrentSettings",
+   "text": "::Gitlab::CurrentSettings.container_registry_delete_tags_service_timeout"
+  },
+  {
+   "file": "lib/unnested_in_filters/rewriter.rb",
+   "line": 320,
+   "src": "AppResidual",
+   "dst": "Gitlab",
+   "const": "Gitlab::AppLogger",
+   "text": "::Gitlab::AppLogger.info(message: 'Query is being rewritten by `UnnestedInFilters`', model: model.name)"
+  },
+  {
+   "file": "app/graphql/types/namespaces/markdown_paths.rb",
+   "line": 13,
+   "src": "AppResidual",
+   "dst": "Namespaces",
+   "const": "Namespaces::ProjectNamespace",
+   "text": "::Namespaces::ProjectNamespace => ::Types::Namespaces::MarkdownPaths::ProjectNamespaceMarkdownPathsType,"
+  },
+  {
+   "file": "app/services/ml/destroy_model_version_service.rb",
+   "line": 23,
+   "src": "Ml",
+   "dst": "AppResidual",
+   "const": "ServiceResponse",
+   "text": "ServiceResponse.error(message: model_version.errors.full_messages, payload: payload)"
+  }
+ ]
+}

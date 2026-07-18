@@ -1,0 +1,6424 @@
+{
+ "rb_files_in_graph": 1247,
+ "files_per_module": {
+  "core": 866,
+  "webhooks": 5,
+  "account_suggestions": 8,
+  "annual_report": 7,
+  "admin": 164,
+  "trends": 32,
+  "fasp": 27,
+  "activitypub": 138
+ },
+ "defined_symbol_surface": {
+  "core": 866,
+  "activitypub": 138,
+  "admin": 164,
+  "fasp": 27,
+  "trends": 32,
+  "webhooks": 5,
+  "annual_report": 7,
+  "account_suggestions": 8
+ },
+ "modules": [
+  "account_suggestions",
+  "activitypub",
+  "admin",
+  "annual_report",
+  "core",
+  "fasp",
+  "trends",
+  "webhooks"
+ ],
+ "module_edges_weighted": {
+  "account_suggestions->core": 10,
+  "account_suggestions->fasp": 1,
+  "activitypub->admin": 2,
+  "activitypub->core": 377,
+  "admin->core": 409,
+  "admin->trends": 4,
+  "admin->webhooks": 4,
+  "annual_report->core": 8,
+  "core->account_suggestions": 3,
+  "core->activitypub": 251,
+  "core->admin": 11,
+  "core->annual_report": 6,
+  "core->fasp": 10,
+  "core->trends": 6,
+  "core->webhooks": 3,
+  "fasp->activitypub": 4,
+  "fasp->admin": 4,
+  "fasp->core": 17,
+  "trends->admin": 7,
+  "trends->core": 107,
+  "webhooks->admin": 1,
+  "webhooks->core": 4
+ },
+ "edges_actual_unweighted": 22,
+ "fan_in": {
+  "account_suggestions": 1,
+  "activitypub": 2,
+  "admin": 5,
+  "annual_report": 1,
+  "core": 7,
+  "fasp": 2,
+  "trends": 2,
+  "webhooks": 2
+ },
+ "fan_out": {
+  "account_suggestions": 2,
+  "activitypub": 2,
+  "admin": 3,
+  "annual_report": 1,
+  "core": 7,
+  "fasp": 3,
+  "trends": 2,
+  "webhooks": 2
+ },
+ "fan_in_median": 2.0,
+ "fan_out_median": 2.0,
+ "cycles": 1,
+ "largest_cycle_size": 8,
+ "cycle_members": [
+  [
+   "fasp",
+   "annual_report",
+   "webhooks",
+   "trends",
+   "admin",
+   "activitypub",
+   "core",
+   "account_suggestions"
+  ]
+ ],
+ "instability": {
+  "account_suggestions": 0.6667,
+  "activitypub": 0.5,
+  "admin": 0.375,
+  "annual_report": 0.5,
+  "core": 0.5,
+  "fasp": 0.6,
+  "trends": 0.5,
+  "webhooks": 0.5
+ },
+ "instability_mean": 0.5177,
+ "newman_q_file_graph_module_partition": 0.2232,
+ "dependency_attraction": 0.875,
+ "god_modules_raw": [
+  "core"
+ ],
+ "string_channels": {
+  "classname_source_type_total": 98,
+  "classname_cross_module": 3,
+  "constantize_const_get_sites": 2,
+  "cross_module_concern_includes": 147
+ },
+ "classname_cross_module_detail": [
+  {
+   "file": "app/models/concerns/account/associations.rb",
+   "target": "Admin::ActionLog",
+   "module": "admin"
+  },
+  {
+   "file": "app/models/fasp/follow_recommendation.rb",
+   "target": "Account",
+   "module": "core"
+  },
+  {
+   "file": "app/models/fasp/follow_recommendation.rb",
+   "target": "Account",
+   "module": "core"
+  }
+ ],
+ "sites": {
+  "account_suggestions->core": [
+   [
+    "app/models/account_suggestions.rb",
+    4,
+    "include DatabaseHelper"
+   ],
+   [
+    "app/models/account_suggestions.rb",
+    33,
+    "accounts_map = Account.where(id: account_ids.map(&:first)).includes(:account_stat, :user).index_by(&:id)"
+   ],
+   [
+    "app/models/account_suggestions.rb",
+    47,
+    "FollowRecommendationMute.create(account_id: @account.id, target_account_id: target_account_id)"
+   ],
+   [
+    "app/models/account_suggestions/friends_of_friends_source.rb",
+    10,
+    "Account.find_by_sql([<<~SQL.squish, { id: account.id, limit: limit }]).map { |row| [row.id, row.frequency, row.followers_count] }"
+   ],
+   [
+    "app/models/account_suggestions/global_source.rb",
+    5,
+    "FollowRecommendation.localized(content_locale).joins(:account).merge(base_account_scope(account)).order(rank: :desc).limit(limit).pluck(:account_id, :reason)"
+   ],
+   [
+    "app/models/account_suggestions/setting_source.rb",
+    28,
+    "Account"
+   ],
+   [
+    "app/models/account_suggestions/setting_source.rb",
+    37,
+    "domain           = nil if TagManager.instance.local_domain?(domain)"
+   ],
+   [
+    "app/models/account_suggestions/setting_source.rb",
+    46,
+    "Setting.bootstrap_timeline_accounts"
+   ],
+   [
+    "app/models/account_suggestions/similar_profiles_source.rb",
+    4,
+    "class QueryBuilder < AccountSearchService::QueryBuilder"
+   ],
+   [
+    "app/models/account_suggestions/source.rb",
+    13,
+    "Account"
+   ]
+  ],
+  "account_suggestions->fasp": [
+   [
+    "app/models/account_suggestions/fasp_source.rb",
+    15,
+    "Fasp::FollowRecommendation.for_account(account).newest_first.select(:recommended_account_id)"
+   ]
+  ],
+  "activitypub->admin": [
+   [
+    "app/services/activitypub/process_account_service.rb",
+    219,
+    "Admin::SuspensionWorker.perform_async(@account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    221,
+    "Admin::UnsuspensionWorker.perform_async(@account.id)"
+   ]
+  ],
+  "activitypub->core": [
+   [
+    "app/controllers/activitypub/base_controller.rb",
+    3,
+    "class ActivityPub::BaseController < Api::BaseController"
+   ],
+   [
+    "app/controllers/activitypub/base_controller.rb",
+    4,
+    "include SignatureVerification"
+   ],
+   [
+    "app/controllers/activitypub/base_controller.rb",
+    5,
+    "include AccountOwnedConcern"
+   ],
+   [
+    "app/controllers/activitypub/collections_controller.rb",
+    37,
+    "@items = for_signed_account { preload_collection(@account.pinned_statuses, Status) }"
+   ],
+   [
+    "app/controllers/activitypub/contexts_controller.rb",
+    30,
+    "@conversation = Conversation.local.find_by(parent_account_id: account_id, parent_status_id: status_id)"
+   ],
+   [
+    "app/controllers/activitypub/feature_authorizations_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/activitypub/featured_collections_controller.rb",
+    3,
+    "class ActivityPub::FeaturedCollectionsController < ApplicationController"
+   ],
+   [
+    "app/controllers/activitypub/featured_collections_controller.rb",
+    4,
+    "include SignatureAuthentication"
+   ],
+   [
+    "app/controllers/activitypub/featured_collections_controller.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/activitypub/featured_collections_controller.rb",
+    6,
+    "include AccountOwnedConcern"
+   ],
+   [
+    "app/controllers/activitypub/followers_synchronizations_controller.rb",
+    20,
+    "signed_request_account.uri[Account::URL_PREFIX_RE]"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    30,
+    "json.is_a?(Hash) && %w(Delete Update).include?(json['']) && json[''].present? && json[''] == value_or_id(json['']) && !Account.exists?(uri: json[''])"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    57,
+    "ResolveAccountWorker.perform_async(signed_request_account.acct)"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    60,
+    "DeliveryFailureTracker.reset!(signed_request_actor.inbox_url)"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    68,
+    "params = SignatureParser.parse(raw_params)"
+   ],
+   [
+    "app/controllers/activitypub/inboxes_controller.rb",
+    71,
+    "rescue SignatureParser::ParsingError"
+   ],
+   [
+    "app/controllers/activitypub/likes_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/activitypub/outboxes_controller.rb",
+    60,
+    "AccountStatusesFilter.new(@account, signed_request_account).results,"
+   ],
+   [
+    "app/controllers/activitypub/outboxes_controller.rb",
+    61,
+    "Status,"
+   ],
+   [
+    "app/controllers/activitypub/outboxes_controller.rb",
+    78,
+    "@account = Account.representative"
+   ],
+   [
+    "app/controllers/activitypub/quote_authorizations_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/activitypub/quote_authorizations_controller.rb",
+    23,
+    "@quote = Quote.accepted.where(quoted_account: @account).find(params[:id])"
+   ],
+   [
+    "app/controllers/activitypub/replies_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/activitypub/replies_controller.rb",
+    33,
+    "@replies = only_other_accounts? ? Status.where.not(account_id: @account.id).joins(:account).merge(Account.without_suspended) : @account.statuses"
+   ],
+   [
+    "app/controllers/activitypub/replies_controller.rb",
+    33,
+    "@replies = only_other_accounts? ? Status.where.not(account_id: @account.id).joins(:account).merge(Account.without_suspended) : @account.statuses"
+   ],
+   [
+    "app/controllers/activitypub/shares_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    5,
+    "include Redisable"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    6,
+    "include Lockable"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    71,
+    "ActivityPub::TagManager.instance.uri_to_resource(uri, Status)"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    75,
+    "ActivityPub::TagManager.instance.uri_to_resource(uri, Account)"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    79,
+    "ActivityPub::TagManager.instance.uri_to_resource(uri, Collection)"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    148,
+    "return Account.find(@options[:delivered_to_account_id]) if @options[:delivered_to_account_id].present?"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    163,
+    "@follow_request_from_object ||= FollowRequest.find_by(target_account: @account, uri: object_uri) unless object_uri.nil?"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    167,
+    "@quote_request_from_object ||= Quote.find_by(quoted_account: @account, activity_uri: object_uri) unless object_uri.nil?"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    177,
+    "@collection_item = CollectionItem.local.find_by(activity_uri: value_or_id(@object), account_id: @account.id)"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    195,
+    "@account.passive_relationships.exists? || (@options[:relayed_through_actor].is_a?(Account) && @options[:relayed_through_actor].passive_relationships&.exists?)"
+   ],
+   [
+    "app/lib/activitypub/activity.rb",
+    199,
+    "@options[:relayed_through_actor] && Relay.find_by(inbox_url: @options[:relayed_through_actor].inbox_url)&.enabled?"
+   ],
+   [
+    "app/lib/activitypub/activity/accept.rb",
+    25,
+    "follow_request = FollowRequest.find_by(account: target_account, target_account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/accept.rb",
+    35,
+    "RemoteAccountRefreshWorker.perform_async(request.target_account_id) if is_first_follow"
+   ],
+   [
+    "app/lib/activitypub/activity/accept.rb",
+    77,
+    "@relay ||= Relay.find_by(follow_activity_id: object_uri) unless object_uri.nil?"
+   ],
+   [
+    "app/lib/activitypub/activity/add.rb",
+    30,
+    "StatusPin.create!(account: @account, status: status)"
+   ],
+   [
+    "app/lib/activitypub/activity/add.rb",
+    36,
+    "FeaturedTag.create!(account: @account, name: name) if name.present?"
+   ],
+   [
+    "app/lib/activitypub/activity/announce.rb",
+    14,
+    "@status = Status.find_by(account: @account, reblog: original_status)"
+   ],
+   [
+    "app/lib/activitypub/activity/announce.rb",
+    18,
+    "@status = Status.create!("
+   ],
+   [
+    "app/lib/activitypub/activity/announce.rb",
+    27,
+    "Trends.register!(@status)"
+   ],
+   [
+    "app/lib/activitypub/activity/announce.rb",
+    39,
+    "LocalNotificationWorker.perform_async(@status.reblog.account_id, @status.id, '', '') if reblog_of_local_account?(@status) && !reblog_by_following_group_account?(@status)"
+   ],
+   [
+    "app/lib/activitypub/activity/announce.rb",
+    82,
+    "super || Relay.find_by(inbox_url: @account.inbox_url)&.enabled?"
+   ],
+   [
+    "app/lib/activitypub/activity/block.rb",
+    14,
+    "UnfollowService.new.call(@account, target_account) if @account.following?(target_account)"
+   ],
+   [
+    "app/lib/activitypub/activity/block.rb",
+    15,
+    "UnfollowService.new.call(target_account, @account) if target_account.following?(@account)"
+   ],
+   [
+    "app/lib/activitypub/activity/block.rb",
+    16,
+    "RejectFollowService.new.call(target_account, @account) if target_account.requested?(@account)"
+   ],
+   [
+    "app/lib/activitypub/activity/block.rb",
+    19,
+    "BlockWorker.perform_async(@account.id, target_account.id)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    21,
+    "Status.uncached do"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    62,
+    "ApplicationRecord.transaction do"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    63,
+    "@status = Status.create!(@params.merge(quote: @quote))"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    81,
+    "LinkCrawlWorker.perform_in(rand(DISTRIBUTE_DELAY), @status.id)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    89,
+    "status ||= Status.find_by(uri: @object['']) if @object[''].present?"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    102,
+    "attachment_ids = process_attachments.take(Status::MEDIA_ATTACHMENTS_LIMIT).map(&:id)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    145,
+    "@mentions << Mention.new(account: account, silent: true)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    166,
+    "FeedInsertWorker.perform_async(@status.id, delivered_to_account.id, '')"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    170,
+    "@delivered_to_account ||= Account.find(@options[:delivered_to_account_id])"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    182,
+    "Trends.tags.register(status)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    240,
+    "@quote = Quote.new(account: @account, approval_uri: nil, legacy: @status_parser.legacy_quote?, state: @status_parser.deleted_quote? ? :deleted : :pending)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    246,
+    "Tag.find_or_create_by_names(tag['']) do |hashtag|"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    261,
+    "@mentions << Mention.new(account: account, silent: false)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    273,
+    "emoji = CustomEmoji.find_by(shortcode: custom_emoji_parser.shortcode, domain: @account.domain)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    278,
+    "emoji ||= CustomEmoji.new(domain: @account.domain, shortcode: custom_emoji_parser.shortcode, uri: custom_emoji_parser.uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    283,
+    "RedownloadMediaWorker.perform_async(media_attachment.id)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    303,
+    "return Conversation.find_by(id: OStatus::TagManager.instance.unique_tag_to_local_id(uri, '')) if OStatus::TagManager.instance.local_id?(uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    303,
+    "return Conversation.find_by(id: OStatus::TagManager.instance.unique_tag_to_local_id(uri, '')) if OStatus::TagManager.instance.local_id?(uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    303,
+    "return Conversation.find_by(id: OStatus::TagManager.instance.unique_tag_to_local_id(uri, '')) if OStatus::TagManager.instance.local_id?(uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    304,
+    "return ActivityPub::TagManager.instance.uri_to_resource(uri, Conversation) if ActivityPub::TagManager.instance.local_uri?(uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    307,
+    "Conversation.find_or_create_by!(uri: uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    330,
+    "mime_type.present? && !MediaAttachment.supported_mime_types.include?(mime_type)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    336,
+    "@skip_download ||= DomainBlock.reject_media?(@account.domain)"
+   ],
+   [
+    "app/lib/activitypub/activity/create.rb",
+    359,
+    "Tombstone.exists?(uri: object_uri)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    15,
+    "DeleteAccountService.new.call(@account, reserve_username: false, skip_activitypub: true)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    31,
+    "Tombstone.find_or_create_by(uri: object_uri, account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    46,
+    "@status   = Status.find_by(uri: object_uri, account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    47,
+    "@status ||= Status.find_by(uri: @object[''], account: @account) if @object.is_a?(Hash) && @object[''].present?"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    52,
+    "RemoveStatusService.new.call(@status, redraft: false)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    58,
+    "@quote = Quote.find_by(approval_uri: object_uri, quoted_account: @account, state: [:pending, :accepted])"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    70,
+    "DeleteCollectionItemService.new.call(collection_item, revoke: true)"
+   ],
+   [
+    "app/lib/activitypub/activity/delete.rb",
+    80,
+    "@collection_item = CollectionItem.local.find_by(approval_uri: value_or_id(@object), account_id: @account.id)"
+   ],
+   [
+    "app/lib/activitypub/activity/feature_request.rb",
+    4,
+    "include Payloadable"
+   ],
+   [
+    "app/lib/activitypub/activity/feature_request.rb",
+    14,
+    "if AccountPolicy.new(@account, @featured_account).feature?"
+   ],
+   [
+    "app/lib/activitypub/activity/feature_request.rb",
+    56,
+    "LocalNotificationWorker.perform_async(collection_item.account_id, collection_item.id, collection_item.class.name, '')"
+   ],
+   [
+    "app/lib/activitypub/activity/flag.rb",
+    16,
+    "replied_to_accounts = target_statuses.nil? ? [] : Account.local.where(id: target_statuses.filter_map(&:in_reply_to_account_id))"
+   ],
+   [
+    "app/lib/activitypub/activity/flag.rb",
+    20,
+    "ReportService.new.call("
+   ],
+   [
+    "app/lib/activitypub/activity/flag.rb",
+    34,
+    "DomainBlock.reject_reports?(@account.domain)"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    4,
+    "include Payloadable"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    27,
+    "AuthorizeFollowService.new.call(@account, target_account, skip_follow_request: true, follow_request_uri: @json[''])"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    31,
+    "follow_request = FollowRequest.create!(account: @account, target_account: target_account, uri: @json[''])"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    34,
+    "LocalNotificationWorker.perform_async(target_account.id, follow_request.id, '', '')"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    36,
+    "AuthorizeFollowService.new.call(@account, target_account)"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    37,
+    "LocalNotificationWorker.perform_async(target_account.id, ::Follow.find_by(account: @account, target_account: target_account).id, '', '')"
+   ],
+   [
+    "app/lib/activitypub/activity/follow.rb",
+    42,
+    "json = serialize_payload(FollowRequest.new(account: @account, target_account: target_account, uri: @json['']), ActivityPub::RejectFollowSerializer).to_json"
+   ],
+   [
+    "app/lib/activitypub/activity/like.rb",
+    11,
+    "LocalNotificationWorker.perform_async(original_status.account_id, favourite.id, '', '')"
+   ],
+   [
+    "app/lib/activitypub/activity/like.rb",
+    12,
+    "Trends.statuses.register(original_status)"
+   ],
+   [
+    "app/lib/activitypub/activity/move.rb",
+    21,
+    "MoveWorker.perform_async(origin_account.id, target_account.id)"
+   ],
+   [
+    "app/lib/activitypub/activity/quote_request.rb",
+    4,
+    "include Payloadable"
+   ],
+   [
+    "app/lib/activitypub/activity/quote_request.rb",
+    12,
+    "if StatusPolicy.new(@account, quoted_status).quote?"
+   ],
+   [
+    "app/lib/activitypub/activity/quote_request.rb",
+    38,
+    "LocalNotificationWorker.perform_async(quoted_status.account_id, status.quote.id, '', '')"
+   ],
+   [
+    "app/lib/activitypub/activity/quote_request.rb",
+    56,
+    "quote = Quote.new("
+   ],
+   [
+    "app/lib/activitypub/activity/quote_request.rb",
+    59,
+    "status: Status.new(account: @account, uri: instrument_uri),"
+   ],
+   [
+    "app/lib/activitypub/activity/reject.rb",
+    7,
+    "return UnfollowService.new.call(follow_from_object.account, @account) unless follow_from_object.nil?"
+   ],
+   [
+    "app/lib/activitypub/activity/reject.rb",
+    26,
+    "follow_request = FollowRequest.find_by(account: target_account, target_account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/reject.rb",
+    29,
+    "UnfollowService.new.call(target_account, @account) if target_account.following?(@account)"
+   ],
+   [
+    "app/lib/activitypub/activity/reject.rb",
+    58,
+    "@relay ||= Relay.find_by(follow_activity_id: object_uri) unless object_uri.nil?"
+   ],
+   [
+    "app/lib/activitypub/activity/remove.rb",
+    31,
+    "pin = StatusPin.find_by(account: @account, status: status)"
+   ],
+   [
+    "app/lib/activitypub/activity/remove.rb",
+    40,
+    "featured_tag = FeaturedTag.by_name(name).find_by(account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    32,
+    "status = Status.where.not(reblog_of_id: nil).find_by(uri: object_uri, account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    34,
+    "RemoveStatusService.new.call(status)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    65,
+    "UnblockService.new.call(@account, block.target_account)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    75,
+    "status   = Status.find_by(uri: object_uri, account: @account)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    76,
+    "status ||= Status.find_by(uri: @object[''], account: @account) if @object.is_a?(Hash) && @object[''].present?"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    81,
+    "RemoveStatusService.new.call(status)"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    97,
+    "FollowRequest.find_by(account: @account, target_account: target_account)&.destroy"
+   ],
+   [
+    "app/lib/activitypub/activity/undo.rb",
+    122,
+    "UnblockService.new.call(@account, target_account)"
+   ],
+   [
+    "app/lib/activitypub/activity/update.rb",
+    32,
+    "@status = Status.find_by(uri: object_uri, account_id: @account.id)"
+   ],
+   [
+    "app/lib/activitypub/adapter.rb",
+    4,
+    "include ContextHelper"
+   ],
+   [
+    "app/lib/activitypub/case_transform.rb",
+    15,
+    "camel_lower_cache[value] ||= if value.start_with?('') || LanguagesHelper::ISO_639_1_REGIONAL.key?(value.to_sym)"
+   ],
+   [
+    "app/lib/activitypub/dereferencer.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/forwarder.rb",
+    27,
+    "@reblogged_by_account_ids ||= @status.reblogs.includes(:account).references(:account).merge(Account.local).pluck(:account_id)"
+   ],
+   [
+    "app/lib/activitypub/forwarder.rb",
+    31,
+    "@quoted_by_account_ids ||= @status.quotes.includes(:account).references(:account).merge(Account.local).pluck(:account_id)"
+   ],
+   [
+    "app/lib/activitypub/forwarder.rb",
+    57,
+    "Account.where(id: ::Follow.where(target_account_id: shared_by_account_ids).select(:account_id)).inboxes"
+   ],
+   [
+    "app/lib/activitypub/linked_data_signature.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/linked_data_signature.rb",
+    27,
+    "keypair = Keypair.from_keyid(creator_uri)"
+   ],
+   [
+    "app/lib/activitypub/object_integrity_proof.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/object_integrity_proof.rb",
+    25,
+    "keypair = Keypair.from_keyid(key_uri)"
+   ],
+   [
+    "app/lib/activitypub/object_integrity_proof.rb",
+    39,
+    "rescue Multibase::Error, OpenSSL::PKey::PKeyError"
+   ],
+   [
+    "app/lib/activitypub/object_integrity_proof.rb",
+    47,
+    "proof_bytes = Multibase.decode(document[''][''])"
+   ],
+   [
+    "app/lib/activitypub/object_integrity_proof.rb",
+    69,
+    "proof_bytes = Multibase.decode(document[''][''])"
+   ],
+   [
+    "app/lib/activitypub/parser/custom_emoji_parser.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/parser/interaction_policy_parser.rb",
+    28,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:public] if allowed_actors.delete('') || allowed_actors.delete('') || allowed_actors.delete('')"
+   ],
+   [
+    "app/lib/activitypub/parser/interaction_policy_parser.rb",
+    29,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:followers] if allowed_actors.delete(@account.followers_url)"
+   ],
+   [
+    "app/lib/activitypub/parser/interaction_policy_parser.rb",
+    30,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:following] if allowed_actors.delete(@account.following_url)"
+   ],
+   [
+    "app/lib/activitypub/parser/interaction_policy_parser.rb",
+    35,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:unsupported_policy] unless allowed_actors.empty?"
+   ],
+   [
+    "app/lib/activitypub/parser/interaction_policy_parser.rb",
+    37,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:disabled] if flags.zero? && includes_target_actor"
+   ],
+   [
+    "app/lib/activitypub/parser/media_attachment_parser.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/parser/poll_parser.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    4,
+    "include FormattingHelper"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    5,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    7,
+    "NORMALIZED_LOCALE_NAMES = LanguagesHelper::SUPPORTED_LOCALES.keys.index_by(&:downcase).freeze"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    177,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:public] if allowed_actors.delete('') || allowed_actors.delete('') || allowed_actors.delete('')"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    178,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:followers] if allowed_actors.delete(@options[:followers_collection])"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    179,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:following] if allowed_actors.delete(@options[:following_collection])"
+   ],
+   [
+    "app/lib/activitypub/parser/status_parser.rb",
+    185,
+    "flags |= InteractionPolicy::POLICY_FLAGS[:unsupported_policy] unless allowed_actors.empty?"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    7,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    8,
+    "include RoutingHelper"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    187,
+    "to.concat(FollowRequest.where(target_account_id: status.account_id, account_id: account_ids).each_with_object([]) do |request, result|"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    225,
+    "cc.concat(FollowRequest.where(target_account_id: status.account_id, account_id: account_ids).each_with_object([]) do |request, result|"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    260,
+    "Account.local.with_username(usernames).or(Account.local.where(id: ids))"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    260,
+    "Account.local.with_username(usernames).or(Account.local.where(id: ids))"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    264,
+    "uri_to_resource(uri, Account)"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    272,
+    "Collection.find_by(id: path_params[:id])"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    280,
+    "Conversation.find_by(parent_account_id: account_id, id: conversation_id)"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    295,
+    "StatusFinder.new(uri).status"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    297,
+    "elsif OStatus::TagManager.instance.local_id?(uri)"
+   ],
+   [
+    "app/lib/activitypub/tag_manager.rb",
+    298,
+    "klass.find_by(id: OStatus::TagManager.instance.unique_tag_to_local_id(uri, klass.to_s))"
+   ],
+   [
+    "app/serializers/activitypub/accept_feature_request_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    5,
+    "include FormattingHelper"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    38,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    218,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    235,
+    "class Account::FieldSerializer < ActivityPub::Serializer"
+   ],
+   [
+    "app/serializers/activitypub/actor_serializer.rb",
+    236,
+    "include FormattingHelper"
+   ],
+   [
+    "app/serializers/activitypub/add_featured_collection_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/add_featured_item_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/announce_note_serializer.rb",
+    5,
+    "return ActivityPub::NoteSerializer if model.is_a?(Status)"
+   ],
+   [
+    "app/serializers/activitypub/context_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/delete_feature_authorization_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/delete_note_serializer.rb",
+    18,
+    "OStatus::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/activitypub/emoji_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/feature_authorization_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/featured_item_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/hashtag_serializer.rb",
+    6,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/hashtag_serializer.rb",
+    19,
+    "if object.instance_of?(FeaturedTag)"
+   ],
+   [
+    "app/serializers/activitypub/image_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    4,
+    "include FormattingHelper"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    5,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    148,
+    "OStatus::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    154,
+    "OStatus::TagManager.instance.uri_for(object.thread)"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    164,
+    "ActivityPub::TagManager.instance.uri_for(object.conversation) || OStatus::TagManager.instance.unique_tag(object.conversation.created_at, object.conversation.id, '')"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    254,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/note_serializer.rb",
+    340,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/outbox_serializer.rb",
+    6,
+    "when Status"
+   ],
+   [
+    "app/serializers/activitypub/quote_authorization_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/reject_feature_request_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/remove_featured_collection_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/serializers/activitypub/remove_featured_item_serializer.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_all_replies_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_all_replies_service.rb",
+    33,
+    "parent_id = Status.where(uri: @status_uri).pick(:id)"
+   ],
+   [
+    "app/services/activitypub/fetch_all_replies_service.rb",
+    35,
+    "unsubscribed_replies = Status"
+   ],
+   [
+    "app/services/activitypub/fetch_all_replies_service.rb",
+    43,
+    "dont_update = Status.where(uri: uris).should_not_fetch_replies.pluck(:uri)"
+   ],
+   [
+    "app/services/activitypub/fetch_all_replies_service.rb",
+    46,
+    "Status.where(uri: uris).should_fetch_replies.touch_all(:fetched_replies_at)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    3,
+    "class ActivityPub::FetchFeaturedCollectionService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    46,
+    "StatusPin.where(account: @account).pluck(:status_id).each do |status_id|"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    54,
+    "StatusPin.where(account: @account, status_id: to_remove).delete_all unless to_remove.empty?"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    57,
+    "StatusPin.create!(account: @account, status_id: status_id)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    62,
+    "names     = items.filter_map { |item| item[''] == '' && item['']&.delete_prefix('') }.map { |name| HashtagNormalizer.new.normalize(name) }"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    66,
+    "FeaturedTag.where(account: @account).map(&:name).each do |name|"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    74,
+    "FeaturedTag.includes(:tag).where(account: @account, tags: { name: to_remove }).delete_all unless to_remove.empty?"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collection_service.rb",
+    77,
+    "FeaturedTag.create!(account: @account, name: name)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collections_collection_service.rb",
+    3,
+    "class ActivityPub::FetchFeaturedCollectionsCollectionService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_collections_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    3,
+    "class ActivityPub::FetchFeaturedTagsCollectionService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    14,
+    "@items, = collection_items(@json, max_items: FeaturedTag::LIMIT, max_pages: FeaturedTag::LIMIT, reference_uri: @account.uri, on_behalf_of: local_follower)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    14,
+    "@items, = collection_items(@json, max_items: FeaturedTag::LIMIT, max_pages: FeaturedTag::LIMIT, reference_uri: @account.uri, on_behalf_of: local_follower)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    23,
+    "names            = items.filter_map { |item| item[''] == '' && item['']&.delete_prefix('') }.take(FeaturedTag::LIMIT)"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    24,
+    "tags             = names.index_by { |name| HashtagNormalizer.new.normalize(name) }"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    27,
+    "FeaturedTag.includes(:tag).references(:tag).where(account: @account).where.not(tag: { name: normalized_names }).delete_all"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    29,
+    "FeaturedTag.includes(:tag).references(:tag).where(account: @account, tag: { name: normalized_names }).find_each do |featured_tag|"
+   ],
+   [
+    "app/services/activitypub/fetch_featured_tags_collection_service.rb",
+    34,
+    "FeaturedTag.create!(account: @account, name: name)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_account_service.rb",
+    7,
+    "return actor if actor.nil? || actor.is_a?(Account)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_account_service.rb",
+    9,
+    "Rails.logger.debug { ''Expected Account, got"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_actor_service.rb",
+    3,
+    "class ActivityPub::FetchRemoteActorService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_actor_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_actor_service.rb",
+    5,
+    "include DomainControlHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_actor_service.rb",
+    37,
+    "account = Account.find_by(uri:)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_actor_service.rb",
+    43,
+    "AccountDeletionWorker.perform_async(account.id, { '' => false, '' => true })"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_featured_collection_service.rb",
+    3,
+    "class ActivityPub::FetchRemoteFeaturedCollectionService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_featured_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_featured_collection_service.rb",
+    18,
+    "account = Account.find_by(uri: json[''])"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_key_service.rb",
+    3,
+    "class ActivityPub::FetchRemoteKeyService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_key_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_key_service.rb",
+    43,
+    "Keypair.from_legacy_account(actor, uri: @uri) if actor.public_key.present?"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_poll_service.rb",
+    3,
+    "class ActivityPub::FetchRemotePollService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_poll_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    3,
+    "class ActivityPub::FetchRemoteStatusService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    5,
+    "include DomainControlHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    6,
+    "include Redisable"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    40,
+    "return ActivityPub::TagManager.instance.uri_to_resource(object_uri, Status) if ActivityPub::TagManager.instance.local_uri?(object_uri)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    48,
+    "activity_json[''] = '' if equals_or_includes_any?(activity_json[''], %w(Create)) && Status.exists?(uri: object_uri, account_id: actor.id)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    69,
+    "actor = ActivityPub::TagManager.instance.uri_to_resource(uri, Account)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    93,
+    "existing_status = Status.remote.find_by(uri: uri)"
+   ],
+   [
+    "app/services/activitypub/fetch_remote_status_service.rb",
+    96,
+    "RemoveStatusService.new.call(existing_status, redraft: false)"
+   ],
+   [
+    "app/services/activitypub/fetch_replies_service.rb",
+    3,
+    "class ActivityPub::FetchRepliesService < BaseService"
+   ],
+   [
+    "app/services/activitypub/fetch_replies_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/fetch_replies_service.rb",
+    22,
+    "WorkerBatch.new(batch_id).within do |batch|"
+   ],
+   [
+    "app/services/activitypub/fetch_replies_service.rb",
+    23,
+    "FetchReplyWorker.push_bulk(@items) do |reply_uri|"
+   ],
+   [
+    "app/services/activitypub/prepare_followers_synchronization_service.rb",
+    3,
+    "class ActivityPub::PrepareFollowersSynchronizationService < BaseService"
+   ],
+   [
+    "app/services/activitypub/prepare_followers_synchronization_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    3,
+    "class ActivityPub::ProcessAccountService < BaseService"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    5,
+    "include DomainControlHelper"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    6,
+    "include Redisable"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    7,
+    "include Lockable"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    69,
+    "webfinger = Webfinger.new('').perform"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    72,
+    "raise Error, ''Webfinger response for"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    79,
+    "webfinger = Webfinger.new('').perform"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    82,
+    "raise Webfinger::RedirectError, ''Webfinger response for"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    82,
+    "raise Webfinger::RedirectError, ''Webfinger response for"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    83,
+    "raise Error, ''Webfinger error when resolving"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    93,
+    "@account = Account.new"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    151,
+    "@account.display_name            = (@json[''] || '')[0...(Account::DISPLAY_NAME_LENGTH_HARD_LIMIT)]"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    152,
+    "@account.note                    = (@json[''] || '')[0...(Account::NOTE_LENGTH_HARD_LIMIT)]"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    155,
+    "@account.also_known_as           = as_array(@json[''] || []).take(Account::ALSO_KNOWN_AS_HARD_LIMIT).map { |item| value_or_id(item) }"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    162,
+    "@account.attribution_domains     = as_array(@json[''] || []).take(Account::ATTRIBUTION_DOMAINS_HARD_LIMIT).grep(String)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    180,
+    "RedownloadAvatarWorker.perform_in(rand(PROCESSING_DELAY), @account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    188,
+    "RedownloadHeaderWorker.perform_in(rand(PROCESSING_DELAY), @account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    214,
+    "RefollowWorker.perform_async(@account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    238,
+    "VerifyAccountLinksWorker.perform_in(rand(VERIFY_DELAY), @account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    242,
+    "return unless Account.where(uri: @account.uri).where.not(id: @account.id).exists?"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    244,
+    "AccountMergingWorker.perform_async(@account.id)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    346,
+    "Multibase.decode_key_to_pem(value)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    347,
+    "rescue Multibase::Error"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    414,
+    "account   = ActivityPub::TagManager.instance.uri_to_resource(@json[''], Account)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    434,
+    "@domain_block = DomainBlock.rule_for(@domain)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    446,
+    "Tombstone.where(account_id: @account.id).delete_all"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    469,
+    "emoji     = CustomEmoji.find_by(shortcode: shortcode, domain: @account.domain)"
+   ],
+   [
+    "app/services/activitypub/process_account_service.rb",
+    473,
+    "emoji ||= CustomEmoji.new(domain: @account.domain, shortcode: shortcode, uri: uri)"
+   ],
+   [
+    "app/services/activitypub/process_collection_service.rb",
+    3,
+    "class ActivityPub::ProcessCollectionService < BaseService"
+   ],
+   [
+    "app/services/activitypub/process_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_collection_service.rb",
+    5,
+    "include DomainControlHelper"
+   ],
+   [
+    "app/services/activitypub/process_collection_service.rb",
+    52,
+    "return if !@account.is_a?(Account) || different_actor? || suspended_actor? || @account.local?"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    5,
+    "include Lockable"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    6,
+    "include Redisable"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    18,
+    "Collection.transaction do"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    38,
+    "NotifyOfCollectionUpdateService.new.call(@collection)"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    43,
+    "text[0, Collection::DESCRIPTION_LENGTH_HARD_LIMIT]"
+   ],
+   [
+    "app/services/activitypub/process_featured_collection_service.rb",
+    60,
+    "name: (@json[''] || '')[0, Collection::NAME_LENGTH_HARD_LIMIT],"
+   ],
+   [
+    "app/services/activitypub/process_featured_item_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_featured_item_service.rb",
+    5,
+    "include Lockable"
+   ],
+   [
+    "app/services/activitypub/process_featured_item_service.rb",
+    6,
+    "include Redisable"
+   ],
+   [
+    "app/services/activitypub/process_featured_item_service.rb",
+    67,
+    "return false if Account.exists?(uri: @actor_uri)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    3,
+    "class ActivityPub::ProcessStatusUpdateService < BaseService"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    5,
+    "include Redisable"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    6,
+    "include Lockable"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    47,
+    "Status.transaction do"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    95,
+    "next if media_attachment_parser.remote_url.blank? || @next_media_attachments.size > Status::MEDIA_ATTACHMENTS_LIMIT"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    99,
+    "media_attachment ||= MediaAttachment.new(account: @account, remote_url: media_attachment_parser.remote_url)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    194,
+    "Tag.find_or_create_by_names([tag])"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    225,
+    "collection = ActivityPub::TagManager.instance.uri_to_resource(url, Collection)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    248,
+    "TaggedCollectionResolveWorker.perform_in(rand(PROCESSING_DELAY), @status.id, uri, { '' => @request_id })"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    258,
+    "account   = ActivityPub::TagManager.instance.uri_to_resource(href, Account)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    280,
+    "MentionResolveWorker.perform_in(rand(PROCESSING_DELAY), @status.id, uri, { '' => @request_id })"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    292,
+    "emoji = CustomEmoji.find_by(shortcode: custom_emoji_parser.shortcode, domain: @account.domain)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    297,
+    "emoji ||= CustomEmoji.new(domain: @account.domain, shortcode: custom_emoji_parser.shortcode, uri: custom_emoji_parser.uri)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    334,
+    "RevokeQuoteService.new.call(@status.quote) if @status.quote.quoted_account&.local? && @status.quote.accepted?"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    336,
+    "quote = Quote.create(status: @status, approval_uri: nil, legacy: @status_parser.legacy_quote?, state: @status_parser.deleted_quote? ? :deleted : :pending)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    343,
+    "quote = Quote.create(status: @status, approval_uri: nil, legacy: @status_parser.legacy_quote?)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    396,
+    "@skip_download ||= DomainBlock.reject_media?(@account.domain)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    400,
+    "mime_type.present? && !MediaAttachment.supported_mime_types.include?(mime_type)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    411,
+    "HtmlAwareFormatter.new(old, false).to_s != HtmlAwareFormatter.new(new, false).to_s"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    411,
+    "HtmlAwareFormatter.new(old, false).to_s != HtmlAwareFormatter.new(new, false).to_s"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    420,
+    "LinkCrawlWorker.perform_in(rand(CRAWL_DELAY), @status.id)"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    440,
+    "PollExpirationNotifyWorker.remove_from_scheduled(poll.id) if @previous_expires_at.present? && @previous_expires_at > poll.expires_at"
+   ],
+   [
+    "app/services/activitypub/process_status_update_service.rb",
+    441,
+    "PollExpirationNotifyWorker.perform_at(poll.expires_at + 5.minutes, poll.id)"
+   ],
+   [
+    "app/services/activitypub/synchronize_followers_service.rb",
+    3,
+    "class ActivityPub::SynchronizeFollowersService < BaseService"
+   ],
+   [
+    "app/services/activitypub/synchronize_followers_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/synchronize_followers_service.rb",
+    5,
+    "include Payloadable"
+   ],
+   [
+    "app/services/activitypub/synchronize_followers_service.rb",
+    42,
+    "UnfollowService.new.call(unexpected_follower, @account)"
+   ],
+   [
+    "app/services/activitypub/synchronize_followers_service.rb",
+    58,
+    "follow = Follow.new(account: expected_follower, target_account: @account)"
+   ],
+   [
+    "app/services/activitypub/verify_featured_item_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/verify_featured_item_service.rb",
+    21,
+    "account = Account.where(uri: @collection_item.object_uri).first"
+   ],
+   [
+    "app/services/activitypub/verify_quote_service.rb",
+    3,
+    "class ActivityPub::VerifyQuoteService < BaseService"
+   ],
+   [
+    "app/services/activitypub/verify_quote_service.rb",
+    4,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/services/activitypub/verify_quote_service.rb",
+    72,
+    "status = ActivityPub::TagManager.instance.uri_to_resource(uri, Status)"
+   ],
+   [
+    "app/workers/activitypub/account_raw_distribution_worker.rb",
+    7,
+    "@inboxes ||= AccountReachFinder.new(@account).inboxes"
+   ],
+   [
+    "app/workers/activitypub/collection_raw_distribution_worker.rb",
+    5,
+    "@collection = Collection.find(collection_id)"
+   ],
+   [
+    "app/workers/activitypub/collection_raw_distribution_worker.rb",
+    13,
+    "@inboxes ||= CollectionReachFinder.new(@collection).inboxes"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    5,
+    "include RoutingHelper"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    6,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    28,
+    "return unless @options[:bypass_availability] || DeliveryFailureTracker.available?(inbox_url)"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    31,
+    "@source_account = Account.find(source_account_id)"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    50,
+    "Request.new(:post, @inbox_url, body: @json, http_client: http_client).tap do |request|"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    90,
+    "@failure_tracker ||= DeliveryFailureTracker.new(@inbox_url)"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    94,
+    "RequestPool.current"
+   ],
+   [
+    "app/workers/activitypub/delivery_worker.rb",
+    98,
+    "@options[:sign_with].presence && Keypair.from_worker_arg(@source_account, @options[:sign_with])"
+   ],
+   [
+    "app/workers/activitypub/distribute_poll_update_worker.rb",
+    5,
+    "include Payloadable"
+   ],
+   [
+    "app/workers/activitypub/distribute_poll_update_worker.rb",
+    10,
+    "@status  = Status.find(status_id)"
+   ],
+   [
+    "app/workers/activitypub/distribute_poll_update_worker.rb",
+    50,
+    "ActivityPub::DeliveryWorker.push_bulk(Relay.enabled.pluck(:inbox_url)) do |inbox_url|"
+   ],
+   [
+    "app/workers/activitypub/distribution_worker.rb",
+    12,
+    "@status  = Status.find(status_id)"
+   ],
+   [
+    "app/workers/activitypub/distribution_worker.rb",
+    23,
+    "@inboxes ||= StatusReachFinder.new(@status).inboxes"
+   ],
+   [
+    "app/workers/activitypub/feature_request_worker.rb",
+    5,
+    "@collection_item = CollectionItem.find(collection_item_id)"
+   ],
+   [
+    "app/workers/activitypub/fetch_all_replies_worker.rb",
+    5,
+    "include ExponentialBackoff"
+   ],
+   [
+    "app/workers/activitypub/fetch_all_replies_worker.rb",
+    6,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/workers/activitypub/fetch_all_replies_worker.rb",
+    16,
+    "@batch = WorkerBatch.new(options[''])"
+   ],
+   [
+    "app/workers/activitypub/fetch_all_replies_worker.rb",
+    17,
+    "@root_status = Status.remote.find_by(id: root_status_id)"
+   ],
+   [
+    "app/workers/activitypub/fetch_all_replies_worker.rb",
+    65,
+    "FetchReplyWorker.perform_async(root_status_uri, { **options.deep_stringify_keys.except(''), '' => root_status_body })"
+   ],
+   [
+    "app/workers/activitypub/fetch_replies_worker.rb",
+    5,
+    "include ExponentialBackoff"
+   ],
+   [
+    "app/workers/activitypub/fetch_replies_worker.rb",
+    10,
+    "ActivityPub::FetchRepliesService.new.call(Status.find(parent_status_id).account.uri, replies_uri, **options.deep_symbolize_keys)"
+   ],
+   [
+    "app/workers/activitypub/followers_synchronization_worker.rb",
+    9,
+    "@account = Account.find_by(id: account_id)"
+   ],
+   [
+    "app/workers/activitypub/migrated_follow_delivery_worker.rb",
+    12,
+    "old_target_account = Account.find(old_target_account_id)"
+   ],
+   [
+    "app/workers/activitypub/migrated_follow_delivery_worker.rb",
+    13,
+    "UnfollowService.new.call(@source_account, old_target_account, skip_unmerge: true)"
+   ],
+   [
+    "app/workers/activitypub/move_distribution_worker.rb",
+    5,
+    "include Payloadable"
+   ],
+   [
+    "app/workers/activitypub/move_distribution_worker.rb",
+    10,
+    "@migration = AccountMigration.find(migration_id)"
+   ],
+   [
+    "app/workers/activitypub/move_distribution_worker.rb",
+    17,
+    "ActivityPub::DeliveryWorker.push_bulk(Relay.enabled.pluck(:inbox_url)) do |inbox_url|"
+   ],
+   [
+    "app/workers/activitypub/post_upgrade_worker.rb",
+    9,
+    "Account.where(domain: domain)"
+   ],
+   [
+    "app/workers/activitypub/process_featured_item_worker.rb",
+    5,
+    "include ExponentialBackoff"
+   ],
+   [
+    "app/workers/activitypub/process_featured_item_worker.rb",
+    10,
+    "collection = Collection.find(collection_id)"
+   ],
+   [
+    "app/workers/activitypub/processing_worker.rb",
+    11,
+    "actor = Account.find_by(id: actor_id)"
+   ],
+   [
+    "app/workers/activitypub/quote_refresh_worker.rb",
+    9,
+    "quote = Quote.find_by(id: quote_id)"
+   ],
+   [
+    "app/workers/activitypub/quote_refresh_worker.rb",
+    10,
+    "return if quote.nil? || quote.updated_at > Quote::BACKGROUND_REFRESH_INTERVAL.ago"
+   ],
+   [
+    "app/workers/activitypub/quote_request_worker.rb",
+    5,
+    "@quote = Quote.find(quote_id)"
+   ],
+   [
+    "app/workers/activitypub/raw_distribution_worker.rb",
+    5,
+    "include Payloadable"
+   ],
+   [
+    "app/workers/activitypub/raw_distribution_worker.rb",
+    14,
+    "@account         = Account.find(source_account_id)"
+   ],
+   [
+    "app/workers/activitypub/refetch_and_verify_quote_worker.rb",
+    5,
+    "include ExponentialBackoff"
+   ],
+   [
+    "app/workers/activitypub/refetch_and_verify_quote_worker.rb",
+    6,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/workers/activitypub/refetch_and_verify_quote_worker.rb",
+    11,
+    "quote = Quote.find(quote_id)"
+   ],
+   [
+    "app/workers/activitypub/status_update_distribution_worker.rb",
+    8,
+    "@status  = Status.find(status_id)"
+   ],
+   [
+    "app/workers/activitypub/synchronize_featured_collection_worker.rb",
+    11,
+    "ActivityPub::FetchFeaturedCollectionService.new.call(Account.find(account_id), **options)"
+   ],
+   [
+    "app/workers/activitypub/synchronize_featured_collections_collection_worker.rb",
+    9,
+    "account = Account.find(account_id)"
+   ],
+   [
+    "app/workers/activitypub/synchronize_featured_tags_collection_worker.rb",
+    9,
+    "ActivityPub::FetchFeaturedTagsCollectionService.new.call(Account.find(account_id), url)"
+   ],
+   [
+    "app/workers/activitypub/update_distribution_worker.rb",
+    12,
+    "@account = Account.find(account_id)"
+   ],
+   [
+    "app/workers/activitypub/update_distribution_worker.rb",
+    22,
+    "@inboxes ||= AccountReachFinder.new(@account).inboxes"
+   ],
+   [
+    "app/workers/activitypub/update_distribution_worker.rb",
+    30,
+    "@options[:sign_with].presence && Keypair.from_worker_arg(@account, @options[:sign_with])"
+   ],
+   [
+    "app/workers/activitypub/verify_featured_item_worker.rb",
+    5,
+    "include ExponentialBackoff"
+   ],
+   [
+    "app/workers/activitypub/verify_featured_item_worker.rb",
+    6,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/workers/activitypub/verify_featured_item_worker.rb",
+    11,
+    "collection_item = CollectionItem.find(collection_item_id)"
+   ]
+  ],
+  "admin->core": [
+   [
+    "app/controllers/admin/account_actions_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/account_actions_controller.rb",
+    11,
+    "@warning_presets = AccountWarningPreset.all"
+   ],
+   [
+    "app/controllers/admin/account_actions_controller.rb",
+    28,
+    "@warning_presets = AccountWarningPreset.all"
+   ],
+   [
+    "app/controllers/admin/account_actions_controller.rb",
+    37,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/admin/account_moderation_notes_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/account_moderation_notes_controller.rb",
+    8,
+    "authorize AccountModerationNote, :create?"
+   ],
+   [
+    "app/controllers/admin/account_moderation_notes_controller.rb",
+    37,
+    "@account_moderation_note = AccountModerationNote.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    13,
+    "@form     = Form::AccountBatch.new"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    19,
+    "@form = Form::AccountBatch.new("
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    41,
+    "@domain_block            = DomainBlock.rule_for(@account.domain)"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    67,
+    "DeleteAccountService.new.call(@account, reserve_email: false, reserve_username: false)"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    104,
+    "ResolveAccountService.new.call(@account)"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    134,
+    "CanonicalEmailBlock.where(reference_account: @account).delete_all"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    144,
+    "@account = Account.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    156,
+    "AccountFilter.new(filter_params.with_defaults(order: '')).results"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    160,
+    "params.slice(:page, *AccountFilter::KEYS).permit(:page, *AccountFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/accounts_controller.rb",
+    160,
+    "params.slice(:page, *AccountFilter::KEYS).permit(:page, *AccountFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/action_logs_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/action_logs_controller.rb",
+    9,
+    "@auditable_accounts = Account.auditable.select(:id, :username).order(username: :asc)"
+   ],
+   [
+    "app/controllers/admin/announcements/distributions_controller.rb",
+    16,
+    "@announcement = Announcement.find(params[:announcement_id])"
+   ],
+   [
+    "app/controllers/admin/announcements/previews_controller.rb",
+    14,
+    "@announcement = Announcement.find(params[:announcement_id])"
+   ],
+   [
+    "app/controllers/admin/announcements/tests_controller.rb",
+    8,
+    "UserMailer.announcement_published(current_user, @announcement).deliver_later!"
+   ],
+   [
+    "app/controllers/admin/announcements/tests_controller.rb",
+    15,
+    "@announcement = Announcement.find(params[:announcement_id])"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    9,
+    "@published_announcements_count = Announcement.published.async_count"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    15,
+    "@announcement = Announcement.new"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    25,
+    "@announcement = Announcement.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    28,
+    "PublishScheduledAnnouncementWorker.perform_async(@announcement.id) if @announcement.published?"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    40,
+    "PublishScheduledAnnouncementWorker.perform_async(@announcement.id) if @announcement.published?"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    51,
+    "PublishScheduledAnnouncementWorker.perform_async(@announcement.id)"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    59,
+    "UnpublishAnnouncementWorker.perform_async(@announcement.id)"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    67,
+    "UnpublishAnnouncementWorker.perform_async(@announcement.id) if @announcement.published?"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    75,
+    "@announcements = AnnouncementFilter.new(filter_params).results.reverse_chronological.page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    79,
+    "@announcement = Announcement.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    83,
+    "params.slice(*AnnouncementFilter::KEYS).permit(*AnnouncementFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/announcements_controller.rb",
+    83,
+    "params.slice(*AnnouncementFilter::KEYS).permit(*AnnouncementFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    4,
+    "class BaseController < ApplicationController"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    6,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    21,
+    "@user = Account.find(params[:account_id]).user || raise(ActiveRecord::RecordNotFound)"
+   ],
+   [
+    "app/controllers/admin/change_emails_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/change_emails_controller.rb",
+    35,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/admin/collections_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/collections_controller.rb",
+    50,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/admin/confirmations_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    15,
+    "@form          = Form::CustomEmojiBatch.new"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    21,
+    "@custom_emoji = CustomEmoji.new"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    27,
+    "@custom_emoji = CustomEmoji.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    40,
+    "@form = Form::CustomEmojiBatch.new(form_custom_emoji_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    58,
+    "CustomEmojiFilter.new(filter_params).results"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    62,
+    "params.slice(:page, *CustomEmojiFilter::KEYS).permit(:page, *CustomEmojiFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/custom_emojis_controller.rb",
+    62,
+    "params.slice(:page, *CustomEmojiFilter::KEYS).permit(:page, *CustomEmojiFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/dashboard_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/dashboard_controller.rb",
+    5,
+    "include Redisable"
+   ],
+   [
+    "app/controllers/admin/dashboard_controller.rb",
+    10,
+    "@pending_appeals_count = Appeal.pending.async_count"
+   ],
+   [
+    "app/controllers/admin/dashboard_controller.rb",
+    11,
+    "@pending_reports_count = Report.unresolved.async_count"
+   ],
+   [
+    "app/controllers/admin/dashboard_controller.rb",
+    13,
+    "@pending_users_count   = User.pending.async_count"
+   ],
+   [
+    "app/controllers/admin/disputes/appeals_controller.rb",
+    9,
+    "@pending_appeals_count = Appeal.pending.async_count"
+   ],
+   [
+    "app/controllers/admin/disputes/appeals_controller.rb",
+    16,
+    "ApproveAppealService.new.call(@appeal, current_account)"
+   ],
+   [
+    "app/controllers/admin/disputes/appeals_controller.rb",
+    24,
+    "UserMailer.appeal_rejected(@appeal.account.user, @appeal).deliver_later"
+   ],
+   [
+    "app/controllers/admin/disputes/appeals_controller.rb",
+    39,
+    "@appeal = Appeal.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/domain_allows_controller.rb",
+    9,
+    "@domain_allow = DomainAllow.new(domain: params[:_domain])"
+   ],
+   [
+    "app/controllers/admin/domain_allows_controller.rb",
+    15,
+    "@domain_allow = DomainAllow.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/domain_allows_controller.rb",
+    27,
+    "UnallowDomainService.new.call(@domain_allow)"
+   ],
+   [
+    "app/controllers/admin/domain_allows_controller.rb",
+    36,
+    "@domain_allow = DomainAllow.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    21,
+    "@form = Form::DomainBlockBatch.new(form_domain_block_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    35,
+    "@domain_block = DomainBlock.new(domain: params[:_domain])"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    45,
+    "@domain_block = DomainBlock.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    46,
+    "existing_domain_block = resource_params[:domain].present? ? DomainBlock.rule_for(resource_params[:domain]) : nil"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    57,
+    "if existing_domain_block.present? && existing_domain_block.domain == TagManager.instance.normalize_domain(@domain_block.domain)"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    66,
+    "DomainBlockWorker.perform_async(@domain_block.id)"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    83,
+    "DomainBlockWorker.perform_async(@domain_block.id, @domain_block.severity_previously_changed?)"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    93,
+    "UnblockDomainService.new.call(@domain_block)"
+   ],
+   [
+    "app/controllers/admin/domain_blocks_controller.rb",
+    101,
+    "@domain_block = DomainBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    9,
+    "@form                = Form::EmailDomainBlockBatch.new"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    15,
+    "@form = Form::EmailDomainBlockBatch.new(form_email_domain_block_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    27,
+    "@email_domain_block = EmailDomainBlock.new(domain: params[:_domain])"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    33,
+    "@email_domain_block = EmailDomainBlock.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    36,
+    "EmailDomainBlock.transaction do"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    41,
+    "next if EmailDomainBlock.exists?(domain: domain)"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    43,
+    "other_email_domain_block = EmailDomainBlock.create!(domain: domain, allow_with_approval: @email_domain_block.allow_with_approval, parent: @email_domain_block)"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    61,
+    "scope = EmailDomainBlock.parents.includes(:children).order(id: :desc)"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    62,
+    "scope.merge!(EmailDomainBlock.matches_domain(params[:domain])) if params[:domain].present?"
+   ],
+   [
+    "app/controllers/admin/email_domain_blocks_controller.rb",
+    67,
+    "@resolved_records = DomainResource.new(@email_domain_block.domain).mx"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/accounts_controller.rb",
+    9,
+    "@email_subscriptions_count = EmailSubscription.where(account: @account).count"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/accounts_controller.rb",
+    10,
+    "@email_subscriptions = EmailSubscription.where(account: @account).page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/accounts_controller.rb",
+    34,
+    "@account = Account.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/setups_controller.rb",
+    9,
+    "@form = Form::EmailSubscriptionsConfirmation.new"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/setups_controller.rb",
+    15,
+    "@form = Form::EmailSubscriptionsConfirmation.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions/setups_controller.rb",
+    18,
+    "Setting.email_subscriptions = true"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    9,
+    "@enabled = Setting.email_subscriptions"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    10,
+    "@roles = UserRole.where('', UserRole::FLAGS[:manage_email_subscriptions] | UserRole::FLAGS[:administrator])"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    10,
+    "@roles = UserRole.where('', UserRole::FLAGS[:manage_email_subscriptions] | UserRole::FLAGS[:administrator])"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    10,
+    "@roles = UserRole.where('', UserRole::FLAGS[:manage_email_subscriptions] | UserRole::FLAGS[:administrator])"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    11,
+    "@accounts = Account.local.where.associated(:email_subscriptions).includes(:user)"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    22,
+    "Setting.email_subscriptions = false"
+   ],
+   [
+    "app/controllers/admin/email_subscriptions_controller.rb",
+    35,
+    "@email_subscription = EmailSubscription.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/export_domain_allows_controller.rb",
+    5,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/export_domain_allows_controller.rb",
+    28,
+    "next if DomainAllow.allowed?(domain)"
+   ],
+   [
+    "app/controllers/admin/export_domain_allows_controller.rb",
+    30,
+    "domain_allow = DomainAllow.new(domain: domain)"
+   ],
+   [
+    "app/controllers/admin/export_domain_allows_controller.rb",
+    52,
+    "DomainAllow.allowed_domains.each do |domain|"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    5,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    28,
+    "@form = Form::DomainBlockBatch.new"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    31,
+    "next if DomainBlock.rule_for(domain).present?"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    33,
+    "domain_block = DomainBlock.new(domain: domain,"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    62,
+    "Instance.with_domain_follows(@domain_blocks.map(&:domain))"
+   ],
+   [
+    "app/controllers/admin/export_domain_blocks_controller.rb",
+    75,
+    "DomainBlock.with_limitations.order(id: :asc).each do |instance|"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    10,
+    "@form     = Form::AccountBatch.new"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    17,
+    "@form = Form::AccountBatch.new(form_account_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    36,
+    "@follow_recommendation_filter ||= FollowRecommendationFilter.new(filter_params)"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    45,
+    "params.slice(*FollowRecommendationFilter::KEYS).permit(*FollowRecommendationFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/follow_recommendations_controller.rb",
+    45,
+    "params.slice(*FollowRecommendationFilter::KEYS).permit(*FollowRecommendationFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/instances/moderation_notes_controller.rb",
+    37,
+    "@instance = Instance.find_or_initialize_by(domain: normalized_domain)"
+   ],
+   [
+    "app/controllers/admin/instances/moderation_notes_controller.rb",
+    41,
+    "TagManager.instance.normalize_domain(params[:instance_id])"
+   ],
+   [
+    "app/controllers/admin/instances/moderation_notes_controller.rb",
+    45,
+    "@instance_moderation_note = InstanceModerationNote.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    50,
+    "unavailable_domain = UnavailableDomain.create!(domain: @instance.domain)"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    58,
+    "@instance = Instance.find_or_initialize_by(domain: normalized_domain)"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    62,
+    "TagManager.instance.normalize_domain(params[:id])"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    70,
+    "warning_domains_map = DeliveryFailureTracker.warning_domains_map(@instances.map(&:domain))"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    78,
+    "InstanceFilter.new(limited_federation_mode? ? { allowed: true } : filter_params).results"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    82,
+    "params.slice(*InstanceFilter::KEYS).permit(*InstanceFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/instances_controller.rb",
+    82,
+    "params.slice(*InstanceFilter::KEYS).permit(*InstanceFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    9,
+    "@invite  = Invite.new"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    15,
+    "@invite      = Invite.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    21,
+    "@invites = Invite.page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    27,
+    "@invite = Invite.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    35,
+    "Invite.available.in_batches.touch_all(:expires_at)"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    47,
+    "InviteFilter.new(filter_params).results"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    51,
+    "params.slice(*InviteFilter::KEYS).permit(*InviteFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/invites_controller.rb",
+    51,
+    "params.slice(*InviteFilter::KEYS).permit(*InviteFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    8,
+    "@ip_blocks = filter_by_ip(IpBlock.order(ip: :asc).page(params[:page]))"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    9,
+    "@form      = Form::IpBlockBatch.new"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    15,
+    "@ip_block = IpBlock.new(ip: '', severity: :no_access, expires_in: 1.year)"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    21,
+    "@ip_block = IpBlock.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    34,
+    "@form = Form::IpBlockBatch.new(form_ip_block_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/ip_blocks_controller.rb",
+    47,
+    "scope.merge!(IpBlock.overlapping_with(params[:ip])) if params[:ip].present?"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    12,
+    "@accounts = RelationshipFilter.new(@account, filter_params).results.includes(:account_stat, user: [:ips, :invite_request]).page(params[:page]).per(PER_PAGE)"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    13,
+    "@form     = Form::AccountBatch.new"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    19,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    23,
+    "params.slice(*RelationshipFilter::KEYS).permit(*RelationshipFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/relationships_controller.rb",
+    23,
+    "params.slice(*RelationshipFilter::KEYS).permit(*RelationshipFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/relays_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/relays_controller.rb",
+    10,
+    "@relays = Relay.all"
+   ],
+   [
+    "app/controllers/admin/relays_controller.rb",
+    15,
+    "@relay = Relay.new"
+   ],
+   [
+    "app/controllers/admin/relays_controller.rb",
+    21,
+    "@relay = Relay.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/relays_controller.rb",
+    56,
+    "@relay = Relay.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/report_notes_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/report_notes_controller.rb",
+    57,
+    "@report_note = ReportNote.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/reports/actions_controller.rb",
+    48,
+    "@report = Report.find(params[:report_id])"
+   ],
+   [
+    "app/controllers/admin/reports_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/reports_controller.rb",
+    55,
+    "ReportFilter.new(filter_params).results.order(id: :desc).includes(:account, :target_account, :collections)"
+   ],
+   [
+    "app/controllers/admin/reports_controller.rb",
+    59,
+    "params.slice(*ReportFilter::KEYS).permit(*ReportFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/reports_controller.rb",
+    59,
+    "params.slice(*ReportFilter::KEYS).permit(*ReportFilter::KEYS)"
+   ],
+   [
+    "app/controllers/admin/reports_controller.rb",
+    63,
+    "@report = Report.includes(collections: :accepted_collection_items).find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/resets_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/roles_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/roles_controller.rb",
+    10,
+    "@roles = UserRole.order(position: :desc).page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/roles_controller.rb",
+    16,
+    "@role = UserRole.new"
+   ],
+   [
+    "app/controllers/admin/roles_controller.rb",
+    26,
+    "@role = UserRole.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/roles_controller.rb",
+    60,
+    "@role = UserRole.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    10,
+    "@rules = Rule.ordered.includes(:translations)"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    15,
+    "@rule = Rule.new"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    21,
+    "missing_languages = RuleTranslation.languages - @rule.translations.pluck(:language)"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    28,
+    "@rule = Rule.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/rules_controller.rb",
+    74,
+    "@rule = Rule.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/settings_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/settings_controller.rb",
+    8,
+    "@admin_settings = Form::AdminSettings.new"
+   ],
+   [
+    "app/controllers/admin/settings_controller.rb",
+    14,
+    "@admin_settings = Form::AdminSettings.new(settings_params)"
+   ],
+   [
+    "app/controllers/admin/settings_controller.rb",
+    31,
+    ".expect(form_admin_settings: [*Form::AdminSettings::KEYS])"
+   ],
+   [
+    "app/controllers/admin/site_uploads_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/site_uploads_controller.rb",
+    18,
+    "@site_upload = SiteUpload.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/software_updates_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/software_updates_controller.rb",
+    9,
+    "@software_updates = SoftwareUpdate.by_version.filter(&:pending?)"
+   ],
+   [
+    "app/controllers/admin/software_updates_controller.rb",
+    15,
+    "not_found unless SoftwareUpdate.check_enabled?"
+   ],
+   [
+    "app/controllers/admin/statuses_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/statuses_controller.rb",
+    57,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/admin/tags_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/tags_controller.rb",
+    47,
+    "@tag = Tag.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/distributions_controller.rb",
+    16,
+    "@terms_of_service = TermsOfService.find(params[:terms_of_service_id])"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/drafts_controller.rb",
+    26,
+    "@terms_of_service = TermsOfService.draft.first || TermsOfService.new(text: current_terms_of_service&.text, effective_date: 10.days.from_now)"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/drafts_controller.rb",
+    26,
+    "@terms_of_service = TermsOfService.draft.first || TermsOfService.new(text: current_terms_of_service&.text, effective_date: 10.days.from_now)"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/drafts_controller.rb",
+    30,
+    "TermsOfService.live.first"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/generates_controller.rb",
+    9,
+    "@generator = TermsOfService::Generator.new("
+   ],
+   [
+    "app/controllers/admin/terms_of_service/generates_controller.rb",
+    18,
+    "@generator = TermsOfService::Generator.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/generates_controller.rb",
+    21,
+    "TermsOfService.create!(text: @generator.render)"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/generates_controller.rb",
+    31,
+    "@instance_presenter = InstancePresenter.new"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/generates_controller.rb",
+    36,
+    ".expect(terms_of_service_generator: [*TermsOfService::Generator::VARIABLES])"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/histories_controller.rb",
+    6,
+    "@terms_of_service = TermsOfService.published.all"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/previews_controller.rb",
+    14,
+    "@terms_of_service = TermsOfService.find(params[:terms_of_service_id])"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/tests_controller.rb",
+    8,
+    "UserMailer.terms_of_service_changed(current_user, @terms_of_service).deliver_later!"
+   ],
+   [
+    "app/controllers/admin/terms_of_service/tests_controller.rb",
+    15,
+    "@terms_of_service = TermsOfService.find(params[:terms_of_service_id])"
+   ],
+   [
+    "app/controllers/admin/terms_of_service_controller.rb",
+    6,
+    "@terms_of_service = TermsOfService.published.first"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    8,
+    "@username_blocks = UsernameBlock.order(username: :asc).page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    9,
+    "@form = Form::UsernameBlockBatch.new"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    15,
+    "@form = Form::UsernameBlockBatch.new(form_username_block_batch_params.merge(current_account: current_account, action: action_from_button))"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    27,
+    "@username_block = UsernameBlock.new(exact: true)"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    37,
+    "@username_block = UsernameBlock.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/username_blocks_controller.rb",
+    61,
+    "@username_block = UsernameBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/users/roles_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/users/roles_controller.rb",
+    27,
+    "@user = User.find(params[:user_id])"
+   ],
+   [
+    "app/controllers/admin/users/two_factor_authentications_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/users/two_factor_authentications_controller.rb",
+    11,
+    "UserMailer.two_factor_disabled(@user).deliver_later!"
+   ],
+   [
+    "app/controllers/admin/users/two_factor_authentications_controller.rb",
+    18,
+    "@user = User.find(params[:user_id])"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    10,
+    "@warning_presets = AccountWarningPreset.alphabetic"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    11,
+    "@warning_preset  = AccountWarningPreset.new"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    21,
+    "@warning_preset = AccountWarningPreset.new(warning_preset_params)"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    26,
+    "@warning_presets = AccountWarningPreset.alphabetic"
+   ],
+   [
+    "app/controllers/admin/warning_presets_controller.rb",
+    51,
+    "@warning_preset = AccountWarningPreset.find(params[:id])"
+   ],
+   [
+    "app/controllers/admin/webhooks_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/controllers/api/v1/admin/account_actions_controller.rb",
+    3,
+    "class Api::V1::Admin::AccountActionsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/account_actions_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/account_actions_controller.rb",
+    25,
+    "@account = Account.find(params[:account_id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    3,
+    "class Api::V1::Admin::AccountsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    63,
+    "DeleteAccountService.new.call(@account, reserve_email: false, reserve_username: false)"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    103,
+    "@account = Account.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    107,
+    "AccountFilter.new(translated_filter_params).results"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    115,
+    "translated_params = { origin: '', status: '' }.merge(filter_params.slice(*AccountFilter::KEYS))"
+   ],
+   [
+    "app/controllers/api/v1/admin/accounts_controller.rb",
+    123,
+    "translated_params[:role_ids] = UserRole.that_can(:manage_reports).map(&:id) if params[:staff].present?"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    3,
+    "class Api::V1::Admin::CanonicalEmailBlocksController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    36,
+    "@canonical_email_block = CanonicalEmailBlock.create!(resource_params)"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    55,
+    "@canonical_email_blocks = CanonicalEmailBlock.order(id: :desc).to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    59,
+    "@canonical_email_blocks = CanonicalEmailBlock.matching_email(params.require(:email))"
+   ],
+   [
+    "app/controllers/api/v1/admin/canonical_email_blocks_controller.rb",
+    63,
+    "@canonical_email_block = CanonicalEmailBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/dimensions_controller.rb",
+    3,
+    "class Api::V1::Admin::DimensionsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/dimensions_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    3,
+    "class Api::V1::Admin::DomainAllowsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    31,
+    "@domain_allow = DomainAllow.find_by(domain: resource_params[:domain])"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    34,
+    "@domain_allow = DomainAllow.create!(resource_params)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    43,
+    "UnallowDomainService.new.call(@domain_allow)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    51,
+    "@domain_allows = DomainAllow.order(id: :desc).to_a_paginated_by_id(limit_param(LIMIT, MAX_LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_allows_controller.rb",
+    55,
+    "@domain_allow = DomainAllow.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    3,
+    "class Api::V1::Admin::DomainBlocksController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    31,
+    "@domain_block = DomainBlock.new(resource_params)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    32,
+    "existing_domain_block = resource_params[:domain].present? ? DomainBlock.rule_for(resource_params[:domain]) : nil"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    36,
+    "DomainBlockWorker.perform_async(@domain_block.id)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    44,
+    "DomainBlockWorker.perform_async(@domain_block.id, @domain_block.severity_previously_changed?)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    51,
+    "UnblockDomainService.new.call(@domain_block)"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    59,
+    "existing_domain_block.present? && (existing_domain_block.domain == TagManager.instance.normalize_domain(domain_block.domain) || !domain_block.stricter_than?(existing_domain_block))"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    63,
+    "@domain_blocks = DomainBlock.order(id: :desc).to_a_paginated_by_id(limit_param(LIMIT, MAX_LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+    67,
+    "@domain_block = DomainBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    3,
+    "class Api::V1::Admin::EmailDomainBlocksController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    30,
+    "@email_domain_block = EmailDomainBlock.create!(resource_params)"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    46,
+    "@email_domain_blocks = EmailDomainBlock.order(id: :desc).to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/email_domain_blocks_controller.rb",
+    50,
+    "@email_domain_block = EmailDomainBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    3,
+    "class Api::V1::Admin::IpBlocksController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    29,
+    "@ip_block = IpBlock.create!(resource_params)"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    51,
+    "@ip_blocks = IpBlock.order(id: :desc).to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+    55,
+    "@ip_block = IpBlock.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/measures_controller.rb",
+    3,
+    "class Api::V1::Admin::MeasuresController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/measures_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/reports_controller.rb",
+    3,
+    "class Api::V1::Admin::ReportsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/reports_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/reports_controller.rb",
+    5,
+    "include AccountableConcern"
+   ],
+   [
+    "app/controllers/api/v1/admin/reports_controller.rb",
+    78,
+    "@report = Report.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/reports_controller.rb",
+    82,
+    "ReportFilter.new(filter_params).results"
+   ],
+   [
+    "app/controllers/api/v1/admin/retention_controller.rb",
+    3,
+    "class Api::V1::Admin::RetentionController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/retention_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/tags_controller.rb",
+    3,
+    "class Api::V1::Admin::TagsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/tags_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/tags_controller.rb",
+    43,
+    "@tag = Tag.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/tags_controller.rb",
+    47,
+    "@tags = Tag.all.to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v2/admin/accounts_controller.rb",
+    30,
+    "AccountFilter.new(translated_filter_params).results"
+   ],
+   [
+    "app/controllers/api/v2/admin/accounts_controller.rb",
+    34,
+    "translated_params = filter_params.slice(*AccountFilter::KEYS)"
+   ],
+   [
+    "app/controllers/api/v2/admin/accounts_controller.rb",
+    36,
+    "translated_params[:role_ids] = UserRole.that_can(:manage_reports).map(&:id) if params[:permissions] == ''"
+   ],
+   [
+    "app/helpers/admin/accounts_helper.rb",
+    17,
+    "number_with_delimiter User.pending.count"
+   ],
+   [
+    "app/helpers/admin/disputes_helper.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/helpers/admin/disputes_helper.rb",
+    16,
+    "AccountWarning.actions.slice(appeal.strike.action).keys.first"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    5,
+    "AccountFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    6,
+    "CustomEmojiFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    7,
+    "ReportFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    12,
+    "InstanceFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    13,
+    "InviteFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    14,
+    "RelationshipFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    15,
+    "AnnouncementFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/roles_helper.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/helpers/admin/roles_helper.rb",
+    21,
+    "UserRole::FLAGS[privilege] & current_user.role.computed_permissions"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/instance_accounts_dimension.rb",
+    5,
+    "include LanguagesHelper"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/instance_languages_dimension.rb",
+    5,
+    "include LanguagesHelper"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/languages_dimension.rb",
+    5,
+    "include LanguagesHelper"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    41,
+    "MediaAttachment.sum(MediaAttachment.combined_media_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    41,
+    "MediaAttachment.sum(MediaAttachment.combined_media_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    42,
+    "CustomEmoji.sum(:image_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    43,
+    "PreviewCard.sum(:image_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    44,
+    "Account.sum(Arel.sql('')),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    45,
+    "Backup.sum(:dump_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/space_usage_dimension.rb",
+    46,
+    "SiteUpload.sum(:file_file_size),"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/store_helper.rb",
+    4,
+    "include Redisable"
+   ],
+   [
+    "app/lib/admin/metrics/dimension/tag_languages_dimension.rb",
+    5,
+    "include LanguagesHelper"
+   ],
+   [
+    "app/lib/admin/metrics/measure/active_users_measure.rb",
+    23,
+    "@activity_tracker ||= ActivityTracker.new('', :unique)"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_accounts_measure.rb",
+    22,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_accounts_measure.rb",
+    23,
+    "Account.where(domain: domain).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_followers_measure.rb",
+    22,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_followers_measure.rb",
+    23,
+    "Follow.joins(:account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_followers_measure.rb",
+    23,
+    "Follow.joins(:account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_follows_measure.rb",
+    22,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_follows_measure.rb",
+    23,
+    "Follow.joins(:target_account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_follows_measure.rb",
+    23,
+    "Follow.joins(:target_account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+    31,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+    32,
+    "MediaAttachment.joins(:account).merge(Account.where(domain: domain)).sum(MediaAttachment.combined_media_file_size)"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+    32,
+    "MediaAttachment.joins(:account).merge(Account.where(domain: domain)).sum(MediaAttachment.combined_media_file_size)"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+    32,
+    "MediaAttachment.joins(:account).merge(Account.where(domain: domain)).sum(MediaAttachment.combined_media_file_size)"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+    62,
+    "MediaAttachment.combined_media_file_size.to_sql"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_reports_measure.rb",
+    22,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_reports_measure.rb",
+    23,
+    "Report.where(target_account: Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_reports_measure.rb",
+    23,
+    "Report.where(target_account: Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_statuses_measure.rb",
+    22,
+    "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_statuses_measure.rb",
+    23,
+    "Status.joins(:account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/instance_statuses_measure.rb",
+    23,
+    "Status.joins(:account).merge(Account.where(domain: domain)).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/interactions_measure.rb",
+    23,
+    "@activity_tracker ||= ActivityTracker.new('', :basic)"
+   ],
+   [
+    "app/lib/admin/metrics/measure/new_users_measure.rb",
+    13,
+    "User.where(created_at: time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/new_users_measure.rb",
+    17,
+    "User.where(created_at: previous_time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/opened_reports_measure.rb",
+    13,
+    "Report.where(created_at: time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/opened_reports_measure.rb",
+    17,
+    "Report.where(created_at: previous_time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/resolved_reports_measure.rb",
+    13,
+    "Report.resolved.where(action_taken_at: time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/resolved_reports_measure.rb",
+    17,
+    "Report.resolved.where(action_taken_at: previous_time_period).count"
+   ],
+   [
+    "app/lib/admin/metrics/measure/tag_accounts_measure.rb",
+    27,
+    "@tag ||= Tag.find(params[:id])"
+   ],
+   [
+    "app/lib/admin/metrics/measure/tag_servers_measure.rb",
+    49,
+    "@tag ||= Tag.find(params[:id])"
+   ],
+   [
+    "app/lib/admin/metrics/measure/tag_uses_measure.rb",
+    27,
+    "@tag ||= Tag.find(params[:id])"
+   ],
+   [
+    "app/lib/admin/system_check/elasticsearch_check.rb",
+    5,
+    "InstancesIndex,"
+   ],
+   [
+    "app/lib/admin/system_check/elasticsearch_check.rb",
+    6,
+    "AccountsIndex,"
+   ],
+   [
+    "app/lib/admin/system_check/elasticsearch_check.rb",
+    7,
+    "TagsIndex,"
+   ],
+   [
+    "app/lib/admin/system_check/elasticsearch_check.rb",
+    8,
+    "StatusesIndex,"
+   ],
+   [
+    "app/lib/admin/system_check/elasticsearch_check.rb",
+    9,
+    "PublicStatusesIndex,"
+   ],
+   [
+    "app/lib/admin/system_check/media_privacy_check.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/lib/admin/system_check/media_privacy_check.rb",
+    37,
+    "Request.new(:get, directory_url, allow_local: true).perform do |res|"
+   ],
+   [
+    "app/lib/admin/system_check/media_privacy_check.rb",
+    69,
+    "Request.new(:get, bucket_url, allow_local: true).perform do |res|"
+   ],
+   [
+    "app/lib/admin/system_check/media_privacy_check.rb",
+    79,
+    "attachment = Account.representative.media_attachments.take"
+   ],
+   [
+    "app/lib/admin/system_check/media_privacy_check.rb",
+    102,
+    "Account.representative.media_attachments.create!(file: tmp_file)"
+   ],
+   [
+    "app/lib/admin/system_check/rules_check.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/lib/admin/system_check/rules_check.rb",
+    11,
+    "Rule.kept.exists?"
+   ],
+   [
+    "app/lib/admin/system_check/software_version_check.rb",
+    4,
+    "include RoutingHelper"
+   ],
+   [
+    "app/lib/admin/system_check/software_version_check.rb",
+    7,
+    "!current_user.can?(:view_devops) || !SoftwareUpdate.check_enabled?"
+   ],
+   [
+    "app/lib/admin/system_check/software_version_check.rb",
+    27,
+    "@software_updates ||= SoftwareUpdate.pending_to_a"
+   ],
+   [
+    "app/models/admin/account_action.rb",
+    46,
+    "ApplicationRecord.transaction do"
+   ],
+   [
+    "app/models/admin/account_action.rb",
+    140,
+    "@warning_preset ||= AccountWarningPreset.find(warning_preset_id) if warning_preset_id.present?"
+   ],
+   [
+    "app/models/admin/action_log.rb",
+    4,
+    "class Admin::ActionLog < ApplicationRecord"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    13,
+    "DomainBlock"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    14,
+    "DomainAllow"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    15,
+    "Instance"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    16,
+    "UnavailableDomain"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    116,
+    "account = Account.find_or_initialize_by(id: value)"
+   ],
+   [
+    "app/models/admin/action_log_filter.rb",
+    119,
+    "normalized_domain = TagManager.instance.normalize_domain(value)"
+   ],
+   [
+    "app/models/admin/appeal_filter.rb",
+    17,
+    "scope = Appeal.order(id: :desc)"
+   ],
+   [
+    "app/models/admin/base_action.rb",
+    6,
+    "include AccountableConcern"
+   ],
+   [
+    "app/models/admin/base_action.rb",
+    7,
+    "include Authorization"
+   ],
+   [
+    "app/models/admin/base_action.rb",
+    36,
+    "@report ||= Report.find(report_id) if report_id.present?"
+   ],
+   [
+    "app/models/admin/base_action.rb",
+    58,
+    "UserMailer.warning(target_account.user, warning).deliver_later!"
+   ],
+   [
+    "app/models/admin/base_action.rb",
+    59,
+    "LocalNotificationWorker.perform_async(target_account.id, warning.id, '', '')"
+   ],
+   [
+    "app/models/admin/collection_batch_action.rb",
+    25,
+    "@report = Report.new(report_params) unless with_report?"
+   ],
+   [
+    "app/models/admin/collection_batch_action.rb",
+    48,
+    "@collection ||= Collection.where(id: collection_ids.first)"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    18,
+    "@statuses ||= Status.with_discarded.where(id: status_ids).reorder(nil)"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    38,
+    "ApplicationRecord.transaction do"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    50,
+    "RemovalWorker.push_bulk(status_ids) { |status_id| [status_id, { '' => target_account.local?, '' => !target_account.local? }] }"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    81,
+    "(statuses + collections).each { |record| Tombstone.find_or_create_by(uri: record.uri, account: target_account, by_moderator: true) }"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    85,
+    "representative_account = Account.representative"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    93,
+    "UpdateStatusService.new.call(status, representative_account.id, sensitive: true)"
+   ],
+   [
+    "app/models/admin/moderation_action.rb",
+    104,
+    "UpdateCollectionService.new.call(collection, sensitive: true)"
+   ],
+   [
+    "app/models/admin/status_batch_action.rb",
+    14,
+    "Status.with_discarded.where(id: status_ids).reorder(nil)"
+   ],
+   [
+    "app/models/admin/status_batch_action.rb",
+    29,
+    "@report = Report.new(report_params) unless with_report?"
+   ],
+   [
+    "app/models/admin/status_filter.rb",
+    35,
+    "Status.joins(:media_attachments).merge(@account.media_attachments).group(:id).recent"
+   ],
+   [
+    "app/models/admin/tag_filter.rb",
+    19,
+    "scope = Tag.all"
+   ],
+   [
+    "app/models/admin/tag_filter.rb",
+    37,
+    "Tag.search_for(value, params[:limit], params[:offset], exclude_unlistable: false)"
+   ],
+   [
+    "app/models/admin/tag_filter.rb",
+    48,
+    "Tag.order(created_at: :desc)"
+   ],
+   [
+    "app/models/admin/tag_filter.rb",
+    50,
+    "Tag.order(created_at: :asc)"
+   ],
+   [
+    "app/policies/admin/collection_policy.rb",
+    3,
+    "class Admin::CollectionPolicy < ApplicationPolicy"
+   ],
+   [
+    "app/policies/admin/status_policy.rb",
+    3,
+    "class Admin::StatusPolicy < ApplicationPolicy"
+   ],
+   [
+    "app/serializers/rest/admin/account_serializer.rb",
+    13,
+    "has_one :account, serializer: REST::AccountSerializer"
+   ],
+   [
+    "app/serializers/rest/admin/account_serializer.rb",
+    14,
+    "has_one :role, serializer: REST::RoleSerializer"
+   ],
+   [
+    "app/serializers/rest/admin/report_serializer.rb",
+    12,
+    "has_many :statuses, serializer: REST::StatusSerializer"
+   ],
+   [
+    "app/serializers/rest/admin/report_serializer.rb",
+    13,
+    "has_many :rules, serializer: REST::RuleSerializer"
+   ],
+   [
+    "app/serializers/rest/admin/tag_serializer.rb",
+    3,
+    "class REST::Admin::TagSerializer < REST::TagSerializer"
+   ],
+   [
+    "app/serializers/rest/admin/webhook_event_serializer.rb",
+    11,
+    "REST::StatusSerializer"
+   ],
+   [
+    "app/workers/admin/account_deletion_worker.rb",
+    9,
+    "delete_account = Account.find(account_id)"
+   ],
+   [
+    "app/workers/admin/account_deletion_worker.rb",
+    12,
+    "DeleteAccountService.new.call(delete_account, reserve_username: true, reserve_email: true)"
+   ],
+   [
+    "app/workers/admin/distribute_announcement_notification_worker.rb",
+    5,
+    "include BulkMailingConcern"
+   ],
+   [
+    "app/workers/admin/distribute_announcement_notification_worker.rb",
+    8,
+    "@announcement = Announcement.find(announcement_id)"
+   ],
+   [
+    "app/workers/admin/distribute_announcement_notification_worker.rb",
+    16,
+    "push_bulk_mailer(UserMailer, :announcement_published, batch_of_users.map { |user| [user, @announcement] })"
+   ],
+   [
+    "app/workers/admin/distribute_terms_of_service_notification_worker.rb",
+    5,
+    "include BulkMailingConcern"
+   ],
+   [
+    "app/workers/admin/distribute_terms_of_service_notification_worker.rb",
+    8,
+    "@terms_of_service = TermsOfService.find(terms_of_service_id)"
+   ],
+   [
+    "app/workers/admin/distribute_terms_of_service_notification_worker.rb",
+    16,
+    "push_bulk_mailer(UserMailer, :terms_of_service_changed, batch_of_users.map { |user| [user, @terms_of_service] })"
+   ],
+   [
+    "app/workers/admin/domain_purge_worker.rb",
+    9,
+    "PurgeDomainService.new.call(domain)"
+   ],
+   [
+    "app/workers/admin/email_subscriptions_purge_worker.rb",
+    9,
+    "EmailSubscription.in_batches.delete_all"
+   ],
+   [
+    "app/workers/admin/suspension_worker.rb",
+    9,
+    "SuspendAccountService.new.call(Account.find(account_id))"
+   ],
+   [
+    "app/workers/admin/suspension_worker.rb",
+    9,
+    "SuspendAccountService.new.call(Account.find(account_id))"
+   ],
+   [
+    "app/workers/admin/unsuspension_worker.rb",
+    9,
+    "UnsuspendAccountService.new.call(Account.find(account_id))"
+   ],
+   [
+    "app/workers/admin/unsuspension_worker.rb",
+    9,
+    "UnsuspendAccountService.new.call(Account.find(account_id))"
+   ]
+  ],
+  "admin->trends": [
+   [
+    "app/helpers/admin/filter_helper.rb",
+    8,
+    "Trends::TagFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    9,
+    "Trends::PreviewCardProviderFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    10,
+    "Trends::PreviewCardFilter::KEYS,"
+   ],
+   [
+    "app/helpers/admin/filter_helper.rb",
+    11,
+    "Trends::StatusFilter::KEYS,"
+   ]
+  ],
+  "admin->webhooks": [
+   [
+    "app/controllers/admin/webhooks_controller.rb",
+    10,
+    "@webhooks = Webhook.page(params[:page])"
+   ],
+   [
+    "app/controllers/admin/webhooks_controller.rb",
+    20,
+    "@webhook = Webhook.new"
+   ],
+   [
+    "app/controllers/admin/webhooks_controller.rb",
+    30,
+    "@webhook = Webhook.new(resource_params)"
+   ],
+   [
+    "app/controllers/admin/webhooks_controller.rb",
+    73,
+    "@webhook = Webhook.find(params[:id])"
+   ]
+  ],
+  "annual_report->core": [
+   [
+    "app/lib/annual_report.rb",
+    4,
+    "include DatabaseHelper"
+   ],
+   [
+    "app/lib/annual_report.rb",
+    20,
+    "return unless Setting.wrapstodon"
+   ],
+   [
+    "app/lib/annual_report.rb",
+    38,
+    "return '' if GeneratedAnnualReport.exists?(account_id: @account.id, year: @year)"
+   ],
+   [
+    "app/lib/annual_report.rb",
+    40,
+    "async_refresh = AsyncRefresh.new(refresh_key)"
+   ],
+   [
+    "app/lib/annual_report.rb",
+    57,
+    "return if GeneratedAnnualReport.exists?(account: @account, year: @year)"
+   ],
+   [
+    "app/lib/annual_report.rb",
+    59,
+    "GeneratedAnnualReport.create("
+   ],
+   [
+    "app/lib/annual_report/top_hashtags.rb",
+    25,
+    "Tag.joins(:statuses).where(statuses: { id: report_statuses.select(:id) }).group(coalesced_tag_names).having(minimum_taggings_count).order(count_all: :desc).limit(SET_SIZE).count"
+   ],
+   [
+    "app/models/annual_report/statuses_per_account_count.rb",
+    4,
+    "class AnnualReport::StatusesPerAccountCount < ApplicationRecord"
+   ]
+  ],
+  "core->account_suggestions": [
+   [
+    "app/controllers/api/v1/suggestions_controller.rb",
+    26,
+    "@suggestions = AccountSuggestions.new(current_account)"
+   ],
+   [
+    "app/controllers/api/v2/suggestions_controller.rb",
+    25,
+    "@suggestions = AccountSuggestions.new(current_account)"
+   ],
+   [
+    "app/mailers/user_mailer.rb",
+    142,
+    "@suggestions = AccountSuggestions.new(@resource.account).get(5)"
+   ]
+  ],
+  "core->activitypub": [
+   [
+    "app/controllers/accounts_controller.rb",
+    35,
+    "render_with_cache json: @account, content_type: '', serializer: ActivityPub::ActorSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/accounts_controller.rb",
+    35,
+    "render_with_cache json: @account, content_type: '', serializer: ActivityPub::ActorSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/api/v1/accounts/credentials_controller.rb",
+    17,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/accounts/credentials_controller.rb",
+    17,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/polls_controller.rb",
+    25,
+    "ActivityPub::FetchRemotePollService.new.call(@poll, current_account) if user_signed_in? && @poll.possibly_stale?"
+   ],
+   [
+    "app/controllers/api/v1/profile/avatars_controller.rb",
+    10,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/profile/avatars_controller.rb",
+    10,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/profile/headers_controller.rb",
+    10,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/profile/headers_controller.rb",
+    10,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/profiles_controller.rb",
+    16,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/profiles_controller.rb",
+    16,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/api/v1/statuses/contexts_controller.rb",
+    52,
+    "ActivityPub::FetchAllRepliesWorker.perform_async(@status.id, { '' => batch.id })"
+   ],
+   [
+    "app/controllers/api/v1/statuses/interaction_policies_controller.rb",
+    26,
+    "ActivityPub::StatusUpdateDistributionWorker.perform_async(@status.id, { '' => Time.now.utc.iso8601 })"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    29,
+    "serializer: ActivityPub::AddNoteSerializer,"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    30,
+    "adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    33,
+    "ActivityPub::RawDistributionWorker.perform_async(json.to_json, current_account.id)"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    39,
+    "serializer: ActivityPub::RemoveNoteSerializer,"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    40,
+    "adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/api/v1/statuses/pins_controller.rb",
+    43,
+    "ActivityPub::RawDistributionWorker.perform_async(json.to_json, current_account.id)"
+   ],
+   [
+    "app/controllers/api/web/embeds_controller.rb",
+    16,
+    "url = ActivityPub::TagManager.instance.url_for(@status)"
+   ],
+   [
+    "app/controllers/collection_items_controller.rb",
+    22,
+    "serializer: ActivityPub::FeaturedItemSerializer,"
+   ],
+   [
+    "app/controllers/collection_items_controller.rb",
+    23,
+    "adapter: ActivityPub::Adapter,"
+   ],
+   [
+    "app/controllers/collections_controller.rb",
+    26,
+    "render_with_cache json: @collection, content_type: '', serializer: ActivityPub::FeaturedCollectionSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/collections_controller.rb",
+    26,
+    "render_with_cache json: @collection, content_type: '', serializer: ActivityPub::FeaturedCollectionSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/concerns/account_controller_concern.rb",
+    35,
+    "ActivityPub::TagManager.instance.uri_for(@account),"
+   ],
+   [
+    "app/controllers/concerns/signature_verification.rb",
+    72,
+    "rescue Mastodon::HostValidationError, ActivityPub::ProcessAccountService::Error, ActivityPub::FetchRemoteActorService::Error, ActivityPub::FetchRemoteKeyService::Error, Webfinger::Error => e"
+   ],
+   [
+    "app/controllers/concerns/signature_verification.rb",
+    72,
+    "rescue Mastodon::HostValidationError, ActivityPub::ProcessAccountService::Error, ActivityPub::FetchRemoteActorService::Error, ActivityPub::FetchRemoteKeyService::Error, Webfinger::Error => e"
+   ],
+   [
+    "app/controllers/concerns/signature_verification.rb",
+    72,
+    "rescue Mastodon::HostValidationError, ActivityPub::ProcessAccountService::Error, ActivityPub::FetchRemoteActorService::Error, ActivityPub::FetchRemoteKeyService::Error, Webfinger::Error => e"
+   ],
+   [
+    "app/controllers/concerns/signature_verification.rb",
+    102,
+    "ActivityPub::FetchRemoteActorService.new.call(keypair.actor.uri, only_key: true, suppress_errors: false)"
+   ],
+   [
+    "app/controllers/emojis_controller.rb",
+    10,
+    "render_with_cache json: @emoji, content_type: '', serializer: ActivityPub::EmojiSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/emojis_controller.rb",
+    10,
+    "render_with_cache json: @emoji, content_type: '', serializer: ActivityPub::EmojiSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    25,
+    "serializer: ActivityPub::CollectionSerializer,"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    26,
+    "adapter: ActivityPub::Adapter,"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    52,
+    "ActivityPub::TagManager.instance.followers_uri_for(@account, page: page) unless page.nil?"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    65,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    69,
+    "items: follows.map { |follow| ActivityPub::TagManager.instance.uri_for(follow.account) },"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    70,
+    "part_of: ActivityPub::TagManager.instance.followers_uri_for(@account),"
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    75,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/controllers/follower_accounts_controller.rb",
+    76,
+    "id: ActivityPub::TagManager.instance.followers_uri_for(@account),"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    25,
+    "serializer: ActivityPub::CollectionSerializer,"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    26,
+    "adapter: ActivityPub::Adapter,"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    52,
+    "ActivityPub::TagManager.instance.following_uri_for(@account, page: page) unless page.nil?"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    65,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    69,
+    "items: follows.map { |follow| ActivityPub::TagManager.instance.uri_for(follow.target_account) },"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    70,
+    "part_of: ActivityPub::TagManager.instance.following_uri_for(@account),"
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    75,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/controllers/following_accounts_controller.rb",
+    76,
+    "id: ActivityPub::TagManager.instance.following_uri_for(@account),"
+   ],
+   [
+    "app/controllers/instance_actors_controller.rb",
+    3,
+    "class InstanceActorsController < ActivityPub::BaseController"
+   ],
+   [
+    "app/controllers/instance_actors_controller.rb",
+    16,
+    "render json: @account, content_type: '', serializer: ActivityPub::ActorSerializer, adapter: ActivityPub::Adapter, fields: restrict_fields_to"
+   ],
+   [
+    "app/controllers/instance_actors_controller.rb",
+    16,
+    "render json: @account, content_type: '', serializer: ActivityPub::ActorSerializer, adapter: ActivityPub::Adapter, fields: restrict_fields_to"
+   ],
+   [
+    "app/controllers/redirect/base_controller.rb",
+    9,
+    "@redirect_path = ActivityPub::TagManager.instance.url_for(@resource)"
+   ],
+   [
+    "app/controllers/settings/aliases_controller.rb",
+    18,
+    "ActivityPub::UpdateDistributionWorker.perform_async(current_account.id)"
+   ],
+   [
+    "app/controllers/settings/migration/redirects_controller.rb",
+    17,
+    "ActivityPub::UpdateDistributionWorker.perform_async(current_account.id)"
+   ],
+   [
+    "app/controllers/settings/migration/redirects_controller.rb",
+    27,
+    "ActivityPub::UpdateDistributionWorker.perform_async(current_account.id)"
+   ],
+   [
+    "app/controllers/settings/pictures_controller.rb",
+    11,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/pictures_controller.rb",
+    11,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/privacy_controller.rb",
+    12,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/privacy_controller.rb",
+    12,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/profiles_controller.rb",
+    12,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/profiles_controller.rb",
+    12,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/verifications_controller.rb",
+    11,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/settings/verifications_controller.rb",
+    11,
+    "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    35,
+    "render_with_cache json: @status, content_type: '', serializer: ActivityPub::NoteSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    35,
+    "render_with_cache json: @status, content_type: '', serializer: ActivityPub::NoteSerializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    42,
+    "render_with_cache json: @status, content_type: '', serializer: activity_serializer, adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    60,
+    "[[ActivityPub::TagManager.instance.uri_for(@status), [%w(rel alternate), %w(type application/activity+json)]]]"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    72,
+    "redirect_to(ActivityPub::TagManager.instance.url_for(@status.reblog), allow_other_host: true) if @status.reblog?"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    76,
+    "@status.reblog? ? ActivityPub::AnnounceNoteSerializer : ActivityPub::CreateNoteSerializer"
+   ],
+   [
+    "app/controllers/statuses_controller.rb",
+    76,
+    "@status.reblog? ? ActivityPub::AnnounceNoteSerializer : ActivityPub::CreateNoteSerializer"
+   ],
+   [
+    "app/controllers/tags_controller.rb",
+    32,
+    "render json: collection_presenter, serializer: ActivityPub::CollectionSerializer, adapter: ActivityPub::Adapter, content_type: ''"
+   ],
+   [
+    "app/controllers/tags_controller.rb",
+    32,
+    "render json: collection_presenter, serializer: ActivityPub::CollectionSerializer, adapter: ActivityPub::Adapter, content_type: ''"
+   ],
+   [
+    "app/controllers/tags_controller.rb",
+    56,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/helpers/home_helper.rb",
+    25,
+    "ActivityPub::TagManager.instance.url_for(account)"
+   ],
+   [
+    "app/helpers/json_ld_helper.rb",
+    88,
+    "!json.nil? && equals_or_includes?(json[''], ActivityPub::TagManager::CONTEXT)"
+   ],
+   [
+    "app/helpers/settings_helper.rb",
+    61,
+    "link_to ActivityPub::TagManager.instance.url_for(account), class: '', title: account.acct do"
+   ],
+   [
+    "app/lib/permalink_redirector.rb",
+    32,
+    "return ActivityPub::TagManager.instance.url_for(object) || ActivityPub::TagManager.instance.uri_for(object) if object.present?"
+   ],
+   [
+    "app/lib/permalink_redirector.rb",
+    32,
+    "return ActivityPub::TagManager.instance.url_for(object) || ActivityPub::TagManager.instance.uri_for(object) if object.present?"
+   ],
+   [
+    "app/lib/permalink_redirector.rb",
+    38,
+    "return ActivityPub::TagManager.instance.uri_for(object) if object.present?"
+   ],
+   [
+    "app/lib/text_formatter.rb",
+    81,
+    "url = ActivityPub::TagManager.instance.url_for(account)"
+   ],
+   [
+    "app/lib/text_formatter.rb",
+    184,
+    "url = ActivityPub::TagManager.instance.url_for(options[:quoted_status]) || ActivityPub::TagManager.instance.uri_for(options[:quoted_status])"
+   ],
+   [
+    "app/lib/text_formatter.rb",
+    184,
+    "url = ActivityPub::TagManager.instance.url_for(options[:quoted_status]) || ActivityPub::TagManager.instance.uri_for(options[:quoted_status])"
+   ],
+   [
+    "app/models/account_alias.rb",
+    26,
+    "self.uri       = ActivityPub::TagManager.instance.uri_for(target_account) unless target_account.nil?"
+   ],
+   [
+    "app/models/account_alias.rb",
+    42,
+    "elsif ActivityPub::TagManager.instance.uri_for(account) == uri"
+   ],
+   [
+    "app/models/account_migration.rb",
+    71,
+    "errors.add(:acct, I18n.t('')) unless target_account.also_known_as.include?(ActivityPub::TagManager.instance.uri_for(account))"
+   ],
+   [
+    "app/models/block.rb",
+    33,
+    "self.uri = ActivityPub::TagManager.instance.generate_uri_for(self) if uri.nil?"
+   ],
+   [
+    "app/models/collection.rb",
+    76,
+    "ActivityPub::TagManager.instance.uri_for(self)"
+   ],
+   [
+    "app/models/collection_item.rb",
+    63,
+    "self.activity_uri = [ActivityPub::TagManager.instance.uri_for(collection.account), '', SecureRandom.uuid].join"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    18,
+    "uri = ActivityPub::TagManager.instance.uri_for(self)"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    26,
+    "uri = ActivityPub::TagManager.instance.uri_for(self)"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    34,
+    "uri = ActivityPub::TagManager.instance.uri_for(self)"
+   ],
+   [
+    "app/models/concerns/account/interactions.rb",
+    245,
+    "uri = id_scheme == '' ? ActivityPub::TagManager.instance.uri_for_account_id(id) : ActivityPub::TagManager.instance.uri_for_username(username)"
+   ],
+   [
+    "app/models/concerns/account/interactions.rb",
+    245,
+    "uri = id_scheme == '' ? ActivityPub::TagManager.instance.uri_for_account_id(id) : ActivityPub::TagManager.instance.uri_for_username(username)"
+   ],
+   [
+    "app/models/export.rb",
+    15,
+    "csv << [ActivityPub::TagManager.instance.uri_for(bookmark.status)] if bookmark.status.present?"
+   ],
+   [
+    "app/models/export.rb",
+    69,
+    "statuses: filter.statuses.map { |s| ActivityPub::TagManager.instance.uri_for(s.status) },"
+   ],
+   [
+    "app/models/follow.rb",
+    41,
+    "self.uri = ActivityPub::TagManager.instance.generate_uri_for(self) if uri.nil?"
+   ],
+   [
+    "app/models/follow_request.rb",
+    46,
+    "self.uri = ActivityPub::TagManager.instance.generate_uri_for(self) if uri.nil?"
+   ],
+   [
+    "app/models/keypair.rb",
+    35,
+    "return ActivityPub::TagManager.instance.uri_for(account) + local_fragment if local_fragment.present?"
+   ],
+   [
+    "app/models/keypair.rb",
+    84,
+    "account = ActivityPub::TagManager.instance.uri_to_actor(uri)"
+   ],
+   [
+    "app/models/keypair.rb",
+    93,
+    "uri: uri.presence || ActivityPub::TagManager.instance.key_uri_for(account),"
+   ],
+   [
+    "app/models/quote.rb",
+    63,
+    "ActivityPub::QuoteRefreshWorker.perform_in(rand(REFRESH_DEADLINE), id)"
+   ],
+   [
+    "app/models/quote.rb",
+    97,
+    "self.activity_uri = [ActivityPub::TagManager.instance.uri_for(account), '', SecureRandom.uuid].join"
+   ],
+   [
+    "app/models/relay.rb",
+    22,
+    "activity_id = ActivityPub::TagManager.instance.generate_uri_for(nil)"
+   ],
+   [
+    "app/models/relay.rb",
+    27,
+    "ActivityPub::DeliveryWorker.perform_async(payload, some_local_account.id, inbox_url)"
+   ],
+   [
+    "app/models/relay.rb",
+    31,
+    "activity_id = ActivityPub::TagManager.instance.generate_uri_for(nil)"
+   ],
+   [
+    "app/models/relay.rb",
+    36,
+    "ActivityPub::DeliveryWorker.perform_async(payload, some_local_account.id, inbox_url)"
+   ],
+   [
+    "app/models/relay.rb",
+    47,
+    "'': ActivityPub::TagManager::CONTEXT,"
+   ],
+   [
+    "app/models/relay.rb",
+    50,
+    "actor: ActivityPub::TagManager.instance.uri_for(some_local_account),"
+   ],
+   [
+    "app/models/relay.rb",
+    51,
+    "object: ActivityPub::TagManager::COLLECTIONS[:public],"
+   ],
+   [
+    "app/models/relay.rb",
+    57,
+    "'': ActivityPub::TagManager::CONTEXT,"
+   ],
+   [
+    "app/models/relay.rb",
+    60,
+    "actor: ActivityPub::TagManager.instance.uri_for(some_local_account),"
+   ],
+   [
+    "app/models/relay.rb",
+    64,
+    "actor: ActivityPub::TagManager.instance.uri_for(some_local_account),"
+   ],
+   [
+    "app/models/relay.rb",
+    65,
+    "object: ActivityPub::TagManager::COLLECTIONS[:public],"
+   ],
+   [
+    "app/models/remote_follow.rb",
+    24,
+    "addressable_template.expand(uri: ActivityPub::TagManager.instance.uri_for(account)).to_s"
+   ],
+   [
+    "app/models/remote_follow.rb",
+    28,
+    "addressable_template.expand(uri: ActivityPub::TagManager.instance.uri_for(status)).to_s"
+   ],
+   [
+    "app/models/report.rb",
+    145,
+    "self.uri = ActivityPub::TagManager.instance.generate_uri_for(self) if uri.nil? && account.local?"
+   ],
+   [
+    "app/models/status.rb",
+    169,
+    "ActivityPub::TagManager.instance.uri_for(self)"
+   ],
+   [
+    "app/models/status.rb",
+    356,
+    "ActivityPub::TagManager.instance.uri_to_resource(url, Status)"
+   ],
+   [
+    "app/models/status.rb",
+    396,
+    "update_column(:uri, ActivityPub::TagManager.instance.uri_for(self)) if uri.nil?"
+   ],
+   [
+    "app/serializers/oauth_userinfo_serializer.rb",
+    13,
+    "ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/oauth_userinfo_serializer.rb",
+    25,
+    "ActivityPub::TagManager.instance.url_for(object)"
+   ],
+   [
+    "app/serializers/rest/account_serializer.rb",
+    72,
+    "ActivityPub::TagManager.instance.url_for(object) || ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/rest/account_serializer.rb",
+    72,
+    "ActivityPub::TagManager.instance.url_for(object) || ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/rest/account_serializer.rb",
+    76,
+    "ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/rest/announcement_serializer.rb",
+    45,
+    "ActivityPub::TagManager.instance.url_for(object)"
+   ],
+   [
+    "app/serializers/rest/collection_serializer.rb",
+    17,
+    "ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/rest/collection_serializer.rb",
+    21,
+    "ActivityPub::TagManager.instance.url_for(object)"
+   ],
+   [
+    "app/serializers/rest/status_serializer.rb",
+    84,
+    "ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/serializers/rest/status_serializer.rb",
+    92,
+    "ActivityPub::TagManager.instance.url_for(object)"
+   ],
+   [
+    "app/serializers/rest/status_serializer.rb",
+    208,
+    "ActivityPub::TagManager.instance.url_for(object.account)"
+   ],
+   [
+    "app/serializers/seo/social_media_posting_serializer.rb",
+    24,
+    "ActivityPub::TagManager.instance.url_for(object)"
+   ],
+   [
+    "app/serializers/seo/social_media_posting_serializer.rb",
+    41,
+    "url: ActivityPub::TagManager.instance.url_for(object.account),"
+   ],
+   [
+    "app/serializers/webfinger_serializer.rb",
+    16,
+    "[short_account_url(object), ActivityPub::TagManager.instance.uri_for(object)]"
+   ],
+   [
+    "app/serializers/webfinger_serializer.rb",
+    48,
+    "ActivityPub::TagManager.instance.uri_for(object)"
+   ],
+   [
+    "app/services/add_account_to_collection_service.rb",
+    33,
+    "ActivityPub::CollectionRawDistributionWorker.perform_async(add_activity_json, @collection.id)"
+   ],
+   [
+    "app/services/add_account_to_collection_service.rb",
+    37,
+    "ActivityPub::FeatureRequestWorker.perform_async(@collection_item.id)"
+   ],
+   [
+    "app/services/add_account_to_collection_service.rb",
+    41,
+    "ActiveModelSerializers::SerializableResource.new(@collection_item, serializer: ActivityPub::AddFeaturedItemSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/add_account_to_collection_service.rb",
+    41,
+    "ActiveModelSerializers::SerializableResource.new(@collection_item, serializer: ActivityPub::AddFeaturedItemSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/after_block_domain_from_account_service.rb",
+    57,
+    "ActivityPub::DeliveryWorker.perform_async(serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json, @account.id, follow.account.inbox_url)"
+   ],
+   [
+    "app/services/after_block_domain_from_account_service.rb",
+    57,
+    "ActivityPub::DeliveryWorker.perform_async(serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json, @account.id, follow.account.inbox_url)"
+   ],
+   [
+    "app/services/authorize_follow_service.rb",
+    21,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow_request), follow_request.target_account_id, follow_request.account.inbox_url)"
+   ],
+   [
+    "app/services/authorize_follow_service.rb",
+    25,
+    "serialize_payload(follow_request, ActivityPub::AcceptFollowSerializer).to_json"
+   ],
+   [
+    "app/services/backup_service.rb",
+    27,
+    "skeleton = serialize(collection_presenter(STREAM_OUTBOX, size: account.statuses.count), ActivityPub::CollectionSerializer)"
+   ],
+   [
+    "app/services/backup_service.rb",
+    39,
+    "serializer = status.reblog? ? ActivityPub::AnnounceNoteSerializer : ActivityPub::CreateNoteSerializer"
+   ],
+   [
+    "app/services/backup_service.rb",
+    39,
+    "serializer = status.reblog? ? ActivityPub::AnnounceNoteSerializer : ActivityPub::CreateNoteSerializer"
+   ],
+   [
+    "app/services/backup_service.rb",
+    111,
+    "actor = serialize(account, ActivityPub::ActorSerializer)"
+   ],
+   [
+    "app/services/backup_service.rb",
+    128,
+    "skeleton = serialize(collection_presenter(STREAM_LIKES), ActivityPub::CollectionSerializer)"
+   ],
+   [
+    "app/services/backup_service.rb",
+    142,
+    "ActivityPub::TagManager.instance.uri_for(status).to_json"
+   ],
+   [
+    "app/services/backup_service.rb",
+    157,
+    "skeleton = serialize(collection_presenter(STREAM_BOOKMARKS), ActivityPub::CollectionSerializer)"
+   ],
+   [
+    "app/services/backup_service.rb",
+    170,
+    "ActivityPub::TagManager.instance.uri_for(status).to_json"
+   ],
+   [
+    "app/services/backup_service.rb",
+    185,
+    "ActivityPub::CollectionPresenter.new("
+   ],
+   [
+    "app/services/backup_service.rb",
+    197,
+    "adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/services/block_service.rb",
+    45,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(block), block.account_id, block.target_account.inbox_url)"
+   ],
+   [
+    "app/services/block_service.rb",
+    49,
+    "serialize_payload(block, ActivityPub::BlockSerializer).to_json"
+   ],
+   [
+    "app/services/bulk_import_row_service.rb",
+    21,
+    "@target_status = ActivityPub::TagManager.instance.uri_to_resource(target_uri, Status)"
+   ],
+   [
+    "app/services/bulk_import_row_service.rb",
+    22,
+    "return false if @target_status.nil? && ActivityPub::TagManager.instance.local_uri?(target_uri)"
+   ],
+   [
+    "app/services/bulk_import_row_service.rb",
+    24,
+    "@target_status ||= stoplight_wrapper(target_domain).run(stoplight_fallback) { ActivityPub::FetchRemoteStatusService.new.call(target_uri) }"
+   ],
+   [
+    "app/services/bulk_import_service.rb",
+    145,
+    "row = rows_by_uri.delete(ActivityPub::TagManager.instance.uri_for(bookmark.status))"
+   ],
+   [
+    "app/services/concerns/payloadable.rb",
+    17,
+    "payload     = ActiveModelSerializers::SerializableResource.new(record, options.merge(serializer: serializer, adapter: ActivityPub::Adapter)).as_json"
+   ],
+   [
+    "app/services/concerns/payloadable.rb",
+    21,
+    "ActivityPub::LinkedDataSignature.new(payload).sign!(signer, sign_with: sign_with)"
+   ],
+   [
+    "app/services/create_collection_service.rb",
+    22,
+    "ActivityPub::CollectionRawDistributionWorker.perform_async(activity_json, @collection.id)"
+   ],
+   [
+    "app/services/create_collection_service.rb",
+    27,
+    "ActivityPub::FeatureRequestWorker.perform_async(collection_item.id)"
+   ],
+   [
+    "app/services/create_collection_service.rb",
+    50,
+    "ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::AddFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/create_collection_service.rb",
+    50,
+    "ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::AddFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/create_featured_tag_service.rb",
+    21,
+    "ActivityPub::AccountRawDistributionWorker.perform_async(build_json(@featured_tag), @account.id) if @featured_tag.new_record? && @featured_tag.public_send(create_method)"
+   ],
+   [
+    "app/services/create_featured_tag_service.rb",
+    29,
+    "serialize_payload(featured_tag, ActivityPub::AddHashtagSerializer, signer: @account).to_json"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    118,
+    "ActivityPub::DeliveryWorker.push_bulk(Follow.where(account: @account)) do |follow|"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    119,
+    "[serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json, follow.target_account_id, @account.inbox_url]"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    130,
+    "ActivityPub::DeliveryWorker.push_bulk(Follow.where(target_account: @account)) do |follow|"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    131,
+    "[serialize_payload(follow, ActivityPub::UndoFollowSerializer).to_json, follow.account_id, @account.inbox_url]"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    266,
+    "ActivityPub::DeliveryWorker.push_bulk(delivery_inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    270,
+    "ActivityPub::LowPriorityDeliveryWorker.push_bulk(low_priority_delivery_inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/delete_account_service.rb",
+    290,
+    "@delete_actor_json ||= serialize_payload(@account, ActivityPub::DeleteActorSerializer, signer: @account, always_sign: true).to_json"
+   ],
+   [
+    "app/services/delete_collection_item_service.rb",
+    19,
+    "ActivityPub::CollectionRawDistributionWorker.perform_async(activity_json, @collection.id)"
+   ],
+   [
+    "app/services/delete_collection_item_service.rb",
+    23,
+    "ActiveModelSerializers::SerializableResource.new(@collection_item, serializer: ActivityPub::RemoveFeaturedItemSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/delete_collection_item_service.rb",
+    23,
+    "ActiveModelSerializers::SerializableResource.new(@collection_item, serializer: ActivityPub::RemoveFeaturedItemSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/delete_collection_service.rb",
+    16,
+    "ActivityPub::DeliveryWorker.perform_async(activity_json, account_id, @collection.account.inbox_url)"
+   ],
+   [
+    "app/services/delete_collection_service.rb",
+    18,
+    "ActivityPub::AccountRawDistributionWorker.perform_async(activity_json, @collection.account_id)"
+   ],
+   [
+    "app/services/delete_collection_service.rb",
+    22,
+    "@activity_json ||= ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::RemoveFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/delete_collection_service.rb",
+    22,
+    "@activity_json ||= ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::RemoveFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/favourite_service.rb",
+    36,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(favourite), favourite.account_id, status.account.inbox_url)"
+   ],
+   [
+    "app/services/favourite_service.rb",
+    45,
+    "serialize_payload(favourite, ActivityPub::LikeSerializer).to_json"
+   ],
+   [
+    "app/services/fetch_remote_status_service.rb",
+    12,
+    "ActivityPub::FetchRemoteStatusService.new.call(resource_url, **resource_options.merge(request_id: request_id)) unless resource_url.nil?"
+   ],
+   [
+    "app/services/follow_migration_service.rb",
+    30,
+    "ActivityPub::MigratedFollowDeliveryWorker.perform_async(build_json(follow_request), @source_account.id, @target_account.inbox_url, @old_target_account.id)"
+   ],
+   [
+    "app/services/follow_service.rb",
+    74,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow_request), @source_account.id, @target_account.inbox_url, { '' => true })"
+   ],
+   [
+    "app/services/follow_service.rb",
+    93,
+    "serialize_payload(follow_request, ActivityPub::FollowSerializer).to_json"
+   ],
+   [
+    "app/services/move_service.rb",
+    26,
+    "ActivityPub::UpdateDistributionWorker.perform_async(@source_account.id)"
+   ],
+   [
+    "app/services/move_service.rb",
+    30,
+    "ActivityPub::MoveDistributionWorker.perform_async(@migration.id)"
+   ],
+   [
+    "app/services/post_status_service.rb",
+    168,
+    "ActivityPub::DistributionWorker.perform_async(@status.id)"
+   ],
+   [
+    "app/services/post_status_service.rb",
+    170,
+    "ActivityPub::QuoteRequestWorker.perform_async(@status.quote.id) if @status.quote&.quoted_status.present? && !@status.quote&.quoted_status&.local?"
+   ],
+   [
+    "app/services/process_links_service.rb",
+    32,
+    "object = ActivityPub::TagManager.instance.uri_to_resource(url.to_s, Collection)"
+   ],
+   [
+    "app/services/process_links_service.rb",
+    38,
+    "tagged_object ||= @status.tagged_objects.new(object: object, ap_type: '', uri: ActivityPub::TagManager.instance.uri_for(object))"
+   ],
+   [
+    "app/services/reblog_service.rb",
+    33,
+    "ActivityPub::DistributionWorker.perform_async(reblog.id)"
+   ],
+   [
+    "app/services/reject_follow_service.rb",
+    16,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow_request), follow_request.target_account_id, follow_request.account.inbox_url)"
+   ],
+   [
+    "app/services/reject_follow_service.rb",
+    20,
+    "serialize_payload(follow_request, ActivityPub::RejectFollowSerializer).to_json"
+   ],
+   [
+    "app/services/remove_domains_from_followers_service.rb",
+    17,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow), follow.target_account_id, follow.account.inbox_url)"
+   ],
+   [
+    "app/services/remove_domains_from_followers_service.rb",
+    21,
+    "serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json"
+   ],
+   [
+    "app/services/remove_featured_tag_service.rb",
+    23,
+    "ActivityPub::AccountRawDistributionWorker.perform_async(build_json(@featured_tag), account.id) if @account.local?"
+   ],
+   [
+    "app/services/remove_featured_tag_service.rb",
+    29,
+    "serialize_payload(featured_tag, ActivityPub::RemoveHashtagSerializer, signer: @account).to_json"
+   ],
+   [
+    "app/services/remove_from_followers_service.rb",
+    17,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow), follow.target_account_id, follow.account.inbox_url)"
+   ],
+   [
+    "app/services/remove_from_followers_service.rb",
+    21,
+    "serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json"
+   ],
+   [
+    "app/services/remove_status_service.rb",
+    100,
+    "ActivityPub::DeliveryWorker.push_bulk(status_reach_finder.inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/remove_status_service.rb",
+    106,
+    "@signed_activity_json ||= serialize_payload(@status, @status.reblog? ? ActivityPub::UndoAnnounceSerializer : ActivityPub::DeleteNoteSerializer, signer: @account, always_sign: true).to_json"
+   ],
+   [
+    "app/services/remove_status_service.rb",
+    106,
+    "@signed_activity_json ||= serialize_payload(@status, @status.reblog? ? ActivityPub::UndoAnnounceSerializer : ActivityPub::DeleteNoteSerializer, signer: @account, always_sign: true).to_json"
+   ],
+   [
+    "app/services/report_service.rb",
+    59,
+    "ActivityPub::DeliveryWorker.perform_async(payload, some_local_account.id, @target_account.inbox_url)"
+   ],
+   [
+    "app/services/report_service.rb",
+    67,
+    "ActivityPub::DeliveryWorker.perform_async(payload, some_local_account.id, inbox_url)"
+   ],
+   [
+    "app/services/report_service.rb",
+    107,
+    "serialize_payload(@report, ActivityPub::FlagSerializer, account: some_local_account).to_json"
+   ],
+   [
+    "app/services/resolve_account_service.rb",
+    69,
+    "@account = ActivityPub::FetchRemoteAccountService.new.call(actor_url, suppress_errors: @options[:suppress_errors])"
+   ],
+   [
+    "app/services/resolve_url_service.rb",
+    25,
+    "if equals_or_includes_any?(type, ActivityPub::FetchRemoteActorService::SUPPORTED_TYPES)"
+   ],
+   [
+    "app/services/resolve_url_service.rb",
+    26,
+    "ActivityPub::FetchRemoteActorService.new.call(resource_url, prefetched_body: body)"
+   ],
+   [
+    "app/services/resolve_url_service.rb",
+    27,
+    "elsif equals_or_includes_any?(type, ActivityPub::Activity::Create::SUPPORTED_TYPES + ActivityPub::Activity::Create::CONVERTED_TYPES)"
+   ],
+   [
+    "app/services/resolve_url_service.rb",
+    27,
+    "elsif equals_or_includes_any?(type, ActivityPub::Activity::Create::SUPPORTED_TYPES + ActivityPub::Activity::Create::CONVERTED_TYPES)"
+   ],
+   [
+    "app/services/resolve_url_service.rb",
+    32,
+    "collection = ActivityPub::FetchRemoteFeaturedCollectionService.new.call(resource_url, prefetched_body: body)"
+   ],
+   [
+    "app/services/revoke_collection_item_service.rb",
+    19,
+    "ActivityPub::DeliveryWorker.perform_async(signed_activity_json, @account.id, @collection.account.inbox_url)"
+   ],
+   [
+    "app/services/revoke_collection_item_service.rb",
+    20,
+    "ActivityPub::CollectionRawDistributionWorker.perform_async(signed_activity_json, @collection.id)"
+   ],
+   [
+    "app/services/revoke_collection_item_service.rb",
+    24,
+    "@signed_activity_json ||= serialize_payload(@collection_item, ActivityPub::DeleteFeatureAuthorizationSerializer, signer: @account, always_sign: true).to_json"
+   ],
+   [
+    "app/services/revoke_quote_service.rb",
+    29,
+    "ActivityPub::DeliveryWorker.push_bulk(inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/revoke_quote_service.rb",
+    42,
+    "@signed_activity_json ||= serialize_payload(@quote, ActivityPub::DeleteQuoteAuthorizationSerializer, signer: @account, always_sign: true, force_approval_id: true).to_json"
+   ],
+   [
+    "app/services/suspend_account_service.rb",
+    36,
+    "ActivityPub::DeliveryWorker.push_bulk(follows) do |follow|"
+   ],
+   [
+    "app/services/suspend_account_service.rb",
+    37,
+    "[serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json, follow.target_account_id, @account.inbox_url]"
+   ],
+   [
+    "app/services/suspend_account_service.rb",
+    49,
+    "ActivityPub::DeliveryWorker.push_bulk(account_reach_finder.inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/suspend_account_service.rb",
+    75,
+    "@signed_activity_json ||= serialize_payload(@account, ActivityPub::UpdateActorSerializer, signer: @account).to_json"
+   ],
+   [
+    "app/services/unblock_service.rb",
+    17,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(unblock), unblock.account_id, unblock.target_account.inbox_url)"
+   ],
+   [
+    "app/services/unblock_service.rb",
+    21,
+    "serialize_payload(unblock, ActivityPub::UndoBlockSerializer).to_json"
+   ],
+   [
+    "app/services/unfavourite_service.rb",
+    17,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(favourite), favourite.account_id, status.account.inbox_url)"
+   ],
+   [
+    "app/services/unfavourite_service.rb",
+    21,
+    "serialize_payload(favourite, ActivityPub::UndoLikeSerializer).to_json"
+   ],
+   [
+    "app/services/unfollow_service.rb",
+    63,
+    "ActivityPub::DeliveryWorker.perform_async(build_json(follow), follow.account_id, follow.target_account.inbox_url)"
+   ],
+   [
+    "app/services/unfollow_service.rb",
+    67,
+    "ActivityPub::DeliveryWorker.perform_async(build_reject_json(follow), follow.target_account_id, follow.account.inbox_url)"
+   ],
+   [
+    "app/services/unfollow_service.rb",
+    71,
+    "serialize_payload(follow, ActivityPub::UndoFollowSerializer).to_json"
+   ],
+   [
+    "app/services/unfollow_service.rb",
+    75,
+    "serialize_payload(follow, ActivityPub::RejectFollowSerializer).to_json"
+   ],
+   [
+    "app/services/unsuspend_account_service.rb",
+    44,
+    "ActivityPub::DeliveryWorker.push_bulk(account_reach_finder.inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/services/unsuspend_account_service.rb",
+    66,
+    "@signed_activity_json ||= serialize_payload(@account, ActivityPub::UpdateActorSerializer, signer: @account).to_json"
+   ],
+   [
+    "app/services/update_collection_service.rb",
+    19,
+    "ActivityPub::CollectionRawDistributionWorker.perform_async(activity_json, @collection.id)"
+   ],
+   [
+    "app/services/update_collection_service.rb",
+    27,
+    "ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::UpdateFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/update_collection_service.rb",
+    27,
+    "ActiveModelSerializers::SerializableResource.new(@collection, serializer: ActivityPub::UpdateFeaturedCollectionSerializer, adapter: ActivityPub::Adapter).to_json"
+   ],
+   [
+    "app/services/update_status_service.rb",
+    145,
+    "ActivityPub::StatusUpdateDistributionWorker.perform_async(@status.id)"
+   ],
+   [
+    "app/services/verify_link_service.rb",
+    5,
+    "@link_back = ActivityPub::TagManager.instance.url_for(field.account)"
+   ],
+   [
+    "app/services/vote_service.rb",
+    48,
+    "ActivityPub::DistributePollUpdateWorker.perform_in(3.minutes, @poll.status.id)"
+   ],
+   [
+    "app/services/vote_service.rb",
+    59,
+    "ActivityPub::DeliveryWorker.perform_async("
+   ],
+   [
+    "app/services/vote_service.rb",
+    68,
+    "serialize_payload(vote, ActivityPub::VoteSerializer).to_json"
+   ],
+   [
+    "app/workers/mention_resolve_worker.rb",
+    15,
+    "account = ActivityPub::FetchRemoteAccountService.new.call(uri, request_id: options[:request_id]) if account.nil?"
+   ],
+   [
+    "app/workers/mention_resolve_worker.rb",
+    31,
+    "ActivityPub::TagManager.instance.uri_to_resource(uri, Account)"
+   ],
+   [
+    "app/workers/poll_expiration_notify_worker.rb",
+    41,
+    "ActivityPub::DistributePollUpdateWorker.perform_async(@poll.status.id)"
+   ],
+   [
+    "app/workers/remote_account_refresh_worker.rb",
+    14,
+    "ActivityPub::FetchRemoteAccountService.new.call(account.uri)"
+   ],
+   [
+    "app/workers/scheduler/repair_remote_collections_scheduler.rb",
+    27,
+    "account ||= ActivityPub::FetchRemoteAccountService.new.call(json[''])"
+   ],
+   [
+    "app/workers/scheduler/self_destruct_scheduler.rb",
+    58,
+    "json = ActivityPub::LinkedDataSignature"
+   ],
+   [
+    "app/workers/scheduler/self_destruct_scheduler.rb",
+    63,
+    "ActivityPub::DeliveryWorker.push_bulk(inboxes, limit: 1_000) do |inbox_url|"
+   ],
+   [
+    "app/workers/scheduler/self_destruct_scheduler.rb",
+    74,
+    "serializer: ActivityPub::DeleteActorSerializer,"
+   ],
+   [
+    "app/workers/scheduler/self_destruct_scheduler.rb",
+    75,
+    "adapter: ActivityPub::Adapter"
+   ],
+   [
+    "app/workers/tagged_collection_resolve_worker.rb",
+    14,
+    "collection = ActivityPub::TagManager.instance.uri_to_resource(uri, Collection)"
+   ],
+   [
+    "app/workers/tagged_collection_resolve_worker.rb",
+    15,
+    "collection ||= ActivityPub::FetchRemoteFeaturedCollectionService.new.call(uri, request_id: options[''])"
+   ],
+   [
+    "app/workers/thread_resolve_worker.rb",
+    13,
+    "parent_status = ActivityPub::TagManager.instance.uri_to_resource(parent_url, Status)"
+   ]
+  ],
+  "core->admin": [
+   [
+    "app/models/account.rb",
+    96,
+    "scope :auditable, -> { where(id: Admin::ActionLog.select(:account_id).distinct) }"
+   ],
+   [
+    "app/models/form/account_batch.rb",
+    125,
+    "Admin::SuspensionWorker.perform_async(account.id)"
+   ],
+   [
+    "app/models/report.rb",
+    118,
+    "Admin::ActionLog.where("
+   ],
+   [
+    "app/models/report.rb",
+    123,
+    "Admin::ActionLog.where("
+   ],
+   [
+    "app/models/report.rb",
+    128,
+    "Admin::ActionLog.where("
+   ],
+   [
+    "app/models/report.rb",
+    133,
+    "Admin::ActionLog.where("
+   ],
+   [
+    "app/models/report.rb",
+    139,
+    "Admin::ActionLog.latest.from(Arel::Nodes::As.new(subquery, Admin::ActionLog.arel_table))"
+   ],
+   [
+    "app/models/report.rb",
+    139,
+    "Admin::ActionLog.latest.from(Arel::Nodes::As.new(subquery, Admin::ActionLog.arel_table))"
+   ],
+   [
+    "app/services/approve_appeal_service.rb",
+    76,
+    "Admin::UnsuspensionWorker.perform_async(target_account.id)"
+   ],
+   [
+    "app/services/webhook_service.rb",
+    21,
+    ".new(@event, serializer: REST::Admin::WebhookEventSerializer, scope: nil, scope_name: :current_user)"
+   ],
+   [
+    "app/workers/scheduler/suspended_user_cleanup_scheduler.rb",
+    35,
+    "Admin::AccountDeletionWorker.perform_async(deletion_request.account_id)"
+   ]
+  ],
+  "core->annual_report": [
+   [
+    "app/controllers/api/v1/annual_reports_controller.rb",
+    38,
+    "return render_empty unless year == AnnualReport.current_campaign"
+   ],
+   [
+    "app/controllers/api/v1/annual_reports_controller.rb",
+    63,
+    "AnnualReport.new(current_account, year).state do |async_refresh|"
+   ],
+   [
+    "app/serializers/initial_state_serializer.rb",
+    99,
+    "current_campaign = AnnualReport.current_campaign"
+   ],
+   [
+    "app/serializers/initial_state_serializer.rb",
+    104,
+    "state: AnnualReport.new(object.current_account, current_campaign).state,"
+   ],
+   [
+    "app/serializers/rest/instance_serializer.rb",
+    147,
+    "AnnualReport.current_campaign"
+   ],
+   [
+    "app/workers/generate_annual_report_worker.rb",
+    9,
+    "AnnualReport.new(Account.find(account_id), year).generate"
+   ]
+  ],
+  "core->fasp": [
+   [
+    "app/controllers/api/v2/suggestions_controller.rb",
+    39,
+    "Fasp::FollowRecommendationWorker.perform_async(current_account.id)"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    19,
+    "Fasp::AnnounceAccountLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    27,
+    "Fasp::AnnounceAccountLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/account/fasp_concern.rb",
+    35,
+    "Fasp::AnnounceAccountLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/favourite/fasp_concern.rb",
+    15,
+    "Fasp::AnnounceTrendWorker.perform_async(status_id, '')"
+   ],
+   [
+    "app/models/concerns/status/fasp_concern.rb",
+    24,
+    "Fasp::AnnounceContentLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/status/fasp_concern.rb",
+    31,
+    "Fasp::AnnounceContentLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/status/fasp_concern.rb",
+    38,
+    "Fasp::AnnounceContentLifecycleEventWorker.perform_async(uri, '')"
+   ],
+   [
+    "app/models/concerns/status/fasp_concern.rb",
+    51,
+    "Fasp::AnnounceTrendWorker.perform_async(candidate_id, trend_source) if candidate_id"
+   ],
+   [
+    "app/services/account_search_service.rb",
+    187,
+    "Fasp::AccountSearchWorker.perform_async(@query) if options[:query_fasp]"
+   ]
+  ],
+  "core->trends": [
+   [
+    "app/models/email_domain_block.rb",
+    26,
+    "@history ||= Trends::History.new('', id)"
+   ],
+   [
+    "app/models/preview_card.rb",
+    100,
+    "@history ||= Trends::History.new('', id)"
+   ],
+   [
+    "app/models/tag.rb",
+    93,
+    "@history ||= Trends::History.new('', id)"
+   ],
+   [
+    "app/models/trends.rb",
+    9,
+    "@links ||= Trends::Links.new"
+   ],
+   [
+    "app/models/trends.rb",
+    13,
+    "@tags ||= Trends::Tags.new"
+   ],
+   [
+    "app/models/trends.rb",
+    17,
+    "@statuses ||= Trends::Statuses.new"
+   ]
+  ],
+  "core->webhooks": [
+   [
+    "app/services/webhook_service.rb",
+    5,
+    "@event  = Webhooks::EventPresenter.new(event, object)"
+   ],
+   [
+    "app/services/webhook_service.rb",
+    9,
+    "Webhooks::DeliveryWorker.perform_async(webhook_id, @body)"
+   ],
+   [
+    "app/services/webhook_service.rb",
+    16,
+    "Webhook.enabled.where('', @event.type).pluck(:id)"
+   ]
+  ],
+  "fasp->activitypub": [
+   [
+    "app/models/fasp/backfill_request.rb",
+    17,
+    "next_objects.map { |o| ActivityPub::TagManager.instance.uri_for(o) }"
+   ],
+   [
+    "app/workers/fasp/account_search_worker.rb",
+    15,
+    "fetch_service = ActivityPub::FetchRemoteActorService.new"
+   ],
+   [
+    "app/workers/fasp/follow_recommendation_worker.rb",
+    16,
+    "account_uri = ActivityPub::TagManager.instance.uri_for(account)"
+   ],
+   [
+    "app/workers/fasp/follow_recommendation_worker.rb",
+    18,
+    "fetch_service = ActivityPub::FetchRemoteActorService.new"
+   ]
+  ],
+  "fasp->admin": [
+   [
+    "app/controllers/admin/fasp/debug/callbacks_controller.rb",
+    3,
+    "class Admin::Fasp::Debug::CallbacksController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/fasp/debug_calls_controller.rb",
+    3,
+    "class Admin::Fasp::DebugCallsController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/fasp/providers_controller.rb",
+    3,
+    "class Admin::Fasp::ProvidersController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/fasp/registrations_controller.rb",
+    3,
+    "class Admin::Fasp::RegistrationsController < Admin::BaseController"
+   ]
+  ],
+  "fasp->core": [
+   [
+    "app/controllers/api/fasp/base_controller.rb",
+    3,
+    "class Api::Fasp::BaseController < ApplicationController"
+   ],
+   [
+    "app/models/fasp/backfill_request.rb",
+    3,
+    "class Fasp::BackfillRequest < ApplicationRecord"
+   ],
+   [
+    "app/models/fasp/backfill_request.rb",
+    6,
+    "validates :category, presence: true, inclusion: Fasp::DATA_CATEGORIES"
+   ],
+   [
+    "app/models/fasp/backfill_request.rb",
+    45,
+    "Account.discoverable.without_instance_actor"
+   ],
+   [
+    "app/models/fasp/backfill_request.rb",
+    47,
+    "Status.indexable"
+   ],
+   [
+    "app/models/fasp/debug_callback.rb",
+    3,
+    "class Fasp::DebugCallback < ApplicationRecord"
+   ],
+   [
+    "app/models/fasp/follow_recommendation.rb",
+    3,
+    "class Fasp::FollowRecommendation < ApplicationRecord"
+   ],
+   [
+    "app/models/fasp/provider.rb",
+    3,
+    "class Fasp::Provider < ApplicationRecord"
+   ],
+   [
+    "app/models/fasp/provider.rb",
+    106,
+    "@delivery_failure_tracker ||= DeliveryFailureTracker.new(base_url, resolution: :minutes)"
+   ],
+   [
+    "app/models/fasp/subscription.rb",
+    3,
+    "class Fasp::Subscription < ApplicationRecord"
+   ],
+   [
+    "app/models/fasp/subscription.rb",
+    8,
+    "validates :category, presence: true, inclusion: Fasp::DATA_CATEGORIES"
+   ],
+   [
+    "app/policies/admin/fasp/provider_policy.rb",
+    3,
+    "class Admin::Fasp::ProviderPolicy < ApplicationPolicy"
+   ],
+   [
+    "app/workers/fasp/account_search_worker.rb",
+    9,
+    "async_refresh = AsyncRefresh.new('')"
+   ],
+   [
+    "app/workers/fasp/account_search_worker.rb",
+    20,
+    "next if Account.where(uri:).any?"
+   ],
+   [
+    "app/workers/fasp/follow_recommendation_worker.rb",
+    9,
+    "async_refresh = AsyncRefresh.new('')"
+   ],
+   [
+    "app/workers/fasp/follow_recommendation_worker.rb",
+    11,
+    "account = Account.find(account_id)"
+   ],
+   [
+    "app/workers/fasp/follow_recommendation_worker.rb",
+    23,
+    "next if Account.where(uri:).any?"
+   ]
+  ],
+  "trends->admin": [
+   [
+    "app/controllers/admin/trends/links/preview_card_providers_controller.rb",
+    3,
+    "class Admin::Trends::Links::PreviewCardProvidersController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/trends/links_controller.rb",
+    3,
+    "class Admin::Trends::LinksController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/trends/statuses_controller.rb",
+    3,
+    "class Admin::Trends::StatusesController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/admin/trends/tags_controller.rb",
+    3,
+    "class Admin::Trends::TagsController < Admin::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    13,
+    "render json: @tags, each_serializer: REST::Admin::TagSerializer"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    24,
+    "render json: tag, serializer: REST::Admin::TagSerializer"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    32,
+    "render json: tag, serializer: REST::Admin::TagSerializer"
+   ]
+  ],
+  "trends->core": [
+   [
+    "app/controllers/admin/trends/links/preview_card_providers_controller.rb",
+    7,
+    "@pending_preview_card_providers_count = PreviewCardProvider.unreviewed.async_count"
+   ],
+   [
+    "app/controllers/admin/trends/links_controller.rb",
+    7,
+    "@locales       = PreviewCardTrend.locales"
+   ],
+   [
+    "app/controllers/admin/trends/statuses_controller.rb",
+    7,
+    "@locales  = StatusTrend.locales"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+    3,
+    "class Api::V1::Admin::Trends::Links::PreviewCardProvidersController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+    24,
+    "provider = PreviewCardProvider.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+    32,
+    "provider = PreviewCardProvider.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+    40,
+    "@providers = PreviewCardProvider.all.to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links_controller.rb",
+    22,
+    "link = PreviewCard.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links_controller.rb",
+    30,
+    "link = PreviewCard.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/links_controller.rb",
+    43,
+    "Trends.links.query"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/statuses_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/statuses_controller.rb",
+    22,
+    "status = Status.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/statuses_controller.rb",
+    30,
+    "status = Status.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/statuses_controller.rb",
+    43,
+    "Trends.statuses.query"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    4,
+    "include Authorization"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    22,
+    "tag = Tag.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    30,
+    "tag = Tag.find(params[:id])"
+   ],
+   [
+    "app/controllers/api/v1/admin/trends/tags_controller.rb",
+    43,
+    "Trends.tags.query"
+   ],
+   [
+    "app/controllers/api/v1/trends/links_controller.rb",
+    3,
+    "class Api::V1::Trends::LinksController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/trends/links_controller.rb",
+    20,
+    "Setting.trends"
+   ],
+   [
+    "app/controllers/api/v1/trends/links_controller.rb",
+    32,
+    "scope = Trends.links.query.allowed.in_locale(content_locale)"
+   ],
+   [
+    "app/controllers/api/v1/trends/statuses_controller.rb",
+    3,
+    "class Api::V1::Trends::StatusesController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/trends/statuses_controller.rb",
+    12,
+    "render json: @statuses, each_serializer: REST::StatusSerializer"
+   ],
+   [
+    "app/controllers/api/v1/trends/statuses_controller.rb",
+    18,
+    "Setting.trends"
+   ],
+   [
+    "app/controllers/api/v1/trends/statuses_controller.rb",
+    23,
+    "preload_collection(statuses_from_trends.offset(offset_param).limit(limit_param(DEFAULT_STATUSES_LIMIT)), Status)"
+   ],
+   [
+    "app/controllers/api/v1/trends/statuses_controller.rb",
+    30,
+    "scope = Trends.statuses.query.allowed.in_locale(content_locale)"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    3,
+    "class Api::V1::Trends::TagsController < Api::BaseController"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    4,
+    "include DeprecationConcern"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    16,
+    "render json: @tags, each_serializer: REST::TagSerializer, relationships: TagRelationshipsPresenter.new(@tags, current_user&.account_id)"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    16,
+    "render json: @tags, each_serializer: REST::TagSerializer, relationships: TagRelationshipsPresenter.new(@tags, current_user&.account_id)"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    22,
+    "Setting.trends"
+   ],
+   [
+    "app/controllers/api/v1/trends/tags_controller.rb",
+    34,
+    "scope = Trends.tags.query.allowed.in_locale(content_locale)"
+   ],
+   [
+    "app/models/trends/base.rb",
+    4,
+    "include Redisable"
+   ],
+   [
+    "app/models/trends/base.rb",
+    5,
+    "include LanguagesHelper"
+   ],
+   [
+    "app/models/trends/history.rb",
+    7,
+    "include Redisable"
+   ],
+   [
+    "app/models/trends/history.rb",
+    23,
+    "include Redisable"
+   ],
+   [
+    "app/models/trends/links.rb",
+    18,
+    "scope = PreviewCard.joins(:trend).reorder(score: :desc)"
+   ],
+   [
+    "app/models/trends/links.rb",
+    20,
+    "scope = scope.merge(PreviewCardTrend.allowed) if @allowed"
+   ],
+   [
+    "app/models/trends/links.rb",
+    29,
+    "PreviewCardTrend"
+   ],
+   [
+    "app/models/trends/links.rb",
+    56,
+    "PreviewCard.where(id: PreviewCardTrend.select(:preview_card_id)).find_in_batches(batch_size: BATCH_SIZE) do |preview_cards|"
+   ],
+   [
+    "app/models/trends/links.rb",
+    56,
+    "PreviewCard.where(id: PreviewCardTrend.select(:preview_card_id)).find_in_batches(batch_size: BATCH_SIZE) do |preview_cards|"
+   ],
+   [
+    "app/models/trends/links.rb",
+    62,
+    "PreviewCard.where(id: recently_used_ids(at_time)).find_in_batches(batch_size: BATCH_SIZE) do |preview_cards|"
+   ],
+   [
+    "app/models/trends/links.rb",
+    68,
+    "PreviewCardTrend.recalculate_ordered_rank"
+   ],
+   [
+    "app/models/trends/links.rb",
+    72,
+    "PreviewCardTrend.locales.flat_map do |language|"
+   ],
+   [
+    "app/models/trends/links.rb",
+    73,
+    "score_at_threshold  = PreviewCardTrend.where(language: language).allowed.by_rank.ranked_below(options[:review_threshold]).first&.score || 0"
+   ],
+   [
+    "app/models/trends/links.rb",
+    74,
+    "preview_card_trends = PreviewCardTrend.where(language: language).not_allowed.joins(:preview_card)"
+   ],
+   [
+    "app/models/trends/links.rb",
+    82,
+    "preview_card.provider = PreviewCardProvider.create(domain: preview_card.domain, requested_review_at: Time.now.utc)"
+   ],
+   [
+    "app/models/trends/links.rb",
+    99,
+    "PreviewCard"
+   ],
+   [
+    "app/models/trends/links.rb",
+    139,
+    "PreviewCardTrend.upsert_all(to_insert.map { |(score, preview_card)| { preview_card_id: preview_card.id, score: score, language: preview_card.language, allowed: preview_card.trendable? || false } }, un"
+   ],
+   [
+    "app/models/trends/links.rb",
+    140,
+    "PreviewCardTrend.where(preview_card_id: to_delete.map { |(_, preview_card)| preview_card.id }).delete_all if to_delete.any?"
+   ],
+   [
+    "app/models/trends/preview_card_batch.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/models/trends/preview_card_batch.rb",
+    25,
+    "@preview_cards ||= PreviewCard.where(id: preview_card_ids)"
+   ],
+   [
+    "app/models/trends/preview_card_batch.rb",
+    29,
+    "@preview_card_providers ||= preview_cards.map(&:domain).uniq.map { |domain| PreviewCardProvider.matching_domain(domain) || PreviewCardProvider.new(domain: domain) }"
+   ],
+   [
+    "app/models/trends/preview_card_batch.rb",
+    29,
+    "@preview_card_providers ||= preview_cards.map(&:domain).uniq.map { |domain| PreviewCardProvider.matching_domain(domain) || PreviewCardProvider.new(domain: domain) }"
+   ],
+   [
+    "app/models/trends/preview_card_filter.rb",
+    32,
+    "PreviewCard.select(PreviewCard.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/preview_card_filter.rb",
+    32,
+    "PreviewCard.select(PreviewCard.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/preview_card_filter.rb",
+    43,
+    "PreviewCardTrend.where(language: value)"
+   ],
+   [
+    "app/models/trends/preview_card_filter.rb",
+    52,
+    "PreviewCardTrend.allowed"
+   ],
+   [
+    "app/models/trends/preview_card_filter.rb",
+    54,
+    "PreviewCardTrend.all"
+   ],
+   [
+    "app/models/trends/preview_card_provider_batch.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/models/trends/preview_card_provider_batch.rb",
+    21,
+    "PreviewCardProvider.where(id: preview_card_provider_ids)"
+   ],
+   [
+    "app/models/trends/preview_card_provider_filter.rb",
+    17,
+    "scope = PreviewCardProvider.unscoped"
+   ],
+   [
+    "app/models/trends/status_batch.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/models/trends/status_batch.rb",
+    25,
+    "@statuses ||= Status.where(id: status_ids)"
+   ],
+   [
+    "app/models/trends/status_batch.rb",
+    29,
+    "@status_accounts ||= Account.where(id: statuses.map(&:account_id).uniq)"
+   ],
+   [
+    "app/models/trends/status_filter.rb",
+    32,
+    "Status.select(Status.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/status_filter.rb",
+    32,
+    "Status.select(Status.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/status_filter.rb",
+    43,
+    "StatusTrend.where(language: value)"
+   ],
+   [
+    "app/models/trends/status_filter.rb",
+    52,
+    "StatusTrend.allowed"
+   ],
+   [
+    "app/models/trends/status_filter.rb",
+    54,
+    "StatusTrend.all"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    17,
+    "scope = Status.joins(:trend).reorder(score: :desc)"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    19,
+    "scope = scope.merge(StatusTrend.allowed) if @allowed"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    29,
+    "StatusTrend"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    48,
+    "Status.where(id: StatusTrend.select(:status_id)).includes(:status_stat, :account).reorder(nil).find_in_batches(batch_size: BATCH_SIZE) do |statuses|"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    48,
+    "Status.where(id: StatusTrend.select(:status_id)).includes(:status_stat, :account).reorder(nil).find_in_batches(batch_size: BATCH_SIZE) do |statuses|"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    54,
+    "Status.where(id: recently_used_ids(at_time)).includes(:status_stat, :account).reorder(nil).find_in_batches(batch_size: BATCH_SIZE) do |statuses|"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    60,
+    "StatusTrend.recalculate_ordered_rank"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    64,
+    "StatusTrend.locales.flat_map do |language|"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    65,
+    "score_at_threshold = StatusTrend.where(language: language, allowed: true).by_rank.ranked_below(options[:review_threshold]).first&.score || 0"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    66,
+    "status_trends      = StatusTrend.where(language: language, allowed: false).joins(:status).includes(status: :account)"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    86,
+    "Status"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    140,
+    "StatusTrend.upsert_all(to_insert.map { |(score, status)| { status_id: status.id, account_id: status.account_id, score: score, language: status.language, allowed: status.trendable? || false } }, unique"
+   ],
+   [
+    "app/models/trends/statuses.rb",
+    141,
+    "StatusTrend.where(status_id: to_delete.map { |(_, status)| status.id }).delete_all if to_delete.any?"
+   ],
+   [
+    "app/models/trends/tag_batch.rb",
+    5,
+    "include Authorization"
+   ],
+   [
+    "app/models/trends/tag_batch.rb",
+    21,
+    "Tag.where(id: tag_ids)"
+   ],
+   [
+    "app/models/trends/tag_filter.rb",
+    32,
+    "Tag.select(Tag.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/tag_filter.rb",
+    32,
+    "Tag.select(Tag.arel_table[Arel.star])"
+   ],
+   [
+    "app/models/trends/tag_filter.rb",
+    52,
+    "TagTrend.allowed"
+   ],
+   [
+    "app/models/trends/tag_filter.rb",
+    54,
+    "TagTrend.all"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    18,
+    "scope = Tag.joins(:trend).reorder(score: :desc)"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    20,
+    "scope = scope.merge(TagTrend.allowed) if @allowed"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    29,
+    "TagTrend"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    53,
+    "Tag.where(id: TagTrend.select(:tag_id)).find_in_batches(batch_size: BATCH_SIZE) do |tags|"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    53,
+    "Tag.where(id: TagTrend.select(:tag_id)).find_in_batches(batch_size: BATCH_SIZE) do |tags|"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    59,
+    "Tag.where(id: recently_used_ids(at_time)).find_in_batches(batch_size: BATCH_SIZE) do |tags|"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    65,
+    "TagTrend.recalculate_ordered_rank"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    69,
+    "score_at_threshold = TagTrend.allowed.by_rank.ranked_below(options[:review_threshold]).first&.score || 0"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    70,
+    "tag_trends = TagTrend.not_allowed.includes(:tag)"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    89,
+    "Tag"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    125,
+    "TagTrend.upsert_all(to_insert.map { |(score, tag)| { tag_id: tag.id, score: score, language: '', allowed: tag.trendable? || false } }, unique_by: %w(tag_id language)) if to_insert.any?"
+   ],
+   [
+    "app/models/trends/tags.rb",
+    126,
+    "TagTrend.where(tag_id: to_delete.map { |(_, tag)| tag.id }).delete_all if to_delete.any?"
+   ],
+   [
+    "app/serializers/rest/admin/trends/status_serializer.rb",
+    3,
+    "class REST::Admin::Trends::StatusSerializer < REST::StatusSerializer"
+   ],
+   [
+    "app/serializers/rest/trends/link_serializer.rb",
+    3,
+    "class REST::Trends::LinkSerializer < REST::PreviewCardSerializer"
+   ],
+   [
+    "app/workers/scheduler/trends/refresh_scheduler.rb",
+    9,
+    "Trends.refresh!"
+   ],
+   [
+    "app/workers/scheduler/trends/review_notifications_scheduler.rb",
+    9,
+    "Trends.request_review!"
+   ]
+  ],
+  "webhooks->admin": [
+   [
+    "app/controllers/admin/webhooks/secrets_controller.rb",
+    4,
+    "class Webhooks::SecretsController < BaseController"
+   ]
+  ],
+  "webhooks->core": [
+   [
+    "app/controllers/admin/webhooks/secrets_controller.rb",
+    3,
+    "module Admin"
+   ],
+   [
+    "app/models/webhook.rb",
+    4,
+    "class Webhook < ApplicationRecord"
+   ],
+   [
+    "app/workers/webhooks/delivery_worker.rb",
+    5,
+    "include JsonLdHelper"
+   ],
+   [
+    "app/workers/webhooks/delivery_worker.rb",
+    22,
+    "request = Request.new(:post, @webhook.url, body: @body, allow_local: true)"
+   ]
+  ]
+ }
+}

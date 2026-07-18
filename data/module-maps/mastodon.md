@@ -101,3 +101,31 @@ and are excluded from any file-set computation.
   `const_get` metaprogramming.
 - The Ruby constant graph, when built, must strip comments and use a Zeitwerk
   path-camelization index with longest-prefix resolution (pilot lesson).
+
+## Phase 3 measurement addendum (2026-07-18; frozen map unchanged, adapter deltas only)
+
+- **Graph**: constant-resolution scan (`scripts/mastodon_graph.py`) over app/ `.rb`
+  files only; views (`.haml`) and `app/javascript` scoped out of the reference
+  graph (template and frontend channels, per the screening scope decisions).
+  Zeitwerk camelization uses the acronyms of `config/initializers/inflections.rb`;
+  references resolved with Ruby-nesting-aware longest-prefix lookup. Edges
+  spot-verified (sites logged in `data/raw/mastodon/graph.json`); grade
+  scan-verified.
+- **Adapter delta (public surface)**: vanilla Rails has no public-surface
+  convention, so `api_boundary_ratio` is n/c `no-public-surface-convention` (a
+  Study A datum), while `complexity_concentration` and `contract_stability` use
+  the path-derived defined-symbol surface proxy allowed by the playbook (§4);
+  named-only variants recorded in `data/raw/mastodon/metrics.json`.
+- **Channel merging rule**: `class_name:`/`source_type:` string associations
+  (98 total, 3 cross-module), `constantize`/`const_get` (2), and
+  `ActiveSupport::Notifications` (1) are counted as channels and NOT merged into
+  graph edges. Cross-module concern includes (147) are an annotated SUBSET of the
+  constant-scan edges (an `include` is a constant reference), reported for
+  texture, never double-counted.
+- **Guarded/optional violation edges**: not applicable; no declared graph exists
+  (group C), violations are n/c `no-declared-graph`.
+- **CCI maps**: canonical run consumes the frozen map extended with mirrored
+  `spec/` globs (`data/raw/mastodon/derive_cci_map.py` -> `cci-map.json`),
+  implementing the protocol's test-co-change rule exactly as anticipated in the
+  Scope decisions above; a frozen-map-only sensitivity run is kept in
+  `data/raw/mastodon/cci-nospec.json` (deltas <= 0.04 per window).

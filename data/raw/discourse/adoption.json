@@ -1,0 +1,29 @@
+{
+  "repo": "discourse/discourse",
+  "url": "https://github.com/discourse/discourse.git",
+  "sha": "30d8364f0abba8599fc0b82df0d9017b54d85d21",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "plugins/<name>/plugin.rb manifest per plugin (44/44); declares identity and metadata only, no inter-module dependency declarations",
+    "boundary_enforcement": "no packwerk/packs or reference checker anywhere; .rubocop.yml applies Discourse/Plugins/* cops (rubocop-discourse) to plugins/**: namespace-hygiene only (NamespaceConstants, NamespaceMethods, UsePluginInstanceOn, CallRequiresPlugin, UseRequireRelative), they check identity isolation, not references, hence 'none'; the cops DO run blocking in .github/workflows/linting.yml (pull_request, bundle exec rubocop), recorded here as a boundary-adjacent practice",
+    "boundary_ci_blocking": "null because boundary_enforcement = none (the blocking rubocop job enforces namespace hygiene, not boundaries)",
+    "codeowners_per_module": "CODEOWNERS has 9 entries, all frontend infra (blocks, plugin-api, themes tooling) and migrations tooling; zero plugins/<name> ownership entries",
+    "lint_budgets_per_module": "no .rubocop_todo.yml, no per-plugin .rubocop.yml overrides (checked plugins/chat), no violation-budget mechanism found",
+    "schema_separation": "33 of 44 plugins own db/migrate/ dirs (e.g. plugins/poll/db/migrate: migrations since 2015); single shared PostgreSQL database, migration OWNERSHIP is per-module which satisfies the field definition",
+    "versioned_contracts": "plugin.rb carries '# version:' metadata (e.g. plugins/poll/plugin.rb:5) but nothing consumes it as a contract version; frontend withPluginApi() no longer takes a version argument at this SHA (plugins/poll/assets/javascripts/discourse/initializers/*.js call it without one); no event/schema version fields or registries between modules",
+    "compensation_logic": "rg -il 'outbox|saga' over app/ lib/ *.rb: no hits",
+    "ci_scope": ".github/workflows/tests.yml runs on every PR with paths-ignore only for migrations/ tooling and workflow metadata; the test matrix has module-group targets (core, core-plugins, official-plugins, chat) but every target runs regardless of which paths changed: whole-repo, not affected-only",
+    "observability": "no statsd/prometheus/otel/datadog client in lib/ or config/ (rg -il); Gemfile:201 comment shows socket-queue stats are collected 'by discourse-prometheus', a NON-bundled external plugin; logster (Gemfile:220) is error aggregation, not metrics"
+  }
+}

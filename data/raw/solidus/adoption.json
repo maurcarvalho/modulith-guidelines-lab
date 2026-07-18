@@ -1,0 +1,30 @@
+{
+  "repo": "solidusio/solidus",
+  "url": "https://github.com/solidusio/solidus.git",
+  "sha": "d4463ad0109036caf507624ad521dd9879406bd9",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "7 component gemspecs (core/solidus_core.gemspec, api/solidus_api.gemspec, backend/solidus_backend.gemspec, admin/solidus_admin.gemspec, promotions/solidus_promotions.gemspec, legacy_promotions/solidus_legacy_promotions.gemspec, sample/solidus_sample.gemspec) each declaring inter-gem deps via add_dependency; umbrella solidus.gemspec composes api+backend+core+legacy_promotions+sample (admin and promotions are opt-in, outside the meta-gem). No packwerk.yml / package.yml anywhere.",
+    "boundary_enforcement": "structural: per-gem CI isolation. .github/workflows/test.yml spawns one test_solidus.yml job per gem; each job does `cd <gem>; bundle exec rake test_app; bundle exec rspec` from the gem's own directory with its own Gemfile/bundle, so a gem's suite only loads its declared dependencies. No dedicated boundary checker (no packwerk); the promotion gems' guarded optional integrations (see module map) are exactly what this mechanism cannot check.",
+    "boundary_ci_blocking": ".github/workflows/test.yml triggers on push to main and on pull_request; per-gem RSpec jobs fail the pipeline on failure (no continue-on-error).",
+    "codeowners_per_module": ".github/CODEOWNERS is a single line `* @solidusio/core-team`: repo-wide, not per-module.",
+    "lint_budgets_per_module": "lint.yml runs repo-wide `bin/rake lint:rb` (standardrb), lint:erb, and eslint; single root .rubocop.yml; no per-gem lint config or budgets (no <gem>/.rubocop.yml). test_solidus_rubocops.yml tests a custom cop (tasks/linting/wrong_migration_version.rb) that lints migration Rails-version pins, not boundaries.",
+    "schema_separation": "per-gem migration ownership: core/db/migrate (58), api/db/migrate (4), promotions/db/migrate (23, own table prefix solidus_promotions_ per promotions/lib/solidus_promotions.rb table_name_prefix), legacy_promotions/db/migrate (11); single shared database at runtime (engines copy migrations into the host app), so ownership is at migration/table-prefix level, not schema/DB level.",
+    "versioned_contracts": "inter-module events flow over the Omnes bus (Spree::Bus, core/lib/spree/core.rb); event payloads carry no version fields and there is no schema registry; solidus_core.gemspec pins omnes ~> 0.2.2. Gem semver versioning is release versioning of the whole platform (s.version shared), not per-contract versioning.",
+    "compensation_logic": "no saga/outbox/inbox patterns (rg -il 'saga|outbox' over app/lib code: 0 relevant hits). Spree::OrderCancellations (core/app/models/spree/order_cancellations.rb) is domain-level compensation inside core, not inter-module coordination; consistency relies on the single ACID database.",
+    "ci_scope": "test.yml and lint.yml run on every pull_request with no path filters: all per-gem jobs run on every PR (whole-repo). The per-gem job STRUCTURE exists but is not affected-only.",
+    "observability": "no otel/prometheus/statsd/datadog/yabeda/sentry client in any Gemfile or gemspec (rg over Gemfile*/gemspecs: 0 hits). ActiveSupport::Notifications appears only in dev/test tooling (core/lib/spree/manipulative_query_monitor.rb, testing_support/caching.rb).",
+    "observability_module_attributed": "null: observability = none"
+  }
+}

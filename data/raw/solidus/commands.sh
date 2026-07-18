@@ -72,3 +72,102 @@ EOF
 # 8. Stratification facts (boundary_decl/enforcement/ci_blocking)
 sed -n 1,60p .github/workflows/test.yml              # per-gem jobs on push+pull_request
 sed -n 80,110p .github/workflows/test_solidus.yml    # cd <gem>; rake test_app; rspec (dummy app per gem)
+
+# ============================================================================
+# Phase: FULL EVALUATION (Phase 3), 2026-07-18
+# Repo: solidusio/solidus @ d4463ad0109036caf507624ad521dd9879406bd9
+# Tools: git 2.50.1 (Apple Git-155), cloc 2.10, python3.13 3.13.0, ripgrep 14.1.1
+# Frozen map consumed: data/module-maps/solidus.json (unchanged)
+# Execute from the lab root.
+# ============================================================================
+
+# 0. Verify pin
+git -C workdir/solidus rev-parse HEAD          # d4463ad0109036caf507624ad521dd9879406bd9
+
+# 1. LOC re-verification (canonical invocations; reproduce screening values)
+(cd workdir/solidus && cloc --json --quiet .) > data/raw/solidus/cloc-total.json  # SUM code 189287
+(cd workdir/solidus && cloc --json --quiet --fullpath \
+  --not-match-d='(^|/)(spec|vendor|node_modules|fixtures|docs)(/|$)|config/locales' .) \
+  > data/raw/solidus/cloc-app.json
+# code languages only (Ruby 42127, ERB 16355, JS 4912, SCSS 2969, Handlebars 346,
+# CSS 153, Bash 232, Dockerfile 100, sh 24) => loc_application = 67218
+
+# 2. Declared graph (9 direct inter-module edges; umbrella solidus.gemspec excluded)
+(cd workdir/solidus && for f in */*.gemspec solidus.gemspec; do echo "== $f"; \
+  grep -E "add_(runtime_)?dependency" "$f"; done)
+
+# 3. Actual graph + cross-module sites + newman_q + surface proxy
+#    scripts/solidus_graph.py v2 (comment stripping, defining-file newman graph,
+#    sites JSONL, string-site split); seedless, deterministic.
+python3.13 scripts/solidus_graph.py workdir/solidus data/raw/solidus/xmodule-sites.jsonl \
+  > data/raw/solidus/graph.json
+# 19 edges, 1790 cross-module sites (47 in-string), 0 unresolved/4700, 0 collisions,
+# newman_q 0.3574 (1507 nodes, 2581 deduped undirected file edges), instability_mean 0.581,
+# 1 SCC size 5 {core,api,backend,admin,legacy_promotions}, median fan-in/out 3/3
+
+# 4. Violations vs declared (site inspection for guardedness; see module map table)
+#    declared = {admin->backend, admin->core, api->core, backend->api, backend->core,
+#                legacy_promotions->api, legacy_promotions->core, promotions->core, sample->core}
+#    violations = 11 of 19 actual edges; transitive variant identical.
+#    Guard-idiom evidence commands:
+sed -n 40,75p workdir/solidus/promotions/lib/solidus_promotions/engine.rb
+rg -n "SolidusSupport|defined\?" workdir/solidus/promotions/lib/solidus_promotions/engine.rb \
+  workdir/solidus/legacy_promotions/lib/solidus_legacy_promotions/engine.rb
+sed -n 1,40p workdir/solidus/promotions/lib/solidus_promotions.rb   # begin require ... rescue LoadError
+sed -n 95,112p workdir/solidus/core/lib/spree/testing_support/preferences.rb
+sed -n 100,112p workdir/solidus/core/lib/generators/solidus/update/update_generator.rb
+sed -n 180,195p workdir/solidus/core/lib/generators/solidus/install/install_generator.rb
+
+# 5. CCI (protocol runner, Amendment 2 pattern, frozen map)
+python3.13 scripts/git_cci.py --repo workdir/solidus --map data/module-maps/solidus.json \
+  --pin-date 2026-07-17 > data/raw/solidus/cci.json
+# n50 0.10 (50), n200 0.13 (200), months12 0.1104 (308), 22 bot commits excluded,
+# pr_linkage_share 0.0 -> per_pr n/c no-pr-linkage
+# per-PR sensitivity variant (merge-commit repo): first-parent diffs of last 50
+# 'Merge pull request' merges touching mapped files, via inline python3.13 script
+# (see per_pr_merge_diff_variant in metrics.json): cci 0.18, mean_span 1.48
+
+# 6. Study A adoption evidence
+cat workdir/solidus/.github/CODEOWNERS                       # '* @solidusio/core-team'
+sed -n 1,60p workdir/solidus/.github/workflows/test.yml      # per-gem jobs, on: push+pull_request
+sed -n 1,120p workdir/solidus/.github/workflows/test_solidus.yml  # cd <gem>; rake test_app; rspec
+head -50 workdir/solidus/.github/workflows/lint.yml          # repo-wide standardrb/erb/eslint
+head -40 workdir/solidus/.github/workflows/test_solidus_rubocops.yml
+ls workdir/solidus/tasks/linting/                            # migration-version cop, not boundaries
+(cd workdir/solidus && for d in core api backend admin promotions legacy_promotions sample; do \
+  echo "$d: $(ls $d/db/migrate 2>/dev/null | wc -l) migrations"; done)
+(cd workdir/solidus && rg -il "prometheus|statsd|opentelemetry|datadog|ddtrace|yabeda|newrelic|sentry" \
+  --glob 'Gemfile*' --glob '*.gemspec' .)                    # no hits -> observability none
+(cd workdir/solidus && rg -iln "saga|outbox" core/app core/lib --glob '!spec/**')  # no relevant hits
+(cd workdir/solidus && rg -n "subscribe_to\(" -g '*.rb' -g '!**/spec/**' \
+  core api backend admin promotions legacy_promotions)       # 3 Omnes bus subscription sites
+
+# 7. string_reference_channels counts (non-spec sources)
+(cd workdir/solidus && rg -c "Spree::Bus\.publish|\.publish\(" core/app core/lib api backend admin \
+  promotions legacy_promotions sample -g '!*/spec/*' -g '*.rb' | awk -F: '{s+=$2} END {print s}')  # 11
+(cd workdir/solidus && rg -c "\.constantize|const_get|safe_constantize" core/app core/lib api/app api/lib \
+  backend/app backend/lib admin/app admin/lib promotions/app promotions/lib \
+  legacy_promotions/app legacy_promotions/lib sample | awk -F: '{s+=$2} END {print s}')            # 21
+(cd workdir/solidus && rg -c "Deface::Override" core api backend admin promotions legacy_promotions \
+  -g '!**/spec/**' | awk -F: '{s+=$2} END {print s}')        # 0
+(cd workdir/solidus && rg -c "class_name_attribute" core/lib -g '!**/spec/**' \
+  | awk -F: '{s+=$2} END {print s}')                          # 63 string-class DI points
+(cd workdir/solidus && rg -c "class_name: ['\"](Spree|Solidus)" core/app api/app backend/app admin/app \
+  promotions/app legacy_promotions/app -g '*.rb' | awk -F: '{s+=$2} END {print s}')                # 169
+(cd workdir/solidus && rg -c 'initializer "' core/lib api/lib backend/lib admin/lib promotions/lib \
+  legacy_promotions/lib sample/lib | awk -F: '{s+=$2} END {print s}')                              # 34
+(cd workdir/solidus && rg -c "\.prepend\b" core/app core/lib api backend admin promotions \
+  legacy_promotions -g '*.rb' -g '!**/spec/**' | awk -F: '{s+=$2} END {print s}')                  # 32
+
+# 8. ISI two-stage seeded sample (seed 20260717, python3.13 random.Random):
+#    stage 1 PPS over the 19 edges by site count, stage 2 uniform site in pair,
+#    duplicates redrawn; 20 sites from data/raw/solidus/xmodule-sites.jsonl.
+#    Inline python3.13 script (documented in data/raw/solidus/isi-sample.md);
+#    classifications logged there. ISI = 2/20 = 0.10 contract-level.
+
+# 9. Contract stability: path-derived constant surface, v4.6.0 -> v4.7.0
+#    (two latest repo-global semver minors; v4.6.1/v4.6.2 are patches, skipped).
+#    Inline python3.13 script: git ls-tree -r --name-only <tag>, camelize
+#    <mod>/{app,lib} .rb paths (same rules as solidus_graph.py), spec excluded.
+#    retained/previous overall = 938/939 = 0.9989 (only promotions changed: 110/111)
+git -C workdir/solidus tag | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -8

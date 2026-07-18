@@ -1,0 +1,30 @@
+{
+  "repo": "mastodon/mastodon",
+  "url": "https://github.com/mastodon/mastodon.git",
+  "sha": "9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "no packwerk.yml / package.yml / deptrac / import-contract config anywhere outside node_modules; .github/workflows/lint-ruby.yml runs rubocop (style only), no boundary job (verified at screening, re-checked)",
+    "boundary_enforcement": "no boundary checker and no structural (gem/engine) enforcement; vanilla Rails autoload, all constants globally visible",
+    "boundary_ci_blocking": "null: no boundary tool exists to gate; CI does gate merges (merge_group triggers on lint-ruby.yml/test-ruby.yml) but only for style and tests",
+    "codeowners_per_module": "no CODEOWNERS file at .github/CODEOWNERS or repo root",
+    "lint_budgets_per_module": "single repo-wide .rubocop_todo.yml; no per-module lint budgets",
+    "schema_separation": "single db/schema.rb + global db/migrate and db/post_migrate; no per-module schema or migration ownership",
+    "versioned_contracts": "no version fields on internal events or payloads; webhook payloads unversioned (app/workers/webhooks/delivery_worker.rb signs X-Hub-Signature, no schema version); HTTP API versioned only at URL level (api/v1, api/v2), an external-surface convention, not an inter-module contract",
+    "compensation_logic": "zero saga/compensation grep hits in app/ and lib/ .rb sources; failure handling is Sidekiq retry via ApplicationWorker; ActivityPub 'outbox' occurrences are the fediverse domain concept, not the transactional-outbox pattern",
+    "ci_scope": "workflow paths: filters split by technology plane (lint-ruby, lint-js, lint-css, lint-haml, test-ruby, test-js), never by module; test-ruby.yml runs the whole spec suite on any .rb change",
+    "observability": "opentelemetry-api in Gemfile plus :opentelemetry gem group (otlp exporter + 13 instrumentation gems); config/initializers/opentelemetry.rb enables auto-instrumentation (rails, rack, sidekiq, pg, redis, faraday, ...) when OTEL_*_ENDPOINT env present; secondary: prometheus_exporter gem behind MASTODON_PROMETHEUS_EXPORTER_ENABLED (config/initializers/prometheus_exporter.rb, config/puma.rb)",
+    "observability_module_attributed": "false: spans/metrics are tagged by framework component (controller action, job class, DB, HTTP client) via auto-instrumentation; no domain-module attribute or per-namespace tagging anywhere in app/ or config/"
+  }
+}

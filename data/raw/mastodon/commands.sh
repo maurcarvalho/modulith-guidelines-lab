@@ -73,3 +73,62 @@ grep -il packwerk Gemfile .rubocop.yml                       # -> none
 ls .github/workflows/                                        # -> lint-ruby.yml (rubocop style only), no boundary job
 ls .github/CODEOWNERS                                        # -> none
 # -> boundary_decl=none, boundary_enforcement=none, boundary_ci_blocking=null
+
+# ============================================================================
+# Stage: Phase 3 FULL EVALUATION (2026-07-18), same clone, SHA re-verified.
+# Tools: git 2.50.1 (Apple Git-155), cloc 2.10, python3.13 3.13.0 (stdlib only).
+# Frozen map consumed exactly: data/module-maps/mastodon.json (7 named + residual core).
+# ============================================================================
+
+# 0. SHA verification
+git -C workdir/mastodon rev-parse HEAD    # -> 9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456
+
+# 1. LOC (canonical invocations re-run, JSON outputs kept)
+cd workdir/mastodon && cloc --json --quiet --fullpath --not-match-d '(^|/)(vendor|node_modules|\.git|dist|log|tmp)(/|$)' . > ../../data/raw/mastodon/cloc-full.json
+# -> SUM code 637742 = loc_total
+cd workdir/mastodon && cloc --json --quiet --fullpath --not-match-d '(^|/)(vendor|node_modules|spec|db/migrate|config/locales|dist|log|public|chart|docs)(/|$)' app lib streaming db config > ../../data/raw/mastodon/cloc-app.json
+# -> code languages (Ruby+TS+JSX+JS+SCSS+Haml+CSS+ERB) = 168718 = loc_application
+
+# 2. Actual graph: constant-resolution scan on the frozen partition
+#    (Zeitwerk camelization w/ config/initializers/inflections.rb acronyms;
+#    comments+strings stripped; Ruby-nesting-aware longest-prefix resolution;
+#    .rb only, views/.haml and app/javascript scoped out; spot-verified edges)
+python3.13 scripts/mastodon_graph.py workdir/mastodon data/module-maps/mastodon.json > data/raw/mastodon/graph.json
+# -> 1247 .rb files, 22 directed module edges, 1 SCC of size 8, newman_q 0.2232,
+#    dependency_attraction 0.875, channels: class_name total 98 / cross-module 3,
+#    constantize 2, cross-module concern includes 147 (subset of edges, annotated)
+
+# 3. CCI (canonical: frozen map + mirrored spec globs per test-co-change rule)
+python3.13 data/raw/mastodon/derive_cci_map.py     # -> data/raw/mastodon/cci-map.json
+python3.13 scripts/git_cci.py --repo workdir/mastodon --map data/raw/mastodon/cci-map.json --pin-date 2026-07-17 > data/raw/mastodon/cci.json
+# -> n50 0.26, n200 0.20, months12 0.1978 (920 commits), bots excluded 5474
+# Sensitivity: frozen map only (no spec mirroring)
+python3.13 scripts/git_cci.py --repo workdir/mastodon --map data/module-maps/mastodon.json --pin-date 2026-07-17 > data/raw/mastodon/cci-nospec.json
+# -> n50 0.22, n200 0.195, months12 0.2023
+# Per-PR aggregation + span histograms (squash convention, (#NNNN) linkage >= 98%):
+python3.13 data/raw/mastodon/cci_perpr.py
+# -> data/raw/mastodon/cci-perpr.json: per-PR n50 0.26 (= commit-level; squash 1:1)
+
+# 4. Contract stability (proxy: path-derived symbol surface, adapter delta logged)
+git -C workdir/mastodon tag --list | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail
+# -> two latest minors: v4.5.0, v4.6.0 (patches skipped per rule)
+python3.13 data/raw/mastodon/contract_stability.py
+# -> prev 1153, new 1242, retained 1139, stability 0.9879
+
+# 5. ISI two-stage sample, seed 20260718
+python3.13 data/raw/mastodon/isi_draw.py            # -> data/raw/mastodon/isi-drawn.json
+# Classification log: data/raw/mastodon/isi-sample.md
+# -> contract 0 / model 9 / functional 11 / intrusive 0 => ISI 0.0
+
+# 6. Study A adoption evidence
+cd workdir/mastodon && grep -iE "opentelemetry|prometheus|statsd|ddtrace|datadog|yabeda|nsa" Gemfile
+ls workdir/mastodon/config/initializers/ | grep -iE "telemetry|statsd|metrics|prometheus"
+sed -n '1,30p' workdir/mastodon/config/initializers/opentelemetry.rb   # OTEL_*_ENDPOINT gated auto-instrumentation
+grep -n "ENABLED" workdir/mastodon/config/initializers/prometheus_exporter.rb  # MASTODON_PROMETHEUS_EXPORTER_ENABLED
+ls workdir/mastodon/.github/workflows/                                  # per-technology-plane workflows, no boundary job
+grep -l "paths:" workdir/mastodon/.github/workflows/*.yml               # path filters = language planes, not modules
+ls workdir/mastodon/.github/CODEOWNERS workdir/mastodon/CODEOWNERS      # -> none
+ls workdir/mastodon/db/                                                 # single schema.rb, global migrate/post_migrate
+ls workdir/mastodon/.rubocop_todo.yml                                   # repo-wide todo, no per-module budgets
+grep -riE "\bsaga\b|compensat" workdir/mastodon/app workdir/mastodon/lib --include='*.rb'  # -> no hits
+grep -rn "ActiveSupport::Notifications" workdir/mastodon/app --include='*.rb' | wc -l      # -> 1

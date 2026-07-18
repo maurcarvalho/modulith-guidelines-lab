@@ -1,0 +1,182 @@
+{
+ "repo": "instructure/canvas-lms",
+ "url": "https://github.com/instructure/canvas-lms.git",
+ "sha": "1c9f0bb8013ed69c4f2efe11fd483025469b7e6c",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 4486505,
+ "loc_by_language": {
+  "YAML": 1709192,
+  "Ruby": 1128328,
+  "TypeScript": 644034,
+  "JSX": 288691,
+  "JavaScript": 282244,
+  "JSON": 256919,
+  "ERB": 44242,
+  "SCSS": 39977,
+  "SVG": 28970,
+  "Markdown": 17974,
+  "XML": 13218,
+  "Handlebars": 9005,
+  "GraphQL": 6386,
+  "CSS": 6047,
+  "Groovy": 3501
+ },
+ "loc_application": 1050747,
+ "loc_application_by_language": {
+  "Ruby": 300509,
+  "ERB": 43136,
+  "TypeScript": 378547,
+  "JavaScript": 153541,
+  "JSX": 119028,
+  "SCSS": 39075,
+  "CSS": 1520,
+  "Handlebars": 9005,
+  "GraphQL": 6386
+ },
+ "loc_note": "loc_application includes the frontend workspaces (ui/, packages/ minus translations) per protocol step 2; the module graph scopes them out (frozen map scope decision). Verified identical to the screening run.",
+ "mechanism_claimed": "gems/ and internal engines (vendored gems-in-monorepo)",
+ "ground_truth_found": true,
+ "modules_declared": 58,
+ "modules_detected": 58,
+ "module_map_coverage": 0.105,
+ "edges_declared": 98,
+ "edges_actual": 86,
+ "violations": 19,
+ "violation_rate": 0.2209,
+ "violation_split": {
+  "host_to_gem_undeclared": 1,
+  "gem_to_host_undeclarable": 13,
+  "gem_to_gem_undeclared": 5,
+  "note": "one-directional enforcement: the vendored-gem mechanism structurally checks gem->gem only; the 13 gem->host edges (231 sites, dominated by the 6 plugin engines + attachment_fu) cannot be declared in a gemspec at all; host->gem is declared wholesale in Gemfile.d (49 edges, 1 undeclared: dr_diff from script/linter.rb)"
+ },
+ "declared_unused_edges": 31,
+ "declared_unused_note": "8 host->gem (all with non-constant channel evidence: AR macro DSLs, monkey patches, plugin registry, .rubocop.yml require) + 23 gem->gem Gemfile path: entries never referenced in code; channels counted separately, never merged into edges",
+ "guarded_violations": 1,
+ "guarded_violations_note": "bookmarked_collection->canvas-core fully guarded (2/2 sites defined?(Canvas::ICU)); partial guards on broadcast_policy->canvas-core (1/2) and attachment_fu->canvas-core (1/9)",
+ "cycles": 1,
+ "largest_cycle_size": 12,
+ "cycle_note": "single SCC: canvas-core + 11 gems/engines (academic_benchmark, account_reports, bookmarked_collection, broadcast_policy, canvas_security, dynamic_settings, event_stream, incoming_mail_processor, live_events, qti_exporter, request_context); every member cycles through the residual host, no gem-only cycle exists",
+ "fan_in_max": 13,
+ "fan_in_median": 1,
+ "fan_out_max": 49,
+ "fan_out_median": 0,
+ "median_fan_in": 1,
+ "median_fan_out": 0,
+ "instability_mean": 0.2563,
+ "newman_q": 0.036,
+ "newman_q_note": "file-level resolved-reference graph: 3,987 mapped backend files, 12,866 deduped undirected edges, 59-way partition; the residual holds ~90% of files so the partition explains almost nothing of the reference structure",
+ "dependency_attraction": 0.2203,
+ "dependency_attraction_note": "max fan-in is the residual host (13 inbound of 59 modules); named-only variant 0.0345",
+ "complexity_concentration": 6.815,
+ "complexity_concentration_note": "adapter delta: no public/ convention; proxy = path-derived defined-constant surface per module, canonical over the 58 named modules (largest rubocop-canvas, 89 constants vs 13.1 avg); with-residual variant 51.86 (canvas-core: 2,903 constants)",
+ "complexity_concentration_variants": {
+  "named_only": 6.815,
+  "with_residual": 51.8571
+ },
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "no packwerk public/ dirs, no per-gem public-surface convention beyond 'everything under lib/ is requireable'; the absence is itself a Study A datum",
+ "contract_stability": {
+  "nc": "no-release-tags"
+ },
+ "contract_stability_note": "34,029 tags, 33,858 date-based deploy tags (release/YYYY-MM-DD.N) and legacy canvas-lms_1.1-* packaging tags; no semver minor series",
+ "isi": {
+  "value": 0.55,
+  "sample_size": 20,
+  "verified_share": 0.0
+ },
+ "isi_breakdown": {
+  "contract": 11,
+  "model": 2,
+  "functional": 6,
+  "intrusive": 1,
+  "seed": 42,
+  "site_frame": 1445,
+  "pair_frame": 86
+ },
+ "god_modules": [
+  "canvas-core"
+ ],
+ "god_modules_note": "module count 59 >= 8, median fan-in 1 >= 1: rule computable on the fan-in side (fan-out median 0 is inert); the only god module is the residual host itself (fan-in 13, fan-out 49 vs medians 1/0); no named module qualifies (max named fan-in 2)",
+ "cci": {
+  "n50": 0.0,
+  "n200": 0.07,
+  "months12": 0.0636,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 2971,
+   "per_pr_units": 0
+  },
+  "all_history": {
+   "cci": 0.0336,
+   "commits_counted": 46595
+  },
+  "bot_commits_excluded": 9494,
+  "exclude_authors": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|svc\\.cloudjenkins",
+  "map_variant": "canonical: residual canvas-core included as a module (data/raw/canvas-lms/cci-map.json, generated from the frozen map)",
+  "sensitivity_named_gems_only": {
+   "n50": 0.52,
+   "n200": 0.53,
+   "months12": 0.5547,
+   "commits_counted_months12": 274,
+   "note": "conditions on the 5.7% of commits touching any gem: gem-touching commits usually touch several units or gems+host"
+  },
+  "pr_linkage_share_all": 0.0006
+ },
+ "merge_convention": "rebase",
+ "string_reference_channels": {
+  "constantize_const_get_host": 81,
+  "constantize_const_get_gems": 19,
+  "class_name_string_cross_module": 2,
+  "ar_macro_acts_as_list": 21,
+  "ar_macro_has_attachment": 4,
+  "ar_macro_simply_versioned": 12,
+  "ar_macro_broadcast_policy": 64,
+  "ar_macro_suspend_callbacks": 36,
+  "ar_macro_acts_as_url": 1,
+  "ar_macro_add_crumb": 154,
+  "ar_macro_set_policy": 74,
+  "workflow_dsl_blocks": 83,
+  "canvas_plugin_register": 4,
+  "defined_guard_cross_module_sites": 4,
+  "monkey_patch_core_reopens": 80
+ },
+ "graph_precision": "scan-verified",
+ "graph_note": "constant-resolution scan (scripts/canvas_graph.py), 3,304 indexed constants, 22,626 resolved references; ~12 edges spot-verified during development; three false-positive classes found and fixed (relative-constant misresolution, string leakage, residual camelization bug); 1 namespace collision resolved by majority-children rule (graph.json namespace_reassignments)",
+ "named_only_variants": {
+  "edges_actual": 24,
+  "median_fan_in": 0.0,
+  "median_fan_out": 0.0,
+  "fan_in_max": 2,
+  "fan_out_max": 3,
+  "instability_mean": 0.5064,
+  "dependency_attraction": 0.0345,
+  "cycles": 0,
+  "god_modules": []
+ },
+ "measurement_minutes": {
+  "map": 5,
+  "graph": 85,
+  "cci": 15,
+  "adoption": 25,
+  "isi": 30,
+  "total": 175
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.10",
+  "python3 3.9.4 (stdlib only)",
+  "BSD grep (darwin)"
+ ],
+ "verdict": "coupled-monolith",
+ "rationale": "The 58-unit vendored-gem mechanism is real, declared (98 edges), and structurally CI-enforced, but it covers 10.5% of backend files; the residual host holds the other 89.5%, is the graph's only god module (fan-in 13, fan-out 49 vs medians 1/0), and anchors the single 12-member cycle because enforcement is one-directional: gem->gem stays clean (5 undeclared edges) while 13 gem->host edges are structurally undeclarable and violation rate reaches 0.2209. Newman Q of 0.036 on the file graph and canonical CCI of 0.0-0.07 driven by host-only commits say the designed modules sit at the periphery of an unpartitioned core.",
+ "caveats": "Constant-resolution graph (scan-verified, not tool-resolved): metaprogramming (constantize/const_get, 100 sites), AR macro DSLs (449 sites across 9 macros), out-of-tree plugin injection (Gemfile.d/plugins.rb glob), require-path coupling, and inst-jobs string-named jobs are invisible to the scan and quantified only as channels. The lexical-nesting approximation treats compact (A::B) definitions as fully nested, which self-drops some genuine cross-references (host->live_events sites undercounted; edge presence unaffected). Metrics involving canvas-core describe the residual remainder, not a designed module; named-only variants are recorded. CCI windows count any co-change touching the residual as multi-module; the named-only sensitivity variant inverts the picture (0.53) by conditioning on gem-touching commits; gems/*/Gemfile.lock files are inside gem globs for CCI (bounded, judged negligible). ISI classified by LLM first pass, researcher verification pending (verified_share 0.0). module co-change and CI evidence reflect Instructure's internal Gerrit+Jenkins queue, only partially visible in-tree."
+}

@@ -1,0 +1,30 @@
+{
+  "repo": "opf/openproject",
+  "url": "https://github.com/opf/openproject.git",
+  "sha": "deefa5d02dcc079dd9f184e1560be3d8cee92788",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "Gemfile.modules (30 path-gem entries, group :opf_plugins) + modules/*/*.gemspec; 6 sibling add_dependency edges (grep add_dependency modules/*/*.gemspec)",
+    "boundary_enforcement": "no packwerk.yml/package.yml/package_todo.yml anywhere; no packwerk/packs-rails in Gemfile or Gemfile.lock; no boundary cop in .rubocop.yml; all 30 engines load into one bundle with globally visible constants (Bundler path gems provide no reference isolation)",
+    "boundary_ci_blocking": "null because boundary_enforcement = none; no boundary job in .github/workflows/",
+    "codeowners_per_module": "no CODEOWNERS file in repo (find . -name CODEOWNERS -> none)",
+    "lint_budgets_per_module": "single root .rubocop.yml; zero modules/*/.rubocop.yml; no per-module todo/budget files",
+    "schema_separation": "25 of 30 modules own db/migrate/ (ls -d modules/*/db/migrate); single shared PostgreSQL database, migration ownership per engine",
+    "versioned_contracts": "no inter-module event/schema version fields or registries; OpenProject::Notifications payloads unversioned; API v3 versioning is client-facing only (does not count per DICTIONARY.md)",
+    "compensation_logic": "grep -riE 'outbox|saga_|compensat' app lib modules -> no non-spec hits",
+    "ci_scope": "area-scoped workflows (.github/workflows/test-core.yml, rubocop-core.yml, eslint-core.yml, hocuspocus-test.yml) with paths-ignore for docs/help/packaging only; backend test suite runs whole-repo incl. all modules on any code change; no module-graph-driven job",
+    "observability": "Gemfile: opentelemetry-sdk ~> 1.10 + opentelemetry-exporter-otlp + opentelemetry-instrumentation-all; wired in config/initializers/opentelemetry.rb; appsignal ~> 4.8 also present (APM)",
+    "observability_module_attributed": "config/initializers/opentelemetry.rb configures one global SDK resource for the whole app; no per-module/engine span attribution"
+  }
+}

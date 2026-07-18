@@ -1,0 +1,190 @@
+{
+  "repo": "gitlabhq/gitlabhq",
+  "url": "https://github.com/gitlabhq/gitlabhq",
+  "sha": "a0e6525514ac63625589a3f8aa84d2c35a4b25d6",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "loc_total": 9902805,
+  "loc_application": 1231109,
+  "loc_by_language": {
+    "Ruby": 650464,
+    "Vuejs Component": 349712,
+    "JavaScript": 152415,
+    "SCSS": 28548,
+    "Haml": 27989,
+    "GraphQL": 20692,
+    "ERB": 1022,
+    "CSS": 267
+  },
+  "mechanism_claimed": "bounded-context registry (config/bounded_contexts.yml) + custom RuboCop cop Gitlab/BoundedContexts",
+  "ground_truth_found": true,
+  "ground_truth_artifact": "config/bounded_contexts.yml (69 domain + 2 platform contexts; identity only, no dependency edges)",
+  "modules_declared": 71,
+  "modules_detected": 53,
+  "module_map_coverage": 0.55,
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
+  "edges_actual": 338,
+  "edges_actual_named_only": 236,
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
+  "cycles": 1,
+  "largest_cycle_size": 53,
+  "cycles_named_only": 1,
+  "largest_cycle_size_named_only": 45,
+  "median_fan_in": 3.5,
+  "median_fan_out": 4.0,
+  "fan_in_max": 53,
+  "fan_out_max": 50,
+  "instability_mean": 0.5343,
+  "newman_q": 0.3551,
+  "newman_detail": {
+    "nodes": 11370,
+    "undirected_deduped_edges": 43212,
+    "intra_module_share": 0.6809,
+    "partition": "54 communities (53 named + residual)"
+  },
+  "dependency_attraction": 0.9815,
+  "dependency_attraction_named_only": 0.9811,
+  "complexity_concentration": 27.7998,
+  "complexity_concentration_with_residual": 24.2739,
+  "complexity_concentration_proxy": "path-derived defined-constant surface (no public/ convention); canonical over 53 named contexts: largest (Gitlab platform context) 3283 vs avg 118.1",
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
+  "contract_stability": 0.9951,
+  "contract_stability_detail": {
+    "prev_tag": "v19.1.0",
+    "curr_tag": "v19.2.0",
+    "named_prev": 6151,
+    "named_retained": 6121,
+    "all_incl_residual": 0.9938,
+    "proxy": "path-derived constant surface"
+  },
+  "isi": {
+    "value": 0.5,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 10,
+      "model": 7,
+      "functional": 3,
+      "intrusive": 0
+    },
+    "seed": 20260718
+  },
+  "god_modules": [
+    "AppResidual",
+    "Ci",
+    "Gitlab",
+    "Projects",
+    "Users"
+  ],
+  "god_modules_named_only": [
+    "Ci",
+    "Gitlab",
+    "MergeRequests",
+    "Namespaces",
+    "Organizations",
+    "Projects",
+    "Users",
+    "WorkItems"
+  ],
+  "cci": {
+    "n50": 0.24,
+    "n200": 0.24,
+    "months12": {
+      "nc": "timeboxed-out"
+    },
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 0,
+      "per_pr_units": 0
+    },
+    "n50_mean_span": 1.32,
+    "n200_mean_span": 1.29,
+    "n50_span_histogram": {
+      "1": 38,
+      "2": 8,
+      "3": 4
+    },
+    "n200_span_histogram": {
+      "1": 152,
+      "2": 40,
+      "3": 6,
+      "4": 2
+    },
+    "n50_named_modules_only": 0.12,
+    "n200_named_modules_only": 0.1261,
+    "window_span_dates": [
+      "2026-07-17",
+      "2026-07-09"
+    ],
+    "history_source": "canonical gitlab-org/gitlab master (tree:0 screening clone metadata + REST API per-commit diffs); mirror history is sync-bot batches, unusable",
+    "bot_commits_excluded_in_window": 91,
+    "months12_note": "gitlab.com git backend rejected every partial-clone fetch shape for >90 min (load-shedding); the 12-month window (~35k qualifying commits) is not extractable via the API fallback within the time box"
+  },
+  "merge_convention": "merge-commit",
+  "adoption_json_path": "data/raw/gitlabhq/adoption.json",
+  "module_map_path": "data/module-maps/gitlabhq.md",
+  "commands_path": "data/raw/gitlabhq/commands.sh",
+  "guarded_violations": {
+    "nc": "no-declared-graph"
+  },
+  "string_reference_channels": {
+    "string_class_name": 1077,
+    "string_class_name_namespace_qualified": 713,
+    "constantize_sites": 124,
+    "const_get_sites": 36,
+    "event_store_subscriptions": 28,
+    "event_store_publish_sites": 58,
+    "defined_guard_sites": 164
+  },
+  "graph_precision": "scan-verified",
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 45,
+    "cci": 85,
+    "adoption": 25,
+    "isi": 30,
+    "total": 190
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "git 2.50.1",
+    "cloc 2.10",
+    "python3 3.9.4 (stdlib; python3.13-pin deviation logged in scripts/ENVIRONMENT.md)",
+    "scripts/gitlabhq_graph.py",
+    "scripts/gitlabhq_cci_api.py (imports the scripts/gitlabhq_cci.py classifier)",
+    "GitLab REST API v4 commits/:sha/diff"
+  ],
+  "detail_files": {
+    "graph": "data/raw/gitlabhq/graph.json",
+    "cci": "data/raw/gitlabhq/cci-api.json",
+    "cloc": [
+      "data/raw/gitlabhq/cloc-full.json",
+      "data/raw/gitlabhq/cloc-app.json"
+    ],
+    "contract_stability": "data/raw/gitlabhq/contract-stability.json",
+    "isi": [
+      "data/raw/gitlabhq/isi-sample.md",
+      "data/raw/gitlabhq/isi-sample-draw.json"
+    ]
+  },
+  "verdict": "partially-modular",
+  "rationale": "A 1.23M-LOC Rails monolith with a real, CI-blocking boundary mechanism that polices module IDENTITY only: 53 of 71 registered bounded contexts exist in the CE tree, the RuboCop cop gates merges, but no dependency graph is declared. The measured structure splits in two: change coupling is moderate (CCI n50/n200 = 0.24 vs default 0.2; 0.12 among named contexts) and release-to-release surface stability is high (0.995), yet the dependency topology is unconstrained: 53 of 54 partition members form one strongly connected component, dependency attraction is 0.98 (every module imports the sanctioned Gitlab platform catch-all, 52% of named-context files), complexity concentration is 27.8 vs the 3.0 default, ISI is 0.50 vs 0.8, and 45% of in-scope Ruby files sit in the registry-exempted app-layer residual (coverage 0.550). Identity enforcement without edge enforcement yields real but partial modularity.",
+  "caveats": "(1) The pinned mirror is CE-only (no ee/ at this SHA); the registry's 18 EE-only contexts are empty here, so modules_detected=53 vs 71 declared; history metrics come from canonical gitlab-org/gitlab master (the mirror's history is bot-batched sync commits). (2) The registry declares identity, not edges: violations/violation_rate/edges_declared/declared_unused_edges/guarded_violations are n/c no-declared-graph; the cop's own violation notion (unregistered namespace, 3,964 grandfathered files in .rubocop_todo) is a different quantity, recorded as Study A lint-budget evidence. (3) Graph is a comment- and string-stripped constant-resolution scan with repo-true Zeitwerk inflections, lexical lookup approximated by own-namespace longest-prefix; 12/12 seeded spot-checks correct (scan-verified), but metaprogramming (124 constantize, 36 const_get sites), string class_name associations (1,077), event-store pub/sub (58 publish, 28 subscription sites) and Sidekiq/DB channels are invisible to the edge graph and counted separately in string_reference_channels. (4) The Gitlab platform context (3,283 files, 52% of named-context files) is a registry-sanctioned catch-all: per-module metrics on it (fan-in 53, god module, complexity concentration numerator) describe a platform layer, not a cohesive domain module; AppResidual (5,111 files) is the cop-exempted app layer, not a designed module; named-only variants of every graph metric are recorded in metrics.json/graph.json. (5) No public-surface convention exists (itself a Study A datum): complexity_concentration and contract_stability use the path-derived defined-constant proxy (adapter delta); api_boundary_ratio is n/c no-public-surface-convention. (6) CCI n50/n200 computed from canonical history via REST-API diffs after gitlab.com's git backend load-shedding blocked every partial-clone shape for >90 min; months12 n/c timeboxed-out; per-PR n/c no-pr-linkage (merge-commit convention, no commit-level PR refs); CE-scope decision drops ee/** paths from CCI spans. (7) ISI is the evaluator-LLM first pass (researcher verification pending, verified_share 0.0); the weight-proportional draw concentrates on platform-utility edges, so 0.50 mixes contract-grade platform coupling with model/functional-grade domain coupling. (8) module_map_coverage 0.550 is over Ruby files; the Vue/JS frontend (0.53M LOC) is inside loc_application but outside the Ruby module graph per the frozen map."
+}

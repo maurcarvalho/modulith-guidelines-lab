@@ -136,3 +136,113 @@ blind rule).
   residual describe the remainder, not a designed module.
 - Canvas plugins can also be injected from out-of-tree repos at deploy time
   (Gemfile.d/plugins mechanism); only in-tree units are mapped.
+
+## Phase 3 addendum (full evaluation, 2026-07-18)
+
+Evaluator: ruby-modularity-evaluator (Phase 3). All decisions below are
+measurement decisions on top of the frozen map; the map itself is unchanged.
+
+### Canonical graph decision
+
+The measured module graph has 59 nodes: the 58 named units plus the residual
+`canvas-core` as a node. Metrics involving the residual describe the remainder,
+not a designed module. Named-only variants of every graph metric are recorded in
+metrics.json under `named_only_variants`.
+
+### Actual-graph method (scan-verified)
+
+scripts/canvas_graph.py: Zeitwerk path camelization + column-0 definition scan
+build the defined-constant index (3,304 constants); comment/string-aware
+reference scan with Ruby lexical-nesting resolution (details in the script
+docstring). Spot-verified edges during development: canvas-core->workflow
+(include Workflow x79), attachment_fu->canvas-core (Attachment model),
+account_reports->canvas-core (Account/Canvas::Plugin), broadcast_policy/
+dynamic_settings/canvas_security/live_events->canvas-core (Setting),
+canvas-core->dr_diff (script/linter.rb DrDiff). Three false-positive classes
+found and fixed during verification: relative-constant misresolution (fixed via
+lexical chains + per-file local-def guard), string-literal leakage through
+`#{}`-truncated comment stripping (fixed via escape-aware string stripping
+before comment stripping), and residual camelization dropping the app/ lib/
+prefix (fixed; had misattributed Canvas::Migration::* references).
+
+### Namespace ownership corrections (logged by the script)
+
+- Collision: `Canvas::Migration` defined at column 0 by
+  gems/plugins/qti_exporter/lib/canvas/migration/worker/qti_worker.rb (namespace
+  reopen) vs the host's canonical lib/canvas/migration/** tree. Majority-of-
+  camelized-children reassignment (18 host children vs 1) returns ownership to
+  canvas-core; recorded in graph.json `namespace_reassignments`.
+- Plugin engines inject files directly into host namespaces
+  (qti_exporter/lib/canvas/{migration,plugins}/**): counted as gem->host
+  coupling evidence and left owned by the defining plugin at leaf level.
+
+### One-directional enforcement split (the repo's own mechanism)
+
+- host->gem: 49 edges, 48 declared (Gemfile.d), 1 undeclared (dr_diff, 1 site,
+  script/linter.rb; dr_diff is declared only in gems' own Gemfiles, not the
+  host's).
+- gem->host: 13 edges, all undeclared and structurally UNDECLARABLE (a gemspec
+  cannot declare the host app). This is the enforcement gap of the vendored-gem
+  mechanism: per-gem bundle isolation checks gem->gem only, and plugin engines +
+  6 utility gems reach host constants (Setting, Account, Canvas::*,
+  Canvas::Plugin) anyway. 218 of 231 gem->host sites come from the 6 plugin
+  engines + attachment_fu.
+- gem->gem: 24 edges, 19 declared, 5 undeclared (html_text_helper->
+  canvas_sanitize 3 sites, qti_exporter->canvas_sanitize 2,
+  attachment_fu->canvas_text_helper 1, rubocop-canvas->bookmarked_collection 1,
+  respondus_soap_endpoint->qti_exporter 1).
+- Violations total 19 of 86 edges (rate 0.2209).
+
+### Guarded-edge annotations (protocol step 8)
+
+- bookmarked_collection->canvas-core: 2/2 sites guarded with
+  `defined?(Canvas::ICU)` -> fully guarded violation edge (guarded_violations=1).
+- broadcast_policy->canvas-core: 1/2 sites guarded (`if defined?(Setting)`).
+- attachment_fu->canvas-core: 1/9 sites guarded (`elsif defined?(Canvas)`).
+
+### Declared-unused edges (31)
+
+8 host->gem: activesupport-suspend_callbacks, acts_as_list, attachment_fu,
+canvas_ext, canvas_stringex, moodle_importer, respondus_soap_endpoint,
+rubocop-canvas. ALL 8 have non-constant channel evidence (AR macro sites,
+monkey patches, Canvas::Plugin registry, .rubocop.yml require: see
+string_reference_channels); the constant graph alone under-reads macro-DSL gems.
+23 gem->gem: Gemfile path: entries never referenced in code (bundler load-order
+support, e.g. canvas_panda_pub->canvas_http, request_context->dynamic_settings).
+Channel counts were NOT merged into graph edges (protocol rule); the annotation
+lives here and in metrics.json.
+
+### Adapter deltas from the paper's metric definitions
+
+- complexity_concentration: no packwerk public/ convention exists; proxy =
+  path-derived defined-constant surface per module (playbook §4 public-surface
+  proxy split). Canonical value over the 58 named modules (6.815, largest
+  rubocop-canvas); with-residual variant 51.86 recorded.
+- api_boundary_ratio: requires a real public-surface convention -> n/c
+  no-public-surface-convention (itself a Study A datum: the mechanism has no
+  public-surface concept).
+- contract_stability: tags are date-based deploy tags (release/YYYY-MM-DD.N,
+  33,858 of 34,029) with no semver minor series -> n/c no-release-tags.
+- newman_q: computed on the file-level resolved-reference graph (3,987 files,
+  12,866 deduped undirected edges) under the 59-way partition.
+
+### CCI decision
+
+Canonical CCI includes the residual as a module (data/raw/canvas-lms/
+cci-map.json generated from the frozen map; command in commands.sh): host<->gem
+co-change is exactly the boundary signal here. Named-only variant recorded as
+sensitivity (it conditions on the ~5.7% of commits that touch gems at all and
+reads ~0.53: gem-touching commits usually touch several gems or gems+host).
+gems/*/Gemfile.lock files match the gem globs and are not excluded by
+git_cci.py (canonical exclude list covers only the root lockfiles); effect
+bounded by lockfile-only commits, judged negligible.
+
+### Known invisible channels (quantified in metrics.json)
+
+constantize/const_get (100 sites backend-wide), AR macro DSLs from gems into
+host models (acts_as_list 21, has_attachment 4, simply_versioned 12,
+broadcast-policy macros 64, suspend_callbacks 36, acts_as_url 1, add_crumb 154,
+set_policy 74, workflow blocks 83), Canvas::Plugin.register 4,
+class_name: strings crossing modules 2, defined? guards 4, column-0 core-class
+reopens 80. Out-of-tree plugin injection (Gemfile.d/plugins.rb glob) remains
+unmeasurable in-tree.

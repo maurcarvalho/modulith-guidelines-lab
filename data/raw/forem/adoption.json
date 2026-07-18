@@ -1,0 +1,31 @@
+{
+  "repo": "forem/forem",
+  "url": "https://github.com/forem/forem.git",
+  "sha": "37f7fa603dbf924ccdadc5862f4c46f4090ebf6e",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "statsd",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "no packwerk in Gemfile/Gemfile.lock; no package.yml/packwerk.yml; no in-tree engines or gemspecs; no bounded-context config (screening evidence re-verified at Phase 3)",
+    "boundary_enforcement": "no boundary checker anywhere in .github/workflows/*.yml (jobs: build, rspec via knapsack, codeql, cla, stale); no structural enforcement (single app/ tree, Zeitwerk autoload)",
+    "boundary_ci_blocking": "null because boundary_enforcement = none",
+    "codeowners_per_module": ".github/CODEOWNERS: global '* @forem/core-reviewers' plus infra-path ownership (Gemfile, Dockerfile, config/, db/, app/workers/, lib/); paths are layer/infra-oriented, not module-mapped (app/services/search/ is the single domain path, owned by the platform team)",
+    "lint_budgets_per_module": ".rubocop.yml + single repo-wide .rubocop_todo.yml (20 lines); no per-module budgets",
+    "schema_separation": "single db/schema.rb, single migration stream in db/migrate; no connects_to/multi-database config, no apartment gem",
+    "versioned_contracts": "no event/schema version fields or registries in app/ or lib/ (rg 'schema_version|event_version|avro|protobuf' empty); no inter-module event contracts",
+    "compensation_logic": "rg -i 'saga|outbox|compensat' over app/ lib/ matches only a 2021 one-off data-update script (lib/data_update_scripts/20211109161231_migrate_themes_again.rb, excluded scope); no saga/outbox pattern",
+    "ci_scope": ".github/workflows/ci.yml: on pull_request + merge_group, whole-suite rspec split by Knapsack Pro; no path filters, no affected-only selection; pr.yml is a fork-notify job only",
+    "observability": "Gemfile: dogstatsd-ruby ~> 5.6 (ForemStatsClient = Datadog::Statsd in config/initializers/datadog.rb), ddtrace ~> 1.16.2 (tracing), honeycomb-beeline ~> 2.11.0; 49 ForemStatsClient call sites across 32 app/lib files",
+    "observability_module_attributed": "config/initializers/datadog.rb tags by framework component (rails, sidekiq, active_record, http clients), not by domain module; ForemStatsClient metric names are feature-scoped strings without a module tag convention"
+  }
+}

@@ -71,3 +71,81 @@ git log --since="2024-07-17" --oneline | wc -l           # 27107 (with merges)
 git log --merges --since="2024-07-17" --oneline | wc -l  # 6444 (~24% merge density)
 git log --no-merges --since="2024-07-17" --format='%s' | grep -cE '\(#[0-9]+\)$'  # 1263 (~6%)
 # -> merge-commit
+
+# ============================================================================
+# Phase: FULL EVALUATION (Phase 3), 2026-07-18. Execute from the lab root.
+# Tool versions: git 2.50.1 (Apple Git-155), python3.13 3.13.0 (Homebrew).
+# LOC values reused from the canonical screening cloc invocations above (same
+# pinned SHA; loc_total = 1834873, loc_application = 396804).
+# Module map consumed frozen from data/module-maps/openproject.{md,json}.
+
+# --- SHA verification ---
+git -C workdir/openproject rev-parse HEAD   # deefa5d02dcc079dd9f184e1560be3d8cee92788
+
+# --- Actual graph (constant-resolution scan; see script docstring for method) ---
+python3.13 scripts/openproject_graph.py workdir/openproject \
+  data/module-maps/openproject.json data/raw/openproject/graph.json
+# -> modules=31 consts=5913 edges=80 file_edges=19460 sites=4874
+#    resolved=31094 unresolved=32536 collisions=1 (Entry: costs/reporting)
+# Weak-edge audit: every site of every edge with <= 3 sites read in source
+# (sed -n context per site); 2 false-positive edges removed (prose strings),
+# exclusions hardcoded + documented in FALSE_POSITIVE_SITES in the script.
+
+# --- Declared graph (gemspec sibling dependencies) ---
+grep -rn "add_dependency" workdir/openproject/modules/*/*.gemspec
+# 6 inter-module edges: github_integration->webhooks, gitlab_integration->webhooks,
+# openid_connect->auth_plugins, my_page->grids, reporting->costs, overviews->grids
+
+# --- Graph-health metrics + violations (declared graph embedded in script) ---
+python3.13 scripts/openproject_metrics.py data/raw/openproject/graph.json \
+  > data/raw/openproject/graph-metrics.json
+
+# --- Contract stability (two latest repo-global minor tags; ls-tree, no blobs) ---
+git -C workdir/openproject tag | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -8
+python3.13 scripts/openproject_contract_stability.py workdir/openproject \
+  data/module-maps/openproject.json v17.5.0 v17.6.0 \
+  > data/raw/openproject/contract-stability.json     # 0.9934
+
+# --- CCI (Amendment 2 bot exclusion + per-repo service account) ---
+python3.13 scripts/git_cci.py --repo workdir/openproject \
+  --map data/module-maps/openproject.json --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|operations\+ci@openproject' \
+  > data/raw/openproject/cci.json
+# n50=0.10 n200=0.12 months12=0.0999; per-PR n/c (linkage 3-8% < 50%)
+
+# --- Guarded-violation check (defined?-style idioms at inversion sites) ---
+grep -rn "defined?(" workdir/openproject/app/models/journal.rb \
+  workdir/openproject/app/workers/principals/delete_job.rb \
+  workdir/openproject/lib/redmine/menu_manager/wiki_menu_helper.rb  # none on module consts -> 0
+
+# --- String-reference channels (counted, never merged into edges) ---
+grep -rn "OpenProject::Notifications.subscribe\|Notifications.subscribe(" \
+  workdir/openproject/{app,lib,modules} --include='*.rb' | grep -v spec | wc -l   # 25
+grep -rn "OpenProject::Notifications.send" \
+  workdir/openproject/{app,lib,modules} --include='*.rb' | grep -v spec | wc -l   # 32
+grep -rn "call_hook(" workdir/openproject/{app,lib,modules} \
+  --include='*.rb' --include='*.erb' | grep -v spec | wc -l                        # 58
+grep -rln "OpenProject::Hook::" workdir/openproject/{app,lib,modules} \
+  --include='*.rb' | grep -v spec | wc -l                                          # 10
+grep -rn "\.constantize\|\.safe_constantize\|const_get" \
+  workdir/openproject/{app,lib,modules} --include='*.rb' | grep -v spec | wc -l   # 123
+grep -rln "ActsAsOpEngine" workdir/openproject/modules/*/lib | wc -l              # 30
+find workdir/openproject/modules -path "*/patches/*.rb" -not -path "*spec*" | wc -l  # 64
+# cross-module class_name sites: graph.json sites whose source line contains
+# 'class_name' (python one-liner over sites + file cache)                          # 37
+
+# --- Study A adoption evidence ---
+find workdir/openproject -maxdepth 3 -name "packwerk*" -o -name "package_todo*"   # none
+ls workdir/openproject/.github/workflows/                                          # area-scoped, no boundary job
+find workdir/openproject -name CODEOWNERS -maxdepth 3                              # none
+ls workdir/openproject/modules/*/.rubocop.yml                                      # none
+ls -d workdir/openproject/modules/*/db/migrate | wc -l                             # 25
+grep -iE "outbox|saga_|compensat" -rl workdir/openproject/{app,lib,modules} --include='*.rb' | grep -v spec  # none
+grep -E "appsignal|opentelemetry" workdir/openproject/Gemfile                      # otel sdk+otlp, appsignal
+grep -n "resource" workdir/openproject/config/initializers/opentelemetry.rb        # global resource, no module attribution
+
+# --- ISI two-stage sample (seed 20260717, python3.13 random.Random) ---
+# Stage 1: pairs proportional to site weight; stage 2: uniform site in pair.
+# 23 deterministic draws; draws 12, 14, 15 audited invalid (scan artifacts,
+# documented in data/raw/openproject/isi-sample.md); first 20 valid kept.
+# Reproduce: rerun the sampler block in isi-sample.md header with seed 20260717.

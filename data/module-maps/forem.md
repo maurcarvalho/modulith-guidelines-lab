@@ -101,3 +101,34 @@ activity counts and from any future CCI window.
 
 squash: 0 merge commits in the last 24 months; 95 of the last 100 non-merge
 subjects carry a `(#NNNN)` squash suffix.
+
+## Phase 3 addendum (full evaluation, 2026-07-18; map itself unchanged/frozen)
+
+- Graph extraction: `scripts/forem_graph.py` (constant-resolution scan over app/ +
+  lib/ .rb and .erb in graph scope; Zeitwerk camelization index; Ruby-style lexical
+  resolution with named-module namespace fallback for QUALIFIED constants only).
+  graph_precision: scan-verified (all 29 edges with <= 2 sites verified by reading
+  the sites; 12 additional random sites verified; one prose-string false-positive
+  site found, on the already-real admin->core edge; two earlier false-positive EDGES
+  from bare module-name words in prose strings were eliminated by restricting the
+  namespace fallback to qualified constants).
+- String-embedded constant merge rule (logged per protocol): constant literals inside
+  strings (class_name: "Article", polymorphic record_type values, prose) match the
+  scan regex and are merged into reference sites; the same channels are ALSO counted
+  separately in metrics.json string_reference_channels and never add edges that
+  qualified-code references do not already establish (thin-edge verification above).
+- Namespace-root files (app/services/notifications.rb, search root, etc.) fall in the
+  residual per the frozen globs; references resolving to those root constants count
+  as ->core sites ('Notifications' 54, 'Search' 43 sites). Logged, not revised.
+- CCI variant map: `data/raw/forem/cci-map.json` adds `spec/*/<module>/**` mirrors to
+  each named module (protocol step 7: module-owned tests count for co-change).
+  Mechanical derivation, not a map revision. Residual files stay unmapped for CCI, so
+  commits touching only flat models are skipped from the denominator (caveat in
+  metrics.json).
+- Guarded/optional edges: no `defined?()`-guarded cross-module integration idioms
+  observed in the verified samples; violations are n/c (no declared graph), so
+  guarded_violations is n/c as well.
+- Adapter delta (playbook §4 proxy split): complexity_concentration computed from the
+  path-derived defined-constant surface (no public-surface convention exists);
+  api_boundary_ratio and contract_stability n/c (no-public-surface-convention /
+  no-release-tags).

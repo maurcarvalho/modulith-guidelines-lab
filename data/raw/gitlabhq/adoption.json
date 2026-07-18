@@ -1,0 +1,30 @@
+{
+  "repo": "gitlabhq/gitlabhq",
+  "url": "https://github.com/gitlabhq/gitlabhq",
+  "sha": "a0e6525514ac63625589a3f8aa84d2c35a4b25d6",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "prometheus",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "config/bounded_contexts.yml (69 domain + 2 platform Ruby-namespace contexts; identity registry, no dependency edges) + rubocop/cop/gitlab/bounded_contexts.rb (custom cop flags unregistered top-level namespaces); packwerk proposed upstream (issue #427133) but not adopted, no package.yml set",
+    "boundary_enforcement": ".rubocop.yml:764 'Gitlab/BoundedContexts: Enabled: true' (Include app/**/*, lib/**/*; app-layer paths excluded: controllers, helpers, presenters, serializers, lib/api, GraphQL namespaces)",
+    "boundary_ci_blocking": ".gitlab/ci/static-analysis.gitlab-ci.yml:14 'static-analysis' job runs 'fail_on_warnings bundle exec rubocop --parallel' (line ~193) with no allow_failure; advisory allow_failure jobs in that file are eslint-todo jobs, not rubocop",
+    "codeowners_per_module": ".gitlab/CODEOWNERS: 2,444 lines, 40+ named sections ([Verify], [Organizations], [Merge Requests backend], [Authentication], [Container registry], ...) mapping domain paths to owning teams; organized by product team/stage, correlated with but not 1:1 the bounded-context registry",
+    "lint_budgets_per_module": ".rubocop_todo/ tracks grandfathered violations PER COP, not per module; the boundary cop's budget .rubocop_todo/gitlab/bounded_contexts.yml is a single repo-wide inventory of 3,964 files",
+    "schema_separation": "db/docs/*.yml (1,084 table docs) each declare gitlab_schema ownership (gitlab_main, gitlab_ci, gitlab_main_user, ...); the ci/main database decomposition makes table-to-schema ownership an enforced registry",
+    "versioned_contracts": "Gitlab::EventStore events (app/events/<domain>/, 17 domain dirs) validate payloads against per-event JSON schemas (lib/gitlab/event_store/event.rb json_schema), but events carry no schema-version fields and there is no version registry; the 'version' key in packages/package_created_event.rb is package data, not schema versioning",
+    "compensation_logic": "app/models/authn/iam_outbox.rb (outbox table model); config/gitlab_loose_foreign_keys.yml (1,285 lines) + lib/gitlab/database/loose_foreign_keys.rb: asynchronous cross-schema referential cleanup (compensating deletes)",
+    "ci_scope": ".gitlab/ci/rules.gitlab-ci.yml: 362 'changes:' pattern blocks (ci-patterns, backend-patterns, ...) gate jobs by path; rubocop additionally runs predictively on changed files (static-analysis.gitlab-ci.yml GLCI_PREDICTIVE_CHANGED_FILES_PATH); path-filtered, not module-graph-driven",
+    "observability": "Gemfile:455 prometheus-client-mmap (primary, lib/gitlab/metrics/*); Gemfile:473-479 opentelemetry-sdk/exporter/instrumentation group also present (opt-in)",
+    "observability_module_attributed": "1,305 'feature_category' declarations across app/ and lib/ classes (controllers, workers, API endpoints) propagate into metrics/log labels; the taxonomy is the product feature-category map (config/feature_categories.yml), correlated with but not identical to the bounded-context registry"
+  }
+}

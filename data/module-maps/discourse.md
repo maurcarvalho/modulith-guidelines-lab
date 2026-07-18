@@ -100,3 +100,57 @@ statements; the actual graph will be a Zeitwerk-resolved constant scan
 (scripts/solidus_graph.py pattern); metaprogramming, `DiscoursePluginRegistry`
 hooks, `SiteSetting`-based wiring, and Ember resolver string lookups are invisible
 channels to be counted in `string_reference_channels`, never merged into edges.
+
+## Measurement-phase addendum (Phase 3, 2026-07-18; frozen decisions above unchanged)
+
+### Guarded-edge annotations (fills the placeholder section above)
+
+27 module pairs carry `defined?()`-guarded cross-module references (57 sites,
+`data/raw/discourse/channels.json` detail): automation->discourse-solved,
+chat->discourse-workflows, core->{chat, discourse-assign, discourse-calendar,
+discourse-gamification, discourse-post-voting, discourse-reactions,
+discourse-solved, discourse-topic-voting, discourse-user-notes, poll},
+discourse-ai->{core, discourse-assign, discourse-data-explorer,
+discourse-solved, discourse-workflows}, discourse-assign->{discourse-solved,
+discourse-workflows}, discourse-calendar->chat,
+discourse-data-explorer->discourse-ai, discourse-gamification->
+{discourse-reactions, discourse-solved}, discourse-rewind->discourse-reactions,
+discourse-workflows->{chat, core, discourse-ai}. With no declared graph these
+annotate optional-integration ACTUAL edges (engine-style soft coupling), not
+violations. SiteSetting-gated cross-module wiring: 188 sites (a setting
+declared in one module's settings yml read from another module's Ruby).
+
+### Adapter deltas (measurement)
+
+1. **Constant ownership resolution** (scripts/discourse_graph.py): Discourse
+   plugins routinely REOPEN core, gem, and other plugins' namespaces
+   (`module Jobs`, `module DiscourseAutomation` in discourse-solved,
+   OmniAuth strategies in four auth plugins). Ownership of a disputed constant
+   goes to the module with the largest nested-definition mass under it, then
+   path-home (Zeitwerk underscore match), then core, then name; top-level roots
+   with no path-home and < 5 nested definitions are judged external (gem/stdlib
+   reopens and one-off migration classes: 2,451 dropped, dominated by
+   db/migrate class names) and OmniAuth/OmniAuth::Strategies are explicitly
+   denylisted as gem namespaces. 11 disputed constants and all dropped roots
+   are logged in data/raw/discourse/graph.json.
+2. **Ruby-only canonical edges**: edges_actual is the Ruby constant graph.
+   Ember JS imports inside the same deployable are counted separately
+   (plugin->core 3,685 sites, cross-plugin 46, core->plugin 0 excluding
+   plugin-api doc comments) in string_reference_channels and NOT merged into
+   edges; 4 plugins (JS-only) therefore show zero Ruby edges.
+3. **Public-surface proxy**: no public/ convention exists; complexity
+   concentration and contract stability use the path-derived defined-symbol
+   surface (contract stability over v2026.5.0 -> v2026.6.0, the two latest
+   repo-global minors; prereleases and patches skipped);
+   api_boundary_ratio is n/c no-public-surface-convention (itself a Study A
+   datum).
+4. **LOC correction**: cloc 2.10 does not recognize .gjs/.gts; the canonical
+   loc_application invocation adds `--force-lang=JavaScript,gjs
+   --force-lang=TypeScript,gts` (data/raw/discourse/cloc_app_v2.json,
+   875,132). The screening summary number (875,232) is reproduced within 100
+   lines; the screening evidence file cloc_app.json predates the mapping and
+   is superseded.
+5. **ISI frame**: two-stage seeded sample (seed 20260718) over
+   data/raw/discourse/sites.jsonl; 96.2% of site mass is plugin->core, so the
+   draw concentrates there by design. 1 of 20 drawn sites was a heredoc-prose
+   false positive (logged, excluded from the denominator).

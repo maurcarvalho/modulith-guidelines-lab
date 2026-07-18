@@ -1,0 +1,125 @@
+{
+  "repo": "forem/forem",
+  "url": "https://github.com/forem/forem.git",
+  "sha": "37f7fa603dbf924ccdadc5862f4c46f4090ebf6e",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "loc_total": 434863,
+  "loc_application": 157164,
+  "loc_by_language": {
+    "Ruby": 64254,
+    "ERB": 34514,
+    "JavaScript": 20856,
+    "SCSS": 20061,
+    "JSX": 16819,
+    "CSS": 649,
+    "HTML": 11
+  },
+  "mechanism_claimed": "no strong claim (vanilla Rails monolith; group C control)",
+  "ground_truth_found": false,
+  "modules_declared": {
+    "nc": "no-declared-graph"
+  },
+  "modules_detected": 26,
+  "module_map_coverage": 0.366,
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
+  "edges_actual": 84,
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
+  "cycles": 1,
+  "largest_cycle_size": 24,
+  "median_fan_in": 2,
+  "median_fan_out": 2,
+  "max_fan_in": 25,
+  "max_fan_out": 22,
+  "instability_mean": 0.5329,
+  "newman_q": 0.0593,
+  "dependency_attraction": 0.9259,
+  "complexity_concentration": 5.7169,
+  "complexity_concentration_note": "adapter delta (playbook \u00a74 proxy split): no public-surface convention exists, so the path-derived defined-constant surface proxies the public surface; computed over the 26 NAMED modules (largest = admin, 73 defined constants, vs named average 12.77). Including the residual core (823 constants) the ratio is 19.24; that variant describes the unnamespaced remainder, not a designed module.",
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
+  "contract_stability": {
+    "nc": "no-release-tags"
+  },
+  "contract_stability_note": "only 10 date-stamped 'stable.YYYYMMDD.N' tags, newest 2021-11-29; no semver minor tags at the pinned SHA",
+  "isi": {
+    "value": 0.0,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 0,
+      "model": 17,
+      "functional": 2,
+      "intrusive": 1
+    },
+    "note": "seed 42, two-stage pair-weighted design; sample saturates at model-level (shared flat AR models + Settings::*), a control finding per protocol step 9; researcher verification pending at FINDINGS stage"
+  },
+  "god_modules": [
+    "admin",
+    "core",
+    "settings"
+  ],
+  "god_modules_note": "core is the residual (fan_in 25, fan_out 22): it describes the unnamespaced remainder, not a designed module; admin (fan_out 14) and settings (fan_in 14) are named modules; rule threshold 3x median = 6",
+  "cci": {
+    "n50": 0.34,
+    "n200": 0.26,
+    "months12": 0.2383,
+    "per_pr": 0.34,
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 298,
+      "per_pr_units": 50
+    },
+    "note": "bot exclusion: standard pattern + depfu + Copilot + exe-dev-github-integration (3474 commits excluded); spec/*/<module>/** mirrors added for CCI per protocol step 7 (data/raw/forem/cci-map.json); per-PR variant identical to per-commit because landing style is pure squash (98% PR-suffixed, 1 PR per commit in windows)"
+  },
+  "merge_convention": "squash",
+  "adoption_json_path": "data/raw/forem/adoption.json",
+  "module_map_path": "data/module-maps/forem.md",
+  "commands_path": "data/raw/forem/commands.sh",
+  "guarded_violations": {
+    "nc": "no-declared-graph"
+  },
+  "string_reference_channels": {
+    "ar_class_name": 68,
+    "polymorphic_associations": 21,
+    "constantize_or_safe_constantize": 34,
+    "const_get": 2,
+    "liquid_register_tag": 74,
+    "sidekiq_string_class_dispatch": 0
+  },
+  "graph_precision": "scan-verified",
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 40,
+    "cci": 15,
+    "adoption": 20,
+    "isi": 25,
+    "total": 110
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "git 2.50.1",
+    "cloc 2.10",
+    "python3 3.9.4 (stdlib only)",
+    "ripgrep 14.1.1",
+    "scripts/forem_graph.py",
+    "scripts/git_cci.py",
+    "scripts/forem_isi_sample.py"
+  ],
+  "verdict": "coupled-monolith",
+  "rationale": "Factual description of measured structure (group C): 84 directed edges among 26 named modules + residual core; 24 of 27 nodes form one strongly connected component; newman_q 0.059 on 3,850 file-level edges; dependency_attraction 0.93 with the residual core (which holds every flat ActiveRecord model) as the attractor (fan_in 25); named->core references account for 1,784 of 2,938 cross-module sites; CCI 0.34 (N=50) and 0.24 (12 months) above the paper's 0.2 default; ISI sample 0/20 contract-level, 17/20 model-level.",
+  "caveats": "Constant-resolution scan, not a tool-resolved graph: metaprogramming (constantize/const_get), Sidekiq string dispatch, Rails runtime wiring invisible (channels counted in string_reference_channels, never merged as edges); string-embedded constant literals (class_name:, polymorphic type names, prose strings) ARE matched, inflating SITE counts on already-real edges (edges are unweighted, spot-verified: all 29 thin edges plus 12 random sites checked, one prose-string site found on the heavy admin->core edge); namespace-root files (app/services/notifications.rb etc.) sit in the residual per the frozen globs, so references to those root constants count as named->core sites ('Notifications' 54, 'Search' 43); module_map_coverage 0.366 means metrics involving core describe the unnamespaced remainder, not a designed module; complexity_concentration uses the defined-constant proxy (adapter delta logged); violations/api_boundary_ratio/contract_stability n/c per recorded reasons; CCI counts commits touching only residual files as span-0 (skipped), so co-change through the shared flat models is NOT captured by CCI, understating coupling; frontend app/javascript (~66k LOC) in loc_application but scoped out of the module graph per the frozen map."
+}

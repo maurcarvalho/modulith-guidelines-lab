@@ -1,0 +1,122 @@
+[
+ {
+  "pair": "trends->core",
+  "file": "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+  "line": 40,
+  "text": "@providers = PreviewCardProvider.all.to_a_paginated_by_id(limit_param(LIMIT), params_slice(:max_id, :since_id, :min_id))"
+ },
+ {
+  "pair": "fasp->core",
+  "file": "app/models/fasp/provider.rb",
+  "line": 106,
+  "text": "@delivery_failure_tracker ||= DeliveryFailureTracker.new(base_url, resolution: :minutes)"
+ },
+ {
+  "pair": "admin->core",
+  "file": "app/helpers/admin/filter_helper.rb",
+  "line": 12,
+  "text": "InstanceFilter::KEYS,"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/serializers/activitypub/hashtag_serializer.rb",
+  "line": 19,
+  "text": "if object.instance_of?(FeaturedTag)"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/services/activitypub/fetch_remote_status_service.rb",
+  "line": 6,
+  "text": "include Redisable"
+ },
+ {
+  "pair": "trends->core",
+  "file": "app/models/trends/status_filter.rb",
+  "line": 32,
+  "text": "Status.select(Status.arel_table[Arel.star])"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/services/activitypub/process_status_update_service.rb",
+  "line": 400,
+  "text": "mime_type.present? && !MediaAttachment.supported_mime_types.include?(mime_type)"
+ },
+ {
+  "pair": "core->activitypub",
+  "file": "app/models/remote_follow.rb",
+  "line": 24,
+  "text": "addressable_template.expand(uri: ActivityPub::TagManager.instance.uri_for(account)).to_s"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/services/activitypub/fetch_featured_collections_collection_service.rb",
+  "line": 3,
+  "text": "class ActivityPub::FetchFeaturedCollectionsCollectionService < BaseService"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/workers/activitypub/delivery_worker.rb",
+  "line": 50,
+  "text": "Request.new(:post, @inbox_url, body: @json, http_client: http_client).tap do |request|"
+ },
+ {
+  "pair": "core->annual_report",
+  "file": "app/serializers/initial_state_serializer.rb",
+  "line": 104,
+  "text": "state: AnnualReport.new(object.current_account, current_campaign).state,"
+ },
+ {
+  "pair": "core->activitypub",
+  "file": "app/models/status.rb",
+  "line": 169,
+  "text": "ActivityPub::TagManager.instance.uri_for(self)"
+ },
+ {
+  "pair": "core->activitypub",
+  "file": "app/services/create_collection_service.rb",
+  "line": 27,
+  "text": "ActivityPub::FeatureRequestWorker.perform_async(collection_item.id)"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/lib/activitypub/activity/delete.rb",
+  "line": 47,
+  "text": "@status ||= Status.find_by(uri: @object[''], account: @account) if @object.is_a?(Hash) && @object[''].present?"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/lib/activitypub/activity/undo.rb",
+  "line": 75,
+  "text": "status   = Status.find_by(uri: object_uri, account: @account)"
+ },
+ {
+  "pair": "trends->core",
+  "file": "app/models/trends/preview_card_provider_batch.rb",
+  "line": 21,
+  "text": "PreviewCardProvider.where(id: preview_card_provider_ids)"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/serializers/activitypub/add_featured_collection_serializer.rb",
+  "line": 4,
+  "text": "include RoutingHelper"
+ },
+ {
+  "pair": "activitypub->core",
+  "file": "app/workers/activitypub/processing_worker.rb",
+  "line": 11,
+  "text": "actor = Account.find_by(id: actor_id)"
+ },
+ {
+  "pair": "admin->core",
+  "file": "app/workers/admin/distribute_announcement_notification_worker.rb",
+  "line": 16,
+  "text": "push_bulk_mailer(UserMailer, :announcement_published, batch_of_users.map { |user| [user, @announcement] })"
+ },
+ {
+  "pair": "admin->core",
+  "file": "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+  "line": 5,
+  "text": "include AccountableConcern"
+ }
+]
