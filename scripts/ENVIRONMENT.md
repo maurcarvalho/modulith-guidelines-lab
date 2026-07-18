@@ -17,7 +17,7 @@ record any newly installed per-ecosystem tool here on first use.
 | grimp / import-linter | grimp 3.15 / import-linter 2.13 | 2026-07-17 (pilot: wagtail) | Python import graphs |
 | networkx | 3.6.1 | 2026-07-17 (pilot) | graph metrics (SCC, modularity) |
 | tach | 0.35.0 (uv venv py3.13; satisfies posthog pin tach~=0.34) | 2026-07-18 (posthog) | Tach declared-boundary check (`tach check --dependencies --interfaces`) |
-| matplotlib | (pin at first figure) | | figures (loads scripts/ieee-access.mplstyle) |
+| matplotlib | 3.11.1 (pip, python3.13; numpy 2.5.1) | 2026-07-18 (aggregation phase) | figures (scripts/figures.py, scripts/sensitivity.py; both load scripts/ieee-access.mplstyle) |
 | dependency-cruiser | 18.1.0 (npm, workdir-local install with typescript 5.8.2) | 2026-07-18 (vendure) | TS/JS import graphs (modular-monolith-nodejs eval earlier used 16.10.4 via npx cache; version recorded in its metrics.json) |
 | Apache Maven | 3.9.16 (tarball from dlcdn.apache.org, temp-dir install) | 2026-07-17 (spring-modulith-with-ddd) | executing Spring Modulith verify()/Documenter tests |
 | OpenJDK | 25.0.1 (Homebrew) | 2026-07-17 (spring-modulith-with-ddd) | JVM for Maven test runs |
@@ -78,3 +78,12 @@ version-insensitive. git 2.50.1, cloc 2.10, ripgrep 14.1.1 per pins.
 **Deviation (keycloak, 2026-07-18):** python3 3.9.4 (pyenv) used instead of the python3.13 pin; scripts/keycloak_graph.py, scripts/git_cci.py, scripts/keycloak_cci_per_pr.py, scripts/keycloak_isi_sample.py are stdlib-only and version-insensitive. No JVM toolchain invoked: the declared graph is parsed from poms and the actual graph from source imports (no Maven build, per the JVM evaluator's no-build rule).
 **Deviation (elasticsearch full evaluation, 2026-07-18):** python3 3.9.4 (pyenv) used instead of the python3.13 pin; scripts/elasticsearch_declared.py, scripts/elasticsearch_graph.py, scripts/elasticsearch_api_boundary.py, scripts/elasticsearch_contract_stability.py, scripts/elasticsearch_cci_per_pr.py, scripts/git_cci.py are stdlib-only and version-insensitive. git 2.50.1, rg 14.1.1, cloc 2.10 per pins. No Gradle build executed (source-level import parsing per the JVM evaluator playbook; multi-hour build avoided).
 **Deviation (orchardcore, 2026-07-18):** scripts/git_cci.py, scripts/orchardcore_cci_per_pr.py, and scripts/orchardcore_contract_stability.py run under `python3` (stdlib-only, version-insensitive); scripts/orchardcore_graph.py under the python3.13 + networkx 3.6.1 pin. dotnet SDK not required (no NetArchTest/ArchUnitNET tests exist to execute; declared graph parsed from Manifest.cs attributes and csproj ProjectReferences directly).
+
+**Aggregation + analysis stage (2026-07-18):** scripts/aggregate.py and
+scripts/summary_stats.py are stdlib-only (`python3` shebang; version-insensitive,
+verified under 3.9.4 and 3.13.0). scripts/figures.py and scripts/sensitivity.py run
+under the python3.13 pin with matplotlib 3.11.1 + numpy 2.5.1 (`python3.13` shebang).
+Figure jitter seed fixed at 20260718 (docs/FIGURE-SPEC.md reproducibility rule).
+Run order after new raw data: aggregate.py -> validate.py -> summary_stats.py ->
+sensitivity.py -> figures.py (figures.py reads data/derived/summary_stats.json for
+the correlation matrix).
