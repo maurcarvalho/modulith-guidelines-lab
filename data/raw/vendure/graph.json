@@ -1,0 +1,223 @@
+{
+ "repo": "vendure-ecommerce/vendure",
+ "url": "https://github.com/vendure-ecommerce/vendure.git",
+ "sha": "461da1a56a5cf701649fd74d324cec530cad4efb",
+ "clone_date": "2026-07-17",
+ "modules": [
+  "admin-ui",
+  "admin-ui-plugin",
+  "asset-server-plugin",
+  "common",
+  "core",
+  "dashboard",
+  "email-plugin",
+  "graphiql-plugin",
+  "harden-plugin",
+  "job-queue-plugin",
+  "telemetry-plugin"
+ ],
+ "edges_actual": [
+  {
+   "from": "admin-ui",
+   "to": "common",
+   "sites": 123
+  },
+  {
+   "from": "admin-ui-plugin",
+   "to": "common",
+   "sites": 3
+  },
+  {
+   "from": "admin-ui-plugin",
+   "to": "core",
+   "sites": 6
+  },
+  {
+   "from": "asset-server-plugin",
+   "to": "common",
+   "sites": 1
+  },
+  {
+   "from": "asset-server-plugin",
+   "to": "core",
+   "sites": 10
+  },
+  {
+   "from": "core",
+   "to": "common",
+   "sites": 374
+  },
+  {
+   "from": "dashboard",
+   "to": "common",
+   "sites": 2
+  },
+  {
+   "from": "dashboard",
+   "to": "core",
+   "sites": 10
+  },
+  {
+   "from": "email-plugin",
+   "to": "common",
+   "sites": 5
+  },
+  {
+   "from": "email-plugin",
+   "to": "core",
+   "sites": 15
+  },
+  {
+   "from": "graphiql-plugin",
+   "to": "common",
+   "sites": 1
+  },
+  {
+   "from": "graphiql-plugin",
+   "to": "core",
+   "sites": 2
+  },
+  {
+   "from": "harden-plugin",
+   "to": "core",
+   "sites": 2
+  },
+  {
+   "from": "job-queue-plugin",
+   "to": "common",
+   "sites": 1
+  },
+  {
+   "from": "job-queue-plugin",
+   "to": "core",
+   "sites": 9
+  },
+  {
+   "from": "telemetry-plugin",
+   "to": "common",
+   "sites": 2
+  },
+  {
+   "from": "telemetry-plugin",
+   "to": "core",
+   "sites": 6
+  }
+ ],
+ "edges_actual_count": 17,
+ "edges_declared_count": 19,
+ "violations": [],
+ "violation_count": 0,
+ "declared_unused_edges": [
+  [
+   "admin-ui-plugin",
+   "admin-ui"
+  ],
+  [
+   "harden-plugin",
+   "common"
+  ]
+ ],
+ "cycles": 0,
+ "largest_cycle_size": 0,
+ "fan_in": {
+  "admin-ui": 0,
+  "admin-ui-plugin": 0,
+  "asset-server-plugin": 0,
+  "common": 9,
+  "core": 8,
+  "dashboard": 0,
+  "email-plugin": 0,
+  "graphiql-plugin": 0,
+  "harden-plugin": 0,
+  "job-queue-plugin": 0,
+  "telemetry-plugin": 0
+ },
+ "fan_out": {
+  "admin-ui": 1,
+  "admin-ui-plugin": 2,
+  "asset-server-plugin": 2,
+  "common": 0,
+  "core": 1,
+  "dashboard": 2,
+  "email-plugin": 2,
+  "graphiql-plugin": 2,
+  "harden-plugin": 1,
+  "job-queue-plugin": 2,
+  "telemetry-plugin": 2
+ },
+ "fan_in_max": 9,
+ "fan_in_median": 0,
+ "fan_out_max": 2,
+ "fan_out_median": 2,
+ "instability_mean": 0.8283,
+ "dependency_attraction": 0.8182,
+ "newman_q_file_level": 0.6378,
+ "file_nodes": 1984,
+ "file_edges": 9142,
+ "cross_module_sites": 572,
+ "surface_classes": {
+  "public-barrel": 59,
+  "public-exports-subpath": 512,
+  "leak-deep-unsanctioned": 1
+ },
+ "api_boundary_ratio": 0.9983,
+ "tooling_package_import_sites": 0,
+ "unresolved_other_vendure_specifiers": {
+  "@vendure-io/ui/components/ui/badge": 1,
+  "@vendure-io/ui/components/ui/button": 1,
+  "@vendure-io/ui/components/ui/dropdown-menu": 1,
+  "@vendure-io/ui/components/ui/checkbox": 1,
+  "@vendure-io/ui/components/ui/command": 1,
+  "@vendure-io/ui/components/ui/popover": 1,
+  "@vendure-io/ui/components/ui/switch": 1,
+  "@vendure-io/ui/components/ui/calendar": 1,
+  "@vendure-io/ui/components/ui/scroll-area": 1,
+  "@vendure-io/ui/components/ui/select": 1,
+  "@vendure-io/ui/components/ui/field": 1,
+  "@vendure-io/ui/components/ui/dialog": 1,
+  "@vendure-io/ui/components/ui/label": 1,
+  "@vendure-io/ui/components/ui/tabs": 1,
+  "@vendure-io/ui/components/ui/card": 1,
+  "@vendure-io/ui/components/ui/skeleton": 1,
+  "@vendure-io/ui/hooks/use-mobile": 1,
+  "@vendure-io/ui/components/ui/pagination": 1,
+  "@vendure-io/ui/components/ui/table": 1,
+  "@vendure-io/ui/components/ui/toggle-group": 1,
+  "@vendure-io/ui/components/ui/input-group": 1,
+  "@vendure-io/ui/components/ui/textarea": 1,
+  "@vendure-io/ui/components/ui/alert-dialog": 1,
+  "@vendure-io/ui/components/ui/separator": 1,
+  "@vendure-io/ui/components/ui/sonner": 1,
+  "@vendure-io/ui/components/ui/sidebar": 1,
+  "@vendure-io/ui/lib/base-ui": 1,
+  "@vendure-io/ui/components/ui/hover-card": 1,
+  "@vendure-io/ui/components/ui/tooltip": 1,
+  "@vendure-io/ui/components/ui/sheet": 1,
+  "@vendure-io/ui/components/ui/radio-group": 1,
+  "@vendure-io/ui/components/ui/alert": 1,
+  "@vendure-io/ui/components/ui/accordion": 1,
+  "@vendure-io/ui/components/ui/direction": 1,
+  "@vendure-io/ui/components/ui/spinner": 1,
+  "@vendure-io/ui/components/ui/aspect-ratio": 1,
+  "@vendure-io/ui/components/ui/avatar": 1,
+  "@vendure-io/ui/components/ui/breadcrumb": 1,
+  "@vendure-io/ui/components/ui/button-group": 1,
+  "@vendure-io/ui/components/ui/carousel": 1,
+  "@vendure-io/ui/components/ui/chart": 1,
+  "@vendure-io/ui/components/ui/combobox": 1,
+  "@vendure-io/ui/components/ui/context-menu": 1,
+  "@vendure-io/ui/components/ui/drawer": 1,
+  "@vendure-io/ui/components/ui/empty": 1,
+  "@vendure-io/ui/components/ui/input-otp": 1,
+  "@vendure-io/ui/components/ui/item": 1,
+  "@vendure-io/ui/components/ui/kbd": 1,
+  "@vendure-io/ui/components/ui/menubar": 1,
+  "@vendure-io/ui/components/ui/native-select": 1,
+  "@vendure-io/ui/components/ui/navigation-menu": 1,
+  "@vendure-io/ui/components/ui/progress": 1,
+  "@vendure-io/ui/components/ui/resizable": 1,
+  "@vendure-io/ui/components/ui/slider": 1,
+  "@vendure-io/ui/components/ui/toggle": 1,
+  "@vendure-io/design-tokens": 1
+ }
+}

@@ -80,3 +80,36 @@ dependency-cruiser / eslint-boundaries / nx config exists (lint is Biome,
 None at screening. Declared graph for Phase 3 = the `@documenso/*` dependency entries
 in each workspace package.json (13 internal edges among the 11 mapped modules at this
 SHA, counting apps' dep lists minus excluded config/asset packages).
+
+## Phase 3 addendum (2026-07-18, full evaluation)
+
+- **Declared-edge correction**: the screening note above says "13 internal edges";
+  live re-extraction at the same SHA (dependencies + devDependencies of the 11
+  mapped workspace package.jsons, filtered to mapped modules) yields **20 direct
+  edges**. The 20-edge set is the declared graph of record (list in
+  data/raw/documenso/graph.json `declared_edges`); the screening figure was a
+  miscount, not a tree difference.
+- **Resolution method**: dependency-cruiser 18.1.0 over a workspace symlink farm
+  (node_modules/@documenso/<pkg> -> packages|apps/<pkg>) replicating npm hoisting;
+  minimal alias tsconfigs for remix (`~/*`) and openpage-api (`@/*`). 282 imports
+  of `@documenso/prisma/generated/*` (Prisma codegen output, absent from git) were
+  folded into the graph by specifier prefix as pseudo prisma files; the only
+  remaining unresolved internal-looking specifier is the external pinned package
+  `@documenso/nodemailer-resend` (4 sites).
+- **Guarded-edge annotations**: none (no defined?-style guards in TS; the lazy
+  `await import('./x.handler')` sites are intra-module). guarded_violations = 0.
+  Noteworthy instead: the three upward package->app violation edges (api->remix,
+  lib->remix, trpc->remix) are **type-only** imports of the app's Hono server
+  types; they vanish at runtime but count as edges per protocol.
+- **Merging rules for channels**: none merged. Job-registry (string job ids),
+  webhook events, and tRPC runtime routing are counted in
+  `string_reference_channels` only.
+- **Adapter deltas (Phase 3)**: (1) complexity_concentration uses the de facto
+  external surface (distinct files imported cross-module) because packages declare
+  `main: ./index.ts` barrels but no `exports`-field enclosure and 92.6% of
+  cross-module sites are deep imports bypassing the barrels; (2) contract_stability
+  uses the defined-symbol surface proxy (exported named declarations per module,
+  git grep at tags v2.14.0/v2.15.0) for the same reason; (3) api_boundary_ratio
+  keeps the nominal barrel convention (bare `@documenso/<pkg>` specifier = public
+  surface hit), which is what makes the 0.074 ratio itself an enforcement-gap
+  datum.

@@ -1,0 +1,30 @@
+{
+  "repo": "outline/outline",
+  "url": "https://github.com/outline/outline.git",
+  "sha": "452961ee6b48e42a79c88307683276e74169dbfe",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "statsd",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "plugin.json manifest per plugin directory (20 of 23: id/name/priority/description), consumed by build.js and mounted at runtime by server/utils/PluginManager.ts glob 'plugins/*/server/index.[jt]s'; declares module identity only, no dependency edges",
+    "boundary_enforcement": "no dependency-cruiser/nx/turbo/pnpm-workspace/eslint-plugin-boundaries config anywhere; tsconfig.json paths (@server/*, @shared/*, plugins/*) make every file importable from everywhere; .oxlintrc.json no-restricted-imports only wraps 4 prosemirror-tables functions (library hygiene); core itself hard-imports 3 auth plugins in server/models/AuthenticationProvider.ts under a 'TODO: Avoid this hardcoding of plugins' comment",
+    "boundary_ci_blocking": "null: no boundary tool exists to gate; .github/workflows/ci.yml jobs are lint (oxlint), types (tsc), audit, test, test-server, bundle-size",
+    "codeowners_per_module": "no CODEOWNERS file at repo root or .github/",
+    "lint_budgets_per_module": "single repo-wide .oxlintrc.json; no per-module lint config or violation budgets",
+    "schema_separation": "single global server/migrations/ (296 files) against one Postgres schema; zero migration files under plugins/ (find plugins -iname '*migration*' empty); the search-postgres plugin's index tables are migrated from core's global migrations",
+    "versioned_contracts": "no version fields on inter-module payloads: webhook payloads (plugins/webhooks/server/presenters/webhook.ts) carry no schema version; the 84 internal event types in server/types.ts are an unversioned TS union; HTTP API is RPC-style /api/<resource>.<action> with no version segment",
+    "compensation_logic": "no saga/compensation/outbox implementation: grep -iE 'saga|compensat(e|ion)|outbox' over server/plugins/shared .ts yields only 2 prose comments (documentMover.ts reorder comment, codeFence.ts editor comment); failure handling is bull queue retry (server/queues/queue.ts job.opts.attempts/attemptsMade)",
+    "ci_scope": "path-filtered, not module-scoped: .github/workflows/ci.yml uses dorny/paths-filter with technology-plane filters (config/server/app/deps); test-server triggers on server/** + shared/**, test on app/shared; plugins/** appears in NO filter, so plugin-only changes skip both test jobs; lint and types always run whole-repo",
+    "observability": "statsd via hot-shots (server/logging/Metrics.ts, StatsD client, prefix 'outline.', DD_ENV global tag); optional Datadog APM via dd-trace (server/logging/tracer.ts, lazy-loaded no-op tracer when disabled); @sentry/node for error reporting (package.json)",
+    "observability_module_attributed": "false: metric keys are technical subsystems only (collaboration.*, websockets.*, connections.*, logger.*, rate_limit.* from grep of Metrics.increment/gauge call sites); no plugin or module identity tag on any metric or span"
+  }
+}

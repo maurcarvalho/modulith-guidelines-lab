@@ -107,3 +107,66 @@ an end-user app instance (same category as other framework-core corpus entries).
 - loc_tier claimed ~500k in repos.json; measured loc_application is 237,643
   (code languages only, exclusions above) and loc_total 610,862 repo-wide; the seed
   tier evidently counted tests/examples/JSON data.
+
+## Phase 3 measurement log (2026-07-18, full evaluation; map unchanged)
+
+### Adapter deltas from the frozen map (graph scope only, module identity untouched)
+
+- **Scaffold assets excluded from the reference graph**: files under
+  `packages/cli/create-strapi-app/templates/**` (example-app sources copied into
+  generated end-user projects) and `packages/utils/upgrade/resources/**` (codemod
+  definitions applied to user apps) import `@strapi/*` names that resolve in the
+  *generated* app's node_modules, not in this workspace. Counting them produced a
+  fake 46-site cli-create-strapi-app -> strapi "violation"; they are template
+  data, not workspace imports. Excluded in scripts/strapi_graph.py
+  (SCAFFOLD_PREFIXES); they still count as module files for CCI (they co-change
+  with their owning module). The 7 unresolved relative imports in the upgrade
+  codemod resources (`../../../dist`) disappear with this exclusion.
+- **Public-surface convention**: package.json `exports` maps (fallback
+  `source`/`main`), symbol lists extracted regex-based from the entry closure by
+  scripts/strapi_surface.py (scan-grade; used for complexity_concentration and
+  contract_stability). @strapi/types declares a `"./*": "./*"` wildcard export:
+  its whole file tree is formally public (no deep import of it was observed).
+- **Type-only recovery**: dependency-cruiser marks unresolved deps `unknown`,
+  losing `import type`; scripts/strapi_graph.py re-scans each cross-module site's
+  import statement (regex) to restore the type-only flag. 49.6% of cross-module
+  sites are type-only.
+
+### Violation and guarded-edge annotations
+
+- 3 undeclared actual edges (violation_rate 0.0316): plugin-graphql -> admin and
+  plugin-sentry -> admin (both single-site, type-only: `import type { StrapiApp }
+  from '@strapi/admin/strapi-admin'`), plugin-users-permissions -> admin (2
+  sites, RUNTIME value imports: `useTracking`, `Layouts`). No guarded/optional
+  (dynamic-only) violation edges: guarded_violations = 0.
+- Porosity variant: against runtime `dependencies` declarations only, 33 more
+  actual edges are declared solely in devDependencies (or peer+dev) while used in
+  shipped source; hoisted node-modules linker resolves them regardless. Logged as
+  the porosity number, canonical violations stay manifest-wide (deps+dev+peer).
+- 11 declared-but-unused edges (mostly provider/utils devDeps and
+  `email -> provider-email-sendmail`-style default-provider couplings observed
+  only in tests or config, which are outside the graph scope).
+- Declared graph (deps+devDeps+peers among the 37) is ACYCLIC, and so is the
+  actual graph (0 SCCs > 1). The repo's own `--nx-ignore-cycles` flag on every nx
+  invocation guards nothing at HEAD (also acyclic across all 43 workspace
+  packages including the excluded toolchain ones); evidently historical.
+
+### CCI notes
+
+- Windows counted per protocol section 7 via scripts/git_cci.py (688 bot commits
+  excluded; no service accounts beyond dependabot[bot] reconfirmed).
+- Lerna release version-bump commits (`release: X.Y.Z`, 60 in the 12-month
+  window, authored by rotating human release managers, touching every package's
+  package.json) span all 37 modules and inflate co-change. Canonical numbers
+  keep them (protocol rule); sensitivity variant excluding them recorded in
+  data/raw/strapi/cci-perpr.json: n50 0.36, n200 0.315, months12 0.3342 (vs
+  canonical 0.38 / 0.34 / 0.3818). The elevated CCI is not a bump artifact.
+
+### Known invisible channels (counted, not merged into edges)
+
+See string_reference_channels in data/raw/strapi/metrics.json: UID string
+references (`admin::` 640, `plugin::` 492, `api::` 38), registry lookups
+(`getService(` 679, `strapi.plugin(` 202, `strapi.service(` 79,
+`strapi.controller(` 3), event hub (48 emit, 8 subscribe sites), `strapi.hook(`
+3, admin injection zones (5 inject sites, 12 `getPlugin(`). These are the
+runtime plugin-registry plane the static import graph cannot see.

@@ -1,0 +1,29 @@
+{
+  "url": "https://github.com/backstage/backstage.git",
+  "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "affected-only",
+  "observability": "otel",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "per-workspace-package package.json dependencies/devDependencies/peerDependencies between the 229 workspace packages declare the module graph (root package.json workspaces: ['packages/*','plugins/*']); 1,273 prod-declared inter-package edges at the pinned SHA",
+    "boundary_enforcement": "in-repo @backstage/eslint-plugin (packages/eslint-plugin/) via plugin:@backstage/recommended wired by packages/cli/config/eslint-factory.js: no-undeclared-imports=error (type-kind imports delegated to repo-tools check per rule source line ~358), no-forbidden-package-imports=error, no-relative-monorepo-imports=error, no-self-package-imports=error; no-mixed-plugin-imports=warn (soft edge); backstage.inline packages (@internal/*, @backstage/connections-node) are a rule-sanctioned undeclared-import channel (declaring them is itself an error, rule source ~402-425)",
+    "boundary_ci_blocking": ".github/workflows/ci.yml (on: pull_request) step 'lint changed packages' runs 'yarn backstage-cli repo lint --since origin/master' with no continue-on-error; measured HEAD state: zero value-kind undeclared imports in linted files (2 grep candidates dissolved into code-generation string literals), consistent with a blocking gate",
+    "codeowners_per_module": ".github/CODEOWNERS: 94 lines, 56 of them /plugins/* or /packages/* path-to-team mappings (e.g. plugin families to @backstage/catalog-maintainers, @backstage/search-maintainers, @backstage/auth-maintainers)",
+    "lint_budgets_per_module": "no per-module violation budgets; lint is binary pass/fail per package (--success-cache is incremental caching, not a budget); the one warn-level boundary rule (no-mixed-plugin-imports) has no tracked budget",
+    "schema_separation": "per-plugin DB migration ownership: 11 migrations/ dirs each owned by one backend plugin (plugins/catalog-backend/migrations, plugins/auth-backend/migrations, plugins/scaffolder-backend/migrations, plugins/events-backend/migrations, plugins/notifications-backend/migrations, packages/backend-defaults/migrations, ...); the backend-defaults database service provisions a separate logical database per plugin id",
+    "versioned_contracts": "catalog entity envelope carries an explicit schema version consumed across plugins (packages/catalog-model/src/entity/Entity.ts:33 apiVersion, backstage.io/v1alpha1 kinds); API maturity is versioned per package via /alpha exports subpaths (97 packages declare exports maps) and api-extractor report*.api.md files gate surface drift in CI; per-package semver via changesets. This is inter-module (plugin-to-plugin) contract versioning, not just external-API versioning",
+    "compensation_logic": "no saga/outbox/compensation patterns in application code (grep outbox|saga|compensat over packages+plugins yields only a UI mock-data table and the google-pubsub dev harness)",
+    "ci_scope": "affected-only and module-graph-driven: ci.yml runs 'backstage-cli repo lint --since origin/master' and 'repo test --since origin/master' (lines 288, 291); backstage-cli computes changed workspace packages plus dependents from the workspace graph",
+    "observability": "OpenTelemetry: @opentelemetry/* dependencies in packages/backend, packages/backend-defaults, plugins/catalog-backend, plugins/catalog-node, plugins/gateway-backend; prom-client in plugins/catalog-backend and plugins/scaffolder-backend (legacy metrics); MetricsService core service wraps the OTel Meter API (packages/backend-defaults/src/alpha/entrypoints/metrics/DefaultMetricsService.ts)",
+    "observability_module_attributed": "DefaultMetricsService sets the OTel meter name to the owning plugin (instrumentation scope 'identifies the source of metrics', DefaultMetricsService.ts:53-56); catalog-backend emits catalog.* metric names (plugins/catalog-backend/src/util/metrics.ts)"
+  }
+}

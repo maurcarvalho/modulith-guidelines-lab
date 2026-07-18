@@ -26,11 +26,17 @@ import subprocess
 from collections import defaultdict
 
 
-def match_module(relpath, modules):
+def match_module(relpath, modules, _cache={}):
+    # Perf memoization (2026-07-18, kibana at 1,230 modules): identical
+    # semantics, results cached per unique path.
+    if relpath in _cache:
+        return _cache[relpath]
     for name, globs in modules.items():
         for g in globs:
             if fnmatch.fnmatch(relpath, g):
+                _cache[relpath] = name
                 return name
+    _cache[relpath] = None
     return None
 
 
@@ -47,14 +53,17 @@ def main():
     mm = json.loads(open(args.map).read())
     modules = mm["modules"]
 
-    out = subprocess.run(
+    # Streaming read (2026-07-18, kibana-scale history): identical output,
+    # avoids materializing multi-GB logs in memory.
+    proc = subprocess.Popen(
         ["git", "log", "--name-only", "--no-renames", "--no-merges",
          "--pretty=format:@%H|%cI|%an|%ae|%s"],
-        cwd=args.repo, capture_output=True, text=True, check=True).stdout
+        cwd=args.repo, stdout=subprocess.PIPE, text=True)
 
     commits = []  # (sha, date_iso, subject, set(modules))
     cur = None
-    for line in out.splitlines():
+    for line in proc.stdout:
+        line = line.rstrip("\n")
         if line.startswith("@"):
             sha, date, an, ae, subj = line[1:].split("|", 4)
             cur = (sha, date, subj, set(), an + "|" + ae)
@@ -63,6 +72,9 @@ def main():
             mod = match_module(line.strip(), modules)
             if mod:
                 cur[3].add(mod)
+    proc.stdout.close()
+    if proc.wait() != 0:
+        raise SystemExit("git log failed")
 
     bot_re = re.compile(args.exclude_authors, re.I) if args.exclude_authors else None
     bots_excluded = [c for c in commits if bot_re and bot_re.search(c[4])]

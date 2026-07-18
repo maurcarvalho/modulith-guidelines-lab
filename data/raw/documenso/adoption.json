@@ -1,0 +1,30 @@
+{
+  "repo": "documenso/documenso",
+  "url": "https://github.com/documenso/documenso.git",
+  "sha": "40472bc26c1a78f4c77507e967253a0b2a68d3e7",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "root package.json workspaces ['apps/*','packages/*']; each workspace package declares internal @documenso/* deps in its own package.json (20 direct edges among the 11 mapped modules at this SHA); turbo.json drives the task graph over the same manifests; ARCHITECTURE.md documents the decomposition",
+    "boundary_enforcement": "no dependency-cruiser/eslint-boundaries/nx/syncpack-boundary config anywhere; lint is Biome (biome.json, style-level only); npm workspaces hoist every @documenso/* package into root node_modules, so undeclared cross-package imports resolve and typecheck (measured: 19 of 39 actual edges are undeclared, data/raw/documenso/graph.json)",
+    "boundary_ci_blocking": "null: no boundary check exists to block; .github/workflows/ci.yml jobs are build_app (npm run build) + build_docker only",
+    "codeowners_per_module": "no CODEOWNERS file at root or .github/",
+    "lint_budgets_per_module": "biome.json is a single root config; overrides adjust rules per path pattern but no per-module violation budgets",
+    "schema_separation": "single packages/prisma/schema.prisma owns the entire database; one migrations dir; no per-module schema or migration ownership; apps/openpage-api reads the same DB (raw SQL via kysely)",
+    "versioned_contracts": "30 background-job definitions in packages/lib/jobs/definitions/** each carry an explicit version field ('1.0.0') plus a zod payload schema (e.g. send-signing-email.ts: id 'send.signing.requested.email', version '1.0.0', trigger.schema); jobs are triggered cross-module (auth, ee, trpc, remix -> lib registry); external API v1/v2 versioning not counted per dictionary rule",
+    "compensation_logic": "no saga/outbox/compensation implementation; the only 'compensat*' hits are code comments (render-overlay.ts matrix math, search over-fetch comments); job client (packages/lib/jobs/client/*) provides retries via BullMQ/Inngest/local transports, not compensation",
+    "ci_scope": "ci.yml runs npm run build (turbo run build, all workspaces) and build_docker on every PR; e2e-tests.yml runs npm run ci = turbo build --filter=@documenso/remix + full Playwright suite; turbo caching exists but no change-affected filtering in CI",
+    "observability": "'other': structured logging via pino (packages/lib/utils/logger.ts), product analytics via posthog (posthog-node root dep, packages/lib/client-only/hooks/use-analytics.ts), profiling dep @datadog/pprof in root devDependencies; no OpenTelemetry, prometheus client, statsd, or dd-trace anywhere (rg over repo excl. node_modules)",
+    "observability_module_attributed": "pino logger is a shared singleton without module/package identity fields; no per-module metric namespaces"
+  }
+}

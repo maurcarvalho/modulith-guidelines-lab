@@ -1,0 +1,30 @@
+{
+  "repo": "n8n-io/n8n",
+  "url": "https://github.com/n8n-io/n8n.git",
+  "sha": "26caaa876f2b787cd665631ce9cf656fd4abca01",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "affected-only",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "per-package package.json manifests in the pnpm workspace (pnpm-workspace.yaml globs packages/*, packages/@n8n/*, packages/frontend/**, packages/extensions/**, packages/testing/**); each of the 56 mapped modules declares its workspace dependencies",
+    "boundary_enforcement": "dedicated tool: `turbo boundaries` (turbo.json `boundaries` config; checks undeclared-dependency and reach-in imports) wrapped by scripts/check-boundaries.mjs as a ratchet against .boundaries-baseline.json (168 pre-existing issues, post-build count; fails only on regression above baseline; @nodes-testing/* path-alias imports exempted in the wrapper)",
+    "boundary_ci_blocking": "root package.json lint:ci = 'turbo run lint lint:styles && pnpm boundaries:check'; .github/workflows/test-linting-reusable.yml runs pnpm lint:ci; the lint job is in the Required Checks needs-list of ci-pull-requests.yml and runs in ci-master.yml. Blocking semantics are the ratchet: regressions above the 168-issue baseline fail, the backlog itself does not",
+    "codeowners_per_module": ".github/CODEOWNERS maps only 6 path rules (packages/@n8n/db/src/migrations/, .github/workflows, .github/scripts, .github/actions, .github/poutine-rules, docker/get-n8n.sh); no per-module ownership across the 56 workspace packages",
+    "lint_budgets_per_module": "the boundaries ratchet budget (.boundaries-baseline.json) is a single repo-global count, not per-module; per-package eslint.config.mjs files exist but carry no violation budgets",
+    "schema_separation": "single shared database schema: @n8n/db centralizes entities and ALL migrations (packages/@n8n/db/src/migrations/, gated by a dedicated CODEOWNERS review team); cli feature modules define module-scoped entities (e.g. packages/cli/src/modules/chat-hub/*.entity.ts, modules/insights/database/entities) but migration ownership stays central, no per-module schema/database",
+    "versioned_contracts": "node-type contracts are explicitly versioned: packages/workflow/src/versioned-node-type.ts (VersionedNodeType registry, INodeTypeDescription.version/defaultVersion) governs the editor/engine/nodes integration; @n8n/api-types ships workflow-version.schema (packages/@n8n/api-types/src/index.ts); external REST API versioning not counted per protocol",
+    "compensation_logic": "no saga/outbox/compensation pattern found in packages/cli/src or packages/core/src (rg -i 'saga|outbox|compensating'; only false positive 'DatesFiltersAgainstLicense'); workflow-level retries exist but are product features, not inter-module compensation",
+    "ci_scope": ".github/workflows/ci-pull-requests.yml: 'Check for relevant changes' (./.github/actions/ci-filter), 'Compute affected packages' (node packages/testing/janitor/dist/cli.js affected-packages) scopes unit tests, and the e2e shard matrix is impact-driven (packages/testing/playwright/scripts/distribute-tests.mjs --impact --files=CHANGED); lint uses turbo cache with lint:affected available",
+    "observability": "OpenTelemetry: packages/cli/src/modules/otel/ (execution-level-tracer, otel.service) plus @opentelemetry/exporter-trace-otlp-proto, instrumentation, resources in packages/cli/package.json; prometheus also present (prom-client in packages/cli/package.json, packages/cli/src/metrics/prometheus/, endpoints.config.ts /metrics)",
+    "observability_module_attributed": "otel span attributes carry workflow/node execution identity (ATTR.EXECUTION_*, NODE_* in packages/cli/src/modules/otel/execution-level-tracer.ts), not workspace-module identity; no per-module metric labels found"
+  }
+}

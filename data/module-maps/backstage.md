@@ -158,3 +158,58 @@ usage); (2) public surface per package = `exports`/`main`/`types` fields plus
 generated api-report.md files (api-extractor), usable for API Boundary Ratio;
 (3) type-only imports share should be recorded (large `-common` packages are
 type/isomorphic contract packages by design).
+
+## Study B annotations (Phase 3 evaluation, 2026-07-18; frozen map unchanged)
+
+The frozen module list and exclusion list above were consumed as-is. The
+following measurement-scope annotations were added during the full evaluation:
+
+- **Template payload excluded from the graph** (adapter delta): 134 import
+  sites inside `*/templates/**` (packages/create-app, packages/cli-module-new)
+  are scaffolding payload written into NEW projects, not references of the
+  owning package; the repo itself eslint-ignores them
+  (packages/create-app/.eslintrc.js `ignorePatterns: ['templates/**']`).
+  Dropped from edges/violations; counted in metrics.json violations_detail.
+- **Two false sites dropped**: import specifiers inside code-generation
+  template string literals (repo-tools openapi server generator;
+  cli-module-migrate lint-config PREFIX string), grep-verified; listed in
+  scripts/backstage_metrics.py FALSE_SITES.
+- **Waived relative-import edges (guarded/optional annotation)**: 152
+  cross-package relative-import sites in 41 files, every sampled one carrying
+  an explicit `eslint-disable @backstage/no-relative-monorepo-imports`
+  (74 disable comments; file-wide disables cover multi-import version files).
+  100 actual edges consist ONLY of such sites, almost all build-time
+  `package.json` version-pin reads in create-app/cli-module-new
+  (`src/lib/versions.ts` states Rollup extracts the version field at build
+  time, leaving no runtime import). These are the repo's sanctioned escape
+  hatch: counted as the 100 headline violations AND as guarded_violations=100
+  (annotation prevents over-reading; mechanism-faithful undeclared VALUE
+  imports in linted files = 0).
+- **Inline packages (sanctioned undeclared channel)**: 6 packages with
+  `backstage.inline: true` (@internal/backend, @internal/cli,
+  @internal/frontend, @internal/scaffolder, @internal/opaque,
+  @backstage/connections-node) are build-time-inlined; the
+  no-undeclared-imports rule REQUIRES importing them without declaring
+  (rule source ~402-425). 24 actual edges use this channel; never counted as
+  violations.
+- **Config-guarded dynamic composition**: packages/backend/src/index.ts keeps
+  1 `config.has('search.elasticsearch')`-guarded dynamic import plus a
+  createBackendFeatureLoader yielding search features; targets are declared
+  deps of example-backend, so guarded edges are declared, not violations.
+- **Type-only imports**: the repo's no-undeclared-imports rule skips
+  type-kind imports (delegated to a repo-tools check); 129 type-only sites,
+  11 edges are type-only in their entirety. Counted as edges per protocol;
+  share recorded in metrics.json api_boundary_detail.
+- **Violation semantics**: headline violations = actual edge absent from the
+  importer manifest in ANY dependency field, inline targets exempt
+  (matching what the manifest actually declares); role-aware and
+  mechanism-faithful variants in metrics.json violations_detail.
+- **Public surface convention** for api_boundary_ratio: exports-object
+  subpaths where present (97 packages), else package.json files[] allow-list
+  (mirrors @backstage/no-forbidden-package-imports); complexity_concentration
+  and contract_stability use api-extractor `report*.api.md` export
+  declarations (212 of 229 packages have reports).
+- **Giant sampling** (229 modules > 200): full-population scripted metrics;
+  per-module deep analyses (contract_stability tag diff, ISI frame) on 10
+  most central + 10 stratified-random modules, seed 20260718
+  (data/raw/backstage/sample20.json).

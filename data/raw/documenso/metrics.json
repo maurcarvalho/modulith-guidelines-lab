@@ -1,0 +1,90 @@
+{
+  "repo": "documenso/documenso",
+  "url": "https://github.com/documenso/documenso.git",
+  "sha": "40472bc26c1a78f4c77507e967253a0b2a68d3e7",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "loc_total": 350600,
+  "loc_application": 166968,
+  "loc_by_language": {
+    "TypeScript": 165721,
+    "Prisma Schema": 968,
+    "CSS": 258,
+    "JavaScript": 21
+  },
+  "mechanism_claimed": "turborepo packages (packages/*, apps/*)",
+  "ground_truth_found": true,
+  "modules_declared": 16,
+  "modules_detected": 11,
+  "module_map_coverage": 1.0,
+  "edges_declared": 20,
+  "edges_actual": 39,
+  "violations": 19,
+  "violation_rate": 0.4872,
+  "violations_transitive_variant": 18,
+  "declared_unused_edges": 0,
+  "cycles": 1,
+  "largest_cycle_size": 10,
+  "median_fan_in": 3,
+  "median_fan_out": 3,
+  "fan_in_max": 9,
+  "fan_out_max": 8,
+  "instability_mean": 0.5406,
+  "newman_q": 0.2059,
+  "dependency_attraction": 0.8182,
+  "complexity_concentration": 6.3844,
+  "api_boundary_ratio": 0.0738,
+  "contract_stability": 0.9975,
+  "isi": {
+    "value": 0.15,
+    "sample_size": 20,
+    "verified_share": 0.0
+  },
+  "god_modules": [],
+  "cci": {
+    "n50": 0.38,
+    "n200": 0.425,
+    "months12": 0.3868,
+    "per_pr": 0.38,
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 605,
+      "per_pr_units": 50
+    },
+    "note": "bot exclusion: standard pattern only (github-actions[bot], 30 commits, crowdin translation sync); per-PR variant identical to per-commit because recent landing style is pure squash (92% PR-suffixed in n50 window, 1 commit per PR); 472 historic merge commits predate the squash era (0 merges in the last 24 months)"
+  },
+  "merge_convention": "squash",
+  "adoption_json_path": "data/raw/documenso/adoption.json",
+  "module_map_path": "data/module-maps/documenso.md",
+  "commands_path": "data/raw/documenso/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {
+    "job_registry_definitions": 30,
+    "job_trigger_sites": 46,
+    "webhook_event_reference_sites": 86,
+    "trpc_procedures": 272,
+    "trpc_subrouters": 15
+  },
+  "graph_precision": "tool-resolved",
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 15,
+    "cci": 5,
+    "adoption": 5,
+    "isi": 10,
+    "total": 40
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "git 2.50.1",
+    "cloc 2.10",
+    "dependency-cruiser 18.1.0 (global, with typescript 5.6.2)",
+    "ripgrep 14.1.1",
+    "python3 3.9.4 (stdlib-only scripts)"
+  ],
+  "verdict": "partially-modular",
+  "rationale": "Module identity is genuinely declared (16 workspace packages, 11 product modules, coverage 1.0) and the declared graph is fully used (0 unused edges), but nothing enforces it: 19 of 39 actual edges (48.7%) are undeclared imports that resolve only through npm hoisting, and 10 of 11 modules form one strongly connected component (upward package->app type imports included). CCI 0.38-0.43 is roughly double the paper's 0.2 default, dependency attraction 0.82 sits at the threshold (lib: fan-in 9 of a possible 10), and ISI 0.15 with api_boundary_ratio 0.07 shows integration happens by deep imports into module internals and the shared Prisma model, not through contracts. Contract stability 0.9975 across v2.14.0->v2.15.0 is the one strong pass.",
+  "caveats": "Declared-edge note: the screening log said 13 internal edges; live re-extraction at the same SHA yields 20 (correction logged in the module-map Phase 3 addendum). modules_declared 16 counts all workspace packages at HEAD; 5 are excluded from the map as docs site, e2e tests, assets, and config-only packages. 282 imports of @documenso/prisma/generated/* (Prisma codegen output absent from git) were folded into the graph by specifier prefix as pseudo prisma-module files (5.4% of cross-module sites); dependency-cruiser resolved everything else (unresolved leftovers: only the external @documenso/nodemailer-resend). Type-only imports count as edges; type-only share of cross-module sites is 6.7%, and all three package->remix violation edges (api->remix, lib->remix, trpc->remix) are type-only imports of the app's server types. Transitive-closure violation variant: 18 (only ee->email is absorbed). complexity_concentration uses the de facto external surface (distinct files imported cross-module) because packages declare main: index.ts barrels but no exports-field enclosure and 92.6% of cross-module sites bypass the barrels; contract_stability uses the defined-symbol surface proxy over the same reasoning (adapter deltas in module map). api_boundary_ratio treats the package.json main barrel as the public surface convention. Invisible channels quantified but not merged into edges: background-job registry (string job ids), webhook events, tRPC procedure routing (type-resolved at compile time, string-routed at runtime). Dynamic import() with computed paths and DI-style runtime wiring are not detectable statically; none observed beyond lazy intra-module handler imports. ISI classifications are LLM first-pass, researcher verification pending (verified_share 0.0)."
+}

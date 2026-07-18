@@ -1,0 +1,30 @@
+{
+  "repo": "TryGhost/Ghost",
+  "url": "https://github.com/TryGhost/Ghost.git",
+  "sha": "6e15b9d5bcceffcfef78e488f30692ce370ba928",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "dep-cruiser",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": true,
+  "compensation_logic": true,
+  "ci_scope": "affected-only",
+  "observability": "prometheus",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": ".dependency-cruiser.cjs at repo root (9 forbidden rules, all severity error: ghost/core layer separation with proxy seam + apps/* layer hierarchy); SECOND mechanism: pnpm-workspace.yaml + per-package package.json workspace: dependency declarations under pnpm's isolated node_modules layout (an undeclared cross-package import cannot resolve), i.e. manifest-enforced boundaries on top of the dedicated tool",
+    "boundary_enforcement": "dedicated-tool: root package.json script lint:boundaries = 'depcruise ghost/core/core apps --config .dependency-cruiser.cjs'; structural second layer: pnpm isolated workspace resolution",
+    "boundary_ci_blocking": ".github/workflows/ci.yml job_lint step 'Lint boundaries' (line 364): pnpm nx run ghost-monorepo:lint:boundaries; error severity fails the job; re-executed in this evaluation: exit 0, 'no dependency violations found (3664 modules, 8101 dependencies cruised)'",
+    "codeowners_per_module": ".github/CODEOWNERS exists but covers only /e2e/, **/tinybird/, /packages/parse-email-address/ and one core file: 1 of 33 named modules has an owner mapping, not a per-module scheme",
+    "lint_budgets_per_module": "no per-module lint/violation budgets; closest artifact is the .dependency-cruiser.cjs per-file allowlist ratchet (11 files, comments 'Adding files to this list is an anti-pattern... work down'), a repo-level ratchet rather than per-module budgets",
+    "schema_separation": "single DB schema owned by the residual core: ghost/core/core/server/data/schema/schema.js + one migrations chain ghost/core/core/server/data/migrations/; the 33 named workspace packages own no schema or migrations",
+    "versioned_contracts": "apps integrate with core exclusively over the versioned Ghost Admin/Content HTTP API: ghost/core/core/server/services/api-version-compatibility/ (Accept-Version/Content-Version negotiation, mw-version-rewrites.js) consumed by apps via apps/admin-x-framework/src/api/* typed clients; nuance: the same API also serves external clients, but it is the inter-module seam for ghost-admin and all apps/*",
+    "compensation_logic": "transactional outbox table in schema at this SHA: ghost/core/core/server/data/schema/schema.js:1195 (event_type, status pending/processing/failed/completed, payload, retry_count), added by migration versions/6.7/2025-11-02-18-29-37-add-outbox-table.js; no producer/consumer service found outside schema/exporter at HEAD (infrastructure landed, feature dormant); no saga catalog",
+    "ci_scope": "affected-only: .github/workflows/ci.yml job_setup computes nx --affected project set (steps.affected, AFFECTED_ARG='--affected') and downstream jobs run nx run-many -p over affected projects; dorny/paths-filter used in addition for coarse path gates",
+    "observability": "prometheus: ghost/core dependency @tryghost/prometheus-metrics wired via ghost/core/core/shared/prometheus-client.js (config-gated, pushgateway support); @sentry/node in core and @sentry/react in apps for error tracking; @tryghost/metrics (ElasticSearch shipper) also present",
+    "observability_module_attributed": "metric names carry core-internal service prefixes (e.g. email-analytics counters in ghost/core/core/server/services/email-analytics/email-analytics-service.js:139) but instrumentation exists only inside the residual core; the 33 named workspace packages carry no metrics client, so no module-identity attribution across the map"
+  }
+}

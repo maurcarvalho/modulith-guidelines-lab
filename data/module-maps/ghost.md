@@ -126,3 +126,39 @@ per-repo patterns needed.
 squash: 55 merge commits vs 8664 non-merge in the 24-month window; 2526/3445
 (73.3%) of last-6-month subjects end in `(#NNNN)` (the remainder is dominated by
 renovate direct pushes to main).
+
+## Measurement-phase annotations (Phase 3, 2026-07-18)
+
+- **Declared graph realized**: 58 workspace: edges among the 34 mapped packages
+  (40 `dependencies`, 18 `devDependencies`); actual graph 53 edges, all 53
+  declared (violations 0); 5 declared edges have no observed import at HEAD
+  (declared_unused_edges, listed in data/raw/ghost/metrics.json). One of the
+  unused edges (admin-x-design-system -> shade, a declared dep) would VIOLATE
+  the repo's own `admin-x-design-system-is-leaf` depcruise rule if ever
+  imported: the manifest permits what the boundary tool forbids; the tool wins
+  at import time.
+- **Guarded edges verified**: the 11 allowlisted files of `.dependency-cruiser.cjs`
+  (8 frontend->server, 3 server->frontend) are all INSIDE the residual
+  `ghost/core`; they never appear in the module graph, so guarded_violations = 0
+  at module level. The repo's own boundary lint re-executed at this SHA: exit 0.
+- **Adapter delta (god modules)**: each side's 3x-median rule applied only where
+  that side's median >= 1 (median fan-out 0.5 makes the fan-out rule
+  structurally inert; same reading as the canvas-lms evaluation).
+- **Adapter delta (public surface)**: surface = exported symbols reachable from
+  each package's exports/main entrypoints, source-resolved (build outputs
+  dist/es/types fall back to their src twins), following relative
+  `export ... from` chains; .json entrypoints skipped. Public UMD apps
+  legitimately export 0 symbols (script-tag contract). Residual core's `ghost`
+  manifest exports only the bootstrap (surface 0).
+- **Channel policy**: string/runtime channels (DomainEvents, server events bus,
+  adapter-manager name resolution, Ember @service string DI, URL-based dynamic
+  import of the koenig UMD bundle, ghost_head script injection of public apps)
+  are counted in metrics.json string_reference_channels and NEVER merged into
+  graph edges. The runtime app-loading channels are the real integration seam
+  between core/ghost-admin and the public/editor apps; statically they surface
+  only as the ghost-admin asset-delivery build wiring (3 sites).
+- **Graph precision**: scan-verified. dependency-cruiser 18.0.0 (repo-pinned)
+  cross-check resolved 39/53 module edges (subset, no extras); the 14
+  scan-only edges use exports subpaths that point at unbuilt dist/es outputs,
+  which the repo's own depcruise config documents as unresolvable-by-design
+  (rules match on package-name specifiers instead).

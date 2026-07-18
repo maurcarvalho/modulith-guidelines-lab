@@ -77,3 +77,81 @@ grep -n "imports/" packages/kbn-eslint-config/.eslintrc.js
 grep -n "quick_checks\|checks.sh\|lint.sh" .buildkite/pipelines/pull_request/base.yml
 cat .buildkite/scripts/steps/lint.sh          # exits 1 on eslint failure; no soft_fail
 cat .buildkite/scripts/steps/checks/quick_checks.txt   # includes checks/ts_projects.sh
+
+# =============================================================================
+# Stage: Phase 3 FULL EVALUATION (2026-07-18)
+# Repo: elastic/kibana @ e637780dd067ba174b6223065da80671b96c6367 (verified below)
+# Tools: git 2.50.1 (Apple Git-155), python3.13.0 (stdlib), BSD grep, cloc 2.10
+# LOC values reused from the screening cloc runs above (identical SHA).
+# Execute from the lab root.
+
+# --- pin verification --------------------------------------------------------
+git -C workdir/kibana rev-parse HEAD    # -> e637780dd067ba174b6223065da80671b96c6367
+
+# --- actual + declared module graph (full, 1,230 modules) --------------------
+# scripts/kibana_graph.py: regex import scan (import/export-from/require/import())
+# over git ls-files src x-pack packages, tests excluded per frozen map; @kbn/<pkg>
+# specs resolve to module ids directly (enforced uniform_imports convention);
+# declared graph = per-module tsconfig kbn_references (string-aware JSONC parse)
+# + plugin manifest requiredPlugins/requiredBundles/optionalPlugins.
+python3.13 scripts/kibana_graph.py      # -> data/raw/kibana/graph.json
+# edges_actual 11827; edges_declared 13534 (664 optional); violations_full 103
+# (126 sites of 85,859); declared_unused_full 1810; SCCs [368,3,2]; newman_q 0.652
+
+# --- spot verification of scanned edges (graph_precision: scan-verified) -----
+grep -n "from '@kbn/es-query'" workdir/kibana/src/platform/plugins/shared/data/common/query/timefilter/get_time.ts
+grep -rn "from '@kbn/synthtrace-client'" workdir/kibana/src/platform/packages/shared/kbn-synthtrace/index.ts
+grep -rln "security-solution-serverless" workdir/kibana/x-pack/solutions/security/plugins/security_solution --include="*.ts" --include="*.tsx" | grep -vE "(^|/)(cypress|test|tests|__tests__|mocks|e2e)(/|$)|\.(test|spec|mock)\."
+#   -> scripts/telemetry/build_ebt_data_view.ts (the one sampled violation: script
+#      file outside tsconfig scope)
+
+# --- giant-repo sampling (protocol step 10) + sampled-scope metrics ----------
+python3.13 scripts/kibana_sampled.py    # seed 20260718
+# -> data/raw/kibana/sampled.json (central 10 + stratified random 10, sampled
+#    violations 1/640, declared_unused 93, complexity_concentration 7.4882)
+# -> data/raw/kibana/isi_candidates.json (20 seeded sites; classified in
+#    data/raw/kibana/isi-sample.md)
+
+# --- api_boundary_ratio (full population, entrypoint convention) -------------
+# inline python3.13 (recorded here): grep -rnoE "from '@kbn/[^']+'" over
+# src x-pack packages, test paths excluded; sanctioned = bare root import OR
+# subpath in {public,server,common} OR manifest extraPublicDirs (no package.json
+# exports maps exist in-tree).
+# -> total 86590, bare 52005, sanctioned 25378, leaks 9207 => ratio 0.8937
+
+# --- contract stability (sampled 20 modules, v9.3.0 vs v9.4.0) ---------------
+git -C workdir/kibana rev-parse v9.3.0 v9.4.0
+# inline python3.13 (recorded here): export-name sets of each sampled module's
+# entry files at both tags via `git show <tag>:<path>` (export decl + export{}
+# names, export* followed one level); stability = kept/prev aggregated.
+# -> data/raw/kibana/contract_stability.json (aggregate 0.9931, prev 1601 symbols)
+
+# --- CCI (full history, frozen map, Amendment 2 bots + service accounts) -----
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.commitGraph GIT_CONFIG_VALUE_0=false \
+python3.13 scripts/git_cci.py --repo workdir/kibana --map data/module-maps/kibana.json \
+  --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|kibanamachine|elasticmachine' \
+  > data/raw/kibana/cci.json
+# -> n50 0.32, n200 0.335, months12 0.3687 (13,623 commits), bots excluded 4438
+git -C workdir/kibana log --no-merges -n 1500 --format='%s' | grep -oE '\(#[0-9]+\)$' | sort | uniq -d | wc -l
+#   -> 5 duplicate PR numbers in 1500 (squash: per-PR grouping = identity within rounding)
+
+# --- cycles composition + declared-graph SCC (inline python3.13, recorded) ---
+# largest actual SCC 368: 2754 internal edges, 48% pure type-only; removing pure
+# type-only edges -> largest SCC 39; declared graph itself: 1 SCC of 127.
+
+# --- Study A adoption evidence ----------------------------------------------
+wc -l workdir/kibana/.github/CODEOWNERS                                   # 3835, auto-generated from kibana.jsonc owners
+grep -E '"(elastic-apm-node|@opentelemetry/api)"' workdir/kibana/package.json
+grep -rl "router.versioned" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" | wc -l   # 767
+grep -rE "\.versioned\.(get|post|put|delete|patch)\(" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" | wc -l  # 32
+grep -rE "modelVersions\s*:" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" | wc -l  # 222
+grep -rE "\.registerType\(" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" | wc -l   # 656
+grep -rE "\.(registerTrigger|registerAction|attachAction)\(" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" --include="*.tsx" | wc -l  # 35
+grep -rE "expressions\.(registerFunction|registerType|registerRenderer)\(" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" | wc -l  # 174
+grep -rE "registerReactEmbeddableFactory\(|registerEmbeddableFactory\(" workdir/kibana/src workdir/kibana/x-pack --include="*.ts" --include="*.tsx" | wc -l  # 5
+grep -rniE "saga|outbox" workdir/kibana/x-pack/platform/plugins/shared/task_manager/server --include="*.ts" | head -3   # no hits
+grep -n "skip_ci_on_only_changed\|always_require_ci" workdir/kibana/.buildkite/pull_requests.json
+grep -rn "logger.get('plugins'" workdir/kibana/src/core/packages/plugins/server-internal/src   # plugin_context.ts:99
+# plugin DI wiring counts (inline python3.13 over mapped kibana.jsonc manifests):
+#   requiredPlugins 1463, optionalPlugins 667, requiredBundles 391 across 248 plugin manifests

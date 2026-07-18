@@ -1,0 +1,277 @@
+{
+  "repo": "strapi/strapi",
+  "url": "https://github.com/strapi/strapi.git",
+  "sha": "878314aff3a80bfd0671ab10875193bf4def82ca",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "loc_total": 610339,
+  "loc_application": 237643,
+  "loc_by_language": {
+    "TypeScript": 226447,
+    "JavaScript": 8381,
+    "JSX": 2256,
+    "Handlebars": 361,
+    "HTML": 198
+  },
+  "mechanism_claimed": "workspace monorepo (yarn 4 workspaces + Nx task graph): per-package manifests declare the module graph; ESLint import/no-extraneous-dependencies enforces it in blocking CI",
+  "ground_truth_found": true,
+  "modules_declared": 42,
+  "modules_detected": 37,
+  "modules_note": "42 workspace packages declared by the root workspaces globs; 37 ship platform code and form the frozen map (5 excluded test-utility/toolchain packages logged at screening)",
+  "module_map_coverage": 1.0,
+  "edges_declared": 103,
+  "edges_actual": 95,
+  "violations": 3,
+  "violation_rate": 0.0316,
+  "violations_detail": {
+    "edges": [
+      [
+        "plugin-graphql",
+        "admin",
+        1
+      ],
+      [
+        "plugin-sentry",
+        "admin",
+        1
+      ],
+      [
+        "plugin-users-permissions",
+        "admin",
+        2
+      ]
+    ],
+    "type_only_violation_edges": 2,
+    "runtime_violation_edges": 1,
+    "variant_vs_runtime_dependencies_only": 33,
+    "variant_note": "33 additional actual edges are declared only in devDependencies/peer+dev while used in shipped source; hoisted node-modules linker resolves them regardless (porosity number; canonical violations counted against deps+devDeps+peers)"
+  },
+  "declared_unused_edges": 11,
+  "declared_unused_list": [
+    [
+      "cli-create-strapi-app",
+      "database"
+    ],
+    [
+      "cli-create-strapi-app",
+      "utils"
+    ],
+    [
+      "core",
+      "generators"
+    ],
+    [
+      "data-transfer",
+      "logger"
+    ],
+    [
+      "email",
+      "provider-email-sendmail"
+    ],
+    [
+      "plugin-graphql",
+      "strapi"
+    ],
+    [
+      "provider-email-amazon-ses",
+      "utils"
+    ],
+    [
+      "provider-email-mailgun",
+      "utils"
+    ],
+    [
+      "provider-email-sendgrid",
+      "utils"
+    ],
+    [
+      "strapi",
+      "permissions"
+    ],
+    [
+      "upload",
+      "provider-upload-local"
+    ]
+  ],
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "cycles_note": "actual graph acyclic; declared graph (deps+devDeps+peers, and the full 42-package workspace) also acyclic; the repo's blanket --nx-ignore-cycles flag guards nothing at HEAD (historical)",
+  "fan_in_max": 22,
+  "fan_in_median": 1,
+  "fan_out_max": 18,
+  "fan_out_median": 2,
+  "median_fan_in": 1,
+  "median_fan_out": 2,
+  "instability_mean": 0.6477,
+  "instability_note": "mean over the 36 modules with Ca+Ce > 0",
+  "newman_q": 0.7376,
+  "newman_q_detail": {
+    "file_nodes": 3025,
+    "file_edges": 7999,
+    "intra_module_edges": 6624
+  },
+  "dependency_attraction": 0.5946,
+  "dependency_attraction_detail": {
+    "max_fan_in_module": "utils",
+    "max_fan_in": 22,
+    "modules": 37
+  },
+  "complexity_concentration": 14.3284,
+  "complexity_concentration_detail": {
+    "convention": "exports-map entry closure, exported symbol names (scripts/strapi_surface.py, regex scan-grade; adapter delta logged)",
+    "largest": "admin (158 symbols: the plugin-SDK barrel)",
+    "mean_all_37": 11.027,
+    "note": "plugin/provider packages legitimately export a single plugin descriptor (surface 1), which pulls the mean down; the ratio reflects the deliberate hub design of the admin SDK"
+  },
+  "api_boundary_ratio": 0.9993,
+  "api_boundary_detail": {
+    "sites": 1388,
+    "public": 1387,
+    "wildcard": 0,
+    "bypass": 1,
+    "bypass_site": "cli-create-strapi bin importing create-strapi-app/bin (subpath not in exports map)"
+  },
+  "contract_stability": 1.0,
+  "contract_stability_detail": {
+    "tags": "v5.49.0 -> v5.50.0 (two latest repo-global minors; patches 5.50.1/5.50.2 skipped)",
+    "prev_symbols": 383,
+    "new_symbols": 396,
+    "retained": 383,
+    "proxy": "exported-symbol surface per module from exports-map entry closure (scripts/strapi_surface.py at sparse worktrees)"
+  },
+  "isi": {
+    "value": 0.8,
+    "sample_size": 20,
+    "verified_share": 1.0,
+    "levels": {
+      "contract": 16,
+      "model": 0,
+      "functional": 4,
+      "intrusive": 0
+    },
+    "seed": 20260718,
+    "note": "at the paper's 0.8 default exactly; contract saturation is structural (all cross-module traffic flows through published package barrels; 50% of frame sites type-only); borderline S09 documented in isi-sample.md (contract reading would give 0.85)"
+  },
+  "god_modules": [
+    "admin",
+    "content-manager",
+    "core",
+    "database",
+    "strapi",
+    "types",
+    "typescript-utils",
+    "utils"
+  ],
+  "god_modules_note": "rule active (37 modules, median fan_in 1 / fan_out 2): fan_in > 3 flags the shared hubs (utils 22, types 16, admin 14, database 9, strapi 6, content-manager 4, typescript-utils 4); fan_out > 6 flags the assemblers (strapi 18, core 8)",
+  "cci": {
+    "n50": 0.38,
+    "n200": 0.34,
+    "months12": 0.3818,
+    "per_pr": 0.38,
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 859,
+      "per_pr_units": 50
+    },
+    "per_pr_all_windows": {
+      "n50": 0.38,
+      "n200": 0.34,
+      "months12": 0.3808
+    },
+    "pr_linkage_share": {
+      "n50": 0.96,
+      "n200": 0.945,
+      "months12": 0.8452
+    },
+    "mean_span_per_commit": {
+      "n50": 5.32,
+      "n200": 4.18,
+      "months12": 4.7905
+    },
+    "bot_commits_excluded": 688,
+    "qualifying_commits_total": 12643,
+    "total_nonmerge_commits": 25237,
+    "release_bump_sensitivity": {
+      "note": "60 lerna release version-bump commits in 12 months touch every package.json (span 36-37); canonical windows keep them per protocol; variant excluding them:",
+      "n50": 0.36,
+      "n200": 0.315,
+      "months12": 0.3342
+    }
+  },
+  "merge_convention": "squash",
+  "adoption_json_path": "data/raw/strapi/adoption.json",
+  "module_map_path": "data/module-maps/strapi.md",
+  "commands_path": "data/raw/strapi/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {
+    "uid_plugin": 492,
+    "uid_api": 38,
+    "uid_admin": 640,
+    "uid_global": 0,
+    "registry_service": 79,
+    "registry_plugin": 202,
+    "registry_controller": 3,
+    "registry_getService": 679,
+    "eventhub_emit": 48,
+    "eventhub_listen": 8,
+    "hooks_register": 3,
+    "admin_inject": 5,
+    "admin_getplugin": 12
+  },
+  "string_channels_note": "the plugin-registry runtime plane (UID strings, strapi.service/plugin lookups, event hub, injection zones) counted by data/raw/strapi/channels_count.py; counts only, never merged into graph edges",
+  "graph_precision": "tool-resolved",
+  "graph_precision_note": "dependency-cruiser 18.1.0 AST parse; relative/intra-package imports filesystem-resolved by the tool; cross-workspace imports resolved deterministically against the closed set of 42 unique workspace manifest names + exports/source maps (scripts/strapi_graph.py); type-only flags for unresolved sites recovered by regex re-scan of the import statements",
+  "type_only_cross_module_site_share": 0.4957,
+  "measurement_minutes": {
+    "map": 2,
+    "graph": 35,
+    "cci": 8,
+    "adoption": 12,
+    "isi": 20,
+    "total": 85
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3 3.9.4 (stdlib)",
+    "node v22.9.0",
+    "dependency-cruiser 18.1.0",
+    "typescript 5.9.3 (depcruise transpiler)",
+    "scripts/strapi_graph.py",
+    "scripts/strapi_surface.py",
+    "scripts/git_cci.py",
+    "data/raw/strapi/cci_perpr.py",
+    "data/raw/strapi/channels_count.py"
+  ],
+  "detail_files": {
+    "graph": "data/raw/strapi/graph.json",
+    "depcruise": [
+      "data/raw/strapi/depcruise.config.cjs",
+      "data/raw/strapi/depcruise.json"
+    ],
+    "cci": [
+      "data/raw/strapi/cci.json",
+      "data/raw/strapi/cci-perpr.json"
+    ],
+    "cloc": [
+      "data/raw/strapi/cloc_total.json",
+      "data/raw/strapi/cloc_app.json"
+    ],
+    "surface": [
+      "data/raw/strapi/surface_head.json",
+      "data/raw/strapi/surface_v5.49.0.json",
+      "data/raw/strapi/surface_v5.50.0.json"
+    ],
+    "isi": [
+      "data/raw/strapi/isi-sample.md",
+      "data/raw/strapi/isi-drawn.json"
+    ],
+    "sites": "data/raw/strapi/sites.jsonl"
+  },
+  "verdict": "partially-modular",
+  "rationale": "The declared boundary mechanism works: 95 actual edges vs 103 declared, violation rate 0.0316 (3 edges, 2 of them type-only), zero cycles, api_boundary_ratio 0.9993, newman_q 0.7376, ISI 0.80 at the paper default, contract stability 1.0. The evolution side contradicts the structure: CCI is 0.38/0.34/0.38 (n50/n200/12mo) against the 0.2 default and stays at 0.33-0.36 even after removing lerna release bumps, and complexity concentrates 14.3x in the admin plugin-SDK hub with 8 of 37 modules flagged as hubs by the god-module rule; the packages change together far more often than their clean import graph suggests, consistent with the 963 registry-lookup and 1170 UID string sites the static graph cannot see.",
+  "caveats": "Boundary porosity: with the hoisted node-modules linker, undeclared imports resolve at runtime; enforcement is lint-only (blocking in CI) and the canonical declared graph includes devDependencies, 33 actual edges are dev-declared but used in shipped source (recorded as a variant, not as violations). Static analysis misses the plugin-registry runtime plane (strapi.service/plugin string lookups, UID references, event hub, DI container, admin injection zones): counted in string_reference_channels, not merged into edges. 49.6% of cross-module import sites are type-only and vanish at runtime (flag recovered by regex re-scan; depcruise loses it on unresolved specifiers). Scaffold template assets inside cli-create-strapi-app and upgrade were excluded from the graph as an adapter delta (their imports resolve in generated user apps). complexity_concentration and contract_stability use a regex-extracted exported-symbol surface (scan-grade) over the exports-map entry closure; cross-package export * re-exports (the @strapi/strapi facade) are not expanded, so the facade's surface is undercounted. @strapi/types declares a './*' wildcard export making its whole tree formally public (no deep import observed). CCI is measured on a squash-dominant history (per-PR variant equals per-commit within rounding); 60 lerna release-bump commits per year inflate spans, sensitivity variant recorded. dependency-cruiser could not run against the repo-pinned TS 7 compiler (unsupported); TS 5.9.3 parse is version-insensitive for import extraction. loc_total rerun differs from the screening read by 23 lines (cloc duplicate-file heuristics)."
+}

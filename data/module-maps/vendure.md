@@ -116,3 +116,38 @@ providers arrays), GraphQL schema stitching (plugins extend the schema by SDL
 string), and hoisted-node_modules phantom imports that the manifest graph does not
 declare. `scripts/check-imports.ts` guards only deep `@vendure/{common,core,
 admin-ui}/src` imports, and runs in the release `version` script, not in PR CI.
+
+## Evaluation-phase addendum (Phase 3, 2026-07-18; map itself unchanged)
+
+- **Graph scope**: admin-ui and dashboard kept IN the dependency graph (as
+  anticipated at screening the alternative was considered; keeping them matches
+  the LOC scope and the deployable claim, since both ship inside the platform
+  via admin-ui-plugin / dashboard's plugin subpath).
+- **Exclusion delta**: `/tests/` added to the graph exclusion regex (dashboard's
+  vite test fixtures live under packages/dashboard/vite/tests/fixtures-*, which
+  the frozen `**/fixtures/**` and `**/__tests__/**` globs do not match; 17
+  dashboard->core fixture sites removed). CCI unaffected (module-owned test
+  files count for CCI per protocol step 7).
+- **Public-surface convention used for ABR/CC/contract stability**: package
+  entrypoint barrels (source twins of package.json main), plus sanctioned
+  subpaths: @vendure/common exports map "./lib/*" (every non-generated src file),
+  admin-ui's 11 ng-package entry points (public_api.ts), dashboard "."/"./plugin"/
+  "./vite", telemetry-plugin "./preload", job-queue-plugin's documented
+  "./package/bullmq". Deep /src and unsanctioned deep /dist imports are leaks.
+  Adapter delta: generated codegen files (*generated*) excluded from the export
+  surface per the canonical exclusion list, although @vendure/common/lib/
+  generated-types is technically importable.
+- **Guarded-edge annotations**: none of the 17 actual edges is
+  guarded/optional. The two declared-but-unreferenced edges:
+  admin-ui-plugin -> admin-ui is realized outside the import graph (compiled
+  Angular app copied at build and served from DEFAULT_APP_PATH =
+  path.join(__dirname, '../admin-ui/browser') at runtime);
+  harden-plugin -> common is a stale manifest dependency (no reference found).
+- **Violation probe**: 0 undeclared cross-package imports and 0 deep-src
+  imports (the release-time scripts/check-imports.ts guard would find nothing
+  at this SHA); the single encapsulation leak is telemetry-plugin ->
+  @vendure/core/dist/common/instrument-decorator (deep dist, outside the
+  guard's /src patterns).
+- **CCI bot audit**: default Amendment 2 pattern excludes 237 commits;
+  vendure-ci-automation-bot[bot] (per-repo service account found at screening)
+  matches the standard \[bot\] pattern, no extra regex needed.

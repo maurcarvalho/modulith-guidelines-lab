@@ -1,0 +1,30 @@
+{
+  "repo": "vendure-ecommerce/vendure",
+  "url": "https://github.com/vendure-ecommerce/vendure.git",
+  "sha": "461da1a56a5cf701649fd74d324cec530cad4efb",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "lerna.json packages/* + per-package package.json @vendure/* dependency declarations (e.g. packages/email-plugin/package.json depends on @vendure/common, @vendure/core); plugin identity via @VendurePlugin decorator (packages/core/src/plugin/vendure-plugin.ts)",
+    "boundary_enforcement": "structural: lerna topological per-package tsc builds compile each package only against its declared manifest deps; scripts/check-imports.ts additionally guards deep @vendure/{common,core,admin-ui}/src imports but runs only in the release 'version' script (root package.json), not in PR CI; no dedicated boundary tool (no .dependency-cruiser config, no nx boundaries, no eslint-boundaries in eslint config)",
+    "boundary_ci_blocking": ".github/workflows/build_and_test.yml on pull_request to master/minor/major runs build ('bun run build' = lerna run build) and unit/e2e jobs; an undeclared cross-package reference fails per-package compilation. Caveat: hoisted node_modules can let a phantom import of an installed sibling package compile (measured: 0 such imports at this SHA)",
+    "codeowners_per_module": ".github/CODEOWNERS covers ONLY /.github/workflows/ and CODEOWNERS itself (supply-chain perimeter); no module-path ownership",
+    "lint_budgets_per_module": "single root eslint config; no per-package lint budget or violation-count tracking found",
+    "schema_separation": "single shared DB; all TypeORM entities live in packages/core/src/entity; migration utilities are app-level (packages/core/src/migration-utils, v3_6_* helpers are repo-global). The @VendurePlugin metadata supports plugin-owned entities, but none of the 7 bundled plugin packages declares any",
+    "versioned_contracts": "VendureEvent base class (packages/core/src/event-bus/vendure-event.ts) and event classes carry no version fields; no schema registry; GraphQL SDL apiExtensions are unversioned. Client-facing GraphQL API versioning would not count per the field definition",
+    "compensation_logic": "no saga/compensation/outbox pattern in packages/core/src or job-queue-plugin (grep compensat|saga|outbox); consistency via TypeORM transactions (packages/core/src/connection/transaction-wrapper.ts) and job-queue retries",
+    "ci_scope": "path-filtered: build_and_test.yml detect-changes job gates on packages/** vs packages/dashboard/** path diffs (git diff grep), then runs lerna across all packages; not module-graph-driven (no nx/turbo affected)",
+    "observability": "otel: first-party @vendure/telemetry-plugin (OTLP trace/log exporters, @opentelemetry/instrumentation-{http,express,graphql,nestjs-core,ioredis,mysql2,pg,...}); core exposes an InstrumentationStrategy + @Instrument() decorator (packages/core/src/common/instrument-decorator.ts)",
+    "observability_module_attributed": "spans/attributes carry class+method names (e.g. cache.key, event, job-queue.name in packages/telemetry-plugin/src/config/default-method-hooks.ts) and the tracer/logger are scoped '@vendure/core' with VENDURE_VERSION; no per-plugin/module identity attribute on spans"
+  }
+}

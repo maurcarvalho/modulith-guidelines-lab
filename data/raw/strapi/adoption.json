@@ -1,0 +1,30 @@
+{
+  "repo": "strapi/strapi",
+  "url": "https://github.com/strapi/strapi.git",
+  "sha": "878314aff3a80bfd0671ab10875193bf4def82ca",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "affected-only",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "yarn-4 workspace monorepo: per-package package.json dependency declarations are the declared module graph (root package.json workspaces: packages/*, packages/*/*); nx.json is task-runner config only, no project tags and no @nx/enforce-module-boundaries or dependency-cruiser config anywhere",
+    "boundary_enforcement": "shared ESLint config packages/utils/eslint-config-custom/back/index.js and front/typescript.js set import/no-extraneous-dependencies: error; 37 package-level .eslintrc.cjs files extend it, so importing a workspace package absent from the importer's manifest fails lint. Caveat: .yarnrc.yml nodeLinker: node-modules (hoisted), so Node itself would resolve undeclared imports; the lint rule is the only enforcement layer, and Phase 3 measured 3 undeclared edges plus 33 dev-declared edges used in shipped code (data/raw/strapi/graph.json)",
+    "boundary_ci_blocking": ".github/workflows/tests.yml runs 'yarn nx affected --target=lint --parallel --nx-ignore-cycles' on every pull_request; aggregate job test_result exits 1 when any needed job (incl. lint) fails",
+    "codeowners_per_module": "no CODEOWNERS file at .github/CODEOWNERS or repo root",
+    "lint_budgets_per_module": "per-package .eslintrc.cjs + 'lint' target run eslint --max-warnings=0 per package (uniform zero-warning policy), but no per-module violation budgets or todo ledgers exist",
+    "schema_separation": "modules own their persistence declarations: per-package content-type schema dirs (packages/core/admin/server/src/content-types, packages/plugins/i18n/server/src/content-types, packages/plugins/users-permissions/server/content-types, packages/core/review-workflows/server/src/content-types, upload server/src/content-types) and per-module migration dirs (packages/core/core/src/migrations, packages/core/admin/server/src/migrations, packages/core/review-workflows/server/src/migrations, packages/core/content-releases/server/src/migrations) on the single shared database managed by @strapi/database",
+    "versioned_contracts": "no version fields on inter-module events (strapi.eventHub emits unversioned payloads, e.g. packages/core/core/src/services/event-hub.ts consumers); content-type schemas carry no schema-version registry; data-transfer version negotiation is instance-to-instance (external), not inter-module; package semver exists but versions the npm artifacts, not internal event/schema contracts",
+    "compensation_logic": "zero saga/compensation/outbox pattern hits in non-test package sources (grep for saga|compensat|outbox); failure handling is transactional via @strapi/database knex transactions",
+    "ci_scope": ".github/workflows/tests.yml uses 'yarn nx affected --target=lint|test:ts|test:unit|test:front' with nrwl/nx-set-shas: module-graph-driven affected-only execution (api/e2e suites remain matrix whole-suite jobs)",
+    "observability": "no otel/prometheus/statsd client in any workspace manifest (grep over packages/*/package.json, packages/*/*/package.json); platform ships structured logging (@strapi/logger, winston) and opt-in error tracking via plugin-sentry (@sentry/node); strapi's own 'telemetry' service is product usage analytics phoning home, not operator observability",
+    "observability_module_attributed": "false: winston logs and sentry events carry no module/package identity dimension; sentry metadata tags the user project, not the emitting workspace module"
+  }
+}

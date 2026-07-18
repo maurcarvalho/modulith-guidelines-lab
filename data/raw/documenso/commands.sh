@@ -65,3 +65,90 @@ grep -n 'boundaries\|dependency' biome.json
 
 # 8. Merge convention: 0 merge commits; 189/200 recent subjects end in '(#NNNN)' => squash
 git log --no-merges -200 --format='%s' | grep -cE '\(#[0-9]+\)$'
+
+# ============================================================================
+# PHASE 3 FULL EVALUATION (2026-07-18), from the lab root.
+# Tools: git 2.50.1, cloc 2.10, ripgrep 14.1.1, dependency-cruiser 18.1.0
+# (global npm install, with typescript 5.6.2 = the repo-pinned version),
+# python3 3.9.4 (stdlib-only scripts).
+# ============================================================================
+
+# 9. Verify pin
+cd workdir/documenso && git rev-parse HEAD   # 40472bc26c1a78f4c77507e967253a0b2a68d3e7
+
+# 10. LOC (canonical exclusion list from data/module-maps/documenso.json)
+cd workdir/documenso
+cloc --json --quiet --fullpath --not-match-d 'node_modules' . \
+  > ../../data/raw/documenso/cloc-total.json          # SUM 350600
+cloc --json --quiet --fullpath \
+  --not-match-d '(node_modules|packages/app-tests|packages/lib/translations|packages/assets|packages/prisma/migrations|packages/prisma/seed|packages/tsconfig|packages/tailwind-config|apps/docs)' \
+  --not-match-f '(\.test\.tsx?$|\.spec\.tsx?$|\.stories\.tsx?$|\.config\.(ts|js|cjs|mjs)$)' \
+  apps packages > ../../data/raw/documenso/cloc-app.json
+# loc_application = TS 165721 + Prisma 968 + CSS 258 + JS 21 = 166968
+
+# 11. Workspace symlink farm (replicates npm workspaces hoisting for resolution
+# without a full npm ci; this hoisting is exactly the porosity being measured)
+cd workdir/documenso && mkdir -p node_modules/@documenso
+for d in packages/* apps/*; do
+  n=$(python3 -c "import json;print(json.load(open('$d/package.json'))['name'])" 2>/dev/null)
+  case "$n" in @documenso/*) ln -sfn "../../$d" "node_modules/$n";; esac
+done
+
+# 12. Minimal alias tsconfigs (the shipped app tsconfigs fail dependency-cruiser's
+# input scan with TS18003; only the ~/* and @/* aliases are needed, everything
+# else resolves through the symlink farm). Created at workdir/documenso/:
+#   tsconfig.depcruise-remix.json    { paths: { "~/*": ["apps/remix/app/*"] }, include: apps/remix/** }
+#   tsconfig.depcruise-openpage.json { paths: { "@/*": ["apps/openpage-api/*"] }, include: apps/openpage-api/** }
+# (full contents in the git history of this file's producing session; both are
+#  8-line compilerOptions wrappers with baseUrl "." and the include glob)
+
+# 13. dependency-cruiser 18.1.0 (config: data/raw/documenso/depcruise-config.cjs)
+cd workdir/documenso
+depcruise --config ../../data/raw/documenso/depcruise-config.cjs \
+  --ts-config tsconfig.depcruise-remix.json --output-type json apps/remix \
+  > ../../data/raw/documenso/depcruise-remix.json
+depcruise --config ../../data/raw/documenso/depcruise-config.cjs \
+  --ts-config tsconfig.depcruise-openpage.json --output-type json apps/openpage-api \
+  > ../../data/raw/documenso/depcruise-openpage.json
+depcruise --config ../../data/raw/documenso/depcruise-config.cjs --output-type json \
+  packages/api packages/auth packages/ee packages/email packages/lib \
+  packages/prisma packages/signing packages/trpc packages/ui \
+  > ../../data/raw/documenso/depcruise-packages.json
+
+# 14. Collapse to module graph + declared graph + all graph metrics
+# (declared graph re-extracted live from workspace package.jsons: 20 direct edges
+#  among the 11 mapped modules; corrects the screening note's "13")
+python3 scripts/documenso_graph.py    # -> data/raw/documenso/graph.json
+
+# 15. CCI (Amendment 2 standard bot pattern; github-actions[bot] = crowdin sync)
+python3 scripts/git_cci.py --repo workdir/documenso \
+  --map data/module-maps/documenso.json --pin-date 2026-07-17 \
+  > data/raw/documenso/cci.json
+# per-PR variant: group n50/n200 window commits by (#NNNN); identical to
+# per-commit (pure squash, 92% linkage in n50): n50 0.38, n200 0.425
+
+# 16. Contract stability: two latest repo-global minor tags v2.14.0 -> v2.15.0
+# exported named declarations per module via `git grep -nE '^export ' <tag>`,
+# tests/translations excluded; retained/previous aggregated
+# -> data/raw/documenso/contract-stability.json (0.9975)
+# (first attempt hit a truncated git grep on the blobless clone mid-fetch; rerun
+#  with returncode assertion after blobs cached)
+
+# 17. Study A adoption evidence
+ls workdir/documenso/.github/workflows && cat workdir/documenso/.github/workflows/ci.yml
+rg -l "opentelemetry|prom-client|dd-trace|hot-shots|statsd" workdir/documenso --glob '!node_modules' -g '!package-lock.json'   # no hits
+ls workdir/documenso/.github/CODEOWNERS workdir/documenso/CODEOWNERS               # absent
+rg -in "compensat|saga|outbox" workdir/documenso/packages --type ts               # comments only
+ls workdir/documenso/packages/prisma                                              # single schema.prisma
+rg -n "version:" workdir/documenso/packages/lib/jobs/definitions --type ts | wc -l  # 30
+
+# 18. String-reference channels (counted, never merged into edges)
+cd workdir/documenso
+find packages/lib/jobs/definitions -name '*.ts' ! -name '*.handler.ts' | wc -l    # 30 definitions
+rg -n "triggerJob\(" packages apps --type ts | grep -v "packages/lib/jobs/client" | wc -l   # 46
+rg -n "triggerWebhook|executeWebhook|ZWebhookEvent|WebhookTriggerEvents\." packages apps --type ts | wc -l  # 86
+rg -c "\.query\(|\.mutation\(" packages/trpc -g '!*.test.*' | awk -F: '{s+=$2} END {print s}'  # 272
+grep -c "Router," packages/trpc/server/router.ts                                  # 15 subrouters
+
+# 19. ISI two-stage sample (seed 20260718, n=20 over 5189 sites / 39 pairs)
+python3 scripts/documenso_isi_sample.py   # -> site list; log in data/raw/documenso/isi-sample.md

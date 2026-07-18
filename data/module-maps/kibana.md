@@ -108,3 +108,30 @@ at two levels (plugin manifests: requiredPlugins/optionalPlugins; packages:
 `kbn_references` in per-package tsconfig.json validated by CI); the declared
 graph should be read from both, and the giant-repo sampling rule
 (protocol step 10) applies since loc_application is ~4.8M.
+
+## Phase 3 annotations (2026-07-18, full evaluation; map unchanged, frozen)
+
+- Guarded/optional edges: 664 optionalPlugins entries across plugin manifests
+  are declared as optional (the ecosystem's guarded-edge idiom, resolved by
+  core's plugin system at runtime with presence checks). They are part of the
+  declared graph; none of the observed violations involves an optional edge.
+- Violation channel: all high-site violations are script/tooling files inside
+  module directories but outside the module's tsconfig project scope
+  (scripts/*.ts, jest setup, openapi generators importing @kbn/setup-node-env,
+  @kbn/babel-register, @kbn/openapi-{bundler,generator}). The enforcement
+  suite governs the TS project scope; loose script files are its measured gap
+  (103 edges, 126 of 85,859 sites on the full graph).
+- declared_unused (1,810 full-graph) largely reflects requiredPlugins /
+  optionalPlugins runtime DI contracts with no static import (wired by core at
+  setup/start) plus kbn_references used only by excluded test files; it does
+  not indicate dead declarations per se (merging rule: DI channels counted in
+  string_reference_channels, never as graph edges).
+- newman_q approximation: cross-module @kbn imports attach to a target-module
+  entry pseudo-file (<module dir>/index) in the file-level reference graph.
+- Sampling (protocol step 10, seed 20260718): central 10 = @kbn/core, i18n,
+  config-schema, security-solution-plugin, i18n-react, data-plugin, logging,
+  data-views-plugin, es-query, discover-plugin; stratified random 10 (by
+  manifest type 4/2/2/2 per composition notes) = elastic-agent-condition-language,
+  apm-data-view, test-es-server, event-annotation-common,
+  core-ui-settings-browser, react-env, streams-ai, data-stream-adapter,
+  apm-sources-access-plugin, serverless-workplace-ai.

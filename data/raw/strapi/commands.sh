@@ -60,3 +60,117 @@ find packages -maxdepth 3 -name '.eslintrc*' | wc -l   # 37 package-level config
 sed -n '1,30p'  .github/workflows/tests.yml   # triggers: every PR + main/develop/v4
 grep -n 'affected --target=lint' .github/workflows/tests.yml
 sed -n '625,660p' .github/workflows/tests.yml # aggregate test_result exits 1 if lint fails
+
+# ============================================================================
+# strapi/strapi -- PHASE 3 (full evaluation) command log, 2026-07-18
+# URL: https://github.com/strapi/strapi.git
+# SHA: 878314aff3a80bfd0671ab10875193bf4def82ca (verified below)
+# Evaluator: ts-js modularity evaluator; protocol: agents/EVALUATION-PROTOCOL.md
+# Tools: git 2.50.1, cloc 2.10, python3 3.9.4 (stdlib), node v22.9.0,
+#        dependency-cruiser 18.1.0 + typescript 5.9.3 (local prefix, see step 12)
+# Execute from the lab root.
+# ============================================================================
+
+# 10. Verify pin
+git -C workdir/strapi rev-parse HEAD    # 878314aff3a80bfd0671ab10875193bf4def82ca
+
+# 11. LOC (canonical screening invocations re-run, JSON persisted this time)
+( cd workdir/strapi && cloc --json --quiet --fullpath \
+    --not-match-d '(\.yarn|node_modules|/dist/|/build/|coverage)' . \
+    > ../../data/raw/strapi/cloc_total.json )
+# loc_total = SUM.code = 610339 (23 lines fewer than screening's 610862 read on
+# the same tree: cloc duplicate-file heuristics; screening value kept in repos.csv,
+# Phase 3 records this rerun)
+( cd workdir/strapi && cloc --json --quiet --fullpath \
+    --not-match-d '(\.yarn|node_modules|/dist/|/build/|coverage|__tests__|__mocks__|/tests/|/test/|/e2e/|translations|/fixtures/|admin-test-utils|api-tests|eslint-config-custom|packages/utils/tsconfig|vitest-config)' \
+    --not-match-f '(\.test\.|\.spec\.|\.d\.ts$)' packages \
+    > ../../data/raw/strapi/cloc_app.json )
+# loc_application = code languages: TypeScript 226447 + JavaScript 8381 + JSX 2256
+#                   + Handlebars 361 + HTML 198 = 237643
+
+# 12. Graph extraction: dependency-cruiser with TS 5 in a repo-relative prefix
+#     (machine-global typescript is 7.0.2, unsupported by dependency-cruiser 18)
+npm install --prefix workdir/.depcruise-tools dependency-cruiser@18.1.0 typescript@5.9.3
+( cd workdir/strapi && ../.depcruise-tools/node_modules/.bin/depcruise \
+    --config ../../data/raw/strapi/depcruise.config.cjs \
+    --output-type json --no-progress packages \
+    > ../../data/raw/strapi/depcruise.json 2> ../../data/raw/strapi/depcruise.err )
+# 3110 files parsed vs 3079 by the find census (delta = extensionless bin scripts
+# depcruise picked up); cross-workspace imports left unresolved by design and
+# resolved in step 13 against manifest names + exports maps.
+
+# 13. Module graph, declared-vs-actual, cycles, fans, instability, newman_q,
+#     API boundary ratio, sites frame (writes graph.json + sites.jsonl)
+python3 scripts/strapi_graph.py
+
+# 14. CCI (canonical windows, Amendment 2 bot exclusion)
+python3 scripts/git_cci.py --repo workdir/strapi --map data/module-maps/strapi.json \
+    --pin-date 2026-07-17 > data/raw/strapi/cci.json
+# 15. per-PR aggregated CCI + span stats + release-bump sensitivity variant
+python3 data/raw/strapi/cci_perpr.py    # writes data/raw/strapi/cci-perpr.json
+
+# 16. Public surface at HEAD (complexity_concentration)
+python3 scripts/strapi_surface.py --root workdir/strapi --out data/raw/strapi/surface_head.json
+# max 158 (admin) / mean 11.027 over 37 modules = 14.3284
+
+# 17. Contract stability: two latest repo-global minors v5.49.0 -> v5.50.0
+#     (patch releases 5.50.1/5.50.2 skipped; prereleases none at these tags)
+git -C workdir/strapi tag | grep -E '^v?[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -8
+( cd workdir/strapi && git worktree add --no-checkout --detach ../strapi-v5.49.0 v5.49.0 )
+( cd workdir/strapi-v5.49.0 && git sparse-checkout set --no-cone \
+    'packages/*/*/package.json' 'packages/*/*/src/**' 'packages/*/*/admin/src/**' \
+    'packages/*/*/server/src/**' 'packages/*/*/shared/**' 'packages/*/*/_internal/**' \
+    'packages/*/*/ee/**' && git checkout )
+( cd workdir/strapi && git worktree add --no-checkout --detach ../strapi-v5.50.0 v5.50.0 )
+( cd workdir/strapi-v5.50.0 && git sparse-checkout set --no-cone \
+    'packages/*/*/package.json' 'packages/*/*/src/**' 'packages/*/*/admin/src/**' \
+    'packages/*/*/server/src/**' 'packages/*/*/shared/**' 'packages/*/*/_internal/**' \
+    'packages/*/*/ee/**' && git checkout )
+python3 scripts/strapi_surface.py --root workdir/strapi-v5.49.0 --out data/raw/strapi/surface_v5.49.0.json
+python3 scripts/strapi_surface.py --root workdir/strapi-v5.50.0 --out data/raw/strapi/surface_v5.50.0.json
+python3 - <<'PYEOF'
+import json
+a=json.load(open('data/raw/strapi/surface_v5.49.0.json'))
+b=json.load(open('data/raw/strapi/surface_v5.50.0.json'))
+prev=ret=0
+for m,syms in a['surfaces'].items():
+    if syms is None: continue
+    sa=set(syms); sb=set(b['surfaces'].get(m) or [])
+    prev+=len(sa); ret+=len(sa&sb)
+print('prev',prev,'retained',ret,'stability',round(ret/prev,4))  # 383 383 1.0
+PYEOF
+( cd workdir/strapi && git worktree remove --force ../strapi-v5.49.0 \
+                    && git worktree remove --force ../strapi-v5.50.0 )
+
+# 18. ISI two-stage sample, seed 20260718 (writes isi-drawn.json; classification
+#     logged in data/raw/strapi/isi-sample.md)
+python3 - <<'PYEOF'
+import json, random
+from collections import defaultdict
+sites=[json.loads(l) for l in open('data/raw/strapi/sites.jsonl')]
+pairs=defaultdict(list)
+for s in sites: pairs[(s['src_mod'],s['dst_mod'])].append(s)
+plist=sorted(pairs); weights=[len(pairs[p]) for p in plist]
+rng=random.Random(20260718)
+drawn=[]; used=set()
+while len(drawn)<20:
+    p=rng.choices(plist,weights=weights,k=1)[0]
+    cand=[s for s in pairs[p] if id(s) not in used]
+    if not cand: continue
+    s=rng.choice(cand); used.add(id(s)); drawn.append(s)
+json.dump(drawn, open('data/raw/strapi/isi-drawn.json','w'), indent=1)
+PYEOF
+
+# 19. Runtime string-reference channels (counted, never merged into edges):
+#     uid_admin 640, uid_plugin 492, uid_api 38, registry_getService 679,
+#     strapi.plugin( 202, strapi.service( 79, eventhub 48 emit + 8 listen, ...
+python3 data/raw/strapi/channels_count.py
+
+# 20. Adoption evidence (Study A)
+ls workdir/strapi/.github/CODEOWNERS                      # absent
+grep -n 'affected --target' workdir/strapi/.github/workflows/tests.yml
+grep -l -E '"(prom-client|@opentelemetry/[a-z-]+|hot-shots|node-statsd|dd-trace)"' \
+    workdir/strapi/packages/*/package.json workdir/strapi/packages/*/*/package.json  # none
+find workdir/strapi/packages -type d -name content-types -not -path '*node_modules*' -not -path '*dist*'
+find workdir/strapi/packages -type d -name migrations -not -path '*node_modules*' -not -path '*dist*'
+# saga/compensat/outbox grep over non-test package sources: 0 hits

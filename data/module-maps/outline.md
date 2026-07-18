@@ -90,8 +90,15 @@ domain core is a single blob.
 
 ## Guarded-edge annotations
 
-None recorded at screening (no declared graph exists; group C). To be revisited at
-full evaluation.
+No declared graph exists (group C), so no violation edges to annotate. Full
+evaluation (2026-07-18) recorded the guarded wiring on the runtime channel instead:
+12 of the 17 hook-registering plugin server indexes wrap `PluginManager.add` in an
+env-credential guard (`if (enabled)`, e.g. `plugins/slack/server/index.ts`
+requires SLACK_CLIENT_ID + SLACK_CLIENT_SECRET). The 4 static core->plugin import
+edges are unguarded hard imports (`server/models/AuthenticationProvider.ts:30-32`
+under a "TODO: Avoid this hardcoding of plugins" comment, and `shared/schema.ts:11`
+importing `plugins/notion/shared/types`); they bypass the plugin entrypoint
+convention (plugins/*/server/index).
 
 ## Invisible channels to quantify at full evaluation (not merged into edges)
 
@@ -106,4 +113,21 @@ full evaluation.
 
 ## Adapter deltas from the paper's metric definitions
 
-None at screening.
+Recorded at full evaluation (2026-07-18):
+
+1. complexity_concentration and contract_stability use the path-derived
+   exported-symbol surface as the public-surface proxy (playbook §4 split): outline
+   has no public-surface convention in core (no barrels, no @internal, no exports
+   maps). api_boundary_ratio stays n/c `no-public-surface-convention`; the
+   plugin-side entrypoint convention (plugins/*/server/index) covers only the 4
+   core->plugin edges, and 0 of 4 go through it.
+2. contract_stability compares tags v1.8.0 -> v1.9.0 (two latest repo-global
+   minors; v1.9.1 patch and v1.9.2-0 prerelease skipped) over (filepath, exported
+   symbol) pairs in server/+shared/+plugins/.
+3. Channel-merging rule: PluginManager Hook registry, Sequelize string scopes, and
+   the string event bus are counted in string_reference_channels and NEVER merged
+   into graph edges.
+4. CCI consumes the frozen map globs directly (scripts/git_cci.py has no exclude
+   support): locale/migration paths under server|shared match the residual glob and
+   count as core touches; single-module effect only, and translation-sync commits
+   are bot-excluded (Translate-O-Tron).

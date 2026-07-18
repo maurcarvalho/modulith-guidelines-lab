@@ -1,0 +1,327 @@
+{
+  "repo": "documenso/documenso",
+  "sha": "40472bc26c1a78f4c77507e967253a0b2a68d3e7",
+  "modules": [
+    "remix",
+    "openpage-api",
+    "api",
+    "auth",
+    "ee",
+    "email",
+    "lib",
+    "prisma",
+    "signing",
+    "trpc",
+    "ui"
+  ],
+  "declared_edges": [
+    [
+      "api",
+      "lib"
+    ],
+    [
+      "api",
+      "prisma"
+    ],
+    [
+      "auth",
+      "lib"
+    ],
+    [
+      "auth",
+      "prisma"
+    ],
+    [
+      "ee",
+      "lib"
+    ],
+    [
+      "ee",
+      "prisma"
+    ],
+    [
+      "lib",
+      "email"
+    ],
+    [
+      "lib",
+      "prisma"
+    ],
+    [
+      "lib",
+      "signing"
+    ],
+    [
+      "openpage-api",
+      "prisma"
+    ],
+    [
+      "remix",
+      "api"
+    ],
+    [
+      "remix",
+      "auth"
+    ],
+    [
+      "remix",
+      "ee"
+    ],
+    [
+      "remix",
+      "lib"
+    ],
+    [
+      "remix",
+      "prisma"
+    ],
+    [
+      "remix",
+      "trpc"
+    ],
+    [
+      "remix",
+      "ui"
+    ],
+    [
+      "trpc",
+      "lib"
+    ],
+    [
+      "trpc",
+      "prisma"
+    ],
+    [
+      "ui",
+      "lib"
+    ]
+  ],
+  "actual_edges": {
+    "api->ee": 1,
+    "api->lib": 53,
+    "api->prisma": 1,
+    "api->remix": 1,
+    "api->trpc": 1,
+    "auth->ee": 1,
+    "auth->lib": 75,
+    "auth->prisma": 11,
+    "ee->auth": 2,
+    "ee->email": 2,
+    "ee->lib": 121,
+    "ee->prisma": 20,
+    "email->lib": 21,
+    "lib->auth": 3,
+    "lib->ee": 8,
+    "lib->email": 41,
+    "lib->prisma": 285,
+    "lib->remix": 1,
+    "lib->signing": 1,
+    "lib->trpc": 13,
+    "lib->ui": 13,
+    "openpage-api->prisma": 3,
+    "prisma->lib": 11,
+    "remix->api": 1,
+    "remix->auth": 60,
+    "remix->ee": 20,
+    "remix->lib": 1252,
+    "remix->prisma": 51,
+    "remix->trpc": 326,
+    "remix->ui": 1582,
+    "signing->lib": 5,
+    "trpc->auth": 2,
+    "trpc->ee": 30,
+    "trpc->lib": 830,
+    "trpc->prisma": 210,
+    "trpc->remix": 1,
+    "ui->ee": 1,
+    "ui->lib": 180,
+    "ui->trpc": 4
+  },
+  "actual_edge_count": 39,
+  "declared_edge_count": 20,
+  "violations": [
+    "api->ee",
+    "api->remix",
+    "api->trpc",
+    "auth->ee",
+    "ee->auth",
+    "ee->email",
+    "email->lib",
+    "lib->auth",
+    "lib->ee",
+    "lib->remix",
+    "lib->trpc",
+    "lib->ui",
+    "prisma->lib",
+    "signing->lib",
+    "trpc->auth",
+    "trpc->ee",
+    "trpc->remix",
+    "ui->ee",
+    "ui->trpc"
+  ],
+  "violation_sites": {
+    "api->ee": 1,
+    "api->remix": 1,
+    "api->trpc": 1,
+    "auth->ee": 1,
+    "ee->auth": 2,
+    "ee->email": 2,
+    "email->lib": 21,
+    "lib->auth": 3,
+    "lib->ee": 8,
+    "lib->remix": 1,
+    "lib->trpc": 13,
+    "lib->ui": 13,
+    "prisma->lib": 11,
+    "signing->lib": 5,
+    "trpc->auth": 2,
+    "trpc->ee": 30,
+    "trpc->remix": 1,
+    "ui->ee": 1,
+    "ui->trpc": 4
+  },
+  "declared_unused_edges": [],
+  "type_only_sites": {
+    "api->lib": 2,
+    "api->remix": 1,
+    "auth->lib": 3,
+    "ee->lib": 10,
+    "ee->prisma": 2,
+    "email->lib": 3,
+    "lib->auth": 1,
+    "lib->email": 2,
+    "lib->prisma": 7,
+    "lib->remix": 1,
+    "lib->trpc": 10,
+    "lib->ui": 4,
+    "prisma->lib": 8,
+    "remix->auth": 2,
+    "remix->ee": 2,
+    "remix->lib": 105,
+    "remix->prisma": 20,
+    "remix->trpc": 66,
+    "remix->ui": 51,
+    "trpc->auth": 1,
+    "trpc->lib": 23,
+    "trpc->remix": 1,
+    "ui->lib": 25
+  },
+  "type_only_share_cross_module": 0.0667,
+  "bare_specifier_sites": 387,
+  "deep_specifier_sites": 4854,
+  "relative_cross_module_sites": 3,
+  "api_boundary_ratio": 0.0738,
+  "cross_module_sites_total": 5244,
+  "edges_to_excluded_packages": {
+    "packages/tsconfig": 2,
+    "packages/assets": 9,
+    "packages/tailwind-config": 2
+  },
+  "unresolved_internal_specifiers": 286,
+  "unresolved_examples": [
+    [
+      "packages/lib/utils/teams.ts",
+      "@documenso/prisma/generated/types"
+    ],
+    [
+      "packages/email/mailer.ts",
+      "@documenso/nodemailer-resend"
+    ],
+    [
+      "packages/email/transports/build-transport.ts",
+      "@documenso/nodemailer-resend"
+    ],
+    [
+      "packages/lib/types/organisation.ts",
+      "@documenso/prisma/generated/zod/modelSchema/OrganisationClaimSchema"
+    ],
+    [
+      "packages/lib/types/organisation.ts",
+      "@documenso/prisma/generated/zod/modelSchema/OrganisationSchema"
+    ],
+    [
+      "packages/lib/types/recipient.ts",
+      "@documenso/prisma/generated/zod/modelSchema/RecipientSchema"
+    ],
+    [
+      "packages/lib/types/recipient.ts",
+      "@documenso/prisma/generated/zod/modelSchema/TeamSchema"
+    ],
+    [
+      "packages/lib/types/recipient.ts",
+      "@documenso/prisma/generated/zod/modelSchema/UserSchema"
+    ],
+    [
+      "packages/lib/types/field.ts",
+      "@documenso/prisma/generated/zod/modelSchema/FieldSchema"
+    ],
+    [
+      "packages/lib/types/document.ts",
+      "@documenso/prisma/generated/zod/modelSchema/DocumentDataSchema"
+    ]
+  ],
+  "fan_in": {
+    "remix": 3,
+    "openpage-api": 0,
+    "api": 1,
+    "auth": 4,
+    "ee": 6,
+    "email": 2,
+    "lib": 9,
+    "prisma": 7,
+    "signing": 1,
+    "trpc": 4,
+    "ui": 2
+  },
+  "fan_out": {
+    "remix": 7,
+    "openpage-api": 1,
+    "api": 5,
+    "auth": 3,
+    "ee": 4,
+    "email": 1,
+    "lib": 8,
+    "prisma": 1,
+    "signing": 1,
+    "trpc": 5,
+    "ui": 3
+  },
+  "fan_in_median": 3,
+  "fan_out_median": 3,
+  "fan_in_max": 9,
+  "fan_out_max": 8,
+  "instability_mean": 0.5406,
+  "cycles": [
+    [
+      "api",
+      "auth",
+      "ee",
+      "email",
+      "lib",
+      "prisma",
+      "remix",
+      "signing",
+      "trpc",
+      "ui"
+    ]
+  ],
+  "newman_q": 0.2059,
+  "file_nodes": 1879,
+  "file_edges": 9183,
+  "dependency_attraction": 0.8182,
+  "external_surface_files": {
+    "remix": 2,
+    "openpage-api": 0,
+    "api": 1,
+    "auth": 8,
+    "ee": 27,
+    "email": 31,
+    "lib": 379,
+    "prisma": 48,
+    "signing": 1,
+    "trpc": 57,
+    "ui": 99
+  },
+  "complexity_concentration": 6.3844
+}

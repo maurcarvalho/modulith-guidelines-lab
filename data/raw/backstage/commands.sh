@@ -77,3 +77,90 @@ sed -n 1,10p .github/workflows/ci.yml                 # on: pull_request
 git log --since="24 months" --merges --oneline | wc -l   # 5618 'Merge pull request #N'
 git log --no-merges --since="24 months" --format='%s' | grep -cE '\(#[0-9]+\)$'  # 254
 # -> merge-commit convention (merge density ~30%, squash-suffix share tiny)
+
+# ============================================================================
+# PHASE 3 FULL EVALUATION (2026-07-18)
+# Repo: backstage/backstage @ 79c1d5836203d1876c6fde9b9a19c517236331d6
+# Clone URL: https://github.com/backstage/backstage.git (clone date 2026-07-17)
+# Tools: git 2.50.1, python3 3.9.4 (stdlib; pin deviation in scripts/ENVIRONMENT.md)
+# Execute from the lab root. LOC values reused from the screening cloc runs
+# above (same SHA, same canonical exclusion list).
+# ============================================================================
+
+# 0. Verify pinned SHA
+git -C workdir/backstage rev-parse HEAD   # 79c1d5836203d1876c6fde9b9a19c517236331d6
+
+# 1. Actual + declared graph, file-level graph, surface counts
+#    (custom resolver: bare workspace-package specifiers, longest-name match;
+#    dependency-cruiser not used: would require full yarn install; edges
+#    spot-verified -> graph_precision scan-verified)
+python3 scripts/backstage_graph.py --repo workdir/backstage \
+  --map data/module-maps/backstage.json --out data/raw/backstage/graph.json
+# -> modules 229 | declared prod edges 1273 | actual edges 1580(raw) | sites 6081
+#    | cross-relative 152 | file nodes 5435
+
+# 2. Graph metrics (violation semantics, template/false-site drops, variants
+#    documented in the script header and module-map Study B annotations)
+python3 scripts/backstage_metrics.py --repo workdir/backstage \
+  --graph data/raw/backstage/graph.json --out data/raw/backstage/metrics-graph.json
+# -> edges_actual 1624, violations_headline 100 (all waived-relative),
+#    mechanism-faithful value violations 0, cycles 2 (largest SCC 74, full graph),
+#    prod value variant: 1164 edges, 5 two-cycles, attraction 0.5022,
+#    newman_q 0.5898, complexity_concentration 23.2883, api_boundary_ratio 0.9751
+
+# Verification greps behind the semantics decisions:
+grep -n "eslint-disable-next-line @backstage/no-relative-monorepo-imports" \
+  workdir/backstage/packages/backend-app-api/src/wiring/ServiceRegistry.ts
+grep -rn "ignorePatterns" workdir/backstage/packages/create-app/.eslintrc.js
+sed -n '356,366p;400,410p' workdir/backstage/packages/eslint-plugin/rules/no-undeclared-imports.js
+sed -n '55,70p' "workdir/backstage/packages/repo-tools/src/commands/package/schema/openapi/generate/server.ts"
+sed -n '20,26p' workdir/backstage/packages/cli-module-migrate/src/commands/packageLintConfigs.ts
+grep -rn '"inline": *true\|inline: true' workdir/backstage/packages/*/package.json workdir/backstage/plugins/*/package.json
+
+# 3. CCI (protocol windows, Amendment 2 default bot pattern covers all five
+#    audited bots incl. renovate 1553 and copilot-swe-agent[bot])
+python3 scripts/git_cci.py --repo workdir/backstage \
+  --map data/module-maps/backstage.json --pin-date 2026-07-17 \
+  > data/raw/backstage/cci.json
+# -> n50 0.30, n200 0.22, months12 0.2112 (3741 commits), bots excluded 6524,
+#    pr_linkage_share 0.035 << 0.5 -> per_pr n/c no-pr-linkage; merge-commit
+
+# 4. Giant sampling (229 > 200): 10 most central + 10 stratified random,
+#    seed 20260718 -> data/raw/backstage/sample20.json (inline python logged
+#    in the evaluation session; selection reproducible from metrics-graph.json
+#    fan_in/fan_out with random.seed(20260718), 7 plugins + 3 packages)
+
+# 5. Contract stability: two latest repo-global minor tags v1.52.0 -> v1.53.0,
+#    export identifiers parsed from report*.api.md at each tag (git show
+#    on-demand blob fetch), 20 sampled modules
+git -C workdir/backstage tag | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -2
+# (inline python logged in session; result data/raw/backstage/contract-stability.json)
+# -> aggregate 1.0 (715/715 symbols retained; 3 sampled modules n/c no report)
+
+# 6. ISI two-stage draw (seed 20260718) over 601-site frame (importer in
+#    sample20) -> data/raw/backstage/isi-draw.json; snippets + classifications
+#    in data/raw/backstage/isi-sample.md  -> ISI 18/20 = 0.90
+
+# 7. Study A adoption evidence
+head -20 workdir/backstage/.github/CODEOWNERS && grep -c "^/plugins/\|^/packages/" workdir/backstage/.github/CODEOWNERS   # 56 module lines
+find workdir/backstage/plugins workdir/backstage/packages -maxdepth 3 -name migrations -type d | wc -l                    # 11 per-plugin migration dirs
+grep -rl "@opentelemetry" --include=package.json workdir/backstage/packages workdir/backstage/plugins | head              # otel
+grep -n "since" workdir/backstage/.github/workflows/ci.yml | head                                                         # affected-only lint+test
+grep -rn "apiVersion" workdir/backstage/packages/catalog-model/src/entity/Entity.ts | head -1                             # versioned entity envelope
+grep -ril "outbox\|saga\|compensat" --include="*.ts" workdir/backstage/packages workdir/backstage/plugins | head          # no compensation logic
+sed -n '50,58p' workdir/backstage/packages/backend-defaults/src/alpha/entrypoints/metrics/DefaultMetricsService.ts        # meter name = plugin scope
+
+# 8. String-reference channel counts (non-test .ts/.tsx under packages+plugins)
+grep -rE "createApiRef(<|\()" --include="*.ts" --include="*.tsx" workdir/backstage/packages workdir/backstage/plugins | grep -v -E '\.test\.|\.stories\.|__mocks__|__fixtures__' | wc -l   # 72
+grep -rE "createExtensionPoint(<|\()" --include="*.ts" --include="*.tsx" workdir/backstage/packages workdir/backstage/plugins | grep -v -E '\.test\.|\.stories\.' | wc -l                  # 43
+grep -rE "createServiceRef(<|\()" --include="*.ts" workdir/backstage/packages workdir/backstage/plugins | grep -v -E '\.test\.' | wc -l                                                    # 49
+grep -rE "createRouteRef\(" --include="*.ts" --include="*.tsx" workdir/backstage/packages workdir/backstage/plugins | grep -v -E '\.test\.|\.stories\.' | wc -l                            # 37 (+10 createExternalRouteRef)
+grep -rE "createExternalRouteRef\(" --include="*.ts" --include="*.tsx" workdir/backstage/packages workdir/backstage/plugins | grep -v -E '\.test\.|\.stories\.' | wc -l                     # 10
+grep -r "eventsServiceRef" --include="*.ts" workdir/backstage/packages workdir/backstage/plugins -l | grep -v -E '\.test\.' | xargs grep -o "eventsServiceRef" | wc -l                      # 67
+grep -r "signalsServiceRef" --include="*.ts" workdir/backstage/packages workdir/backstage/plugins -l | grep -v -E '\.test\.' | xargs grep -o "signalsServiceRef" | wc -l                    # 7
+grep -c "config.has(" workdir/backstage/packages/backend/src/index.ts                                                     # 1 config-guarded dynamic load
+# computed dynamic imports: 27 (from scripts/backstage_graph.py output)
+
+# 9. Consolidated outputs
+# data/raw/backstage/metrics.json (superset of record), adoption.json,
+# isi-sample.md, sample20.json, contract-stability.json, cci.json, graph.json

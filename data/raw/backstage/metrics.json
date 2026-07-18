@@ -1,0 +1,290 @@
+{
+ "repo": "backstage/backstage",
+ "url": "https://github.com/backstage/backstage.git",
+ "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 1674577,
+ "loc_application": 326783,
+ "loc_by_language": {
+  "TypeScript": 303461,
+  "CSS": 13077,
+  "JavaScript": 7087,
+  "Handlebars": 2413,
+  "Mustache": 465,
+  "HTML": 280
+ },
+ "mechanism_claimed": "plugin architecture (the whole product)",
+ "ground_truth_found": true,
+ "ground_truth_artifact": "root package.json workspaces ['packages/*','plugins/*']; per-package package.json manifests declare units AND edges; in-repo @backstage/eslint-plugin enforces at error severity, CI-blocking",
+ "modules_declared": 229,
+ "modules_detected": 229,
+ "module_map_coverage": 1.0,
+ "edges_declared": 1273,
+ "edges_declared_dev": 649,
+ "edges_actual": 1624,
+ "sites_actual": 6097,
+ "violations": 100,
+ "violation_rate": 0.0616,
+ "violations_detail": {
+  "semantics": "actual edge absent from the importer manifest in ANY dependency field (dependencies/devDependencies/peerDependencies), backstage.inline-sanctioned targets exempt",
+  "waived_relative_only_edges": 100,
+  "mechanism_faithful_value_sites": 0,
+  "role_aware_edges": 111,
+  "role_aware_note": "role-aware variant (prod-role sites needing prod declaration) counts 111 edges, dominated by the same waived relative sites and by type-only imports that the repo's rule delegates to a separate repo-tools check",
+  "inline_sanctioned_edges": 24,
+  "inline_packages": [
+   "@backstage/connections-node",
+   "@internal/backend",
+   "@internal/cli",
+   "@internal/frontend",
+   "@internal/opaque",
+   "@internal/scaffolder"
+  ],
+  "false_string_literal_sites_dropped": 2,
+  "template_dir_sites_dropped": 134
+ },
+ "declared_unused_edges": 114,
+ "cycles": 2,
+ "largest_cycle_size": 74,
+ "fan_in_max": 225,
+ "fan_in_median": 2,
+ "fan_out_max": 72,
+ "fan_out_median": 6,
+ "median_fan_in": 2,
+ "median_fan_out": 6,
+ "instability_mean": 0.7292,
+ "newman_q": 0.5898,
+ "newman_detail": {
+  "nodes": 5435,
+  "undirected_deduped_edges": 14330,
+  "intra_module_share": 0.6089
+ },
+ "dependency_attraction": 0.9825,
+ "dependency_attraction_detail": {
+  "max_fan_in_module": "@backstage/cli",
+  "note": "fan-in 225 of 229 is the repo's own build/lint CLI required by every package root .eslintrc.js (dev-role tooling edges); production value-graph variant below"
+ },
+ "prod_value_variant": {
+  "edges": 1164,
+  "cycles": 5,
+  "largest_cycle_size": 2,
+  "cycle_list": [
+   [
+    "@backstage/backend-plugin-api",
+    "@backstage/plugin-permission-node"
+   ],
+   [
+    "@backstage/cli-node",
+    "@internal/cli"
+   ],
+   [
+    "@backstage/core-compat-api",
+    "@backstage/plugin-catalog-react"
+   ],
+   [
+    "@backstage/frontend-plugin-api",
+    "@internal/frontend"
+   ],
+   [
+    "@backstage/plugin-scaffolder-react",
+    "@internal/scaffolder"
+   ]
+  ],
+  "fan_in_max": 115,
+  "fan_in_median": 1,
+  "fan_out_max": 35,
+  "fan_out_median": 4,
+  "dependency_attraction": 0.5022,
+  "instability_mean": 0.7267,
+  "top_fan_in": [
+   [
+    "@backstage/backend-plugin-api",
+    115
+   ],
+   [
+    "@backstage/errors",
+    104
+   ],
+   [
+    "@backstage/config",
+    85
+   ],
+   [
+    "@backstage/types",
+    76
+   ],
+   [
+    "@backstage/catalog-model",
+    62
+   ]
+  ]
+ },
+ "complexity_concentration": 23.2883,
+ "complexity_concentration_detail": {
+  "packages_with_api_reports": 212,
+  "largest": "@backstage/ui",
+  "largest_exports": 455,
+  "mean_exports": 19.5,
+  "over_all_229_incl_zero_surface": 25.1557
+ },
+ "api_boundary_ratio": 0.9751,
+ "api_boundary_detail": {
+  "public_sites": 5945,
+  "deep_sites": 152,
+  "relative_escape_sites": 152,
+  "type_only_sites": 129,
+  "dynamic_import_sites": 67
+ },
+ "contract_stability": 1.0,
+ "contract_stability_detail": {
+  "prev_tag": "v1.52.0",
+  "curr_tag": "v1.53.0",
+  "total_prev_symbols": 715,
+  "total_retained": 715,
+  "modules_evaluated": 17,
+  "modules_nc_no_report": 3,
+  "scope": "20 sampled modules (giant-sampling rule); method: export-declaration identifiers parsed from api-extractor report*.api.md at each tag"
+ },
+ "isi": {
+  "value": 0.9,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 18,
+   "model": 1,
+   "functional": 0,
+   "intrusive": 1
+  },
+  "seed": 20260718,
+  "frame": "601 non-test cross-module sites whose importer is in the 20-module sample"
+ },
+ "god_modules": [
+  "@backstage/backend-defaults",
+  "@backstage/backend-openapi-utils",
+  "@backstage/backend-plugin-api",
+  "@backstage/backend-test-utils",
+  "@backstage/catalog-client",
+  "@backstage/catalog-model",
+  "@backstage/cli",
+  "@backstage/cli-common",
+  "@backstage/cli-module-new",
+  "@backstage/cli-node",
+  "@backstage/config",
+  "@backstage/config-loader",
+  "@backstage/core-app-api",
+  "@backstage/core-components",
+  "@backstage/core-plugin-api",
+  "@backstage/create-app",
+  "@backstage/dev-utils",
+  "@backstage/errors",
+  "@backstage/filter-predicates",
+  "@backstage/frontend-defaults",
+  "@backstage/frontend-plugin-api",
+  "@backstage/integration",
+  "@backstage/integration-react",
+  "@backstage/plugin-auth-backend",
+  "@backstage/plugin-auth-node",
+  "@backstage/plugin-catalog",
+  "@backstage/plugin-catalog-backend",
+  "@backstage/plugin-catalog-common",
+  "@backstage/plugin-catalog-node",
+  "@backstage/plugin-catalog-react",
+  "@backstage/plugin-events-node",
+  "@backstage/plugin-kubernetes-common",
+  "@backstage/plugin-permission-common",
+  "@backstage/plugin-permission-node",
+  "@backstage/plugin-permission-react",
+  "@backstage/plugin-scaffolder",
+  "@backstage/plugin-scaffolder-common",
+  "@backstage/plugin-scaffolder-node",
+  "@backstage/plugin-search-backend-node",
+  "@backstage/plugin-search-common",
+  "@backstage/plugin-techdocs-react",
+  "@backstage/theme",
+  "@backstage/types",
+  "@backstage/ui",
+  "@backstage/version-bridge",
+  "@internal/opaque",
+  "example-app",
+  "example-app-legacy",
+  "example-backend"
+ ],
+ "god_modules_note": "49 of 229 modules exceed 3x median fan (median fan-in 2, fan-out 6) on the full graph; dominated by framework interface/utility packages, which is the designed hub topology of a plugin platform",
+ "cci": {
+  "n50": 0.3,
+  "n200": 0.22,
+  "months12": 0.2112,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 3741,
+   "per_pr_units": 0
+  },
+  "pr_linkage_share": {
+   "n50": 0.0,
+   "n200": 0.035,
+   "months12": 0.0369
+  },
+  "bot_commits_excluded": 6524,
+  "all_history": {
+   "commits_counted": 25743,
+   "multi_module": 4949,
+   "cci": 0.1922,
+   "pr_linkage_share": 0.0205
+  }
+ },
+ "merge_convention": "merge-commit",
+ "adoption_json_path": "data/raw/backstage/adoption.json",
+ "module_map_path": "data/module-maps/backstage.md",
+ "commands_path": "data/raw/backstage/commands.sh",
+ "guarded_violations": 100,
+ "guarded_violations_note": "all 100 violation edges consist solely of waiver-annotated sites (explicit eslint-disable @backstage/no-relative-monorepo-imports), almost all build-time package.json version-pin reads in create-app/cli-module-new; adapter reading of the guarded/optional annotation, logged in the module map",
+ "string_reference_channels": {
+  "api_refs_di": 72,
+  "extension_points": 43,
+  "service_refs_di": 49,
+  "route_refs": 47,
+  "events_service_wiring": 67,
+  "signals_service_wiring": 7,
+  "config_guarded_dynamic_imports": 1,
+  "computed_dynamic_imports": 27,
+  "codegen_template_string_imports": 2
+ },
+ "graph_precision": "scan-verified",
+ "measurement_minutes": {
+  "map": 5,
+  "graph": 55,
+  "cci": 10,
+  "adoption": 20,
+  "isi": 30,
+  "total": 140
+ },
+ "sampled": true,
+ "sampling_criteria": "module count 229 > 200 triggers giant sampling. Whole-population computations stayed scripted and full (declared+actual graph, violations, cycles, fans, newman_q, surface counts, CCI). Per-module deep analyses restricted to 10 most central (total degree) + 10 stratified-random modules (7 plugins/3 packages matching the 158:71 composition, seed 20260718): contract_stability tag diff and the ISI site frame. Sample in data/raw/backstage/sample20.json",
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10 (screening invocation reused, same SHA)",
+  "python3 3.9.4 (stdlib; python3.13-pin deviation logged in scripts/ENVIRONMENT.md)",
+  "scripts/backstage_graph.py",
+  "scripts/backstage_metrics.py",
+  "scripts/git_cci.py"
+ ],
+ "detail_files": {
+  "graph": "data/raw/backstage/graph.json",
+  "graph_metrics": "data/raw/backstage/metrics-graph.json",
+  "cci": "data/raw/backstage/cci.json",
+  "contract_stability": "data/raw/backstage/contract-stability.json",
+  "isi": [
+   "data/raw/backstage/isi-sample.md",
+   "data/raw/backstage/isi-draw.json"
+  ],
+  "sample": "data/raw/backstage/sample20.json"
+ },
+ "verdict": "modular",
+ "rationale": "A 229-package plugin platform whose boundary mechanism is the most complete in the TS corpus: manifests declare both units and edges (1,273 prod edges), an in-repo ESLint plugin enforces them CI-blocking, and the measured Enforcement Gap on the policed channel is literally zero (0 undeclared value imports in linted files; the 100 headline violation edges are all waiver-annotated build-time package.json version-pin reads, guarded_violations=100). Structure metrics confirm the design: api_boundary_ratio 0.975, contract_stability 1.0 across v1.52.0->v1.53.0 (715/715 sampled symbols retained), ISI 0.90 with 18/20 sites at contract level, and a production value graph with no cycle larger than 2 (3 of 5 two-cycles are the sanctioned @internal inline channel). The paper's default gates still flag it: CCI n50 0.30 > 0.2 (co-change measured over an unusually fine 229-module partition), dependency attraction 0.98 > 0.8 (0.50 on the production variant; the max is the repo's own CLI referenced by every package's lint config), complexity concentration 23.3 > 3.0 (the design-system package vs a 19.5-export mean), which is threshold-sensitivity evidence, not coupling pathology. Verdict: modular.",
+ "caveats": "(1) Framework-monorepo character (screening judgment): the measured system is the platform composed by the in-repo reference deployable (packages/app + packages/backend) over the 229-package catalog; the same packages are published independently to npm, so results describe the monorepo's internal modularity, not an end-user installation. (2) Graph is a bare-specifier scan (graph_precision scan-verified): workspace imports are npm package names with no path aliases, so resolution is exact by construction; 2 string-literal false sites were found and dropped, and remaining in-string specifiers of declared packages could add site-count noise but not new edges. Runtime composition channels are invisible to the edge graph and counted in string_reference_channels (49 service refs, 72 api refs, 43 extension points, 67 events wirings, 27 computed dynamic imports). (3) Violation semantics: headline = actual edge absent from every manifest dependency field, with the backstage.inline channel (24 edges, 6 packages) exempt as rule-sanctioned; all 100 violation edges consist solely of eslint-disable-waived relative sites (mostly Rollup-extracted version pins that leave no runtime import), hence guarded_violations=100 and mechanism-faithful violations=0; type-only imports (129 sites, 11 pure-type edges) are exempt from the repo's rule (delegated to a repo-tools check) but counted as edges per protocol. (4) The full graph mixes prod, dev-harness, and root-config references per the frozen map: cycles=2 with a 74-member SCC and dependency_attraction 0.9825 (fan-in 225 = @backstage/cli via every package's .eslintrc.js) describe that mixed graph; the production value-graph variant (1,164 edges, 5 two-cycles, attraction 0.5022, top fan-in backend-plugin-api 115) is recorded in metrics.json and is the architecture-relevant reading. (5) CCI is measured over a 229-package partition, far finer than most corpus subjects; spans inflate mechanically relative to coarse maps. Merge-commit convention with 3.5% PR-suffixed subjects -> per-PR variant n/c no-pr-linkage. (6) Giant sampling (229>200): contract_stability (api-extractor report proxy; 3 of 20 sampled modules lack reports) and the ISI frame are computed on the 20-module sample (seed 20260718); whole-graph metrics are full-population. (7) ISI is the evaluator-LLM first pass (verified_share 0.0); saturation at contract level reflects the published-interface architecture. (8) complexity_concentration is computed over the 212 packages with api-extractor reports; the numerator (@backstage/ui, 455 exports) is the design-system component library, not a domain module. (9) LOC values reuse the screening cloc runs at the identical SHA; template dirs inside create-app/cli-module-new remain in loc_application but are excluded from the graph (134 sites) as eslint-ignored scaffolding payload."
+}

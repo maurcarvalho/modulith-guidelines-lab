@@ -70,3 +70,100 @@ find ghost apps koenig packages configs scripts e2e -maxdepth 3 -name package.js
 #   "lint:boundaries": "depcruise ghost/core/core apps --config .dependency-cruiser.cjs"
 # boundary_ci_blocking: true; .github/workflows/ci.yml job_lint step "Lint boundaries":
 #   pnpm nx run ghost-monorepo:lint:boundaries (error severity fails the job)
+
+# ============================================================
+# Phase: FULL EVALUATION (Phase 3), 2026-07-18
+# Repo: TryGhost/Ghost @ 6e15b9d5bcceffcfef78e488f30692ce370ba928
+# Tools: git 2.50.1, python3 3.9.4 (stdlib), node v22.23.1 (standalone),
+#        pnpm 11.13.1, dependency-cruiser 18.0.0 (repo-pinned via pnpm)
+# All paths relative to the lab root.
+# ============================================================
+
+# --- verify pin ---
+git -C workdir/ghost rev-parse HEAD    # 6e15b9d5bcceffcfef78e488f30692ce370ba928
+
+# --- toolchain: repo pins node ^22.23.1 + pnpm 11.13.1 (packageManager field);
+#     a standalone node v22.23.1 was used to run pnpm 11.13.1 (system node
+#     v22.9.0 is below pnpm 11's floor). Install with scripts skipped: ---
+# (from workdir/ghost)  pnpm install --ignore-scripts --frozen-lockfile
+#   -> Done in 26.3s, pnpm v11.13.1; lockfile supply-chain policies pass
+
+# --- declared + actual graph (own scan; canonical) ---
+python3 scripts/ghost_graph.py --repo workdir/ghost \
+  --map data/module-maps/ghost.json --out data/raw/ghost/graph.json
+# -> files mapped: 3930  declared edges: 58 (40 dep + 18 devDep)
+#    actual edges: 53  cross-module sites: 1602
+#    violations (actual not declared): 0 ; declared-unused: 5
+
+# --- repo's own boundary lint, re-executed (declared constraints) ---
+# (from workdir/ghost)
+# node_modules/.bin/depcruise ghost/core/core apps \
+#   --config .dependency-cruiser.cjs --output-type err-long
+#   -> exit 0: "no dependency violations found (3664 modules, 8101 dependencies cruised)"
+
+# --- tool cross-check graph (dependency-cruiser 18.0.0, measurement config) ---
+# (from workdir/ghost)
+# node_modules/.bin/depcruise ghost apps koenig packages \
+#   --config ../../data/raw/ghost/depcruise-graph.cjs --output-type json > depcruise-full.json
+python3 scripts/ghost_depcruise_collapse.py --json workdir/ghost/depcruise-full.json \
+  --map data/module-maps/ghost.json --repo workdir/ghost \
+  --out data/raw/ghost/depcruise-modules.json
+# -> module edges: 39 (all 39 contained in the scan's 53); unresolved 3275/14489
+#    (unresolved = @tryghost/* exports pointing at unbuilt dist/es outputs,
+#    ember 'ghost-admin/*' self-imports, vite '@/' aliases)
+
+# --- graph metrics (degrees, SCC, instability, attraction, newman_q,
+#     api_boundary_ratio, public-surface census) ---
+python3 scripts/ghost_metrics.py --repo workdir/ghost \
+  --map data/module-maps/ghost.json --graph data/raw/ghost/graph.json \
+  --out data/raw/ghost/metrics-graph.json
+# -> 34 modules, 53 edges, med fan-in 1.0, med fan-out 0.5, instability 0.3869,
+#    attraction 0.1765 (i18n fan-in 6 / 34), cycles 0, newman_q 0.6792 (8019
+#    file pairs), api_boundary_ratio 0.9981 (1599 entry / 3 deep / 0 relative),
+#    complexity_concentration 18.5144 (shade 409 / avg 22.1, named modules),
+#    god (fan-in rule only; fan-out median < 1 inert): admin-x-framework, i18n,
+#    kg-default-nodes, shade
+
+# --- CCI (Amendment 2 standard pattern; audit found no extra service accounts) ---
+python3 scripts/git_cci.py --repo workdir/ghost --map data/module-maps/ghost.json \
+  --pin-date 2026-07-17 > data/raw/ghost/cci.json
+# -> n50 0.54, n200 0.345, months12 0.22 (2764 commits), bots excluded 7952
+
+# --- per-PR CCI (squash; PR linkage 0.78 >= 0.5 in n50/n200) ---
+python3 scripts/ghost_cci_per_pr.py --repo workdir/ghost --map data/module-maps/ghost.json
+# -> n50: 50 units, per_pr 0.54 ; n200: 200 units, per_pr 0.345 (pure squash:
+#    every PR unit is one commit)
+
+# --- contract stability: two latest repo-global minor tags (v6.52.0 -> v6.53.0;
+#     v6.52.1 patch skipped, no prereleases/path-scoped tags) ---
+git -C workdir/ghost worktree add ../ghost-v6.52.0 v6.52.0
+git -C workdir/ghost worktree add ../ghost-v6.53.0 v6.53.0
+python3 scripts/ghost_contract_stability.py --prev workdir/ghost-v6.52.0 \
+  --cur workdir/ghost-v6.53.0 --map data/module-maps/ghost.json \
+  --out data/raw/ghost/contract-stability.json
+# -> prev 682 exports, cur 729, retained 672 -> 0.9853
+git -C workdir/ghost worktree remove ../ghost-v6.52.0
+git -C workdir/ghost worktree remove ../ghost-v6.53.0
+
+# --- ISI sample (two-stage pair-weighted, seed 20260718) ---
+python3 scripts/ghost_isi_sample.py --graph data/raw/ghost/graph.json \
+  --repo workdir/ghost --seed 20260718 --n 20
+# -> 20 sites logged + classified in data/raw/ghost/isi-sample.md ; ISI 17/20 = 0.85
+
+# --- Study A evidence greps (adoption.json) ---
+# grep -nE 'affected|nx run|filter' workdir/ghost/.github/workflows/ci.yml   # affected-only CI + blocking boundary lint (line 364-365)
+# cat workdir/ghost/.github/CODEOWNERS                                       # e2e/tinybird/parse-email-address only
+# python3 -c "...ghost/core/package.json deps..."                            # @tryghost/prometheus-metrics, @sentry/node, @tryghost/metrics
+# grep -rn "outbox" workdir/ghost/ghost/core/core ...                        # schema.js:1195 outbox table; no consumer at HEAD
+# grep -rni "accept-version" workdir/ghost/ghost workdir/ghost/apps ...      # api-version-compatibility service
+
+# --- string-reference channel counts ---
+# grep -rn "DomainEvents.dispatch|domainEvents.dispatch" ghost/core/core --include='*.js' --include='*.ts' | wc -l   # 34
+# grep -rn "lib/common/events" ghost/core/core --include='*.js' -l | wc -l                                          # 26
+# grep -c "events.emit(" -r ghost/core/core ... | sum                                                               # 11
+# grep -rn "getAdapter(" ghost/core/core ... | grep -v test | wc -l                                                 # 18
+# grep -rn "@service" ghost/admin/app --include='*.js' | wc -l                                                      # 482
+# grep -rn "owner.lookup(|getOwner(this).lookup(" ghost/admin/app --include='*.js' | wc -l                          # 4
+# grep -rn "await import(\`http" ghost/admin/app ...                                                                # 4 (koenig UMD via asset URL)
+# grep -rn "getFrontendAppConfig(" ghost/core/core/frontend --include='*.js' | grep -v "function" | wc -l           # 5
+# grep -rn "extends AdminXComponent" ghost/admin/app --include='*.js' | wc -l                                       # 1

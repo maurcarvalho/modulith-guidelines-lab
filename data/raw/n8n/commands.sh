@@ -77,3 +77,116 @@ rg -n 'lint' .github/workflows/ci-pull-requests.yml .github/workflows/ci-master.
 # => boundary_decl: manifest (per-package package.json in pnpm workspace)
 #    boundary_enforcement: dedicated-tool (turbo boundaries via scripts/check-boundaries.mjs)
 #    boundary_ci_blocking: true (ratchet: blocks any growth above the 168-issue baseline)
+
+# ============================================================================
+# n8n-io/n8n — PHASE 3 FULL EVALUATION commands, in execution order.
+# Clone URL: https://github.com/n8n-io/n8n.git
+# Pinned SHA: 26caaa876f2b787cd665631ce9cf656fd4abca01
+# Evaluation date: 2026-07-18. Run from the lab root.
+# Tools: git 2.50.1, cloc 2.10 (LOC reused from screening above), ripgrep 14.1.1,
+#   node 22.9.0, dependency-cruiser 18.1.0 (global npm), typescript 5.9.3
+#   (5.9.3 REQUIRED: typescript@7 native preview lacks the JS API depcruise needs),
+#   pnpm 10.32.1, turbo 2.9.15 (pnpm dlx), python3 3.9.4 (stdlib-only scripts).
+# ============================================================================
+
+# 9. Verify pin
+git -C workdir/n8n rev-parse HEAD    # 26caaa876f2b787cd665631ce9cf656fd4abca01
+
+# 10. Graph extraction (declared + actual + API boundary ratio + violation sites)
+#     depcruise needs typescript resolvable (NODE_PATH) and the workspace tsconfig
+#     preset package linked into node_modules (tooling shim, no source change):
+export PATH="$(npm prefix -g)/bin:$PATH"; export NODE_PATH="$(npm root -g)"
+npm install -g dependency-cruiser typescript@5.9.3
+mkdir -p workdir/n8n/node_modules/@n8n
+ln -sfn ../../packages/@n8n/typescript-config workdir/n8n/node_modules/@n8n/typescript-config
+mkdir -p tmp/n8n-depcruise
+python3 scripts/n8n_graph.py --repo workdir/n8n --map data/module-maps/n8n.json \
+  --raw-out tmp/n8n-depcruise --out data/raw/n8n/graph.json
+# -> files_in_graph 12931, sites 14065 (661 type-only, 2496 via .vue scan),
+#    edges_actual 173, edges_declared 182 (dev+peer+optional included),
+#    violations 3 edges / 47 sites, declared_unused 12, api_boundary_ratio 0.9868
+
+# 11. Repo-tool cross-validation: turbo boundaries (cold checkout, no install)
+cd workdir/n8n && pnpm dlx turbo@2.9.15 boundaries > ../../tmp/n8n-turbo-boundaries.txt 2>&1; cd ../..
+grep -oE '[0-9]+ issues found' tmp/n8n-turbo-boundaries.txt   # 604 issues (raw)
+grep -c 'import `@nodes-testing/[^`]*` leaves the package' tmp/n8n-turbo-boundaries.txt  # 409 (repo-exempted)
+grep -c 'cannot import package' tmp/n8n-turbo-boundaries.txt  # 153
+grep -c 'leaves the package' tmp/n8n-turbo-boundaries.txt     # 423
+grep -oE 'cannot import package `[^`]+`' tmp/n8n-turbo-boundaries.txt | sort | uniq -c | sort -rn
+# 604 - 409 exempted = 195 cold vs repo baseline .boundaries-baseline.json = 168
+# (POST-BUILD count per scripts/check-boundaries.mjs header, ~8 dist-tree issues
+#  + node_modules-present resolution of dev tooling); undeclared-WORKSPACE-package
+# class in non-test source: 6 sites (node-cli templates/shared -> n8n-workflow),
+# + 14 relative leaves-package (4 in non-test source: instance-ai evaluations)
+# == our 3 violation edges under the frozen map's attribution.
+
+# 12. Graph metrics (SCC, fans, instability, attraction, newman_q, surface proxy)
+python3 scripts/n8n_metrics.py --repo workdir/n8n --map data/module-maps/n8n.json \
+  --graph data/raw/n8n/graph.json > data/raw/n8n/graph_metrics.json
+# -> cycles 1 (n8n <-> @n8n/instance-ai), fan_in_max 21 (n8n-workflow),
+#    instability_mean 0.4742, dependency_attraction 0.375, newman_q 0.5187,
+#    complexity_concentration 14.8595 (nodes-base 7356 vs mean 495)
+
+# 13. CCI (Amendment 2 bot pattern covers all 6 audited [bot] accounts)
+python3 scripts/git_cci.py --repo workdir/n8n --map data/module-maps/n8n.json \
+  --pin-date 2026-07-17 > data/raw/n8n/cci.json
+# -> n50 0.32, n200 0.50, months12 0.3947 (6081 commits), 482 bot commits excluded,
+#    pr_linkage 1.0 in n50 (squash: per-PR grouping = identity)
+
+# 14. Contract stability: two latest repo-global minor tags (n8n@2.30.0, n8n@2.31.0;
+#     prereleases and path-scoped tags n8n-workflow@*/release/* skipped)
+git -C workdir/n8n tag -l 'n8n@*' | sort -V | tail
+git -C workdir/n8n worktree add ../n8n-tag-2.30.0 n8n@2.30.0
+git -C workdir/n8n worktree add ../n8n-tag-2.31.0 n8n@2.31.0
+python3 scripts/n8n_contract_stability.py --old workdir/n8n-tag-2.30.0 \
+  --new workdir/n8n-tag-2.31.0 --map data/module-maps/n8n.json > data/raw/n8n/contract_stability.json
+# -> 0.9932 (28997/29195 (file,symbol) pairs retained across 55 modules)
+git -C workdir/n8n worktree remove --force ../n8n-tag-2.30.0
+git -C workdir/n8n worktree remove --force ../n8n-tag-2.31.0
+
+# 15. ISI sample (seed 20260718, two-stage pair-weighted; frame graph_sites.json)
+python3 - <<'PYEOF' > data/raw/n8n/isi_sites.json
+import json,random
+from collections import defaultdict
+sites=json.load(open('data/raw/n8n/graph_sites.json'))
+pairs=defaultdict(list)
+for s in sites: pairs[(s['src'],s['dst'])].append(s)
+rng=random.Random(20260718)
+keys=sorted(pairs.keys()); weights=[len(pairs[k]) for k in keys]
+sample=[]; seen=set()
+while len(sample)<20:
+    k=rng.choices(keys,weights=weights)[0]; s=rng.choice(pairs[k])
+    sid=(s['src_file'],s['specifier'])
+    if sid in seen: continue
+    seen.add(sid); sample.append(s)
+print(json.dumps(sample,indent=1))
+PYEOF
+# classification logged in data/raw/n8n/isi-sample.md -> ISI 13/20 = 0.65
+
+# 16. Study A adoption evidence (pointers in data/raw/n8n/adoption.json)
+head -30 workdir/n8n/.github/CODEOWNERS
+sed -n '1,25p' workdir/n8n/scripts/check-boundaries.mjs
+grep -n 'lint:ci\|boundaries' workdir/n8n/package.json
+sed -n '158,180p' workdir/n8n/.github/workflows/ci-pull-requests.yml   # affected-only unit tests + impact-driven e2e shards
+ls workdir/n8n/packages/cli/src/modules/otel workdir/n8n/packages/cli/src/metrics/prometheus
+ls workdir/n8n/packages/@n8n/db/src/migrations | head
+find workdir/n8n/packages/cli/src/modules -name '*.entity.ts' | head
+ls workdir/n8n/packages/workflow/src | grep -i version   # versioned-node-type.ts
+rg -i -n 'saga|outbox|compensating' workdir/n8n/packages/cli/src workdir/n8n/packages/core/src   # no true hits
+
+# 17. String-reference / runtime coupling channels (counts, non-test source scope)
+cd workdir/n8n
+G="-g !**/node_modules/** -g !**/dist/** -g !**/__tests__/** -g !**/test/** -g !**/tests/** -g !**/*.test.ts -g !**/*.spec.ts -g !**/e2e/** -g !packages/testing/** -g !packages/@n8n/typeorm/** -g !**/fixtures/** -g !**/__mocks__/**"
+rg '@Service\(' packages $=G -c | awk -F: '{s+=$2} END{print s}'            # 659
+rg 'Container\.get\(' packages $=G -c | awk -F: '{s+=$2} END{print s}'      # 1107
+rg 'eventService\.emit\(|\.emitAsync\(' packages $=G -c | awk -F: '{s+=$2} END{print s}'  # 184
+rg 'publish\(' packages/cli/src/scaling $=G -c | awk -F: '{s+=$2} END{print s}'           # 3
+rg "await import\([^'\"]" packages $=G -c | awk -F: '{s+=$2} END{print s}'  # 18
+rg "from '~icons/" packages $=G -c | awk -F: '{s+=$2} END{print s}'         # 239
+rg "'n8n-nodes-base\.[a-zA-Z]" packages $=G -c | awk -F: '{s+=$2} END{print s}'  # 958
+rg "path\.(resolve|join)\([^)]*\.\./[^)]*(nodes-base|workflow|core|cli)" packages $=G -c | awk -F: '{s+=$2} END{print s}'  # 6
+rg 'loadClassInIsolation' packages $=G -c | awk -F: '{s+=$2} END{print s}'  # 3
+cd ../..
+
+# 18. Cleanup of tooling shim (leaves the pinned tree unmodified)
+rm -rf workdir/n8n/node_modules

@@ -113,3 +113,57 @@ Kept as humans: Benjamin Roedell <benjaminrobot@gmail.com> ("robot" is part of a
 personal address; 1 commit), "Mendral AI" <sam+githubbot@mendral.com> (ambiguous
 AI-branded account, 1 reviewed CI-tweak commit #28148; retained, immaterial to the
 gate either way).
+
+## Measurement-phase annotations (Phase 3, 2026-07-18; map unchanged, frozen)
+
+### Guarded-edge / violation annotations
+
+- **`@n8n/node-cli` → `n8n-workflow` (43 sites, undeclared)**: every site lives in
+  `src/template/templates/**` scaffolding payload. 33 of the 39 files sit under
+  nested template `package.json` manifests that DO declare n8n-workflow for the
+  generated project; the repo's own `turbo boundaries` therefore flags only the 6
+  `templates/shared/` files. Under the frozen map (all files belong to the
+  package) the edge is a violation; it is scaffolding payload, not runtime
+  coupling of the deployable.
+- **`@n8n/instance-ai` → `@n8n/ai-workflow-builder` (3 sites) and → `n8n` (1 site)**:
+  relative `../../..` reach-ins from the `evaluations/` harness (AI-quality eval
+  scripts inside the package tree; not excluded by the canonical test excludes).
+  The `n8n` reach-in creates the graph's only cycle (n8n ↔ instance-ai, size 2).
+- **`n8n-editor-ui` tsconfig maps `@n8n/expression-runtime` to a local vite stub**
+  (`./vite/expression-runtime-stub.ts`); no editor-ui import site of that package
+  was observed, so no edge is affected.
+- No runtime-guarded (try/catch-optional) violation edges found: guarded_violations 0.
+- Type-only-ONLY edges: 0 (661 of 14065 sites are type-only, but every edge also
+  carries at least one value-level site).
+
+### Adapter deltas from the paper's metric definitions
+
+1. **Declared graph** = package.json dependencies + devDependencies +
+   peerDependencies + optionalDependencies between mapped workspace packages
+   (turbo boundaries accepts any field; devDeps inflate declared_unused_edges,
+   see metrics.json note). `@n8n/task-runner-python` has no package.json: it
+   declares no edges and none were observed (Python sidecar, no JS imports).
+2. **Actual graph extractors**: dependency-cruiser 18.1.0 per package (from the
+   package dir; TS resolves tsconfig `include` against CWD) with
+   `--ts-pre-compilation-deps`; `.vue` SFCs (2496 sites, 17.7%) via regex scan
+   (depcruise cannot parse Vue SFCs), edges spot-verified. Specifier → package
+   mapping is exact in a pnpm workspace; relative cross-package reach-ins are
+   resolved lexically and recorded with subpath `<relative>`.
+3. **newman_q file graph**: cross-package sites are attributed to the target
+   package's source entry file (subpath-resolved when possible) since blobless,
+   uninstalled workspaces cannot resolve `main: dist/...` targets.
+4. **Public surface**: package.json `exports` subpath set, else bare name only.
+   15 packages declare wildcard `./*` exports, which legitimize 869 of 1124
+   subpath sites for api_boundary_ratio (caveat recorded).
+5. **complexity_concentration / contract_stability surface proxy**: defined-export
+   proxy (export declarations; each .vue SFC = 1 component export); contract
+   stability compares (file, symbol) pairs at n8n@2.30.0 vs n8n@2.31.0: file
+   identity is part of the contract because of the wildcard `./*` exports.
+6. **Tooling shim**: `node_modules/@n8n/typescript-config` symlinked to the
+   in-tree package so depcruise can resolve tsconfig `extends`; removed after
+   measurement, no source modification.
+7. **Channels are counted, never merged into graph edges**
+   (string_reference_channels in metrics.json: DI container 1107 gets / 659
+   @Service registrations, 958 string node-type references, 184 event-service
+   emissions, 239 vite `~icons` virtual imports, 18 computed dynamic imports,
+   6 cross-package fs-path accesses, 3 loadClassInIsolation).
