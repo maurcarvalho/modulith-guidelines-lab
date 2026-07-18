@@ -1,0 +1,32 @@
+{
+  "name": "ietf-tools/datatracker",
+  "url": "https://github.com/ietf-tools/datatracker.git",
+  "sha": "a828b395dd0c275ae2b1e9ab6ac4e0343f7708d0",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "python",
+  "loc_total": 257003,
+  "loc_application": 125143,
+  "commits24mo": 687,
+  "history_years": 19.2,
+  "modules_named": 33,
+  "map_method": "explicit-config (Django INSTALLED_APPS: 27 ietf.* + 4 ietf.secr.* apps; + 2 URL-routed unregistered app packages cookies/help added structurally; residual ietf-root plumbing, coverage 0.948)",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2007-05-04, HEAD 2026-07-16 (git log --reverse | head -1)",
+    "activity": "687 non-merge bot-excluded commits since 2024-07-17; only Amendment-2 hit is dependabot[bot] (47 commits); no service accounts in the author/email audit",
+    "monolith": "single Django deployable: one application image ghcr.io/ietf-tools/datatracker used by k8s/datatracker.yaml (web), celery.yaml, beat.yaml, auth.yaml (worker/beat/auth roles of the same codebase); other k8s images are infra (nginx, rabbitmq, memcached, exporters); one settings.py/wsgi.py project",
+    "loc": "cloc 2.10; loc_application = Python 73445 + HTML 36084 + JavaScript 6964 + Vuejs 4811 + SCSS 1930 + CSS 1909 = 125143 (ietf/ + client/, excluding migrations, fixtures, tests, vendored, and data-asset languages); loc_total 257003 excludes node_modules/svn-history/vzic/static-lib; commands in data/raw/datatracker/commands.sh",
+    "module_map": "33 named app modules from ietf/settings.py INSTALLED_APPS lines 452-513 (+cookies/help via ietf/urls.py:44,50); 457/482 non-test non-migration .py files in named modules (coverage 0.9481); frozen in data/module-maps/datatracker.{md,json}",
+    "boundary_decl": "Django INSTALLED_APPS declares app UNITS only, no dependency edges; no import-linter anywhere (no .importlinter, no importlinter in pyproject/setup.cfg/tox/requirements); declared graph n/c no-declared-graph (expected for group C)",
+    "boundary_enforcement": "Django does not restrict cross-app imports; no boundary checker in repo or CI (.github/workflows: build/test/codeql/dependency-review only)",
+    "merge_convention": "24mo: 591/734 non-merge commits carry (#NNNN) squash suffix (81%); the 163 merge commits are automated release-branch sync ('ci: merge release to main'), not PR merges"
+  },
+  "notes": "Control passes all gates comfortably. Unlike the Rails controls (whitehall coverage 0.21), this control has a near-total native partition: Django's app system covers 94.8% of application Python across 33 named apps (28 domain-oriented, 5 infrastructure), yet declares no edges and enforces nothing, which is exactly the group C datum sought (units without a graph). boundary_decl recorded as 'other' = framework-native app registry declaring identity but not dependencies. Known Django string channels (string FKs, apps.get_model, signals, celery task names, plus repo-specific dbtemplate and mailtrigger string-dispatch subsystems) are named in the module map for full-eval quantification. client/ Vue frontend counts in loc_application but is scoped out of the future Python module graph. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

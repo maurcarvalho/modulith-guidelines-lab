@@ -1,0 +1,32 @@
+{
+  "name": "django-oscar/django-oscar",
+  "url": "https://github.com/django-oscar/django-oscar.git",
+  "sha": "d9a2375224d03fe5001a6d2d3e0a75423c441ec8",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "python",
+  "loc_total": 501712,
+  "loc_application": 43207,
+  "commits24mo": 105,
+  "history_years": 15.6,
+  "modules_named": 16,
+  "map_method": null,
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot] (46 commits in the 24-month window; only bot/service account found by the full author-email audit)"],
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "fails-activity-gate",
+  "evidence": {
+    "history": "git log: first commit 2010-12-07, HEAD 2026-07-16 (~15.6 years); PASS",
+    "activity": "105 non-merge, bot-excluded commits since 2024-07-17 (151 raw minus 46 dependabot[bot]; Amendment 2 pattern plus full author|email audit found no other service accounts); FAIL < 200. Context: even a 36-month window yields only 202",
+    "monolith": "not formally adjudicated (screen stopped at the activity gate). Noted for the record: oscar is a pip-installable framework of overridable Django apps; the only in-repo deployable is the sandbox/ demo site (~700 LOC) plus Dockerfile/heroku.yml for it",
+    "size": "run for the record after the stop: canonical cloc 2.10 (--fullpath --not-match-d for node_modules, locale/, fixtures/, compiled static/, tests; data/doc extensions excluded) on src/ gives loc_application 43207 (Python 28824, HTML 12382, SCSS 1013, JS 988); generous variant including the shipped test-support package src/oscar/test and the sandbox stays under 45k; FAIL < 50k. loc_total 501712 is dominated by 413249 lines of locale PO files, which explains the seed's inflated ~100-200k tier",
+    "module_map": "gate not formally evaluated (stopped earlier); viability noted: ground_truth 'src/oscar/apps/*' verified live, 16 named domain app packages (address, analytics, basket, catalogue, checkout, communication, customer, dashboard, offer, order, partner, payment, search, shipping, voucher, wishlists), 15 with apps.py AppConfig declarations; no map files written per FAIL protocol",
+    "boundary": "boundary_decl 'other' = per-app Django AppConfig (src/oscar/apps/*/apps.py) plus the documented overridable-apps registry (src/oscar/config.py, oscar.defaults); Django apps declare unit identity but no dependency edges; no import-linter config anywhere (grep over setup.py, setup.cfg, pyproject.toml, tox.ini, Makefile, .github); CI is test.yml + codeql-analysis.yml, no boundary checker, so boundary_enforcement none",
+    "merge_convention": "9 merge commits vs 151 non-merge in 24 months; 122/151 subjects end in (#NNNN); squash-dominant",
+    "commands": "data/raw/django-oscar/commands.sh"
+  },
+  "notes": "Seed entry re-verified live; excluded at gate (b). First definitive failure is the activity gate (105 bot-excluded non-merge commits in 24 months, roughly half the 200 minimum, so not borderline); the size gate, run afterward for the record, also fails under every honest variant (43-45k application LOC vs 50k). The seed's ~100-200k tier is reproduced only by counting locale PO files and the tests/ tree. Group B mechanism claim ('app-per-domain commerce with overridable apps') is real and the 16-app map would have been viable, so the exclusion is about activity and size, not about modularity structure. Blind rule respected: no dependency graph, CCI, or ISI computed. Screening wall-clock ~15 min."
+}

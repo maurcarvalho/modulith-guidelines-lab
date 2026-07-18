@@ -1,0 +1,30 @@
+{
+  "name": "saleor/saleor",
+  "url": "https://github.com/saleor/saleor.git",
+  "sha": "5656e26e190fd42a022145591e01edec264ae398",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "python",
+  "loc_total": 695227,
+  "loc_application": 218015,
+  "commits24mo": 1089,
+  "history_years": 13.4,
+  "modules_named": 27,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]", "github-actions[bot]"],
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2013-02-12, HEAD 2026-07-16 -> ~13.4 years",
+    "activity": "1180 non-merge commits since 2024-07-17 minus 91 bot commits (dependabot[bot] 88, github-actions[bot] 3) = 1089; author/email audit found no per-repo service accounts",
+    "monolith": "Dockerfile: one image, CMD uvicorn saleor.asgi:application; celery worker from the same codebase (pyproject poe worker.cmd saleor.celeryconf); deployment/ is elasticbeanstalk config; root package.json is release-it tooling only. API-first split verified: storefront/dashboard live in separate repos and extension apps/webhooks are external services; this repo remains the single deployable core platform at HEAD",
+    "size": "cloc 2.10: loc_application = saleor/ package excluding tests/conftest/static/json_schemas + generated schema.graphql: Python 214892 + HTML 3123 (plugin email templates) = 218015; loc_total 695227 repo-wide code lines minus node_modules (Python incl. tests 639587)",
+    "module_map": "data/module-maps/saleor.md + .json: 27 local saleor.* Django apps declared in INSTALLED_APPS (saleor/settings.py:296-340); 2561/2576 non-test .py files in named modules, coverage 0.994; residual 'project' = 15 files (settings, urls, asgi middleware, celeryconf, translations error codes)",
+    "boundary": "INSTALLED_APPS declares units but not edges (boundary_decl=other); no .importlinter or [tool.importlinter]; ruff has no TID/banned-api boundary rules; deptry is external-dependency hygiene; .github/workflows graphql-inspector.yml diffs the external GraphQL schema (client-facing API, not module boundaries) -> boundary_enforcement=none, ci_blocking null"
+  },
+  "notes": "Seed entry re-verified live: still a single-deployable Django/ASGI monolith (API-only backend) despite the API-first marketing framing; the 'app' extension model moves EXTENSIONS out of process but the core stays one deployable. Module map is explicit-config with near-total coverage (0.994), but no declared inter-app dependency graph exists (normal for Django; Phase 3 violations n/c no-declared-graph). Judgment logged: saleor.graphql (697 files) is an API-layer app kept as one declared module, with a Phase 3 sensitivity variant deferred. Notable: AGENTS.md architecturally bans Django signals (explicit-call rule), a prompt-level not lint-level boundary practice; plugin entry points append to INSTALLED_APPS at runtime. Known invisible channels named in the map (string FKs, celery task names, PluginsManager hooks, webhook event-code registry) for Phase 3 quantification. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

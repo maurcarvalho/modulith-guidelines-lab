@@ -1,0 +1,37 @@
+{
+  "name": "wagtail/wagtail",
+  "url": "https://github.com/wagtail/wagtail.git",
+  "sha": "af68909d2ee1408c1035ac028e7d552d51a605fd",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "python",
+  "loc_total": 522697,
+  "loc_application": 107228,
+  "commits24mo": 2522,
+  "history_years": 12.5,
+  "modules_named": 22,
+  "map_method": "explicit-config (Django AppConfig per wagtail/* and wagtail/contrib/* app package; INSTALLED_APPS composition in project_template settings and install docs; core = the declared root 'wagtail' app, residual = wagtail/utils)",
+  "merge_convention": "rebase",
+  "bot_authors": [
+    "dependabot[bot]",
+    "renovate[bot]",
+    "GitHub Gamification Bot <bot@github.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2014-01-22, HEAD 2026-07-14; ~12.5y (gate a PASS)",
+    "activity": "2522 non-merge bot-excluded commits since 2024-07-17 (2574 raw; Amendment 2 pattern + service-account audit found bot@github.com; gate b PASS)",
+    "monolith": "single Python distribution (setup.py + pyproject.toml); all wagtail.* apps composed into one Django process via INSTALLED_APPS (wagtail/project_template/project_name/settings/base.py); no service decomposition at HEAD. Judgment: Wagtail ships as a pip-installable CMS platform rather than a runnable deployable; treated as a single-deployable platform codebase, same reading applied to other packaged-platform corpus subjects (gate c PASS)",
+    "loc": "cloc 2.10; data/raw/wagtail/cloc_total.json (522697) and cloc_app.json; loc_application = Python 59668 + JS 14031 + TS 13541 + HTML 10337 + SCSS 8438 + CSS 1213 = 107228, excluding docs/, locale/ gettext trees (183k PO LOC), migrations, fixtures, tests, project_template; client/ frontend INCLUDED per protocol step 2 (gate d PASS >= 50k). Seed tier ~200-500k holds only for loc_total",
+    "module_map": "22 named Django app modules, each with declared AppConfig (find wagtail -name apps.py) except contrib_typed_table_block (default AppConfig, documented contrib app); coverage 0.9752 (589/604 mapped Python files), residual 'shared' = wagtail/utils (15 files); frozen in data/module-maps/wagtail.{md,json} (gate e PASS)",
+    "merge_convention": "1 merge commit vs 2574 non-merge in 24mo; only 312/2574 subjects end in (#NNNN): PRs land by rebase",
+    "boundary_decl": "Django AppConfig manifests declare unit identity only, no dependency edges: expect edges_declared nc no-declared-graph at measurement",
+    "boundary_enforcement": "no .importlinter, no import-linter in pyproject/tox/ruff/Makefile; .github/workflows = test.yml, codeql-analysis.yml, latest-deps.yml, zizmor.yml; no boundary checker, so ci_blocking null",
+    "commands": "data/raw/wagtail/commands.sh"
+  },
+  "notes": "Phase 0 pilot subject re-screened FRESH; prior outputs discarded, map re-derived from scratch. Key map decisions: core is a NAMED declared app (wagtail/apps.py), not a residual; wagtail/locales is a real locale-management app and must not be confused with locale/ translation dirs (an early cloc pass here excluded it, corrected); contrib/legacy (deprecated shim, 1 file, no AppConfig) excluded and logged; client/ frontend counts in loc_application but is scoped out of the Python module graph. Known invisible channels to COUNT at measurement: wagtail.hooks registry via per-app wagtail_hooks.py (dominant plugin channel), Django string FKs / apps.get_model, settings-string backends (WAGTAILSEARCH_BACKENDS, swappable image/document models), Django signals. Blind rule honored: no graph, no CCI, no ISI computed."
+}

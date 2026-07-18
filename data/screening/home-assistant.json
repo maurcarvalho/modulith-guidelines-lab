@@ -1,0 +1,36 @@
+{
+  "name": "home-assistant/core",
+  "url": "https://github.com/home-assistant/core",
+  "sha": "57c3b9fc31a609ae1d4028f412b127fd492d6e49",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "ecosystem": "python",
+  "loc_total": 3608435,
+  "loc_application": 1100324,
+  "commits24mo": 32341,
+  "history_years": 12.8,
+  "modules_named": 1355,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+    "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history_depth": "first commit 2013-09-17 (git log --reverse), HEAD 2026-07-17: 12.8 years",
+    "activity": "32,774 non-merge commits since 2024-07-17; 433 bot-authored (dependabot 316, renovate 117; Amendment 2 pattern + top-author audit found no repo-specific service accounts; translation/bump commits are human-authored) -> 32,341 bot-excluded",
+    "monolith_criterion": "single Python distribution 'homeassistant' (pyproject.toml [project] name, v2026.8.0.dev0); one Docker image installing ./homeassistant, entrypoint python -m homeassistant; integrations are in-tree packages of the same deployable, not separately deployable; web frontend is a separate repo consumed as a pinned pip dependency (outside this tree). Judgment: passes as a single-deployable platform",
+    "size_gate": "cloc 2.10: loc_total 3,608,435 repo-wide (Python 2,661,041; JSON 876,869; YAML 56,338); loc_application 1,100,324 = Python under homeassistant/ excluding generated/ and translations/ (JSON/YAML data assets excluded); tests/ (~1.56M Python LOC) and script/ tooling outside application scope; commands in data/raw/home-assistant/commands.sh",
+    "module_map": "homeassistant/components/*/manifest.json: 1,480 manifests enumerated mechanically, 0 parse failures; 125 integration_type=virtual excluded (brand aliases, no functional code: 24 manifest-only, 101 docstring-only __init__.py); 1,355 named integration modules; residual 'core' = runtime kernel (helpers/, util/, auth/, loader, config_entries, ...); coverage 9,485/9,683 mapped Python files = 0.980; frozen at data/module-maps/home-assistant.{md,json}",
+    "boundary_decl": "homeassistant/components/*/manifest.json declares domain identity plus dependencies (352 manifests) and after_dependencies (95) edge lists; claim_source architecture docs match",
+    "boundary_enforcement": "hassfest (script/hassfest/): manifest schema validation plus AST-based cross-integration import validation (script/hassfest/dependencies.py flags imports of integrations not declared in the manifest); classified 'structural' per the DICTIONARY enum which lists hassfest under that value",
+    "boundary_ci_blocking": ".github/workflows/ci.yaml line 381 'hassfest' job runs 'python -m script.hassfest --requirements --action validate'; no continue-on-error on the job; core test jobs declare 'needs: hassfest' (lines 759, 895, 1038, 1207), so a hassfest failure fails the pipeline",
+    "merge_convention": "last 200 non-merge subjects: 200/200 end with '(#NNNN)'; merge density 164/32,938 commits in 24mo (~0.5%) -> squash"
+  },
+  "notes": "Group A anchor for the Python stratum. Map decisions frozen at screening: (1) named modules are the 1,355 non-virtual manifest-declared integrations; the 125 virtual manifests are brand-alias metadata excluded from the map; (2) the runtime kernel is the residual module ('core', 198 Python files, 2.0% of mapped files): it is HA's documented core layer but its identity is not declared by the manifest mechanism; (3) manifests distinguish hard 'dependencies' from soft 'after_dependencies': the latter are the guarded/optional-edge idiom to annotate in Phase 3; (4) hassfest's dependency validator carries allow-lists (ALLOWED_USED_COMPONENTS, IGNORE_VIOLATIONS) that grandfather specific cross-integration imports. With 1,355 modules the giant-sampling rule applies in Phase 3 by module count even though loc_application (1.10M) is under the 3M trigger. Known invisible channels named for Phase 3 counting: hass.data cross-domain access, hass.bus string-typed events, 'domain.service' service-call strings, dynamic loading via async_get_integration. Screening stayed blind: no dependency graph, no co-change, no ISI; manifest dependency-key counts are prevalence facts, the edge list was not extracted. Wall-clock ~55 min (clone ~12, gates ~15, map ~15, evidence+artifacts ~13)."
+}

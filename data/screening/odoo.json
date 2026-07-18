@@ -1,0 +1,36 @@
+{
+  "name": "odoo/odoo",
+  "url": "https://github.com/odoo/odoo.git",
+  "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "ecosystem": "Python + JS",
+  "loc_total": 12300950,
+  "loc_application": 1332932,
+  "commits24mo": 20097,
+  "history_years": 19.6,
+  "modules_named": 611,
+  "map_method": "explicit-config (addon = directory with __manifest__.py: 654 manifests parsed, 0 failures; minus 41 test addons and 2 installable:False separate-device addons; residual odoo-framework-core, coverage 0.989)",
+  "merge_convention": "rebase",
+  "bot_authors": [
+    "Odoo Translation Bot <c3p@odoo.com>",
+    "Odoo's Mergebot <robodoo@odoo.com>",
+    "26houseRobot <56382927+26houseRobot@users.noreply.github.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2006-12-07, HEAD 2026-07-17 (git log --reverse | head -1); 201228 commits total",
+    "activity": "20300 non-merge commits in 24 months minus 203 bot-authored (Odoo Translation Bot 201, robodoo 1, 26houseRobot 1; Amendment 2 pattern + odoo-specific audit) = 20097",
+    "monolith": "single deployable platform: odoo-bin runs odoo.cli.main(); one setup.py distribution (find_namespace_packages over odoo + odoo.addons); debian/odoo.service packages one systemd service; addons load into the one server process via the module registry",
+    "loc": "cloc 2.10; loc_application = Python 430092 + XML 429261 + JS 413886 + SCSS 50251 + CSS 4841 + TS 2523 + HTML 857 + Sass 463 + XSLT 260 + SQL 498 (tests, i18n .po 9.77M lines, demo, static/lib vendored, doc/debian/setup, test addons excluded; CSV/JSON/SVG/etc. excluded as data assets); commands in data/raw/odoo/commands.sh",
+    "module_map": "611 named addons: every addons/<name>/ and odoo/addons/<name>/ with __manifest__.py, minus 41 test addons (test_*, l10n_test_pos_qr_payment) and 2 installable:False IoT-device addons; base included at odoo/addons/base; residual odoo-framework-core (odoo/** ORM/http/loader, 210 files, coverage 0.989); frozen in data/module-maps/odoo.{md,json}; manifest inventory in data/raw/odoo/manifests_all.json",
+    "boundary_decl": "__manifest__.py per addon with depends field (ground truth confirmed present; depends NOT extracted at screening per blind rule)",
+    "boundary_enforcement": "structural: odoo/modules/module_graph.py + loading.py install/load modules strictly along the declared depends graph (module data, models, and XML external IDs resolve only against loaded dependencies); odoo/addons/test_lint/tests/test_manifests.py lints every manifest repo-wide",
+    "boundary_ci_blocking": "judgment: true. CI is Odoo's external runbot (README badge runbot.odoo.com); every landing goes through the mergebot: all 168 merge commits in 24 months authored by robodoo, which merges only after runbot green (full install of all addons + test_lint suite). No .github/workflows in-repo; blocking gate is the mergebot staging pipeline, not a GitHub check"
+  },
+  "notes": "Group A flagship: modularity by construction, 611 manifest-declared addons on a shared framework core. Composition skew to log for Phase 3 sampling: 222/611 are l10n_* country localizations and 51 are Hidden/Hidden-Tools glue addons; stratify central + random per the giant rule (611 modules; loc_application 1.33M is below the 3M sampling line but module count alone forces sampling). Known invisible channels named in the map log (registry self.env['model'] string references, _inherit extension, XML external IDs, auto_install glue): Phase 3 must count them separately from import edges. Blind rule respected: no dependency graph (manifest depends fields not extracted), no CCI value, no ISI."
+}

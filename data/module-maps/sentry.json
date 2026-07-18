@@ -1,0 +1,147 @@
+{
+ "repo": "getsentry/sentry",
+ "url": "https://github.com/getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "clone_date": "2026-07-17",
+ "modules": {
+  "analytics": [
+   "src/sentry/analytics/**"
+  ],
+  "auth_v2": [
+   "src/sentry/auth_v2/**"
+  ],
+  "incidents": [
+   "src/sentry/incidents/**"
+  ],
+  "deletions": [
+   "src/sentry/deletions/**"
+  ],
+  "discover": [
+   "src/sentry/discover/**"
+  ],
+  "services_nodestore": [
+   "src/sentry/services/nodestore/**"
+  ],
+  "users": [
+   "src/sentry/users/**"
+  ],
+  "sentry_apps": [
+   "src/sentry/sentry_apps/**"
+  ],
+  "integrations": [
+   "src/sentry/integrations/**"
+  ],
+  "notifications": [
+   "src/sentry/notifications/**"
+  ],
+  "flags": [
+   "src/sentry/flags/**"
+  ],
+  "monitors": [
+   "src/sentry/monitors/**"
+  ],
+  "processing_errors": [
+   "src/sentry/processing_errors/**"
+  ],
+  "uptime": [
+   "src/sentry/uptime/**"
+  ],
+  "tempest": [
+   "src/sentry/tempest/**"
+  ],
+  "replays": [
+   "src/sentry/replays/**"
+  ],
+  "release_health": [
+   "src/sentry/release_health/**"
+  ],
+  "search": [
+   "src/sentry/search/**"
+  ],
+  "sentry_metrics": [
+   "src/sentry/sentry_metrics/**"
+  ],
+  "snuba": [
+   "src/sentry/snuba/**"
+  ],
+  "eventstream": [
+   "src/sentry/eventstream/**"
+  ],
+  "auth_provider_google": [
+   "src/sentry/auth/providers/google/**"
+  ],
+  "auth_provider_fly": [
+   "src/sentry/auth/providers/fly/**"
+  ],
+  "issues": [
+   "src/sentry/issues/**"
+  ],
+  "feedback": [
+   "src/sentry/feedback/**"
+  ],
+  "hybridcloud": [
+   "src/sentry/hybridcloud/**"
+  ],
+  "relocation": [
+   "src/sentry/relocation/**"
+  ],
+  "remote_subscriptions": [
+   "src/sentry/remote_subscriptions/**"
+  ],
+  "data_secrecy": [
+   "src/sentry/data_secrecy/**"
+  ],
+  "workflow_engine": [
+   "src/sentry/workflow_engine/**"
+  ],
+  "explore": [
+   "src/sentry/explore/**"
+  ],
+  "insights": [
+   "src/sentry/insights/**"
+  ],
+  "preprod": [
+   "src/sentry/preprod/**"
+  ],
+  "releases": [
+   "src/sentry/releases/**"
+  ],
+  "seer": [
+   "src/sentry/seer/**"
+  ],
+  "scm": [
+   "src/sentry/scm/**"
+  ]
+ },
+ "residual": "sentry_core",
+ "residual_globs": [
+  "src/sentry/**"
+ ],
+ "exclude": [
+  "tests/**",
+  "fixtures/**",
+  "src/sentry/testutils/**",
+  "src/sentry/locale/**",
+  "src/sentry/static/**",
+  "src/sentry/migrations/**",
+  "src/bitfield/**",
+  "src/django_picklefield/**",
+  "src/social_auth/**",
+  "src/sudo/**",
+  "src/apigw/**",
+  "src/flagpole/**",
+  "static/app/**",
+  "static/gsApp/**",
+  "static/gsAdmin/**",
+  "static/less/**",
+  "static/images/**",
+  "static/fonts/**",
+  "node_modules/**",
+  ".git/**",
+  "**/*.spec.*",
+  "**/*.stories.*",
+  "**/*.snapshots.*",
+  "**/*.figma.tsx"
+ ],
+ "notes": "Method: structural (Django apps); unit list read from INSTALLED_APPS in src/sentry/conf/server.py:453-507. Units only, no declared edges (edges_declared n/c no-declared-graph). Nested app configs folded into parents (sentry.analytics.events->analytics; sentry.sentry_metrics.indexer.postgres->sentry_metrics). Residual sentry_core = unregistered remainder of src/sentry (api/, models/, web/, ingest/, grouping/, utils/ ...); coverage 2608/4556 = 0.572. No import-linter config anywhere at HEAD (re-verified per seed instruction). Frontend static/app|gsApp|gsAdmin counted in loc_application but out of module-graph scope; eslint-plugin-boundaries zone partition (core/sentry/getsentry/gsAdmin) is a separate coarse frontend partition, never merged into this map. Bot service accounts for CCI windows: getsentry-bot <bot@sentry.io>, getsentry-bot <bot@getsentry.com>, Sentry Bot <getsentry-bot@users.noreply.github.com>, plus standard [bot] pattern."
+}

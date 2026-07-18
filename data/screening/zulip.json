@@ -1,0 +1,31 @@
+{
+  "name": "zulip/zulip",
+  "url": "https://github.com/zulip/zulip.git",
+  "sha": "7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "python",
+  "loc_total": 1295024,
+  "loc_application": 318308,
+  "commits24mo": 11472,
+  "history_years": 13.9,
+  "modules_named": 5,
+  "map_method": "explicit-config",
+  "merge_convention": "rebase",
+  "bot_authors": [],
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2012-08-28, HEAD 2026-07-15 (13.9 years)",
+    "activity": "11472 non-merge commits since 2024-07-17; Amendment 2 pattern + author audit: zero bot/service-account commits (Alya/Tim Abbott match 'bot' substring but are humans)",
+    "monolith": "single Django deployable: manage.py + zproject/ settings package (wsgi), one uv.lock/pyproject.toml; web/ frontend and tornado real-time push compiled/run as part of the same server install (puppet/ provisions it as one application); no service decomposition at HEAD",
+    "size": "cloc 2.10, app scope (analytics confirmation corporate pgroonga zerver zilencer zproject templates web) excl. tests/transaction_tests/migrations/fixtures/locale/static/docs/api_docs/starlight_help/tools/scripts/puppet/patches/web-third/web-generated/web-tests/e2e/icons/images; code languages only: Python 134231 + TS 113994 + CSS 36961 + HTML 16530 + Handlebars 14166 + JS 2426 = 318308",
+    "module_map": "data/module-maps/zulip.md + .json: Django app registry (INSTALLED_APPS in zproject/computed_settings.py:273 + EXTRA_INSTALLED_APPS defaults in default_settings.py:455/dev_settings.py:80); 5 named satellite apps (analytics 16, confirmation 5, corporate 38, zilencer 26, pgroonga 1 non-test py files; pgroonga marginal, 3-named minimum met without it) + residual zerver-core (zerver 720 + zproject 18); coverage 0.1044; web/ unmapped in-scope frontend (logged)",
+    "boundary": "no .importlinter, no import-linter in pyproject.toml/uv.lock, no boundary job in .github/workflows (zulip-ci.yml = lint/tests/mypy), no cross-app import rule in tools/linter_lib/custom_check.py; Django INSTALLED_APPS declares units, not edges; cross-app imports guarded by settings flags (ZILENCER_ENABLED 47 sites, CORPORATE_ENABLED 47 sites in zerver/) as convention only",
+    "commands": "data/raw/zulip/commands.sh"
+  },
+  "notes": "Group B claim 'well-factored Django apps' with ground truth 'zerver/ + apps': the declared app mechanism was found exactly as claimed, but ~90% of backend Python files live in the single zerver app (module_map_coverage 0.1044, the most extreme core-dominance among screened subjects; discourse 0.376, mastodon 0.337). The claimed factoring of zerver's interior is layer-directory structure (lib/actions/views/models), which the protocol disqualifies as modules; genuine subsystems (tornado, data_import, 93 webhooks integrations) are undeclared and were not mixed into the app-level map (decision logged in module map). boundary_decl 'other' = Django INSTALLED_APPS + app packages (identity without edges); expect edges_declared n/c no-declared-graph at measurement. Known Python invisible channels to count at measurement: string FKs across apps, Django signals (zerver/signals.py exists), settings-string backend references. Screening blind rule honored: no graph/CCI/ISI computed."
+}

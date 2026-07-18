@@ -1,0 +1,31 @@
+{
+  "name": "netbox-community/netbox",
+  "url": "https://github.com/netbox-community/netbox.git",
+  "sha": "5d05fcc9832b6e039c174ab8afbaa2a9b1ad3579",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "python",
+  "loc_total": 813124,
+  "loc_application": 236623,
+  "commits24mo": 2011,
+  "history_years": 10.4,
+  "modules_named": 12,
+  "map_method": "structural",
+  "merge_convention": "mixed",
+  "bot_authors": ["github-actions[bot]", "transifex-integration[bot]", "dependabot[bot]"],
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2016-03-01, HEAD 2026-07-17 (sha 5d05fcc)",
+    "activity": "2011 non-merge bot-excluded commits since 2024-07-17 (2310 raw; github-actions[bot] 288 translation-string updates + transifex-integration[bot] 10 + dependabot[bot] 1 excluded; author census found no further service accounts)",
+    "monolith": "single Django project netbox/ with manage.py; contrib/netbox.service (gunicorn/uwsgi WSGI app) + contrib/netbox-rq.service (RQ worker, same codebase); plugins are pip packages loaded into the same process via netbox/netbox/plugins/; judged single deployable platform",
+    "size": "cloc 2.10, code languages only, excl. tests/migrations/translations/project-static/dist/docs/contrib: Python 222141 + HTML 10780 + TS 2459 + SCSS 912 + JS 232 + Jinja 99 = 236623 (frontend source project-static counts toward loc_application, scoped out of the module map; logged). Seed tier said ~100-200k; measured 237k, one tier up",
+    "module_map": "data/module-maps/netbox.md + .json: 12 first-party Django apps from INSTALLED_APPS (netbox/netbox/settings.py L472-509), 7 unambiguous business-domain apps (circuits, dcim, ipam, tenancy, virtualization, vpn, wireless) + extras, core, users, account, utilities (infrastructure-flavored, caveat logged); residual netbox_project package (settings + plugin framework + shared base classes, 108 .py files); coverage 0.856 (642/750 .py excl. migrations/tests)",
+    "boundary": "boundary_decl=other: Django INSTALLED_APPS + per-app AppConfig declare unit identity but no dependency edges (no-declared-graph expected at metrics); no import-linter config in pyproject.toml/setup.cfg/tox.ini/.github; no CODEOWNERS; ci.yml runs ruff (style) + Django tests with dorny/paths-filter path filtering, no boundary job",
+    "commands": "data/raw/netbox/commands.sh"
+  },
+  "notes": "Group B: docs claim a Django-app + plugin-framework architecture and the app packages are real cross-layer domain partitions, but nothing enforces cross-app import boundaries (enforcement=none is itself the Study A datum). Ground truth 'netbox/* app packages' re-verified live: 12 first-party apps at HEAD. Known invisible channels for metrics phase: string ForeignKey refs, apps.get_model, Django signals (signals.py in circuits/core/extras/project pkg), plugin+search+data-backend registries. django-prometheus in INSTALLED_APPS (observability signal for adoption phase). Screening blind rule honored: no graph/CCI/ISI computed."
+}

@@ -72,8 +72,11 @@ artifact, all from `repos.json`.
    fixed seed recorded in commands.sh. Classify on Khononov's four levels; log every
    snippet + classification in `data/raw/<name>/isi-sample.md`. Controls saturating
    at one level (shared-AR "model" coupling) are a finding, not a sampling problem.
-10. **Sampling when giant** (> 3M LOC): at most the 10 most central modules + 10 random;
-   set `sampled: true` with criteria.
+10. **Sampling when giant** (loc_application > 3M OR module count > 200; either
+   dimension alone triggers, a rule fixed after home-assistant showed 1,355 modules
+   under 1.1M LOC): at most the 10 most central modules + 10 random; set
+   `sampled: true` with criteria. Composition skew noted in the module map (e.g.,
+   Odoo's 222 l10n_* addons) stratifies the random draw.
 11. **Verdict**: {"modular", "partially-modular", "coupled-monolith"}, 2-4 sentences
     citing the numbers. Vignette texture only, never a headline claim. For group C
     the verdict is a factual description of measured structure, not a judgment of

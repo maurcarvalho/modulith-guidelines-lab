@@ -1,0 +1,38 @@
+{
+  "name": "frappe/erpnext",
+  "url": "https://github.com/frappe/erpnext.git",
+  "sha": "ca5bec2b77b34c92f48eaa89ab258806c952dd3b",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "Python (Frappe) + JS",
+  "loc_total": 1544152,
+  "loc_application": 276665,
+  "commits24mo": 6703,
+  "history_years": 15.1,
+  "modules_named": 21,
+  "map_method": "explicit-config (erpnext/modules.txt registry; per-doctype JSON \"module\" field; 1:1 directory mapping; core = residual)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "dependabot[bot]",
+    "mergify[bot]",
+    "Frappe PR Bot <developers@erpnext.com>",
+    "frappe-pr-bot",
+    "MochaMind <developers@erpnext.com>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2011-06-08, HEAD 2026-07-17 (~15.1 years)",
+    "activity": "6703 non-merge bot-excluded commits in 24 months (Amendment 2 pattern + service accounts Frappe PR Bot/frappe-pr-bot and MochaMind, both <developers@erpnext.com>; MochaMind commits are exclusively crowdin translation syncs); 7692 before exclusion",
+    "monolith": "single Frappe app: one Python package erpnext/ with one hooks.py manifest (app_name = \"erpnext\"), one pyproject.toml, one release pipeline (docker-release.yml dispatches frappe/frappe_docker build). Runs ON the frappe framework (separate repo, pinned >=17,<18 in pyproject [tool.bench.frappe-dependencies]); judged a single deployable like Django apps requiring Django; unit of analysis = the erpnext app alone; reasoning logged in data/module-maps/erpnext.md",
+    "loc": "data/raw/erpnext/cloc_total.json (repo-wide minus node_modules/dist; includes 793,456 lines of locale PO and 340,548 of DocType schema JSON) and cloc_app.json (Python/JS/TS/HTML/SCSS/CSS only; tests, locale, gettext, fixtures, demo_data, change_log excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "erpnext/modules.txt declares 21 modules, all mapped 1:1 to erpnext/<dir>/; per-doctype JSON carries \"module\" field (verified journal_entry.json -> Accounts); map frozen in data/module-maps/erpnext.{md,json}; module_map_coverage 0.7812; residual core holds controllers/ shared kernel, patches/, public/, templates/, www/, banking/ Vue workspace",
+    "merge_convention": "3146 merge commits vs 7692 non-merge in 24mo; recent merges are 'Merge pull request #NNNNN'; only 58/400 recent bot-excluded non-merge subjects end in (#NNNN), largely backport copies",
+    "boundary_decl": "modules.txt + per-doctype module field + hooks.py app manifest (identity only, no dependency declarations: expect edges_declared nc no-declared-graph)",
+    "boundary_enforcement": "no import checker; .github/workflows/linters.yml runs pre-commit (ruff) + semgrep blocking on PRs, but semgrep/test-correctness.yml contains test-hygiene rules only; framework validates doctype-module-folder consistency at export time, not in this repo's CI; classified none per dictionary enum"
+  },
+  "notes": "repos.json '~500k tier' includes the frappe framework; erpnext alone is 276,665 application LOC (well above the 50k gate). Key map decision: unit of analysis is the erpnext app without its framework; frappe.* imports are framework calls, not inter-module edges. controllers/ shared transaction controllers (subclassed by domain modules) sit in the residual and will likely dominate coupling. Known invisible channels to count at measurement: hooks.py registries (doc_events, scheduler_events, override_doctype_class), frappe.get_doc/get_all string DocType references, DocType Link/Table field options (string FKs across modules), frappe.whitelist dotted-path calls from JS, workspace/dashboard JSON links. CCI note: tests exclusion in the map scopes LOC/graph only; module-owned test_*.py files re-included for CCI per protocol step 7."
+}

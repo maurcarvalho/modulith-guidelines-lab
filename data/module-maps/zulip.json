@@ -1,0 +1,40 @@
+{
+  "repo": "zulip/zulip",
+  "url": "https://github.com/zulip/zulip.git",
+  "sha": "7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0",
+  "clone_date": "2026-07-17",
+  "modules": {
+    "analytics": ["analytics/**", "templates/analytics/**"],
+    "confirmation": ["confirmation/**", "templates/confirmation/**"],
+    "corporate": ["corporate/**", "templates/corporate/**"],
+    "zilencer": ["zilencer/**", "templates/zilencer/**"],
+    "pgroonga": ["pgroonga/**"]
+  },
+  "residual": "zerver-core",
+  "residual_globs": ["zerver/**", "zproject/**", "templates/zerver/**", "templates/two_factor/**", "templates/*.html"],
+  "unmapped_in_scope": ["web/**"],
+  "exclude": [
+    "docs/**",
+    "api_docs/**",
+    "starlight_help/**",
+    "static/**",
+    "locale/**",
+    "tools/**",
+    "scripts/**",
+    "puppet/**",
+    "patches/**",
+    "web/third/**",
+    "web/generated/**",
+    "web/tests/**",
+    "web/e2e-tests/**",
+    "web/icons/**",
+    "web/images/**",
+    "**/tests/**",
+    "**/transaction_tests/**",
+    "**/migrations/**",
+    "**/fixtures/**",
+    "templates/tests/**",
+    "pnpm-lock.yaml",
+    "uv.lock"
+  ]
+}
