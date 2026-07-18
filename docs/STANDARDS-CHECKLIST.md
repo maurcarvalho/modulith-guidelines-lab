@@ -2,9 +2,10 @@
 
 Self-assessment against the ACM SIGSOFT Empirical Standards, "Repository Mining"
 standard (essential attributes), with the cross-cutting General standard items that
-apply. Status legend: **met** (in place now), **planned** (protocol commits to it;
-produced during execution). Nothing is claimed beyond what a file in this package
-shows.
+apply. Status legend: **met** (in place now), **partially met** (part of the
+attribute is evidenced now, the remainder named), **planned** (protocol commits to
+it; produced during execution). Nothing is claimed beyond what a file in this
+package shows.
 
 ## Repository Mining: essential attributes
 
@@ -15,8 +16,8 @@ shows.
 | Justifies repository selection with explicit criteria | met | EXPERIMENT_DESIGN.md inclusion criteria; repos.json group-tagged frame; closed exclusion vocabulary in data/DICTIONARY.md |
 | Reports how many repositories were considered vs selected, with reasons | met | data/repos.csv (59 rows, every candidate keeps its reason); analysis/SELECTION.md; analysis/FINDINGS.md §1 (59 -> 51 -> 30) |
 | Describes and justifies data extraction procedures | met | MEASUREMENT_PLAYBOOK.md per metric; adapter deltas logged per repo; operationalization matrix in analysis/FINDINGS.md §4b |
-| Data extraction is reliable (tooling described, versions pinned) | met | scripts/ENVIRONMENT.md (pins), data/raw/<repo>/commands.sh (per-value provenance), make validate (schema enforcement); the clean-environment reproduce spot-check is an open obligation (analysis/FINDINGS.md §9) |
-| Human judgments checked for reliability | planned | ISI verification complete on 12 of 30 repos; remaining 18, module-map second-pass agreement (percent + kappa, 5 repos), and the agreement rates are open obligations before data freeze (analysis/FINDINGS.md §9) |
+| Data extraction is reliable (tooling described, versions pinned) | met | scripts/ENVIRONMENT.md (pins), data/raw/<repo>/commands.sh (per-value provenance), make validate (schema enforcement); clean-environment reproduce spot-check executed, 3/3 byte-identical (keycloak, canvas-lms, wagtail; data/derived/reproduce-*.log) |
+| Human judgments checked for reliability | partially met | met for module maps (kappa 0.94-1.00 across the 5 second-pass repos, data/derived/map_agreement.json) and mechanical reproduction (3/3 spot-checks byte-identical); ISI author verification pending on 18 of 30 repos (analysis/FINDINGS.md §9) |
 | Distinguishes evidence from interpretation | met | ANALYSIS_PLAN.md descriptive stance; verdict labels demoted to vignette texture |
 | Discusses threats: construct, internal, external, conclusion | met | EXPERIMENT_DESIGN.md "Threats to validity" (four categories) |
 | Provides replication package | met | this repository is the package; docs/HOWTO-REPLICATE.md; anonymized export |
@@ -28,7 +29,7 @@ shows.
 | Pre-registration | The protocol, calibration pass criteria, blind-screening rule, and analysis plan are committed before data collection; the git history is the pre-registration trail |
 | Researcher bias | Both confirmation and revision of the paper's thresholds are declared publishable outcomes; calibration uses orderings, not tunable absolutes |
 | Data availability | Archived deposit with DOI at submission (see README, Data availability) |
-| AI assistance | Disclosed in README; no metric value is LLM-generated; agent-executed commands persisted per repo |
+| AI assistance | Disclosed in README: LLM agents orchestrated measurement and wrote extraction code; every recorded value comes from an executed, persisted command and re-executes without an LLM (3/3 spot-checks byte-identical); ISI is LLM-first-pass with author verification complete on 12 of 30 repos |
 
 ## Known deviations (stated, not hidden)
 

@@ -1,0 +1,134 @@
+{
+  "repo": "mastodon/mastodon",
+  "sha": "9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456",
+  "pass": "second-independent",
+  "date": "2026-07-18",
+  "method": "structural-convention (Zeitwerk domain namespaces recurring across Rails layer dirs; no packwerk, no engines, no documented module list)",
+  "assignment_rule": "a file is assigned to the module whose namespace directory matches it most deeply (specificity rule); named-module globs take precedence over the residual catch-all; e.g. app/controllers/admin/trends/** -> trends, app/controllers/admin/fasp/** -> fasp",
+  "modules": {
+    "activitypub": [
+      "app/controllers/activitypub/**",
+      "app/lib/activitypub/**",
+      "app/presenters/activitypub/**",
+      "app/serializers/activitypub/**",
+      "app/services/activitypub/**",
+      "app/workers/activitypub/**"
+    ],
+    "admin": [
+      "app/models/admin.rb",
+      "app/models/admin/**",
+      "app/controllers/admin/**",
+      "app/controllers/concerns/admin/**",
+      "app/controllers/api/v1/admin/**",
+      "app/controllers/api/v2/admin/**",
+      "app/helpers/admin/**",
+      "app/lib/admin/**",
+      "app/policies/admin/**",
+      "app/serializers/rest/admin/**",
+      "app/views/admin/**",
+      "app/workers/admin/**"
+    ],
+    "fasp": [
+      "app/models/fasp.rb",
+      "app/models/fasp/**",
+      "app/models/concerns/fasp/**",
+      "app/controllers/api/fasp/**",
+      "app/controllers/admin/fasp/**",
+      "app/lib/fasp/**",
+      "app/policies/admin/fasp/**",
+      "app/views/admin/fasp/**",
+      "app/workers/fasp/**",
+      "app/workers/scheduler/fasp/**"
+    ],
+    "trends": [
+      "app/models/trends.rb",
+      "app/models/trends/**",
+      "app/controllers/admin/trends/**",
+      "app/controllers/api/v1/trends/**",
+      "app/controllers/api/v1/admin/trends/**",
+      "app/helpers/admin/trends/**",
+      "app/serializers/rest/trends/**",
+      "app/serializers/rest/admin/trends/**",
+      "app/views/admin/trends/**",
+      "app/workers/scheduler/trends/**"
+    ],
+    "webhooks": [
+      "app/lib/webhooks/**",
+      "app/presenters/webhooks/**",
+      "app/workers/webhooks/**",
+      "app/controllers/admin/webhooks/**",
+      "app/views/admin/webhooks/**"
+    ],
+    "web_push": [
+      "app/models/web.rb",
+      "app/models/web/**",
+      "app/serializers/web/**",
+      "app/workers/web/**",
+      "app/controllers/api/web/**"
+    ],
+    "annual_report": [
+      "app/lib/annual_report.rb",
+      "app/lib/annual_report/**",
+      "app/models/annual_report/**"
+    ],
+    "account_suggestions": [
+      "app/models/account_suggestions.rb",
+      "app/models/account_suggestions/**"
+    ],
+    "user_settings": [
+      "app/models/user_settings.rb",
+      "app/models/user_settings/**"
+    ],
+    "terms_of_service": [
+      "app/models/terms_of_service.rb",
+      "app/models/terms_of_service/**",
+      "app/controllers/admin/terms_of_service/**",
+      "app/views/terms_of_service/**",
+      "app/views/admin/terms_of_service/**",
+      "app/views/terms_of_service_interstitial/**"
+    ],
+    "node_info": [
+      "app/lib/node_info/**",
+      "app/serializers/node_info/**"
+    ],
+    "rss": [
+      "app/lib/rss/**"
+    ],
+    "seo": [
+      "app/lib/seo/**",
+      "app/serializers/seo/**"
+    ],
+    "vacuum": [
+      "app/lib/vacuum.rb",
+      "app/lib/vacuum/**"
+    ],
+    "search_importer": [
+      "app/lib/importer/**"
+    ],
+    "translation_service": [
+      "app/lib/translation_service.rb",
+      "app/lib/translation_service/**"
+    ],
+    "core": [
+      "app/**"
+    ]
+  },
+  "exclude": [
+    "app/javascript/**",
+    "streaming/**",
+    "spec/**",
+    "lib/**",
+    "db/**",
+    "config/**",
+    "public/**",
+    "dist/**",
+    "chart/**",
+    "vendor/**",
+    "node_modules/**",
+    "bin/**",
+    "log/**",
+    "docs/**"
+  ],
+  "residual": "core",
+  "notes": "Inclusion criterion: domain-oriented Zeitwerk namespace with >= 3 Ruby files under app/ (any layer). Excluded as layers/plumbing, not modules: app/models|controllers|... roots, concerns/, form/, api/v1|v2 versioning dirs, rest/, scheduler/, connection_pool/, app/chewy (tool-oriented index layer). Single-file namespaces (ostatus, import) left in residual. lib/mastodon (CLI, prometheus_exporter, middleware) treated as infra, excluded from the app module graph. Estimated coverage: ~450 of 1247 app .rb files in named modules (~36%); residual 'core' holds the flat account/status/notification/timeline domain."
+}

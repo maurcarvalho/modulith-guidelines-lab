@@ -1,27 +1,6 @@
 [
   {
     "pair": "admin->api",
-    "importer": "wagtail/admin/api/filters.py",
-    "imported": "wagtail/api/v2/utils.py",
-    "line": 4,
-    "stmt": "from wagtail.api.v2.utils import BadRequestError, parse_boolean"
-  },
-  {
-    "pair": "admin->api",
-    "importer": "wagtail/admin/api/serializers.py",
-    "imported": "wagtail/api/v2/utils.py",
-    "line": 6,
-    "stmt": "from wagtail.api.v2.utils import get_full_url"
-  },
-  {
-    "pair": "admin->api",
-    "importer": "wagtail/admin/api/serializers.py",
-    "imported": "wagtail/api/v2/serializers.py",
-    "line": 5,
-    "stmt": "from wagtail.api.v2.serializers import PageSerializer, get_serializer_class"
-  },
-  {
-    "pair": "admin->api",
     "importer": "wagtail/admin/api/actions/copy.py",
     "imported": "wagtail/api/v2/utils.py",
     "line": 9,
@@ -29,21 +8,7 @@
   },
   {
     "pair": "admin->api",
-    "importer": "wagtail/admin/api/actions/revert_to_page_revision.py",
-    "imported": "wagtail/api/v2/utils.py",
-    "line": 12,
-    "stmt": "from wagtail.api.v2.utils import BadRequestError"
-  },
-  {
-    "pair": "admin->api",
     "importer": "wagtail/admin/api/actions/create_alias.py",
-    "imported": "wagtail/api/v2/utils.py",
-    "line": 12,
-    "stmt": "from wagtail.api.v2.utils import BadRequestError"
-  },
-  {
-    "pair": "admin->api",
-    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
     "imported": "wagtail/api/v2/utils.py",
     "line": 12,
     "stmt": "from wagtail.api.v2.utils import BadRequestError"
@@ -64,9 +29,9 @@
   },
   {
     "pair": "admin->api",
-    "importer": "wagtail/admin/api/actions/publish.py",
+    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
     "imported": "wagtail/api/v2/utils.py",
-    "line": 8,
+    "line": 12,
     "stmt": "from wagtail.api.v2.utils import BadRequestError"
   },
   {
@@ -78,115 +43,262 @@
   },
   {
     "pair": "admin->api",
+    "importer": "wagtail/admin/api/filters.py",
+    "imported": "wagtail/api/v2/utils.py",
+    "line": 4,
+    "stmt": "from wagtail.api.v2.utils import BadRequestError, parse_boolean"
+  },
+  {
+    "pair": "admin->api",
     "importer": "wagtail/admin/api/actions/convert_alias.py",
     "imported": "wagtail/api/v2/utils.py",
     "line": 8,
     "stmt": "from wagtail.api.v2.utils import BadRequestError"
   },
   {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/widgets/slug.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 7,
-    "stmt": "from wagtail.coreutils import get_js_regex"
+    "pair": "admin->api",
+    "importer": "wagtail/admin/api/serializers.py",
+    "imported": "wagtail/api/v2/utils.py",
+    "line": 6,
+    "stmt": "from wagtail.api.v2.utils import get_full_url"
+  },
+  {
+    "pair": "admin->api",
+    "importer": "wagtail/admin/api/serializers.py",
+    "imported": "wagtail/api/v2/serializers.py",
+    "line": 5,
+    "stmt": "from wagtail.api.v2.serializers import PageSerializer, get_serializer_class"
+  },
+  {
+    "pair": "admin->api",
+    "importer": "wagtail/admin/api/actions/publish.py",
+    "imported": "wagtail/api/v2/utils.py",
+    "line": 8,
+    "stmt": "from wagtail.api.v2.utils import BadRequestError"
+  },
+  {
+    "pair": "admin->api",
+    "importer": "wagtail/admin/api/actions/revert_to_page_revision.py",
+    "imported": "wagtail/api/v2/utils.py",
+    "line": 12,
+    "stmt": "from wagtail.api.v2.utils import BadRequestError"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/forms/workflows.py",
+    "importer": "wagtail/admin/api/actions/copy.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 10,
+    "stmt": "from wagtail.coreutils import find_available_slug"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/copy.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 17,
-    "stmt": "from wagtail.models import Page, Task, Workflow, WorkflowContentType, WorkflowPage"
+    "line": 11,
+    "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/forms/workflows.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 16,
-    "stmt": "from wagtail.coreutils import get_content_type_label, get_model_string"
+    "importer": "wagtail/admin/api/actions/copy.py",
+    "imported": "wagtail/actions/copy_page.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.copy_page import CopyPageAction, CopyPageIntegrityError"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/bulk_actions/page_bulk_action.py",
+    "importer": "wagtail/admin/views/pages/ordering.py",
     "imported": "wagtail/models/__init__.py",
     "line": 6,
     "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/signal_handlers.py",
+    "importer": "wagtail/admin/views/pages/copy.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.models import TaskState, WorkflowState"
+    "line": 13,
+    "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/signal_handlers.py",
-    "imported": "wagtail/signals.py",
+    "importer": "wagtail/admin/views/pages/copy.py",
+    "imported": "wagtail/actions/copy_page.py",
     "line": 8,
-    "stmt": "from wagtail.signals import ("
+    "stmt": "from wagtail.actions.copy_page import CopyPageAction"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/delete.py",
+    "importer": "wagtail/admin/views/pages/copy.py",
+    "imported": "wagtail/actions/create_alias.py",
+    "line": 9,
+    "stmt": "from wagtail.actions.create_alias import CreatePageAliasAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/copy.py",
     "imported": "wagtail/hooks.py",
-    "line": 10,
+    "line": 7,
     "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/delete.py",
+    "importer": "wagtail/admin/views/generic/history.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 15,
-    "stmt": "from wagtail.models import Page, ReferenceIndex"
+    "line": 29,
+    "stmt": "from wagtail.models import ("
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/delete.py",
-    "imported": "wagtail/actions/delete_page.py",
-    "line": 11,
-    "stmt": "from wagtail.actions.delete_page import DeletePageAction"
+    "importer": "wagtail/admin/views/generic/history.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 28,
+    "stmt": "from wagtail.log_actions import registry as log_registry"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/mail.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 10,
-    "stmt": "from wagtail.coreutils import camelcase_to_underscore"
+    "importer": "wagtail/admin/admin_url_finder.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail.hooks import search_for_hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/mail.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 11,
-    "stmt": "from wagtail.models import AbstractGroupApprovalTask, Page, TaskState, WorkflowState"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
-    "imported": "wagtail/whitelist.py",
-    "line": 7,
-    "stmt": "from wagtail.whitelist import Whitelister, allow_without_attributes"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
+    "importer": "wagtail/admin/templatetags/wagtailuserbar.py",
     "imported": "wagtail/models/__init__.py",
     "line": 4,
+    "stmt": "from wagtail.models import PAGE_TEMPLATE_VAR, Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/edit.py",
+    "imported": "wagtail/actions/publish_page_revision.py",
+    "line": 18,
+    "stmt": "from wagtail.actions.publish_page_revision import PublishPageRevisionAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/edit.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 39,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/edit.py",
+    "imported": "wagtail/exceptions.py",
+    "line": 37,
+    "stmt": "from wagtail.exceptions import PageClassNotFoundError"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/edit.py",
+    "imported": "wagtail/locks.py",
+    "line": 38,
+    "stmt": "from wagtail.locks import BasicLock, ScheduledForPublishLock, WorkflowLock"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/usage.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.models import DraftStateMixin, ReferenceIndex"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/create_alias.py",
+    "imported": "wagtail/actions/create_alias.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.create_alias import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/create_alias.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 13,
     "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
-    "imported": "wagtail/rich_text/rewriters.py",
+    "importer": "wagtail/admin/views/pages/lock.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 6,
-    "stmt": "from wagtail.rich_text.rewriters import EmbedRewriter, LinkRewriter, MultiRuleRewriter"
+    "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
-    "imported": "wagtail/rich_text/__init__.py",
-    "line": 5,
-    "stmt": "from wagtail.rich_text import features as feature_registry"
+    "importer": "wagtail/admin/views/workflows.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 40,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/workflows.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 41,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/workflows.py",
+    "imported": "wagtail/workflows.py",
+    "line": 55,
+    "stmt": "from wagtail.workflows import get_task_types"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/workflows.py",
+    "imported": "wagtail/permissions.py",
+    "line": 49,
+    "stmt": "from wagtail.permissions import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/bulk_action/base_bulk_action.py",
+    "imported": "wagtail/hooks.py",
+    "line": 9,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/models.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 19,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/locked_pages.py",
+    "imported": "wagtail/permissions.py",
+    "line": 10,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/locked_pages.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/widgets/chooser.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 17,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/widgets/chooser.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 18,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/field_panel.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.blocks import BlockField"
   },
   {
     "pair": "admin->core",
@@ -204,31 +316,31 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/ordering.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/auth.py",
-    "imported": "wagtail/log_actions.py",
+    "importer": "wagtail/admin/panels/base.py",
+    "imported": "wagtail/coreutils.py",
     "line": 11,
-    "stmt": "from wagtail.log_actions import LogContext"
+    "stmt": "from wagtail.coreutils import safe_snake_case"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/auth.py",
-    "imported": "wagtail/permissions.py",
+    "importer": "wagtail/admin/panels/base.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 12,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "stmt": "from wagtail.models import DraftStateMixin"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/editors/draftail/__init__.py",
+    "importer": "wagtail/admin/panels/base.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.blocks import StreamValue"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/base.py",
     "imported": "wagtail/rich_text/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.rich_text import features as feature_registry"
+    "line": 13,
+    "stmt": "from wagtail.rich_text import RichText"
   },
   {
     "pair": "admin->core",
@@ -239,10 +351,437 @@
   },
   {
     "pair": "admin->core",
+    "importer": "wagtail/admin/auth.py",
+    "imported": "wagtail/permissions.py",
+    "line": 12,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/auth.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 11,
+    "stmt": "from wagtail.log_actions import LogContext"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/account.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 35,
+    "stmt": "from wagtail.log_actions import log"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/account.py",
+    "imported": "wagtail/hooks.py",
+    "line": 20,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/whitelist.py",
+    "line": 69,
+    "stmt": "from wagtail.whitelist import allow_without_attributes, attribute_rule, check_url"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 57,
+    "stmt": "from wagtail.models import Collection, Page, Task, Workflow"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/templatetags/wagtailcore_tags.py",
+    "line": 64,
+    "stmt": "from wagtail.templatetags.wagtailcore_tags import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail import __version__, hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/permissions.py",
+    "line": 58,
+    "stmt": "from wagtail.permissions import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 10,
+    "stmt": "from wagtail import __version__, hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/chooser.py",
+    "imported": "wagtail/permission_policies/__init__.py",
+    "line": 35,
+    "stmt": "from wagtail.permission_policies import BlanketPermissionPolicy, ModelPermissionPolicy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/chooser.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 33,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/chooser.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 34,
+    "stmt": "from wagtail.models import CollectionMember, TranslatableMixin"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/chooser.py",
+    "imported": "wagtail/hooks.py",
+    "line": 22,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/collections.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.models import Collection"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/collections.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/collections.py",
+    "imported": "wagtail/permissions.py",
+    "line": 11,
+    "stmt": "from wagtail.permissions import collection_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/delete.py",
+    "imported": "wagtail/actions/delete_page.py",
+    "line": 7,
+    "stmt": "from wagtail.actions.delete_page import DeletePageAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/workflow.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 6,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/model.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 21,
+    "stmt": "from wagtail.models import ReferenceIndex"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/model.py",
+    "imported": "wagtail/hooks.py",
+    "line": 12,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/model.py",
+    "imported": "wagtail/permissions.py",
+    "line": 22,
+    "stmt": "from wagtail.permissions import ModelPermissionPolicy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/views.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 11,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/workflow.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.models import Task, TaskState, WorkflowState"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/create.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 30,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/create.py",
+    "imported": "wagtail/signals.py",
+    "line": 37,
+    "stmt": "from wagtail.signals import init_new_page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/action_menu.py",
+    "imported": "wagtail/hooks.py",
+    "line": 11,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
+    "imported": "wagtail/models/i18n.py",
+    "line": 13,
+    "stmt": "from wagtail.models.i18n import Locale"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
+    "imported": "wagtail/actions/copy_for_translation.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.copy_for_translation import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/page_utils.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/lock.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 7,
+    "stmt": "from wagtail.log_actions import log"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/model_utils.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 8,
+    "stmt": "from wagtail.models import PanelPlaceholder"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/utils.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 33,
+    "stmt": "from wagtail.models import DraftStateMixin, Page"
+  },
+  {
+    "pair": "admin->core",
     "importer": "wagtail/admin/views/pages/utils.py",
     "imported": "wagtail/permissions.py",
     "line": 12,
     "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/widgets/slug.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 7,
+    "stmt": "from wagtail.coreutils import get_js_regex"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/page_types_usage.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 9,
+    "stmt": "from wagtail.coreutils import get_content_languages"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/page_types_usage.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.models import Page, Site, get_page_models"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/page_types_usage.py",
+    "imported": "wagtail/permissions.py",
+    "line": 11,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
+    "imported": "wagtail/rich_text/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.rich_text import features as feature_registry"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/bulk_actions/page_bulk_action.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 6,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/compare.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail import blocks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/compare.py",
+    "imported": "wagtail/fields.py",
+    "line": 13,
+    "stmt": "from wagtail.fields import RichTextField, StreamField"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/account.py",
+    "imported": "wagtail/permissions.py",
+    "line": 18,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/move.py",
+    "imported": "wagtail/actions/move_page.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.move_page import MovePageAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/move.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/move.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/move.py",
+    "imported": "wagtail/hooks.py",
+    "line": 9,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/move.py",
+    "imported": "wagtail/actions/move_page.py",
+    "line": 10,
+    "stmt": "from wagtail.actions.move_page import MovePageAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/publishing_panel.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 2,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/menu.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/menu.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 8,
+    "stmt": "from wagtail.coreutils import cautious_slugify"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/bulk_actions/move.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 8,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/urls.py",
+    "imported": "wagtail/hooks.py",
+    "line": 3,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/page_privacy.py",
+    "imported": "wagtail/models/view_restrictions.py",
+    "line": 12,
+    "stmt": "from wagtail.models.view_restrictions import BaseViewRestriction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/page_privacy.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 11,
+    "stmt": "from wagtail.models import Page, PageViewRestriction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/comment_panel.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 2,
+    "stmt": "from wagtail.models import COMMENTS_RELATION_NAME"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/ui/tables/__init__.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 17,
+    "stmt": "from wagtail.coreutils import get_locales_display_names, multigetattr"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/ui/tables/__init__.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 18,
+    "stmt": "from wagtail.models import Locale"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/__init__.py",
+    "imported": "wagtail/hooks.py",
+    "line": 3,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/filters.py",
+    "imported": "wagtail/permissions.py",
+    "line": 5,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/filters.py",
+    "imported": "wagtail/hooks.py",
+    "line": 3,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
@@ -260,332 +799,52 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/unpublish.py",
-    "imported": "wagtail/actions/unpublish_page.py",
-    "line": 7,
-    "stmt": "from wagtail.actions.unpublish_page import UnpublishPageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/account.py",
-    "imported": "wagtail/hooks.py",
-    "line": 20,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/account.py",
-    "imported": "wagtail/log_actions.py",
-    "line": 35,
-    "stmt": "from wagtail.log_actions import log"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/filters.py",
-    "imported": "wagtail/hooks.py",
-    "line": 3,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/filters.py",
-    "imported": "wagtail/permissions.py",
-    "line": 5,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/title_field_panel.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/chooser.py",
-    "imported": "wagtail/hooks.py",
-    "line": 22,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/chooser.py",
-    "imported": "wagtail/permission_policies/__init__.py",
-    "line": 35,
-    "stmt": "from wagtail.permission_policies import BlanketPermissionPolicy, ModelPermissionPolicy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/chooser.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 34,
-    "stmt": "from wagtail.models import CollectionMember, TranslatableMixin"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/chooser.py",
+    "importer": "wagtail/admin/views/reports/audit_logging.py",
     "imported": "wagtail/coreutils.py",
-    "line": 33,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/lock.py",
-    "imported": "wagtail/log_actions.py",
-    "line": 7,
-    "stmt": "from wagtail.log_actions import log"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/multiple_upload.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.models import UploadedFile"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/whitelist.py",
-    "line": 69,
-    "stmt": "from wagtail.whitelist import allow_without_attributes, attribute_rule, check_url"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/permissions.py",
-    "line": 58,
-    "stmt": "from wagtail.permissions import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/templatetags/wagtailcore_tags.py",
-    "line": 64,
-    "stmt": "from wagtail.templatetags.wagtailcore_tags import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 57,
-    "stmt": "from wagtail.models import Collection, Page, Task, Workflow"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail import __version__, hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 10,
-    "stmt": "from wagtail import __version__, hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/bulk_action/registry.py",
-    "imported": "wagtail/hooks.py",
-    "line": 1,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/base.py",
-    "imported": "wagtail/permissions.py",
-    "line": 5,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/widgets/chooser.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 18,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/widgets/chooser.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 17,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/chooser.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.blocks import ChooserBlock"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/workflow.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/models.py",
-    "imported": "wagtail/models/__init__.py",
     "line": 16,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/field_panel.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.blocks import BlockField"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/workflows.py",
-    "imported": "wagtail/permissions.py",
-    "line": 29,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/workflows.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 22,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/workflows.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 21,
     "stmt": "from wagtail.coreutils import get_content_type_label"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/site_summary.py",
-    "imported": "wagtail/hooks.py",
-    "line": 3,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/site_summary.py",
+    "importer": "wagtail/admin/views/reports/audit_logging.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.models import Page, Site"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/filters.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.models import Locale"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/filters.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 12,
-    "stmt": "from wagtail.coreutils import get_content_languages, get_content_type_label"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/filters.py",
-    "imported": "wagtail/models/i18n.py",
-    "line": 140,
-    "stmt": "from wagtail.models.i18n import Locale, TranslatableMixin"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/forms/account.py",
-    "imported": "wagtail/permissions.py",
     "line": 18,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "stmt": "from wagtail.models import PageLogEntry"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/admin_url_finder.py",
-    "imported": "wagtail/hooks.py",
-    "line": 5,
-    "stmt": "from wagtail.hooks import search_for_hooks"
+    "importer": "wagtail/admin/views/reports/audit_logging.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 17,
+    "stmt": "from wagtail.log_actions import registry as log_action_registry"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/widgets/workflows.py",
+    "importer": "wagtail/admin/forms/view_restrictions.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 8,
-    "stmt": "from wagtail.models import Task"
+    "line": 6,
+    "stmt": "from wagtail.models import BaseViewRestriction"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/convert_alias.py",
-    "imported": "wagtail/hooks.py",
-    "line": 8,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/convert_alias.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/convert_alias.py",
-    "imported": "wagtail/actions/convert_alias.py",
-    "line": 9,
-    "stmt": "from wagtail.actions.convert_alias import ConvertAliasPageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/serializers.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/forms/models.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 19,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/history.py",
-    "imported": "wagtail/permissions.py",
-    "line": 13,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/history.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Page, PageLogEntry"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/copy.py",
+    "importer": "wagtail/admin/views/pages/unpublish.py",
     "imported": "wagtail/models/__init__.py",
     "line": 11,
     "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/copy.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 10,
-    "stmt": "from wagtail.coreutils import find_available_slug"
+    "importer": "wagtail/admin/views/pages/unpublish.py",
+    "imported": "wagtail/hooks.py",
+    "line": 7,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/copy.py",
-    "imported": "wagtail/actions/copy_page.py",
+    "importer": "wagtail/admin/views/pages/unpublish.py",
+    "imported": "wagtail/actions/unpublish_page.py",
     "line": 8,
-    "stmt": "from wagtail.actions.copy_page import CopyPageAction, CopyPageIntegrityError"
+    "stmt": "from wagtail.actions.unpublish_page import UnpublishPageAction"
   },
   {
     "pair": "admin->core",
@@ -617,80 +876,94 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/forms/view_restrictions.py",
+    "importer": "wagtail/admin/widgets/workflows.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import BaseViewRestriction"
+    "line": 8,
+    "stmt": "from wagtail.models import Task"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/search.py",
+    "importer": "wagtail/admin/site_summary.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.models import Page, Site"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/site_summary.py",
+    "imported": "wagtail/hooks.py",
+    "line": 3,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/signal_handlers.py",
+    "imported": "wagtail/signals.py",
+    "line": 8,
+    "stmt": "from wagtail.signals import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/signal_handlers.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.models import TaskState, WorkflowState"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/base.py",
     "imported": "wagtail/permissions.py",
-    "line": 17,
+    "line": 5,
     "stmt": "from wagtail.permissions import page_permission_policy"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/search.py",
+    "importer": "wagtail/admin/views/home.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 16,
-    "stmt": "from wagtail.models import Page"
+    "line": 21,
+    "stmt": "from wagtail.models import ("
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/usage.py",
+    "importer": "wagtail/admin/views/home.py",
+    "imported": "wagtail/hooks.py",
+    "line": 14,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/home.py",
+    "imported": "wagtail/permissions.py",
+    "line": 29,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/bulk_action/registry.py",
+    "imported": "wagtail/hooks.py",
+    "line": 1,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/convert_alias.py",
     "imported": "wagtail/models/__init__.py",
     "line": 12,
-    "stmt": "from wagtail.models import DraftStateMixin, ReferenceIndex"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/unpublish.py",
-    "imported": "wagtail/hooks.py",
-    "line": 7,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/unpublish.py",
-    "imported": "wagtail/actions/unpublish_page.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.unpublish_page import UnpublishPageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/unpublish.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 11,
     "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/revert_to_page_revision.py",
-    "imported": "wagtail/actions/revert_to_page_revision.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.revert_to_page_revision import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/collections.py",
+    "importer": "wagtail/admin/views/pages/convert_alias.py",
     "imported": "wagtail/hooks.py",
-    "line": 5,
+    "line": 8,
     "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/collections.py",
-    "imported": "wagtail/permissions.py",
-    "line": 11,
-    "stmt": "from wagtail.permissions import collection_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/collections.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.models import Collection"
+    "importer": "wagtail/admin/views/pages/convert_alias.py",
+    "imported": "wagtail/actions/convert_alias.py",
+    "line": 9,
+    "stmt": "from wagtail.actions.convert_alias import ConvertAliasPageAction"
   },
   {
     "pair": "admin->core",
@@ -701,73 +974,101 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/choose_parent.py",
-    "imported": "wagtail/permissions.py",
-    "line": 15,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "importer": "wagtail/admin/icons.py",
+    "imported": "wagtail/hooks.py",
+    "line": 8,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/choose_parent.py",
+    "importer": "wagtail/admin/forms/collections.py",
     "imported": "wagtail/models/__init__.py",
     "line": 14,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/navigation.py",
-    "imported": "wagtail/permissions.py",
-    "line": 3,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/preview.py",
-    "imported": "wagtail/blocks/base.py",
-    "line": 16,
-    "stmt": "from wagtail.blocks.base import Block"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/preview.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 17,
-    "stmt": "from wagtail.models import PreviewableMixin, RevisionMixin"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
-    "imported": "wagtail/rich_text/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.rich_text import features as feature_registry"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/history.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 29,
     "stmt": "from wagtail.models import ("
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/history.py",
+    "importer": "wagtail/admin/views/editing_sessions.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 16,
+    "stmt": "from wagtail.models import Page, Revision, RevisionMixin, WorkflowMixin"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/mixins.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 32,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/mixins.py",
     "imported": "wagtail/log_actions.py",
-    "line": 28,
+    "line": 31,
     "stmt": "from wagtail.log_actions import registry as log_registry"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/panels/publishing_panel.py",
+    "importer": "wagtail/admin/views/generic/mixins.py",
+    "imported": "wagtail/hooks.py",
+    "line": 20,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/mixins.py",
+    "imported": "wagtail/locks.py",
+    "line": 30,
+    "stmt": "from wagtail.locks import BasicLock, ScheduledForPublishLock, WorkflowLock"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/blocks.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 3,
+    "stmt": "from wagtail.blocks import *  # noqa: F403"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/delete.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 2,
+    "line": 15,
+    "stmt": "from wagtail.models import Page, ReferenceIndex"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/delete.py",
+    "imported": "wagtail/hooks.py",
+    "line": 10,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/delete.py",
+    "imported": "wagtail/actions/delete_page.py",
+    "line": 11,
+    "stmt": "from wagtail.actions.delete_page import DeletePageAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/widgets/button.py",
+    "imported": "wagtail/hooks.py",
+    "line": 4,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/search.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 16,
     "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/search.py",
+    "imported": "wagtail/permissions.py",
+    "line": 17,
+    "stmt": "from wagtail.permissions import page_permission_policy"
   },
   {
     "pair": "admin->core",
@@ -785,31 +1086,66 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/staticfiles.py",
-    "imported": "wagtail/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail import __version__"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/forms/choosers.py",
+    "importer": "wagtail/admin/views/pages/history.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.models import Locale"
+    "line": 12,
+    "stmt": "from wagtail.models import Page, PageLogEntry"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/forms/choosers.py",
-    "imported": "wagtail/compat.py",
-    "line": 8,
-    "stmt": "from wagtail.compat import URLField"
+    "importer": "wagtail/admin/views/pages/history.py",
+    "imported": "wagtail/permissions.py",
+    "line": 13,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/preview.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 17,
+    "stmt": "from wagtail.models import PreviewableMixin, RevisionMixin"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/preview.py",
+    "imported": "wagtail/blocks/base.py",
+    "line": 16,
+    "stmt": "from wagtail.blocks.base import Block"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/workflows.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 21,
+    "stmt": "from wagtail.coreutils import get_content_type_label"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/workflows.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 22,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/reports/workflows.py",
+    "imported": "wagtail/permissions.py",
+    "line": 29,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/chooser.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.blocks import ChooserBlock"
   },
   {
     "pair": "admin->core",
     "importer": "wagtail/admin/views/reports/aging_pages.py",
-    "imported": "wagtail/permissions.py",
-    "line": 11,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "imported": "wagtail/coreutils.py",
+    "line": 9,
+    "stmt": "from wagtail.coreutils import get_content_type_label"
   },
   {
     "pair": "admin->core",
@@ -821,51 +1157,23 @@
   {
     "pair": "admin->core",
     "importer": "wagtail/admin/views/reports/aging_pages.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 9,
-    "stmt": "from wagtail.coreutils import get_content_type_label"
+    "imported": "wagtail/permissions.py",
+    "line": 11,
+    "stmt": "from wagtail.permissions import page_permission_policy"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/edit.py",
+    "importer": "wagtail/admin/views/pages/choose_parent.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 39,
-    "stmt": "from wagtail.models import ("
+    "line": 14,
+    "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/edit.py",
-    "imported": "wagtail/locks.py",
-    "line": 38,
-    "stmt": "from wagtail.locks import BasicLock, ScheduledForPublishLock, WorkflowLock"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/edit.py",
-    "imported": "wagtail/exceptions.py",
-    "line": 37,
-    "stmt": "from wagtail.exceptions import PageClassNotFoundError"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/edit.py",
-    "imported": "wagtail/actions/publish_page_revision.py",
-    "line": 18,
-    "stmt": "from wagtail.actions.publish_page_revision import PublishPageRevisionAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 56,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
-    "imported": "wagtail/hooks.py",
-    "line": 29,
-    "stmt": "from wagtail import hooks"
+    "importer": "wagtail/admin/views/pages/choose_parent.py",
+    "imported": "wagtail/permissions.py",
+    "line": 15,
+    "stmt": "from wagtail.permissions import page_permission_policy"
   },
   {
     "pair": "admin->core",
@@ -883,38 +1191,31 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/editing_sessions.py",
+    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 16,
-    "stmt": "from wagtail.models import Page, Revision, RevisionMixin, WorkflowMixin"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/workflows.py",
-    "imported": "wagtail/permissions.py",
-    "line": 49,
-    "stmt": "from wagtail.permissions import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/workflows.py",
-    "imported": "wagtail/workflows.py",
-    "line": 55,
-    "stmt": "from wagtail.workflows import get_task_types"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/workflows.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 41,
+    "line": 56,
     "stmt": "from wagtail.models import ("
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/workflows.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 40,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
+    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "imported": "wagtail/hooks.py",
+    "line": 29,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/staticfiles.py",
+    "imported": "wagtail/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail import __version__"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/multiple_upload.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 14,
+    "stmt": "from wagtail.models import UploadedFile"
   },
   {
     "pair": "admin->core",
@@ -925,465 +1226,17 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/panels/base.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.blocks import StreamValue"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/base.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import DraftStateMixin"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/base.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 11,
-    "stmt": "from wagtail.coreutils import safe_snake_case"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/base.py",
-    "imported": "wagtail/rich_text/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.rich_text import RichText"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/copy.py",
-    "imported": "wagtail/hooks.py",
-    "line": 7,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/copy.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/copy.py",
-    "imported": "wagtail/actions/copy_page.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.copy_page import CopyPageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/copy.py",
-    "imported": "wagtail/actions/create_alias.py",
-    "line": 9,
-    "stmt": "from wagtail.actions.create_alias import CreatePageAliasAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/__init__.py",
-    "imported": "wagtail/hooks.py",
-    "line": 3,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/mixins.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 19,
-    "stmt": "from wagtail.coreutils import multigetattr"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/templatetags/wagtailuserbar.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.models import PAGE_TEMPLATE_VAR, Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/preview.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/chooser.py",
-    "imported": "wagtail/hooks.py",
-    "line": 15,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/chooser.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 26,
-    "stmt": "from wagtail.models import Locale, Page, Site"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/chooser.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 25,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/search.py",
-    "imported": "wagtail/hooks.py",
-    "line": 8,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/create.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 30,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/create.py",
-    "imported": "wagtail/signals.py",
-    "line": 37,
-    "stmt": "from wagtail.signals import init_new_page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/ui/tables/__init__.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 18,
-    "stmt": "from wagtail.models import Locale"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/ui/tables/__init__.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 17,
-    "stmt": "from wagtail.coreutils import get_locales_display_names, multigetattr"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/action_menu.py",
-    "imported": "wagtail/hooks.py",
-    "line": 11,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/forms/collections.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/page_utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/bulk_action/base_bulk_action.py",
-    "imported": "wagtail/hooks.py",
-    "line": 9,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/audit_logging.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 18,
-    "stmt": "from wagtail.models import PageLogEntry"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/audit_logging.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 16,
-    "stmt": "from wagtail.coreutils import get_content_type_label"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/audit_logging.py",
-    "imported": "wagtail/log_actions.py",
-    "line": 17,
-    "stmt": "from wagtail.log_actions import registry as log_action_registry"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/pages.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 52,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/model.py",
-    "imported": "wagtail/hooks.py",
-    "line": 12,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/model.py",
-    "imported": "wagtail/permissions.py",
-    "line": 22,
-    "stmt": "from wagtail.permissions import ModelPermissionPolicy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/viewsets/model.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 21,
-    "stmt": "from wagtail.models import ReferenceIndex"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/blocks.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 3,
-    "stmt": "from wagtail.blocks import *  # noqa: F403"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/page_types_usage.py",
-    "imported": "wagtail/permissions.py",
-    "line": 11,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/page_types_usage.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.models import Page, Site, get_page_models"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/page_types_usage.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 9,
-    "stmt": "from wagtail.coreutils import get_content_languages"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/comment_panel.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 2,
-    "stmt": "from wagtail.models import COMMENTS_RELATION_NAME"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/panels/model_utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 8,
-    "stmt": "from wagtail.models import PanelPlaceholder"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/widgets/button.py",
-    "imported": "wagtail/hooks.py",
-    "line": 4,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/usage.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/create_alias.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/create_alias.py",
-    "imported": "wagtail/actions/create_alias.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.create_alias import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/ui/menus/pages.py",
-    "imported": "wagtail/hooks.py",
-    "line": 5,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/listing.py",
-    "imported": "wagtail/hooks.py",
-    "line": 15,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/listing.py",
-    "imported": "wagtail/permissions.py",
-    "line": 40,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/listing.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 39,
-    "stmt": "from wagtail.models import Page, PageLogEntry, Site, get_page_content_types"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
-    "imported": "wagtail/actions/copy_for_translation.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.copy_for_translation import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/copy_for_translation.py",
-    "imported": "wagtail/models/i18n.py",
-    "line": 13,
-    "stmt": "from wagtail.models.i18n import Locale"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/mixins.py",
-    "imported": "wagtail/hooks.py",
-    "line": 20,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/mixins.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 32,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/mixins.py",
-    "imported": "wagtail/locks.py",
-    "line": 30,
-    "stmt": "from wagtail.locks import BasicLock, ScheduledForPublishLock, WorkflowLock"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/mixins.py",
-    "imported": "wagtail/log_actions.py",
-    "line": 31,
-    "stmt": "from wagtail.log_actions import registry as log_registry"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/views.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 11,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/userbar.py",
-    "imported": "wagtail/hooks.py",
-    "line": 7,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/userbar.py",
-    "imported": "wagtail/models/pages.py",
-    "line": 11,
-    "stmt": "from wagtail.models.pages import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/userbar.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.models import Revision"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/menu.py",
-    "imported": "wagtail/hooks.py",
-    "line": 5,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/menu.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 8,
-    "stmt": "from wagtail.coreutils import cautious_slugify"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 33,
-    "stmt": "from wagtail.models import DraftStateMixin, Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/publish.py",
-    "imported": "wagtail/actions/publish_page_revision.py",
-    "line": 7,
-    "stmt": "from wagtail.actions.publish_page_revision import PublishPageRevisionAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/revisions.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 21,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/page_privacy.py",
-    "imported": "wagtail/models/view_restrictions.py",
-    "line": 12,
-    "stmt": "from wagtail.models.view_restrictions import BaseViewRestriction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/page_privacy.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 11,
-    "stmt": "from wagtail.models import Page, PageViewRestriction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/lock.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/compare.py",
-    "imported": "wagtail/fields.py",
-    "line": 13,
-    "stmt": "from wagtail.fields import RichTextField, StreamField"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/compare.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail import blocks"
-  },
-  {
-    "pair": "admin->core",
     "importer": "wagtail/admin/views/generic/models.py",
     "imported": "wagtail/actions/unpublish.py",
     "line": 26,
     "stmt": "from wagtail.actions.unpublish import UnpublishAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/generic/models.py",
+    "imported": "wagtail/models/audit_log.py",
+    "line": 58,
+    "stmt": "from wagtail.models.audit_log import ModelLogEntry"
   },
   {
     "pair": "admin->core",
@@ -1408,17 +1261,213 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/models.py",
-    "imported": "wagtail/models/audit_log.py",
-    "line": 58,
-    "stmt": "from wagtail.models.audit_log import ModelLogEntry"
+    "importer": "wagtail/admin/views/pages/revisions.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 21,
+    "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/forms/pages.py",
+    "importer": "wagtail/admin/api/actions/convert_alias.py",
+    "imported": "wagtail/actions/convert_alias.py",
+    "line": 7,
+    "stmt": "from wagtail.actions.convert_alias import ConvertAliasPageAction, ConvertAliasPageError"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/ui/menus/pages.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/navigation.py",
     "imported": "wagtail/permissions.py",
-    "line": 8,
+    "line": 3,
     "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/panels/title_field_panel.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/workflows.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 16,
+    "stmt": "from wagtail.coreutils import get_content_type_label, get_model_string"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/workflows.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 17,
+    "stmt": "from wagtail.models import Page, Task, Workflow, WorkflowContentType, WorkflowPage"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/userbar.py",
+    "imported": "wagtail/models/pages.py",
+    "line": 11,
+    "stmt": "from wagtail.models.pages import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/userbar.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.models import Revision"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/userbar.py",
+    "imported": "wagtail/hooks.py",
+    "line": 7,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/listing.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 39,
+    "stmt": "from wagtail.models import Page, PageLogEntry, Site, get_page_content_types"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/listing.py",
+    "imported": "wagtail/hooks.py",
+    "line": 15,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/listing.py",
+    "imported": "wagtail/permissions.py",
+    "line": 40,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/serializers.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
+    "imported": "wagtail/rich_text/rewriters.py",
+    "line": 6,
+    "stmt": "from wagtail.rich_text.rewriters import EmbedRewriter, LinkRewriter, MultiRuleRewriter"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
+    "imported": "wagtail/whitelist.py",
+    "line": 7,
+    "stmt": "from wagtail.whitelist import Whitelister, allow_without_attributes"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/converters/editor_html.py",
+    "imported": "wagtail/rich_text/__init__.py",
+    "line": 5,
+    "stmt": "from wagtail.rich_text import features as feature_registry"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/unpublish.py",
+    "imported": "wagtail/actions/unpublish_page.py",
+    "line": 7,
+    "stmt": "from wagtail.actions.unpublish_page import UnpublishPageAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/filters.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 12,
+    "stmt": "from wagtail.coreutils import get_content_languages, get_content_type_label"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/filters.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.models import Locale"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/filters.py",
+    "imported": "wagtail/models/i18n.py",
+    "line": 140,
+    "stmt": "from wagtail.models.i18n import Locale, TranslatableMixin"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/models.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 16,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/publish.py",
+    "imported": "wagtail/actions/publish_page_revision.py",
+    "line": 7,
+    "stmt": "from wagtail.actions.publish_page_revision import PublishPageRevisionAction"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/rich_text/editors/draftail/__init__.py",
+    "imported": "wagtail/rich_text/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.rich_text import features as feature_registry"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/pages/preview.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/api/actions/revert_to_page_revision.py",
+    "imported": "wagtail/actions/revert_to_page_revision.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.revert_to_page_revision import ("
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/choosers.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.models import Locale"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/forms/choosers.py",
+    "imported": "wagtail/compat.py",
+    "line": 8,
+    "stmt": "from wagtail.compat import URLField"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/mixins.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 19,
+    "stmt": "from wagtail.coreutils import multigetattr"
   },
   {
     "pair": "admin->core",
@@ -1429,143 +1478,66 @@
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/move.py",
-    "imported": "wagtail/hooks.py",
-    "line": 9,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/move.py",
-    "imported": "wagtail/actions/move_page.py",
-    "line": 10,
-    "stmt": "from wagtail.actions.move_page import MovePageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/move.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/delete.py",
-    "imported": "wagtail/actions/delete_page.py",
-    "line": 7,
-    "stmt": "from wagtail.actions.delete_page import DeletePageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/locked_pages.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/reports/locked_pages.py",
+    "importer": "wagtail/admin/forms/pages.py",
     "imported": "wagtail/permissions.py",
-    "line": 10,
+    "line": 8,
     "stmt": "from wagtail.permissions import page_permission_policy"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/icons.py",
+    "importer": "wagtail/admin/mail.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 10,
+    "stmt": "from wagtail.coreutils import camelcase_to_underscore"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/mail.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 11,
+    "stmt": "from wagtail.models import AbstractGroupApprovalTask, Page, TaskState, WorkflowState"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/search.py",
     "imported": "wagtail/hooks.py",
     "line": 8,
     "stmt": "from wagtail import hooks"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/pages/bulk_actions/move.py",
+    "importer": "wagtail/admin/views/chooser.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 25,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/chooser.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 8,
+    "line": 26,
+    "stmt": "from wagtail.models import Locale, Page, Site"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/views/chooser.py",
+    "imported": "wagtail/hooks.py",
+    "line": 15,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "admin->core",
+    "importer": "wagtail/admin/viewsets/pages.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 52,
     "stmt": "from wagtail.models import Page"
   },
   {
     "pair": "admin->core",
-    "importer": "wagtail/admin/views/home.py",
-    "imported": "wagtail/hooks.py",
-    "line": 14,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/home.py",
-    "imported": "wagtail/permissions.py",
-    "line": 29,
-    "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/home.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 21,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/views/generic/workflow.py",
+    "importer": "wagtail/admin/views/pages/usage.py",
     "imported": "wagtail/models/__init__.py",
     "line": 13,
-    "stmt": "from wagtail.models import Task, TaskState, WorkflowState"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/move.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 9,
     "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/move.py",
-    "imported": "wagtail/actions/move_page.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.move_page import MovePageAction"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/urls.py",
-    "imported": "wagtail/hooks.py",
-    "line": 3,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "admin->core",
-    "importer": "wagtail/admin/api/actions/convert_alias.py",
-    "imported": "wagtail/actions/convert_alias.py",
-    "line": 7,
-    "stmt": "from wagtail.actions.convert_alias import ConvertAliasPageAction, ConvertAliasPageError"
-  },
-  {
-    "pair": "admin->search",
-    "importer": "wagtail/admin/views/generic/chooser.py",
-    "imported": "wagtail/search/index.py",
-    "line": 36,
-    "stmt": "from wagtail.search.index import class_is_indexed"
-  },
-  {
-    "pair": "admin->search",
-    "importer": "wagtail/admin/views/pages/search.py",
-    "imported": "wagtail/search/query.py",
-    "line": 18,
-    "stmt": "from wagtail.search.query import MATCH_ALL"
-  },
-  {
-    "pair": "admin->search",
-    "importer": "wagtail/admin/views/pages/search.py",
-    "imported": "wagtail/search/utils.py",
-    "line": 19,
-    "stmt": "from wagtail.search.utils import parse_query_string"
-  },
-  {
-    "pair": "admin->search",
-    "importer": "wagtail/admin/forms/choosers.py",
-    "imported": "wagtail/search/backends/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.search.backends import get_search_backend"
   },
   {
     "pair": "admin->search",
@@ -1583,16 +1555,44 @@
   },
   {
     "pair": "admin->search",
+    "importer": "wagtail/admin/views/generic/chooser.py",
+    "imported": "wagtail/search/index.py",
+    "line": 36,
+    "stmt": "from wagtail.search.index import class_is_indexed"
+  },
+  {
+    "pair": "admin->search",
+    "importer": "wagtail/admin/views/pages/search.py",
+    "imported": "wagtail/search/utils.py",
+    "line": 19,
+    "stmt": "from wagtail.search.utils import parse_query_string"
+  },
+  {
+    "pair": "admin->search",
+    "importer": "wagtail/admin/views/pages/search.py",
+    "imported": "wagtail/search/query.py",
+    "line": 18,
+    "stmt": "from wagtail.search.query import MATCH_ALL"
+  },
+  {
+    "pair": "admin->search",
     "importer": "wagtail/admin/views/generic/models.py",
     "imported": "wagtail/search/index.py",
     "line": 59,
     "stmt": "from wagtail.search.index import class_is_indexed"
   },
   {
+    "pair": "admin->search",
+    "importer": "wagtail/admin/forms/choosers.py",
+    "imported": "wagtail/search/backends/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.search.backends import get_search_backend"
+  },
+  {
     "pair": "admin->snippets",
-    "importer": "wagtail/admin/forms/workflows.py",
+    "importer": "wagtail/admin/views/workflows.py",
     "imported": "wagtail/snippets/models.py",
-    "line": 18,
+    "line": 54,
     "stmt": "from wagtail.snippets.models import get_workflow_enabled_models"
   },
   {
@@ -1604,17 +1604,10 @@
   },
   {
     "pair": "admin->snippets",
-    "importer": "wagtail/admin/views/workflows.py",
+    "importer": "wagtail/admin/forms/workflows.py",
     "imported": "wagtail/snippets/models.py",
-    "line": 54,
+    "line": 18,
     "stmt": "from wagtail.snippets.models import get_workflow_enabled_models"
-  },
-  {
-    "pair": "admin->users",
-    "importer": "wagtail/admin/mail.py",
-    "imported": "wagtail/users/models.py",
-    "line": 12,
-    "stmt": "from wagtail.users.models import UserProfile"
   },
   {
     "pair": "admin->users",
@@ -1639,13 +1632,6 @@
   },
   {
     "pair": "admin->users",
-    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
-    "imported": "wagtail/users/utils.py",
-    "line": 61,
-    "stmt": "from wagtail.users.utils import get_gravatar_url"
-  },
-  {
-    "pair": "admin->users",
     "importer": "wagtail/admin/views/dismissibles.py",
     "imported": "wagtail/users/models.py",
     "line": 6,
@@ -1653,7 +1639,21 @@
   },
   {
     "pair": "admin->users",
+    "importer": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "imported": "wagtail/users/utils.py",
+    "line": 61,
+    "stmt": "from wagtail.users.utils import get_gravatar_url"
+  },
+  {
+    "pair": "admin->users",
     "importer": "wagtail/admin/userbar.py",
+    "imported": "wagtail/users/models.py",
+    "line": 12,
+    "stmt": "from wagtail.users.models import UserProfile"
+  },
+  {
+    "pair": "admin->users",
+    "importer": "wagtail/admin/mail.py",
     "imported": "wagtail/users/models.py",
     "line": 12,
     "stmt": "from wagtail.users.models import UserProfile"
@@ -1667,45 +1667,10 @@
   },
   {
     "pair": "api->core",
-    "importer": "wagtail/api/v2/querysets.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.models import Page, PageViewRestriction, Site"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v3/routers/sites.py",
-    "imported": "wagtail/actions/edit.py",
-    "line": 8,
-    "stmt": "from wagtail.actions.edit import EditAction"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v3/routers/sites.py",
-    "imported": "wagtail/permissions.py",
-    "line": 13,
-    "stmt": "from wagtail.permissions import site_permission_policy"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v3/routers/sites.py",
-    "imported": "wagtail/actions/delete.py",
-    "line": 7,
-    "stmt": "from wagtail.actions.delete import DeleteAction"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v3/routers/sites.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Site"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v3/routers/sites.py",
-    "imported": "wagtail/actions/create.py",
-    "line": 6,
-    "stmt": "from wagtail.actions.create import CreateAction"
+    "importer": "wagtail/api/v2/serializers.py",
+    "imported": "wagtail/fields.py",
+    "line": 9,
+    "stmt": "from wagtail import fields as wagtailcore_fields"
   },
   {
     "pair": "api->core",
@@ -1716,31 +1681,17 @@
   },
   {
     "pair": "api->core",
+    "importer": "wagtail/api/v3/querysets.py",
+    "imported": "wagtail/permissions.py",
+    "line": 6,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "api->core",
     "importer": "wagtail/api/v3/permissions.py",
     "imported": "wagtail/permission_policies/__init__.py",
     "line": 5,
     "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v2/filters.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 8,
-    "stmt": "from wagtail.models import Locale, Page"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v2/utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.models import Page, Site"
-  },
-  {
-    "pair": "api->core",
-    "importer": "wagtail/api/v2/utils.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 6,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
   },
   {
     "pair": "api->core",
@@ -1758,17 +1709,52 @@
   },
   {
     "pair": "api->core",
-    "importer": "wagtail/api/v2/serializers.py",
-    "imported": "wagtail/fields.py",
-    "line": 9,
-    "stmt": "from wagtail import fields as wagtailcore_fields"
+    "importer": "wagtail/api/v2/filters.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 8,
+    "stmt": "from wagtail.models import Locale, Page"
   },
   {
     "pair": "api->core",
-    "importer": "wagtail/api/v3/querysets.py",
-    "imported": "wagtail/permissions.py",
+    "importer": "wagtail/api/v3/routers/sites.py",
+    "imported": "wagtail/actions/edit.py",
+    "line": 8,
+    "stmt": "from wagtail.actions.edit import EditAction"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v3/routers/sites.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.models import Site"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v3/routers/sites.py",
+    "imported": "wagtail/actions/create.py",
     "line": 6,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "stmt": "from wagtail.actions.create import CreateAction"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v3/routers/sites.py",
+    "imported": "wagtail/actions/delete.py",
+    "line": 7,
+    "stmt": "from wagtail.actions.delete import DeleteAction"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v3/routers/sites.py",
+    "imported": "wagtail/permissions.py",
+    "line": 13,
+    "stmt": "from wagtail.permissions import site_permission_policy"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v2/querysets.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.models import Page, PageViewRestriction, Site"
   },
   {
     "pair": "api->core",
@@ -1776,6 +1762,20 @@
     "imported": "wagtail/models/__init__.py",
     "line": 8,
     "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v2/utils.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 6,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "api->core",
+    "importer": "wagtail/api/v2/utils.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.models import Page, Site"
   },
   {
     "pair": "api->documents",
@@ -1794,16 +1794,16 @@
   {
     "pair": "api->search",
     "importer": "wagtail/api/v2/filters.py",
-    "imported": "wagtail/search/backends/base.py",
-    "line": 10,
-    "stmt": "from wagtail.search.backends.base import FilterFieldError, OrderByFieldError"
+    "imported": "wagtail/search/backends/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.search.backends import get_search_backend"
   },
   {
     "pair": "api->search",
     "importer": "wagtail/api/v2/filters.py",
-    "imported": "wagtail/search/backends/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.search.backends import get_search_backend"
+    "imported": "wagtail/search/backends/base.py",
+    "line": 10,
+    "stmt": "from wagtail.search.backends.base import FilterFieldError, OrderByFieldError"
   },
   {
     "pair": "api->sites",
@@ -1814,10 +1814,38 @@
   },
   {
     "pair": "contrib_forms->admin",
+    "importer": "wagtail/contrib/forms/forms.py",
+    "imported": "wagtail/admin/forms/__init__.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.forms import WagtailAdminPageForm"
+  },
+  {
+    "pair": "contrib_forms->admin",
+    "importer": "wagtail/contrib/forms/models.py",
+    "imported": "wagtail/admin/mail.py",
+    "line": 11,
+    "stmt": "from wagtail.admin.mail import send_mail"
+  },
+  {
+    "pair": "contrib_forms->admin",
+    "importer": "wagtail/contrib/forms/models.py",
+    "imported": "wagtail/admin/panels/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.panels import FieldPanel"
+  },
+  {
+    "pair": "contrib_forms->admin",
     "importer": "wagtail/contrib/forms/views.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 22,
-    "stmt": "from wagtail.admin.ui.tables import Column, TitleColumn"
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 24,
+    "stmt": "from wagtail.admin.views.generic import PermissionCheckedMixin"
+  },
+  {
+    "pair": "contrib_forms->admin",
+    "importer": "wagtail/contrib/forms/views.py",
+    "imported": "wagtail/admin/utils.py",
+    "line": 23,
+    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request"
   },
   {
     "pair": "contrib_forms->admin",
@@ -1829,9 +1857,16 @@
   {
     "pair": "contrib_forms->admin",
     "importer": "wagtail/contrib/forms/views.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 24,
-    "stmt": "from wagtail.admin.views.generic import PermissionCheckedMixin"
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 22,
+    "stmt": "from wagtail.admin.ui.tables import Column, TitleColumn"
+  },
+  {
+    "pair": "contrib_forms->admin",
+    "importer": "wagtail/contrib/forms/views.py",
+    "imported": "wagtail/admin/filters.py",
+    "line": 17,
+    "stmt": "from wagtail.admin.filters import ("
   },
   {
     "pair": "contrib_forms->admin",
@@ -1846,20 +1881,6 @@
     "imported": "wagtail/admin/messages.py",
     "line": 16,
     "stmt": "from wagtail.admin import messages"
-  },
-  {
-    "pair": "contrib_forms->admin",
-    "importer": "wagtail/contrib/forms/views.py",
-    "imported": "wagtail/admin/filters.py",
-    "line": 17,
-    "stmt": "from wagtail.admin.filters import ("
-  },
-  {
-    "pair": "contrib_forms->admin",
-    "importer": "wagtail/contrib/forms/views.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 23,
-    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request"
   },
   {
     "pair": "contrib_forms->admin",
@@ -1883,27 +1904,6 @@
     "stmt": "from wagtail.admin.panels import Panel"
   },
   {
-    "pair": "contrib_forms->admin",
-    "importer": "wagtail/contrib/forms/forms.py",
-    "imported": "wagtail/admin/forms/__init__.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.forms import WagtailAdminPageForm"
-  },
-  {
-    "pair": "contrib_forms->admin",
-    "importer": "wagtail/contrib/forms/models.py",
-    "imported": "wagtail/admin/panels/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.panels import FieldPanel"
-  },
-  {
-    "pair": "contrib_forms->admin",
-    "importer": "wagtail/contrib/forms/models.py",
-    "imported": "wagtail/admin/mail.py",
-    "line": 11,
-    "stmt": "from wagtail.admin.mail import send_mail"
-  },
-  {
     "pair": "contrib_forms->api",
     "importer": "wagtail/contrib/forms/models.py",
     "imported": "wagtail/api/__init__.py",
@@ -1912,24 +1912,17 @@
   },
   {
     "pair": "contrib_forms->core",
-    "importer": "wagtail/contrib/forms/views.py",
-    "imported": "wagtail/permissions.py",
-    "line": 31,
-    "stmt": "from wagtail.permissions import page_permission_policy"
+    "importer": "wagtail/contrib/forms/utils.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 6,
+    "stmt": "from wagtail.coreutils import safe_snake_case"
   },
   {
     "pair": "contrib_forms->core",
-    "importer": "wagtail/contrib/forms/views.py",
+    "importer": "wagtail/contrib/forms/utils.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 30,
-    "stmt": "from wagtail.models import Page"
-  },
-  {
-    "pair": "contrib_forms->core",
-    "importer": "wagtail/contrib/forms/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 4,
-    "stmt": "from wagtail import hooks"
+    "line": 7,
+    "stmt": "from wagtail.models import get_page_models"
   },
   {
     "pair": "contrib_forms->core",
@@ -1944,20 +1937,6 @@
     "imported": "wagtail/permissions.py",
     "line": 8,
     "stmt": "from wagtail.permissions import page_permission_policy"
-  },
-  {
-    "pair": "contrib_forms->core",
-    "importer": "wagtail/contrib/forms/utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.models import get_page_models"
-  },
-  {
-    "pair": "contrib_forms->core",
-    "importer": "wagtail/contrib/forms/utils.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 6,
-    "stmt": "from wagtail.coreutils import safe_snake_case"
   },
   {
     "pair": "contrib_forms->core",
@@ -1974,11 +1953,25 @@
     "stmt": "from wagtail.models import Orderable, Page"
   },
   {
-    "pair": "contrib_frontend_cache->core",
-    "importer": "wagtail/contrib/frontend_cache/signal_handlers.py",
-    "imported": "wagtail/signals.py",
+    "pair": "contrib_forms->core",
+    "importer": "wagtail/contrib/forms/views.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 30,
+    "stmt": "from wagtail.models import Page"
+  },
+  {
+    "pair": "contrib_forms->core",
+    "importer": "wagtail/contrib/forms/views.py",
+    "imported": "wagtail/permissions.py",
+    "line": 31,
+    "stmt": "from wagtail.permissions import page_permission_policy"
+  },
+  {
+    "pair": "contrib_forms->core",
+    "importer": "wagtail/contrib/forms/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
     "line": 4,
-    "stmt": "from wagtail.signals import page_published, page_unpublished"
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_frontend_cache->core",
@@ -1995,11 +1988,11 @@
     "stmt": "from wagtail.coreutils import get_content_languages"
   },
   {
-    "pair": "contrib_redirects->admin",
-    "importer": "wagtail/contrib/redirects/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 10,
-    "stmt": "from wagtail.admin.menu import MenuItem"
+    "pair": "contrib_frontend_cache->core",
+    "importer": "wagtail/contrib/frontend_cache/signal_handlers.py",
+    "imported": "wagtail/signals.py",
+    "line": 4,
+    "stmt": "from wagtail.signals import page_published, page_unpublished"
   },
   {
     "pair": "contrib_redirects->admin",
@@ -2010,10 +2003,10 @@
   },
   {
     "pair": "contrib_redirects->admin",
-    "importer": "wagtail/contrib/redirects/forms.py",
-    "imported": "wagtail/admin/forms/models.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.forms.models import WagtailAdminModelForm"
+    "importer": "wagtail/contrib/redirects/wagtail_hooks.py",
+    "imported": "wagtail/admin/menu.py",
+    "line": 10,
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "contrib_redirects->admin",
@@ -2024,10 +2017,38 @@
   },
   {
     "pair": "contrib_redirects->admin",
+    "importer": "wagtail/contrib/redirects/forms.py",
+    "imported": "wagtail/admin/forms/models.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.forms.models import WagtailAdminModelForm"
+  },
+  {
+    "pair": "contrib_redirects->admin",
     "importer": "wagtail/contrib/redirects/filters.py",
     "imported": "wagtail/admin/filters.py",
     "line": 5,
     "stmt": "from wagtail.admin.filters import WagtailFilterSet"
+  },
+  {
+    "pair": "contrib_redirects->admin",
+    "importer": "wagtail/contrib/redirects/views.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 17,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "contrib_redirects->admin",
+    "importer": "wagtail/contrib/redirects/views.py",
+    "imported": "wagtail/admin/widgets/button.py",
+    "line": 18,
+    "stmt": "from wagtail.admin.widgets.button import Button"
+  },
+  {
+    "pair": "contrib_redirects->admin",
+    "importer": "wagtail/contrib/redirects/views.py",
+    "imported": "wagtail/admin/auth.py",
+    "line": 14,
+    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
   },
   {
     "pair": "contrib_redirects->admin",
@@ -2046,27 +2067,6 @@
   {
     "pair": "contrib_redirects->admin",
     "importer": "wagtail/contrib/redirects/views.py",
-    "imported": "wagtail/admin/auth.py",
-    "line": 14,
-    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
-  },
-  {
-    "pair": "contrib_redirects->admin",
-    "importer": "wagtail/contrib/redirects/views.py",
-    "imported": "wagtail/admin/widgets/button.py",
-    "line": 18,
-    "stmt": "from wagtail.admin.widgets.button import Button"
-  },
-  {
-    "pair": "contrib_redirects->admin",
-    "importer": "wagtail/contrib/redirects/views.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 17,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "contrib_redirects->admin",
-    "importer": "wagtail/contrib/redirects/views.py",
     "imported": "wagtail/admin/messages.py",
     "line": 13,
     "stmt": "from wagtail.admin import messages"
@@ -2081,9 +2081,16 @@
   {
     "pair": "contrib_redirects->api",
     "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/api/v2/filters.py",
-    "line": 12,
-    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
+    "imported": "wagtail/api/v3/permissions.py",
+    "line": 16,
+    "stmt": "from wagtail.api.v3.permissions import require_any_permission"
+  },
+  {
+    "pair": "contrib_redirects->api",
+    "importer": "wagtail/contrib/redirects/api.py",
+    "imported": "wagtail/api/v2/views.py",
+    "line": 14,
+    "stmt": "from wagtail.api.v2.views import BaseAPIViewSet"
   },
   {
     "pair": "contrib_redirects->api",
@@ -2102,23 +2109,9 @@
   {
     "pair": "contrib_redirects->api",
     "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/api/v3/permissions.py",
-    "line": 16,
-    "stmt": "from wagtail.api.v3.permissions import require_any_permission"
-  },
-  {
-    "pair": "contrib_redirects->api",
-    "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/api/v2/views.py",
-    "line": 14,
-    "stmt": "from wagtail.api.v2.views import BaseAPIViewSet"
-  },
-  {
-    "pair": "contrib_redirects->contrib_frontend_cache",
-    "importer": "wagtail/contrib/redirects/views.py",
-    "imported": "wagtail/contrib/frontend_cache/utils.py",
-    "line": 19,
-    "stmt": "from wagtail.contrib.frontend_cache.utils import PurgeBatch, purge_urls_from_cache"
+    "imported": "wagtail/api/v2/filters.py",
+    "line": 12,
+    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
   },
   {
     "pair": "contrib_redirects->contrib_frontend_cache",
@@ -2126,6 +2119,13 @@
     "imported": "wagtail/contrib/frontend_cache/utils.py",
     "line": 8,
     "stmt": "from wagtail.contrib.frontend_cache.utils import PurgeBatch"
+  },
+  {
+    "pair": "contrib_redirects->contrib_frontend_cache",
+    "importer": "wagtail/contrib/redirects/views.py",
+    "imported": "wagtail/contrib/frontend_cache/utils.py",
+    "line": 19,
+    "stmt": "from wagtail.contrib.frontend_cache.utils import PurgeBatch, purge_urls_from_cache"
   },
   {
     "pair": "contrib_redirects->core",
@@ -2143,13 +2143,6 @@
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/apps.py",
-    "imported": "wagtail/signals.py",
-    "line": 12,
-    "stmt": "from wagtail.signals import page_slug_changed, post_page_move"
-  },
-  {
-    "pair": "contrib_redirects->core",
     "importer": "wagtail/contrib/redirects/forms.py",
     "imported": "wagtail/models/__init__.py",
     "line": 8,
@@ -2157,24 +2150,45 @@
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/actions/edit.py",
+    "importer": "wagtail/contrib/redirects/management/commands/import_redirects.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 11,
-    "stmt": "from wagtail.actions.edit import EditAction"
+    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/actions/delete.py",
-    "line": 10,
-    "stmt": "from wagtail.actions.delete import DeleteAction"
+    "importer": "wagtail/contrib/redirects/middleware.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/api.py",
-    "imported": "wagtail/actions/create.py",
+    "importer": "wagtail/contrib/redirects/apps.py",
+    "imported": "wagtail/signals.py",
+    "line": 12,
+    "stmt": "from wagtail.signals import page_slug_changed, post_page_move"
+  },
+  {
+    "pair": "contrib_redirects->core",
+    "importer": "wagtail/contrib/redirects/signal_handlers.py",
+    "imported": "wagtail/coreutils.py",
     "line": 9,
-    "stmt": "from wagtail.actions.create import CreateAction"
+    "stmt": "from wagtail.coreutils import BatchCreator, get_dummy_request"
+  },
+  {
+    "pair": "contrib_redirects->core",
+    "importer": "wagtail/contrib/redirects/signal_handlers.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.models import Page, Site"
+  },
+  {
+    "pair": "contrib_redirects->core",
+    "importer": "wagtail/contrib/redirects/permissions.py",
+    "imported": "wagtail/permission_policies/__init__.py",
+    "line": 2,
+    "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
   },
   {
     "pair": "contrib_redirects->core",
@@ -2199,38 +2213,24 @@
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/management/commands/import_redirects.py",
-    "imported": "wagtail/models/__init__.py",
+    "importer": "wagtail/contrib/redirects/api.py",
+    "imported": "wagtail/actions/edit.py",
     "line": 11,
-    "stmt": "from wagtail.models import Site"
+    "stmt": "from wagtail.actions.edit import EditAction"
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/permissions.py",
-    "imported": "wagtail/permission_policies/__init__.py",
-    "line": 2,
-    "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
-  },
-  {
-    "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/signal_handlers.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.models import Page, Site"
-  },
-  {
-    "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/signal_handlers.py",
-    "imported": "wagtail/coreutils.py",
+    "importer": "wagtail/contrib/redirects/api.py",
+    "imported": "wagtail/actions/create.py",
     "line": 9,
-    "stmt": "from wagtail.coreutils import BatchCreator, get_dummy_request"
+    "stmt": "from wagtail.actions.create import CreateAction"
   },
   {
     "pair": "contrib_redirects->core",
-    "importer": "wagtail/contrib/redirects/middleware.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.models import Site"
+    "importer": "wagtail/contrib/redirects/api.py",
+    "imported": "wagtail/actions/delete.py",
+    "line": 10,
+    "stmt": "from wagtail.actions.delete import DeleteAction"
   },
   {
     "pair": "contrib_routable_page->core",
@@ -2256,16 +2256,58 @@
   {
     "pair": "contrib_search_promotions->admin",
     "importer": "wagtail/contrib/search_promotions/forms.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 6,
+    "stmt": "from wagtail.admin.widgets import AdminPageChooser"
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/forms.py",
     "imported": "wagtail/admin/forms/models.py",
     "line": 5,
     "stmt": "from wagtail.admin.forms.models import WagtailAdminModelForm"
   },
   {
     "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/forms.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 18,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.ui.tables import ("
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/admin/modal_workflow.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.modal_workflow import render_modal_workflow"
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/admin/forms/search.py",
+    "line": 11,
+    "stmt": "from wagtail.admin.forms.search import SearchForm"
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/admin/messages.py",
+    "line": 10,
+    "stmt": "from wagtail.admin import messages"
+  },
+  {
+    "pair": "contrib_search_promotions->admin",
+    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
+    "imported": "wagtail/admin/admin_url_finder.py",
     "line": 6,
-    "stmt": "from wagtail.admin.widgets import AdminPageChooser"
+    "stmt": "from wagtail.admin.admin_url_finder import ("
   },
   {
     "pair": "contrib_search_promotions->admin",
@@ -2276,10 +2318,10 @@
   },
   {
     "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
-    "imported": "wagtail/admin/admin_url_finder.py",
-    "line": 6,
-    "stmt": "from wagtail.admin.admin_url_finder import ("
+    "importer": "wagtail/contrib/search_promotions/views/reports.py",
+    "imported": "wagtail/admin/auth.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.auth import permission_denied"
   },
   {
     "pair": "contrib_search_promotions->admin",
@@ -2298,65 +2340,16 @@
   {
     "pair": "contrib_search_promotions->admin",
     "importer": "wagtail/contrib/search_promotions/views/reports.py",
-    "imported": "wagtail/admin/auth.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.auth import permission_denied"
-  },
-  {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/reports.py",
     "imported": "wagtail/admin/filters.py",
     "line": 5,
     "stmt": "from wagtail.admin.filters import DateRangePickerWidget, WagtailFilterSet"
   },
   {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.ui.tables import ("
-  },
-  {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/admin/forms/search.py",
-    "line": 11,
-    "stmt": "from wagtail.admin.forms.search import SearchForm"
-  },
-  {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 18,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/admin/messages.py",
-    "line": 10,
-    "stmt": "from wagtail.admin import messages"
-  },
-  {
-    "pair": "contrib_search_promotions->admin",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/admin/modal_workflow.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.modal_workflow import render_modal_workflow"
-  },
-  {
     "pair": "contrib_search_promotions->core",
-    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 5,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "contrib_search_promotions->core",
-    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
-    "imported": "wagtail/permission_policies/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
+    "importer": "wagtail/contrib/search_promotions/views/settings.py",
+    "imported": "wagtail/log_actions.py",
+    "line": 21,
+    "stmt": "from wagtail.log_actions import log"
   },
   {
     "pair": "contrib_search_promotions->core",
@@ -2367,17 +2360,17 @@
   },
   {
     "pair": "contrib_search_promotions->core",
-    "importer": "wagtail/contrib/search_promotions/views/settings.py",
-    "imported": "wagtail/log_actions.py",
-    "line": 21,
-    "stmt": "from wagtail.log_actions import log"
+    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
+    "imported": "wagtail/permission_policies/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
   },
   {
-    "pair": "contrib_search_promotions->search",
-    "importer": "wagtail/contrib/search_promotions/models.py",
-    "imported": "wagtail/search/utils.py",
-    "line": 8,
-    "stmt": "from wagtail.search.utils import MAX_QUERY_STRING_LENGTH, normalise_query_string"
+    "pair": "contrib_search_promotions->core",
+    "importer": "wagtail/contrib/search_promotions/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_search_promotions->search",
@@ -2387,25 +2380,11 @@
     "stmt": "from wagtail.search.utils import normalise_query_string"
   },
   {
-    "pair": "contrib_settings->admin",
-    "importer": "wagtail/contrib/settings/registry.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 11,
-    "stmt": "from wagtail.admin.menu import MenuItem"
-  },
-  {
-    "pair": "contrib_settings->admin",
-    "importer": "wagtail/contrib/settings/registry.py",
-    "imported": "wagtail/admin/admin_url_finder.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.admin_url_finder import ("
-  },
-  {
-    "pair": "contrib_settings->admin",
-    "importer": "wagtail/contrib/settings/views.py",
-    "imported": "wagtail/admin/views/generic/preview.py",
-    "line": 18,
-    "stmt": "from wagtail.admin.views.generic import preview"
+    "pair": "contrib_search_promotions->search",
+    "importer": "wagtail/contrib/search_promotions/models.py",
+    "imported": "wagtail/search/utils.py",
+    "line": 8,
+    "stmt": "from wagtail.search.utils import MAX_QUERY_STRING_LENGTH, normalise_query_string"
   },
   {
     "pair": "contrib_settings->admin",
@@ -2417,9 +2396,9 @@
   {
     "pair": "contrib_settings->admin",
     "importer": "wagtail/contrib/settings/views.py",
-    "imported": "wagtail/admin/panels/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.panels import ("
+    "imported": "wagtail/admin/views/generic/preview.py",
+    "line": 18,
+    "stmt": "from wagtail.admin.views.generic import preview"
   },
   {
     "pair": "contrib_settings->admin",
@@ -2431,23 +2410,37 @@
   {
     "pair": "contrib_settings->admin",
     "importer": "wagtail/contrib/settings/views.py",
+    "imported": "wagtail/admin/panels/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.panels import ("
+  },
+  {
+    "pair": "contrib_settings->admin",
+    "importer": "wagtail/contrib/settings/views.py",
     "imported": "wagtail/admin/messages.py",
     "line": 11,
     "stmt": "from wagtail.admin import messages"
   },
   {
-    "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/jinja2tags.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.models import Site"
+    "pair": "contrib_settings->admin",
+    "importer": "wagtail/contrib/settings/registry.py",
+    "imported": "wagtail/admin/admin_url_finder.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.admin_url_finder import ("
+  },
+  {
+    "pair": "contrib_settings->admin",
+    "importer": "wagtail/contrib/settings/registry.py",
+    "imported": "wagtail/admin/menu.py",
+    "line": 11,
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/forms.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 11,
-    "stmt": "from wagtail.models import GroupSitePermission, Site"
+    "importer": "wagtail/contrib/settings/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 3,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_settings->core",
@@ -2455,13 +2448,6 @@
     "imported": "wagtail/permission_policies/__init__.py",
     "line": 7,
     "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
-  },
-  {
-    "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/models.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "contrib_settings->core",
@@ -2479,17 +2465,31 @@
   },
   {
     "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/registry.py",
-    "imported": "wagtail/hooks.py",
+    "importer": "wagtail/contrib/settings/models.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 6,
-    "stmt": "from wagtail import hooks"
+    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/views.py",
+    "importer": "wagtail/contrib/settings/forms.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 19,
-    "stmt": "from wagtail.models import PreviewableMixin, Site"
+    "line": 11,
+    "stmt": "from wagtail.models import GroupSitePermission, Site"
+  },
+  {
+    "pair": "contrib_settings->core",
+    "importer": "wagtail/contrib/settings/jinja2tags.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.models import Site"
+  },
+  {
+    "pair": "contrib_settings->core",
+    "importer": "wagtail/contrib/settings/templatetags/wagtailsettings_tags.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 5,
+    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "contrib_settings->core",
@@ -2500,24 +2500,24 @@
   },
   {
     "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 3,
-    "stmt": "from wagtail import hooks"
+    "importer": "wagtail/contrib/settings/views.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 19,
+    "stmt": "from wagtail.models import PreviewableMixin, Site"
   },
   {
     "pair": "contrib_settings->core",
-    "importer": "wagtail/contrib/settings/templatetags/wagtailsettings_tags.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 5,
-    "stmt": "from wagtail.models import Site"
+    "importer": "wagtail/contrib/settings/registry.py",
+    "imported": "wagtail/hooks.py",
+    "line": 6,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_simple_translation->admin",
-    "importer": "wagtail/contrib/simple_translation/views.py",
-    "imported": "wagtail/admin/messages.py",
-    "line": 13,
-    "stmt": "from wagtail.admin import messages"
+    "importer": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+    "imported": "wagtail/admin/ui/menus/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.admin.ui.menus import MenuItem"
   },
   {
     "pair": "contrib_simple_translation->admin",
@@ -2528,10 +2528,31 @@
   },
   {
     "pair": "contrib_simple_translation->admin",
+    "importer": "wagtail/contrib/simple_translation/views.py",
+    "imported": "wagtail/admin/messages.py",
+    "line": 13,
+    "stmt": "from wagtail.admin import messages"
+  },
+  {
+    "pair": "contrib_simple_translation->core",
+    "importer": "wagtail/contrib/simple_translation/forms.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 6,
+    "stmt": "from wagtail.models import Locale, Page"
+  },
+  {
+    "pair": "contrib_simple_translation->core",
     "importer": "wagtail/contrib/simple_translation/wagtail_hooks.py",
-    "imported": "wagtail/admin/ui/menus/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.admin.ui.menus import MenuItem"
+    "imported": "wagtail/models/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.models import Locale, Page, TranslatableMixin"
+  },
+  {
+    "pair": "contrib_simple_translation->core",
+    "importer": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 7,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_simple_translation->core",
@@ -2562,27 +2583,6 @@
     "stmt": "from wagtail.models import Locale"
   },
   {
-    "pair": "contrib_simple_translation->core",
-    "importer": "wagtail/contrib/simple_translation/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 7,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "contrib_simple_translation->core",
-    "importer": "wagtail/contrib/simple_translation/wagtail_hooks.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.models import Locale, Page, TranslatableMixin"
-  },
-  {
-    "pair": "contrib_simple_translation->core",
-    "importer": "wagtail/contrib/simple_translation/forms.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.models import Locale, Page"
-  },
-  {
     "pair": "contrib_simple_translation->snippets",
     "importer": "wagtail/contrib/simple_translation/views.py",
     "imported": "wagtail/snippets/views/snippets.py",
@@ -2598,24 +2598,10 @@
   },
   {
     "pair": "contrib_styleguide->admin",
-    "importer": "wagtail/contrib/styleguide/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.menu import MenuItem"
-  },
-  {
-    "pair": "contrib_styleguide->admin",
     "importer": "wagtail/contrib/styleguide/views.py",
-    "imported": "wagtail/admin/forms/search.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.forms.search import SearchForm"
-  },
-  {
-    "pair": "contrib_styleguide->admin",
-    "importer": "wagtail/contrib/styleguide/views.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 17,
-    "stmt": "from wagtail.admin.widgets import ("
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 16,
+    "stmt": "from wagtail.admin.views.generic import WagtailAdminTemplateMixin"
   },
   {
     "pair": "contrib_styleguide->admin",
@@ -2634,9 +2620,16 @@
   {
     "pair": "contrib_styleguide->admin",
     "importer": "wagtail/contrib/styleguide/views.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 16,
-    "stmt": "from wagtail.admin.views.generic import WagtailAdminTemplateMixin"
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 17,
+    "stmt": "from wagtail.admin.widgets import ("
+  },
+  {
+    "pair": "contrib_styleguide->admin",
+    "importer": "wagtail/contrib/styleguide/views.py",
+    "imported": "wagtail/admin/forms/search.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.forms.search import SearchForm"
   },
   {
     "pair": "contrib_styleguide->admin",
@@ -2646,18 +2639,11 @@
     "stmt": "from wagtail.admin import messages"
   },
   {
-    "pair": "contrib_styleguide->core",
+    "pair": "contrib_styleguide->admin",
     "importer": "wagtail/contrib/styleguide/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 4,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "contrib_styleguide->core",
-    "importer": "wagtail/contrib/styleguide/views.py",
-    "imported": "wagtail/hooks.py",
-    "line": 11,
-    "stmt": "from wagtail import hooks"
+    "imported": "wagtail/admin/menu.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "contrib_styleguide->core",
@@ -2669,9 +2655,23 @@
   {
     "pair": "contrib_styleguide->core",
     "importer": "wagtail/contrib/styleguide/views.py",
+    "imported": "wagtail/hooks.py",
+    "line": 11,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "contrib_styleguide->core",
+    "importer": "wagtail/contrib/styleguide/views.py",
     "imported": "wagtail/compat.py",
     "line": 25,
     "stmt": "from wagtail.compat import URLField"
+  },
+  {
+    "pair": "contrib_styleguide->core",
+    "importer": "wagtail/contrib/styleguide/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 4,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "contrib_styleguide->documents",
@@ -2759,34 +2759,6 @@
   },
   {
     "pair": "core->admin",
-    "importer": "wagtail/locks.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.utils import get_latest_str, get_user_display_name"
-  },
-  {
-    "pair": "core->admin",
-    "importer": "wagtail/blocks/base.py",
-    "imported": "wagtail/admin/telepath/__init__.py",
-    "line": 19,
-    "stmt": "from wagtail.admin.telepath import JSContext"
-  },
-  {
-    "pair": "core->admin",
-    "importer": "wagtail/blocks/base.py",
-    "imported": "wagtail/admin/telepath/__init__.py",
-    "line": 20,
-    "stmt": "from wagtail.admin.telepath import register as register_telepath_adapter"
-  },
-  {
-    "pair": "core->admin",
-    "importer": "wagtail/blocks/base.py",
-    "imported": "wagtail/admin/staticfiles.py",
-    "line": 18,
-    "stmt": "from wagtail.admin.staticfiles import versioned_static"
-  },
-  {
-    "pair": "core->admin",
     "importer": "wagtail/blocks/stream_block.py",
     "imported": "wagtail/admin/staticfiles.py",
     "line": 15,
@@ -2798,6 +2770,20 @@
     "imported": "wagtail/admin/telepath/__init__.py",
     "line": 16,
     "stmt": "from wagtail.admin.telepath import Adapter, register"
+  },
+  {
+    "pair": "core->admin",
+    "importer": "wagtail/blocks/field_block.py",
+    "imported": "wagtail/admin/rich_text/__init__.py",
+    "line": 794,
+    "stmt": "from wagtail.admin.rich_text import get_rich_text_editor_widget"
+  },
+  {
+    "pair": "core->admin",
+    "importer": "wagtail/blocks/field_block.py",
+    "imported": "wagtail/admin/staticfiles.py",
+    "line": 16,
+    "stmt": "from wagtail.admin.staticfiles import versioned_static"
   },
   {
     "pair": "core->admin",
@@ -2837,23 +2823,44 @@
   {
     "pair": "core->admin",
     "importer": "wagtail/blocks/field_block.py",
-    "imported": "wagtail/admin/staticfiles.py",
-    "line": 16,
-    "stmt": "from wagtail.admin.staticfiles import versioned_static"
+    "imported": "wagtail/admin/telepath/__init__.py",
+    "line": 17,
+    "stmt": "from wagtail.admin.telepath import Adapter, register"
   },
   {
     "pair": "core->admin",
-    "importer": "wagtail/blocks/field_block.py",
+    "importer": "wagtail/locks.py",
+    "imported": "wagtail/admin/utils.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.utils import get_latest_str, get_user_display_name"
+  },
+  {
+    "pair": "core->admin",
+    "importer": "wagtail/fields.py",
     "imported": "wagtail/admin/rich_text/__init__.py",
-    "line": 794,
+    "line": 61,
     "stmt": "from wagtail.admin.rich_text import get_rich_text_editor_widget"
   },
   {
     "pair": "core->admin",
-    "importer": "wagtail/blocks/field_block.py",
+    "importer": "wagtail/blocks/base.py",
+    "imported": "wagtail/admin/staticfiles.py",
+    "line": 18,
+    "stmt": "from wagtail.admin.staticfiles import versioned_static"
+  },
+  {
+    "pair": "core->admin",
+    "importer": "wagtail/blocks/base.py",
     "imported": "wagtail/admin/telepath/__init__.py",
-    "line": 17,
-    "stmt": "from wagtail.admin.telepath import Adapter, register"
+    "line": 19,
+    "stmt": "from wagtail.admin.telepath import JSContext"
+  },
+  {
+    "pair": "core->admin",
+    "importer": "wagtail/blocks/base.py",
+    "imported": "wagtail/admin/telepath/__init__.py",
+    "line": 20,
+    "stmt": "from wagtail.admin.telepath import register as register_telepath_adapter"
   },
   {
     "pair": "core->admin",
@@ -2868,13 +2875,6 @@
     "imported": "wagtail/admin/telepath/__init__.py",
     "line": 7,
     "stmt": "from wagtail.admin.telepath import Adapter, register"
-  },
-  {
-    "pair": "core->admin",
-    "importer": "wagtail/fields.py",
-    "imported": "wagtail/admin/rich_text/__init__.py",
-    "line": 61,
-    "stmt": "from wagtail.admin.rich_text import get_rich_text_editor_widget"
   },
   {
     "pair": "core->admin",
@@ -2927,52 +2927,115 @@
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/forms.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.widgets import AdminTagWidget"
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/admin_url_finder.py",
+    "line": 10,
+    "stmt": "from wagtail.admin.admin_url_finder import ("
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/forms.py",
-    "imported": "wagtail/admin/forms/collections.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.forms.collections import ("
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/rich_text/editors/draftail/features.py",
+    "line": 8,
+    "stmt": "import wagtail.admin.rich_text.editors.draftail.features as draftail_features"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/forms.py",
-    "imported": "wagtail/admin/forms/tags.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.forms.tags import validate_tag_length"
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/site_summary.py",
+    "line": 17,
+    "stmt": "from wagtail.admin.site_summary import SummaryItem"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/views/bulk_actions/document_bulk_action.py",
-    "imported": "wagtail/admin/views/bulk_action/__init__.py",
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/search.py",
+    "line": 16,
+    "stmt": "from wagtail.admin.search import SearchArea"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/navigation.py",
+    "line": 15,
+    "stmt": "from wagtail.admin.navigation import get_site_for_user"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/admin/menu.py",
+    "line": 14,
+    "stmt": "from wagtail.admin.menu import MenuItem"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/components.py",
+    "imported": "wagtail/admin/ui/fields.py",
     "line": 1,
-    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
+    "stmt": "from wagtail.admin.ui.fields import BaseFieldDisplay"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/rich_text/contentstate.py",
-    "imported": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.rich_text.converters.html_to_contentstate import LinkElementHandler"
+    "importer": "wagtail/documents/views/bulk_actions/add_tags.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 5,
+    "stmt": "from wagtail.admin import widgets"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/views/bulk_actions/delete.py",
-    "imported": "wagtail/admin/views/bulk_action/mixins.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 24,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/utils.py",
+    "line": 23,
+    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request, set_query_params"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/auth.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 14,
+    "stmt": "from wagtail.admin.ui.tables import ("
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/filters.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.filters import BaseMediaFilterSet"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/admin/messages.py",
+    "line": 11,
+    "stmt": "from wagtail.admin import messages"
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/apps.py",
+    "imported": "wagtail/admin/ui/fields.py",
+    "line": 21,
+    "stmt": "from wagtail.admin.ui.fields import register_display_class"
   },
   {
     "pair": "documents->admin",
     "importer": "wagtail/documents/views/chooser.py",
-    "imported": "wagtail/admin/viewsets/chooser.py",
-    "line": 20,
-    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
+    "imported": "wagtail/admin/staticfiles.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.staticfiles import versioned_static"
   },
   {
     "pair": "documents->admin",
@@ -2991,9 +3054,9 @@
   {
     "pair": "documents->admin",
     "importer": "wagtail/documents/views/chooser.py",
-    "imported": "wagtail/admin/staticfiles.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.staticfiles import versioned_static"
+    "imported": "wagtail/admin/viewsets/chooser.py",
+    "line": 20,
+    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
   },
   {
     "pair": "documents->admin",
@@ -3004,59 +3067,17 @@
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/site_summary.py",
-    "line": 17,
-    "stmt": "from wagtail.admin.site_summary import SummaryItem"
+    "importer": "wagtail/documents/views/bulk_actions/delete.py",
+    "imported": "wagtail/admin/views/bulk_action/mixins.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/admin_url_finder.py",
-    "line": 10,
-    "stmt": "from wagtail.admin.admin_url_finder import ("
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/search.py",
-    "line": 16,
-    "stmt": "from wagtail.admin.search import SearchArea"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 14,
-    "stmt": "from wagtail.admin.menu import MenuItem"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/rich_text/editors/draftail/features.py",
-    "line": 8,
-    "stmt": "import wagtail.admin.rich_text.editors.draftail.features as draftail_features"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/admin/navigation.py",
-    "line": 15,
-    "stmt": "from wagtail.admin.navigation import get_site_for_user"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/components.py",
-    "imported": "wagtail/admin/ui/fields.py",
-    "line": 1,
-    "stmt": "from wagtail.admin.ui.fields import BaseFieldDisplay"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/views/bulk_actions/add_tags.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 5,
-    "stmt": "from wagtail.admin import widgets"
+    "importer": "wagtail/documents/rich_text/contentstate.py",
+    "imported": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.rich_text.converters.html_to_contentstate import LinkElementHandler"
   },
   {
     "pair": "documents->admin",
@@ -3102,13 +3123,6 @@
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/apps.py",
-    "imported": "wagtail/admin/ui/fields.py",
-    "line": 21,
-    "stmt": "from wagtail.admin.ui.fields import register_display_class"
-  },
-  {
-    "pair": "documents->admin",
     "importer": "wagtail/documents/rich_text/editor_html.py",
     "imported": "wagtail/admin/rich_text/converters/editor_html.py",
     "line": 7,
@@ -3116,52 +3130,31 @@
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.admin.ui.tables import ("
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/auth.py",
+    "importer": "wagtail/documents/forms.py",
+    "imported": "wagtail/admin/forms/tags.py",
     "line": 12,
-    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
+    "stmt": "from wagtail.admin.forms.tags import validate_tag_length"
   },
   {
     "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 24,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/messages.py",
-    "line": 11,
-    "stmt": "from wagtail.admin import messages"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 23,
-    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request, set_query_params"
-  },
-  {
-    "pair": "documents->admin",
-    "importer": "wagtail/documents/views/documents.py",
-    "imported": "wagtail/admin/filters.py",
+    "importer": "wagtail/documents/forms.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
     "line": 13,
-    "stmt": "from wagtail.admin.filters import BaseMediaFilterSet"
+    "stmt": "from wagtail.admin.widgets import AdminTagWidget"
   },
   {
-    "pair": "documents->api",
-    "importer": "wagtail/documents/api/v2/views.py",
-    "imported": "wagtail/api/v2/filters.py",
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/forms.py",
+    "imported": "wagtail/admin/forms/collections.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.forms.collections import ("
+  },
+  {
+    "pair": "documents->admin",
+    "importer": "wagtail/documents/views/bulk_actions/document_bulk_action.py",
+    "imported": "wagtail/admin/views/bulk_action/__init__.py",
     "line": 1,
-    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
+    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
   },
   {
     "pair": "documents->api",
@@ -3169,6 +3162,13 @@
     "imported": "wagtail/api/v2/views.py",
     "line": 2,
     "stmt": "from wagtail.api.v2.views import BaseAPIViewSet"
+  },
+  {
+    "pair": "documents->api",
+    "importer": "wagtail/documents/api/v2/views.py",
+    "imported": "wagtail/api/v2/filters.py",
+    "line": 1,
+    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
   },
   {
     "pair": "documents->api",
@@ -3186,24 +3186,10 @@
   },
   {
     "pair": "documents->core",
-    "importer": "wagtail/documents/rich_text/__init__.py",
-    "imported": "wagtail/rich_text/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.rich_text import LinkHandler"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/forms.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 19,
-    "stmt": "from wagtail.models import Collection"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/views/chooser.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 22,
-    "stmt": "from wagtail.blocks import ChooserBlock"
+    "importer": "wagtail/documents/wagtail_hooks.py",
+    "imported": "wagtail/forms.py",
+    "line": 172,
+    "stmt": "from wagtail.forms import PasswordViewRestrictionForm"
   },
   {
     "pair": "documents->core",
@@ -3222,34 +3208,6 @@
   {
     "pair": "documents->core",
     "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/forms.py",
-    "line": 172,
-    "stmt": "from wagtail.forms import PasswordViewRestrictionForm"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 9,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/api/v2/views.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 3,
-    "stmt": "from wagtail.models import CollectionViewRestriction"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/models.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 15,
-    "stmt": "from wagtail.models import CollectionMember, ReferenceIndex"
-  },
-  {
-    "pair": "documents->core",
-    "importer": "wagtail/documents/views/serve.py",
     "imported": "wagtail/hooks.py",
     "line": 9,
     "stmt": "from wagtail import hooks"
@@ -3264,9 +3222,30 @@
   {
     "pair": "documents->core",
     "importer": "wagtail/documents/views/serve.py",
+    "imported": "wagtail/hooks.py",
+    "line": 9,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "documents->core",
+    "importer": "wagtail/documents/views/serve.py",
     "imported": "wagtail/forms.py",
     "line": 12,
     "stmt": "from wagtail.forms import PasswordViewRestrictionForm"
+  },
+  {
+    "pair": "documents->core",
+    "importer": "wagtail/documents/api/v2/views.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 3,
+    "stmt": "from wagtail.models import CollectionViewRestriction"
+  },
+  {
+    "pair": "documents->core",
+    "importer": "wagtail/documents/views/documents.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 28,
+    "stmt": "from wagtail.models import ReferenceIndex"
   },
   {
     "pair": "documents->core",
@@ -3284,6 +3263,27 @@
   },
   {
     "pair": "documents->core",
+    "importer": "wagtail/documents/rich_text/__init__.py",
+    "imported": "wagtail/rich_text/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.rich_text import LinkHandler"
+  },
+  {
+    "pair": "documents->core",
+    "importer": "wagtail/documents/views/chooser.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 22,
+    "stmt": "from wagtail.blocks import ChooserBlock"
+  },
+  {
+    "pair": "documents->core",
+    "importer": "wagtail/documents/models.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 15,
+    "stmt": "from wagtail.models import CollectionMember, ReferenceIndex"
+  },
+  {
+    "pair": "documents->core",
     "importer": "wagtail/documents/permissions.py",
     "imported": "wagtail/permission_policies/collections.py",
     "line": 2,
@@ -3291,17 +3291,17 @@
   },
   {
     "pair": "documents->core",
-    "importer": "wagtail/documents/views/documents.py",
+    "importer": "wagtail/documents/forms.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 28,
-    "stmt": "from wagtail.models import ReferenceIndex"
+    "line": 19,
+    "stmt": "from wagtail.models import Collection"
   },
   {
     "pair": "documents->search",
-    "importer": "wagtail/documents/forms.py",
-    "imported": "wagtail/search/index.py",
-    "line": 20,
-    "stmt": "from wagtail.search import index as search_index"
+    "importer": "wagtail/documents/models.py",
+    "imported": "wagtail/search/queryset.py",
+    "line": 17,
+    "stmt": "from wagtail.search.queryset import SearchableQuerySetMixin"
   },
   {
     "pair": "documents->search",
@@ -3312,31 +3312,17 @@
   },
   {
     "pair": "documents->search",
-    "importer": "wagtail/documents/models.py",
-    "imported": "wagtail/search/queryset.py",
-    "line": 17,
-    "stmt": "from wagtail.search.queryset import SearchableQuerySetMixin"
+    "importer": "wagtail/documents/forms.py",
+    "imported": "wagtail/search/index.py",
+    "line": 20,
+    "stmt": "from wagtail.search import index as search_index"
   },
   {
     "pair": "embeds->admin",
-    "importer": "wagtail/embeds/rich_text/editor_html.py",
-    "imported": "wagtail/admin/rich_text/converters/editor_html.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.rich_text.converters import editor_html"
-  },
-  {
-    "pair": "embeds->admin",
-    "importer": "wagtail/embeds/views/chooser.py",
-    "imported": "wagtail/admin/modal_workflow.py",
+    "importer": "wagtail/embeds/wagtail_hooks.py",
+    "imported": "wagtail/admin/rich_text/editors/draftail/features.py",
     "line": 4,
-    "stmt": "from wagtail.admin.modal_workflow import render_modal_workflow"
-  },
-  {
-    "pair": "embeds->admin",
-    "importer": "wagtail/embeds/rich_text/contentstate.py",
-    "imported": "wagtail/admin/rich_text/converters/contentstate_models.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.rich_text.converters.contentstate_models import Entity"
+    "stmt": "import wagtail.admin.rich_text.editors.draftail.features as draftail_features"
   },
   {
     "pair": "embeds->admin",
@@ -3347,17 +3333,31 @@
   },
   {
     "pair": "embeds->admin",
-    "importer": "wagtail/embeds/wagtail_hooks.py",
-    "imported": "wagtail/admin/rich_text/editors/draftail/features.py",
+    "importer": "wagtail/embeds/rich_text/contentstate.py",
+    "imported": "wagtail/admin/rich_text/converters/contentstate_models.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.rich_text.converters.contentstate_models import Entity"
+  },
+  {
+    "pair": "embeds->admin",
+    "importer": "wagtail/embeds/views/chooser.py",
+    "imported": "wagtail/admin/modal_workflow.py",
     "line": 4,
-    "stmt": "import wagtail.admin.rich_text.editors.draftail.features as draftail_features"
+    "stmt": "from wagtail.admin.modal_workflow import render_modal_workflow"
+  },
+  {
+    "pair": "embeds->admin",
+    "importer": "wagtail/embeds/rich_text/editor_html.py",
+    "imported": "wagtail/admin/rich_text/converters/editor_html.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.rich_text.converters import editor_html"
   },
   {
     "pair": "embeds->core",
-    "importer": "wagtail/embeds/embeds.py",
-    "imported": "wagtail/coreutils.py",
+    "importer": "wagtail/embeds/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
     "line": 5,
-    "stmt": "from wagtail.coreutils import accepts_kwarg, safe_md5"
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "embeds->core",
@@ -3368,31 +3368,38 @@
   },
   {
     "pair": "embeds->core",
+    "importer": "wagtail/embeds/embeds.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 5,
+    "stmt": "from wagtail.coreutils import accepts_kwarg, safe_md5"
+  },
+  {
+    "pair": "embeds->core",
     "importer": "wagtail/embeds/rich_text/__init__.py",
     "imported": "wagtail/rich_text/__init__.py",
     "line": 4,
     "stmt": "from wagtail.rich_text import EmbedHandler"
   },
   {
-    "pair": "embeds->core",
-    "importer": "wagtail/embeds/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
+    "pair": "images->admin",
+    "importer": "wagtail/images/widgets.py",
+    "imported": "wagtail/admin/staticfiles.py",
     "line": 5,
-    "stmt": "from wagtail import hooks"
+    "stmt": "from wagtail.admin.staticfiles import versioned_static"
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/views/images.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 24,
-    "stmt": "from wagtail.admin.ui.tables import ("
+    "importer": "wagtail/images/widgets.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.widgets import BaseChooser, BaseChooserAdapter"
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/views/images.py",
-    "imported": "wagtail/admin/auth.py",
-    "line": 22,
-    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
+    "importer": "wagtail/images/widgets.py",
+    "imported": "wagtail/admin/telepath/__init__.py",
+    "line": 6,
+    "stmt": "from wagtail.admin.telepath import register"
   },
   {
     "pair": "images->admin",
@@ -3404,16 +3411,23 @@
   {
     "pair": "images->admin",
     "importer": "wagtail/images/views/images.py",
-    "imported": "wagtail/admin/messages.py",
-    "line": 21,
-    "stmt": "from wagtail.admin import messages"
+    "imported": "wagtail/admin/utils.py",
+    "line": 32,
+    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request, set_query_params"
   },
   {
     "pair": "images->admin",
     "importer": "wagtail/images/views/images.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 32,
-    "stmt": "from wagtail.admin.utils import get_valid_next_url_from_request, set_query_params"
+    "imported": "wagtail/admin/auth.py",
+    "line": 22,
+    "stmt": "from wagtail.admin.auth import PermissionPolicyChecker"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/views/images.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 24,
+    "stmt": "from wagtail.admin.ui.tables import ("
   },
   {
     "pair": "images->admin",
@@ -3424,17 +3438,17 @@
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/views/bulk_actions/add_tags.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 5,
-    "stmt": "from wagtail.admin import widgets"
+    "importer": "wagtail/images/views/images.py",
+    "imported": "wagtail/admin/messages.py",
+    "line": 21,
+    "stmt": "from wagtail.admin import messages"
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/edit_handlers.py",
-    "imported": "wagtail/admin/compare.py",
-    "line": 3,
-    "stmt": "from wagtail.admin.compare import ForeignObjectComparison"
+    "importer": "wagtail/images/rich_text/editor_html.py",
+    "imported": "wagtail/admin/rich_text/converters/editor_html.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.rich_text.converters import editor_html"
   },
   {
     "pair": "images->admin",
@@ -3446,6 +3460,13 @@
   {
     "pair": "images->admin",
     "importer": "wagtail/images/wagtail_hooks.py",
+    "imported": "wagtail/admin/navigation.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.navigation import get_site_for_user"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/wagtail_hooks.py",
     "imported": "wagtail/admin/rich_text/editors/draftail/features.py",
     "line": 5,
     "stmt": "import wagtail.admin.rich_text.editors.draftail.features as draftail_features"
@@ -3453,9 +3474,9 @@
   {
     "pair": "images->admin",
     "importer": "wagtail/images/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 11,
-    "stmt": "from wagtail.admin.menu import MenuItem"
+    "imported": "wagtail/admin/search.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.search import SearchArea"
   },
   {
     "pair": "images->admin",
@@ -3467,16 +3488,9 @@
   {
     "pair": "images->admin",
     "importer": "wagtail/images/wagtail_hooks.py",
-    "imported": "wagtail/admin/navigation.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.navigation import get_site_for_user"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/wagtail_hooks.py",
-    "imported": "wagtail/admin/search.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.search import SearchArea"
+    "imported": "wagtail/admin/menu.py",
+    "line": 11,
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "images->admin",
@@ -3484,6 +3498,13 @@
     "imported": "wagtail/admin/ui/fields.py",
     "line": 1,
     "stmt": "from wagtail.admin.ui.fields import BaseFieldDisplay"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/forms.py",
+    "imported": "wagtail/admin/forms/tags.py",
+    "line": 15,
+    "stmt": "from wagtail.admin.forms.tags import validate_tag_length"
   },
   {
     "pair": "images->admin",
@@ -3501,38 +3522,10 @@
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/forms.py",
-    "imported": "wagtail/admin/forms/tags.py",
-    "line": 15,
-    "stmt": "from wagtail.admin.forms.tags import validate_tag_length"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/widgets.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.widgets import BaseChooser, BaseChooserAdapter"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/widgets.py",
-    "imported": "wagtail/admin/staticfiles.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.staticfiles import versioned_static"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/widgets.py",
-    "imported": "wagtail/admin/telepath/__init__.py",
-    "line": 6,
-    "stmt": "from wagtail.admin.telepath import register"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/views/bulk_actions/image_bulk_action.py",
-    "imported": "wagtail/admin/views/bulk_action/__init__.py",
-    "line": 1,
-    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
+    "importer": "wagtail/images/edit_handlers.py",
+    "imported": "wagtail/admin/compare.py",
+    "line": 3,
+    "stmt": "from wagtail.admin.compare import ForeignObjectComparison"
   },
   {
     "pair": "images->admin",
@@ -3578,10 +3571,24 @@
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/rich_text/editor_html.py",
-    "imported": "wagtail/admin/rich_text/converters/editor_html.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.rich_text.converters import editor_html"
+    "importer": "wagtail/images/apps.py",
+    "imported": "wagtail/admin/compare.py",
+    "line": 32,
+    "stmt": "from wagtail.admin.compare import register_comparison_class"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/apps.py",
+    "imported": "wagtail/admin/ui/fields.py",
+    "line": 40,
+    "stmt": "from wagtail.admin.ui.fields import register_display_class"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/apps.py",
+    "imported": "wagtail/admin/forms/models.py",
+    "line": 21,
+    "stmt": "from wagtail.admin.forms.models import register_form_field_override"
   },
   {
     "pair": "images->admin",
@@ -3599,45 +3606,10 @@
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/views/bulk_actions/delete.py",
-    "imported": "wagtail/admin/views/bulk_action/mixins.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/rich_text/contentstate.py",
-    "imported": "wagtail/admin/rich_text/converters/contentstate_models.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.rich_text.converters.contentstate_models import Entity"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/rich_text/contentstate.py",
-    "imported": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.rich_text.converters.html_to_contentstate import ("
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/views/chooser.py",
-    "imported": "wagtail/admin/viewsets/chooser.py",
-    "line": 32,
-    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/views/chooser.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.admin.ui.tables import ("
-  },
-  {
-    "pair": "images->admin",
-    "importer": "wagtail/images/views/chooser.py",
-    "imported": "wagtail/admin/models.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.models import popular_tags_for_model"
+    "importer": "wagtail/images/views/bulk_actions/add_tags.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 5,
+    "stmt": "from wagtail.admin import widgets"
   },
   {
     "pair": "images->admin",
@@ -3649,9 +3621,16 @@
   {
     "pair": "images->admin",
     "importer": "wagtail/images/views/chooser.py",
-    "imported": "wagtail/admin/views/generic/chooser.py",
-    "line": 21,
-    "stmt": "from wagtail.admin.views.generic.chooser import ("
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 14,
+    "stmt": "from wagtail.admin.ui.tables import ("
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/views/chooser.py",
+    "imported": "wagtail/admin/viewsets/chooser.py",
+    "line": 32,
+    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
   },
   {
     "pair": "images->admin",
@@ -3662,31 +3641,52 @@
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/apps.py",
-    "imported": "wagtail/admin/forms/models.py",
+    "importer": "wagtail/images/views/chooser.py",
+    "imported": "wagtail/admin/views/generic/chooser.py",
     "line": 21,
-    "stmt": "from wagtail.admin.forms.models import register_form_field_override"
+    "stmt": "from wagtail.admin.views.generic.chooser import ("
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/apps.py",
-    "imported": "wagtail/admin/compare.py",
-    "line": 32,
-    "stmt": "from wagtail.admin.compare import register_comparison_class"
+    "importer": "wagtail/images/views/chooser.py",
+    "imported": "wagtail/admin/models.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.models import popular_tags_for_model"
   },
   {
     "pair": "images->admin",
-    "importer": "wagtail/images/apps.py",
-    "imported": "wagtail/admin/ui/fields.py",
-    "line": 40,
-    "stmt": "from wagtail.admin.ui.fields import register_display_class"
+    "importer": "wagtail/images/views/bulk_actions/delete.py",
+    "imported": "wagtail/admin/views/bulk_action/mixins.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/rich_text/contentstate.py",
+    "imported": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.rich_text.converters.html_to_contentstate import ("
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/rich_text/contentstate.py",
+    "imported": "wagtail/admin/rich_text/converters/contentstate_models.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.rich_text.converters.contentstate_models import Entity"
+  },
+  {
+    "pair": "images->admin",
+    "importer": "wagtail/images/views/bulk_actions/image_bulk_action.py",
+    "imported": "wagtail/admin/views/bulk_action/__init__.py",
+    "line": 1,
+    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
   },
   {
     "pair": "images->api",
-    "importer": "wagtail/images/api/v2/views.py",
-    "imported": "wagtail/api/v2/filters.py",
-    "line": 1,
-    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
+    "importer": "wagtail/images/api/v2/serializers.py",
+    "imported": "wagtail/api/v2/serializers.py",
+    "line": 3,
+    "stmt": "from wagtail.api.v2.serializers import BaseSerializer"
   },
   {
     "pair": "images->api",
@@ -3697,52 +3697,17 @@
   },
   {
     "pair": "images->api",
-    "importer": "wagtail/images/api/v2/serializers.py",
-    "imported": "wagtail/api/v2/serializers.py",
-    "line": 3,
-    "stmt": "from wagtail.api.v2.serializers import BaseSerializer"
-  },
-  {
-    "pair": "images->core",
     "importer": "wagtail/images/api/v2/views.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 3,
-    "stmt": "from wagtail.models import CollectionViewRestriction"
-  },
-  {
-    "pair": "images->core",
-    "importer": "wagtail/images/views/images.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 40,
-    "stmt": "from wagtail.models import ReferenceIndex, Site"
-  },
-  {
-    "pair": "images->core",
-    "importer": "wagtail/images/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 6,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "images->core",
-    "importer": "wagtail/images/signal_handlers.py",
-    "imported": "wagtail/tasks.py",
-    "line": 6,
-    "stmt": "from wagtail.tasks import delete_file_from_storage_task"
-  },
-  {
-    "pair": "images->core",
-    "importer": "wagtail/images/forms.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 21,
-    "stmt": "from wagtail.models import Collection"
+    "imported": "wagtail/api/v2/filters.py",
+    "line": 1,
+    "stmt": "from wagtail.api.v2.filters import FieldsFilter, OrderingFilter, SearchFilter"
   },
   {
     "pair": "images->core",
     "importer": "wagtail/images/models.py",
-    "imported": "wagtail/hooks.py",
-    "line": 36,
-    "stmt": "from wagtail import hooks"
+    "imported": "wagtail/coreutils.py",
+    "line": 37,
+    "stmt": "from wagtail.coreutils import string_to_ascii"
   },
   {
     "pair": "images->core",
@@ -3754,23 +3719,23 @@
   {
     "pair": "images->core",
     "importer": "wagtail/images/models.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 37,
-    "stmt": "from wagtail.coreutils import string_to_ascii"
+    "imported": "wagtail/hooks.py",
+    "line": 36,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "images->core",
-    "importer": "wagtail/images/blocks.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.blocks import BooleanBlock, CharBlock, ChooserBlock, StructBlock"
+    "importer": "wagtail/images/views/images.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 40,
+    "stmt": "from wagtail.models import ReferenceIndex, Site"
   },
   {
     "pair": "images->core",
-    "importer": "wagtail/images/blocks.py",
-    "imported": "wagtail/blocks/struct_block.py",
-    "line": 10,
-    "stmt": "from wagtail.blocks.struct_block import StructBlockAdapter, StructBlockValidationError"
+    "importer": "wagtail/images/signal_handlers.py",
+    "imported": "wagtail/tasks.py",
+    "line": 6,
+    "stmt": "from wagtail.tasks import delete_file_from_storage_task"
   },
   {
     "pair": "images->core",
@@ -3781,10 +3746,17 @@
   },
   {
     "pair": "images->core",
-    "importer": "wagtail/images/views/chooser.py",
+    "importer": "wagtail/images/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 6,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "images->core",
+    "importer": "wagtail/images/forms.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 38,
-    "stmt": "from wagtail.models import ReferenceIndex"
+    "line": 21,
+    "stmt": "from wagtail.models import Collection"
   },
   {
     "pair": "images->core",
@@ -3801,11 +3773,32 @@
     "stmt": "from wagtail.models.reference_index import ReferenceIndex"
   },
   {
-    "pair": "images->search",
-    "importer": "wagtail/images/forms.py",
-    "imported": "wagtail/search/index.py",
-    "line": 22,
-    "stmt": "from wagtail.search import index as search_index"
+    "pair": "images->core",
+    "importer": "wagtail/images/blocks.py",
+    "imported": "wagtail/blocks/struct_block.py",
+    "line": 10,
+    "stmt": "from wagtail.blocks.struct_block import StructBlockAdapter, StructBlockValidationError"
+  },
+  {
+    "pair": "images->core",
+    "importer": "wagtail/images/blocks.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.blocks import BooleanBlock, CharBlock, ChooserBlock, StructBlock"
+  },
+  {
+    "pair": "images->core",
+    "importer": "wagtail/images/views/chooser.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 38,
+    "stmt": "from wagtail.models import ReferenceIndex"
+  },
+  {
+    "pair": "images->core",
+    "importer": "wagtail/images/api/v2/views.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 3,
+    "stmt": "from wagtail.models import CollectionViewRestriction"
   },
   {
     "pair": "images->search",
@@ -3822,18 +3815,11 @@
     "stmt": "from wagtail.search.queryset import SearchableQuerySetMixin"
   },
   {
-    "pair": "locales->admin",
-    "importer": "wagtail/locales/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 5,
-    "stmt": "from wagtail.admin.menu import MenuItem"
-  },
-  {
-    "pair": "locales->admin",
-    "importer": "wagtail/locales/views.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 7,
-    "stmt": "from wagtail.admin.ui.tables import Column, TitleColumn"
+    "pair": "images->search",
+    "importer": "wagtail/images/forms.py",
+    "imported": "wagtail/search/index.py",
+    "line": 22,
+    "stmt": "from wagtail.search import index as search_index"
   },
   {
     "pair": "locales->admin",
@@ -3845,58 +3831,37 @@
   {
     "pair": "locales->admin",
     "importer": "wagtail/locales/views.py",
+    "imported": "wagtail/admin/viewsets/model.py",
+    "line": 9,
+    "stmt": "from wagtail.admin.viewsets.model import ModelViewSet"
+  },
+  {
+    "pair": "locales->admin",
+    "importer": "wagtail/locales/views.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 7,
+    "stmt": "from wagtail.admin.ui.tables import Column, TitleColumn"
+  },
+  {
+    "pair": "locales->admin",
+    "importer": "wagtail/locales/views.py",
     "imported": "wagtail/admin/messages.py",
     "line": 6,
     "stmt": "from wagtail.admin import messages"
   },
   {
     "pair": "locales->admin",
-    "importer": "wagtail/locales/views.py",
-    "imported": "wagtail/admin/viewsets/model.py",
-    "line": 9,
-    "stmt": "from wagtail.admin.viewsets.model import ModelViewSet"
-  },
-  {
-    "pair": "locales->core",
-    "importer": "wagtail/locales/utils.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 1,
-    "stmt": "from wagtail.models import Page, get_translatable_models"
-  },
-  {
-    "pair": "locales->core",
     "importer": "wagtail/locales/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 4,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "locales->core",
-    "importer": "wagtail/locales/wagtail_hooks.py",
-    "imported": "wagtail/permissions.py",
-    "line": 6,
-    "stmt": "from wagtail.permissions import site_permission_policy"
-  },
-  {
-    "pair": "locales->core",
-    "importer": "wagtail/locales/forms.py",
-    "imported": "wagtail/models/__init__.py",
+    "imported": "wagtail/admin/menu.py",
     "line": 5,
-    "stmt": "from wagtail.models import Locale"
-  },
-  {
-    "pair": "locales->core",
-    "importer": "wagtail/locales/forms.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 4,
-    "stmt": "from wagtail.coreutils import get_content_languages"
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "locales->core",
     "importer": "wagtail/locales/views.py",
-    "imported": "wagtail/permissions.py",
-    "line": 12,
-    "stmt": "from wagtail.permissions import locale_permission_policy"
+    "imported": "wagtail/coreutils.py",
+    "line": 10,
+    "stmt": "from wagtail.coreutils import get_content_languages"
   },
   {
     "pair": "locales->core",
@@ -3908,23 +3873,44 @@
   {
     "pair": "locales->core",
     "importer": "wagtail/locales/views.py",
+    "imported": "wagtail/permissions.py",
+    "line": 12,
+    "stmt": "from wagtail.permissions import locale_permission_policy"
+  },
+  {
+    "pair": "locales->core",
+    "importer": "wagtail/locales/forms.py",
     "imported": "wagtail/coreutils.py",
-    "line": 10,
+    "line": 4,
     "stmt": "from wagtail.coreutils import get_content_languages"
   },
   {
-    "pair": "sites->admin",
-    "importer": "wagtail/sites/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
+    "pair": "locales->core",
+    "importer": "wagtail/locales/forms.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 5,
-    "stmt": "from wagtail.admin.menu import MenuItem"
+    "stmt": "from wagtail.models import Locale"
   },
   {
-    "pair": "sites->admin",
-    "importer": "wagtail/sites/views.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 3,
-    "stmt": "from wagtail.admin.ui.tables import Column, StatusFlagColumn, TitleColumn"
+    "pair": "locales->core",
+    "importer": "wagtail/locales/wagtail_hooks.py",
+    "imported": "wagtail/permissions.py",
+    "line": 6,
+    "stmt": "from wagtail.permissions import site_permission_policy"
+  },
+  {
+    "pair": "locales->core",
+    "importer": "wagtail/locales/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 4,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "locales->core",
+    "importer": "wagtail/locales/utils.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 1,
+    "stmt": "from wagtail.models import Page, get_translatable_models"
   },
   {
     "pair": "sites->admin",
@@ -3942,6 +3928,20 @@
   },
   {
     "pair": "sites->admin",
+    "importer": "wagtail/sites/views.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 3,
+    "stmt": "from wagtail.admin.ui.tables import Column, StatusFlagColumn, TitleColumn"
+  },
+  {
+    "pair": "sites->admin",
+    "importer": "wagtail/sites/wagtail_hooks.py",
+    "imported": "wagtail/admin/menu.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.menu import MenuItem"
+  },
+  {
+    "pair": "sites->admin",
     "importer": "wagtail/sites/forms.py",
     "imported": "wagtail/admin/widgets/__init__.py",
     "line": 4,
@@ -3949,17 +3949,10 @@
   },
   {
     "pair": "sites->core",
-    "importer": "wagtail/sites/wagtail_hooks.py",
-    "imported": "wagtail/hooks.py",
-    "line": 4,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "sites->core",
-    "importer": "wagtail/sites/wagtail_hooks.py",
-    "imported": "wagtail/permissions.py",
+    "importer": "wagtail/sites/views.py",
+    "imported": "wagtail/models/__init__.py",
     "line": 6,
-    "stmt": "from wagtail.permissions import site_permission_policy"
+    "stmt": "from wagtail.models import Site"
   },
   {
     "pair": "sites->core",
@@ -3970,10 +3963,17 @@
   },
   {
     "pair": "sites->core",
-    "importer": "wagtail/sites/views.py",
-    "imported": "wagtail/models/__init__.py",
+    "importer": "wagtail/sites/wagtail_hooks.py",
+    "imported": "wagtail/permissions.py",
     "line": 6,
-    "stmt": "from wagtail.models import Site"
+    "stmt": "from wagtail.permissions import site_permission_policy"
+  },
+  {
+    "pair": "sites->core",
+    "importer": "wagtail/sites/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 4,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "sites->core",
@@ -3984,10 +3984,136 @@
   },
   {
     "pair": "snippets->admin",
+    "importer": "wagtail/snippets/bulk_actions/snippet_bulk_action.py",
+    "imported": "wagtail/admin/admin_url_finder.py",
+    "line": 3,
+    "stmt": "from wagtail.admin.admin_url_finder import AdminURLFinder"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/bulk_actions/snippet_bulk_action.py",
+    "imported": "wagtail/admin/views/bulk_action/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/models.py",
+    "imported": "wagtail/admin/viewsets/__init__.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.viewsets import viewsets"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/action_menu.py",
+    "imported": "wagtail/admin/ui/components.py",
+    "line": 15,
+    "stmt": "from wagtail.admin.ui.components import Component"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/bulk_actions/delete.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.admin.views.generic import BeforeAfterHookMixin"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/bulk_actions/delete.py",
+    "imported": "wagtail/admin/views/bulk_action/mixins.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/widgets.py",
+    "imported": "wagtail/admin/widgets/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.admin.widgets import BaseChooser, BaseChooserAdapter"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/widgets.py",
+    "imported": "wagtail/admin/staticfiles.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.staticfiles import versioned_static"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/widgets.py",
+    "imported": "wagtail/admin/telepath/__init__.py",
+    "line": 9,
+    "stmt": "from wagtail.admin.telepath import register"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 24,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/views/generic/lock.py",
+    "line": 25,
+    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/views/generic/permissions.py",
+    "line": 26,
+    "stmt": "from wagtail.admin.views.generic.permissions import PermissionCheckedMixin"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/widgets/button.py",
+    "line": 34,
+    "stmt": "from wagtail.admin.widgets.button import ("
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/ui/side_panels.py",
+    "line": 18,
+    "stmt": "from wagtail.admin.ui.side_panels import ChecksSidePanel, PreviewSidePanel"
+  },
+  {
+    "pair": "snippets->admin",
     "importer": "wagtail/snippets/views/snippets.py",
     "imported": "wagtail/admin/viewsets/model.py",
     "line": 33,
     "stmt": "from wagtail.admin.viewsets.model import ModelViewSet, ModelViewSetGroup"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/views/generic/workflow.py",
+    "line": 25,
+    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/views/generic/history.py",
+    "line": 25,
+    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/checks.py",
+    "line": 14,
+    "stmt": "from wagtail.admin.checks import check_panels_in_model"
+  },
+  {
+    "pair": "snippets->admin",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/admin/panels/__init__.py",
+    "line": 15,
+    "stmt": "from wagtail.admin.panels import ObjectList, extract_panel_definitions_from_model_class"
   },
   {
     "pair": "snippets->admin",
@@ -4006,23 +4132,9 @@
   {
     "pair": "snippets->admin",
     "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/widgets/button.py",
-    "line": 34,
-    "stmt": "from wagtail.admin.widgets.button import ("
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 24,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/views/generic/workflow.py",
-    "line": 25,
-    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 19,
+    "stmt": "from wagtail.admin.ui.tables import ("
   },
   {
     "pair": "snippets->admin",
@@ -4034,128 +4146,16 @@
   {
     "pair": "snippets->admin",
     "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/checks.py",
-    "line": 14,
-    "stmt": "from wagtail.admin.checks import check_panels_in_model"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
     "imported": "wagtail/admin/views/generic/preview.py",
     "line": 27,
     "stmt": "from wagtail.admin.views.generic.preview import ("
   },
   {
     "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/ui/side_panels.py",
-    "line": 18,
-    "stmt": "from wagtail.admin.ui.side_panels import ChecksSidePanel, PreviewSidePanel"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/views/generic/history.py",
-    "line": 25,
-    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 19,
-    "stmt": "from wagtail.admin.ui.tables import ("
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/views/generic/lock.py",
-    "line": 25,
-    "stmt": "from wagtail.admin.views.generic import history, lock, workflow"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/panels/__init__.py",
-    "line": 15,
-    "stmt": "from wagtail.admin.panels import ObjectList, extract_panel_definitions_from_model_class"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/admin/views/generic/permissions.py",
-    "line": 26,
-    "stmt": "from wagtail.admin.views.generic.permissions import PermissionCheckedMixin"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/bulk_actions/delete.py",
-    "imported": "wagtail/admin/views/bulk_action/mixins.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/bulk_actions/delete.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.admin.views.generic import BeforeAfterHookMixin"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/models.py",
-    "imported": "wagtail/admin/viewsets/__init__.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.viewsets import viewsets"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/bulk_actions/snippet_bulk_action.py",
-    "imported": "wagtail/admin/admin_url_finder.py",
-    "line": 3,
-    "stmt": "from wagtail.admin.admin_url_finder import AdminURLFinder"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/bulk_actions/snippet_bulk_action.py",
-    "imported": "wagtail/admin/views/bulk_action/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/widgets.py",
-    "imported": "wagtail/admin/staticfiles.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.staticfiles import versioned_static"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/widgets.py",
-    "imported": "wagtail/admin/widgets/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.admin.widgets import BaseChooser, BaseChooserAdapter"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/widgets.py",
-    "imported": "wagtail/admin/telepath/__init__.py",
-    "line": 9,
-    "stmt": "from wagtail.admin.telepath import register"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/action_menu.py",
-    "imported": "wagtail/admin/ui/components.py",
-    "line": 15,
-    "stmt": "from wagtail.admin.ui.components import Component"
-  },
-  {
-    "pair": "snippets->admin",
-    "importer": "wagtail/snippets/views/chooser.py",
-    "imported": "wagtail/admin/viewsets/chooser.py",
-    "line": 13,
-    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
+    "importer": "wagtail/snippets/wagtail_hooks.py",
+    "imported": "wagtail/admin/menu.py",
+    "line": 6,
+    "stmt": "from wagtail.admin.menu import MenuItem"
   },
   {
     "pair": "snippets->admin",
@@ -4167,16 +4167,16 @@
   {
     "pair": "snippets->admin",
     "importer": "wagtail/snippets/views/chooser.py",
-    "imported": "wagtail/admin/views/generic/chooser.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.views.generic.chooser import ("
+    "imported": "wagtail/admin/viewsets/chooser.py",
+    "line": 13,
+    "stmt": "from wagtail.admin.viewsets.chooser import ChooserViewSet"
   },
   {
     "pair": "snippets->admin",
-    "importer": "wagtail/snippets/wagtail_hooks.py",
-    "imported": "wagtail/admin/menu.py",
-    "line": 6,
-    "stmt": "from wagtail.admin.menu import MenuItem"
+    "importer": "wagtail/snippets/views/chooser.py",
+    "imported": "wagtail/admin/views/generic/chooser.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.views.generic.chooser import ("
   },
   {
     "pair": "snippets->admin",
@@ -4187,38 +4187,10 @@
   },
   {
     "pair": "snippets->core",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/permissions.py",
-    "line": 46,
-    "stmt": "from wagtail.permissions import ModelPermissionPolicy"
-  },
-  {
-    "pair": "snippets->core",
-    "importer": "wagtail/snippets/views/snippets.py",
+    "importer": "wagtail/snippets/models.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 39,
-    "stmt": "from wagtail.models import ("
-  },
-  {
-    "pair": "snippets->core",
-    "importer": "wagtail/snippets/views/snippets.py",
-    "imported": "wagtail/hooks.py",
-    "line": 13,
-    "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "snippets->core",
-    "importer": "wagtail/snippets/blocks.py",
-    "imported": "wagtail/blocks/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.blocks import ChooserBlock"
-  },
-  {
-    "pair": "snippets->core",
-    "importer": "wagtail/snippets/blocks.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 5,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
+    "line": 14,
+    "stmt": "from wagtail.models import DraftStateMixin, LockableMixin, WorkflowMixin"
   },
   {
     "pair": "snippets->core",
@@ -4226,13 +4198,6 @@
     "imported": "wagtail/hooks.py",
     "line": 13,
     "stmt": "from wagtail.hooks import search_for_hooks"
-  },
-  {
-    "pair": "snippets->core",
-    "importer": "wagtail/snippets/models.py",
-    "imported": "wagtail/models/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.models import DraftStateMixin, LockableMixin, WorkflowMixin"
   },
   {
     "pair": "snippets->core",
@@ -4250,10 +4215,24 @@
   },
   {
     "pair": "snippets->core",
-    "importer": "wagtail/snippets/views/chooser.py",
+    "importer": "wagtail/snippets/views/snippets.py",
     "imported": "wagtail/models/__init__.py",
-    "line": 14,
-    "stmt": "from wagtail.models import DraftStateMixin"
+    "line": 39,
+    "stmt": "from wagtail.models import ("
+  },
+  {
+    "pair": "snippets->core",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/permissions.py",
+    "line": 46,
+    "stmt": "from wagtail.permissions import ModelPermissionPolicy"
+  },
+  {
+    "pair": "snippets->core",
+    "importer": "wagtail/snippets/views/snippets.py",
+    "imported": "wagtail/hooks.py",
+    "line": 13,
+    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "snippets->core",
@@ -4263,11 +4242,25 @@
     "stmt": "from wagtail import hooks"
   },
   {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/bulk_actions/delete.py",
-    "imported": "wagtail/admin/views/bulk_action/mixins.py",
+    "pair": "snippets->core",
+    "importer": "wagtail/snippets/blocks.py",
+    "imported": "wagtail/coreutils.py",
     "line": 5,
-    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "snippets->core",
+    "importer": "wagtail/snippets/blocks.py",
+    "imported": "wagtail/blocks/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.blocks import ChooserBlock"
+  },
+  {
+    "pair": "snippets->core",
+    "importer": "wagtail/snippets/views/chooser.py",
+    "imported": "wagtail/models/__init__.py",
+    "line": 14,
+    "stmt": "from wagtail.models import DraftStateMixin"
   },
   {
     "pair": "users->admin",
@@ -4286,51 +4279,16 @@
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
-    "imported": "wagtail/admin/views/bulk_action/__init__.py",
-    "line": 4,
-    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
     "imported": "wagtail/admin/views/generic/permissions.py",
     "line": 5,
     "stmt": "from wagtail.admin.views.generic.permissions import PermissionCheckedMixin"
   },
   {
     "pair": "users->admin",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 8,
-    "stmt": "from wagtail.admin.ui.tables import TitleColumn"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/admin/widgets/button.py",
-    "line": 12,
-    "stmt": "from wagtail.admin.widgets.button import HeaderButton"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 10,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 9,
-    "stmt": "from wagtail.admin.utils import set_query_params"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/admin/viewsets/model.py",
-    "line": 11,
-    "stmt": "from wagtail.admin.viewsets.model import ModelViewSet"
+    "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
+    "imported": "wagtail/admin/views/bulk_action/__init__.py",
+    "line": 4,
+    "stmt": "from wagtail.admin.views.bulk_action import BulkAction"
   },
   {
     "pair": "users->admin",
@@ -4342,9 +4300,16 @@
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/users.py",
-    "imported": "wagtail/admin/ui/tables/__init__.py",
-    "line": 22,
-    "stmt": "from wagtail.admin.ui.tables import ("
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 30,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/users.py",
+    "imported": "wagtail/admin/utils.py",
+    "line": 29,
+    "stmt": "from wagtail.admin.utils import get_user_display_name"
   },
   {
     "pair": "users->admin",
@@ -4363,13 +4328,6 @@
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/users.py",
-    "imported": "wagtail/admin/views/generic/__init__.py",
-    "line": 30,
-    "stmt": "from wagtail.admin.views import generic"
-  },
-  {
-    "pair": "users->admin",
-    "importer": "wagtail/users/views/users.py",
     "imported": "wagtail/admin/viewsets/model.py",
     "line": 31,
     "stmt": "from wagtail.admin.viewsets.model import ModelViewSet"
@@ -4377,16 +4335,16 @@
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/users.py",
-    "imported": "wagtail/admin/widgets/boolean_radio_select.py",
-    "line": 32,
-    "stmt": "from wagtail.admin.widgets.boolean_radio_select import BooleanRadioSelect"
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 22,
+    "stmt": "from wagtail.admin.ui.tables import ("
   },
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/users.py",
-    "imported": "wagtail/admin/utils.py",
-    "line": 29,
-    "stmt": "from wagtail.admin.utils import get_user_display_name"
+    "imported": "wagtail/admin/filters.py",
+    "line": 15,
+    "stmt": "from wagtail.admin.filters import ("
   },
   {
     "pair": "users->admin",
@@ -4398,9 +4356,51 @@
   {
     "pair": "users->admin",
     "importer": "wagtail/users/views/users.py",
-    "imported": "wagtail/admin/filters.py",
-    "line": 15,
-    "stmt": "from wagtail.admin.filters import ("
+    "imported": "wagtail/admin/widgets/boolean_radio_select.py",
+    "line": 32,
+    "stmt": "from wagtail.admin.widgets.boolean_radio_select import BooleanRadioSelect"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/groups.py",
+    "imported": "wagtail/admin/views/generic/__init__.py",
+    "line": 10,
+    "stmt": "from wagtail.admin.views import generic"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/groups.py",
+    "imported": "wagtail/admin/utils.py",
+    "line": 9,
+    "stmt": "from wagtail.admin.utils import set_query_params"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/groups.py",
+    "imported": "wagtail/admin/widgets/button.py",
+    "line": 12,
+    "stmt": "from wagtail.admin.widgets.button import HeaderButton"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/groups.py",
+    "imported": "wagtail/admin/viewsets/model.py",
+    "line": 11,
+    "stmt": "from wagtail.admin.viewsets.model import ModelViewSet"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/groups.py",
+    "imported": "wagtail/admin/ui/tables/__init__.py",
+    "line": 8,
+    "stmt": "from wagtail.admin.ui.tables import TitleColumn"
+  },
+  {
+    "pair": "users->admin",
+    "importer": "wagtail/users/views/bulk_actions/delete.py",
+    "imported": "wagtail/admin/views/bulk_action/mixins.py",
+    "line": 5,
+    "stmt": "from wagtail.admin.views.bulk_action.mixins import ReferenceIndexMixin"
   },
   {
     "pair": "users->admin",
@@ -4408,13 +4408,6 @@
     "imported": "wagtail/admin/localization.py",
     "line": 9,
     "stmt": "from wagtail.admin.localization import get_available_admin_languages"
-  },
-  {
-    "pair": "users->core",
-    "importer": "wagtail/users/permission_order.py",
-    "imported": "wagtail/coreutils.py",
-    "line": 3,
-    "stmt": "from wagtail.coreutils import resolve_model_string"
   },
   {
     "pair": "users->core",
@@ -4432,17 +4425,24 @@
   },
   {
     "pair": "users->core",
+    "importer": "wagtail/users/permission_order.py",
+    "imported": "wagtail/coreutils.py",
+    "line": 3,
+    "stmt": "from wagtail.coreutils import resolve_model_string"
+  },
+  {
+    "pair": "users->core",
+    "importer": "wagtail/users/wagtail_hooks.py",
+    "imported": "wagtail/hooks.py",
+    "line": 5,
+    "stmt": "from wagtail import hooks"
+  },
+  {
+    "pair": "users->core",
     "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
     "imported": "wagtail/permission_policies/__init__.py",
     "line": 6,
     "stmt": "from wagtail.permission_policies import ModelPermissionPolicy"
-  },
-  {
-    "pair": "users->core",
-    "importer": "wagtail/users/views/groups.py",
-    "imported": "wagtail/hooks.py",
-    "line": 7,
-    "stmt": "from wagtail import hooks"
   },
   {
     "pair": "users->core",
@@ -4474,17 +4474,10 @@
   },
   {
     "pair": "users->core",
-    "importer": "wagtail/users/wagtail_hooks.py",
+    "importer": "wagtail/users/views/groups.py",
     "imported": "wagtail/hooks.py",
-    "line": 5,
+    "line": 7,
     "stmt": "from wagtail import hooks"
-  },
-  {
-    "pair": "users->search",
-    "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
-    "imported": "wagtail/search/index.py",
-    "line": 8,
-    "stmt": "from wagtail.search.index import class_is_indexed"
   },
   {
     "pair": "users->search",
@@ -4492,6 +4485,13 @@
     "imported": "wagtail/search/backends/__init__.py",
     "line": 7,
     "stmt": "from wagtail.search.backends import get_search_backend"
+  },
+  {
+    "pair": "users->search",
+    "importer": "wagtail/users/views/bulk_actions/user_bulk_action.py",
+    "imported": "wagtail/search/index.py",
+    "line": 8,
+    "stmt": "from wagtail.search.index import class_is_indexed"
   },
   {
     "pair": "users->search",

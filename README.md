@@ -78,7 +78,7 @@ The full step-by-step guide, including expected outputs and per-stage runtimes, 
 
 ## Reproducibility contract
 
-1. Every analyzed repository is pinned to a commit SHA in `data/repos.csv`; all metrics are recomputable from SHA + script + pinned tool version, with no LLM in the loop.
+1. Every analyzed repository is pinned to a commit SHA in `data/repos.csv`; all metrics are recomputable from SHA + script + pinned tool version. Re-execution requires no LLM; see the AI-assistance section for the role LLM agents played in producing the recorded values.
 2. Every command that produced a recorded value is persisted, in order, in `data/raw/<repo>/commands.sh`.
 3. A metric that cannot be computed for a repository is recorded as `n/c` with a reason code from the closed vocabulary in `data/DICTIONARY.md`, never silently dropped.
 4. All flat tables conform to the machine-readable schema in `data/datapackage.json`; `make validate` (a stdlib-only validator, also runnable with any Frictionless tool) enforces types, enums, keys, and the cross-field rules, and runs automatically after the screen and aggregate stages.
@@ -87,15 +87,30 @@ The full step-by-step guide, including expected outputs and per-stage runtimes, 
 
 ## Use of AI assistance (disclosed)
 
-Two steps are LLM-assisted, mirroring the AI-use controls declared in the paper:
-(1) per-repo evaluator agents (`agents/`) orchestrate measurement: one stack-expert
-agent per ecosystem carrying that ecosystem's extraction knowledge (e.g., Ruby
-constant resolution vs Python import graphs), all bound to the same shared protocol
-(`agents/EVALUATION-PROTOCOL.md`) and output schema; every recorded value must
-originate from an executed command persisted in `commands.sh`; (2) Integration
-Strength Index classification of sampled cross-module dependencies uses an LLM first
-pass, with every classification logged alongside its code snippet and a 10% sample
-verified by the researchers. No metric value is LLM-generated.
+The role of LLM agents in this package is larger than a single step and is stated
+precisely here, mirroring the AI-use controls declared in the paper.
+
+LLM evaluator agents (`agents/`) orchestrated the measurement and wrote the
+per-repo extraction code: one stack-expert agent per ecosystem (e.g., Ruby
+constant resolution vs Python import graphs), all bound to the same shared
+protocol (`agents/EVALUATION-PROTOCOL.md`) and output schema. Every recorded
+metric value originates from an executed command persisted, in order, in
+`data/raw/<repo>/commands.sh`, and is reproducible without an LLM by replaying
+those commands against the pinned SHA. This was demonstrated on a random
+spot-check of three repos (keycloak, canvas-lms, wagtail): all three regenerated
+metric sets are byte-identical to the committed snapshots
+(`data/derived/reproduce-*.log`). "Scan-verified" in the operationalization
+matrix means site inspection performed inside this agent-orchestrated pipeline,
+not independent human inspection.
+
+Integration Strength Index (ISI) classification of sampled cross-module
+dependencies is an LLM first pass, with every classification logged alongside its
+code snippet and rationale in `data/raw/<repo>/isi-sample.md`. Author
+verification is per-repo and full-sample (not a percentage sample): it is
+complete on 12 of the 30 corpus repos (`verified_share` 1.0 in the repo's
+`metrics.json`) and pending on the other 18 (`verified_share` 0.0). ISI-based
+results are marked provisional in `analysis/FINDINGS.md` until verification
+completes.
 
 ## Data availability
 

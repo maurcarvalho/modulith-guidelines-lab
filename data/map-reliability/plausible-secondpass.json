@@ -1,0 +1,35 @@
+{
+  "modules": {
+    "auth": ["lib/plausible/auth/**", "extra/lib/plausible/auth/**", "lib/plausible/users.ex"],
+    "billing": ["lib/plausible/billing/**"],
+    "teams": ["lib/plausible/teams/**", "lib/plausible/teams.ex"],
+    "sites": ["lib/plausible/site/**", "lib/plausible/sites/**", "lib/plausible/site.ex", "lib/plausible/sites.ex", "extra/lib/plausible/site/**", "extra/lib/plausible/consolidated_view/**"],
+    "stats": ["lib/plausible/stats/**", "lib/plausible/stats.ex", "extra/lib/plausible/stats/**"],
+    "ingestion": ["lib/plausible/ingestion/**", "extra/lib/plausible/ingestion/**"],
+    "imported": ["lib/plausible/imported/**", "lib/plausible/imported.ex"],
+    "goals": ["lib/plausible/goals/**", "lib/plausible/goal.ex", "extra/lib/plausible/goal/**"],
+    "funnel": ["lib/plausible/funnel/**", "extra/lib/plausible/funnel/**"],
+    "segments": ["lib/plausible/segments/**"],
+    "shield": ["lib/plausible/shield/**", "lib/plausible/shields.ex"],
+    "plugins": ["lib/plausible/plugins/**", "extra/lib/plausible/plugins/**"],
+    "google": ["lib/plausible/google/**"],
+    "session": ["lib/plausible/session/**"],
+    "audit": ["lib/plausible/audit/**", "extra/lib/plausible/audit/**"],
+    "annotations": ["lib/plausible/annotations/**"],
+    "installation_support": ["extra/lib/plausible/installation_support/**"],
+    "customer_support": ["extra/lib/plausible/customer_support/**", "extra/lib/plausible/help_scout/**"],
+    "core": ["lib/**", "extra/lib/**", "extra/tasks/**"]
+  },
+  "exclude": [
+    "test/**",
+    "extra/fixture/**",
+    "fixture/**",
+    "e2e/**",
+    "assets/**",
+    "tracker/**",
+    "priv/**",
+    "config/**",
+    "rel/**"
+  ],
+  "residual": "core"
+}

@@ -5,8 +5,10 @@ inventory were committed before any subject repository was measured; the numbers
 replace the placeholders. Every number is traceable to `data/` by repo and SHA:
 distribution values come from `data/derived/summary_stats.json`, sweep values from
 `data/derived/sensitivity.csv`, adoption values from `data/derived/study_a.csv`, and
-per-repo detail from `data/raw/<repo>/metrics.json`. Three reliability obligations
-remain open before freeze; Section 9 lists them explicitly.
+per-repo detail from `data/raw/<repo>/metrics.json`. Two of the three reliability
+obligations are now closed with results reported in Section 9; one remains open
+(ISI author verification on 18 repos) and every ISI-based claim carries a
+provisional marker until it closes.
 
 ## Deliverable inventory
 
@@ -80,15 +82,29 @@ separate designed from accidental hubs.
 
 ## 3. RQ1: Guideline adoption prevalence (Study A)
 
-Headline: 25 of 30 repos declare module boundaries in some machine-readable form,
-and 17 of 30 verify them in CI as a blocking check. Seven more declare but never
-check (datatracker, discourse, documenso, ofbiz-framework, openproject, outline,
-zulip). One repo, magento2, ships a first-party dependency checker that does not
-visibly block merges: the only declared-nonblocking case. Five repos declare nothing
-(forem, koel, mastodon, plausible, wagtail). The enforcement split for RQ3 follows
-directly: 17 enforced, 13 unenforced.
+Prevalence is reported on two denominators, and each claim below names the one it
+uses. The 30-repo corpus carries the deep measurements but was stratified to
+guarantee arm balance, so its rates are stratification-conditioned. The 51
+gates-passed screening rows (`data/screening/*.json`, fields `boundary_decl`,
+`boundary_enforcement`, `boundary_ci_blocking`) are the better base for the two
+practices recorded at screening time.
 
-Prevalence of the remaining practices (T3, n = 30):
+On the 51 gates-passed screening rows: 45 of 51 declare module boundaries in some
+machine-readable form (88%), and 28 of 51 back the declaration with a blocking CI
+check (55%). These are screening-time assessments; the deep pass revised at least
+one of them (wagtail read `manifest` at screening and `none` after full
+measurement), so the 51-row rates carry first-pass precision.
+
+On the 30-repo corpus: 25 of 30 declare boundaries, and 17 of 30 verify them in CI
+as a blocking check (57%, close to the 55% screening-pool rate). Seven more declare
+but never check (datatracker, discourse, documenso, ofbiz-framework, openproject,
+outline, zulip). One repo, magento2, ships a first-party dependency checker that
+does not visibly block merges: the only declared-nonblocking case. Five repos
+declare nothing (forem, koel, mastodon, plausible, wagtail). The enforcement split
+for RQ3 follows directly: 17 enforced, 13 unenforced.
+
+Prevalence of the remaining practices (T3, n = 30; these fields exist only for the
+measured corpus, so no 51-row counterpart is available):
 
 | Practice | Present | Notes |
 |---|---|---|
@@ -174,7 +190,10 @@ Placement notes per metric:
   (15 repos). The other 15 have no convention to measure, and that absence is itself
   the Study A datum: half the corpus never marks a public surface.
 - **Contract stability.** 28 of 28 computable repos pass 0.9; the minimum is posthog
-  at 0.939 and the median 0.9971. Released module surfaces essentially do not break.
+  at 0.939 and the median 0.9971. Across the adjacent release pairs measured here,
+  and on the surface proxies used where no public convention exists, the measured
+  module surfaces almost never change between releases. The claim reaches no further
+  than those release pairs and those proxies.
 - **ISI.** Median 0.425; the enforced-arm median is 0.65. All seven passers of 0.8
   (strapi 0.80; Ghost, home-assistant, kibana, OrchardCore 0.85; backstage, shopware
   0.90) sit in the enforced arm.
@@ -208,8 +227,12 @@ is contract_stability vs CCI 12mo at -0.33; every other pair sits below |rho| = 
 (F7, `summary_stats.json`). The dimensions dissociate: change coupling, structural
 coupling, and surface discipline move independently in this corpus. openproject
 passes CCI while 92.5% of its edges are undeclared; home-assistant passes every
-change-plane gate around a waived boundary mechanism. This is direct evidence for
-the paper's composite-gate position: no single metric proxies the others.
+change-plane gate around a waived boundary mechanism. This is consistent with the
+paper's composite-gate design: in this corpus no single metric proxied the others.
+The reading has a limit: dissociation of noisy instruments measured with
+heterogeneous operationalizations across seven ecosystems looks the same as
+dissociation of the underlying constructs, so the correlations support the
+composite gate without proving construct independence.
 
 **T7, operationalization matrix.** Actual-graph extraction per ecosystem, with the
 recorded `graph_precision` tier (scan-verified = every violation edge or a heavy-edge
@@ -263,12 +286,42 @@ values stochastically larger):
 | Violation rate | 0.205 (n=16) | 0.487 (n=3) | -0.33 |
 | CCI 12mo | 0.2548 (n=16) | 0.2025 | +0.21 |
 
-Boundary-plane metrics separate the arms strongly. ISI at +0.80 is the flagship:
-no unenforced repo reaches 0.8, and the arm distributions barely overlap. The API
-boundary ratio delta of +0.94 rests on an asymmetric base (12 vs 3 computable), so
-we report it as near-separation on a small unenforced sample (documenso 0.074,
-magento2 0.219, plausible 0.311). Attraction and violation rate also favor the
-enforced arm.
+Boundary-plane metrics separate the arms strongly. ISI at +0.80 is the strongest
+contrast: no unenforced repo reaches 0.8, and the arm distributions barely overlap.
+This delta is provisional until the ISI author verification in Section 9 closes,
+because 18 of the 30 per-repo ISI values are still first-pass classifications. On
+the verified-only subset (the 12 repos with `verified_share` 1.0), the contrast is
+5 enforced vs 7 unenforced, medians 0.85 vs 0.30, Cliff's delta +1.00 (complete
+separation). Two cautions apply to that subset number: with 5 x 7 = 35 pairs the
+delta resolves in steps of 1/35, and the verified enforced five (home-assistant,
+kibana, OrchardCore, strapi, vendure) include four of the seven 0.8-passers, so
+the subset is not a random draw of the enforced arm. The verified-subset delta
+says the separation is not an artifact of unverified classifications alone; it
+does not replace verification of the remaining 18.
+
+The API boundary ratio delta of +0.94 rests on an asymmetric base (12 vs 3
+computable), so we report it as near-separation on a small unenforced sample
+(documenso 0.074, magento2 0.219, plausible 0.311). Attraction and violation rate
+also favor the enforced arm; the violation-rate delta rests on 3 unenforced repos.
+
+**Arm-assignment sensitivity.** The dichotomy misfiles its own two edge cases in
+opposite directions: home-assistant sits enforced although 89.7% of its actual
+edges are institutionally waived (Section 3, taxonomy class 6), and magento2 sits
+unenforced although it owns a first-party checker that does not block. Recomputing
+the four headline deltas under each reassignment:
+
+| Metric | Baseline delta (n) | home-assistant to unenforced | magento2 to enforced |
+|---|---|---|---|
+| ISI | +0.80 (17 vs 13) | +0.69 (16 vs 14) | +0.82 (18 vs 12) |
+| Violation rate | -0.33 (16 vs 3) | -0.53 (15 vs 4) | -0.71 (17 vs 2) |
+| newman_q (descriptive) | +0.62 (17 vs 13) | +0.65 (16 vs 14) | +0.56 (18 vs 12) |
+| CCI 12mo | +0.21 (16 vs 13) | +0.31 (15 vs 14) | +0.16 (17 vs 12) |
+
+The boundary-plane separation survives both perturbations: ISI stays at or above
++0.69 and newman_q at or above +0.56. The violation-rate delta swings widely
+(-0.33 to -0.71) because its unenforced cell holds only 2 to 4 repos; it should be
+read as direction, not magnitude. CCI stays adverse to the expected direction in
+all three variants.
 
 CCI moves in the wrong direction: the enforced median is higher (0.2548 vs 0.2025,
 delta +0.21). The three documented applicability conditions explain this without
@@ -355,8 +408,10 @@ graphs, guarded optional back-edges the gemspec mechanism cannot express (spree 
 core-centric shape. Their coupling quality diverges: spree reads ISI 0.70 and CCI
 12mo 0.375 on a post-restructure history dominated by one committer, while solidus
 reads ISI 0.10 and CCI 0.11, with integration running through direct use of core's
-ActiveRecord models. Same mechanism, different measured interiors: enforcement
-fixes the boundary plane, not the coupling quality behind it.
+ActiveRecord models. Same mechanism, different measured interiors: in this pair,
+identical enforcement coexists with agreeing boundary planes and diverging coupling
+quality. One fork pair supports no more than that association; the committer-mix
+difference between the two histories is a plausible alternative account.
 
 **openproject: the Enforcement Gap flagship.** Six sibling-gem edges are declared in
 gemspecs; the measured graph has 80 edges, so 74 are undeclared (violation rate
@@ -395,18 +450,53 @@ kibana, koel, mastodon, OrchardCore, outline, plausible, strapi, vendure, zulip)
 Graph verification is complete corpus-wide: 21 repos scan-verified by site
 inspection, 9 tool-resolved by ecosystem resolvers.
 
-**Open obligations before data freeze (T6 remains partial until these close):**
+Two of the three pre-registered obligations are now closed, with results below.
 
-1. **ISI researcher verification on the remaining 18 repos.** Their `verified_share`
-   is 0.0; the human-LLM agreement rate (percent + kappa) cannot be reported yet.
-2. **Module-map second-pass agreement.** The pre-registered second independent pass
-   on 5 randomly drawn repos, with percent agreement and Cohen's kappa, has not
-   been run.
-3. **Reproducibility spot-check.** The `make reproduce` re-run against pinned SHAs
-   on a clean environment has not been executed.
+**Reproducibility spot-check: closed, 3/3 reproduced.** Three corpus repos drawn
+with seed 20260718 (keycloak, canvas-lms, wagtail) were re-cloned at their pinned
+SHAs and re-measured by replaying `data/raw/<repo>/commands.sh` in a clean
+environment. All three regenerated metric sets are byte-identical to the committed
+snapshots (`data/derived/reproduce-{keycloak,canvas-lms,wagtail}.log`, each ending
+in a REPRODUCED verdict on an empty diff).
 
-None of these numbers appear anywhere in this document as if they existed. The
-freeze is gated on all three.
+**Module-map second-pass agreement: closed, 5/5 at or above kappa 0.94.** The
+pre-registered second independent pass on 5 randomly drawn repos, scored per file
+against the frozen maps (`data/derived/map_agreement.json`):
+
+| Repo | Map method | Files | Percent agreement | Kappa |
+|---|---|---|---|---|
+| home-assistant | explicit-config | 9,743 | 1.000 | 1.000 |
+| magento2 | explicit-config | 13,732 | 1.000 | 1.000 |
+| sylius | explicit-config | 2,764 | 1.000 | 1.000 |
+| mastodon | structural | 1,464 | 0.997 | 0.994 |
+| plausible | structural | 581 | 0.962 | 0.942 |
+
+The magento2 value follows a comparison-harness fix: the first scoring run
+(`data/derived/map_agreement_run.log`, 0.704 raw) counted test directories that
+the frozen map excludes by rule, a harness defect rather than a map disagreement;
+after aligning the harness with the map's test-dir exclusion the two passes agree
+exactly. The pattern across the five is consistent: explicit-config maps reproduce
+exactly, and the structural maps (the researcher-inferred method) diverge only at
+small-namespace margins (mastodon pass 2 split 8 modules into 17 at 0.997 file
+agreement; plausible merged 25 into 19 at 0.962).
+
+**D-vs-C ordering check: executed, passes on all three metrics.** The
+pre-registered ordering of group D calibration references against group C controls
+(`data/derived/ordering_check.json`): newman_q D 0.545 vs C 0.126 (expected D
+higher, pass; descriptive after Amendment 1), cycles per module D 0.0 vs C 0.0435
+(expected D lower, pass), mean instability D 0.510 vs C 0.533 (expected D lower,
+pass, and narrow: the margin is 0.023, so this reading is directional rather than
+emphatic).
+
+**Remaining open obligation (T6 stays partial until it closes):**
+
+1. **ISI researcher verification on the remaining 18 repos.** Their
+   `verified_share` is 0.0: backstage, canvas-lms, documenso, elasticsearch,
+   forem, ghost, gitlabhq, keycloak, magento2, n8n, ofbiz-framework, openproject,
+   posthog, shopware, solidus, spree, sylius, wagtail. The human-LLM agreement
+   rate (percent + kappa) cannot be reported yet, and the RQ3 ISI delta of +0.80
+   must be read as provisional until this closes. The verified-only subset delta
+   in Section 5 bounds the exposure but does not remove it.
 
 ## 10. Threats to validity
 
@@ -424,16 +514,20 @@ sites per repo, and verification is incomplete (Section 9).
 
 **Internal.** The enforcement-ecosystem confound is real: the enforced arm skews
 ts-js and the controls skew Rails. The within-Rails contrast (Section 5) is the
-mitigation; ISI separation survives it, and the CCI reversal does not. Realized arm
+mitigation; ISI separation survives it, and the CCI reversal does not. The
+dichotomy's two contestable assignments (home-assistant enforced, magento2
+unenforced) are probed by the arm-assignment sensitivity in Section 5; the
+boundary-plane separation survives both reassignments. Realized arm
 sizes: 17 vs 13 pooled, 4 vs 4 within-Rails. Blind screening held: all 30 inclusion
 decisions predate any Study B value, per the dated screening records.
 
 **External.** The population statement is unchanged: results describe 30 active
 open-source monolithic codebases meeting the stated criteria, not commercial
-codebases and not any wider population. Prevalence claims in Section 3 rest on the
-30 selected; the not-selected pool skews toward declared-unenforced and giant repos,
-so corpus-level enforcement prevalence should not be read as ecosystem-wide
-prevalence.
+codebases and not any wider population. Prevalence claims in Section 3 now carry
+dual denominators: the 51 gates-passed screening rows for declaration and blocking
+enforcement, and the stratified 30 for everything else. The 30-repo rates are
+stratification-conditioned by construction, and even the 51-row rates describe the
+gates-passed pool, not ecosystem-wide prevalence.
 
 **Conclusion.** Descriptive stance throughout: rank-based effect sizes with overlap
 description, no hypothesis tests. The CCI window sensitivity is reported as three
@@ -445,8 +539,10 @@ deltas rest on 3 unenforced repos each and are flagged at every mention.
 
 What the data supports. In this corpus, boundary-plane metrics (ISI, API boundary
 ratio, violation rate, attraction) separate repos with blocking enforcement from
-repos without it, and the separation survives the within-Rails control. The paper's
-composite-gate design is supported by the measured dissociation (max |rho| = 0.42).
+repos without it, and the separation survives the within-Rails control, the two arm-reassignment
+perturbations, and restriction to the verified ISI subset. The measured
+dissociation (max |rho| = 0.42) is consistent with the paper's composite-gate
+design.
 Two defaults are confirmed where computable, two need reframing, and two need
 revision, each with its evidence in Section 6.
 
@@ -455,15 +551,18 @@ systematically from non-adopters. No claim beyond the population: the results
 describe 30 active open-source monolithic codebases meeting the stated criteria.
 No claim that CCI discriminates outside its applicability conditions. No claim
 about the 15 repos where api_boundary_ratio is not computable, beyond the adoption
-fact itself. Reliability items in Section 9 remain open; until they close, ISI
-values on 18 repos carry an unverified-classification caveat.
+fact itself. One reliability item in Section 9 remains open; until it closes, ISI
+values on 18 repos carry an unverified-classification caveat and every ISI-based
+contrast is provisional.
 
 The honest summary for the paper: the proposed defaults were set on the paper's
 4-module reference implementation, and the corpus shows which of them travel.
 Boundary discipline is measurable and separates practice. The change-plane defaults
 need the applicability conditions and granularity bands this corpus makes explicit.
 And the Enforcement Gap, declared architecture diverging from actual structure, is
-not an edge case but the modal condition: 14 of the 19 repos with a measurable
-declared graph show violation rates above 0.02, and the top of that tail runs from
-shopware (0.75) through OrchardCore (0.852) and home-assistant (0.897) to
-openproject (0.925).
+common in this corpus: 14 of the 19 repos with a measurable declared graph show
+violation rates above 0.02 (a descriptive cut chosen for reporting, not a
+pre-registered criterion; the full distribution is in Section 4), and the top of
+that tail runs from shopware (0.75) through OrchardCore (0.852) and home-assistant
+(0.897) to openproject (0.925). The count describes these 19 repos, not a wider
+population.
