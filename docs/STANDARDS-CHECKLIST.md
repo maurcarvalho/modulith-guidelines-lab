@@ -13,10 +13,10 @@ shows.
 | Explains why repository mining is appropriate for the research problem | met | README (RQs); EXPERIMENT_DESIGN.md (RQ1-RQ4: population-scale adoption and distributions cannot come from a reference implementation) |
 | Defines unit(s) of analysis | met | EXPERIMENT_DESIGN.md: repository at a pinned SHA; module as mapped unit |
 | Justifies repository selection with explicit criteria | met | EXPERIMENT_DESIGN.md inclusion criteria; repos.json group-tagged frame; closed exclusion vocabulary in data/DICTIONARY.md |
-| Reports how many repositories were considered vs selected, with reasons | planned | data/repos.csv (every screened candidate keeps its row); selection flow figure in analysis/FINDINGS.md |
-| Describes and justifies data extraction procedures | met | MEASUREMENT_PLAYBOOK.md per metric; adapter deltas logged per repo |
-| Data extraction is reliable (tooling described, versions pinned) | met/planned | scripts/ENVIRONMENT.md (pins), data/raw/<repo>/commands.sh (per-value provenance), make validate (schema enforcement) |
-| Human judgments checked for reliability | planned | module-map second-pass agreement (percent + kappa, 5 repos); ISI human-LLM agreement on 10% sample (EXPERIMENT_DESIGN.md construct threats) |
+| Reports how many repositories were considered vs selected, with reasons | met | data/repos.csv (59 rows, every candidate keeps its reason); analysis/SELECTION.md; analysis/FINDINGS.md §1 (59 -> 51 -> 30) |
+| Describes and justifies data extraction procedures | met | MEASUREMENT_PLAYBOOK.md per metric; adapter deltas logged per repo; operationalization matrix in analysis/FINDINGS.md §4b |
+| Data extraction is reliable (tooling described, versions pinned) | met | scripts/ENVIRONMENT.md (pins), data/raw/<repo>/commands.sh (per-value provenance), make validate (schema enforcement); the clean-environment reproduce spot-check is an open obligation (analysis/FINDINGS.md §9) |
+| Human judgments checked for reliability | planned | ISI verification complete on 12 of 30 repos; remaining 18, module-map second-pass agreement (percent + kappa, 5 repos), and the agreement rates are open obligations before data freeze (analysis/FINDINGS.md §9) |
 | Distinguishes evidence from interpretation | met | ANALYSIS_PLAN.md descriptive stance; verdict labels demoted to vignette texture |
 | Discusses threats: construct, internal, external, conclusion | met | EXPERIMENT_DESIGN.md "Threats to validity" (four categories) |
 | Provides replication package | met | this repository is the package; docs/HOWTO-REPLICATE.md; anonymized export |
