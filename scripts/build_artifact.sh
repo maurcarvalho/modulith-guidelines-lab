@@ -11,6 +11,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 # Whitelist (keep in sync with PUBLIC_PATHS in check_anonymization.sh).
 # Internal, never shipped: CLAUDE.md, HISTORIC_CONTEXT.md, PAPER_INTEGRATION.md,
 # .claude/, .anonblocklist, this script, check_anonymization.sh, dist/, workdir/.
+# CITATION.cff is EXCLUDED (carries author identity)
 SHIP=(README.md LICENSE Makefile EXPERIMENT_DESIGN.md MEASUREMENT_PLAYBOOK.md \
   ANALYSIS_PLAN.md REPO_CANDIDATES.md repos.json .gitignore)
 SHIP_DIRS=(docs data analysis agents)
