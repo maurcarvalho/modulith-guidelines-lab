@@ -1,0 +1,39 @@
+{
+  "name": "backstage/backstage",
+  "url": "https://github.com/backstage/backstage",
+  "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "typescript",
+  "loc_total": 1674577,
+  "loc_application": 326783,
+  "commits24mo": 11522,
+  "history_years": 6.5,
+  "modules_named": 229,
+  "map_method": "explicit-config",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> (1553 commits/24mo)",
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> (134)",
+    "github-actions[bot] <github-actions[bot]@users.noreply.github.com> (105)",
+    "copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com> (17)",
+    "imgbot[bot] <31301654+imgbot[bot]@users.noreply.github.com> (1)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history_depth": "first commit 2020-01-25, HEAD commit 2026-07-17 -> ~6.5 years",
+    "activity": "13,332 non-merge commits in 24 months; 1,810 bot-authored (Amendment 2 pattern; per-repo service-account audit of top-25 authors found no additional service accounts; high-volume 'milliehartnt123' verified human via commit sample) -> 11,522 bot-excluded",
+    "monolith_criterion": "PASS with logged judgment (full text in data/module-maps/backstage.md): the repo at HEAD contains a reference deployable composing the plugin catalog into one platform: packages/backend loads 27 backend.add(import('@backstage/plugin-*')) features plus a search feature loader into a single Node process and serves the compiled frontend from that same process via @backstage/plugin-app-backend (packages/backend/src/index.ts:46); packages/app composes 31 @backstage/plugin-* frontend packages into one SPA; one root app-config.yaml; root 'docker-build' script builds ONE image (packages/backend/Dockerfile); docs/deployment/ documents single-image Docker/K8s deployment. Counter-evidence logged, not decisive: 229 packages are published independently to npm (deploy_packages.yml, changesets), the in-repo app is named example-app/example-backend (private: true), and most third-party product plugins migrated to backstage/community-plugins. Judged a single deployable platform whose composition IS the claimed mechanism ('plugin architecture, the whole product'); Study B measures the framework monorepo's internal modularity, not an end-user installation",
+    "size_gate": "cloc 2.10: loc_total 1,674,577 (repo minus .git/.yarn/node_modules/dist*/yarn.lock; Markdown docs dominate at 833,625); loc_application 326,783 = code languages (TypeScript 303,461; CSS 13,077; JavaScript 7,087; Handlebars 2,413; Mustache 465; HTML 280) over packages/ + plugins/ minus tests/stories/fixtures; ~360k LOC of TS test/story/fixture code excluded; docs-ui (17,333 TS), microsite (2,949 TS), scripts, nested workspaces/ui (97 LOC scaffold) out of application scope; commands in data/raw/backstage/commands.sh",
+    "module_map": "yarn workspaces root package.json: ['packages/*', 'plugins/*'] -> 229 named workspace packages (71 packages/ + 158 plugins/), each with its own package.json manifest and declared dependencies; module name = npm package name; coverage 9,566/9,567 files in scope = 0.9999; no residual; >= 3 named DOMAIN modules satisfied by the plugin tree alone (catalog, scaffolder, techdocs, search, auth, permission, notifications, events, ...); frozen at data/module-maps/backstage.{md,json}",
+    "boundary_decl": "per-package package.json dependencies between workspace packages declare the module graph (edges declared, not just units)",
+    "boundary_enforcement": "in-repo @backstage/eslint-plugin via plugin:@backstage/recommended in packages/cli/config/eslint-factory.js: no-undeclared-imports=error, no-forbidden-package-imports=error, no-relative-monorepo-imports=error, no-self-package-imports=error; no-mixed-plugin-imports (architecture-role restrictions between plugins) is WARN only",
+    "boundary_ci_blocking": ".github/workflows/ci.yml (on: pull_request) step 'lint changed packages' runs 'yarn backstage-cli repo lint --since origin/master'; no continue-on-error anywhere in ci.yml; error-severity boundary rules fail the pipeline (warn-level no-mixed-plugin-imports does not block)",
+    "merge_convention": "5,618 merge commits vs 13,332 non-merge in 24 months, 'Merge pull request #N' style; only 254 squash-style '(#NNNN)' subjects -> merge-commit"
+  },
+  "notes": "Group B specimen: plugin architecture as the whole product, at the ~1-2M raw tier (application code 327k after docs/tests removed; the raw tier is inflated by 834k lines of Markdown docs and a test suite larger than the application code). Boundary mechanism is unusually complete for TS: manifests declare edges AND a dedicated in-repo ESLint plugin enforces manifest consistency, deep-import bans, and relative-path escapes at error severity, CI-blocking on every PR; the plugin-role coupling rule (no-mixed-plugin-imports) is the soft warn-level edge. Monolith criterion is the judgment call and is logged with counter-evidence in the module map: measured system = the platform as composed by the in-repo reference deployable (packages/app + packages/backend) over the 229-package catalog. Guarded/optional composition edges exist (config-gated dynamic import() in packages/backend/src/index.ts) and are annotated for Study B. Screening stayed blind: no dependency graph, no co-change, no ISI. Wall-clock ~45 min (clone ~5, gates ~15, map ~10, enforcement evidence ~10, artifacts ~5)."
+}

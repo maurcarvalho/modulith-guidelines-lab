@@ -1,0 +1,32 @@
+{
+  "name": "medusajs/medusa",
+  "url": "https://github.com/medusajs/medusa.git",
+  "sha": "b15b8522126f094eeb435a0c479d25837a63c260",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 4279168,
+  "loc_application": 430584,
+  "commits24mo": 4288,
+  "history_years": 6.5,
+  "modules_named": 48,
+  "map_method": "explicit-config (yarn-3 workspace monorepo: 34 module packages under packages/modules/* + 14 provider packages under packages/modules/providers/*, each a published @medusajs/* package with a manifest declaring inter-package deps; residual framework-core, coverage 0.127)",
+  "merge_convention": "squash",
+  "bot_authors": ["github-actions[bot] (321 commits/24mo)", "dependabot[bot] (1 commit/24mo)"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2020-01-18, HEAD 2026-07-17 (6.5 years)",
+    "activity": "4610 non-merge commits since 2025-07-17 minus 322 bot commits (github-actions[bot] 321, dependabot[bot] 1; Amendment-2 pattern, no other service accounts found in audit) = 4288",
+    "monolith": "verified live at HEAD against the seed's distribution concern: www/apps/book/app/learn/introduction/architecture/page.mdx describes one Express-based Medusa server with modules loaded in-process (DB connection injected into each module in the same application); deployment/general/page.mdx deploys ONE application artifact in server + worker modes; production/worker-mode default is workerMode 'shared' (single process). Server/worker split is role-based scaling of the same deployable, like Rails web + Sidekiq, not service decomposition. Modules are npm packages composed into one process, not separately deployed services. Judgment: modular monolith platform, passes criterion c.",
+    "loc": "cloc 2.10; loc_application = TypeScript 429228 + JavaScript 1356 = 430584 (packages/ only; tests, __mocks__/__fixtures__, .d.ts, dist, www/ docs apps, integration-tests/ excluded; admin dashboard frontend inside the deployable included per protocol). loc_total 4279168 is repo-wide minus node_modules/dist and includes ~3M lines of JSON/YAML doc-reference data under www/. Commands in data/raw/medusa/commands.sh",
+    "module_map": "48 named units frozen in data/module-maps/medusa.{md,json}: 21 commerce domain modules (order 123 files, product 49, promotion 45, cart 36, payment 36, pricing 32, auth 30, ...) + 13 infrastructure modules + 14 provider adapters; residual framework-core (admin dashboard 1818 files, core-flows workflow layer 824, app shell 751, types 705, utils 318, ...); coverage 0.127",
+    "boundary_decl": "per-package package.json manifests declare @medusajs/* inter-package dependencies (e.g. packages/modules/product/package.json); module identity additionally registered in packages/medusa/src/modules/*.ts (one file per module)",
+    "boundary_enforcement": "structural: per-package TypeScript builds ordered by the turbo dependency graph (turbo.json); published packages resolve only declared deps. Leak noted: .yarnrc.yml nodeLinker node-modules hoists workspace packages, so undeclared in-repo imports can resolve at runtime. Partial dedicated rules on top: @medusajs/eslint-plugin ships boundary rules link-no-cross-module-relationship (bans direct cross-module ORM relations, forcing module links), no-mikroorm-direct-import, import-from-framework-not-internal; they do not check the general cross-module import graph, so classification stays structural",
+    "boundary_ci_blocking": ".github/workflows/action.yml 'Medusa Pipeline' runs on every PR: setup job builds all packages via turbo (build failure fails pipeline); lint-medusa job runs yarn lint:medusa with @medusajs/eslint-plugin rules ('ESLint exits non-zero on errors, so a Medusa rule error fails this check'); 4-shard unit-test matrix"
+  },
+  "notes": "The seed's went-distributed concern is resolved in favor of inclusion: Medusa v2 at HEAD is explicitly a modular monolith platform (single Node/Express deployable, modules in-process, optional server/worker role split of the same artifact). Caveat for analysis: this is a framework-platform monorepo, not an end-user application; the deployable is composed from these packages by the starter, and the repo also ships docs (www/, excluded) and admin tooling. Module mechanism is real and manifest-declared but covers 12.7% of source files; the workflow layer (core/core-flows, 824 files, same size as all 34 modules combined) holds the cross-module business logic ABOVE the modules by design, and the admin dashboard (1818 files) is scoped out of the module system while counting toward loc_application. Known invisible channels for the full pass: module links (link-modules), workflow orchestration (core-flows), event bus, DI container registrations. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "twentyhq/twenty",
+  "url": "https://github.com/twentyhq/twenty.git",
+  "sha": "dcd6683cac80aa3d0c9ec199372cacc8020b5e64",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 2223885,
+  "loc_application": 834964,
+  "commits24mo": 8612,
+  "history_years": 3.6,
+  "modules_named": 146,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": ["github-actions[bot]", "dependabot[bot]", "gitstart-app[bot]", "twenty-pr[bot]"],
+  "boundary_decl": "nx-boundaries",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2022-12-01, HEAD 2026-07-17 (3.6 years); 13699 commits total",
+    "activity": "8612 non-merge commits since 2024-07-17 after excluding standard bot pattern (github-actions[bot] 1508, dependabot[bot] 90, gitstart-app[bot] 48, twenty-pr[bot] 20); author audit found no additional service accounts",
+    "monolith": "packages/twenty-docker/docker-compose.yml: server and worker services both run the single image twentycrm/twenty:${TAG}; db/redis are infrastructure; React SPA (twenty-front) ships inside the same product. twenty-website/docs/zapier are ancillary, not the platform",
+    "size": "cloc 2.10: loc_total 2,223,885 (repo minus node_modules/dist/build/coverage/vendor, includes docs+locales+generated); loc_application 834,964 code-language LOC (TypeScript 826,913) over the 8 deployable-closure packages (server, front, shared, ui, emails, front-component-renderer, client-sdk, sdk) excluding tests/stories/mocks/generated/locales; commands in data/raw/twenty/commands.sh",
+    "module_map": "data/module-maps/twenty.md + .json: 146 named modules = 17 product-domain (twenty-server/src/modules/*) + 70 platform (src/engine/core-modules/*) + 56 metadata (src/engine/metadata-modules/*) NestJS-declared module dirs (objective rule: family dir with >= 1 *.module.ts) + 3 backend lib packages (twenty-shared, twenty-emails, twenty-client-sdk); residual server-platform-infra; coverage 4504/6638 = 0.679; frontend scoped out of the map, counted in loc_application (logged)",
+    "boundary_decl": "nx.json workspaceLayout + per-package project.json tags (scope:backend/frontend/shared); rule twenty/enforce-module-boundaries (custom oxlint port of @nx/enforce-module-boundaries in packages/twenty-oxlint-rules/rules/enforce-module-boundaries.ts) configured at severity error in packages/twenty-server/.oxlintrc.json (backend -> shared|backend) and packages/twenty-front/.oxlintrc.json (frontend -> shared|frontend)",
+    "boundary_enforcement": "dedicated-tool: the boundaries rule runs in the lint target (nx.json targetDefaults.lint executes oxlint with each package's .oxlintrc.json); workspace package.json deps add structural resolution constraints",
+    "boundary_ci_blocking": ".github/workflows/ci-server.yaml job server-lint-typecheck runs tasks lint,typecheck via ./.github/actions/nx-affected; ci-front.yaml runs matrix task lint the same way; zero continue-on-error/allow-failure on these jobs, so a boundaries violation (severity error) fails the check run. Branch-protection required-checks list not verifiable from the clone",
+    "merge_convention": "24-month window: 0 merge commits of 10288; 10193/10288 subjects end in (#NNNN): squash"
+  },
+  "notes": "Group B subject confirmed: claimed mechanism 'modules' with ground truth packages/* found as a two-tier declared architecture. Tier 1 (enforced): Nx workspace packages with scope tags checked by a custom oxlint reimplementation of @nx/enforce-module-boundaries (the repo migrated ESLint -> oxlint; boundary_decl recorded as nx-boundaries with this caveat). The enforced constraint set is coarse: three scopes (backend/frontend/shared), so it polices the frontend/backend/shared-kernel seams, not domain seams. Tier 2 (declared, unenforced): 143 NestJS *.module.ts module dirs in three families inside twenty-server plus 3 lib packages form the frozen 146-module map; this tier declares identity but no dependency edges, so Phase 3 edges_declared at the map tier is expected n/c no-declared-graph while package-tier edges are declared. CI is affected-only (nx-affected custom action) - a strong Study A signal to confirm in Phase 3. Frontend (~half of loc_application) is scoped out of the module graph per protocol step 2 with the decision logged. Known invisible channels for Phase 3: NestJS DI tokens, metadata-driven twenty-orm entity references, message-queue names, GraphQL schema stitching between front and server. Blind rule honored: no dependency graph, CCI, or ISI computed. Screening wall-clock ~45 min (clone+gates ~20, map ~15, evidence+artifacts ~10)."
+}

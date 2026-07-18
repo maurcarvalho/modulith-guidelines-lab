@@ -1,0 +1,38 @@
+{
+  "name": "outline/outline",
+  "url": "https://github.com/outline/outline.git",
+  "sha": "452961ee6b48e42a79c88307683276e74169dbfe",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "ts-js",
+  "loc_total": 307825,
+  "loc_application": 180887,
+  "commits24mo": 2499,
+  "history_years": 10.4,
+  "modules_named": 23,
+  "map_method": "explicit-config (plugin.json manifest per plugins/* directory; core = residual)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "dependabot[bot]",
+    "codegen-sh[bot]",
+    "github-actions[bot]",
+    "charliecreates[bot]",
+    "Translate-O-Tron (75237327+outline-translations@users.noreply.github.com, translation sync service account)",
+    "Copilot (198982749+Copilot@users.noreply.github.com, coding-agent service account)",
+    "Claude (noreply@anthropic.com, coding-agent service account)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2016-02-27, HEAD 2026-07-17 (10.4 years)",
+    "activity": "2499 non-merge commits since 2024-07-17 after excluding the standard bot pattern (422 dependabot, 93 codegen-sh, 13 github-actions, 1 charliecreates) plus per-repo service accounts Translate-O-Tron (69), Copilot (87), Claude (6)",
+    "monolith": "Procfile: web and worker process types run the same build (yarn start --services=web,websockets,collaboration / --services=worker); single Dockerfile image reused by docker-compose.yml; plugins compiled into the deployable by build.js; no separate service deployables",
+    "size": "cloc 2.10 on app+server+shared+plugins excluding tests/__mocks__/migrations/i18n locales/fixtures and .test/.spec/.stories files, code languages only: TypeScript 180224 + JavaScript 663 = 180887; loc_total 307825 is repo minus build/node_modules and includes 58k JSON locale lines",
+    "module_map": "data/module-maps/outline.md + .json: 23 named plugin modules (plugins/<name>/, 20 with plugin.json manifest; enterprise/iframely/storage directory-only) + residual core (server/ + shared/, 834 files); coverage 0.169; app/ React SPA scoped out of the map, counted in loc_application",
+    "boundary": "plugin.json manifests declare plugin units (id/name/priority), discovered by glob in server/utils/PluginManager.ts; no dependency-cruiser/nx/turbo/workspaces/eslint-boundaries config; .oxlintrc.json no-restricted-imports only wraps 4 prosemirror-tables functions; .github/workflows/ci.yml runs oxlint/tsc/tests, no boundary job"
+  },
+  "notes": "Control confirmed at screening with one nuance: the integration periphery is manifest-declared (23 plugins loaded in-process via PluginManager hook registry) while the application core is layer-first with no domain partition; the domain-named dirs under server/routes/api/* are route-layer subdivisions, and models/policies/presenters/commands are flat layer files, so the knowledge-base domain core is a single residual blob (coverage 0.169). boundary_decl=manifest covers units only, declares no edges, and nothing is enforced (boundary_enforcement=none), consistent with group C semantics. Known invisible channels for Phase 3: PluginManager Hook registry (core<->plugin wiring), Sequelize associations/string model refs, string-named queue/event dispatch in server/queues. Per-repo bot regex must add outline-translations, Copilot, and noreply@anthropic. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

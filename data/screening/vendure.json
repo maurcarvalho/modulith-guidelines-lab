@@ -1,0 +1,36 @@
+{
+  "name": "vendure-ecommerce/vendure",
+  "url": "https://github.com/vendure-ecommerce/vendure.git",
+  "sha": "461da1a56a5cf701649fd74d324cec530cad4efb",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 595922,
+  "loc_application": 239191,
+  "commits24mo": 1844,
+  "history_years": 8.1,
+  "modules_named": 11,
+  "map_method": "explicit-config",
+  "merge_convention": "mixed",
+  "bot_authors": [
+    "github-actions[bot] (123 commits in window)",
+    "vendure-ci-automation-bot[bot] (113 commits in window; per-repo service account, matched by the standard [bot] pattern)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log: first commit 2018-05-31, HEAD 2026-07-17 (~8.1 years)",
+    "activity": "1844 non-merge, bot-excluded commits in 24 months (2080 raw minus 236 bot: github-actions[bot] 123 + vendure-ci-automation-bot[bot] 113; author audit in commands.sh)",
+    "monolith": "single headless-commerce platform: lerna fixed co-versioning (all packages/* at 3.7.1), plugins loaded in-process into one NestJS server (core) via @VendurePlugin; one dev harness (packages/dev-server index.ts + index-worker.ts) boots the whole platform; docker-compose.yml (name: vendure-monorepo) provides its backing services; one build_and_test.yml pipeline. Framework-shaped like solidus: deployed as a single composed application",
+    "size": "canonical cloc 2.10 invocation (--fullpath --not-match-d/-f, code languages only, deployable-platform packages, tests/e2e/fixtures/i18n/generated excluded): loc_application 239191 (TS 211782, HTML 13791, SCSS 7124, GraphQL 4292, JS 1821, Handlebars 236, CSS 145); loc_total 595922",
+    "module_map": "11 named workspace packages (core, common, admin-ui, dashboard, admin-ui-plugin, asset-server-plugin, email-plugin, graphiql-plugin, harden-plugin, job-queue-plugin, telemetry-plugin) per lerna.json packages/* + per-package manifests + @VendurePlugin decorators (ground truth found); tooling packages (cli, create, dev-server, testing, ui-devkit) scoped out as non-application; module_map_coverage 0.922 (2700/2927 files); frozen in data/module-maps/vendure.{md,json}",
+    "boundary_decl": "lerna.json packages/* + per-package package.json @vendure/* dependency declarations (e.g. packages/email-plugin/package.json -> @vendure/common, @vendure/core); plugin identity via @VendurePlugin decorator (packages/core/src/plugin/vendure-plugin.ts)",
+    "boundary_enforcement": "structural: lerna topological per-package tsc builds compile each package against its declared manifest deps; plus scripts/check-imports.ts deep-import guard (@vendure/{common,core,admin-ui}/src) run in the release 'version' script. No dedicated boundary tool (no nx boundaries, no dependency-cruiser, no eslint-boundaries found)",
+    "boundary_ci_blocking": ".github/workflows/build_and_test.yml triggers on pull_request to master/minor/major; the build job runs 'bun run build' (lerna run build) and unit/e2e jobs run 'bunx lerna run ci', so a cross-package reference outside a package's dependency closure fails compilation and the check (branch-protection required-check settings not verifiable from the clone)",
+    "merge_convention": "279 merge commits in window are master<->minor release-branch syncs (170x 'Merge remote-tracking branch origin/master into minor'), not PR integration; 54 of last 100 non-merge subjects carry '(#NNNN)' squash suffixes; remainder are maintainer direct pushes -> mixed"
+  },
+  "notes": "All five gates pass. repos.json ~200-500k tier confirmed by canonical loc_application 239191. Frontend workspaces admin-ui (63530) and dashboard (65593) counted in loc_application and mapped as modules because they ship inside the deployable via admin-ui-plugin / the dashboard plugin; evaluation phase may scope them out of the runtime graph as a logged graph decision. Core hosts five internal @VendurePlugin sub-plugins (kept inside the core module at screening). Structural-enforcement caveat for later phases: hoisted node_modules can let phantom (undeclared) cross-package imports compile, and check-imports.ts (deep-src-import guard) runs only at release time, not PR CI. Known invisible channels named in the module map (NestJS DI, Vendure EventBus, @VendurePlugin metadata wiring, GraphQL SDL stitching). Blind rule respected: no dependency graph extraction, no CCI value, no ISI; declared manifest edges only transcribed into the module-map log for later phases."
+}

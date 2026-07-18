@@ -1,0 +1,40 @@
+{
+  "name": "n8n-io/n8n",
+  "url": "https://github.com/n8n-io/n8n.git",
+  "sha": "26caaa876f2b787cd665631ce9cf656fd4abca01",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 3788253,
+  "loc_application": 1543099,
+  "commits24mo": 10361,
+  "history_years": 7.1,
+  "modules_named": 56,
+  "map_method": "explicit-boundary-config (pnpm workspace packages: pnpm-workspace.yaml globs, one module per package.json dir; residual null)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "aikido-autofix[bot]",
+    "github-actions[bot]",
+    "n8n-assistant[bot]",
+    "n8n-cat-bot[bot]",
+    "n8n-release-tag-merge[bot]",
+    "renovate[bot]"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2019-06-23, HEAD 2026-07-17 (~7.1 years)",
+    "activity": "10361 non-merge bot-excluded commits in 24 months (Amendment 2 pattern; 381 [bot] commits excluded; ambiguous one-commit accounts benjaminrobot@gmail.com and Mendral AI kept as human, logged in module map)",
+    "monolith": "single deployable: scripts/build-n8n.mjs builds packages/cli (package 'n8n') plus workspace closure into one production bundle; docker/images/n8n is the product image (backend + editor-ui in one process); docker/images/runners and engine are optional sidecars of the same codebase (runners README: 'launched as a sidecar container to the main n8n container')",
+    "loc": "data/raw/n8n/cloc_total.json (repo minus node_modules/dist/.turbo/coverage/vendored @n8n/typeorm fork, lockfiles) and cloc_app.json (packages/ scope, source languages only: TS 1286968 + Vue 231975 + SCSS 12753 + JS 4887 + Python 4068 + other 2448; tests, fixtures, e2e, testing/* packages, *.d.ts, stories excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "73 package.json dirs under pnpm-workspace.yaml globs; 56 named modules frozen (17 excluded: 8 test-infra, 7 dev-tooling/scaffolding/storybook/benchmark, vendored @n8n/typeorm fork; +1 structural add @n8n/task-runner-python); map frozen in data/module-maps/n8n.{md,json}; residual null, named coverage 1.0 by construction",
+    "merge_convention": "82 merge vs 10742 non-merge commits in 24mo; 4678/4680 six-month subjects end in (#NNNN)",
+    "boundary_decl": "per-package package.json manifests declare workspace dependencies (pnpm workspace, catalogMode strict); turbo.json boundaries config on top",
+    "boundary_enforcement": "dedicated tool: `turbo boundaries` (undeclared-dependency + reach-in import checks) wrapped by scripts/check-boundaries.mjs as a ratchet against .boundaries-baseline.json (168 pre-existing issues; fails only on regression above baseline)",
+    "boundary_ci_blocking": "true: root package.json lint:ci = 'turbo run lint lint:styles && pnpm boundaries:check'; lint job (test-linting-reusable.yml) runs pnpm lint:ci and sits in the Required Checks needs-list of ci-pull-requests.yml and in ci-master.yml"
+  },
+  "notes": "Seed fields re-verified live: mechanism 'pnpm workspace packages' confirmed and stronger than seeded (dedicated turbo-boundaries ratchet, CI-blocking); ground_truth 'packages/*' refined to the five pnpm-workspace.yaml globs. Seed ~500k tier was an underestimate: loc_application 1.54M (loc_total 3.79M, below the 3M application-LOC sampling threshold on the app measure; flag for measurement phase). Ratchet semantics matter for Study A texture: enforcement blocks regressions, not the 168-issue backlog (baseline is post-build count). Key vendored-code call: @n8n/typeorm is an in-tree TypeORM fork, excluded everywhere. Measurement-phase invisible channels to quantify: DI container tokens (@n8n/di), dynamic import()/computed require() in nodes loading, tsconfig path aliases (@nodes-testing/* exempted by the repo's own ratchet), vite virtual modules (~icons/*)."
+}

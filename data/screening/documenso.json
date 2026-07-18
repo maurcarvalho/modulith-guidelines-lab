@@ -1,0 +1,30 @@
+{
+  "name": "documenso/documenso",
+  "url": "https://github.com/documenso/documenso.git",
+  "sha": "40472bc26c1a78f4c77507e967253a0b2a68d3e7",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 350600,
+  "loc_application": 166968,
+  "commits24mo": 1237,
+  "history_years": 3.7,
+  "modules_named": 11,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": ["github-actions[bot] (30 commits in window, crowdin translation sync; standard pattern, no per-repo service accounts)"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2022-11-14, HEAD 2026-07-16 at sha 40472bc (~3.7 years)",
+    "activity": "1237 non-merge commits since 2024-07-17 after excluding the standard bot pattern (github-actions[bot], 30 commits); author audit found no per-repo service accounts; 0 merge commits in the window",
+    "monolith": "docker/Dockerfile builds ONE image whose CMD runs apps/remix (Hono server serving UI + /api/v1 + /api/v2 + /api/trpc + /api/jobs); render.yaml declares a single web service (@documenso/remix) + one database; ARCHITECTURE.md documents the monorepo as one application; apps/docs is a documentation site and apps/openpage-api a 30-file public analytics sidecar, judged ancillary, not a second product deployable",
+    "size": "cloc 2.10: loc_total 350600 (repo minus node_modules; includes 72.5k PO translation lines, 27.7k Markdown); loc_application 166968 = TS 165721 + Prisma schema 968 + CSS 258 + JS 21 over apps+packages excluding apps/docs (23617), packages/app-tests (38144), assets, config packages, translations, migrations/seed, and test/story/config files",
+    "module_map": "data/module-maps/documenso.md + .json: 11 named workspace-package modules (remix 523 files, lib 547, trpc 442, ui 136, email 71, ee 58, auth 30, openpage-api 26, prisma 25, api 16, signing 4), 1878 in-scope source files, coverage 1.0, residual null; method explicit-config via root package.json workspaces ['apps/*','packages/*'] (= the seed's ground-truth claim, verified) + per-package @documenso/* dependency declarations",
+    "boundary": "boundary identity and edges declared in workspace package.json manifests (13 internal edges); NO enforcement tool: no dependency-cruiser/eslint-boundaries/nx config, lint is Biome (style-level); npm workspaces hoisting means undeclared cross-package imports would still resolve; ci.yml jobs are build_app + build_docker only, no boundary job"
+  },
+  "notes": "Group B claim verified live: turborepo + npm workspaces monorepo with packages/* and apps/* exactly as seeded; loc_application 167k confirms the ~100-200k tier. Declared-but-unenforced boundaries: internal edges are declared per package.json but nothing mechanically blocks undeclared imports (npm hoisting, no boundary lint in CI), which makes this a clean declaration-without-enforcement stratum member. About half the packages are technical layers (lib/trpc/api/prisma/ui) rather than domain partitions; auth/email/signing/ee are capability-oriented; logged in the module map as a decomposition-style observation. Known invisible channels for Phase 3: tRPC procedure routing, background-jobs registry (/api/jobs, Inngest/local provider), webhook triggers, and Prisma schema shared by openpage-api. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

@@ -1,0 +1,31 @@
+{
+  "name": "strapi/strapi",
+  "url": "https://github.com/strapi/strapi.git",
+  "sha": "878314aff3a80bfd0671ab10875193bf4def82ca",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 610862,
+  "loc_application": 237643,
+  "commits24mo": 2017,
+  "history_years": 10.8,
+  "modules_named": 37,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2015-10-01, HEAD 2026-07-17 (~10.8 years)",
+    "activity": "2132 non-merge commits since 2024-07-17 minus 115 dependabot[bot] = 2017; author audit found no other service accounts",
+    "monolith": "docker-compose.dev.yml ships databases only; @strapi/strapi assembles one Node process serving content API + admin panel; plugins/providers load in-process via the plugin registry; examples/getstarted is a single app; no service topology at HEAD (judgment logged in module map)",
+    "size": "cloc 2.10: loc_total 610862 (repo minus .yarn/node_modules/dist/build/coverage); loc_application 237643 = code languages only (TS 226447, JS 8381, JSX 2256, Handlebars 361, HTML 198) over packages/ excluding tests/mocks/e2e/fixtures, translations JSON, test-utility and toolchain packages, .d.ts",
+    "module_map": "data/module-maps/strapi.md + .json: 37 named workspace-package modules (15 core, 7 plugins, 8 providers, 3 cli, generators, 3 utils), coverage 1.0, no residual; yarn 4 workspaces packages/* + packages/*/*, Nx project graph derived from manifests",
+    "boundary": "boundary_decl: per-package package.json manifests (nx.json has no tags/enforce-module-boundaries; no dependency-cruiser). Enforcement: import/no-extraneous-dependencies at error in packages/utils/eslint-config-custom (back+front), extended by 37 package-level .eslintrc.cjs; .github/workflows/tests.yml runs 'yarn nx affected --target=lint' on every PR and aggregate test_result job fails the pipeline on lint failure",
+    "merge_convention": "1600/2132 non-merge subjects end in (#NNNN); 473 merges = 236 branch-sync + 237 'Merge pull request' (~13% of PR integrations): squash-dominant"
+  },
+  "notes": "Seed fields re-verified: group B claim holds (monorepo packages + plugin system; docs.strapi.io); ground_truth refined from packages/* to the two-level workspace glob packages/* + packages/*/*. Mechanism is yarn-4 workspaces with Nx task orchestration (lerna.json kept for publishing only); hoisted node-modules linker means the manifest boundary is enforced by the ESLint rule, not by module resolution. Root scripts pass --nx-ignore-cycles on every nx invocation (task graph tolerates project cycles; config observation only, no cycle metric computed). Seed loc_tier ~500k matches loc_total with tests/examples/JSON counted; application code is ~238k. Known invisible channels for Phase 3: plugin registry, content-type UID strings (api::/plugin::), strapi.service('...') lookups, lifecycle hooks, admin injection zones. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

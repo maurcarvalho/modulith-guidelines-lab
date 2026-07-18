@@ -1,0 +1,37 @@
+{
+  "name": "appsmithorg/appsmith",
+  "url": "https://github.com/appsmithorg/appsmith.git",
+  "sha": "098e53694ee104fa3d7e38f78898d6b69bf0145e",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "jvm",
+  "loc_total": 1643208,
+  "loc_application": 674679,
+  "commits24mo": 2272,
+  "history_years": 7.5,
+  "modules_named": 29,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+    "appsmith-smithes[bot] <297278169+appsmith-smithes[bot]@users.noreply.github.com>",
+    "devin-ai-integration[bot] <158243242+devin-ai-integration[bot]@users.noreply.github.com>"
+  ],
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history_depth": "first commit 2019-01-21 (git log --reverse), HEAD 2026-07-17: 7.5 years",
+    "activity": "2306 non-merge commits since 2024-07-17; 34 bot-authored (standard Amendment 2 pattern; service-account audit found no accounts outside it): 2272 counted; 71 merge commits in the window",
+    "monolith_criterion": "single Docker image (root Dockerfile): Java Spring Boot backend jar + built React client served as static editor/ + Node RTS (app/client/packages/rts) + embedded MongoDB server.jar, one container in deploy/docker/docker-compose.yml (service `appsmith`, image appsmith/appsmith-ce). Judgment: single-deployable platform (multi-process single container); measured system is CE (EE is a separate private overlay repo, ce/ extension packages present)",
+    "size_gate": "cloc 2.10: loc_total 1,643,208 (repo minus node_modules/build/dist/target); loc_application 674,679 = code languages under app/ (TypeScript 502,898; Java 113,828; JavaScript 41,564; CSS 10,462; HTML 3,437; SQL 2,344; Handlebars 146) excluding tests/cypress/playwright/__tests__/__mocks__/stories/fixtures and JSON/YAML/MD/SVG data; server-only Java main-source is 113,828 (> 50k on its own); commands in data/raw/appsmith/commands.sh",
+    "module_map": "app/server/pom.xml <modules> (5) + appsmith-plugins/pom.xml <modules> (25) = 29 leaf Maven modules (aggregator pom not counted); 1749 main-source .java files, coverage 1.0, no residual; appsmith-server holds 71% of files (granularity finding logged); frozen at data/module-maps/appsmith.{md,json}",
+    "boundary_decl": "Maven multi-module build (app/server/pom.xml + appsmith-plugins/pom.xml) with inter-module <dependency> on own groupId; plugin modules additionally PF4J runtime plugins (@Extension, org.pf4j 3.15.0). No dedicated boundary checker: no ArchUnit, no Spring Modulith (grep over server poms); client dpdm check is a cycle budget, not boundaries",
+    "boundary_enforcement": "structural: Maven compile-time module isolation (a module resolves only declared <dependency> artifacts) + PF4J classloader separation for the 25 plugin modules",
+    "boundary_ci_blocking": ".github/workflows/quality-checks.yml on pull_request [release, master, pg]: paths-filter routes app/server/** changes to server-build.yml (mvn test, explicit fail on BUILD FAILURE) and server-spotless; qc-result job `needs` all checks; no continue-on-error on the server jobs",
+    "merge_convention": "200/200 most recent non-merge subjects end in (#NNNN); 71 merges vs 2306 non-merge in 24 months, and the merges are feature-branch sync merges: squash"
+  },
+  "notes": "Group B seed re-verified live. Monolith status confirmed: Appsmith CE ships as one container (backend + static client + RTS + embedded Mongo). The modularity mechanism is a Maven multi-module build with a host-plus-plugins topology: 25 PF4J datasource/AI plugin modules and a shared SPI module (appsmith-interfaces) are genuinely isolated, but appsmith-server concentrates 71% of main-source Java files, with only package-by-feature structure inside it (candidate Phase 3 sensitivity partition, not declared). Client (~503k TS LOC) and Node RTS count toward loc_application but are scoped out of the module graph (logged in module map); the only client-side structural check is a dpdm cyclic-dependency ratchet. CI is path-filtered (server vs client), not module-scoped. Screening stayed blind: no dependency graph, no co-change, no ISI. Wall-clock ~40 min (clone ~8, gates ~15, map ~10, artifacts ~7)."
+}

@@ -1,0 +1,37 @@
+{
+  "name": "TryGhost/Ghost",
+  "url": "https://github.com/TryGhost/Ghost.git",
+  "sha": "6e15b9d5bcceffcfef78e488f30692ce370ba928",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "JavaScript/TypeScript (Node + Ember + React, pnpm/Nx monorepo)",
+  "loc_total": 808512,
+  "loc_application": 369134,
+  "commits24mo": 6712,
+  "history_years": 13.2,
+  "modules_named": 33,
+  "map_method": "explicit-boundary-config (pnpm workspace packages with workspace: manifests + root .dependency-cruiser.cjs; ghost/core = residual)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "renovate[bot]",
+    "tryghost-renovate[bot]",
+    "Ghost CI <41898282+github-actions[bot]@users.noreply.github.com>"
+  ],
+  "boundary_decl": "dep-cruiser",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2013-05-04, HEAD 2026-07-17 (13.2 years)",
+    "activity": "6712 non-merge bot-excluded commits in 24 months (8664 before exclusion; Amendment 2 pattern catches renovate[bot], tryghost-renovate[bot], Ghost CI/github-actions[bot]; service-account sweep found no extra patterns)",
+    "monolith": "Dockerfile.production ships one Node deployable (ghost/core server; `full` stage adds built admin); ghost/admin and apps/* are built into core assets or {{ghost_head}}-injected UMD bundles of the same platform; koenig/* and packages/* resolve via workspace:, never installed from npm in the deployable (AGENTS.md)",
+    "loc": "data/raw/ghost/cloc_total.json (repo minus vendored/generated) and cloc_app.json (JS+TS+JSX+Handlebars+CSS only; tests, e2e/, fixtures, locales, configs/, scripts/, docs excluded); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "33 named workspace packages (ghost/admin, 12 apps/*, 13 koenig/*, 7 packages/*) + ghost/core residual; frozen in data/module-maps/ghost.{md,json}; module_map_coverage 0.6278 by source files (residual core holds 37.2% of mapped files but a larger LOC share)",
+    "merge_convention": "55 merge vs 8664 non-merge commits in 24mo; 2526/3445 six-month subjects end in (#NNNN); remainder dominated by renovate direct pushes",
+    "boundary_decl": ".dependency-cruiser.cjs at root: 9 forbidden rules, all severity error, covering ghost/core layer seams (shared/frontend/server with proxy-seam allowlists) and apps/* layering (design-system leaves, framework below feature apps, public UMD apps barred from admin libs); plus per-package package.json workspace: manifests under pnpm isolated node_modules",
+    "boundary_enforcement": "root script lint:boundaries = depcruise ghost/core/core apps --config .dependency-cruiser.cjs (dedicated-tool)",
+    "boundary_ci_blocking": ".github/workflows/ci.yml job_lint step 'Lint boundaries' runs pnpm nx run ghost-monorepo:lint:boundaries; error-severity findings fail the job"
+  },
+  "notes": "Ground-truth deviation logged in data/module-maps/ghost.md: repos.json claims 'ghost/* (workspaces)' but at this HEAD ghost/* holds only core + admin; the ~70-package ghost/* decomposition of 2022-2023 was consolidated back into ghost/core, and the workspace decomposition now lives in apps/*, koenig/* (merged-in editor repo), and packages/*. ghost/core marked residual: named modules are the periphery, the backend domain is internal to core (core/server/services/*). Depcruise allowlists (8+3 files) are annotated leak/seam edges to treat as guarded violations at measurement time. CONTEXT-MAP.md exists but documents a single context (Portal). Known invisible channels for the measurement phase: adapter registry, server event bus (server/lib/common/events), Ember resolver string lookups, micro-frontend dynamic imports (AdminXComponent), source export-condition dual resolution in kg-* packages."
+}

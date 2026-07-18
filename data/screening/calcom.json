@@ -1,0 +1,40 @@
+{
+  "name": "calcom/cal.com",
+  "url": "https://github.com/calcom/cal.com.git",
+  "sha": "f00434927386c9ecdcbd7e6c5f82d22044a245bc",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "ts-js",
+  "loc_total": 725985,
+  "loc_application": 333479,
+  "commits24mo": 5869,
+  "history_years": 5.3,
+  "modules_named": 107,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "GitHub Actions <github-actions@github.com>",
+    "github-actions[bot]",
+    "Calcom Bot (109866826+calcom-bot@users.noreply.github.com, per-repo service account)",
+    "devin-ai-integration[bot]",
+    "mintlify[bot]",
+    "cal-com-ci[bot]",
+    "coderabbitai[bot]"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2021-03-10, HEAD 2026-07-09 (5.3 years)",
+    "activity": "6295 non-merge commits since 2024-07-17; 5869 after Amendment-2 bot pattern plus per-repo service account 'Calcom Bot' (118) and 'GitHub Actions <github-actions@github.com>' (147)",
+    "monolith": "single-deployable platform: root Dockerfile + docker-compose.yml build one calcom image running @calcom/web (Next.js); Procfile 'web: npx turbo run @calcom/web#start'; app.json Heroku single app; all domain logic lives in shared packages/* consumed in-process by the web deployable. Caveat logged: apps/api/v2 (NestJS platform API, own Dockerfile) is an auxiliary second deployable for the commercial platform offering, restricted by biome allowlist to the platform-* + prisma packages; the core scheduling product deploys as one app",
+    "size": "cloc 2.10 on apps/web+apps/api+packages excluding tests/playwright/e2e/stories/fixtures/locales/generated/.d.ts and docs/templates/examples/config-only/testing workspaces; code languages only: 333479 (TS 306596, CSS 13866, SQL 6067, HTML 3714, Prisma 2257, JS 979). loc_total 725985 = repo minus vendored/generated (includes ~197k JSON locale/config lines)",
+    "module_map": "data/module-maps/calcom.md + .json: 107 named workspace modules (81 app-store integration apps + 26 core packages/apps: web, api-proxy, api-v2, app-store, features, feature-auth, lib, trpc, prisma, kysely, emails, ui, coss-ui, types, dayjs, i18n, debugging, app-store-cli, 3 embeds, atoms, 5 platform-*); residual null; coverage 0.9971 (unmapped: packages/sms 10 files, packages/embeds loose docs 8 files)",
+    "boundary_decl": "107 workspace package.json manifests with @calcom/* sibling dependencies (root package.json workspaces globs apps/*, packages/*, packages/app-store/*, ...)",
+    "boundary_enforcement": "biome.json: 7 error-level noRestrictedImports blocks scoped per package forbidding inter-package directions (lib!->app-store/features/trpc; app-store!->features/trpc; features!->trpc/web; trpc!->web; testing!->web/features; atoms!->trpc; apps/api/v2 allowlist to platform-*+prisma only). Partial rule set, not a full declared-graph checker; nodeLinker node-modules means hoisted undeclared imports still resolve",
+    "boundary_ci_blocking": "pr.yml job lint (line 303) -> lint.yml -> 'yarn lint' (turbo lint = biome); all-checks.yml includes lint and the 'required' aggregate job fails on any failure or skip"
+  },
+  "notes": "Group B organic package monorepo with the app-store plugin mechanism: module identity is fully declared (Yarn workspaces) and boundary linting is real and CI-blocking, but enforcement is directional-rule-based (7 biome blocks) rather than a complete declared-graph check, and node-modules hoisting leaves the manifest graph structurally unenforced. Module granularity is bimodal: 81 small app-store integration modules vs a few very large core modules (@calcom/features contains ~60 feature dirs inside one workspace; @calcom/web is the host). packages/sms is an unmanifested 10-file dir (unmapped remainder). Known invisible channels for Phase 3: app-store dynamic registry and generated lookup maps (apps.*.generated.ts, dynamic import by app slug), tRPC router string keys, shared Prisma schema, Next.js route conventions. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}
