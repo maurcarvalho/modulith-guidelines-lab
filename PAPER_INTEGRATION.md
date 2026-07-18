@@ -43,6 +43,86 @@ No compliance ranking. No "OSS projects should adopt G1-G6". No causal claims (e
 
 Rhetorical closure worth keeping: the paper's thesis is "distribution should follow evidence"; with this study, the framework's own numbers follow evidence.
 
+---
+
+# POST-STUDY ADDENDUM (data-freeze-v1, 2026-07-18)
+
+Everything above was written before data existed and stands as the pre-study record.
+The results added integration material the four-job frame did not anticipate. The
+paper session should treat this addendum as the delta.
+
+## A. Job 1 hardened: the verdicts now need enacted revisions, not just citations
+
+C1 closes only when Section IV actually changes the numbers (both reviewer personas
+converged on this). Concrete decision procedure per threshold:
+
+- **Complexity Concentration <= 3.0 (revise)**: at repo scale the metric is residual-dominated (admits 1/30). Options for IV: rescope to named-modules-only (named-only variants exist per repo), or demote to a module-pair diagnostic rather than a gate metric. Do not just raise the number.
+- **Contract Stability >= 0.9 (revise)**: inert (28/28 pass, median 0.9971). Raise toward the observed floor (>= 0.99) or reframe as a signature-level check (file-symbol proxies saturate; method-level breaks were invisible to the study, say so).
+- **CCI <= 0.2 (reframe)**: keep the number, add the three applicability conditions as normative preconditions in the guideline text: active multi-stream history, map coverage of the actively changed code, and stated partition granularity. The enforced-arm reversal (+0.21 pooled, flips to -0.17 within-Rails) MUST be presented by the paper before a reviewer finds it: it is explainable, but only if we explain it first.
+- **ISI >= 0.8 (reframe)**: aspirational target plus adoption-entry value = enforced-arm median 0.65. Mark provisional until author verification completes on the 18 pending repos; this is submission-blocking.
+- **Dependency Attraction <= 0.8 and API Boundary Ratio >= 0.95 (consistent)**: cite the distributions; add the granularity caveat (DA) and the "15 of 30 repos cannot compute ABR because no public-surface convention exists, which is itself the Enforcement Gap" sentence (ABR).
+
+## B. The Enforcement Gap gained internal structure (conceptual upgrade, likely a new subsection)
+
+The coined term was a scalar (declared minus verified). The corpus shows it has at
+least five distinct forms, each with a flagship:
+
+1. **Declared-but-unpoliced** (openproject, 74/80 edges undeclared): the original meaning.
+2. **Enforcement bypassed in place** (shopware: 8 forbidden edges behind inline suppressions; sylius: 5 edges contradicting its own passing checker): the gate exists and leaks.
+3. **Institutional self-waiver** (home-assistant: 89.7% of edges sanctioned by the checker's own allow-lists): enforcement that exempts the platform.
+4. **Declaration-quality inversion** (posthog: airtight checking of a declared graph that itself contains a 62-module cycle): enforcement presence and declaration quality are independent axes.
+5. **Mechanism mismatch** (OrchardCore: manifests declare runtime activation, not code dependencies): the declared plane and the measured plane are incommensurable, and no tool spans them.
+
+This taxonomy of gaps is arguably the study's most citable conceptual contribution
+beyond the numbers; it upgrades the WEBIST-coined concept rather than only measuring it.
+
+## C. Study A produced a six-shape enforcement taxonomy (lands in G1 prose)
+
+Full-graph checker / ratchet (n8n's 168-issue baseline; packwerk-todo analogue) /
+directional-partial / structural (with the hardness gradient: per-gem Ruby and csproj
+are hard, hoisted-JS is porous) / identity-only (gitlab's cop) / institutionally
+waived. G1's current blocking-vs-advisory binary is too coarse; adopting the taxonomy
+makes G1's "enforce" verb precise. The ratchet shape also gives G2 a practice-grounded
+mechanism (budgets that only shrink).
+
+## D. New landing points not in the original map
+
+- **Composite-gate rationale (Section IV, gates b_m/g_m/epsilon_m)**: max pairwise Spearman |rho| = 0.42 across threshold metrics; one sentence: the dimensions dissociate empirically, so no single metric can replace the gate composition. This is the cheapest, highest-value addition.
+- **Core-and-satellite topology (G3 or Discussion)**: 13/30 repos keep 37-90% of source in an unpartitioned core behind a modular periphery; module-map coverage emerges as a candidate progression measure for the L0-L3 spectrum (frame as observation, not a new metric claim).
+- **Runtime-channel plane (G1 limitation + threats)**: string/registry channels rival or exceed import graphs (ofbiz 9,193 vs 7,197 sites); static boundary checking governs a subset of real coupling; quantified per repo in the artifact.
+- **One-directional enforcement** (canvas-lms: gems cannot reach out, host reaches in freely): a G1 nuance no current guideline sentence covers.
+- **Observability attribution gap (G6 prose)**: 23/30 instrument the process, only 6/30 attribute to modules; G6's module-scoped requirement is exactly the uncommon part, which strengthens its reason to exist.
+- **Fork-pair natural experiment (spree vs solidus)** for the results vignette: same architecture lineage, divergent evolution metrics; association language only.
+
+## E. Manuscript-stage obligations inherited from the adversarial check (analysis/REVIEW-CHECK.md)
+
+1. Enact threshold revisions in IV (A above); C1 stays open otherwise.
+2. Complete ISI author verification (18 repos listed in FINDINGS §9) before submission; until then every ISI number is provisional.
+3. Adopt the precise AI-use disclosure wording (README "Use of AI assistance" section) into the methodology; the earlier "no LLM in the loop"/"10% sample" phrasings are retired.
+4. State the ABR contrast's n=3 unenforced cell as unresolvable without new data (threats).
+5. Population statement stays verbatim: "30 active open-source monolithic codebases meeting the stated criteria."
+
+## F. Updated do-NOT-claim list (additions)
+
+- Do not claim enforcement causes lower coupling (arms are observational; ecosystems confound; say "separates" or "is associated with").
+- Do not generalize the CCI reversal into "enforcement does not help evolution" (granularity and activity confounds are documented; the within-Rails flip shows the sign is not stable).
+- Do not present the +1.00 verified-subset ISI delta without its selection caveat (verified repos are not a random draw of their arm).
+- Do not describe Newman Q as a quality gate anywhere (demoted by calibration Amendment 1; descriptive only).
+
+## G. Page-budget concretization (~1.5 pp)
+
+Paper set per the FINDINGS inventory: F1 (selection flow) + F4 (enforced split) as
+the two figures; T3 (prevalence with enforcement split) + T5 (per-threshold verdicts)
+as the two tables; F2/F3/F6/F7 and T4/T6-T8 stay artifact-only and are cited by
+value. The corpus table (T1) can compress to one summary row per ecosystem with a
+pointer to the artifact.
+
+## H. Cover-letter bullets, now with numbers
+
+- Predicted objection C1 answered by design: 59 screened, 30 measured, thresholds tested against practice, and the manuscript enacts the two revisions the data demands.
+- Reproducibility beyond claim: byte-identical regeneration on a random spot-check, independent map re-derivation at kappa 0.94-1.00, pre-registered protocol with a public amendment trail.
+- The guidelines' weakest empirical point (thresholds) converted into its strongest: two confirmed, two reframed with conditions, two revised, all with stated evidence.
+
 ## Handoff contract back to the paper session
 
 Deliver `analysis/FINDINGS.md` with: the corpus table, per-metric distribution summaries (n computable, median, IQR, P5-P95, default position), the enforcement-split comparison with effect sizes, the sensitivity verdict per threshold (confirm / reframe / revise + the sentence of evidence), the prevalence headline numbers, 2-3 case vignettes, and the limitations paragraph (module-map subjectivity, OSS context, adapter deltas). Every number traceable to `data/` by repo and SHA.
