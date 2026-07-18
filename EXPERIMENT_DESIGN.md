@@ -32,7 +32,7 @@ The sampling frame is `repos.json` (machine-readable, absorbs the REPO_CANDIDATE
 
 If calibration fails after honest amendment attempts, the instrument is wrong: fix it before touching any subject. Group D is exempt from the inclusion criteria below (size, activity, production signal); its job is validation, not evidence.
 
-*Post-calibration note (2026-07-17): the check ran; violation_rate and cycles passed, newman_q was falsified as a boundary-quality signal and demoted to a descriptive companion metric by Amendment 1 in analysis/CALIBRATION.md (pending researcher sign-off). The registered text above is unchanged; the amendment log is the record of what the calibration taught.*
+*Post-calibration note (2026-07-17): the check ran; violation_rate and cycles passed, newman_q was falsified as a boundary-quality signal and demoted to a descriptive companion metric by Amendment 1 in analysis/CALIBRATION.md. Amendment 2 (bot-author exclusion from CCI) was also adopted. Both amendments were approved by the researcher on 2026-07-17; calibration PASSED and Phase 2 was authorized. The registered text above is unchanged; the amendment log is the record of what the calibration taught.*
 
 **Control expectation:** if any group C repo outscores the A/B median, that is a headline finding, not an error.
 

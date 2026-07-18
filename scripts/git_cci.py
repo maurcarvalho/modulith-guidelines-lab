@@ -9,6 +9,10 @@ skipped. Module-owned test files count as module files. CCI = commits touching
 Windows: N=50, N=200, 12 months before --pin-date. Per-PR aggregation is
 computed only when >= 50% of a window's commits carry PR linkage `(#NNNN)`.
 
+Amendment 2 (analysis/CALIBRATION.md, approved 2026-07-17): bot-authored commits
+are excluded from every window. --exclude-authors takes a case-insensitive regex
+matched against author name and email; the standard bot pattern is the default.
+
 Usage:
   python3 scripts/git_cci.py --repo workdir/<name> --map data/module-maps/<name>.json \
       --pin-date YYYY-MM-DD
@@ -35,28 +39,34 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--map", required=True)
     ap.add_argument("--pin-date", required=True)
+    ap.add_argument("--exclude-authors",
+                    default=r"\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot",
+                    help="case-insensitive regex over author name/email; '' disables")
     args = ap.parse_args()
 
     mm = json.loads(open(args.map).read())
     modules = mm["modules"]
 
     out = subprocess.run(
-        ["git", "log", "--name-only", "--no-merges",
-         "--pretty=format:@%H|%cI|%s"],
+        ["git", "log", "--name-only", "--no-renames", "--no-merges",
+         "--pretty=format:@%H|%cI|%an|%ae|%s"],
         cwd=args.repo, capture_output=True, text=True, check=True).stdout
 
     commits = []  # (sha, date_iso, subject, set(modules))
     cur = None
     for line in out.splitlines():
         if line.startswith("@"):
-            sha, date, subj = line[1:].split("|", 2)
-            cur = (sha, date, subj, set())
+            sha, date, an, ae, subj = line[1:].split("|", 4)
+            cur = (sha, date, subj, set(), an + "|" + ae)
             commits.append(cur)
         elif line.strip():
             mod = match_module(line.strip(), modules)
             if mod:
                 cur[3].add(mod)
 
+    bot_re = re.compile(args.exclude_authors, re.I) if args.exclude_authors else None
+    bots_excluded = [c for c in commits if bot_re and bot_re.search(c[4])]
+    commits = [c for c in commits if not (bot_re and bot_re.search(c[4]))]
     qualifying = [c for c in commits if c[3]]  # touches >= 1 mapped module file
     pr_re = re.compile(r"\(#\d+\)")
     pin = datetime.date.fromisoformat(args.pin_date)
@@ -71,6 +81,8 @@ def main():
                 "pr_linkage_share": round(pr_share, 4)}
 
     res = {
+        "bot_commits_excluded": len(bots_excluded),
+        "exclude_authors_pattern": args.exclude_authors,
         "total_nonmerge_commits": len(commits),
         "qualifying_commits": len(qualifying),
         "n50": cci_of(qualifying[:50]) if len(qualifying) >= 50 else

@@ -48,7 +48,11 @@ artifact, all from `repos.json`.
    **Denominator rule (fixed)**: a window counts the last N non-merge commits that
    touch >= 1 mapped module file; commits touching only unmapped paths (docs,
    frontend workspaces outside the map, locales, config) are skipped, over-fetch and
-   trim to N. Module-owned test files count as module files for CCI (test co-change
+   trim to N. **Amendment 2 (approved 2026-07-17)**: bot-authored commits are
+   excluded from every window: the standard pattern
+   `\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot` plus per-repo
+   service accounts found by audit (log them in the module map). Use
+   `scripts/git_cci.py`, which implements both rules. Module-owned test files count as module files for CCI (test co-change
    is co-change). Exclude lockfiles and generated dirs; log exclusions. Classify the
    dominant merge convention (squash / merge-commit / rebase; merge density +
    `(#NNNN)` suffixes). Per-PR aggregated CCI: compute only when >= 50% of window
@@ -137,6 +141,36 @@ plugin lists that declare units but not edges).
   "caveats": "limitations of this measurement on this repo"
 }
 ```
+
+## Screening mode (Phase 2)
+
+When the invocation says SCREENING, the job is the inclusion decision, the frozen
+module map, and the stratification facts. The blind-screening rule is absolute: NO
+Study B metric is computed (no dependency graph, no CCI value, no ISI). History
+COUNTS (commit totals, dates, authorship) are allowed; co-change is not.
+
+1. Clone `--filter=blob:none` (full history: the gates and merge convention need it).
+2. Gates in order, cheapest first; STOP at the first definitive failure:
+   (a) history depth >= 2 years; (b) activity >= 200 non-merge, bot-excluded commits
+   in 24 months (Amendment 2 pattern + per-repo service-account audit); (c) monolith
+   criterion: single deployable application/platform at HEAD (deploy configs and docs
+   as evidence; judgment logged); (d) loc_application >= 50k (canonical cloc
+   invocation); (e) module-map viability: >= 3 named domain modules per step 3.
+3. FAIL: write `data/screening/<name>.json` with gates_passed=false,
+   exclusion_reason from the closed screening vocabulary (data/DICTIONARY.md), and
+   the evidence; no map files.
+4. PASS: freeze the module map (data/module-maps/<name>.md + .json, full
+   self-contained header), classify the merge convention, log bot/service-account
+   authors found, and capture the three stratification facts with evidence pointers:
+   boundary_decl, boundary_enforcement, boundary_ci_blocking.
+5. Return ONLY this JSON (and write it to data/screening/<name>.json):
+   {"name", "url", "sha", "clone_date", "group", "ecosystem", "loc_total",
+    "loc_application", "commits24mo", "history_years", "modules_named",
+    "map_method", "merge_convention", "bot_authors": [], "boundary_decl",
+    "boundary_enforcement", "boundary_ci_blocking", "gates_passed": true|false,
+    "exclusion_reason": null, "evidence": {}, "notes"}
+   gates_passed means "passes all gates"; final corpus selection (stratification to
+   30) happens across all screening rows afterward, never inside one invocation.
 
 ## Rules
 

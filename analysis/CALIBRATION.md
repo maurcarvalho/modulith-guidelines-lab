@@ -1,7 +1,7 @@
 # Instrument Calibration
 
-**Status: measurements complete (8 group D references, 2026-07-17). Verdict below is
-PASS CONDITIONAL on researcher sign-off of Amendment 1.** Pass criteria were
+**Status: COMPLETE and PASSED. Amendments 1 and 2 approved by the researcher on
+2026-07-17.** Pass criteria were
 pre-registered in EXPERIMENT_DESIGN.md before any measurement; this file reports the
 outcome against them without alteration, and every proposed change to the instrument
 is a numbered amendment here.
@@ -33,7 +33,7 @@ NuGet flow: .NET does not enforce the direct declared graph for package referenc
 | Repo | Violations/edges | Cycles | ISI | ABR | Attraction | Q | CCI n50 | Precision |
 |---|---|---|---|---|---|---|---|---|
 | modular-monolith-with-ddd | 0/10 | 1 (contract-event) | 0.90 | 0.905 | 0.60 | 0.697 | 0.48 | scan-verified |
-| abp | 0/15 | 0 | 0.40 | 0.065 | 0.22 | 0.727 | 0.24 | tool-resolved |
+| abp | 0/15 | 0 | 0.40 | 0.065 | 0.22 | 0.727 | 0.24 (0.14 post-A2) | tool-resolved |
 | dotnet-starter-kit | 0/10 | 2 (contract-mediated) | 1.00 | 1.000 | 0.20 | 0.823 | 0.36 | scan-verified |
 | booking-modular-monolith | 1/12 | 0 | 1.00 | 1.000 | 0.75 | 0.212 | 0.74 | scan-verified |
 | modular-monolith-nodejs | 0/13 | 0 | 0.50 | 1.000 | 0.67 | 0.492 | 0.74 | tool-resolved |
@@ -69,15 +69,15 @@ Phase 4 against these frozen values, per the pre-registered design.
 | modular-monolith-laravel | deptrac, CI-blocking (pull_request only) | config parsed; tool not executable (no PHP runtime/Docker) |
 | booking-modular-monolith / abp / nodejs | none exist | a Study A datum, not a gap |
 
-Open item for the researcher: install the dotnet SDK (and optionally PHP) to convert
-present-but-not-executed into executed, or accept read-level evidence with this log.
+Researcher decision 2026-07-17: read-level evidence accepted for the .NET/PHP
+self-tests (no SDK install for now); upgradeable later without re-measurement.
 
 ## Amendment log (numbered, dated, append-only)
 
 | # | Date | What | Why | D set re-run? |
 |---|---|---|---|---|
-| 1 (PROPOSED, pending researcher sign-off) | 2026-07-17 | Demote newman_q from gate-bearing metric to descriptive companion (reported, never thresholded, interpreted jointly with violations/cycles) | Calibration falsified Q as a boundary-quality signal on three independent observations: (a) non-monotone across the in-scope staged transition (0.603 to 0.576); (b) stage-4 drop 0.627 to 0.407 caused entirely by intra-module edge concentration from the tactical-DDD refactor while cross-module coupling was unchanged; (c) Q = 0.212 on booking-modular-monolith's flawless designed hub-and-spoke (star topologies score low by construction). Q measures community balance of edge mass, not boundary separation. | Not required: the amendment changes gating interpretation, no computation; all recorded values stand |
-| 2 (PROPOSED, pending researcher sign-off) | 2026-07-17 | Exclude bot-authored commits (dependabot-class; per-repo author list logged in the module map) from CCI windows, uniformly, from Phase 2 onward | abp's CCI 0.24 falls to 0.14 when one automated Update_NPM_Packages author is excluded; bot commit noise will exist across the corpus and is not team co-change | If adopted: recompute CCI for affected D repos (materially abp only) and update this table |
+| 1 (APPROVED by researcher 2026-07-17) | 2026-07-17 | Demote newman_q from gate-bearing metric to descriptive companion (reported, never thresholded, interpreted jointly with violations/cycles) | Calibration falsified Q as a boundary-quality signal on three independent observations: (a) non-monotone across the in-scope staged transition (0.603 to 0.576); (b) stage-4 drop 0.627 to 0.407 caused entirely by intra-module edge concentration from the tactical-DDD refactor while cross-module coupling was unchanged; (c) Q = 0.212 on booking-modular-monolith's flawless designed hub-and-spoke (star topologies score low by construction). Q measures community balance of edge mass, not boundary separation. | Not required: the amendment changes gating interpretation, no computation; all recorded values stand |
+| 2 (APPROVED by researcher 2026-07-17; EXECUTED) | 2026-07-17 | Exclude bot-authored commits from CCI windows, uniformly: standard pattern `\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot` PLUS per-repo service accounts discovered by audit and logged in the module map. Implemented as the default in scripts/git_cci.py | abp's CCI 0.24 falls to 0.14 when the automated Update_NPM_Packages author is excluded; bot noise will exist across the corpus and is not team co-change | DONE: abp recomputed (n50 0.24 -> 0.14, n200 0.245 -> 0.17, months12 0.222 -> 0.164; record in data/raw/abp/cci-amendment2.json). Operationalization note: the sweeps were authored by the `voloagent` service account, not a `[bot]` author, hence the per-repo audit requirement. No other D repo has bot/service authors; their values stand |
 
 ## Calibration observations (not amendments; carried to the threshold rationale)
 
@@ -91,6 +91,7 @@ present-but-not-executed into executed, or accept read-level evidence with this 
 **Boundary-plane instrument: VALIDATED** (violations, cycles, ISI, ABR, attraction
 behave as designed on 8/8 references; two tool-resolved cross-validations; one
 executed framework self-test, green). **Pre-registered monotonicity: 2 of 3 metrics
-pass; newman_q falsified and demoted by Amendment 1.** Calibration is a PASS
-conditional on the researcher signing off Amendments 1 and 2; Phase 2 screening may
-proceed on that sign-off. Instrument state: lab commit at which this file lands.
+pass; newman_q falsified and demoted by Amendment 1.** Amendments 1 and 2 approved
+by the researcher on 2026-07-17; Amendment 2 executed (abp recomputed). **CALIBRATION
+PASSED; Phase 2 screening authorized.** Instrument state: the lab commit at which
+this approval lands.
