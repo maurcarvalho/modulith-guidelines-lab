@@ -53,3 +53,64 @@ grep -h "ProjectReference" src/OrchardCore.Modules/*/*.csproj \
 grep -ril "netarchtest\|archunit" test/ src/ Directory.Packages.props   # (no matches -> no arch-test tool)
 head -60 .github/workflows/pr_ci.yml                                    # dotnet build blocks PRs (TreatWarningsAsErrors)
 head -30 Dockerfile                                                     # single deployable: OrchardCore.Cms.Web
+
+# ============================================================
+# Phase 3 FULL EVALUATION (2026-07-18)
+# Evaluator: dotnet-modularity-evaluator; run from lab root
+# Tools: git 2.50.1, cloc 2.10, python3.13 + networkx 3.6.1, python3 (stdlib)
+# ============================================================
+
+# --- SHA re-verification ---
+git -C workdir/orchardcore rev-parse HEAD       # 6b7e61a9c552f1e16147d6df13bd2ad360ca5b22
+
+# --- LOC (canonical; refreshes the stale screening cloc_total.json) ---
+cd workdir/orchardcore
+cloc --json --quiet --fullpath \
+  --not-match-d '(node_modules|/wwwroot/|/bin/|/obj/|\.git)' \
+  --not-match-f '\.min\.(js|css)$' . > ../../data/raw/orchardcore/cloc_total.json  # SUM 448339
+cd ../..
+# loc_application = 325263 from cloc_app.json (screening invocation, unchanged):
+# source languages C#/Razor/JS/TS/SCSS/CSS/LESS/HTML/liquid/Pug only
+
+# --- Declared + actual graph, module metrics, ISI sample (seed 42) ---
+# Declared: Manifest.cs Feature Dependencies (185 declarations, 178 feature ids,
+#   104 module-level edges). Actual: csproj ProjectReferences (compiler-exact,
+#   396 module edges) UNION using-directive scan with namespace-ownership +
+#   type-level disambiguation (456 module edges); union 520 edges.
+# Outputs: data/raw/orchardcore/graph.json, cross_module_sites.json
+python3.13 scripts/orchardcore_graph.py
+
+# --- CCI (Amendment 2 bot pattern + Copilot coding agent service account) ---
+python3 scripts/git_cci.py --repo workdir/orchardcore \
+  --map data/module-maps/orchardcore.json --pin-date 2026-07-17 --apply-excludes \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|198982749\+Copilot@' \
+  > data/raw/orchardcore/cci.json
+# n50 0.42, n200 0.375, months12 0.3471; 545 bot commits excluded; squash (PR linkage 0.98)
+
+# --- Per-PR aggregated CCI (squash convention, sensitivity variant) ---
+python3 scripts/orchardcore_cci_per_pr.py       # per_pr n50 0.40, n200 0.37, 12mo 0.3441
+
+# --- Contract stability (v2.2.0 vs v3.0.0; crosses a major boundary, see note) ---
+python3 scripts/orchardcore_contract_stability.py  # modules 0.9471, platform 0.9931
+
+# --- Study A adoption evidence ---
+cd workdir/orchardcore
+ls .github/workflows/                            # 17 workflows; pr_ci.yml = blocking build+test
+head -50 .github/workflows/pr_ci.yml             # dotnet build TreatWarningsAsErrors blocks PRs
+grep -n "paths" .github/workflows/*.yml          # paths-ignore only on docs/assets jobs -> whole-repo CI
+ls .github/CODEOWNERS CODEOWNERS                 # no CODEOWNERS
+grep -n "Analyzer\|TreatWarnings" Directory.Build.props   # StyleCop repo-wide, no per-module budgets
+grep -ril "opentelemetry" src Directory.Packages.props    # no matches -> observability none
+grep -ril "prometheus\|app.metrics" src Directory.Packages.props   # no matches
+grep -rniE "outbox|saga|compensat" src --include="*.cs" -l         # no matches -> no compensation logic
+grep -rl ": DataMigration" src/OrchardCore.Modules --include="*.cs" | cut -d/ -f3 | sort -u | wc -l  # 45 modules own migrations
+grep -rn "\[RequireFeatures" src --include="*.cs" | wc -l          # 175
+grep -rhoE 'InternalsVisibleTo\("?[^")]*' src --include="*.cs" --include="*.csproj" | sort | uniq -c  # 10 total, 0 cross-module
+find src/OrchardCore.Modules -name "*.recipe.json" | wc -l         # 10
+cd ../..
+# feature-id string-literal channel (254 cross-module sites): inline python over
+# module .cs files matching manifest feature ids of OTHER modules (documented in
+# metrics.json string_reference_channels; same fnmatch scope as the frozen map)
+
+# --- Contract stability tag inspection ---
+git -C workdir/orchardcore tag -l | tail -15     # ... v2.2.0 v2.2.1 v3.0.0 v3.0.1

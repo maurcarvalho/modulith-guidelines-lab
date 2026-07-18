@@ -1,0 +1,30 @@
+{
+  "repo": "apache/ofbiz-framework",
+  "url": "https://github.com/apache/ofbiz-framework.git",
+  "sha": "2bc6eefafc91857d2de72c968e1b197790f5451d",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "ofbiz-component.xml per component (32 real descriptors: 12 applications/, 14 framework/, 6 themes/); declares identity, classpath, entitydef/servicedef/webapp resources; ZERO <depends-on> elements at HEAD",
+    "boundary_enforcement": "build.gradle lines 286-313 (getDirectoryInActiveComponentsIfExists) merges every component's src/main/java and src/main/groovy into ONE Gradle sourceSet: single classpath, no inter-component visibility rule; grep -ric archunit build.gradle common.gradle dependencies.gradle = 0",
+    "boundary_ci_blocking": "null because boundary_enforcement = none; .github/workflows/gradle.yml runs './gradlew check javadoc' (checkstyle/codenarc code quality, not boundary checking)",
+    "codeowners_per_module": "no CODEOWNERS file at root, .github/, or docs/",
+    "lint_budgets_per_module": "build.gradle:325-331 checkstyle block: repo-global tasks.checkstyleMain.maxErrors = 0, no per-component budget",
+    "schema_separation": "single shared database through one delegator; domain entity definitions centralized in applications/datamodel/entitydef (~3.9k entity-name attrs vs <350 in any other component); 4,868 cross-component entity-name reference sites in XML alone (channels.json): no per-module schema or migration ownership",
+    "versioned_contracts": "servicedef service definitions (3,472 services) carry no version attributes; no event/schema registry; framework/service/dtd/services.xsd has no contract-version field",
+    "compensation_logic": "no saga/outbox/compensation hits in applications/ framework/ (grep, excluding tests/data); consistency handled by JTA global transactions plus service ECAs (rollback/commit events, e.g. framework/service/servicedef/secas_test_se.xml global-rollback), which is transactional rollback, not compensation",
+    "ci_scope": ".github/workflows/gradle.yml: every push/PR builds the whole repo plus all plugins (pullAllPluginsSource.sh then './gradlew check javadoc'); no path filters or affected-module logic",
+    "observability": "built-in request-hit statistics engine framework/webapp/src/main/java/org/apache/ofbiz/webapp/stats/ServerHitBin.java (persists ServerHit/ServerHitBin entities); no micrometer/opentelemetry/prometheus/statsd/dropwizard in dependencies.gradle, build.gradle, common.gradle (grep = 0)",
+    "observability_module_attributed": "ServerHitBin attributes by webapp request URI, not by component identity; no module-tagged metrics"
+  }
+}

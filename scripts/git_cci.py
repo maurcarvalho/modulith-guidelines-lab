@@ -65,10 +65,12 @@ def main():
 
     # Streaming read (2026-07-18, kibana-scale history): identical output,
     # avoids materializing multi-GB logs in memory.
+    # errors="replace" (2026-07-18, sylius: non-UTF8 author bytes in 2011-era
+    # commits): decoding only affects author/subject text, never paths matched.
     proc = subprocess.Popen(
         ["git", "log", "--name-only", "--no-renames", "--no-merges",
          "--pretty=format:@%H|%cI|%an|%ae|%s"],
-        cwd=args.repo, stdout=subprocess.PIPE, text=True)
+        cwd=args.repo, stdout=subprocess.PIPE, text=True, errors="replace")
 
     commits = []  # (sha, date_iso, subject, set(modules))
     cur = None

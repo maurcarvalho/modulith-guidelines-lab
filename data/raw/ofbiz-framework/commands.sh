@@ -63,3 +63,62 @@ cd ../..
 # data/module-maps/ofbiz-framework.md
 # data/module-maps/ofbiz-framework.json
 # data/screening/ofbiz-framework.json
+
+# ============================================================================
+# Phase: FULL EVALUATION (Phase 3), 2026-07-18. Run from the lab root.
+# Tools: git 2.x, python3.13 3.13.0 (stdlib only; pinned interpreter per scripts/ENVIRONMENT.md). LOC values reused from the
+# screening cloc invocations above (same SHA, same canonical exclusion list).
+# ============================================================================
+
+# --- Verify pin ---
+git -C workdir/ofbiz rev-parse HEAD   # 2bc6eefafc91857d2de72c968e1b197790f5451d
+
+# --- Actual graph: Java+Groovy import scan on the merged classpath ---
+# (single Gradle sourceSet => imports resolved via package->component map built
+# from the mapped sources; same-package cross-component sibling scan: 0 spanning
+# packages found, 0 sites). Output: data/raw/ofbiz-framework/graph.json
+python3.13 scripts/ofbiz_graph.py --repo workdir/ofbiz \
+    --map data/module-maps/ofbiz-framework.json \
+    --out data/raw/ofbiz-framework/graph.json
+# -> 1543 files, 159 edges, 7197 cross-module import sites, 2 SCCs (10, 5),
+#    newman_q 0.119, attraction 25/26=0.9615 (variant 25/32=0.7813),
+#    complexity_concentration 4.0974, god: base/entity/service
+
+# --- String-reference channels (counted, never merged into edges_actual) ---
+python3.13 scripts/ofbiz_channels.py --repo workdir/ofbiz \
+    --map data/module-maps/ofbiz-framework.json \
+    --out data/raw/ofbiz-framework/channels.json
+# -> registries: 3472 services, 1116 entities; 9193 resolved cross-component
+#    string sites over a 171-edge union; site pool: channel-sites-pool.json
+
+# --- CCI (Amendment 2 bot exclusion; module-map excludes applied) ---
+python3.13 scripts/git_cci.py --repo workdir/ofbiz \
+    --map data/module-maps/ofbiz-framework.json \
+    --pin-date 2026-07-17 --apply-excludes \
+    > data/raw/ofbiz-framework/cci.json
+# -> n50 0.24, n200 0.24, months12 0.2366 (465 commits); PR-linkage share
+#    0.27-0.33 < 50% => per-PR CCI n/c no-pr-linkage; 166 bot commits excluded
+
+# --- Contract stability: two latest minor trains (18.12 -> 24.09; no 22.01 tags)
+git -C workdir/ofbiz worktree add ../ofbiz-2409 release24.09.07
+git -C workdir/ofbiz worktree add ../ofbiz-1812 release18.12.19
+# public top-level Java types outside test trees, FQCN sets compared (inline
+# python in this evaluation; logic identical to scripts/ofbiz_graph.py PUBLIC_TYPE_RE):
+# prev 1607, cur 1613, retained 1547 -> contract_stability 0.9627
+git -C workdir/ofbiz worktree remove ../ofbiz-2409
+git -C workdir/ofbiz worktree remove ../ofbiz-1812
+
+# --- ISI sample (seed 20260718) + load-order declared-graph variant ---
+python3.13 scripts/ofbiz_isi_sample.py --seed 20260718
+# -> data/raw/ofbiz-framework/isi-draw.json (20 sites; frame = imports UNION
+#    resolved channel sites, decision logged in isi-sample.md);
+#    load-order-variant.json: 24/159 edges invert the component-load order (207 sites)
+# Classification: data/raw/ofbiz-framework/isi-sample.md -> ISI 6/20 = 0.30
+
+# --- Adoption checklist evidence (Study A) ---
+grep -ric archunit workdir/ofbiz/build.gradle workdir/ofbiz/common.gradle workdir/ofbiz/dependencies.gradle   # 0
+grep -riE "micrometer|opentelemetry|prometheus|dropwizard|statsd" \
+    workdir/ofbiz/dependencies.gradle workdir/ofbiz/build.gradle workdir/ofbiz/common.gradle   # none
+ls workdir/ofbiz/.github/workflows   # gradle.yml runs ./gradlew check javadoc (whole repo)
+grep -o 'component-location="[^"]*"' \
+    workdir/ofbiz/applications/component-load.xml workdir/ofbiz/framework/component-load.xml

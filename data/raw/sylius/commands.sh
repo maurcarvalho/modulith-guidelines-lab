@@ -62,3 +62,53 @@ grep -n "phparkitect\|PHPArkitect" .github/workflows/ci_static-checks.yaml
 grep -n "continue-on-error" .github/workflows/ci_static-checks.yaml # only the security-check step is advisory
 head -22 .github/workflows/ci__minimal.yaml      # pull_request trigger -> static-checks job (blocking)
 grep -n "static" .github/workflows/ci__full.yaml .github/workflows/ci__minimal.yaml
+
+# ============================================================================
+# Sylius/Sylius — PHASE 3 FULL EVALUATION commands, in execution order.
+# Date: 2026-07-18. SHA re-verified: 9ab28ca4b5ad5797216fe14e72e4d6cfe29c3fdb
+# Tools: git 2.50.1 (Apple Git-155), cloc 2.10, python3 3.9.4 (stdlib only).
+# ============================================================================
+
+# 0. SHA verification
+git -C workdir/sylius rev-parse HEAD   # 9ab28ca4b5ad5797216fe14e72e4d6cfe29c3fdb
+
+# 1. Artifact repair: cloc_total.json / cloc_app.json on disk held another repo's
+#    output (contaminated at screening); regenerated with the canonical invocations,
+#    values reproduce the frozen module-map numbers exactly (483488 / 114535).
+cd workdir/sylius
+cloc --json --quiet --fullpath --not-match-d '(^|/)(vendor|node_modules|\.git|var|\.github)(/|$)' . \
+  > ../../data/raw/sylius/cloc_total.json      # loc_total = 483488
+cloc --json --quiet --fullpath \
+  --not-match-d '(^|/)(vendor|node_modules|\.git|var|\.github|tests|Tests|spec|features|Behat|translations)(/|$)' \
+  --include-lang="PHP,Twig,SCSS,JavaScript" . \
+  > ../../data/raw/sylius/cloc_app.json        # loc_application = 114535
+cd ../..
+
+# 2. Declared + actual graph, metrics, string channels, ISI frame
+#    (declared = per-package composer.json require among the 41 packages;
+#     actual = use-statement/FQCN scan resolved via PSR-4; scan-verified tier)
+python3 scripts/sylius_graph.py                # -> data/raw/sylius/graph.json, sites.json
+
+# 3. CCI (Amendment 2 pattern + per-repo service account bot@sylius\.)
+#    git_cci.py amended: errors="replace" on the git-log stream (non-UTF8 author
+#    bytes in 2011-era commits; text fields only, paths unaffected).
+python3 scripts/git_cci.py --repo workdir/sylius --map data/module-maps/sylius.json \
+  --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|bot@sylius\.' \
+  > data/raw/sylius/cci.json
+# n50=0.60 n200=0.40 months12=0.2542; pr_linkage_share=0.0 -> per_pr n/c no-pr-linkage
+
+# 4. Contract stability: v2.1.0 -> v2.2.0, PSR-4 path==FQCN surface proxy
+#    (tree-only, git ls-tree; non-test .php under src/Sylius, Behat excluded)
+#    inline python logged in data/raw/sylius/contract_stability.json ("method" field)
+#    -> 2365/2365 retained = 1.0, 75 added
+
+# 5. ISI sample: two-stage, seed 20260718 (pairs by site weight, uniform site in pair)
+python3 scripts/sylius_isi_sample.py           # sites logged in data/raw/sylius/isi-sample.md
+
+# 6. Study A adoption evidence (see adoption.json "evidence" pointers)
+grep -n "phparkitect\|phpstan\|monorepo\|continue-on-error" .github/workflows/ci_static-checks.yaml
+cat .github/CODEOWNERS                          # single global rule
+ls src/Sylius/Bundle/CoreBundle/Migrations      # 22 centralized migrations
+grep -riE 'outbox|saga|Compensat' src/Sylius --include='*.php' | grep -viE 'tests|spec'  # 0 hits
+grep -iE 'open-telemetry|prometheus|statsd|datadog' composer.json src/Sylius/*/*/composer.json  # none

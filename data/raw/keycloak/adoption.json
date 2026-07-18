@@ -1,0 +1,30 @@
+{
+  "repo": "keycloak/keycloak",
+  "url": "https://github.com/keycloak/keycloak.git",
+  "sha": "33695405ea86a5741dbe07f406b10a02aacb5a4b",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "'other' = Maven multi-module reactor: root pom.xml <modules> list declares the module trees; each leaf pom declares inter-module edges as <dependency> on org.keycloak (74 tree-level main-scope edges parsed from 67 poms, scripts/keycloak_graph.py). Second declared channel: 219 META-INF/services SPI registration files (832 registration lines) under */src/main/resources in the mapped scope. No ArchUnit, no Spring Modulith, no enforcer import rules (rg at pinned SHA: none)",
+    "boundary_enforcement": "structural: Maven compile resolves cross-module references only against the declared classpath; an undeclared DIRECT reference still compiles when the artifact arrives transitively, which is exactly the 14 direct-declared violations measured (all but one transitively satisfied, graph.json)",
+    "boundary_ci_blocking": ".github/workflows/ci.yml job 'build' (Build Keycloak) runs the Maven build on every PR; the final gate aggregates all jobs through ./.github/actions/status-check, so a failed reactor build fails the pipeline",
+    "codeowners_per_module": ".github/CODEOWNERS maps module trees to teams: /quarkus/ + /integration/client-cli/admin-cli/ + /rest/admin-v2/ -> @keycloak/cloud-native-maintainers; /themes/ + /rest/admin-ui-ext/ + /js/ -> @keycloak/ui-maintainers; /model/infinispan/ -> @keycloak/sre-maintainers; catch-all * -> @keycloak/maintainers. Partial coverage: 6 of 19 mapped trees have a dedicated team beyond the catch-all",
+    "lint_budgets_per_module": "no checkstyle/enforcer/per-module lint config found (grep checkstyle over poms and misc/: none); the only per-module quality gates are the shared reactor compile and test runs",
+    "schema_separation": "single-module DB ownership, not per-module separation: ALL Liquibase changelogs live in model/jpa/src/main/resources/META-INF/jpa-changelog-*.xml, including the authz ones (jpa-changelog-authz-*.xml); scim/ssf/authzen extension modules ship no changelogs. The JpaEntityProvider SPI supports per-extension changelogs but in-repo modules do not use it",
+    "versioned_contracts": "no inter-module event/schema version fields or registry: server-spi-private is explicitly the unversioned-unstable tier (Spi.isInternal() flag, server-spi/src/main/java/org/keycloak/provider/Spi.java:25); the 79 @ProtoTypeId protostream ids in model/infinispan version node-to-node cluster serialization inside one module, not inter-module contracts; external admin REST versioning does not count per DICTIONARY",
+    "compensation_logic": "outbox pattern present: model/jpa/src/main/java/org/keycloak/events/outbox/{OutboxStore,OutboxDrainerTask,OutboxDeliveryHandler}.java + entities OutboxEntryEntity/OutboxEntryStatus (jpa-changelog-26.7.0 era); no saga orchestration found",
+    "ci_scope": "path-filtered: .github/workflows/ci.yml job 'conditional' (./.github/actions/conditional) computes ci, ci-quarkus, ci-store, ci-sssd, ci-webauthn, admin-v2 flags from changed paths and downstream jobs gate on them (e.g. line 112 'if: needs.conditional.outputs.ci'); filters are area-scoped path lists, not module-graph-driven",
+    "observability": "otel (with micrometer/prometheus co-present): quarkus/runtime/pom.xml declares quarkus-opentelemetry (line 114), opentelemetry-jdbc, opentelemetry-apache-httpclient-4.3, quarkus-micrometer (line 102) + quarkus-micrometer-registry-prometheus (line 106) + quarkus-micrometer-opentelemetry (line 126); first-party TracingProvider SPI at server-spi-private/src/main/java/org/keycloak/tracing/ and event metrics at quarkus/runtime/.../metrics/events/MicrometerUserEventMetricsEventListenerProvider.java; enabled via MetricsOptions.METRICS_ENABLED / TracingOptions.TRACING_ENABLED (quarkus/config-api)",
+    "observability_module_attributed": "spans are named per tracer/provider class (TracingProvider.startSpan(tracerName, spanName), javadoc recommends class-scoped tracer names) and metrics are feature-scoped (http, user events, cache), but neither carries Maven-module identity tags; class-name attribution lets a reader recover the module only offline, so recorded false"
+  }
+}

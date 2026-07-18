@@ -1,0 +1,30 @@
+{
+  "repo": "shopware/shopware",
+  "url": "https://github.com/shopware/shopware.git",
+  "sha": "c3c746c98dd61c81d43977866d6c3ed77521184c",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "path-filtered",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "PHPat (phpat/phpat 0.12.4, composer.json:210) forbidden-edge rules in src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php (4 bundle-tier rules: Core must not depend on Administration/Elasticsearch/Storefront; each satellite must not depend on the other satellites), registered in src/Core/DevOps/StaticAnalyze/PHPStan/core-rules.neon (tag phpat.test) included from phpstan.neon.dist; plus per-bundle composer.json requires (src/{Administration,Storefront,Elasticsearch}/composer.json each require shopware/core); 'other' in the closed enum: PHPat is the PHP archunit analogue, not deptrac",
+    "boundary_enforcement": "dedicated-tool: PHPat runs inside PHPStan (composer run phpstan); escape hatch in active use: 13 inline '@phpstan-ignore phpat.restrictNamespacesInCore' suppressions in src/ (grep, non-test), several annotated 'Don't do that! This will be fixed with the next major version'",
+    "boundary_ci_blocking": ".github/workflows/php.yml job 'phpstan' (line 78) runs 'composer run phpstan' on every PR/merge_group; skipped only when markdown-only-changes gate reports docs_only",
+    "codeowners_per_module": ".github/CODEOWNERS (92 lines) maps module paths to teams (/src/Storefront/ -> @shopware/ct-storefront; /src/Administration/Resources/* -> @shopware/product-ct-admin; Checkout/Cart critical paths -> @shopware/product-ct-core); additionally every PHP class must carry #[Package('<team-domain>')] (src/Core/Framework/Log/Package.php, 13 ownership domains) enforced by PHPStan PackageAnnotationRule; coverage is team-level, coarser than the 12-module map for Core domains",
+    "lint_budgets_per_module": "single repo-global phpstan-baseline.php and deprecation.ignore at root; no per-module baselines or violation budgets",
+    "schema_separation": "false: all DB migrations centralized in src/Core/Migration/** (1,025 versioned migration classes, residual module in the frozen map); no per-module migration ownership; Migration CI rules (AddColumnRule, NoAfterStatementRule) are repo-global",
+    "versioned_contracts": "no inter-module event/schema version fields or registry: grep for SCHEMA_VERSION/schemaVersion/event_version/EventVersion in src (non-test) returned nothing; Flow/business events (Core.Framework Event\\EventData DSL) are unversioned; external Store/Admin API versioning would not count per DICTIONARY",
+    "compensation_logic": "transactional outbox present for webhook delivery: src/Core/Framework/Webhook/Outbox/ (OutboxInsert 'inserting a new outbox entry (webhook_event_log + webhook_delivery)', WebhookOutboxStore, StreamLease, StreamLockService, RetryDelayCalculator); scope is app/webhook delivery, no inter-module saga orchestration found (grep saga|compensat in src non-test: only the webhook outbox cluster)",
+    "ci_scope": "path-filtered: php.yml/admin.yml jobs gate on a markdown-only-changes action (docs_only skip); separate php/admin/storefront workflows are area-scoped but all trigger on every pull_request (no paths: filters on triggers, no module-graph-driven selection)",
+    "observability": "other: Symfony web-profiler-bundle + monolog (composer.json), src/Core/Profiling bundle with Integration/{Datadog,Tideways,Stopwatch,ServerTiming}.php behind ProfilerInterface; no open-telemetry/prometheus/statsd packages in composer.json (the official otel integration lives in a separate shopware/opentelemetry package, out of tree)",
+    "observability_module_attributed": "Profiler traces are keyed by route/controller and profiler tags, not module identity; the #[Package] ownership domains are not propagated into instrumentation labels"
+  }
+}

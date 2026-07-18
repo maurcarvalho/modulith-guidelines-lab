@@ -1,0 +1,28 @@
+{
+  "repo": "plausible/analytics",
+  "url": "https://github.com/plausible/analytics.git",
+  "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+  "clone_date": "2026-07-17",
+  "note": "Counted runtime/compile-time coupling channels invisible to the static reference graph (protocol: counted, never merged into edges). Scope lib/ + extra/lib unless stated; commands in commands.sh.",
+  "channels": {
+    "pubsub_broadcast_subscribe_sites": 1,
+    "oban_insert_sites": 10,
+    "oban_worker_modules": 24,
+    "oban_cron_entries_config": 17,
+    "oban_queues_config": 23,
+    "ee_ce_on_ee_on_ce_macro_sites": 167,
+    "ee_ce_predicate_sites": 58,
+    "apply_dynamic_dispatch_sites": 6,
+    "application_env_sites": 94,
+    "cross_module_ecto_schema_ref_sites": 741,
+    "shared_schema_table_sources": 2
+  },
+  "details": {
+    "pubsub": "Phoenix.PubSub started in supervision tree (application.ex:202, name Plausible.PubSub) but only ONE explicit broadcast/subscribe site in application code (auth/user_sessions.ex:215 PlausibleWeb.Endpoint.broadcast disconnect); LiveView uses PubSub internally; PubSub is effectively not an inter-context bus here",
+    "oban": "24 `use Oban.Worker` modules (residual: lib/workers/ + extra), 10 Oban.insert sites in lib/extra-lib, 17 cron entries and 23 queues wired by module name in config/runtime.exs:805-886 (base_cron + cloud_cron): config-driven module wiring outside the graph scope",
+    "ee_ce": "compile-time CE/EE polymorphism: 167 on_ee/on_ce macro sites + 58 Plausible.ee?/ce? predicate sites; extra/lib overlays compiled in via elixirc_paths (mix.exs), so the same module names resolve to different code per build flavor",
+    "application_env": "94 Application.get_env/compile_env/fetch_env sites; several inject module names (e.g., ingestion persistor backend), a runtime dispatch channel",
+    "cross_module_ecto_schema_refs": "741 of the 2,723 cross-module static reference sites target an Ecto schema module of another map module (from sites.jsonl tgt_is_schema); this is the model-coupling mass among cross-context references (27.2%), counted from the graph but reported here as the schema-coupling channel; already contained in edges_actual, NOT additive",
+    "shared_schema_table_sources": "2 table names declared by schemas in more than one map module: tracker_script_configuration (site/tracker_script_configuration.ex vs data_migration/backfill_tracker_script_configuration.ex) and site_imports (imported/site_import.ex vs data_migration/site_imports.ex); data_migration re-declares other contexts' tables as local schemas"
+  }
+}

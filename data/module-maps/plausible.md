@@ -132,3 +132,53 @@ standard pattern.
 ## Adapter deltas from the paper's metric definitions
 
 None at screening.
+
+## Phase 3 annotations (FULL EVALUATION, 2026-07-18, same pinned SHA)
+
+The frozen map above is unchanged. This section logs the Phase 3 decisions the
+screening log deferred.
+
+### CCI test-mapping extension (protocol step 7)
+
+Module-owned test files count as module files for CCI. Mechanically derived
+variant `data/raw/plausible/cci_map.json`: every `lib/plausible/` or
+`extra/lib/plausible/` glob gains a `test/plausible/` twin; exact files
+`<stem>.ex` also gain `test/plausible/<stem>_test.exs` and
+`test/plausible/<stem>/**` (covers plural test dirs like `test/plausible/shields/`);
+the residual `core` additionally catches `test/**`. Module set and precedence
+identical to the frozen map. A sensitivity variant with `core` deleted
+(named-context spans only) is logged in commands.sh.
+
+### Adapter deltas from the paper's metric definitions
+
+1. **api_boundary_ratio (convention proxy)**: Elixir has no machine-readable
+   public-surface convention. Public surface = Phoenix context entry modules,
+   operationalized as defined modules with exactly two name segments owned by a
+   named module (Plausible.Sites, Plausible.Stats, Plausible.Teams, ...,
+   including entry-level schemas like Plausible.Site and Plausible.Goal, which
+   the context idiom treats as exposed data). 847/2723 cross-module sites hit
+   an entry module (0.3111). Contexts lacking a two-segment module (e.g.
+   ingestion's API is Plausible.Ingestion.Event) contribute zero public surface;
+   that is the convention's own gap, reported as measured.
+2. **complexity_concentration / contract_stability (defined-symbol proxy)**:
+   public-`def`/`defmacro` counts per map module (playbook §4 path-derived
+   proxy). complexity_concentration includes the residual (10.76, core largest);
+   the named-only variant (5.59, stats largest) is also recorded.
+3. **modules_declared = 24**: the context directories declare identity only,
+   by structural convention; there is no declared dependency graph, so
+   violations/edges_declared/declared_unused_edges are n/c `no-declared-graph`.
+
+### Guarded-edge annotations
+
+No declared graph, hence no violation edges to annotate. The guarded-edge role
+is played by the CE/EE compile-time channel (`on_ee`/`on_ce` macros, 167 sites;
+`Plausible.ee?/ce?` predicates, 58 sites): the same module names resolve to
+different code per build flavor via the extra/lib overlay. Counted in
+`string_reference_channels`, never merged into edges.
+
+### Graph scope note
+
+The graph scans lib/ + extra/lib source (.ex; .heex/.eex read but templates
+contribute few resolvable module tokens). References from the residual web layer
+into named contexts are real edges of the deployable and are kept (core is a
+node); metrics involving core describe the remainder, per the residual rule.

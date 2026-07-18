@@ -83,3 +83,34 @@ string_reference_channels at evaluation time.
 Standard pattern catches `dependabot[bot]` (31 commits in 24 months). No
 project-specific service accounts found in the 24-month author list (single
 dominant human author: Phan An, 745/804 non-merge commits).
+
+## Phase 3 evaluation addendum (2026-07-18; map unchanged, frozen at screening)
+
+- **Actual graph**: PSR-4 use-statement + inline-FQCN scan (scripts/koel_graph.py)
+  over the frozen map; 899 files, 21 module edges, 2,398 file edges, 692
+  cross-module reference sites; unresolved refs 0. Graph tier: scan-verified
+  (streamer->song-storage, streamer->core, subsonic->core edges spot-checked in
+  source). Matcher note: koel_graph.py applies zero-directory `**` semantics so
+  `app/**/*.php` also matches `app/Helpers.php` (assigned to core, as in the
+  screening census); git_cci.py's plain fnmatch leaves that one file unmatched
+  (a commit touching only it is skipped; negligible, logged).
+- **Guarded/optional edges**: none found (no `class_exists()`/`interface_exists()`
+  conditional cross-module references in app/). Violations family is n/c
+  `no-declared-graph` (group C control).
+- **Adapter deltas (no public-surface convention in vanilla Laravel)**:
+  complexity_concentration and contract_stability use the path-derived
+  defined-symbol proxy (class/interface/trait/enum declarations per module;
+  PSR-4 makes app/**/*.php paths a 1:1 class inventory). api_boundary_ratio is
+  n/c `no-public-surface-convention`.
+- **CCI map variant**: canonical CCI uses data/raw/koel/cci-map.json (frozen map
+  + module-owned test globs mirrored from tests/{Unit,Integration,Feature}
+  domain dirs, per the test co-change rule; built by
+  data/raw/koel/build_cci_map.py). Frozen-map-only sensitivity variant in
+  data/raw/koel/cci-nospec.json. Frontend resources/** stays unmapped: CCI
+  measures backend co-change only (524 of the 12-month non-merge commits are
+  mostly SPA-only and are skipped; 200 qualify).
+- **String-reference channels** (counted, never merged into edges): 13 DI
+  binding sites in app/Providers, 5 facade accessors (45 use sites), 8
+  event=>listener map entries (17 ::class refs), 9 #[ObservedBy] attributes,
+  6 morph-map string aliases, 8 App-class refs in config/, 166 in routes/,
+  0 string-based Eloquent relations.

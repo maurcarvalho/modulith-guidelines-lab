@@ -1,0 +1,136 @@
+{
+ "repo": "magento/magento2",
+ "url": "https://github.com/magento/magento2.git",
+ "sha": "515d3dd3f21d961885d965a4dbea36c818ef0779",
+ "clone_date": "2026-07-17",
+ "seed": 20260718,
+ "central_modules": [
+  "Magento_Store",
+  "Magento_Catalog",
+  "Magento_Backend",
+  "Magento_Customer",
+  "Magento_Sales",
+  "Magento_Quote",
+  "Magento_Checkout",
+  "Magento_Ui",
+  "Magento_Eav",
+  "Magento_Config"
+ ],
+ "random_modules": [
+  "Magento_Backup",
+  "Magento_Captcha",
+  "Magento_CatalogGraphQl",
+  "Magento_Downloadable",
+  "Magento_GroupedProductGraphQl",
+  "Magento_JwtFrameworkAdapter",
+  "Magento_MediaGalleryCatalogIntegration",
+  "Magento_MediaGalleryMetadata",
+  "Magento_MediaGalleryRenditionsApi",
+  "Magento_Stomp"
+ ],
+ "graphql_share_in_rest": 0.1981,
+ "n_graphql_drawn": 2,
+ "isi_frame_pairs": 610,
+ "isi_sites": [
+  {
+   "pair": "Magento_Theme->Magento_Backend",
+   "file": "app/code/Magento/Theme/Block/Adminhtml/Design/Config/Edit/BackButton.php",
+   "imported": "Magento\\Backend\\Block\\Widget\\Context"
+  },
+  {
+   "pair": "Magento_Tax->Magento_Sales",
+   "file": "app/code/Magento/Tax/Helper/Data.php",
+   "imported": "Magento\\Sales\\Model\\EntityInterface"
+  },
+  {
+   "pair": "Magento_EncryptionKey->Magento_Config",
+   "file": "app/code/Magento/EncryptionKey/Model/ResourceModel/Key/Change.php",
+   "imported": "Magento\\Config\\Model\\Config\\Structure"
+  },
+  {
+   "pair": "Magento_Swatches->Magento_Customer",
+   "file": "app/code/Magento/Swatches/Block/Product/Renderer/Configurable.php",
+   "imported": "Magento\\Customer\\Helper\\Session\\CurrentCustomer"
+  },
+  {
+   "pair": "Magento_Persistent->Magento_Store",
+   "file": "app/code/Magento/Persistent/Model/ResourceModel/ExpiredPersistentQuotesCollection.php",
+   "imported": "Magento\\Store\\Model\\ScopeInterface"
+  },
+  {
+   "pair": "Magento_Customer->Magento_Newsletter",
+   "file": "app/code/Magento/Customer/Controller/Adminhtml/Index/Cart.php",
+   "imported": "Magento\\Newsletter\\Model\\SubscriberFactory"
+  },
+  {
+   "pair": "Magento_Multishipping->Magento_Checkout",
+   "file": "app/code/Magento/Multishipping/Controller/Checkout/OverviewPost.php",
+   "imported": "Magento\\Checkout\\Api\\Exception\\PaymentProcessingRateLimitExceededException"
+  },
+  {
+   "pair": "Magento_Catalog->Magento_MediaStorage",
+   "file": "app/code/Magento/Catalog/Model/ImageUploader.php",
+   "imported": "Magento\\MediaStorage\\Helper\\File\\Storage\\Database"
+  },
+  {
+   "pair": "Magento_OfflineShipping->Magento_Quote",
+   "file": "app/code/Magento/OfflineShipping/Model/Carrier/Freeshipping.php",
+   "imported": "Magento\\Quote\\Model\\Quote\\Address\\RateRequest"
+  },
+  {
+   "pair": "Magento_RelatedProductGraphQl->Magento_Catalog",
+   "file": "app/code/Magento/RelatedProductGraphQl/Model/Resolver/Batch/AbstractLikedProducts.php",
+   "imported": "Magento\\Catalog\\Api\\Data\\ProductInterface"
+  },
+  {
+   "pair": "Magento_Quote->Magento_Authorization",
+   "file": "app/code/Magento/Quote/Model/QuoteManagement.php",
+   "imported": "Magento\\Authorization\\Model\\UserContextInterface"
+  },
+  {
+   "pair": "Magento_Customer->Magento_Store",
+   "file": "app/code/Magento/Customer/Controller/Account/Confirm.php",
+   "imported": "Magento\\Store\\Model\\StoreManagerInterface"
+  },
+  {
+   "pair": "Magento_Shipping->Magento_Backend",
+   "file": "app/code/Magento/Shipping/Controller/Adminhtml/Order/Shipment/AddComment.php",
+   "imported": "Magento\\Backend\\App\\Action\\Context"
+  },
+  {
+   "pair": "Magento_CatalogInventory->Magento_Catalog",
+   "file": "app/code/Magento/CatalogInventory/Model/Plugin/FilterCustomAttribute.php",
+   "imported": "Magento\\Catalog\\Model\\FilterProductCustomAttribute"
+  },
+  {
+   "pair": "Magento_Catalog->Magento_Store",
+   "file": "app/code/Magento/Catalog/Model/ResourceModel/Product/Option.php",
+   "imported": "Magento\\Store\\Model\\ScopeInterface"
+  },
+  {
+   "pair": "Magento_Bundle->Magento_Catalog",
+   "file": "app/code/Magento/Bundle/Setup/Recurring.php",
+   "imported": "Magento\\Catalog\\Api\\Data\\ProductInterface"
+  },
+  {
+   "pair": "Magento_Tax->Magento_Quote",
+   "file": "app/code/Magento/Tax/Model/Quote/ToOrderConverter.php",
+   "imported": "Magento\\Quote\\Model\\Quote\\Address\\ToOrder"
+  },
+  {
+   "pair": "Magento_Elasticsearch->Magento_Eav",
+   "file": "app/code/Magento/Elasticsearch/Model/Adapter/BatchDataMapper/ProductDataMapper.php",
+   "imported": "Magento\\Eav\\Api\\Data\\AttributeOptionInterface"
+  },
+  {
+   "pair": "Magento_ConfigurableProductGraphQl->Magento_Quote",
+   "file": "app/code/Magento/ConfigurableProductGraphQl/Model/Cart/BuyRequest/SuperAttributeDataProvider.php",
+   "imported": "Magento\\Quote\\Model\\Quote"
+  },
+  {
+   "pair": "Magento_CatalogUrlRewrite->Magento_Catalog",
+   "file": "app/code/Magento/CatalogUrlRewrite/Model/Category/ChildrenCategoriesProvider.php",
+   "imported": "Magento\\Catalog\\Model\\Category"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "repo": "OrchardCMS/OrchardCore",
+    "url": "https://github.com/OrchardCMS/OrchardCore.git",
+    "sha": "6b7e61a9c552f1e16147d6df13bd2ad360ca5b22",
+    "clone_date": "2026-07-17"
+  },
+  "boundary_decl": "manifest+csproj",
+  "boundary_enforcement": "runtime-shell+compiler",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "OrchardCore's own module system: 95 Manifest.cs files under src/OrchardCore.Modules/*/ with [assembly: Module]/[assembly: Feature] attributes; Feature Dependencies arrays declare the runtime dependency graph (178 feature ids, 185 dependency declarations, 104 module-level edges). csproj ProjectReferences declare the compile-time graph (zero direct module-to-module references; compile integration goes through companion *.Abstractions/*.Core projects under src/OrchardCore/)",
+    "boundary_enforcement": "two mechanisms, neither a dedicated boundary tool: (1) the OrchardCore shell enforces manifest feature Dependencies at runtime (feature activation ordering/DI); (2) the compiler enforces csproj ProjectReferences. No NetArchTest/ArchUnitNET (grep of test/, src/, Directory.Packages.props: no matches). The manifest graph is NOT checked against compile-time reality by any tool: 443 of 520 compile-level module edges are absent from it",
+    "boundary_ci_blocking": ".github/workflows/pr_ci.yml job build_test: dotnet build -c Release /p:TreatWarningsAsErrors=true /p:RunAnalyzers=true blocks PRs; this enforces only the csproj (compile) graph, not the manifest graph",
+    "codeowners_per_module": "no CODEOWNERS file (checked .github/ and repo root)",
+    "lint_budgets_per_module": "Directory.Build.props applies StyleCop.Analyzers + TreatWarningsAsErrors repo-wide; no per-module analyzer budgets or .editorconfig overrides in module dirs",
+    "schema_separation": "per-module migration ownership: 45 of 95 modules define their own DataMigration classes (grep ': DataMigration' in src/OrchardCore.Modules) creating module-owned YesSql index tables; content items live in a shared per-tenant document store owned by the platform (no per-module database/schema isolation)",
+    "versioned_contracts": "no version fields on cross-module contract types; DataMigration UpdateFromX versions are intra-module schema versions, not cross-module contract versions; no schema registry",
+    "compensation_logic": "no outbox/saga/compensation implementations (grep -riE 'outbox|saga|compensat' src --include=*.cs: no implementation files)",
+    "ci_scope": "pr_ci.yml builds and tests the whole solution on every PR; paths-ignore filters exist only for docs/assets workflows (docs_validation.yml, assets_validation.yml); no module-scoped or affected-only pipelines",
+    "observability": "no OpenTelemetry/prometheus/statsd/App.Metrics packages (grep of src/ and Directory.Packages.props); logging via NLog/Serilog host integration (src/OrchardCore/OrchardCore.Logging.NLog, OrchardCore.Logging.Serilog); an OrchardCore.HealthChecks module exists (endpoint health, not module-attributed metrics)",
+    "observability_module_attributed": "n/a: no metrics instrumentation to attribute"
+  }
+}

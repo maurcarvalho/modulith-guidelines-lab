@@ -71,3 +71,78 @@ git -C workdir/shopware log --no-merges -400 --format=%s | grep -cE '\(#[0-9]+\)
 grep -nE 'phpstan|analyse|dependency' workdir/shopware/.github/workflows/php.yml
 # job 'phpstan' runs 'composer run phpstan' (PHPat rules load as PHPStan extension);
 # line ~413: gate job requires 'phpstan' (allowed-skips only when docs_only == true)
+
+# ============================================================================
+# shopware/shopware — Phase 3 FULL EVALUATION (2026-07-18)
+# Clone URL: https://github.com/shopware/shopware.git
+# Pinned SHA: c3c746c98dd61c81d43977866d6c3ed77521184c (verified before measuring)
+# Tools: git 2.50.1, cloc 2.10 (screening runs reused), python3 3.9.4 (stdlib)
+# All commands executed from the lab root.
+
+# 0. SHA verification
+git -C workdir/shopware rev-parse HEAD   # c3c746c98dd61c81d43977866d6c3ed77521184c
+
+# 1. LOC: screening cloc runs reused unchanged (steps 4-5 of the screening
+#    section above; data/raw/shopware/cloc_total.json, cloc_app.json)
+
+# 2. Declared graph evidence (bundle tier: 3 edges; Core domains units-only)
+sed -n '1,90p' workdir/shopware/src/Core/DevOps/StaticAnalyze/PHPStan/Rules/RestrictNamespacesRule.php
+grep -n "shopware/core" workdir/shopware/src/{Administration,Storefront,Elasticsearch}/composer.json
+grep -n -A3 "RestrictNamespacesRule" workdir/shopware/src/Core/DevOps/StaticAnalyze/PHPStan/core-rules.neon
+# escape-hatch inventory (13 inline suppressions, all phpat.restrictNamespacesInCore)
+grep -rn "phpstan-ignore phpat\." workdir/shopware/src/ | grep -v "/Test/" | wc -l
+grep -rno "phpstan-ignore phpat\.[a-zA-Z]*" workdir/shopware/src/ | grep -v "/Test/" | awk -F'phpat.' '{print $2}' | sort | uniq -c
+
+# 3. Actual graph + ABR + newman_q + module metrics + cross-site frame
+#    -> data/raw/shopware/graph.json, data/raw/shopware/cross_sites.csv
+python3 scripts/shopware_graph.py --repo workdir/shopware \
+  --map data/module-maps/shopware.json --out data/raw/shopware
+# spot-verification of all 20 bundle-tier forbidden sites:
+sed -n '10,30p'  workdir/shopware/src/Core/Content/Cookie/Service/CookieProvider.php
+sed -n '145,160p' workdir/shopware/src/Core/Framework/Store/Helper/PermissionCategorization.php
+sed -n '1,30p'   workdir/shopware/src/Core/Framework/DependencyInjection/script.php
+grep -n "phpstan-ignore phpat\." workdir/shopware/src/Core/Content/Cookie/Service/CookieProvider.php \
+  workdir/shopware/src/Core/System/Snippet/SnippetFileHandler.php \
+  workdir/shopware/src/Core/Framework/Notification/NotificationCollection.php \
+  workdir/shopware/src/Core/Framework/Script/Api/ScriptResponseFactoryFacade.php
+
+# 4. CCI (Amendment 2 standard pattern; the 6 audited bot accounts all match it)
+python3 scripts/git_cci.py --repo workdir/shopware --map data/module-maps/shopware.json \
+  --pin-date 2026-07-17 > data/raw/shopware/cci.json
+
+# 5. Contract stability: two latest minor releases (v6.7.11.0 vs v6.7.12.0,
+#    Shopware 6.MAJOR.MINOR.PATCH tag scheme; prereleases and patches skipped)
+git -C workdir/shopware tag | grep -E '^v6\.' | sort -V | tail -15
+# release trees fetched as tarballs into a temp dir (blob:none clone cannot
+# checkout old trees cheaply), then:
+#   curl -sL https://codeload.github.com/shopware/shopware/tar.gz/refs/tags/v6.7.11.0 -o v6.7.11.0.tar.gz
+#   curl -sL https://codeload.github.com/shopware/shopware/tar.gz/refs/tags/v6.7.12.0 -o v6.7.12.0.tar.gz
+#   tar xzf v6.7.11.0.tar.gz && tar xzf v6.7.12.0.tar.gz
+python3 scripts/shopware_contract_stability.py <tmp>/shopware-6.7.11.0 <tmp>/shopware-6.7.12.0 \
+  > data/raw/shopware/contract_stability.json
+
+# 6. ISI sample (two-stage, seed 42) -> data/raw/shopware/isi-candidates.json
+python3 scripts/shopware_isi_sample.py > data/raw/shopware/isi-candidates.json
+# classification logged in data/raw/shopware/isi-sample.md
+
+# 7. Study A adoption evidence
+ls workdir/shopware/.github/workflows/
+grep -n "phpstan" workdir/shopware/.github/workflows/php.yml
+grep -n -A6 "^on:" workdir/shopware/.github/workflows/admin.yml
+cat workdir/shopware/.github/CODEOWNERS
+grep -rniE "saga|outbox|compensat" workdir/shopware/src --include="*.php" -l | grep -v Test
+grep -rn "webhookVersion\|SCHEMA_VERSION\|schemaVersion\|event_version\|EventVersion" workdir/shopware/src --include="*.php" | grep -v Test
+ls workdir/shopware/src/Core/Profiling/Integration
+python3 -c "import json,re; d=json.load(open('workdir/shopware/composer.json')); deps={**d.get('require',{}),**d.get('require-dev',{})}; print([k for k in deps if re.search('telemetry|prometheus|statsd|datadog|tideways|profil|monolog|sentry',k,re.I)])"
+
+# 8. String-reference channels (counted, never merged into edges)
+grep -rn "sw_extends" workdir/shopware/src --include="*.twig" | wc -l                                        # 73
+grep -rln "getSubscribedEvents" workdir/shopware/src --include="*.php" | grep -viE "/Tests?/" | wc -l        # 204
+grep -rEn "['\"][a-z0-9_]+\.repository['\"]" workdir/shopware/src --include="*.php" | grep -viE "/Tests?/" | wc -l  # 158
+grep -rEn "id=\"[a-z0-9_.]+\.repository\"" workdir/shopware/src --include="*.xml" | wc -l                    # 421
+grep -rn "Module.register(" workdir/shopware/src/Administration/Resources/app/administration/src \
+  --include="*.js" --include="*.ts" | grep -v spec | wc -l                                                   # 69
+# DI XML cross-module class refs (552 of 3036 Shopware class/id refs in 81 XML
+# files): inline python3 walk over src/**/*.xml (excluding test dirs), regex
+# (?:class|id)="(Shopware\\...)", XML file module vs referenced class module via
+# data/module-maps/shopware.json (same resolver as scripts/shopware_graph.py)

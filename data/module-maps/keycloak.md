@@ -117,3 +117,51 @@ neither `[bot]` nor the standard pattern). Bot-excluded total: 5063.
 - Reflection (`Class.forName`) and JPA entity discovery via persistence.xml.
 - Admin/account console -> server REST API coupling (crosses the scoped-out js
   boundary).
+
+## Measurement-phase annotations (Phase 3, 2026-07-18)
+
+- **Graph extractor**: scripts/keycloak_graph.py (scan-verified). Two Keycloak
+  adaptations beyond scripts/jvm_import_graph.py, both required by the layout:
+  nested `src/main/java` roots per Maven tree, and a same-package cross-module
+  scan (Keycloak splits packages such as org.keycloak.models and
+  org.keycloak.services.clientpolicy across server-spi, server-spi-private,
+  model, and services; Java needs no import inside a package, so imports alone
+  undercount). The scan carries a JLS 7.5.1 import-shadowing guard, added after
+  one verified false positive (javax.net.ssl.SSLSocketFactory shadowing the
+  services-owned type of the same name in TruststoreProvider).
+- **Declared-graph scope rule**: `<scope>test</scope>` pom edges are excluded
+  from the main declared graph (not on the main compile classpath); 3 such
+  edges recorded separately (saml-core->crypto, services->crypto, ssf->crypto,
+  all via the profile property `${keycloak.crypto.artifactId}`, aliased to the
+  crypto tree in the parser).
+- **External-artifact alias**: org.keycloak:keycloak-admin-client is now built
+  in the separate keycloak/keycloak-client repository; its FQCNs also exist
+  in-tree under integration/admin-client (artifact keycloak-admin-client-tests).
+  The single scim->integration actual edge (1 site,
+  scim/tests/scim-client/.../ScimClientSupplier.java) resolves to the in-tree
+  copy but is satisfied at build time by the external artifact: counted as a
+  violation per the mapping rules, annotated as a mapping artifact. Note also
+  that scim/tests/ sits INSIDE the frozen scim glob (the frozen exclude
+  `tests/**` matches only the top-level tests/ dir); left as frozen.
+- **Guarded violations**: none. Java has no defined?()-style conditional-load
+  idiom; all 14 violation edges are unconditional compile-time references. 13
+  of 14 are transitively satisfied (Maven transitive compile classpath); the
+  transitive-closure violation count is 0.
+- **Cycle granularity**: the single actual-graph SCC {federation, model,
+  quarkus, services} exists only at the 19-tree granularity; the 57-artifact
+  leaf graph is acyclic by Maven-reactor construction. Tree-level declared
+  edges model->services and services->model (e.g. model/storage-services ->
+  keycloak-services vs keycloak-services -> keycloak-model-jpa) illustrate the
+  collapse artifact.
+- **api_boundary_ratio adapter delta**: no symbol-level public/internal
+  convention exists; the ratio uses the project's contract-tier modules
+  {server-spi, server-spi-private, core, common, saml-core-api} as the public
+  surface (module-tier operationalization, per the server-developer docs'
+  supported-API framing).
+- **SPI channel merging rule**: META-INF/services edges (25) are NEVER merged
+  into declared or actual edges; 23/25 coincide with declared pom edges, 2
+  (authz->common, crypto->common) ride the transitively-satisfied undeclared
+  '->common' edges already counted as violations.
+- **CCI author exclusions**: standard Amendment 2 pattern plus `weblate`
+  (covers "Weblate (bot)" and "Hosted Weblate", the service accounts logged at
+  screening).

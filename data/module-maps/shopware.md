@@ -119,3 +119,40 @@ Symfony event dispatcher (cross-module subscribers); Shopware Flow/Webhook/App
 system hooks; DAL entity definitions referenced by string entity names; Twig
 template inheritance across bundles (Storefront overrides); Administration module
 registration via string identifiers in the Vue app.
+
+## Measurement-phase annotations (Phase 3, 2026-07-18; frozen map unchanged)
+
+- Graph scope: the static graph is PHP-only (6,401 files under the frozen globs);
+  the Administration Vue app and Storefront JS/Twig inside the bundle globs count
+  toward loc_application but exchange no PHP namespace references (Admin<->Core
+  coupling is HTTP-API, invisible to the static scan; logged as caveat).
+- Two-tier violation annotation: the declared graph has 3 direct edges (satellite
+  -> Core, from per-bundle composer requires = complement of the 4 PHPat rules).
+  Actual graph: 84 edges. 21 covered by the declared satellite->Core edges;
+  8 edges violate the EXPLICIT bundle-tier prohibition (20 sites, all inspected:
+  Core.Framework->Storefront/Administration/Elasticsearch, Core.DevOps->
+  Storefront/Elasticsearch, Core.System->Administration/Storefront,
+  Core.Content->Storefront); 55 edges are core-tier UNDECLARED (no edge
+  declaration mechanism exists among the 9 Core domain bundles: units declared
+  in config/bundles.php, edges nowhere).
+- Escape hatch (Enforcement Gap datum): all bundle-tier violation sites in
+  non-tooling code are suppressed by 13 inline
+  `@phpstan-ignore phpat.restrictNamespacesInCore` annotations, several
+  self-flagellating ("Don't do that! This will be fixed with the next major
+  version"). The blocking CI gate is real AND bypassed in place.
+- Guarded/optional violation edges: Core.Content->Storefront (CookieProvider,
+  sole site, DI-nullable Storefront dependency) counted as the one guarded
+  violation. Core.Framework->Storefront is partially optional
+  (ScriptResponseFactoryFacade nullable ScriptController) but carries
+  non-optional sites too (script.php DI config, StoreAppLifecycleService),
+  so not counted as guarded. No class_exists-style guards at violation sites.
+- Two sites in Core.DevOps (tagged-service-contracts.php, InternalClassRule.php)
+  reference satellite classes from static-analysis tooling config: real parsed
+  references, kept, annotated as tooling-context.
+- Residual (core-shared) edges: 16 of 84 (3 satellite->core-shared declared-tier,
+  13 core-tier); metrics involving core-shared describe the migration/kernel
+  remainder, not a designed module; named-only variants in metrics.json.
+- Adapter delta: none needed for public surface; @internal is the repo's own
+  convention (InternalClassRule/InternalMethodRule), read from the docblock
+  preceding the first class-like per file (one class per file enforced by
+  ShopwareNamespaceStyleRule).

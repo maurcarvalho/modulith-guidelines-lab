@@ -1,0 +1,29 @@
+{
+  "repo": "Sylius/Sylius",
+  "url": "https://github.com/Sylius/Sylius.git",
+  "sha": "9ab28ca4b5ad5797216fe14e72e4d6cfe29c3fdb",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "41 per-package composer.json manifests under src/Sylius/{Component,Bundle,Abstraction} declare package identity and inter-package requires; monorepo-builder.php validates cross-package version interdependencies; packages_split.yaml publishes each package to a read-only split repo",
+    "boundary_enforcement": "phparkitect.php: PHPArkitect namespace-boundary rules (Component must not depend on Bundle; standalone Components/Bundles must not depend on Core/CoreBundle; Shop/Admin/Api mutually isolated) with except() exemptions for the aggregator modules; run as 'vendor/bin/phparkitect check' in .github/workflows/ci_static-checks.yaml (line ~120); composer-require-checker also runs there; ci_packages.yaml additionally installs each package standalone (structural check, nightly/dispatch only)",
+    "boundary_ci_blocking": "ci__minimal.yaml triggers static-checks on every pull_request; the phparkitect/phpstan/monorepo-builder steps carry no continue-on-error (only the security-check step is advisory, verified at screening)",
+    "codeowners_per_module": ".github/CODEOWNERS is a single global rule: '* @Sylius/key-contributors @Sylius/development-team'",
+    "lint_budgets_per_module": "phpstan-baseline.neon is one repo-global baseline; no per-module budgets",
+    "schema_separation": "Doctrine migrations centralized in src/Sylius/Bundle/CoreBundle/Migrations (22 files); components/bundles own mapping XML but not migrations; single shared database",
+    "versioned_contracts": "no version fields or registries on inter-module events (Symfony EventDispatcher + winzou state-machine callbacks are unversioned); UPGRADE-API-*.md files version the external client API only, which does not count per DICTIONARY",
+    "compensation_logic": "no saga/outbox/compensation hits in src/Sylius (grep -riE 'outbox|saga|Compensat' over *.php: 0 non-test hits); order/payment flows use synchronous state machines",
+    "ci_scope": "ci__minimal.yaml (PR trigger) runs static checks + full e2e matrices regardless of which package changed; only paths-ignore for adr/**, docs/**, *.md; per-package matrix (ci_packages.yaml) is workflow_dispatch/nightly, not PR-scoped",
+    "observability": "no open-telemetry/prometheus/statsd/datadog packages in root or package composer.json files; no instrumentation dirs"
+  }
+}

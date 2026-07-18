@@ -1,0 +1,93 @@
+{
+ "repo": "koel/koel",
+ "url": "https://github.com/koel/koel.git",
+ "sha": "81a3ca88d727bbe51ccb4054b2a2ff3a796e19a4",
+ "clone_date": "2026-07-17",
+ "modules": {
+  "subsonic": [
+   "app/Values/Subsonic/**",
+   "app/Exceptions/Subsonic/**",
+   "app/Services/Subsonic/**",
+   "app/Http/Responses/Subsonic/**",
+   "app/Http/Requests/Subsonic/**",
+   "app/Http/Controllers/Subsonic/**",
+   "app/Console/Commands/Subsonic/**",
+   "tests/**/Subsonic/**"
+  ],
+  "integrations": [
+   "app/Http/Integrations/**",
+   "app/Services/Integrations/**",
+   "tests/**/Integrations/**"
+  ],
+  "playlist": [
+   "app/Values/Playlist/**",
+   "app/Values/SmartPlaylist/**",
+   "app/Services/Playlist/**",
+   "app/Http/Requests/API/Playlist/**",
+   "tests/**/Playlist/**",
+   "tests/**/SmartPlaylist/**"
+  ],
+  "auth": [
+   "app/Services/Auth/**",
+   "app/Http/Requests/API/Auth/**",
+   "app/Http/Controllers/API/Auth/**",
+   "tests/**/Auth/**"
+  ],
+  "scanning": [
+   "app/Values/Scanning/**",
+   "app/Services/Scanners/**",
+   "tests/**/Scanners/**",
+   "tests/**/Scanning/**"
+  ],
+  "song-storage": [
+   "app/Services/SongStorages/**",
+   "tests/**/SongStorages/**"
+  ],
+  "streamer": [
+   "app/Services/Streamer/**",
+   "tests/**/Streamer/**"
+  ],
+  "podcast": [
+   "app/Casts/Podcast/**",
+   "app/Values/Podcast/**",
+   "app/Services/Podcast/**",
+   "app/Http/Controllers/API/Podcast/**",
+   "app/Http/Requests/API/Podcast/**",
+   "tests/**/Podcast/**"
+  ],
+  "core": [
+   "app/**/*.php",
+   "tests/**/*.php"
+  ]
+ },
+ "residual": "core",
+ "module_precedence": [
+  "subsonic",
+  "integrations",
+  "playlist",
+  "auth",
+  "scanning",
+  "song-storage",
+  "streamer",
+  "podcast",
+  "core"
+ ],
+ "exclude": [
+  "vendor/**",
+  "node_modules/**",
+  "resources/**",
+  "public/**",
+  "storage/**",
+  "bootstrap/**",
+  "config/**",
+  "routes/**",
+  "database/**",
+  "docs/**",
+  "api-docs/**",
+  "scripts/**",
+  "**/*.spec.ts",
+  "**/*.test.ts",
+  "**/__tests__/**"
+ ],
+ "notes": "CCI variant of the frozen map: module-owned test files mirrored into each module (test co-change rule, protocol section 7); residual core additionally owns the remaining backend tests via tests/**/*.php (last precedence). Fixture data (tests/songs, non-php fixtures) unmatched. Frontend resources/** remains unmapped: commits touching only the SPA are skipped from CCI windows (logged map decision). app/Helpers.php does not match app/**/*.php under plain fnmatch in git_cci.py; a commit touching only that single file is skipped (negligible, logged)."
+}

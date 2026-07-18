@@ -128,3 +128,78 @@ preferences/plugins (interception) including cross-module plugin targets;
 webapi.xml routes; GraphQL schema stitching; `::class` and string class refs in
 XML config. Soft vs hard dependencies (module.xml `<sequence>` = load order
 only, composer `require` = hard) map onto the guarded-violation annotation.
+
+## Phase 3 measurement appendix (2026-07-18, php-modularity-evaluator)
+
+### Graph construction decisions (merge rules, logged per protocol)
+
+- **Canonical actual graph** = PHP `use` import statements in module .php/.phtml
+  files (Test/ and i18n/ excluded), resolved by the deterministic PSR-4 fact
+  Magento\<Dir>\ = Magento_<Dir> (asserted against all 222 per-module
+  composer.json autoload blocks by scripts/magento2_graph.py). deptrac was NOT
+  needed: the namespace-to-module resolution is exact at module granularity, so
+  the scan has no resolver ambiguity; graded scan-verified (the 20 ISI sites
+  double as manual edge spot-verifications, all confirmed real).
+- **NOT merged into canonical edges** (counted in string_reference_channels and
+  in the logged variants of data/raw/magento2/graph-variants.json):
+  inline \Magento\X\ FQCN tokens (12,276 cross-module sites; includes docblock
+  annotations and ::class-style config arrays), di.xml type references (1,247
+  cross-module sites; DI/interception wiring), layout XML class refs (646),
+  events.xml observers (11), webapi.xml (0 cross-module), graphqls resolvers
+  (0 cross-module: resolver classes live in the owning *GraphQl module).
+- **Declared graph (hard)** = per-module composer.json `require` entries
+  resolving to in-repo magento/module-* packages: 1,121 direct edges.
+  Framework requires (all 222 modules require magento/framework) are residual
+  edges, excluded from the module graph.
+- **Declared graph (soft/guarded)** = etc/module.xml `<sequence>` entries +
+  composer.json `suggest` entries: 443 edges. A violation edge present in the
+  soft set is annotated guarded, not legalized.
+
+### Violations verdict on the reputation question
+
+All 20 canonical violations (2.14% of 933 actual edges) are GUARDED: every
+undeclared-in-require edge is declared in <sequence> or suggest (soft,
+load-order/optional). The declaration apparatus (DependencyTest static
+integrity suite) demonstrably keeps composer requires synchronized with PHP
+imports. Sensitivity: adding inline FQCN tokens raises the rate to 4.2%;
+adding di.xml config wiring raises it to 9.8% (config-channel edges are where
+undeclared coupling hides). Of 208 hard-declared edges with no canonical PHP
+use-site, 166 have FQCN or XML-channel evidence (config-only dependencies);
+only 42 are dead declarations.
+
+### Guarded-edge annotation
+
+guarded_violations = 20 of 20 (soft-declared via module.xml sequence or
+composer suggest). List: data/raw/magento2/graph.json violation_edges_sample.
+
+### Giant-repo sampling (protocol step 10; 222 > 200 modules)
+
+Full-graph metrics were computed on all 222 modules (single cheap scan).
+The 20-module sample scopes the ISI frame only:
+- Central 10 (total degree, actual graph): Store, Catalog, Backend, Customer,
+  Sales, Quote, Checkout, Ui, Eav, Config.
+- Random 10 (seed 20260718), stratified by the *GraphQl companion skew
+  (42 GraphQl companions among the 212 non-central = 19.8% -> 2 GraphQl):
+  Backup, Captcha, CatalogGraphQl, Downloadable, GroupedProductGraphQl,
+  JwtFrameworkAdapter, MediaGalleryCatalogIntegration, MediaGalleryMetadata,
+  MediaGalleryRenditionsApi, Stomp.
+
+### CCI consumer note
+
+data/raw/magento2/cci-map.json = this map with ONLY `**/Test/**` removed from
+the exclude list (module-owned tests count for CCI, protocol step 7); run with
+scripts/git_cci.py --apply-excludes. Service account
+magento-devops-queue-mgr-svc authors merges only (excluded by --no-merges);
+engcom-* group accounts judged human (screening audit above).
+
+### Adapter deltas from the paper's metric definitions
+
+- contract_stability: Magento's release nomenclature (2.4.x = minor, -pN =
+  patch) used instead of strict semver positions; surface = Api/ file-symbol
+  lists (PSR-4, 1 file = 1 exported symbol); method-level changes not diffed.
+- complexity_concentration: public surface = Api/ dir symbol counts; canonical
+  ratio uses the all-222 average (2.33) incl. 173 modules with no Api/ dir;
+  the Api-modules-only variant (avg 10.57, ratio 7.76) is logged in
+  metrics.json.
+- god_modules: n/c metric-degenerate (median fan-in = 0; 3x-median inert);
+  fan-out-only supplementary list in graph.json.

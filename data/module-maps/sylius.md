@@ -138,3 +138,36 @@ which partially validates the DI channel.
 
 None found at screening (no `class_exists()`-style conditional cross-module wiring
 observed in the sampled configs); revisit during graph extraction.
+
+## Phase 3 addendum (measurement, 2026-07-18; map itself unchanged)
+
+- **Guarded-edge annotations (revisit closed):** one `class_exists()`-guarded
+  cross-module edge found: `Bundle/ShopBundle -> Bundle/AdminBundle` via
+  `src/Sylius/Bundle/ShopBundle/Resources/config/app/integration/twig_hooks.php`
+  (imports Admin twig-hook config only when SyliusAdminBundle is present). Counted
+  as a violation vs the composer graph, annotated guarded.
+- **Guarded-violation rule (logged per protocol):** guarded_violations = violation
+  edges whose SOURCE module is one of the six aggregators that phparkitect.php's
+  own `except(...)` lists sanction for aggregation (AdminBundle, ApiBundle,
+  CoreBundle, PayumBundle, ShopBundle, Component/Core), per the evaluator
+  instruction "PHPArkitect exemptions = guarded". 85 of 94 direct-graph violations
+  fall under this rule; the class_exists-guarded Shop->Admin edge is inside the set.
+- **Observed contradictions of the repo's own phparkitect rules (5 edges, all
+  spot-verified real imports, none baselined; CI passes nonetheless, so either the
+  tool's namespace matching or its class-set construction misses them):**
+  ChannelBundle/InventoryBundle/UserBundle -> Component/Core (standalone-bundle rule),
+  Component/Promotion -> Bundle/PromotionBundle (component-depends-on-bundle rule,
+  `CatalogPromotionRepositoryInterface` uses `Criteria\CriteriaInterface`),
+  ShopBundle -> AdminBundle (isolation rule; guarded as above).
+- **String channels counted, never merged into edges:** DI/config FQCN refs in
+  non-ORM .xml/.yaml under module dirs resolving cross-module = 564;
+  doctrine mapping (*.orm.xml) cross-module target refs = 214; `@Sylius<Bundle>/`
+  twig template-path strings resolving cross-bundle = 46. Unquantified residual:
+  event-dispatcher string listeners and winzou state-machine callback service ids.
+- **Adapter deltas (public surface):** api_boundary_ratio uses the Sylius resource
+  convention (interfaces are the published surface); complexity_concentration and
+  contract_stability use the PSR-4 path==FQCN defined-type surface proxy.
+- **Artifact repair:** data/raw/sylius/cloc_total.json and cloc_app.json on disk
+  were found contaminated with another repo's cloc output; regenerated 2026-07-18
+  with the canonical screening invocations, reproducing the frozen values exactly
+  (483,488 / 114,535).

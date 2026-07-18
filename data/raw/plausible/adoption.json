@@ -1,0 +1,30 @@
+{
+  "repo": "plausible/analytics",
+  "url": "https://github.com/plausible/analytics.git",
+  "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "no boundary/packwerk-equivalent tool: mix.exs has no :boundary dep; no .boundary config; contexts exist only as the lib/plausible/<context> directory convention (frozen module map); nothing declares module identity or dependencies machine-readably",
+    "boundary_enforcement": "no checker runs: .credo.exs enables style/readability/refactor checks only (no cross-namespace rules); mix dialyzer checks types, not boundaries; nothing prevents any context referencing any other",
+    "boundary_ci_blocking": "null because boundary_enforcement = none (the blocking credo/dialyzer jobs in .github/workflows/elixir.yml lint style and types, not boundaries)",
+    "codeowners_per_module": "no CODEOWNERS file anywhere in the repo (.github/, root, docs/ checked)",
+    "lint_budgets_per_module": "CI runs `mix credo diff --from-git-merge-base origin/master` (elixir.yml:297): a repo-global ratchet on new code, not per-module budgets; no per-context credo config",
+    "schema_separation": "no per-module schema/migration ownership: all PostgreSQL migrations in priv/repo/migrations/, all ClickHouse migrations in priv/ingest_repo/migrations/ (repo-global dirs, excluded scope). The Postgres/ClickHouse dual-store split separates analytics event data (ingestion/session/stats/imported write-read via IngestRepo/ClickhouseRepo) from transactional data, but each database is shared by many contexts, so the field is false",
+    "versioned_contracts": "no inter-module contract versions or registries: lib/plausible/internal_stats_api_version.ex versions the dashboard-facing (external client) stats API, which does not count per the field definition; ClickHouse table names events_v2/sessions_v2 are migration-era renames, not an active versioning discipline; Plugins API token 'version' is a credential format detail",
+    "compensation_logic": "rg -il 'outbox|saga|compensat' over lib/ extra/lib: no hits; Oban (Postgres-backed job queue, 24 workers) gives transactional enqueue + retries but no saga/compensation/outbox pattern is present",
+    "ci_scope": "path-filtered: tracker.yml triggers on paths tracker/**; elixir.yml runs the whole Elixir suite (6-way partitioned mix test) on every PR, using dorny/paths-filter only to skip rebuilding the tracker bundle (elixir.yml:80-97); area-level path filters, not module-graph-driven",
+    "observability": "OpenTelemetry suite in mix.exs (opentelemetry 1.7, _api, _ecto, _exporter, _phoenix 2.0.1) plus PromEx 1.8 (lib/plausible/prom_ex.ex: Application/Beam/Phoenix/Ecto/Oban/LiveView plugins + custom PlausibleMetrics) plus Sentry 11.0.4; recorded as otel with prometheus co-present",
+    "observability_module_attributed": "partially, recorded true: custom :telemetry events are context-prefixed ([:plausible, :sessions, :takeover] in session/transfer.ex:21, [:plausible, :sessions, :cache, :lock] in session/cache_store.ex:10, ingestion/persistor/* buffered/dropped events, Site.Cache and TrackerScriptCache refresh events wired into PromEx in lib/plausible/telemetry/plausible_metrics.ex), so hot-path metrics carry context identity; the bulk of metrics (Phoenix/Ecto/Oban PromEx plugins) is framework-scoped, not module-scoped"
+  }
+}

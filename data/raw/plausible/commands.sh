@@ -59,3 +59,85 @@ grep -nE 'Check' workdir/plausible/.credo.exs                  # style/readabili
 ls workdir/plausible/.github/workflows                          # no boundary job
 grep -nE 'credo|dialyzer|format' workdir/plausible/.github/workflows/elixir.yml
 # -> mix credo diff + mix dialyzer run in CI, but neither checks module boundaries
+
+# ============================================================================
+# Phase: FULL EVALUATION (Phase 3), measured 2026-07-18, same pinned SHA.
+# Tools: git 2.50.1, cloc 2.10, python3.13 (networkx 3.6.1), ripgrep 14.1.1.
+# Execute from the lab root.
+
+# 0. Verify pin
+git -C workdir/plausible rev-parse HEAD   # 53c831a8416d3db221416cd5504b74edc609356b
+
+# 1. LOC evidence files (same canonical invocations as screening; totals reproduced
+#    exactly: 635697 / 92164)
+cd workdir/plausible && cloc --json --fullpath \
+  --not-match-d '(^|/)(deps|_build|node_modules|priv/static|\.git)' . \
+  > ../../data/raw/plausible/cloc_total.json
+cd workdir/plausible && cloc --json --fullpath \
+  --not-match-d '(^|/)(node_modules|__snapshots__|dist|test|tests|test-utils|data)(/|$)' \
+  --not-match-f '\.(test|spec)\.(ts|tsx|js|jsx)$' \
+  lib extra/lib assets/js assets/css tracker/src tracker/installation_support \
+  > ../../data/raw/plausible/cloc_app.json
+
+# 2. Actual module graph (scan-verified: defmodule symbol table + alias/import/
+#    use/require resolution + qualified-token scan; heredocs/strings/comments
+#    stripped line-preservingly). Writes graph.json, sites.jsonl, file_edges.tsv,
+#    file_owners.tsv.
+python3.13 scripts/plausible_graph.py
+
+# 3. Graph-health metrics (networkx 3.6.1): SCCs, fan/instability/attraction,
+#    newman_q on the file graph under the module partition, surface proxies.
+#    Writes graph_metrics.json.
+python3.13 scripts/plausible_metrics.py
+
+# 4. CCI. First derive the CCI map variant (protocol step 7: module-owned tests
+#    count as module files): every lib/plausible/ or extra/lib/plausible/ glob
+#    gains a test/plausible/ twin; exact files <stem>.ex also gain
+#    test/plausible/<stem>_test.exs and test/plausible/<stem>/**; residual core
+#    additionally catches test/**. Generator (inline, deterministic) wrote
+#    data/raw/plausible/cci_map.json. Then:
+python3.13 scripts/git_cci.py --repo workdir/plausible \
+  --map data/raw/plausible/cci_map.json --pin-date 2026-07-17 \
+  > data/raw/plausible/cci.json
+# Sensitivity variant (named contexts only): delete "core" from the cci map's
+# modules and module_precedence, rerun git_cci.py with the edited copy.
+# Result: n50 0.24, n200 0.275, months12 0.2803.
+
+# 5. Contract stability: two latest non-prerelease semver minors (v3.1.0, v3.2.0;
+#    r*-date tags are deployment tags, skipped as non-semver)
+git -C workdir/plausible worktree add ../plausible-v310 v3.1.0
+git -C workdir/plausible worktree add ../plausible-v320 v3.2.0
+# inline python: public surface = (defmodule, public def/defmacro name) over
+# lib/ + extra/lib .ex files, heredocs stripped; retained/prev ->
+# data/raw/plausible/contract_stability.json  (2111/2145 = 0.9841)
+git -C workdir/plausible worktree remove ../plausible-v310
+git -C workdir/plausible worktree remove ../plausible-v320
+
+# 6. ISI sample: two-stage, 20 draws, seed 20260718; pair by site-count weight
+#    (rng.choices), site uniform within pair (rng.choice); frame = sites.jsonl.
+#    Inline python wrote data/raw/plausible/isi_sample_sites.json; every snippet
+#    inspected at source line (sed -n '<l-3>,<l+3>p'); log: isi-sample.md.
+
+# 7. String/runtime channels (counts -> channels.json)
+cd workdir/plausible && rg -n "PubSub\.(broadcast|subscribe)|Endpoint\.broadcast|\.subscribe\(" lib extra/lib | wc -l   # 1
+cd workdir/plausible && rg -n "Oban\.insert" lib extra/lib | wc -l                    # 10
+cd workdir/plausible && rg -n "use Oban\.Worker" lib extra/lib | wc -l                # 24
+cd workdir/plausible && rg -n '\{"[0-9*/ ]+ [0-9*/ ]+ [^"]*",' config/runtime.exs | wc -l  # 17 cron entries
+# queues: base_queues (15) + cloud_queues (8) in config/runtime.exs:847-874 = 23
+cd workdir/plausible && rg -n "\bon_ee\b|\bon_ce\b" lib extra/lib | wc -l             # 167
+cd workdir/plausible && rg -n "Plausible\.ee\?|Plausible\.ce\?|ee\?\(\)|ce\?\(\)" lib extra/lib | wc -l  # 58
+cd workdir/plausible && rg -n "\bapply\(" lib extra/lib | wc -l                       # 6
+cd workdir/plausible && rg -n "Application\.(get_env|compile_env|fetch_env)" lib extra/lib | wc -l  # 94
+cd workdir/plausible && rg -n --no-filename 'schema "' lib extra/lib | sed 's/.*schema "\([^"]*\)".*/\1/' | sort | uniq -c | sort -rn | head  # 2 shared sources
+# cross_module_ecto_schema_ref_sites = 741 (tgt_is_schema in sites.jsonl)
+
+# 8. Adoption evidence
+grep -nE 'boundary|credo|dialyxir' workdir/plausible/mix.exs
+grep -nE 'credo|dialyzer|format' workdir/plausible/.github/workflows/elixir.yml   # global ratchet, style/types only
+ls workdir/plausible/.github/CODEOWNERS 2>/dev/null                                # absent
+cd workdir/plausible && rg -il 'outbox|saga|compensat' lib extra/lib               # no hits
+grep -nE 'paths' workdir/plausible/.github/workflows/tracker.yml                   # tracker path-scoped
+sed -n '75,97p' workdir/plausible/.github/workflows/elixir.yml                     # paths-filter gates tracker build only
+grep -nE 'opentelemetry|prom_ex|sentry' workdir/plausible/mix.exs
+sed -n '1,60p' workdir/plausible/lib/plausible/prom_ex.ex
+cd workdir/plausible && rg -n ":telemetry\.execute|telemetry_event" lib extra/lib | head  # context-prefixed events

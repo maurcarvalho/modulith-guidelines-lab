@@ -109,3 +109,82 @@ grep -n "Integrity" dev/tests/static/phpunit.xml.dist
 #   internal pipeline is not observable from the repository.
 ls .github/workflows/                       # pr-quality-gates.yml (only workflow)
 ls .travis.yml Jenkinsfile .gitlab-ci.yml azure-pipelines.yml 2>&1   # none exist
+
+# =============================================================================
+# Phase: 3 FULL EVALUATION (2026-07-18)
+# Evaluator: php-modularity-evaluator
+# Tools: git 2.50.1 (Apple Git-155), python3 3.9.4 (stdlib only), cloc 2.10
+#        (LOC values reused from the screening run above, same SHA)
+# Execution root: lab root; repo at workdir/magento2 (SHA re-verified)
+# =============================================================================
+
+# --- SHA verification ---------------------------------------------------------
+git -C workdir/magento2 rev-parse HEAD   # 515d3dd3f21d961885d965a4dbea36c818ef0779
+
+# --- CCI (protocol step 7 + Amendment 2) --------------------------------------
+# CCI map variant: frozen map with ONLY **/Test/** removed from excludes
+# (module-owned tests count for CCI); generation logged here:
+python3 - <<'PY'
+import json
+mm=json.load(open('data/module-maps/magento2.json'))
+mm2=dict(mm); mm2['exclude']=[g for g in mm['exclude'] if g!='**/Test/**']
+mm2['notes']='CCI-consumer variant: relaxes ONLY **/Test/** per protocol step 7.'
+json.dump(mm2,open('data/raw/magento2/cci-map.json','w'),indent=1)
+PY
+python3 scripts/git_cci.py --repo workdir/magento2 --map data/raw/magento2/cci-map.json \
+  --pin-date 2026-07-17 --apply-excludes > data/raw/magento2/cci.json
+# -> n50 0.18 (9/50), n200 0.14 (28/200), months12 0.1912 (546/2856),
+#    per_pr n/c no-pr-linkage (linkage share 0.25%), bots excluded: 1
+
+# --- Declared + actual graph, health, ABR, channels (step 6, 8) ----------------
+python3 scripts/magento2_graph.py workdir/magento2 data/raw/magento2/graph.json
+# -> edges_declared_hard 1121, edges_declared_soft 443, edges_actual 933,
+#    violations 20 (all guarded), declared_unused 208, cycles 2 (SCC 48 + 2),
+#    median fan-in 0 / fan-out 3, fan-in max 115 (Magento_Store),
+#    instability_mean 0.7326, dependency_attraction 0.518, newman_q 0.1463,
+#    api_boundary_ratio 0.2194 (1683/7672 use-sites hit Api\), channels counted
+# Also writes data/raw/magento2/sites.json (per-pair reference sites for ISI)
+
+# --- Violation sensitivity variants (logged, not merged) -----------------------
+python3 scripts/magento2_variants.py workdir/magento2
+# -> data/raw/magento2/graph-variants.json:
+#    use+FQCN: 1107 edges, 46 violations (4.16%);
+#    +di.xml refs: 1188 edges, 116 violations (9.76%);
+#    declared-unused 208: 166 have FQCN/XML evidence, 42 dead
+
+# --- Contract stability (2.4.8 -> 2.4.9; Magento minor nomenclature, logged) ---
+git -C workdir/magento2 ls-tree -r --name-only 2.4.8 -- app/code/Magento \
+  | grep -E '^app/code/Magento/[A-Za-z0-9]+/Api/.*\.php$' | grep -v '/Test/' | sort > /tmp/api_248_strict.txt
+git -C workdir/magento2 ls-tree -r --name-only 2.4.9 -- app/code/Magento \
+  | grep -E '^app/code/Magento/[A-Za-z0-9]+/Api/.*\.php$' | grep -v '/Test/' | sort > /tmp/api_249_strict.txt
+wc -l /tmp/api_248_strict.txt /tmp/api_249_strict.txt          # 517, 518
+comm -23 /tmp/api_248_strict.txt /tmp/api_249_strict.txt | wc -l  # 0 removed
+comm -13 /tmp/api_248_strict.txt /tmp/api_249_strict.txt          # 1 added
+# -> contract_stability = 517/517 = 1.0
+
+# --- Complexity concentration (Api/ surface at HEAD) ---------------------------
+# (inline python over app/code/Magento/*/Api/**/*.php, Test excluded)
+# -> largest Magento_Sales 82 symbols; avg over all 222 = 2.333 -> CC 35.143;
+#    variant over 49 Api-bearing modules: avg 10.571 -> 7.757
+
+# --- Giant-repo sample + ISI two-stage draw (steps 9-10, seed 20260718) --------
+python3 scripts/magento2_isi_sample.py
+# -> data/raw/magento2/sample.json (10 central + 10 random modules, 610-pair
+#    frame, 20 sites); classifications in data/raw/magento2/isi-sample.md
+#    (contract 9 / model 5 / functional 3 / intrusive 3 -> ISI 0.45)
+
+# --- Adoption evidence (step 4) -------------------------------------------------
+ls workdir/magento2/CODEOWNERS workdir/magento2/.github/CODEOWNERS  # none
+ls workdir/magento2/app/code/Magento/*/etc/db_schema.xml | wc -l    # 67
+ls -d workdir/magento2/app/code/Magento/NewRelicReporting           # exists
+grep -iE 'opentelemetry|prometheus|statsd' workdir/magento2/composer.json  # none
+grep -rliE 'saga|outbox|compensat' workdir/magento2/app/code --include='*.php' | head
+#   -> only domain vocabulary (Weee tax compensation, credit-memo refunds)
+ls workdir/magento2/app/code/Magento/*/etc/queue_consumer.xml | wc -l  # 11
+git -C workdir/magento2 show 2.4.9:app/code/Magento/Checkout/composer.json | head
+#   -> version 100.4.9; requires magento/module-catalog "104.0.*" (semver
+#      per-module inter-module contracts at release tags)
+grep -c '@api' workdir/magento2/app/code/Magento/Catalog/Api/*.php | grep -vc ':0'  # 37/37
+head workdir/magento2/dev/tests/static/testsuite/Magento/Test/Integrity/_files/dependency_test/whitelist/redundant_dependencies_ce.php
+sed -n '1,30p' workdir/magento2/.github/workflows/pr-quality-gates.yml
+# -> adoption.json written: data/raw/magento2/adoption.json

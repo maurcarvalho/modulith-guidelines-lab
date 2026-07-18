@@ -1,0 +1,31 @@
+{
+  "repo": "elastic/elasticsearch",
+  "url": "https://github.com/elastic/elasticsearch.git",
+  "sha": "1ced785cfb634fcaa70eaf653b82b380a70fd837",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_decl_detail": "dual-layer: Gradle multi-project build (per-module build.gradle project() dependencies, settings.gradle addSubProjects) + 115 JPMS module-info.java descriptors (compiler-enforced requires/exports) on server, libs, and bundled modules; esplugin descriptors declare plugin identity and extendedPlugins extension edges",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "otel",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "settings.gradle lines 161-168 (addSubProjects over libs/, modules/, plugins/, x-pack/); per-module build.gradle (e.g., x-pack/plugin/security/build.gradle lines 20-54); 115 module-info.java under */src/main (e.g., modules/data-streams/src/main/java/module-info.java 'requires org.elasticsearch.server')",
+    "boundary_enforcement": "Gradle compile classpaths are limited to declared project dependencies plus api-transitive closure (structural); JPMS adds compiler-checked requires/exports for the 103 production descriptors mapping to map modules; root build.gradle line 317 injects compileOnly ':server' into every esplugin project",
+    "boundary_ci_blocking": ".buildkite/pipelines/pull-request/part-1.yml .. part-6: 'run-gradle.sh checkPartN' (compilation + precommit: jarHell, thirdPartyAudit, forbiddenApis via build-tools-internal precommit plugins) fails the PR pipeline",
+    "codeowners_per_module": ".github/CODEOWNERS: 109 lines, only 13 whole-module path entries (e.g., libs/entitlement, x-pack/plugin/kibana); predominantly file-scoped pings, not a per-module ownership scheme over the 182 modules",
+    "lint_budgets_per_module": "checkstyle/forbiddenApis run per Gradle project but with a single repo-global suppression file (build-tools-internal/src/main/resources/checkstyle_suppressions.xml); no per-module violation budgets",
+    "schema_separation": "per-module system-index and cluster-state ownership: SystemIndexPlugin descriptors give modules exclusive index namespaces (.security, .ml-*, .watches, ...); cluster-state Metadata.Custom entries are registered per module via NamedWriteable registries (914 production registration sites)",
+    "versioned_contracts": "TransportVersion registry: server/src/main/resources/transport/definitions (455 referable version definition files) + upper_bounds; TransportVersionReferencesPlugin (build-tools-internal) validates references at build time; wire serialization of every inter-module/inter-node message is version-gated",
+    "compensation_logic": "no saga/outbox/compensation pattern between modules (rg 'outbox|saga' over server/src/main: no integration-level hits); recovery semantics are engine-internal (translog, snapshots), not module-integration compensation",
+    "ci_scope": ".buildkite/pipelines/pull-request/part-{1..6}*.yml run whole-repo Gradle checkPartN splits (no module-graph-affected selection); Develocity/Gradle build cache skips up-to-date tasks but pipeline scope is the full build; a few path-filtered auxiliary jobs (docs-check, packaging) exist",
+    "observability": "modules/apm wraps OpenTelemetry (APMMeterRegistry, org.elasticsearch.telemetry.apm); TelemetryProvider SPI is consumed by feature modules",
+    "observability_module_attributed": "metric names carry subsystem/module prefixes, e.g., modules/repository-s3 S3RepositoriesMetrics registers 'es.repositories.s3.*'; each plugin registers its own meters via the telemetry SPI"
+  }
+}

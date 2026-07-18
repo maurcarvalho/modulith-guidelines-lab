@@ -1,0 +1,181 @@
+{
+ "repo": "plausible/analytics",
+ "url": "https://github.com/plausible/analytics.git",
+ "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+ "clone_date": "2026-07-17",
+ "note": "CCI map variant (protocol step 7: module-owned test files count as module files). Derived mechanically from the frozen data/module-maps/plausible.json: every 'lib/plausible/' or 'extra/lib/plausible/' glob gains a 'test/plausible/' twin; exact files <stem>.ex additionally gain test/plausible/<stem>_test.exs and test/plausible/<stem>/**; residual core additionally catches test/**. Module set identical to the frozen map.",
+ "modules": {
+  "annotations": [
+   "lib/plausible/annotations/**",
+   "test/plausible/annotations/**"
+  ],
+  "audit": [
+   "extra/lib/plausible/audit.ex",
+   "extra/lib/plausible/audit/**",
+   "lib/plausible/audit/**",
+   "test/plausible/audit/**",
+   "test/plausible/audit_test.exs"
+  ],
+  "auth": [
+   "extra/lib/plausible/auth/**",
+   "lib/plausible/auth/**",
+   "test/plausible/auth/**"
+  ],
+  "billing": [
+   "lib/plausible/billing/**",
+   "test/plausible/billing/**"
+  ],
+  "cache": [
+   "lib/plausible/cache.ex",
+   "lib/plausible/cache/**",
+   "test/plausible/cache/**",
+   "test/plausible/cache_test.exs"
+  ],
+  "consolidated_view": [
+   "extra/lib/plausible/consolidated_view.ex",
+   "extra/lib/plausible/consolidated_view/**",
+   "test/plausible/consolidated_view/**",
+   "test/plausible/consolidated_view_test.exs"
+  ],
+  "customer_support": [
+   "extra/lib/plausible/customer_support/**",
+   "test/plausible/customer_support/**"
+  ],
+  "data_migration": [
+   "lib/plausible/data_migration.ex",
+   "lib/plausible/data_migration/**",
+   "test/plausible/data_migration/**",
+   "test/plausible/data_migration_test.exs"
+  ],
+  "event": [
+   "lib/plausible/event/**",
+   "test/plausible/event/**"
+  ],
+  "funnel": [
+   "extra/lib/plausible/funnel.ex",
+   "extra/lib/plausible/funnel/**",
+   "extra/lib/plausible/funnels.ex",
+   "lib/plausible/funnel/**",
+   "test/plausible/funnel/**",
+   "test/plausible/funnel_test.exs",
+   "test/plausible/funnels/**",
+   "test/plausible/funnels_test.exs"
+  ],
+  "goals": [
+   "extra/lib/plausible/goal/**",
+   "lib/plausible/goal.ex",
+   "lib/plausible/goals/**",
+   "test/plausible/goal/**",
+   "test/plausible/goal_test.exs",
+   "test/plausible/goals/**"
+  ],
+  "google": [
+   "lib/plausible/google/**",
+   "test/plausible/google/**"
+  ],
+  "help_scout": [
+   "extra/lib/plausible/help_scout.ex",
+   "extra/lib/plausible/help_scout/**",
+   "test/plausible/help_scout/**",
+   "test/plausible/help_scout_test.exs"
+  ],
+  "imported": [
+   "lib/plausible/imported.ex",
+   "lib/plausible/imported/**",
+   "test/plausible/imported/**",
+   "test/plausible/imported_test.exs"
+  ],
+  "ingestion": [
+   "extra/lib/plausible/ingestion/**",
+   "lib/plausible/ingestion/**",
+   "test/plausible/ingestion/**"
+  ],
+  "installation_support": [
+   "extra/lib/plausible/installation_support/**",
+   "test/plausible/installation_support/**"
+  ],
+  "plugins": [
+   "extra/lib/plausible/plugins/**",
+   "lib/plausible/plugins/**",
+   "test/plausible/plugins/**"
+  ],
+  "s3": [
+   "lib/plausible/s3.ex",
+   "lib/plausible/s3/**",
+   "test/plausible/s3/**",
+   "test/plausible/s3_test.exs"
+  ],
+  "segments": [
+   "lib/plausible/segments/**",
+   "test/plausible/segments/**"
+  ],
+  "session": [
+   "lib/plausible/session/**",
+   "test/plausible/session/**"
+  ],
+  "shield": [
+   "lib/plausible/shield/**",
+   "lib/plausible/shields.ex",
+   "test/plausible/shield/**",
+   "test/plausible/shields/**",
+   "test/plausible/shields_test.exs"
+  ],
+  "site": [
+   "extra/lib/plausible/site/**",
+   "lib/plausible/site.ex",
+   "lib/plausible/site/**",
+   "lib/plausible/sites.ex",
+   "lib/plausible/sites/**",
+   "test/plausible/site/**",
+   "test/plausible/site_test.exs",
+   "test/plausible/sites/**",
+   "test/plausible/sites_test.exs"
+  ],
+  "stats": [
+   "extra/lib/plausible/stats/**",
+   "lib/plausible/stats.ex",
+   "lib/plausible/stats/**",
+   "test/plausible/stats/**",
+   "test/plausible/stats_test.exs"
+  ],
+  "teams": [
+   "lib/plausible/teams.ex",
+   "lib/plausible/teams/**",
+   "test/plausible/teams/**",
+   "test/plausible/teams_test.exs"
+  ],
+  "core": [
+   "extra/lib/**",
+   "lib/**",
+   "test/**"
+  ]
+ },
+ "residual": "core",
+ "module_precedence": [
+  "annotations",
+  "audit",
+  "auth",
+  "billing",
+  "cache",
+  "consolidated_view",
+  "customer_support",
+  "data_migration",
+  "event",
+  "funnel",
+  "goals",
+  "google",
+  "help_scout",
+  "imported",
+  "ingestion",
+  "installation_support",
+  "plugins",
+  "s3",
+  "segments",
+  "session",
+  "shield",
+  "site",
+  "stats",
+  "teams",
+  "core"
+ ]
+}

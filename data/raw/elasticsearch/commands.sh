@@ -62,3 +62,79 @@ find . -path ./.git -prune -o -type f -name '*.java' -path '*/src/main/*' -print
 find server libs modules plugins x-pack/plugin x-pack/libs distribution/tools \
   -type f -name '*.java' -path '*/src/main/*' ! -path 'plugins/examples/*' | wc -l          # 17019
 # 17019/18351 = 0.927 of repo-wide src/main Java inside named modules; deployable-scope coverage 1.0
+
+# =====================================================================
+# Stage: Phase 3 FULL EVALUATION (2026-07-18)
+# Repo: elastic/elasticsearch @ 1ced785cfb634fcaa70eaf653b82b380a70fd837
+# Tools: git 2.50.1 (Apple Git-155), python3 3.9.4 (stdlib-only scripts,
+#        see scripts/ENVIRONMENT.md deviation), rg 14.1.1
+# Execute from the lab root. Clone from the screening stage reused
+# (verified: git -C workdir/elasticsearch rev-parse HEAD).
+
+# --- Declared graph (Gradle layer + JPMS layer, compared)
+python3 scripts/elasticsearch_declared.py --repo workdir/elasticsearch \
+  --map data/module-maps/elasticsearch.json > data/raw/elasticsearch/declared.json
+# gradle direct edges 465 (incl. 139 implicit compileOnly :server from root
+# build.gradle line 317, and 123 esplugin extendedPlugins guarded edges);
+# JPMS: 103 production descriptors, 366 edges, 205 overlap, 161 JPMS-only
+
+# --- Actual graph + graph metrics (source-level import parsing, no build)
+python3 scripts/elasticsearch_graph.py --repo workdir/elasticsearch \
+  --map data/module-maps/elasticsearch.json \
+  --declared data/raw/elasticsearch/declared.json > data/raw/elasticsearch/graph.json
+# 16760 files, 660 actual edges, 278 violations (275 in declared transitive
+# closure), 83 declared-unused, 0 cycles, Q=0.2886
+
+# --- API boundary ratio (JPMS exports convention)
+python3 scripts/elasticsearch_api_boundary.py \
+  --graph data/raw/elasticsearch/graph.json \
+  --declared data/raw/elasticsearch/declared.json \
+  --map data/module-maps/elasticsearch.json > data/raw/elasticsearch/api_boundary.json
+# coverage 0.9642 of sites, ratio 0.9906
+
+# --- Contract stability (JPMS exports diff, two latest repo-global minors)
+git -C workdir/elasticsearch tag | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -12
+# -> v9.3.0, v9.4.0 are the two latest minors at the pinned SHA
+python3 scripts/elasticsearch_contract_stability.py --repo workdir/elasticsearch \
+  --old v9.3.0 --new v9.4.0 > data/raw/elasticsearch/contract_stability.json
+# 776/782 exports retained = 0.9923
+
+# --- CCI (Amendment 2 pattern + elasticsearchmachine service account)
+python3 scripts/git_cci.py --repo workdir/elasticsearch \
+  --map data/module-maps/elasticsearch.json --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|elasticsearchmachine' \
+  > data/raw/elasticsearch/cci.json
+# n50 0.28, n200 0.22, 12mo 0.263 (8473 commits), bots excluded 5149
+
+# --- Per-PR aggregated CCI (squash convention, PR linkage 100%/93% in windows)
+python3 scripts/elasticsearch_cci_per_pr.py --repo workdir/elasticsearch \
+  --map data/module-maps/elasticsearch.json --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|elasticsearchmachine' \
+  > data/raw/elasticsearch/cci_per_pr.json
+# pr50 0.26, pr200 0.22, 12mo 0.2753 (7791 PRs)
+
+# --- Guarded violations, module sampling, ISI two-stage sample (seed 20260718)
+# inline python (recorded verbatim in the shell history of the evaluation;
+# output frozen in data/raw/elasticsearch/sampling.json):
+#   guarded_violations = violations INTERSECT jpms edges = 132
+#   central 10 by fan_in+fan_out + random 10 (random.seed(20260718))
+#   ISI: pairs drawn proportional to site weight, uniform site within pair
+# classifications logged in data/raw/elasticsearch/isi-sample.md (8/8/4/0)
+
+# --- Invisible channel counts (production scopes, qa/examples excluded)
+find workdir/elasticsearch/server workdir/elasticsearch/libs workdir/elasticsearch/modules \
+  workdir/elasticsearch/plugins workdir/elasticsearch/x-pack/plugin workdir/elasticsearch/x-pack/libs \
+  workdir/elasticsearch/distribution/tools \
+  -path '*/src/main/resources/META-INF/services/*' -type f -not -path '*/qa/*' -not -path '*examples*' | wc -l   # 95
+# rg -c per pattern over the same scopes, filtered to /src/main/, minus /qa/:
+#   'new NamedWriteableRegistry\.Entry\('  -> 914
+#   'new NamedXContentRegistry\.Entry\('   -> 232
+#   'Class\.forName\('                     -> 30
+#   'ServiceLoader\.load\('                -> 15
+# esplugin extendedPlugins edges           -> 123 (declared.json)
+
+# --- Adoption evidence greps (pointers in adoption.json)
+grep -n "compileOnly project" workdir/elasticsearch/build.gradle       # line 317 implicit :server
+ls workdir/elasticsearch/.buildkite/pipelines/pull-request/            # part-1..part-6 checkPartN
+grep -cE "^(x-pack/plugin|modules/|libs/|plugins/)[a-z-]+/? " workdir/elasticsearch/.github/CODEOWNERS  # 13
+ls workdir/elasticsearch/server/src/main/resources/transport/definitions/referable | wc -l              # 455

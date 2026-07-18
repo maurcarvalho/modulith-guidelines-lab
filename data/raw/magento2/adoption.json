@@ -1,0 +1,30 @@
+{
+  "repo": "magento/magento2",
+  "url": "https://github.com/magento/magento2.git",
+  "sha": "515d3dd3f21d961885d965a4dbea36c818ef0779",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": false,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": true,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "app/code/Magento/*/etc/module.xml (identity + <sequence> load order) + per-module composer.json require (e.g., app/code/Magento/Catalog/composer.json, 26 magento/module-* requires); root composer.json replace maps all 222 magento/module-* packages to this tree",
+    "boundary_enforcement": "dev/tests/static/testsuite/Magento/Test/Integrity/DependencyTest.php (declared-vs-found-vs-redundant dependency scan with PhpRule/DiRule/DbRule/LayoutRule extractors) + CircularDependencyTest.php, DeclarativeDependencyTest.php, GraphQlDependencyTest.php in dev/tests/static/phpunit.xml.dist testsuite 'Code Integrity Tests'",
+    "boundary_ci_blocking": ".github/workflows/pr-quality-gates.yml is the only in-repo workflow; it runs coding-standard checks gated behind repo vars (vars.PR_QA_ENABLED_JOBS) and does NOT run the static Integrity suite; Adobe's internal pipeline is not observable from the repo, so blocking enforcement is not visible: false",
+    "codeowners_per_module": "no CODEOWNERS file at /, .github/, or docs/ at pinned SHA",
+    "lint_budgets_per_module": "dev/tests/static/testsuite/Magento/Test/Integrity/_files/dependency_test/whitelist/redundant_dependencies_ce.php: per-module keyed exception budget for the dependency integrity test (currently 1 entry: Magento\\Captcha); plus routes_ce.php route-collision whitelist",
+    "schema_separation": "67 modules carry declarative etc/db_schema.xml + db_schema_whitelist.json (per-module schema ownership by construction); cross-module table access not audited here",
+    "versioned_contracts": "per-module semver package versions at release tags (git show 2.4.9:app/code/Magento/Checkout/composer.json: version 100.4.9, requires magento/module-catalog 104.0.*), @api stability annotations on service contracts (all 37 Magento/Catalog/Api/*.php carry @api), Api/ service-contract dirs in 49 modules; counted as INTER-module contract versioning because the per-module packages version the module-to-module surface, not only the external REST API",
+    "compensation_logic": "no saga/outbox/compensation architecture: grep -rliE 'saga|outbox|compensat' app/code --include='*.php' matches only domain vocabulary (Weee tax 'compensation', Sales credit-memo refunds); 11 modules declare etc/queue_consumer.xml (async message queue) but without compensation/outbox patterns",
+    "ci_scope": ".github/workflows/pr-quality-gates.yml detects changed files and sets file-type env vars to select which coding-standard checks run: path-filtered, not module-graph-driven",
+    "observability": "app/code/Magento/NewRelicReporting (bundled New Relic APM/insights integration; no opentelemetry/prometheus/statsd in root composer.json)",
+    "observability_module_attributed": "NewRelicReporting reports app-level transactions and module install/enable inventory (Model/Module.php); telemetry is not labeled with module identity"
+  }
+}

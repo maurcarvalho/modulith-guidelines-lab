@@ -92,3 +92,41 @@ mapped scope = src/OrchardCore.Modules/** + src/OrchardCore/**, exclusions appli
   github-actions[bot], allcontributors[bot], dependabot[bot]; per-repo service
   account: GitHub Copilot coding agent (`198982749+Copilot@users.noreply.github.com`,
   36 commits in 24 mo) — excluded as bot-authored.
+
+## Measurement-phase annotations (Phase 3, 2026-07-18)
+
+- Declared graph realized: 185 feature-dependency declarations across 178
+  feature ids in the 95 manifests (the screening figure of 126 counted
+  `Dependencies` lines, not individual declarations) collapse to 104 direct
+  module-level edges. Constant feature ids (UserConstants.Features.*, OpenId/
+  Facebook/TwitterConstants) resolved against `const string` definitions; 0
+  unresolved, 0 deps mapping outside the 95 modules.
+- Actual graph: union of csproj ProjectReferences (compiler-exact, 396 module
+  edges, zero direct module-to-module; all via companion Abstractions/Core
+  projects) and C# using-directive scan (456 module edges; SDK-style
+  ProjectReferences flow transitively, so using edges legally exceed direct
+  csproj edges) = 520 edges. Graph precision: scan-verified.
+- Namespace-resolution decisions (logged for cross-examination):
+  (1) 14 namespaces are co-declared by platform-core and a named module
+  (e.g. OrchardCore.Settings, OrchardCore.DisplayManagement,
+  OrchardCore.BackgroundTasks; 616 sites): resolved per site by type-level
+  matching of the file body against each owner's declared type names; sites
+  matching only platform types count as platform refs (573), extension-method
+  -only imports fall back to the namespace home module (41) or platform (50).
+  (2) 27 cross-module namespace-squatting declarations (a module declaring
+  types in another module's namespace, the extension-method idiom) counted as
+  a channel; a site in the squatter's own squatted namespace is self-reference.
+  (3) Sites resolving to platform-core (4,373) are excluded from
+  module-to-module metrics; every one of the 95 modules references the
+  platform substrate (94 csproj edges into it), as the map predicted.
+- Guarded/optional violation edges: none observed; no #if guards on
+  cross-module usings; optionality is expressed as separate manifest feature
+  ids, not conditional code.
+- Residual (platform-core) excluded from edges_actual, fan/instability,
+  newman_q (named-module files only), violations; its saturation is reported
+  separately in metrics.json caveats.
+- Merging rule: string channels (feature-id literals, RequireFeatures,
+  recipes) are counted in string_reference_channels and NEVER merged into
+  graph edges.
+- Razor (.cshtml/.liquid) cross-module template references not scanned (C#
+  only); named as an invisible channel.

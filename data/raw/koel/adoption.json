@@ -1,0 +1,30 @@
+{
+  "repo": "koel/koel",
+  "url": "https://github.com/koel/koel.git",
+  "sha": "81a3ca88d727bbe51ccb4054b2a2ff3a796e19a4",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "no deptrac.yaml / import rules anywhere; composer.json require-dev has phpstan/phpstan (types, phpstan.neon.dist level 5, single global config) and mago (format/lint, mago.toml); single PSR-4 root App\\ -> app/ in composer.json; no per-module composer.json, no Modules/ or app-modules/ layout",
+    "boundary_enforcement": "no boundary checker in .github/workflows (lint-backend.yml runs mago format+lint and phpstan; neither checks module boundaries)",
+    "boundary_ci_blocking": "null: boundary_enforcement = none",
+    "codeowners_per_module": "no CODEOWNERS file in repo root, .github/, or docs/",
+    "lint_budgets_per_module": "phpstan.neon.dist is one global config (level 5) over app/; mago.toml global; no per-module baselines or budgets",
+    "schema_separation": "single database/migrations/ tree (100 migration files), one database; no per-module schema or migration ownership",
+    "versioned_contracts": "app/Events/* are plain Laravel event classes with no version fields; no schema registry; the Subsonic REST surface versions the EXTERNAL client API (protocolVersion in app/Http/Responses/Subsonic), which does not count per the dictionary rule",
+    "compensation_logic": "grep for saga|compensat|outbox over app/ returns nothing; app/Jobs are fire-and-forget queue jobs",
+    "ci_scope": "path-filtered: test-backend-*.yml use paths-ignore: [resources/assets/**, docs/**]; lint-frontend.yml/unit-frontend.yml filter on resources/assets/**; filters split backend vs frontend, not module-scoped",
+    "observability": "composer.json has no otel/prometheus/statsd/sentry/telescope packages; only laravel/framework logging (config/logging.php default stack)"
+  }
+}

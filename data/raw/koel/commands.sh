@@ -61,3 +61,78 @@ git -C workdir/koel log --no-merges -200 --format='%s' | grep -cE '\(#[0-9]+\)$'
 grep -iE 'deptrac|phpstan|psalm|arkitect|mago' workdir/koel/composer.json
 ls workdir/koel/.github/workflows/
 # no deptrac config anywhere; phpstan = types, mago = format/lint; -> boundary none
+
+# ============================================================================
+# Phase: FULL EVALUATION (Phase 3), 2026-07-18
+# Repo: koel/koel  SHA 81a3ca88d727bbe51ccb4054b2a2ff3a796e19a4 (verified below)
+# Tools: git 2.50.1 (Apple Git-155), cloc 2.10, python3 3.9.4 (stdlib only)
+# ============================================================================
+
+# 0. Verify pinned SHA of the existing clone
+git -C workdir/koel rev-parse HEAD                              # 81a3ca88d727...
+
+# 1. LOC (canonical invocations re-run; identical to screening values)
+cloc --json --quiet workdir/koel --fullpath \
+  --not-match-d='(^|/)(vendor|node_modules|\.git|storage|public)($|/)'
+# -> loc_total 121590
+cloc --json --quiet workdir/koel --fullpath \
+  --not-match-d='(^|/)(vendor|node_modules|\.git|storage|public|tests|api-docs|docs|scripts)($|/)' \
+  --not-match-d='resources/(lang|assets/img|assets/css/fonts)' \
+  --not-match-d='database/(factories|seeders)' \
+  --not-match-d='(^|/)__tests__($|/)' \
+  --not-match-f='(\.spec|\.test)\.(ts|js)$'
+# -> loc_application 63083 (PHP 32189, Vuejs Component 21375, TypeScript 9253, Blade 162, JS 104)
+
+# 2. Actual graph: PSR-4 use-statement + inline-FQCN scan through the frozen map
+python3 scripts/koel_graph.py --repo workdir/koel \
+  --map data/module-maps/koel.json --out data/raw/koel/graph.json
+# -> files=899 module_edges=21 file_edges=2398 cross_sites=692 unresolved=0
+# Spot verification (scan-verified tier):
+grep -n 'use App' workdir/koel/app/Services/Streamer/Streamer.php | head
+grep -rn 'SongStorages' workdir/koel/app/Services/Streamer/ | head -4
+
+# 3. Graph-health metrics (SCC, fans, instability, newman_q, attraction,
+#    symbol-surface proxies, god modules, contract stability v9.10.0->v9.11.0)
+python3 scripts/koel_metrics.py > data/raw/koel/metrics-graph.json
+# Contract-stability verification (no class file added/removed in the minor):
+git -C workdir/koel log -1 --format='%ci' v9.10.0     # 2026-06-27
+git -C workdir/koel log -1 --format='%ci' v9.11.0     # 2026-07-13
+git -C workdir/koel diff --name-status v9.10.0 v9.11.0 -- app/   # 22 M, 0 A/D
+
+# 4. CCI (Amendment 2 bot pattern is git_cci.py default)
+# Canonical map variant: frozen map + mirrored module-owned test globs
+python3 data/raw/koel/build_cci_map.py    # -> data/raw/koel/cci-map.json
+python3 scripts/git_cci.py --repo workdir/koel \
+  --map data/raw/koel/cci-map.json --pin-date 2026-07-17 > data/raw/koel/cci.json
+# Sensitivity variant: frozen map only (no test mirror)
+python3 scripts/git_cci.py --repo workdir/koel \
+  --map data/module-maps/koel.json --pin-date 2026-07-17 > data/raw/koel/cci-nospec.json
+# Per-PR aggregation + span histograms
+python3 data/raw/koel/cci_perpr.py > data/raw/koel/cci-perpr.json
+# 12-month sanity check for the months12==n200 coincidence (524 non-merge in 12mo)
+git -C workdir/koel log --no-merges --since=2025-07-17 --oneline | wc -l
+
+# 5. Study A adoption evidence
+ls workdir/koel/.github/workflows/
+head -25 workdir/koel/.github/workflows/test-backend-sqlite.yml   # paths-ignore split
+grep -iE 'deptrac|phpstan|psalm|arkitect|mago' workdir/koel/composer.json
+grep -iE 'sentry|telescope|horizon|pulse|prometheus|otel' workdir/koel/composer.json  # none
+grep -n 'level' workdir/koel/phpstan.neon.dist | head -3          # level 5, global
+ls workdir/koel/database/migrations | wc -l                       # 100, single tree
+grep -rn 'saga\|compensat\|outbox' workdir/koel/app -il           # none
+
+# 6. String-reference channel census (counted, never merged into edges)
+grep -rEn -e '->(bind|singleton|scoped|instance|when)\(' workdir/koel/app/Providers | wc -l   # 13
+ls workdir/koel/app/Facades/*.php | wc -l                                                     # 5
+grep -rc 'use App\\Facades' workdir/koel/app -r | awk -F: '{s+=$2} END {print s}'             # 45
+awk '/protected \$listen/,/^    \];/' workdir/koel/app/Providers/EventServiceProvider.php | grep -c '=> \['  # 8
+grep -c '::class' workdir/koel/app/Providers/EventServiceProvider.php                         # 17
+grep -rn '#\[ObservedBy' workdir/koel/app/Models | wc -l                                      # 9
+sed -n '91,98p' workdir/koel/app/Providers/AppServiceProvider.php                             # morphMap: 6 aliases
+grep -rEo 'App\\[A-Za-z\\]+' workdir/koel/config | wc -l                                      # 8
+grep -rEo 'App\\[A-Za-z\\]+' workdir/koel/routes | wc -l                                      # 166
+grep -rEn "(hasMany|belongsTo|hasOne|morphTo|belongsToMany)\('(App|\\\\App)" workdir/koel/app/Models | wc -l  # 0
+
+# 7. ISI two-stage sample (seed 20260718), snippets read from source
+python3 data/raw/koel/isi_draw.py     # -> isi-drawn.json + site list
+# classifications logged in data/raw/koel/isi-sample.md (ISI = 6/20 = 0.30)

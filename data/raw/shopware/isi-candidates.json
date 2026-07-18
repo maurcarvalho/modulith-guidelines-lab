@@ -1,0 +1,167 @@
+{
+ "seed": 42,
+ "site_frame": 19807,
+ "pair_frame": 84,
+ "sample": [
+  {
+   "file": "src/Core/System/Country/CountryDefinition.php",
+   "line": 13,
+   "pair": "Core.System -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\Required",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\ApiAware;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\CascadeDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\PrimaryKey;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\Required;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\RestrictDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IdField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IntField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;"
+  },
+  {
+   "file": "src/Core/System/Language/TranslationValidator.php",
+   "line": 4,
+   "pair": "Core.System -> core-shared",
+   "target": "Shopware\\Core\\Defaults",
+   "target_surface": "public",
+   "snippet": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\System\\Language;\n\nuse Shopware\\Core\\Defaults;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\DefinitionInstanceRegistry;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityTranslationDefinition;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\FkField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Write\\Command\\CascadeDeleteCommand;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Write\\Command\\DeleteCommand;"
+  },
+  {
+   "file": "src/Core/Checkout/Cart/SalesChannel/AbstractCartDeleteRoute.php",
+   "line": 6,
+   "pair": "Core.Checkout -> Core.System",
+   "target": "Shopware\\Core\\System\\SalesChannel\\NoContentResponse",
+   "target_surface": "public",
+   "snippet": "namespace Shopware\\Core\\Checkout\\Cart\\SalesChannel;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\NoContentResponse;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n/**\n * This route can be used to delete the entire cart\n */\n#[Package('checkout')]"
+  },
+  {
+   "file": "src/Core/System/User/UserDefinition.php",
+   "line": 27,
+   "pair": "Core.System -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\JsonField",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SetNullOnDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IdField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\JsonField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToOneAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToOneAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\PasswordField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\StringField;"
+  },
+  {
+   "file": "src/Core/Checkout/Customer/SalesChannel/MergeWishlistProductRoute.php",
+   "line": 14,
+   "pair": "Core.Checkout -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Content\\Product\\ProductCollection;\nuse Shopware\\Core\\Defaults;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\MultiFilter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\nuse Shopware\\Core\\Framework\\Routing\\StoreApiRouteScope;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;"
+  },
+  {
+   "file": "src/Core/Checkout/Cart/Order/Transformer/LineItemTransformer.php",
+   "line": 20,
+   "pair": "Core.Checkout -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Feature",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Content\\Product\\ProductDefinition;\nuse Shopware\\Core\\Content\\Product\\ProductEntity;\nuse Shopware\\Core\\Content\\Product\\State;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;\n\n#[Package('checkout')]\nclass LineItemTransformer\n{"
+  },
+  {
+   "file": "src/Core/Checkout/Promotion/Cart/Discount/Calculator/DiscountFixedUnitPriceCalculator.php",
+   "line": 13,
+   "pair": "Core.Checkout -> Core.System",
+   "target": "Shopware\\Core\\System\\SalesChannel\\SalesChannelContext",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Checkout\\Promotion\\Cart\\Discount\\DiscountPackageCollection;\nuse Shopware\\Core\\Checkout\\Promotion\\PromotionException;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\n\n#[Package('checkout')]\nclass DiscountFixedUnitPriceCalculator\n{\n    public function __construct(private readonly AbsolutePriceCalculator $absolutePriceCalculator)\n    {"
+  },
+  {
+   "file": "src/Core/Profiling/Routing/ProfilerWhitelist.php",
+   "line": 4,
+   "pair": "Core.Profiling -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Log\\Package",
+   "target_surface": "internal",
+   "snippet": "<?php declare(strict_types=1);\n\nnamespace Shopware\\Core\\Profiling\\Routing;\n\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Routing\\RouteScopeWhitelistInterface;\nuse Shopware\\Core\\Profiling\\Controller\\ProfilerController;\n\n#[Package('framework')]\nclass ProfilerWhitelist implements RouteScopeWhitelistInterface"
+  },
+  {
+   "file": "src/Core/Checkout/Order/Event/OrderPaymentMethodChangedEvent.php",
+   "line": 15,
+   "pair": "Core.Checkout -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Event\\EventData\\MailRecipientStruct",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\Event\\CustomerAware;\nuse Shopware\\Core\\Framework\\Event\\EventData\\EntityType;\nuse Shopware\\Core\\Framework\\Event\\EventData\\EventDataCollection;\nuse Shopware\\Core\\Framework\\Event\\EventData\\MailRecipientStruct;\nuse Shopware\\Core\\Framework\\Event\\FlowEventAware;\nuse Shopware\\Core\\Framework\\Event\\MailAware;\nuse Shopware\\Core\\Framework\\Event\\OrderAware;\nuse Shopware\\Core\\Framework\\Event\\SalesChannelAware;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Contracts\\EventDispatcher\\Event;"
+  },
+  {
+   "file": "src/Core/System/StateMachine/StateMachineDefinition.php",
+   "line": 11,
+   "pair": "Core.System -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\CascadeDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\PrimaryKey;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\Required;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IdField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\StringField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\TranslatedField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\TranslationsAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;"
+  },
+  {
+   "file": "src/Core/Checkout/Customer/SalesChannel/LoadWishlistRoute.php",
+   "line": 24,
+   "pair": "Core.Checkout -> Core.System",
+   "target": "Shopware\\Core\\System\\SalesChannel\\Entity\\SalesChannelRepository",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\nuse Shopware\\Core\\Framework\\Routing\\StoreApiRouteScope;\nuse Shopware\\Core\\PlatformRequest;\nuse Shopware\\Core\\System\\SalesChannel\\Entity\\SalesChannelRepository;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelContext;\nuse Shopware\\Core\\System\\SystemConfig\\SystemConfigService;\nuse Symfony\\Component\\EventDispatcher\\EventDispatcherInterface;\nuse Symfony\\Component\\HttpFoundation\\Request;\nuse Symfony\\Component\\Routing\\Attribute\\Route;\n"
+  },
+  {
+   "file": "src/Storefront/Checkout/Customer/CustomerGroupSubscriber.php",
+   "line": 17,
+   "pair": "Storefront -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Event\\EntityWrittenEvent;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsAnyFilter;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\EqualsFilter;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Filter\\NandFilter;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\Language\\LanguageCollection;\nuse Shopware\\Core\\System\\Language\\LanguageEntity;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\n"
+  },
+  {
+   "file": "src/Elasticsearch/Admin/Indexer/ProductAdminSearchIndexer.php",
+   "line": 27,
+   "pair": "Elasticsearch -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Log\\Package",
+   "target_surface": "internal",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\Criteria;\nuse Shopware\\Core\\Framework\\Feature;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;\nuse Shopware\\Elasticsearch\\Framework\\AbstractElasticsearchDefinition;\nuse Shopware\\Elasticsearch\\Framework\\ElasticsearchFieldBuilder;\nuse Shopware\\Elasticsearch\\Framework\\ElasticsearchIndexingUtils;\n"
+  },
+  {
+   "file": "src/Core/System/SalesChannel/Validation/SalesChannelValidator.php",
+   "line": 15,
+   "pair": "Core.System -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Validation\\WriteConstraintViolationException",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Write\\Validation\\PreWriteValidationEvent;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;\nuse Shopware\\Core\\Framework\\Validation\\WriteConstraintViolationException;\nuse Shopware\\Core\\System\\SalesChannel\\Aggregate\\SalesChannelLanguage\\SalesChannelLanguageDefinition;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelDefinition;\nuse Shopware\\Core\\System\\SalesChannel\\SalesChannelException;\nuse Symfony\\Component\\EventDispatcher\\EventSubscriberInterface;\nuse Symfony\\Component\\Validator\\ConstraintViolation;\nuse Symfony\\Component\\Validator\\ConstraintViolationList;"
+  },
+  {
+   "file": "src/Core/Content/MailTemplate/Service/Event/MailErrorEvent.php",
+   "line": 10,
+   "pair": "Core.Content -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Event\\EventData\\ScalarValueType",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Content\\Flow\\Dispatching\\Aware\\ScalarValuesAware;\nuse Shopware\\Core\\Framework\\Context;\nuse Shopware\\Core\\Framework\\Event\\EventData\\EventDataCollection;\nuse Shopware\\Core\\Framework\\Event\\EventData\\ScalarValueType;\nuse Shopware\\Core\\Framework\\Event\\FlowEventAware;\nuse Shopware\\Core\\Framework\\Log\\LogAware;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Symfony\\Contracts\\EventDispatcher\\Event;\n\n#[Package('after-sales')]"
+  },
+  {
+   "file": "src/Core/Migration/V6_3/Migration1600778848AddOrderMails.php",
+   "line": 6,
+   "pair": "core-shared -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Log\\Package",
+   "target_surface": "internal",
+   "snippet": "namespace Shopware\\Core\\Migration\\V6_3;\n\nuse Doctrine\\DBAL\\Connection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Migration\\MigrationStep;\nuse Shopware\\Core\\Migration\\Traits\\MailUpdate;\nuse Shopware\\Core\\Migration\\Traits\\UpdateMailTrait;\nuse Symfony\\Component\\Filesystem\\Filesystem;\n\n/**"
+  },
+  {
+   "file": "src/Core/Checkout/Customer/SalesChannel/AccountNewsletterRecipientRouteResponse.php",
+   "line": 7,
+   "pair": "Core.Checkout -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Log\\Package",
+   "target_surface": "internal",
+   "snippet": "\nuse Shopware\\Core\\Content\\Newsletter\\Aggregate\\NewsletterRecipient\\NewsletterRecipientCollection;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Search\\EntitySearchResult;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\System\\SalesChannel\\StoreApiResponse;\n\n/**\n * @extends StoreApiResponse<AccountNewsletterRecipientResult>\n */\n#[Package('checkout')]"
+  },
+  {
+   "file": "src/Core/Checkout/Shipping/ShippingMethodDefinition.php",
+   "line": 22,
+   "pair": "Core.Checkout -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IntField",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\RestrictDelete;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Flag\\SearchRanking;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IdField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\IntField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\ManyToOneAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToManyAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\OneToOneAssociationField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\StringField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\TranslatedField;"
+  },
+  {
+   "file": "src/Core/Content/Media/DataAbstractionLayer/MediaFolderIndexer.php",
+   "line": 16,
+   "pair": "Core.Content -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\EntityIndexingMessage",
+   "target_surface": "public",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Event\\EntityWrittenContainerEvent;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\ChildCountUpdater;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\EntityIndexer;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\EntityIndexingMessage;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Indexing\\TreeUpdater;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Core\\Framework\\Plugin\\Exception\\DecorationPatternException;\nuse Shopware\\Core\\Framework\\Uuid\\Uuid;\nuse Symfony\\Contracts\\EventDispatcher\\EventDispatcherInterface;\n"
+  },
+  {
+   "file": "src/Storefront/Theme/Aggregate/ThemeTranslationDefinition.php",
+   "line": 11,
+   "pair": "Storefront -> Core.Framework",
+   "target": "Shopware\\Core\\Framework\\Log\\Package",
+   "target_surface": "internal",
+   "snippet": "use Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\JsonField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\StringField;\nuse Shopware\\Core\\Framework\\DataAbstractionLayer\\FieldCollection;\nuse Shopware\\Core\\Framework\\Log\\Package;\nuse Shopware\\Storefront\\Theme\\ThemeDefinition;\n\n#[Package('framework')]\nclass ThemeTranslationDefinition extends EntityTranslationDefinition\n{\n    final public const ENTITY_NAME = 'theme_translation';"
+  }
+ ]
+}

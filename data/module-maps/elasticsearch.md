@@ -136,3 +136,97 @@ criterion. Verdict: PASSES the monolith criterion.
 - `elasticsearchmachine <58790826+elasticsearchmachine@users.noreply.github.com>` (4,365 commits: backport/auto service account)
 - `elasticsearchmachine <infra-root+elasticsearchmachine@elastic.co>` (330 commits, same account, second email)
 - `elastic-renovate-prod[bot]` (65), `elastic-vault-github-plugin-prod[bot]` (21), `github-actions[bot]` (5)
+
+## Phase 3 full evaluation additions (2026-07-18, jvm-modularity-evaluator)
+
+### Declared graph: two layers, compared
+
+1. **Gradle layer (violation baseline, per repos.json ground truth)**: production
+   configurations (api, implementation, compileOnly, runtimeOnly) of every
+   build.gradle inside a module directory (nested subprojects fold into the
+   top-level module; qa/, examples/, src/ paths skipped), plus two implicit
+   idioms parsed from the build logic itself:
+   - root build.gradle line 317 injects `compileOnly project(':server')` into
+     every project applying BaseInternalPluginBuildPlugin: all 139 in-tree
+     esplugin modules get an implicit declared edge to server (98 of them had
+     no explicit server dependency);
+   - `esplugin { extendedPlugins = [...] }` resolved through esplugin names
+     (e.g., 'x-pack-core' -> xpack:core): 123 guarded SPI/classloader
+     extension edges, counted as declared-guarded.
+   Result: 465 direct declared edges (data/raw/elasticsearch/declared.json).
+2. **JPMS layer**: 103 production module-info.java descriptors resolve into map
+   modules; `requires` clauses yield 366 edges, of which 205 coincide with the
+   Gradle direct layer and 161 are JPMS-only. The JPMS-only edges are almost
+   all module -> libs:* (libs:core, libs:x-content, libs:logging): the Gradle
+   build supplies these transitively through server's `api` dependencies, so
+   the finer-grained JPMS layer declares what the coarser Gradle layer leaks.
+   The JPMS layer is the stricter of the two declaration systems and is
+   compiler-enforced for the 103 covered descriptors.
+
+### Violation interpretation (Enforcement Gap)
+
+Actual graph: 660 module edges from 77,421 cross-module import sites (16,760
+production Java files; src/main/java plus checked-in src/main/generated*).
+Violations vs the DIRECT Gradle declared graph: 278 (rate 0.42). But 275 of
+the 278 lie inside the declared graph's transitive closure: they are imports
+of shared libs that Gradle legitimately places on the compile classpath via
+`api` transitivity (top targets: libs:core 111, libs:x-content 88,
+libs:logging 36). Only 3 edges are outside even the transitive closure
+(libs:native -> libs:foreign-library, server -> libs:foreign-library: both
+declared in the JPMS layer; xpack:ml -> modules:lang-mustache). The measured
+Enforcement Gap is therefore a transitive-leak gap, not a rogue-dependency
+gap. `guarded_violations` = 132 = violation edges that ARE declared in the
+JPMS layer (compiler-checked there, undeclared in Gradle-direct).
+
+### Public surface and adapters
+
+- api_boundary_ratio uses the JPMS `exports` convention: 96.4% of
+  cross-module sites target JPMS-covered modules; ratio 0.9906 (qualified
+  `exports ... to` honored against the importer's JPMS module name). The
+  largest non-public residue is xpack:esql's datasources SPI packages.
+- complexity_concentration uses public top-level type counts per module as
+  the uniform surface proxy (JPMS exports cover only 103 descriptors, x-pack
+  largely unmodularized). Adapter delta: server's 4,440 public types vs
+  average 82.5 gives 53.8; with JPMS exported-package counts instead the
+  concentration is of the same order (server dominates either way).
+- contract_stability from JPMS `exports` clauses between v9.3.0 and v9.4.0
+  (two latest repo-global minors at the pinned SHA): 776/782 retained =
+  0.9923.
+
+### Split packages and ambiguity
+
+3 split packages (a package name spanning >1 module) detected; 0 ambiguous
+import sites actually skipped (FQCN-level resolution disambiguated them all).
+0 duplicate FQCNs.
+
+### Sampling (near-giant rule, criteria logged)
+
+182 modules / 2.21M LOC sit just under the giant thresholds (>200 modules or
+>3M LOC). Full-graph metrics (declared, actual, degrees, cycles, Newman Q,
+surfaces, CCI) are computed on ALL 182 modules (scripted, cheap). Per-module
+qualitative deep analysis (guarded-edge audit, ISI context reading) is
+limited to 10 most central + 10 random modules, seed 20260718:
+- central (fan_in+fan_out): server, libs:core, libs:x-content, xpack:core,
+  libs:logging, xpack:esql, modules:lang-painless, libs:logstash-bridge,
+  libs:cli, libs:cli-terminal
+- random: libs:lz4, libs:plugin-analysis-api, libs:plugin-api,
+  modules:percolator, plugins:discovery-azure-classic, xpack:analytics,
+  xpack:ccr, xpack:downsample, xpack:ent-search, xpack:redact
+
+### Invisible channels (counted, never merged into edges)
+
+meta_inf_services 95, named_writeable_registry_entries 914,
+named_xcontent_registry_entries 232, class_forname 30, serviceloader_load 15,
+esplugin_extended_plugins 123. The NamedWriteable/NamedXContent registries
+are the dominant runtime wiring channel (plugin-contributed serialization
+entries resolved by string name at runtime); plugin classloader isolation
+plus extendedPlugins is the SPI channel. None of these counts were added to
+the import graph.
+
+### God-module gate note
+
+fan_in median is 0.0 (most of the 182 modules are leaves nobody imports), so
+the fan-in clause of the god-module rule is degenerate at 3x-median = 0 and
+was not applied; the reported god modules (server, xpack:esql, xpack:ml,
+xpack:sql, libs:logstash-bridge) come from the fan-out clause
+(median fan-out 3, threshold > 9).

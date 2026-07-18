@@ -1,0 +1,147 @@
+{
+ "seed": 20260718,
+ "total_sites": 16356,
+ "pairs_in_frame": 254,
+ "draws": [
+  {
+   "n": 1,
+   "pair": "workeffort->datamodel",
+   "kind": "channel",
+   "file": "applications/workeffort/src/main/java/org/apache/ofbiz/workeffort/workeffort/WorkEffortWorker.java",
+   "ref": "entity_ref_code:WorkEffortAssoc"
+  },
+  {
+   "n": 2,
+   "pair": "webtools->base",
+   "kind": "import",
+   "file": "framework/webtools/src/main/java/org/apache/ofbiz/webtools/artifactinfo/ArtifactInfoFactory.java",
+   "ref": "org.apache.ofbiz.base.concurrent.ExecutionPool"
+  },
+  {
+   "n": 3,
+   "pair": "manufacturing->party",
+   "kind": "channel",
+   "file": "applications/manufacturing/webapp/manufacturing/WEB-INF/controller.xml",
+   "ref": "component_url:party"
+  },
+  {
+   "n": 4,
+   "pair": "accounting->datamodel",
+   "kind": "channel",
+   "file": "applications/accounting/widget/GlSetupForms.xml",
+   "ref": "entity_ref_xml:PartyNameView"
+  },
+  {
+   "n": 5,
+   "pair": "accounting->datamodel",
+   "kind": "channel",
+   "file": "applications/accounting/widget/GlForms.xml",
+   "ref": "entity_ref_xml:GlAccountClass"
+  },
+  {
+   "n": 6,
+   "pair": "widget->base",
+   "kind": "import",
+   "file": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/ModelTree.java",
+   "ref": "org.apache.ofbiz.base.util.UtilValidate"
+  },
+  {
+   "n": 7,
+   "pair": "accounting->datamodel",
+   "kind": "channel",
+   "file": "applications/accounting/minilang/payment/PaymentMethodServices.xml",
+   "ref": "entity_ref_xml:Payment"
+  },
+  {
+   "n": 8,
+   "pair": "product->datamodel",
+   "kind": "channel",
+   "file": "applications/product/widget/catalog/ShippingForms.xml",
+   "ref": "entity_ref_xml:ShipmentMethodType"
+  },
+  {
+   "n": 9,
+   "pair": "accounting->entity",
+   "kind": "import",
+   "file": "applications/accounting/src/main/java/org/apache/ofbiz/accounting/invoice/InvoiceServices.java",
+   "ref": "org.apache.ofbiz.entity.condition.EntityOperator"
+  },
+  {
+   "n": 10,
+   "pair": "accounting->entity",
+   "kind": "import",
+   "file": "applications/accounting/src/main/groovy/org/apache/ofbiz/accounting/invoice/ListNotAppliedPayments.groovy",
+   "ref": "org.apache.ofbiz.entity.condition.EntityConditionBuilder"
+  },
+  {
+   "n": 11,
+   "pair": "webapp->base",
+   "kind": "import",
+   "file": "framework/webapp/src/main/java/org/apache/ofbiz/webapp/event/SOAPEventHandler.java",
+   "ref": "org.apache.ofbiz.base.util.UtilGenerics"
+  },
+  {
+   "n": 12,
+   "pair": "product->datamodel",
+   "kind": "channel",
+   "file": "applications/product/widget/catalog/FieldLookupForms.xml",
+   "ref": "entity_ref_xml:ProductType"
+  },
+  {
+   "n": 13,
+   "pair": "product->service",
+   "kind": "channel",
+   "file": "applications/product/servicedef/services_perm.xml",
+   "ref": "service_ref_xml:permissionInterface"
+  },
+  {
+   "n": 14,
+   "pair": "content->datamodel",
+   "kind": "channel",
+   "file": "applications/content/src/main/java/org/apache/ofbiz/content/cms/CmsEvents.java",
+   "ref": "entity_ref_code:WebSiteContent"
+  },
+  {
+   "n": 15,
+   "pair": "accounting->order",
+   "kind": "channel",
+   "file": "applications/accounting/src/main/java/org/apache/ofbiz/accounting/payment/GiftCertificateServices.java",
+   "ref": "service_dispatch_code:createReturnItem"
+  },
+  {
+   "n": 16,
+   "pair": "widget->base",
+   "kind": "import",
+   "file": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/ModelFormAction.java",
+   "ref": "org.apache.ofbiz.base.util.Debug"
+  },
+  {
+   "n": 17,
+   "pair": "content->datamodel",
+   "kind": "channel",
+   "file": "applications/content/widget/layout/LayoutScreens.xml",
+   "ref": "entity_ref_xml:SubContentDataResourceView"
+  },
+  {
+   "n": 18,
+   "pair": "content->entity",
+   "kind": "import",
+   "file": "applications/content/src/main/java/org/apache/ofbiz/content/data/DataEvents.java",
+   "ref": "org.apache.ofbiz.entity.util.EntityUtilProperties"
+  },
+  {
+   "n": 19,
+   "pair": "order->service",
+   "kind": "import",
+   "file": "applications/order/src/main/groovy/org/apache/ofbiz/order/shoppinglist/ShoppingListServicesScript.groovy",
+   "ref": "org.apache.ofbiz.service.ServiceUtil"
+  },
+  {
+   "n": 20,
+   "pair": "marketing->service",
+   "kind": "import",
+   "file": "applications/marketing/src/main/java/org/apache/ofbiz/marketing/marketing/MarketingServices.java",
+   "ref": "org.apache.ofbiz.service.ServiceUtil"
+  }
+ ]
+}

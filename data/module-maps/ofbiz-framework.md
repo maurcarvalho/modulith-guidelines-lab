@@ -125,3 +125,24 @@ Author scan over the last 24 months (top-100 + bot-pattern grep): only
 jenkins/buildbot authors in the window). Merge convention: 0 merge commits in the
 24-month window; 198/714 human commits carry a squash `(#NNNN)` suffix, the rest are
 direct trunk commits by committers -> classified `mixed`.
+
+## Phase 3 addendum (full evaluation, 2026-07-18): measurement decisions
+
+The frozen map above is unchanged. Decisions taken at evaluation time:
+
+- **Declared graph**: confirmed n/c `no-declared-graph`. The 32 descriptors carry
+  identity only (zero `<depends-on>` at HEAD); the component-load.xml SEQUENCE is
+  recorded as a separate permissive variant in metrics.json
+  (`declared_load_order_variant`: 24 of 159 actual import edges invert the load
+  order), never as edges_declared.
+- **Graph vertex set**: import-graph metrics cover the 26 modules with JVM source
+  (25 named + residual root); datamodel and the 6 themes have no Java/Groovy and
+  are invisible to this channel. dependency_attraction is reported on both
+  denominators (25/26 = 0.9615 headline; 25/32 = 0.7813 variant).
+- **Channel merging rule**: string channels (service names, entity names,
+  component:// URLs, controller events) are counted and resolved through the
+  servicedef/entitydef registries but NEVER merged into edges_actual. The ISI
+  sampling frame is the union of import sites and resolved channel sites
+  (decision and rationale logged in data/raw/ofbiz-framework/isi-sample.md).
+- **Guarded-edge annotations**: none; with no declared edges there is nothing to
+  guard, and no `enabled="false"`/conditional component loading is present at HEAD.
