@@ -1,0 +1,31 @@
+{
+  "name": "openmrs/openmrs-core",
+  "url": "https://github.com/openmrs/openmrs-core.git",
+  "sha": "c21a7cbfa2c9f67c1991372a343217e949e04f44",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "jvm",
+  "loc_total": 382136,
+  "loc_application": 93435,
+  "commits24mo": 509,
+  "history_years": 20.2,
+  "modules_named": 0,
+  "map_method": null,
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot]", "Copilot <198982749+Copilot@users.noreply.github.com>"],
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": false,
+  "exclusion_reason": "no-defensible-module-map",
+  "evidence": {
+    "history": "first commit 2006-05-02, HEAD 2026-07-17 (~20.2y); git log --reverse | head -1",
+    "activity": "903 non-merge commits since 2024-07-17 minus 384 dependabot[bot] minus 10 GitHub Copilot agent = 509 human commits; service-account audit found OpenMRS Bot <infrastructure@openmrs.org> in tx-pull.yml but zero commits by it in the window; PASS >= 200",
+    "monolith": "single deployable: webapp/pom.xml packaging=war bundles openmrs-api + openmrs-web jars into one openmrs.war; docker-compose.yml runs one app container + db; PASS",
+    "size": "cloc 2.10: loc_application 93435 = Java 82411 + JavaScript 4287 + Velocity 3530 + CSS 2048 + Hibernate hbm 825 + HTML 334 (excluding src/test, test-suite/, doc/, bamboo-specs/; XML 121949 is liquibase changelogs/snapshots + hibernate cfg, Properties 35044 is i18n message bundles, SQL 5463 is a db fixture: all excluded as data/config); loc_total 382136 repo-wide minus target/node_modules; PASS >= 50k. Seed tier ~500k only holds when counting liquibase XML, i18n properties, and tests",
+    "module_map": "redmine pattern confirmed. (1) The claimed mechanism (config.xml module system, org.openmrs.module engine: 19 api files + web/module loader) is an extension point whose module instances live in separate openmrs-module-* repos; the only in-tree config.xml is a test fixture (test-suite/module/omod/src/main/resources/config.xml), so the boundary artifact declares ZERO modules at HEAD. (2) Maven <modules> (bom, tools, test, api, web, webapp, liquibase, test-suite) are build layers and support artifacts: api/web/webapp is a 3-tier layer split, not a domain partition. (3) Inside api/, the clinical domain is a single flat pool: 136 classes at org.openmrs package root (Patient, Person, Concept, Encounter, Order, Obs, Visit, Program, Cohort, Allergy, Diagnosis, Condition, MedicationDispense...) and all domain services (PatientService, ConceptService, OrderService...) plus exceptions in one flat org.openmrs.api package of 245 files. Subpackages are infrastructure (util 70, validator 60, propertyeditor 38, scheduler 37, module 19, aop, annotation) with at most two small domain-ish peripherals (hl7 16, notification 16): under the 3-named-domain-modules minimum. (4) No ArchUnit, no Spring Modulith, no package-boundary config anywhere (grep across poms). Constructing modules from class-name prefixes (Concept*, Order*) would invent a partition the project does not claim; per protocol, layers are not modules and no mapping method yields >= 3 named domain modules",
+    "boundary_facts": "recorded for the row despite failure: boundary_decl 'other' = Maven reactor pom declares api/web/webapp build modules with declared inter-module dependencies (web/pom.xml depends on org.openmrs.api:openmrs-api); enforcement structural (undeclared cross-artifact references fail compilation); CI-blocking (build.yaml runs mvn clean install on PRs). These enforce the LAYER split, not domain modules",
+    "commands": "data/raw/openmrs-core/commands.sh"
+  },
+  "notes": "openmrs-core is the OpenMRS Platform kernel: it IS the module system (loader, classloaders, config.xml schema) but ships no modules; the ecosystem's real domain modules (openmrs-module-webservices.rest, openmrs-module-fhir2, ...) are separate repos, and composing them would violate the single-repo unit of analysis. The in-tree design is deliberately a shared kernel: one flat domain model + one flat service layer for external modules to extend, which is honestly unmappable rather than mappable-with-residual (a named set of {hl7, notification} + residual would put >90% of code in the residual and still miss the 3-named-domain minimum). Ground-truth field 'module config.xml; api/ vs web/': mechanism found, module instances absent; api/ vs web/ verified as a layer split. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

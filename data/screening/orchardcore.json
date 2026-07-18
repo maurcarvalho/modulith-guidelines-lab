@@ -1,0 +1,39 @@
+{
+  "name": "OrchardCMS/OrchardCore",
+  "url": "https://github.com/OrchardCMS/OrchardCore.git",
+  "sha": "6b7e61a9c552f1e16147d6df13bd2ad360ca5b22",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "C# (.NET / ASP.NET Core)",
+  "loc_total": 448339,
+  "loc_application": 325263,
+  "commits24mo": 1263,
+  "history_years": 11.7,
+  "modules_named": 95,
+  "map_method": "explicit-config (per-module csproj under src/OrchardCore.Modules + Manifest.cs [assembly: Module]/[assembly: Feature] attributes per module, 95/95 present; Feature Dependencies arrays are the project's own declared graph; 67 companion Abstractions/Core projects under src/OrchardCore attributed to owning modules by name prefix)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "renovate[bot]",
+    "github-actions[bot]",
+    "allcontributors[bot]",
+    "dependabot[bot]",
+    "Copilot <198982749+Copilot@users.noreply.github.com> (GitHub Copilot coding agent, per-repo service-account audit)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2014-11-19, HEAD 2026-07-17 (11.7 years)",
+    "activity": "1263 non-merge bot-excluded commits in 24 months (1770 total non-merge; 1299 after Amendment 2 pattern; 1263 after also excluding the Copilot coding-agent service account found by author audit)",
+    "monolith": "Dockerfile publishes the single deployable src/OrchardCore.Cms.Web (dotnet publish OrchardCore.Cms.Web.csproj; ENTRYPOINT dotnet OrchardCore.Cms.Web.dll) hosting all 95 modules via the OrchardCore shell; modules are also shipped as NuGet packages for external hosts, but at HEAD the repo builds one canonical multi-tenant CMS application (judgment logged)",
+    "loc": "data/raw/orchardcore/cloc_total.json (repo minus wwwroot/bin/obj/node_modules/.min.*; SUM 448339) and cloc_app.json (src/ minus same plus Localization; application = source languages C#/Razor/JS/TS/SCSS/CSS/LESS/HTML/liquid/Pug = 325263); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "95 named modules frozen in data/module-maps/orchardcore.{md,json}; residual platform-core (35 substrate projects under src/OrchardCore); module_map_coverage 0.8394; themes and hosts excluded (logged)",
+    "merge_convention": "3 merges vs 530 non-merge commits in last 6 months; 193/200 recent subjects end in (#NNNN)",
+    "boundary_decl": "src/OrchardCore.Modules/<Name>/Manifest.cs per module (95/95) with [assembly: Feature(..., Dependencies = [...])]; 126 feature-dependency declarations across manifests; per-module csproj ProjectReference lists are the compile-time declaration",
+    "boundary_enforcement": "structural: csproj ProjectReference graph is compiler-enforced; module csprojs contain 0 direct module-to-module ProjectReferences (verified by grep over src/OrchardCore.Modules/*/*.csproj), so compile-time cross-module access is only possible via companion Abstractions/Core projects; no dedicated boundary tool (no NetArchTest/ArchUnitNET match in src/, test/, Directory.Packages.props)",
+    "boundary_ci_blocking": ".github/workflows/pr_ci.yml job build_test runs 'dotnet build -c Release /p:TreatWarningsAsErrors=true /p:RunAnalyzers=true' on every PR to main/release/**; a boundary break is a compile error and fails the pipeline"
+  },
+  "notes": "Group B corpus candidate; modularity is the project's tagline and the mechanism holds up at screening: 95 shell-loaded modules, each a separate assembly with a Manifest.cs declaring feature-level dependencies (declared graph at feature granularity, 126 edges declared). Distinctive structure for measurement: zero module-to-module ProjectReferences; compile-time integration flows through 67 name-matched companion Abstractions/Core projects (attributed to owning modules in the frozen map) and a 35-project platform-core residual. Runtime integration is via the shell DI/feature system keyed by string feature ids: the manifest declared graph vs shell-runtime actual graph comparison is the interesting measurement. Known invisible channels named in the module map (stringly-typed content parts, shape/template overrides, recipes, workflow/GraphQL registries). Blind rule respected: no dependency graph, CCI, or ISI computed at screening."
+}

@@ -1,0 +1,32 @@
+{
+  "name": "apache/ofbiz-framework",
+  "url": "https://github.com/apache/ofbiz-framework.git",
+  "sha": "2bc6eefafc91857d2de72c968e1b197790f5451d",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "jvm",
+  "loc_total": 863997,
+  "loc_application": 568872,
+  "commits24mo": 714,
+  "history_years": 20.0,
+  "modules_named": 32,
+  "map_method": "explicit-config",
+  "merge_convention": "mixed",
+  "bot_authors": ["dependabot[bot]"],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first commit 2006-07-01, HEAD 2026-07-17 (~20.0y); git log --reverse",
+    "activity": "820 non-merge commits since 2024-07-17 minus 106 dependabot[bot] commits (Amendment 2 pattern; top-100 author audit found no other bots or Apache service accounts in the window) = 714; PASS >= 200",
+    "monolith": "single deployable platform at HEAD: one Gradle project (settings.gradle, no subprojects) whose build.gradle merges every active component's src/main/java|groovy into ONE sourceSet (lines 286-313); one Dockerfile builds one image running the whole ERP; CI runs ./gradlew check javadoc on the whole build; PASS",
+    "size": "cloc 2.10: loc_total 863997 (repo minus runtime/, lib/, gradle/); loc_application 568872 = Java 239785 + XML DSL 191569 (entitydef/servicedef/widget/controller definitions; data/ fixture dirs and *Labels.xml i18n excluded) + FTL 54226 + Groovy 40079 + CSS 16068 + XSD 12659 + JS 9555 + LESS 3112 + SQL 1381 + JSP 438, excluding tests, testdef, buildSrc, docs, and data-asset languages; strict Java+Groovy view alone = 279864; PASS >= 50k (below the roster's ~1-2M tier estimate; actual ~0.86M total)",
+    "module_map": "ground truth found as claimed: ofbiz-component.xml per component, 32 real descriptors (12 applications = domain modules, 14 framework, 6 themes; 2 test-fixture descriptors and 1 scaffolding template excluded). Residual 'root' (config/, buildSrc/, framework/start, framework/resources, root build files) holds 81 files: module_map_coverage 0.987. PASS >= 3 named domain modules",
+    "boundary": "boundary_decl manifest: ofbiz-component.xml declares identity, classpath, entity/service resources, webapps. Enforcement none: zero <depends-on> elements in any descriptor at HEAD (component-load.xml declares load ORDER, not a dependency graph); all components compile on a single merged Gradle classpath with no visibility rule; no ArchUnit; gradle.yml check = checkstyle/spotbugs, not boundaries",
+    "commands": "data/raw/ofbiz-framework/commands.sh",
+    "map_files": "data/module-maps/ofbiz-framework.md + .json (frozen)"
+  },
+  "notes": "Canonical B-group specimen: a mature, explicitly component-partitioned ERP whose declared mechanism carries identity and resources but no dependency edges and no compile-time or CI enforcement (declaration without enforcement). Phase 3 must expect edges_declared = n/c no-declared-graph unless component-load order is adopted as a permissive declared graph (decision deferred, logged in the map). Dominant coupling channels are string-based and invisible to a Java import graph: service names via dispatcher.runSync / servicedef, entity names via delegator, component:// location URLs in screen/form widgets, controller.xml request mappings; these go to string_reference_channels. Composition: themes/common-theme is the largest component by files (1437, mostly assets); applications/datamodel is entitydef+seed-data only."
+}

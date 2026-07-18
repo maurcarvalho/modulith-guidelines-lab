@@ -1,0 +1,33 @@
+{
+  "name": "liferay/liferay-portal",
+  "url": "https://github.com/liferay/liferay-portal.git",
+  "sha": "95cae24eab26962f806ee68250fc9379e76b2a3e",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "ecosystem": "jvm",
+  "loc_total": 17755221,
+  "loc_application": 8207688,
+  "commits24mo": 152455,
+  "history_years": 16.8,
+  "modules_named": 1696,
+  "map_method": "explicit-config (bnd.bnd per OSGi bundle: 1,690 production bundles under modules/{apps,core,dxp,util} after excluding 561 test-pattern bundle dirs, + 6 top-level core bundles; names from Bundle-SymbolicName; residual unbundled-remainder = portal-web + suite-level releng scaffolding, coverage 0.907)",
+  "merge_convention": "rebase",
+  "bot_authors": [],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "GitHub API (clone is --depth 1, invocation-directed for this very large repo): repo created 2009-09-25T22:55:58Z; commit 9ca829c2 dated 2009-12-31T09:26:20Z confirmed via commits?until=2010-01-01; 16.8 years to pin date",
+    "activity": "152,455 commits since 2024-07-17 (GitHub API Link-header pagination count at per_page=1); merge share 0/400 in a stratified page sample (pages 1, 200, 800, 1520); Amendment-2 bot pattern plus service-account audit over the 400-commit author sample: zero hits (all human Liferay engineers; the central-integrator rebase workflow is human, not a bot)",
+    "monolith": "single portal platform deployable at HEAD: portal-web WAR plus OSGi bundles deployed into one Liferay runtime; 1,628 .lfrbuild-portal marker files declare bundle membership in the single portal build; build-dist.xml + app.server.properties assemble one app-server bundle; workspaces/ (16,536 files of sample/demo client workspaces) and cloud/ artifacts are out of application scope",
+    "loc": "cloc 2.10 list-file method from git ls-files; loc_total excludes vendored (modules/third-party 1,071 files, lib/, node_modules/, oss-licenses/, LICENSES/, classes/) = 17,755,221; loc_application further excludes workspaces/, cloud/, tools/, sql/, definitions/, benchmarks/, learn-resources/, portal-test/, modules/{test,sdk,frontend-sdk,aspectj}/, support-tomcat/, and test dirs (test/, testIntegration/, __tests__, *-test* bundle dirs), counting code languages only (Java 7,076,764; TypeScript 330,986; JavaScript 326,037; JSP 220,050; SCSS 168,839; CSS 45,098; FreeMarker 39,167; Groovy 747) = 8,207,688; raw JSONs in data/raw/liferay/; note: ServiceBuilder-generated Java is checked in and counted (logged in module map)",
+    "module_map": "mechanical bnd.bnd census at pinned SHA: 2,676 bnd.bnd under modules/ + 8 top-level; kept 1,690 production bundles (apps 1,478, core 24, dxp 152, util 36; test-pattern dirs excluded) + 6 top-level bundles (portal-kernel, portal-impl, util-bridges, util-java, util-slf4j, util-taglib) = 1,696 named; excluded areas: modules/test (39), modules/sdk (166, tooling), modules/third-party (221, vendored), modules/aspectj (4), portal-test, support-tomcat; frozen in data/module-maps/liferay.{md,json}",
+    "boundary_decl": "one bnd.bnd per bundle with Bundle-SymbolicName + Export-Package (e.g. modules/apps/blogs/blogs-api/bnd.bnd exports com.liferay.blogs.* packages); Import-Package computed/verified by bnd at build; declared graph + public surface in one artifact (parsing deferred to Phase 3 per blind rule)",
+    "boundary_enforcement": "structural: each bundle compiles against only the dependency list in its own build.gradle (e.g. modules/apps/blogs/blogs-service/build.gradle); bnd generates and verifies the OSGi manifest; the OSGi runtime refuses unresolved Import-Package at deploy; com.liferay.baseline plugin (modules/build.gradle:527) runs bnd baseline semantic-version checks on exported packages",
+    "boundary_ci_blocking": "true: enforcement is compile-level, so any pipeline that builds fails on an undeclared cross-bundle reference; in-tree CI entry points modules/init-ci.gradle and build-test-batch.xml; primary CI is Liferay's internal Jenkins (ci.liferay.com), config not in-tree (judgment logged)",
+    "merge_convention": "0 merge commits in 400 sampled across the 24-month window and 0 '(#NNNN)' squash suffixes in 100 recent subjects; linear LPD-/LPS- ticket-prefixed commits (98/100); rebase integrator workflow"
+  },
+  "notes": "Flagship group-A OSGi specimen; the richest ground truth in the study (Import-Package/Export-Package = declared graph + public surface, machine-readable, plus bnd baseline semver as a contract-stability signal for Study A). Giant-sampling WILL trigger in Phase 3 on BOTH dimensions: loc_application 8.21M > 3M and 1,696 modules > 200; composition skew logged in the module map (1,478 of 1,696 bundles under modules/apps, typically api/impl/web triplets; portal-kernel/portal-impl are the expected centrality core). DXP-edition bundles (modules/dxp, 152) included: same tree, same build, same mechanism; licensing boundary, not architectural. ServiceBuilder-generated Java is checked in and counted in LOC (caveat logged). CCI in Phase 3 needs history the depth-1 clone lacks: deepen with --filter=blob:none or fetch --deepen; at ~152k commits/24mo windows N=50/N=200 are tiny slices, 12-month window will be heavy. Per-PR CCI likely n/c no-pr-linkage (rebase workflow, ticket-prefixed commits, no PR suffixes). Known invisible channels for Phase 3 quantification: OSGi Declarative Services (@Component/@Reference registry wiring), ServiceTracker, EventAdmin, Liferay MessageBus, META-INF/services. Blind rule respected: no dependency graph, CCI, or ISI computed."
+}

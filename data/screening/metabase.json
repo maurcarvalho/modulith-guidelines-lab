@@ -1,0 +1,39 @@
+{
+  "name": "metabase/metabase",
+  "url": "https://github.com/metabase/metabase.git",
+  "sha": "3df32386973f087c532367ed11ecf37739567020",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "Clojure + TypeScript",
+  "loc_total": 3345240,
+  "loc_application": 799396,
+  "commits24mo": 10904,
+  "history_years": 11.5,
+  "modules_named": 215,
+  "map_method": "explicit-boundary-config (.clj-kondo/config/modules/config.edn :metabase/modules declares 200 backend modules with api/uses/friends/model-exports; + 15 modules/drivers/* plugin units)",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "github-automation-metabase <166700802+github-automation-metabase@users.noreply.github.com>",
+    "github-actions[bot]",
+    "metabase-bot[bot]",
+    "mendral-app[bot]",
+    "use-tusk[bot]"
+  ],
+  "boundary_decl": "other",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2015-02-02, HEAD 2026-07-17 (~11.5 years)",
+    "activity": "11481 non-merge commits in 24 months minus 577 bot/service-account commits (Amendment 2 pattern + audit: github-automation-metabase 518, github-actions[bot] 34, metabase-bot[bot] 18, mendral-app[bot] 4, use-tusk[bot] 3) = 10904",
+    "monolith": "single uberjar built by bin/build.sh (Dockerfile single image; MB_EDITION=ee compiles enterprise/ into the same jar; frontend bundled into jar resources); 15 modules/drivers/* built as plugin jars loaded into the same JVM via src/metabase/plugins classloader",
+    "loc": "data/raw/metabase/cloc_total.json (repo minus .git/node_modules/.yarn; SUM 3345240, PO locales 732k and JSON 610k inflate it) and cloc_app.json (tests/e2e/locales/resources/docs/tooling excluded); loc_application = source languages only = 799396 (TypeScript 491159, Clojure 239231, ClojureC 37970, rest CSS/JS/CLJS/JSX/SQL/HTML); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "200 modules declared in .clj-kondo/config/modules/config.edn (140 OSS = src/metabase/<m>/**, 60 enterprise/<m> = enterprise/backend/src/metabase_enterprise/<m>/**) + 15 driver plugins; 0 undeclared dirs either side; connection-pool declared with no source at HEAD; coverage 1.0 over backend scope, residual null; frozen in data/module-maps/metabase.{md,json}",
+    "merge_convention": "4 merge vs 11481 non-merge commits in 24mo; 11450/11481 subjects end in (#NNNN)",
+    "boundary_decl": "custom clj-kondo linter :metabase/modules (dictionary enum 'other'): per-module api namespaces, allowed uses (a declared dependency graph), friends, model-exports/imports; frontend additionally declares eslint-plugin-boundaries elements in frontend/lint/module-boundaries.mjs (eslint.config.module-boundaries.mjs); drivers declare deps in modules/drivers/deps.edn",
+    "boundary_enforcement": "dedicated-tool: clj-kondo custom hook enforces module API + allowed uses; linter level :warning, clj-kondo exits 2 on warnings and mage propagates it (mage/src/mage/kondo.clj System/exit)",
+    "boundary_ci_blocking": "be-linter-clj-kondo job in .github/workflows/backend.yml runs ./bin/mage kondo; nonzero exit fails the job"
+  },
+  "notes": "Ground-truth claim (modules/drivers/*) confirmed and superseded by a richer artifact at HEAD: the :metabase/modules kondo config declares module identity AND edges (:uses sets), so edges_declared will be computable, unusual for group B. Scope decision logged in data/module-maps/metabase.md: Clojure backend is the mapped partition; TypeScript frontend (491k LOC) counts toward loc_application but stays unmapped (own eslint-boundaries system, recorded as adoption evidence). 215 modules > 200 triggers the giant-repo sampling rule at measurement; stratify the random draw across 140 core / 60 enterprise-extension / 15 thin-driver strata. Escape hatches to quantify in Study B: :any sentinels, :friends, :model-imports :bypass, kondo ignore suppressions. Invisible channels: Toucan2 :model/X keywords, cross-module defmethod on the driver SPI multimethods, metabase.events topics, plugin classloader + metabase-plugin.yaml lazy loading, defsetting registry, requiring-resolve indirection. mage/src/mage/modules.clj drives affected-module CI test selection (ci_scope evidence)."
+}

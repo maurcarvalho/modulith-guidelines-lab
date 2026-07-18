@@ -1,0 +1,713 @@
+{
+ "modules": {
+  "app-advisor": [
+   "apps/advisor/**"
+  ],
+  "app-alerting-alertenrichment": [
+   "apps/alerting/alertenrichment/**"
+  ],
+  "app-alerting-notifications": [
+   "apps/alerting/notifications/**"
+  ],
+  "app-alerting-rules": [
+   "apps/alerting/rules/**"
+  ],
+  "app-annotation": [
+   "apps/annotation/**"
+  ],
+  "app-collections": [
+   "apps/collections/**"
+  ],
+  "app-correlations": [
+   "apps/correlations/**"
+  ],
+  "app-dashboard": [
+   "apps/dashboard/**"
+  ],
+  "app-dashvalidator": [
+   "apps/dashvalidator/**"
+  ],
+  "app-folder": [
+   "apps/folder/**"
+  ],
+  "app-iam": [
+   "apps/iam/**"
+  ],
+  "app-live": [
+   "apps/live/**"
+  ],
+  "app-logsdrilldown": [
+   "apps/logsdrilldown/**"
+  ],
+  "app-playlist": [
+   "apps/playlist/**"
+  ],
+  "app-plugins": [
+   "apps/plugins/**"
+  ],
+  "app-preferences": [
+   "apps/preferences/**"
+  ],
+  "app-provisioning": [
+   "apps/provisioning/**"
+  ],
+  "app-quotas": [
+   "apps/quotas/**"
+  ],
+  "app-scope": [
+   "apps/scope/**"
+  ],
+  "app-secret": [
+   "apps/secret/**"
+  ],
+  "app-shorturl": [
+   "apps/shorturl/**"
+  ],
+  "lib-apimachinery": [
+   "pkg/apimachinery/**"
+  ],
+  "lib-apiserver": [
+   "pkg/apiserver/**"
+  ],
+  "lib-infra-features": [
+   "pkg/infra/features/**"
+  ],
+  "lib-plugins": [
+   "pkg/plugins/**"
+  ],
+  "lib-storage-unified-resource-kv": [
+   "pkg/storage/unified/resource/kv/**"
+  ],
+  "lib-storage-unified-resourcepb": [
+   "pkg/storage/unified/resourcepb/**"
+  ],
+  "lib-util-sqlite": [
+   "pkg/util/sqlite/**"
+  ],
+  "plugin-datasource-alertmanager": [
+   "public/app/plugins/datasource/alertmanager/**"
+  ],
+  "plugin-datasource-azuremonitor": [
+   "public/app/plugins/datasource/azuremonitor/**",
+   "pkg/tsdb/azuremonitor/**"
+  ],
+  "plugin-datasource-cloudwatch": [
+   "public/app/plugins/datasource/cloudwatch/**",
+   "pkg/tsdb/cloudwatch/**"
+  ],
+  "plugin-datasource-dashboard": [
+   "public/app/plugins/datasource/dashboard/**"
+  ],
+  "plugin-datasource-grafana-postgresql-datasource": [
+   "public/app/plugins/datasource/grafana-postgresql-datasource/**",
+   "pkg/tsdb/grafana-postgresql-datasource/**"
+  ],
+  "plugin-datasource-grafana-testdata-datasource": [
+   "public/app/plugins/datasource/grafana-testdata-datasource/**",
+   "pkg/tsdb/grafana-testdata-datasource/**"
+  ],
+  "plugin-datasource-grafana": [
+   "public/app/plugins/datasource/grafana/**",
+   "pkg/tsdb/grafanads/**"
+  ],
+  "plugin-datasource-graphite": [
+   "public/app/plugins/datasource/graphite/**",
+   "pkg/tsdb/graphite/**"
+  ],
+  "plugin-datasource-influxdb": [
+   "public/app/plugins/datasource/influxdb/**",
+   "pkg/tsdb/influxdb/**"
+  ],
+  "plugin-datasource-jaeger": [
+   "public/app/plugins/datasource/jaeger/**",
+   "pkg/tsdb/jaeger/**"
+  ],
+  "plugin-datasource-loki": [
+   "public/app/plugins/datasource/loki/**",
+   "pkg/tsdb/loki/**"
+  ],
+  "plugin-datasource-mixed": [
+   "public/app/plugins/datasource/mixed/**"
+  ],
+  "plugin-datasource-mysql": [
+   "public/app/plugins/datasource/mysql/**",
+   "pkg/tsdb/mysql/**"
+  ],
+  "plugin-datasource-prometheus": [
+   "public/app/plugins/datasource/prometheus/**",
+   "pkg/tsdb/prometheus/**"
+  ],
+  "plugin-panel-alertlist": [
+   "public/app/plugins/panel/alertlist/**"
+  ],
+  "plugin-panel-annolist": [
+   "public/app/plugins/panel/annolist/**"
+  ],
+  "plugin-panel-barchart": [
+   "public/app/plugins/panel/barchart/**"
+  ],
+  "plugin-panel-bargauge": [
+   "public/app/plugins/panel/bargauge/**"
+  ],
+  "plugin-panel-candlestick": [
+   "public/app/plugins/panel/candlestick/**"
+  ],
+  "plugin-panel-canvas": [
+   "public/app/plugins/panel/canvas/**"
+  ],
+  "plugin-panel-dashlist": [
+   "public/app/plugins/panel/dashlist/**"
+  ],
+  "plugin-panel-debug": [
+   "public/app/plugins/panel/debug/**"
+  ],
+  "plugin-panel-flamegraph": [
+   "public/app/plugins/panel/flamegraph/**"
+  ],
+  "plugin-panel-gauge": [
+   "public/app/plugins/panel/gauge/**"
+  ],
+  "plugin-panel-geomap": [
+   "public/app/plugins/panel/geomap/**"
+  ],
+  "plugin-panel-gettingstarted": [
+   "public/app/plugins/panel/gettingstarted/**"
+  ],
+  "plugin-panel-heatmap": [
+   "public/app/plugins/panel/heatmap/**"
+  ],
+  "plugin-panel-histogram": [
+   "public/app/plugins/panel/histogram/**"
+  ],
+  "plugin-panel-live": [
+   "public/app/plugins/panel/live/**"
+  ],
+  "plugin-panel-logs": [
+   "public/app/plugins/panel/logs/**"
+  ],
+  "plugin-panel-logstable": [
+   "public/app/plugins/panel/logstable/**"
+  ],
+  "plugin-panel-news": [
+   "public/app/plugins/panel/news/**"
+  ],
+  "plugin-panel-nodeGraph": [
+   "public/app/plugins/panel/nodeGraph/**"
+  ],
+  "plugin-panel-piechart": [
+   "public/app/plugins/panel/piechart/**"
+  ],
+  "plugin-panel-stat": [
+   "public/app/plugins/panel/stat/**"
+  ],
+  "plugin-panel-state-timeline": [
+   "public/app/plugins/panel/state-timeline/**"
+  ],
+  "plugin-panel-status-history": [
+   "public/app/plugins/panel/status-history/**"
+  ],
+  "plugin-panel-table": [
+   "public/app/plugins/panel/table/**"
+  ],
+  "plugin-panel-text": [
+   "public/app/plugins/panel/text/**"
+  ],
+  "plugin-panel-timeseries": [
+   "public/app/plugins/panel/timeseries/**"
+  ],
+  "plugin-panel-traces": [
+   "public/app/plugins/panel/traces/**"
+  ],
+  "plugin-panel-trend": [
+   "public/app/plugins/panel/trend/**"
+  ],
+  "plugin-panel-welcome": [
+   "public/app/plugins/panel/welcome/**"
+  ],
+  "plugin-panel-xychart": [
+   "public/app/plugins/panel/xychart/**"
+  ],
+  "fe-grafana-alerting": [
+   "packages/grafana-alerting/**"
+  ],
+  "fe-grafana-api-clients": [
+   "packages/grafana-api-clients/**"
+  ],
+  "fe-grafana-data": [
+   "packages/grafana-data/**"
+  ],
+  "fe-grafana-flamegraph": [
+   "packages/grafana-flamegraph/**"
+  ],
+  "fe-grafana-i18n": [
+   "packages/grafana-i18n/**"
+  ],
+  "fe-grafana-o11y-ds-frontend": [
+   "packages/grafana-o11y-ds-frontend/**"
+  ],
+  "fe-grafana-openapi": [
+   "packages/grafana-openapi/**"
+  ],
+  "fe-grafana-runtime": [
+   "packages/grafana-runtime/**"
+  ],
+  "fe-grafana-schema": [
+   "packages/grafana-schema/**"
+  ],
+  "fe-grafana-sql": [
+   "packages/grafana-sql/**"
+  ],
+  "fe-grafana-ui": [
+   "packages/grafana-ui/**"
+  ],
+  "fe-feature-actions": [
+   "public/app/features/actions/**"
+  ],
+  "fe-feature-admin": [
+   "public/app/features/admin/**"
+  ],
+  "fe-feature-alerting": [
+   "public/app/features/alerting/**"
+  ],
+  "fe-feature-annotations": [
+   "public/app/features/annotations/**"
+  ],
+  "fe-feature-apiserver": [
+   "public/app/features/apiserver/**"
+  ],
+  "fe-feature-auth-config": [
+   "public/app/features/auth-config/**"
+  ],
+  "fe-feature-bookmarks": [
+   "public/app/features/bookmarks/**"
+  ],
+  "fe-feature-browse-dashboards": [
+   "public/app/features/browse-dashboards/**"
+  ],
+  "fe-feature-canvas": [
+   "public/app/features/canvas/**"
+  ],
+  "fe-feature-commandPalette": [
+   "public/app/features/commandPalette/**"
+  ],
+  "fe-feature-connections": [
+   "public/app/features/connections/**"
+  ],
+  "fe-feature-correlations": [
+   "public/app/features/correlations/**"
+  ],
+  "fe-feature-dashboard": [
+   "public/app/features/dashboard/**"
+  ],
+  "fe-feature-dashboard-scene": [
+   "public/app/features/dashboard-scene/**"
+  ],
+  "fe-feature-datasources": [
+   "public/app/features/datasources/**"
+  ],
+  "fe-feature-dimensions": [
+   "public/app/features/dimensions/**"
+  ],
+  "fe-feature-explore": [
+   "public/app/features/explore/**"
+  ],
+  "fe-feature-expressions": [
+   "public/app/features/expressions/**"
+  ],
+  "fe-feature-folders": [
+   "public/app/features/folders/**"
+  ],
+  "fe-feature-geo": [
+   "public/app/features/geo/**"
+  ],
+  "fe-feature-gops": [
+   "public/app/features/gops/**"
+  ],
+  "fe-feature-home": [
+   "public/app/features/home/**"
+  ],
+  "fe-feature-inspector": [
+   "public/app/features/inspector/**"
+  ],
+  "fe-feature-invites": [
+   "public/app/features/invites/**"
+  ],
+  "fe-feature-library-panels": [
+   "public/app/features/library-panels/**"
+  ],
+  "fe-feature-live": [
+   "public/app/features/live/**"
+  ],
+  "fe-feature-logs": [
+   "public/app/features/logs/**"
+  ],
+  "fe-feature-manage-dashboards": [
+   "public/app/features/manage-dashboards/**"
+  ],
+  "fe-feature-migrate-to-cloud": [
+   "public/app/features/migrate-to-cloud/**"
+  ],
+  "fe-feature-notebook": [
+   "public/app/features/notebook/**"
+  ],
+  "fe-feature-notifications": [
+   "public/app/features/notifications/**"
+  ],
+  "fe-feature-org": [
+   "public/app/features/org/**"
+  ],
+  "fe-feature-panel": [
+   "public/app/features/panel/**"
+  ],
+  "fe-feature-panel-screenshot": [
+   "public/app/features/panel-screenshot/**"
+  ],
+  "fe-feature-playlist": [
+   "public/app/features/playlist/**"
+  ],
+  "fe-feature-plugins": [
+   "public/app/features/plugins/**"
+  ],
+  "fe-feature-profile": [
+   "public/app/features/profile/**"
+  ],
+  "fe-feature-provisioning": [
+   "public/app/features/provisioning/**"
+  ],
+  "fe-feature-query": [
+   "public/app/features/query/**"
+  ],
+  "fe-feature-runtime": [
+   "public/app/features/runtime/**"
+  ],
+  "fe-feature-sandbox": [
+   "public/app/features/sandbox/**"
+  ],
+  "fe-feature-scopes": [
+   "public/app/features/scopes/**"
+  ],
+  "fe-feature-search": [
+   "public/app/features/search/**"
+  ],
+  "fe-feature-serviceaccounts": [
+   "public/app/features/serviceaccounts/**"
+  ],
+  "fe-feature-stars": [
+   "public/app/features/stars/**"
+  ],
+  "fe-feature-support-bundles": [
+   "public/app/features/support-bundles/**"
+  ],
+  "fe-feature-table": [
+   "public/app/features/table/**"
+  ],
+  "fe-feature-teams": [
+   "public/app/features/teams/**"
+  ],
+  "fe-feature-templating": [
+   "public/app/features/templating/**"
+  ],
+  "fe-feature-theme-playground": [
+   "public/app/features/theme-playground/**"
+  ],
+  "fe-feature-trails": [
+   "public/app/features/trails/**"
+  ],
+  "fe-feature-transformers": [
+   "public/app/features/transformers/**"
+  ],
+  "fe-feature-users": [
+   "public/app/features/users/**"
+  ],
+  "fe-feature-variables": [
+   "public/app/features/variables/**"
+  ],
+  "fe-feature-variables-management": [
+   "public/app/features/variables-management/**"
+  ],
+  "fe-feature-visualization": [
+   "public/app/features/visualization/**"
+  ],
+  "svc-accesscontrol": [
+   "pkg/services/accesscontrol/**"
+  ],
+  "svc-annotations": [
+   "pkg/services/annotations/**"
+  ],
+  "svc-anonymous": [
+   "pkg/services/anonymous/**"
+  ],
+  "svc-apikey": [
+   "pkg/services/apikey/**"
+  ],
+  "svc-apiserver": [
+   "pkg/services/apiserver/**"
+  ],
+  "svc-auth": [
+   "pkg/services/auth/**"
+  ],
+  "svc-authapi": [
+   "pkg/services/authapi/**"
+  ],
+  "svc-authn": [
+   "pkg/services/authn/**"
+  ],
+  "svc-authz": [
+   "pkg/services/authz/**"
+  ],
+  "svc-caching": [
+   "pkg/services/caching/**"
+  ],
+  "svc-cleanup": [
+   "pkg/services/cleanup/**"
+  ],
+  "svc-cloudmigration": [
+   "pkg/services/cloudmigration/**"
+  ],
+  "svc-contexthandler": [
+   "pkg/services/contexthandler/**"
+  ],
+  "svc-correlations": [
+   "pkg/services/correlations/**"
+  ],
+  "svc-dashboardimport": [
+   "pkg/services/dashboardimport/**"
+  ],
+  "svc-dashboards": [
+   "pkg/services/dashboards/**"
+  ],
+  "svc-dashboardsnapshots": [
+   "pkg/services/dashboardsnapshots/**"
+  ],
+  "svc-dashboardversion": [
+   "pkg/services/dashboardversion/**"
+  ],
+  "svc-datasourceproxy": [
+   "pkg/services/datasourceproxy/**"
+  ],
+  "svc-datasources": [
+   "pkg/services/datasources/**"
+  ],
+  "svc-diagnostics": [
+   "pkg/services/diagnostics/**"
+  ],
+  "svc-dsquerierclient": [
+   "pkg/services/dsquerierclient/**"
+  ],
+  "svc-encryption": [
+   "pkg/services/encryption/**"
+  ],
+  "svc-extsvcauth": [
+   "pkg/services/extsvcauth/**"
+  ],
+  "svc-featuremgmt": [
+   "pkg/services/featuremgmt/**"
+  ],
+  "svc-folder": [
+   "pkg/services/folder/**"
+  ],
+  "svc-folderreconcile": [
+   "pkg/services/folderreconcile/**"
+  ],
+  "svc-frontend": [
+   "pkg/services/frontend/**"
+  ],
+  "svc-gcom": [
+   "pkg/services/gcom/**"
+  ],
+  "svc-grpcserver": [
+   "pkg/services/grpcserver/**"
+  ],
+  "svc-hooks": [
+   "pkg/services/hooks/**"
+  ],
+  "svc-kmsproviders": [
+   "pkg/services/kmsproviders/**"
+  ],
+  "svc-ldap": [
+   "pkg/services/ldap/**"
+  ],
+  "svc-libraryelements": [
+   "pkg/services/libraryelements/**"
+  ],
+  "svc-librarypanels": [
+   "pkg/services/librarypanels/**"
+  ],
+  "svc-licensing": [
+   "pkg/services/licensing/**"
+  ],
+  "svc-live": [
+   "pkg/services/live/**"
+  ],
+  "svc-login": [
+   "pkg/services/login/**"
+  ],
+  "svc-loginattempt": [
+   "pkg/services/loginattempt/**"
+  ],
+  "svc-navtree": [
+   "pkg/services/navtree/**"
+  ],
+  "svc-ngalert": [
+   "pkg/services/ngalert/**"
+  ],
+  "svc-notifications": [
+   "pkg/services/notifications/**"
+  ],
+  "svc-oauthtoken": [
+   "pkg/services/oauthtoken/**"
+  ],
+  "svc-org": [
+   "pkg/services/org/**"
+  ],
+  "svc-plugindashboards": [
+   "pkg/services/plugindashboards/**"
+  ],
+  "svc-pluginsintegration": [
+   "pkg/services/pluginsintegration/**"
+  ],
+  "svc-preference": [
+   "pkg/services/preference/**"
+  ],
+  "svc-promtypemigration": [
+   "pkg/services/promtypemigration/**"
+  ],
+  "svc-provisioning": [
+   "pkg/services/provisioning/**"
+  ],
+  "svc-publicdashboards": [
+   "pkg/services/publicdashboards/**"
+  ],
+  "svc-query": [
+   "pkg/services/query/**"
+  ],
+  "svc-queryhistory": [
+   "pkg/services/queryhistory/**"
+  ],
+  "svc-quota": [
+   "pkg/services/quota/**"
+  ],
+  "svc-rendering": [
+   "pkg/services/rendering/**"
+  ],
+  "svc-scimutil": [
+   "pkg/services/scimutil/**"
+  ],
+  "svc-screenshot": [
+   "pkg/services/screenshot/**"
+  ],
+  "svc-search": [
+   "pkg/services/search/**"
+  ],
+  "svc-searchusers": [
+   "pkg/services/searchusers/**"
+  ],
+  "svc-secrets": [
+   "pkg/services/secrets/**"
+  ],
+  "svc-serviceaccounts": [
+   "pkg/services/serviceaccounts/**"
+  ],
+  "svc-setting": [
+   "pkg/services/setting/**"
+  ],
+  "svc-shorturls": [
+   "pkg/services/shorturls/**"
+  ],
+  "svc-signingkeys": [
+   "pkg/services/signingkeys/**"
+  ],
+  "svc-sqlstore": [
+   "pkg/services/sqlstore/**"
+  ],
+  "svc-ssosettings": [
+   "pkg/services/ssosettings/**"
+  ],
+  "svc-star": [
+   "pkg/services/star/**"
+  ],
+  "svc-stats": [
+   "pkg/services/stats/**"
+  ],
+  "svc-store": [
+   "pkg/services/store/**"
+  ],
+  "svc-supportbundles": [
+   "pkg/services/supportbundles/**"
+  ],
+  "svc-tag": [
+   "pkg/services/tag/**"
+  ],
+  "svc-team": [
+   "pkg/services/team/**"
+  ],
+  "svc-temp_user": [
+   "pkg/services/temp_user/**"
+  ],
+  "svc-updatemanager": [
+   "pkg/services/updatemanager/**"
+  ],
+  "svc-user": [
+   "pkg/services/user/**"
+  ],
+  "svc-validations": [
+   "pkg/services/validations/**"
+  ]
+ },
+ "exclude": [
+  ".git/**",
+  "node_modules/**",
+  "public/vendor/**",
+  "pkg/generated/**",
+  "pkg/mocks/**",
+  "pkg/tests/**",
+  "e2e-playwright/**",
+  "devenv/**",
+  "docs/**",
+  "emails/**",
+  "hack/**",
+  "scripts/**",
+  "packaging/**",
+  "grafana-mixin/**",
+  "kinds/**",
+  "cue.mod/**",
+  "public/locales/**",
+  "public/test/**",
+  "contribute/**",
+  "**/testdata/**",
+  "**/test-data/**",
+  "**/fixtures/**",
+  "**/__fixtures__/**",
+  "**/__mocks__/**",
+  "**/mocks/**",
+  "**/__snapshots__/**",
+  "public/dashboards/**",
+  "public/gazetteer/**",
+  "public/maps/**",
+  "public/img/**",
+  "public/fonts/**",
+  "apps/example/**",
+  "pkg/build/wire/**",
+  "pkg/codegen/**",
+  "pkg/plugins/codegen/**",
+  "packages/grafana-eslint-rules/**",
+  "packages/grafana-plugin-configs/**",
+  "packages/grafana-test-utils/**",
+  "packages/grafana-e2e-selectors/**",
+  "packages/get-document/**",
+  "packages/mapbox-jsonlint-lines-primitives/**",
+  "**/*_test.go",
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/*.test.js",
+  "**/*.test.jsx",
+  "**/*.spec.ts",
+  "**/*.spec.tsx",
+  "**/*_gen.go",
+  "**/*.gen.go",
+  "**/*.pb.go",
+  "**/zz_generated*.go",
+  "**/*_generated.go"
+ ],
+ "residual": "grafana-core-residual"
+}

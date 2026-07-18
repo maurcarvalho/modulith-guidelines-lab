@@ -1,0 +1,39 @@
+{
+  "name": "elastic/elasticsearch",
+  "url": "https://github.com/elastic/elasticsearch.git",
+  "sha": "1ced785cfb634fcaa70eaf653b82b380a70fd837",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "ecosystem": "jvm",
+  "loc_total": 5996061,
+  "loc_application": 2212673,
+  "commits24mo": 17932,
+  "history_years": 16.4,
+  "modules_named": 182,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "elasticsearchmachine <58790826+elasticsearchmachine@users.noreply.github.com> (backport/auto service account, 4365 commits/24mo)",
+    "elasticsearchmachine <infra-root+elasticsearchmachine@elastic.co> (same account, second email, 330 commits/24mo)",
+    "elastic-renovate-prod[bot] <174716857+elastic-renovate-prod[bot]@users.noreply.github.com>",
+    "elastic-vault-github-plugin-prod[bot] <150874479+elastic-vault-github-plugin-prod[bot]@users.noreply.github.com>",
+    "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+  ],
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history_depth": "first commit 2010-02-08 (git log --reverse); 103,143 commits on main at pin; HEAD dated 2026-07-17",
+    "activity": "22,718 non-merge commits since 2024-07-17; 17,932 after bot exclusion (Amendment 2 pattern + per-repo service account elasticsearchmachine under two emails, 4,695 commits); commands in data/raw/elasticsearch/commands.sh",
+    "monolith_criterion": "single deployable server platform per node: distribution/archives builds one tar/zip per OS/arch containing server + libs + every bundled module (distribution/build.gradle line 179 iterates project(':modules').subprojects; x-pack modules bundled at line 229) + shipped CLI tools; each cluster node runs that one artifact as a single JVM process. Database-server pattern (one program, replicated), not the kubernetes orchestrator pattern (multiple distinct binaries); client/* are separately published client jars, excluded from scope. Judgment: passes; reasoning logged in data/module-maps/elasticsearch.md",
+    "size_gate": "cloc 2.10: loc_total 5,996,061 (--git HEAD, whole tree, nothing vendored); loc_application 2,212,673 = code languages (Java 2,198,386; StringTemplate .st codegen templates 9,821; ANTLR 2,546; XSD 1,499; SQL 285; protobuf 31; shell/batch 65) over src/main of server+libs+modules+plugins+x-pack/plugin+x-pack/libs+distribution/tools, excluding plugins/examples and CSV/JSON/YAML/Properties/TOML/Markdown/Text data",
+    "module_map": "182 named modules derived mechanically (any dir with its own build.gradle under the production scopes): server 1, libs 32, modules 33, plugins 15 (examples excluded), x-pack/plugin 91, x-pack/libs 1, distribution/tools 9; nested subprojects fold into their top-level unit; residual null, deployable-scope coverage 1.0; transparency: 17,019/18,351 = 0.927 of repo-wide src/main Java files in named modules (rest is non-deployable client/test-framework/benchmarks/packaging code); frozen at data/module-maps/elasticsearch.{md,json}",
+    "boundary_decl": "'other' = Gradle multi-project boundaries: settings.gradle addSubProjects over libs/modules/plugins/x-pack (lines 161-168); per-module build.gradle with declared inter-project dependencies; esplugin{} descriptors on shipped modules/plugins (generated plugin-descriptor.properties); 115 JPMS module-info.java descriptors in production src/main add compiler-enforced requires/exports",
+    "boundary_enforcement": "structural: Gradle compile classpath isolation (a module can only reference projects its build.gradle declares; undeclared cross-project references fail compilation) plus JPMS exports/requires enforced by javac for the 115 module-info.java projects; no dedicated boundary tool (no ArchUnit boundary suite found)",
+    "boundary_ci_blocking": ".buildkite/pipelines/pull-request/part-1.yml..part-N run .ci/scripts/run-gradle.sh checkPartN; compilation of the full multi-project build is part of check, so an undeclared cross-module reference fails the PR pipeline",
+    "merge_convention": "26/30 most recent non-merge subjects end in '(#NNNNN)'; 455 merge commits vs 22,718 non-merge in the 24-month window: squash"
+  },
+  "notes": "Canonical group A JVM subject: the modules/ + plugins/ + x-pack plugin architecture is the boundary mechanism claimed in repos.json and it is found intact at HEAD, with two machine-readable declaration layers (Gradle project graph, JPMS module-info) available as declared-graph ground truth for Study B. loc_application 2.21M sits inside the claimed ~2-3M tier; 182 modules < 200 and LOC < 3M, so the giant-repo sampling rule is NOT triggered (close to the line; recheck at Study B). Guarded-edge idioms noted for later: esplugin extendedPlugins, Gradle compileOnly vs api/implementation; invisible channels to quantify: META-INF/services SPI files, NamedWriteable/NamedXContent registries, plugin classloader reflection. License AGPL-3.0/Elastic-2.0/SSPL-1.0 triple: analysis permitted. Screening stayed blind: no dependency graph, no co-change, no ISI. Wall-clock ~55 min (clone ~20, gates ~20, map+artifacts ~15)."
+}

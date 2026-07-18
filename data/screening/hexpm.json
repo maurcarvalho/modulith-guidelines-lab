@@ -1,0 +1,32 @@
+{
+  "name": "hexpm/hexpm",
+  "url": "https://github.com/hexpm/hexpm.git",
+  "sha": "c8206d75fcceaff6d8531ad859cbfd4dae86672a",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "ecosystem": "elixir",
+  "loc_total": 94394,
+  "loc_application": 49329,
+  "commits24mo": 298,
+  "history_years": 12.5,
+  "modules_named": null,
+  "map_method": null,
+  "merge_convention": "squash",
+  "bot_authors": ["dependabot[bot] (84 commits in the 24-month window; only bot/service account found by the full author-name audit)"],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": false,
+  "exclusion_reason": "fails-size-gate",
+  "evidence": {
+    "history": "git log --reverse: first commit 2014-01-23, HEAD 2026-07-17 (~12.5 years); PASS",
+    "activity": "298 non-merge, bot-excluded commits since 2024-07-17 (382 raw minus 84 dependabot[bot]; Amendment 2 pattern plus full author audit found no other service accounts); PASS >= 200",
+    "monolith": "single Phoenix/OTP deployable: one mix.exs at root (no apps/ umbrella), one Dockerfile + docker-compose.yaml + rel/ release config, application code in lib/hexpm (domain) + lib/hexpm_web (web); PASS",
+    "size": "canonical cloc 2.10 (--fullpath --not-match-d for .git, deps, _build, node_modules, test, priv/static, priv/fake, assets/vendor; --not-match-f structure.sql; Markdown/Text/YAML/XML/Dockerfile/SVG excluded as docs/data) gives loc_application 49329 (Elixir 36860, Elixir Script 5153 = config + 153 hand-written migrations, HTML EEx 4564, JavaScript 1607, EEx 616, CSS 529) < 50000 -> FAIL, screening stopped at gate (d). This is already a generous scope: it counts priv/repo/migrations (4552) and 380 LOC of dev/test-support (factory.ex, factory/, fake.ex) shipped inside lib. Crossing 50k requires counting the generated pg_dump priv/repo/structure.sql (1103) or vendored highlight.js in assets/vendor (1656), neither defensible. loc_total 94394 is repo-wide minus vendored and includes the 28.7k-LOC test suite",
+    "module_map": "gate (e) not formally evaluated (stopped at gate d); viability noted for the record: lib/hexpm contains 13+ domain-named context directories (accounts, billing, block_address, cdn, diff, emails, hexdocs, oauth, preview, pwned, repository, security, short_urls, store), so a structural Phoenix-context map with >= 3 named modules would likely have been viable; no map files written per FAIL protocol",
+    "boundary": "no boundary/enforcement tooling: mix.exs and mix.lock contain no boundary library and no credo; CI workflows are main.yml (test) + codeql.yml + dependency-review/submission; consistent with the group C no-claim control profile",
+    "merge_convention": "170 merge commits vs 3113 total (~5.5%); 30 of the last 30 non-merge subjects end in (#NNNN); squash-dominant",
+    "commands": "data/raw/hexpm/commands.sh"
+  },
+  "notes": "CONTROL, seed flagged the size gate as the likely failure point and it is, but only marginally: 49329 vs 50000 (98.7% of the threshold). The failure is definitive under every honest scope variant; the only inclusions that push it over the line are generated (structure.sql pg_dump) or vendored (highlight.js) code. Gates (a)-(c) passed cleanly before the stop (12.5 years history, 298 active-window commits, unambiguous single Phoenix deployable). Ecosystem note: hexpm organizes lib/hexpm by Phoenix-context-style domain directories despite making no modularity claim, so gate (e) would plausibly have passed. Blind rule honored: no dependency graph, CCI, or ISI computed; no module-map files written per FAIL protocol. Screening wall-clock ~15 min."
+}

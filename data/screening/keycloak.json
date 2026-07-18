@@ -1,0 +1,37 @@
+{
+  "name": "keycloak/keycloak",
+  "url": "https://github.com/keycloak/keycloak.git",
+  "sha": "33695405ea86a5741dbe07f406b10a02aacb5a4b",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "JVM (Java/Quarkus) + React/TS consoles",
+  "loc_total": 1252160,
+  "loc_application": 488475,
+  "commits24mo": 5063,
+  "history_years": 13.0,
+  "modules_named": 19,
+  "map_method": "explicit-config (Maven multi-module reactor: root pom <modules> list, per-module pom <dependency> edges on org.keycloak groupId; SPI contract tier split into server-spi / server-spi-private modules with META-INF/services registrations layered on top)",
+  "merge_convention": "mixed",
+  "bot_authors": [
+    "dependabot[bot]",
+    "Weblate (bot)",
+    "Hosted Weblate"
+  ],
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2013-07-02, HEAD 2026-07-17 (13.0 years)",
+    "activity": "6086 non-merge commits in 24 months; 5063 after excluding dependabot[bot] (869, Amendment 2 pattern) and per-repo service accounts Weblate (bot) (151) + Hosted Weblate (3) found by author audit",
+    "monolith": "single Quarkus server deployable: quarkus/server (keycloak-quarkus-server-app) aggregates keycloak-quarkus-server + deployment; quarkus/dist assembles the distribution; admin and account consoles (js/apps) are compiled into and served by the same server; adapters/, operator/, docs/, distribution/ are profile-gated in the root pom (lines 1646-1777), not default reactor members",
+    "loc": "data/raw/keycloak/cloc_total.json (repo minus node_modules/target/themes-vendor: 1252160) and cloc_app.json (19 mapped module trees + js workspace, source languages Java/TS/JS/JSX/FTL/CSS/HTML, tests and spec files excluded: 488475); cloc 2.10 --fullpath --not-match-d",
+    "module_map": "19 named modules = top-level Maven module trees of the server platform (57 leaf poms), frozen in data/module-maps/keycloak.{md,json}; residual none, module_map_coverage 1.0 over mapped scope; js workspace scoped out of the graph but counted in loc_application (decision logged)",
+    "merge_convention": "0 merge commits vs 1667 non-merge in last 6 months; 209/400 recent subjects end in (#NNNN) (squash), remainder are individually rebase-landed PR commits => mixed squash/rebase",
+    "boundary_decl": "root pom.xml <modules> (lines 303-328) + per-module <dependency> edges on org.keycloak artifacts; SPI split server-spi (public contracts) / server-spi-private (internal contracts); 288 META-INF/services SPI registration files in mapped scope; enum 'other' = Maven reactor poms (not OSGi manifest, not archunit; no ArchUnit found in repo)",
+    "boundary_enforcement": "structural: Maven compile resolves cross-module references only against declared <dependency> edges; undeclared references fail the reactor build; no dedicated boundary checker present",
+    "boundary_ci_blocking": ".github/workflows/ci.yml job 'build' (Build Keycloak) runs the Maven build on every PR; final gate job aggregates all jobs via ./.github/actions/status-check, so build failure fails the pipeline"
+  },
+  "notes": "Ground truth found exactly as claimed (Maven modules + SPIs). The SPI mechanism is a two-tier declared contract surface (server-spi public, server-spi-private internal) with 288 META-INF/services files as declared SPI edges: parse these as a declared-edge channel at measurement time, distinct from pom dependency edges. Decomposition is SPI-kernel-shaped: services (1571 files) is the largest module and the application core; expect it to dominate fan-in/fan-out. Known invisible channels for measurement: ServiceLoader/KeycloakSessionFactory string-id provider lookup (session.getProvider(X.class, \"id\")), Quarkus build-time CDI wiring, FreeMarker theme bean references, reflection, JPA persistence.xml entity discovery. CCI caveat: mixed merge convention (rebase-landed multi-commit PRs) means commit-level CCI may undercount PR-level co-change; per-PR variant computable for the squash share only (209/400 recent commits carry PR linkage, just above the 50% threshold: re-check on the measurement window)."
+}

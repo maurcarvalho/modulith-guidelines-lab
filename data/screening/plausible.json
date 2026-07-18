@@ -1,0 +1,33 @@
+{
+  "name": "plausible/analytics",
+  "url": "https://github.com/plausible/analytics.git",
+  "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "elixir",
+  "loc_total": 635697,
+  "loc_application": 92164,
+  "commits24mo": 1442,
+  "history_years": 6.9,
+  "modules_named": 24,
+  "map_method": "structural",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "dependabot[bot]",
+    "blacksmith-sh[bot]"
+  ],
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2019-09-02, HEAD 2026-07-16 -> 6.9 years",
+    "activity": "1442 non-merge commits since 2024-07-17 after excluding standard bot pattern; per-repo audit found only dependabot[bot] and blacksmith-sh[bot], both caught by the standard pattern",
+    "monolith": "single mix.exs at repo root, single OTP release 'plausible' in mix.exs releases block, one Dockerfile; CE/EE are the same deployable (elixirc_paths compiles extra/lib into the EE build); tracker/ is a client-side script served by this app, e2e/ is a test harness",
+    "size": "cloc 2.10 on lib + extra/lib + assets/js + assets/css + tracker/src + tracker/installation_support, excluding tests/fixtures/data and JSON/Markdown: 92164 (Elixir 62759, TypeScript 20227, HTML EEx 4371, JavaScript 3988, CSS 587, EEx 232); loc_total 635697 is repo minus vendored and includes 307k fixture JSON + 60k priv locale YAML",
+    "module_map": "data/module-maps/plausible.md + .json: 24 named Phoenix-context modules (stats 56 files, teams 27, auth 24, imported 19, ingestion 18, site 18, ...) + residual core (424 files, of which plausible_web layer 345); coverage 0.392 (0.776 over the domain layer alone)",
+    "boundary": "no :boundary hex dep in mix.exs, no boundary checks in .credo.exs (style/readability only); CI (elixir.yml) runs mix format/credo diff/dialyzer, none boundary-aware; contexts are convention only"
+  },
+  "notes": "Seed fields re-verified live: group B claim holds as convention-only (Phoenix contexts under lib/plausible/ are real and well-populated, but nothing declares or enforces edges between them, so boundary_decl=none); claimed ~100-200k tier measures at 92k application LOC (636k repo-wide with fixtures/locales). EE overlay (extra/lib) compiles into the same deployable and maps into the same modules. module_map_coverage 0.392 is dominated by the undivided plausible_web delivery layer (345/424 residual files); domain-layer coverage alone is 0.776. Phase 3 channels to quantify: Phoenix.PubSub topics, Oban worker strings, Plausible.ee?/ce? compile-time polymorphism, apply/3, cross-context Ecto schema references. Blind rule honored: no dependency graph, CCI, or ISI computed."
+}

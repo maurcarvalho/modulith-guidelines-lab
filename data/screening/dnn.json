@@ -1,0 +1,37 @@
+{
+  "name": "dnnsoftware/Dnn.Platform",
+  "url": "https://github.com/dnnsoftware/Dnn.Platform.git",
+  "sha": "cd16387d02cbb224fd187f68efa034b352b09c8d",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "dotnet",
+  "loc_total": 722764,
+  "loc_application": 555167,
+  "commits24mo": 1449,
+  "history_years": 12.9,
+  "modules_named": 31,
+  "map_method": "explicit-config (.dnn XML package manifests: 59 at HEAD = 36 first-party + 23 vendored-packaging (Components/*, JavaScript Libraries/*, Build symbols); 36 first-party manifests -> 31 named modules after merging manifest pairs (RazorHost x2, ExportImport+Library, PersonaBar.Extensions + ClientSide frontends) and excluding 3 ContactList samples and the core ClientAPI packaging manifest; residual dnn-core (Library, DotNetNuke.* framework projects, HttpModules, Controls, Syndication, Website), coverage 0.495)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+    "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>",
+    "DNN Platform CI Bot <noreply@dnncommunity.org>"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "first GitHub commit 2013-08-13 (CodePlex import; project since 2002), HEAD 2026-07-14 (~12.9y); git log --reverse; 20972 commits total; PASS >= 2y",
+    "activity": "1672 non-merge commits since 2024-07-17 minus 223 bot-authored (dependabot[bot] 178, github-actions[bot] 31, DNN Platform CI Bot 14; Amendment 2 pattern + repo audit) = 1449; PASS >= 200",
+    "monolith": "single deployable ASP.NET web application at HEAD: DNN_Platform.sln builds into one Website/ root (DNN_Platform.build WebsitePath -> Website, all providers into Website/bin/Providers); one Cake pipeline (azure-pipelines.yml + build.ps1 target BuildAll) packages the platform installer; all 31 extensions ship in-tree and install into the same web app; PASS",
+    "size": "cloc 2.10: loc_application 555167 = C# 322378 + JavaScript 96633 + JSX 56118 + CSS 22666 + LESS 21770 + VB.NET 9950 + TypeScript 8203 + ASP.NET 7740 + SCSS 4173 + SQL 3011 + HTML 1551 + Razor 686 + XSLT 288; excludes tests (DNN Platform/Tests, Dnn.AdminExperience/Tests), vendored (Components/*, JavaScript Libraries/*, Website/Resources/Shared/components, node_modules), generated (obj/bin, designer files), .resx locales, Build tooling, XML/XSD manifests-and-schemas; loc_total 722764. Seed tier '~1M' overstates: application code is ~555k. PASS >= 50k",
+    "module_map": "31 named modules from 36 first-party .dnn manifests: 11 feature modules (CoreMessaging, DDRMenu, DnnExportImport, Groups, HTML, HtmlEditorManager, Journal, MemberDirectory, RazorHost, ResourceManager, TelerikRemoval), Console admin module, 4 connectors, Dnn.AuthServices.Jwt, 4 OAuth auth providers, 5 platform providers + 2 SMTP OAuth providers, Aperture skin, 3 admin-experience modules (PersonaBar.Extensions, PersonaBar.UI, EditBar). Residual dnn-core; module_map_coverage 0.495 (3000/6056 source files). Frozen in data/module-maps/dnn.{md,json}; PASS >= 3 named",
+    "boundary_decl": ".dnn XML package manifest per extension (package identity, owned folders, assemblies); manifests declare units and package-level version dependencies on core, NOT a cross-extension edge graph: edges_declared at manifest level will be near-n/c in Phase 3; the compiler-enforced csproj graph (79 csproj, 72 ProjectReference entries) is the parallel declared graph",
+    "boundary_enforcement": "structural: MSBuild csproj ProjectReference resolution enforces inter-project references at compile time (a reference absent from the csproj cannot compile); no dedicated boundary checker (no NetArchTest/ArchUnitNET architecture-test project found)",
+    "boundary_ci_blocking": ".github/workflows/ci.yml 'Build and Validate' builds the whole solution via Cake (build.ps1 --target=BuildAll) plus UnitTests target on every PR and push; compile failure fails the pipeline -> structural enforcement blocks",
+    "commands": "data/raw/dnn/commands.sh"
+  },
+  "notes": "Group B claim verified: 24-year modular CMS (12.9y of it on GitHub) whose .dnn manifests declare an in-tree extension ecosystem of 31 first-party modules over a large shared framework core (residual, ~50% of mapped files). Phase 3 flags: manifests declare units without cross-extension edges, so violations should be counted against the csproj ProjectReference graph (dotnet-native, exact); interesting .NET violation class is namespace-level reach-ins inside legal project references; invisible channels to count: Reflection.CreateObject/BuildManager string type loading, manifest-declared ascx control paths, IServiceCollection DI wiring, ModulePipeline, ServicesFramework web-API string routes; frontend is mixed WebForms-era JS + React (JSX 56k in PersonaBar ClientSide). Blind rule respected: no dependency graph, no CCI value, no ISI."
+}

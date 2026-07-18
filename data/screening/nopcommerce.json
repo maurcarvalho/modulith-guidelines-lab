@@ -1,0 +1,33 @@
+{
+  "name": "nopSolutions/nopCommerce",
+  "url": "https://github.com/nopSolutions/nopCommerce.git",
+  "sha": "08720d3f05c16e3636d0bac5b526a18d77b971fb",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "C# (.NET 10 / ASP.NET Core MVC)",
+  "loc_total": 449662,
+  "loc_application": 309158,
+  "commits24mo": 842,
+  "history_years": 16.0,
+  "modules_named": 32,
+  "map_method": "explicit-config (plugin projects: 32 directories under src/Plugins, each a separate csproj with a plugin.json manifest declaring SystemName/Group/Version to the runtime plugin loader; layered core = residual module)",
+  "merge_convention": "merge-commit",
+  "bot_authors": [],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history": "git log --reverse: first commit 2010-07-06, HEAD 2026-07-10 (16.0 years)",
+    "activity": "842 non-merge bot-excluded commits in 24 months (Amendment 2 pattern matched 0 authors; full-history author audit found no service accounts)",
+    "monolith": "single ASP.NET Core deployable: Dockerfile publishes Nop.Web.csproj and ENTRYPOINT is Nop.Web.dll; every plugin csproj redirects OutputPath into src/Presentation/Nop.Web/Plugins/<SystemName>, i.e. plugins ship inside the one Nop.Web application and are reflection-loaded at startup",
+    "loc": "data/raw/nopcommerce/cloc_total.json (repo minus wwwroot/lib, wwwroot/lib_npm, node_modules, bin, obj; cloc 2.10 --fullpath --not-match-d --timeout=0) = 449662; cloc_app.json (src/ minus Tests, App_Data locales/browscap, vendored; source languages C#+Razor+CSS+JS+HTML) = 309158; upgradescripts/ (53k SQL) excluded as historical data",
+    "module_map": "32 named plugin modules frozen in data/module-maps/nopcommerce.{md,json}; 32 plugin.json manifests 1:1 with plugin directories; residual 'core' = src/Libraries + src/Presentation (layered, not domain-partitioned); module_map_coverage 0.2504 (1122 of 4480 mapped source files in named modules)",
+    "merge_convention": "440 merge commits vs 842 non-merge in 24mo window; merge subjects 'Merge branch ... into develop'; only 3/200 recent non-merge subjects end in (#NNNN)",
+    "boundary_decl": "plugin.json per plugin (module-identity manifest; declares no edges); csproj gives the declared dependency edges: exactly 1 ProjectReference per plugin, all pointing at Nop.Web.csproj (pure star, no plugin-to-plugin references declared)",
+    "boundary_enforcement": "structural: MSBuild/Roslyn enforce ProjectReference (a plugin cannot compile against another plugin or bypass the declared reference); no dedicated boundary checker and no architecture tests found (no NetArchTest/ArchUnitNET in src/Tests)",
+    "boundary_ci_blocking": ".github/workflows/dotnet.yml runs dotnet restore + build + test on push and pull_request to develop; compile-time reference enforcement therefore fails the pipeline"
+  },
+  "notes": "Textbook group-B plugin platform: boundary mechanism is real (32 manifest-declared plugin projects, compiler-enforced references, CI-blocking build) but covers only ~25% of mapped source files; the remaining ~75% is a five-project layered core (Nop.Core/Data/Services + Nop.Web.Framework/Nop.Web) with domain namespaces repeated per layer and no boundary artifact, mapped as residual. Declared graph is a star: every plugin references the entire Nop.Web application (presentation included), so plugins depend on the whole core rather than a slim contract surface; expect the interesting measurement questions to be namespace-level reach INTO core layers and the runtime channels (INopStartup DI registrations, IConsumer<T> event bus, widget-zone and SystemName string identifiers, Razor view overrides). No bot traffic at all; low-ish but steady human commit volume (842/24mo) from a small core team."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "grafana/grafana",
+  "url": "https://github.com/grafana/grafana.git",
+  "sha": "5342253d0a4b144ab825c8ce055c7cff22fb105e",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "ecosystem": "go",
+  "loc_total": 3961893,
+  "loc_application": 1127914,
+  "commits24mo": 16978,
+  "history_years": 13.5,
+  "modules_named": 214,
+  "map_method": "explicit-config",
+  "merge_convention": "squash",
+  "bot_authors": [
+    "renovate[bot] <29139614+renovate[bot]@users.noreply.github.com> (927 commits/24mo)",
+    "grafana-pr-automation[bot] <140550294+grafana-pr-automation[bot]@users.noreply.github.com> (371)",
+    "dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> (196)",
+    "renovate-sh-app[bot] <219655108+renovate-sh-app[bot]@users.noreply.github.com> (91)",
+    "grafana-delivery-bot[bot] <132647405+grafana-delivery-bot[bot]@users.noreply.github.com> (87)",
+    "alerting-team[bot] <158350966+alerting-team[bot]@users.noreply.github.com> (60)",
+    "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> (38)",
+    "cursor[bot] <206951365+cursor[bot]@users.noreply.github.com> (8)"
+  ],
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "gates_passed": true,
+  "exclusion_reason": null,
+  "evidence": {
+    "history_depth": "first commit 2013-01-25 (git log --reverse); 71,179 commits at pin 5342253d; 13.5 years",
+    "activity": "18,725 non-merge commits since 2024-07-17; 16,978 after Amendment 2 bot exclusion (8 [bot] accounts, no non-[bot] service accounts found in author audit); commands in data/raw/grafana/commands.sh",
+    "monolith_criterion": "single deployable platform: Dockerfile builds one image with ENTRYPOINT bin/grafana server; Makefile 'build: build-go build-js' produces one tar.gz distribution (backend binary + public/ frontend bundle it serves); go.work compiles all apps/* and pkg/* workspace modules into that one server process; all 44 core plugins ship inside public/app/plugins; pkg/cmd/{grafana-cli,grafana-server} are an admin CLI and a deprecated alias of the same application, not separate deployables. Judgment: passes",
+    "size_gate": "cloc 2.10: loc_total 3,961,893 (repo minus .git and public/vendor; node_modules not committed); loc_application 1,127,914 = code languages (Go 467,707; TypeScript 654,038; JavaScript 1,208; SCSS 4,661; CSS 59; HTML 241) over pkg+apps+public/app+public/sass+packages+embed.go with the canonical exclusion list (tests, generated *_gen/*.pb.go/zz_generated, locales, data assets, tooling/sample units) frozen in data/module-maps/grafana.json",
+    "module_map": "214 named modules, hybrid tiering logged in data/module-maps/grafana.md: 83 from explicit config (21 apps/*/go.mod, 7 production pkg/**/go.mod libs, 44 plugin.json core plugins with pkg/tsdb backend halves merged, 11 packages/grafana-* npm workspaces) + 131 from the documented/structural domain-directory convention (75 pkg/services/*, 56 public/app/features/*); residual grafana-core-residual; coverage 7,679/9,336 = 0.823; built mechanically by scripts/grafana_module_map.py",
+    "boundary_decl": "plugin.json per core plugin (44 under public/app/plugins/{datasource,panel}); per-module go.mod units enumerated in go.work (22 apps/* + 10 pkg/*); packages/grafana-* npm workspace manifests",
+    "boundary_enforcement": "dedicated tools on both sides: .golangci.yml depguard rules (lines 35+) deny pkg/apimachinery, pkg/apiserver, and apps/* modules from importing github.com/grafana/grafana/pkg (grafana core), with per-module allow lists; eslint.config.js line 525 import/no-restricted-paths zone at 'error': 'Core plugins are not allowed to depend on Grafana core packages'; plus the Go compiler structurally enforces per-go.mod requires for workspace units",
+    "boundary_ci_blocking": ".github/workflows/go-lint.yml runs golangci-lint (action v9.2.0, golangci-lint v2.12.2) on pull_request with zero continue-on-error; .github/workflows/frontend-lint.yml runs 'yarn run lint' (eslint) on pull_request, blocking (only the preview tsgo typecheck step is continue-on-error)",
+    "merge_convention": "30/30 most recent non-merge subjects end in '(#NNNN)'; 0 merge commits in the entire 24-month window: squash"
+  },
+  "notes": "Group B subject on the Tier A boundary, and the screening evidence supports that placement: explicit module manifests (go.work per-module go.mod units, plugin.json per core plugin) plus dedicated boundary tooling (depguard deny-rules, eslint no-restricted-paths plugin zone) wired as blocking PR checks, but the declared mechanisms cover only the newer perimeter (apps/*, extracted pkg libs, plugins) while ~18% of mapped files sit in the undeclared grafana core residual (pkg/api, pkg/server, pkg/registry, public/app/core, ...) and the largest mapped tiers (pkg/services/*, public/app/features/*) are convention, not config. map_method recorded as explicit-config for the anchor tier; the hybrid is documented in data/module-maps/grafana.md. Mixed-language decision: TypeScript (654k) slightly exceeds Go (468k) in application LOC; ecosystem recorded as go because the deployable is the single Go server binary serving the compiled frontend; Study B needs dual extractors (go list backend, TS resolver frontend) and should annotate depguard 'list-mode: lax' allow-lists as the guarded-edge idiom. Module count 214 > 200 triggers the giant-repo sampling rule at Study B despite loc_application ~1.13M. Known invisible channels named in the map (Wire DI, pkg/bus event bus, string plugin-ID registries, frontend app events) for counting at measurement time. Screening stayed blind: no dependency graph, no co-change, no ISI. Wall-clock ~55 min (clone ~12, gates ~15, map ~20, evidence+artifacts ~8)."
+}
