@@ -14,6 +14,41 @@ thresholds fall within real-world distributions.
 - **RQ3 (discrimination):** Do the metrics separate repositories with enforced boundaries from repositories without them?
 - **RQ4 (sensitivity):** How do gate outcomes change as thresholds vary around the proposed defaults?
 
+## Findings at a glance (data-freeze-v1; full write-up in analysis/FINDINGS.md)
+
+- **Corpus**: 59 candidates screened blind, 51 passed all gates, 30 selected by
+  pre-registered stratification (17 with blocking boundary enforcement, 13 without;
+  8 ruby-rails, 8 ts-js, 5 python, 4 php, 3 jvm, 1 dotnet, 1 elixir).
+- **Adoption (RQ1)**: 45 of 51 gates-passed repos declare module boundaries in a
+  machine-readable form; 28 of 51 verify them as a blocking CI check. Observability
+  is present in 23 of 30 corpus repos but module-attributed in only 6. Enforcement
+  comes in six recurring shapes (full-graph checker, ratchet, directional, structural,
+  identity-only, institutionally waived).
+- **The Enforcement Gap measured (RQ1/RQ3)**: among the 19 corpus repos with a
+  measurable declared graph, 14 show actual edges beyond their declarations
+  (violation rates up to 0.925); one subject keeps explicitly forbidden edges alive
+  behind inline lint suppressions.
+- **Discrimination (RQ3)**: contract-level metrics separate the enforced from the
+  unenforced arm (ISI Cliff's delta +0.80, provisional pending author verification;
+  +1.00 on the verified 12-repo subset; Newman Q +0.62; violation rate -0.33), and
+  the separation survives arm-reassignment sensitivity checks. Change coupling (CCI)
+  does not separate the arms pooled and carries three documented applicability
+  conditions (active multi-stream history, map coverage of the changed code,
+  partition granularity).
+- **Thresholds (RQ4)**: of the six proposed defaults, two are consistent with
+  practice where computable (dependency attraction <= 0.8, API boundary ratio
+  >= 0.95), two need reframing (CCI <= 0.2 with applicability conditions; ISI >= 0.8
+  as an aspirational target, enforced-arm median 0.65), and two need revision
+  (complexity concentration <= 3.0 admits 1 of 30; contract stability >= 0.9 admits
+  28 of 28 and separates nothing).
+- **Metric dissociation**: the largest pairwise Spearman correlation among the
+  threshold metrics is 0.42; the dimensions measure different things, consistent
+  with the composite-gate design.
+- **Reliability**: metric regeneration is byte-identical on a 3-repo random
+  spot-check; independent module-map re-derivation agrees at kappa 0.94-1.00 on a
+  5-repo sample; the pre-registered calibration ordering check passes. ISI author
+  verification is complete on 12 of 30 repos and pending on 18.
+
 ## Package layout
 
 ```
