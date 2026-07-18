@@ -20,7 +20,7 @@ for f in "${SHIP[@]}"; do
   [ -e "$f" ] && cp "$f" "$OUT/"
 done
 for d in "${SHIP_DIRS[@]}"; do
-  [ -d "$d" ] && rsync -a --exclude '.DS_Store' "$d" "$OUT/"
+  [ -d "$d" ] && rsync -a --exclude '.DS_Store' --exclude '__pycache__' --exclude '*.err' "$d" "$OUT/"
 done
 # scripts/ ships without the maintainer tooling
 mkdir -p "$OUT/scripts"
