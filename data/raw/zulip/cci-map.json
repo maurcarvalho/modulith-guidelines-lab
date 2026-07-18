@@ -1,0 +1,11 @@
+{
+  "_comment": "CCI map for zulip/zulip @ 7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0 (cloned 2026-07-17). Canonical CCI partition = frozen map (data/module-maps/zulip.json) named modules + zerver-core residual as a mapped module; module-owned test files count (globs include tests per the protocol's fixed rule). Named modules listed first so app-owned template globs match before the residual's templates/*.html.",
+  "modules": {
+    "analytics": ["analytics/*", "templates/analytics/*"],
+    "confirmation": ["confirmation/*", "templates/confirmation/*"],
+    "corporate": ["corporate/*", "templates/corporate/*"],
+    "zilencer": ["zilencer/*", "templates/zilencer/*"],
+    "pgroonga": ["pgroonga/*"],
+    "zerver-core": ["zerver/*", "zproject/*", "templates/zerver/*", "templates/two_factor/*", "templates/*.html"]
+  }
+}

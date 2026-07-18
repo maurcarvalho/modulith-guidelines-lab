@@ -26,11 +26,17 @@ import subprocess
 from collections import defaultdict
 
 
-def match_module(relpath, modules, _cache={}):
+def match_module(relpath, modules, excludes=(), _cache={}):
     # Perf memoization (2026-07-18, kibana at 1,230 modules): identical
     # semantics, results cached per unique path.
+    # Amendment (2026-07-18, wagtail): optional exclude-glob support, OPT-IN via
+    # --apply-excludes; default path is byte-identical to prior behavior.
     if relpath in _cache:
         return _cache[relpath]
+    for g in excludes:
+        if fnmatch.fnmatch(relpath, g):
+            _cache[relpath] = None
+            return None
     for name, globs in modules.items():
         for g in globs:
             if fnmatch.fnmatch(relpath, g):
@@ -45,6 +51,9 @@ def main():
     ap.add_argument("--repo", required=True)
     ap.add_argument("--map", required=True)
     ap.add_argument("--pin-date", required=True)
+    ap.add_argument("--apply-excludes", action="store_true",
+                    help="skip paths matching the map's 'exclude' globs before "
+                         "module matching (opt-in; default preserves prior behavior)")
     ap.add_argument("--exclude-authors",
                     default=r"\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot",
                     help="case-insensitive regex over author name/email; '' disables")
@@ -52,6 +61,7 @@ def main():
 
     mm = json.loads(open(args.map).read())
     modules = mm["modules"]
+    excludes = tuple(mm.get("exclude", [])) if args.apply_excludes else ()
 
     # Streaming read (2026-07-18, kibana-scale history): identical output,
     # avoids materializing multi-GB logs in memory.
@@ -69,7 +79,7 @@ def main():
             cur = (sha, date, subj, set(), an + "|" + ae)
             commits.append(cur)
         elif line.strip():
-            mod = match_module(line.strip(), modules)
+            mod = match_module(line.strip(), modules, excludes)
             if mod:
                 cur[3].add(mod)
     proc.stdout.close()

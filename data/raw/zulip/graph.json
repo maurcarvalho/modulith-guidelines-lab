@@ -1,0 +1,2576 @@
+{
+  "modules": [
+    "analytics",
+    "confirmation",
+    "corporate",
+    "pgroonga",
+    "zerver-core",
+    "zilencer"
+  ],
+  "named_modules": [
+    "analytics",
+    "confirmation",
+    "corporate",
+    "pgroonga",
+    "zilencer"
+  ],
+  "residual": "zerver-core",
+  "file_nodes": 734,
+  "file_nodes_by_module": {
+    "analytics": 15,
+    "confirmation": 5,
+    "corporate": 38,
+    "pgroonga": 1,
+    "zerver-core": 649,
+    "zilencer": 26
+  },
+  "file_edges_undirected_deduped": 3672,
+  "module_edges": [
+    [
+      "analytics",
+      "zerver-core",
+      38
+    ],
+    [
+      "analytics",
+      "zilencer",
+      2
+    ],
+    [
+      "confirmation",
+      "zerver-core",
+      4
+    ],
+    [
+      "confirmation",
+      "zilencer",
+      1
+    ],
+    [
+      "corporate",
+      "analytics",
+      3
+    ],
+    [
+      "corporate",
+      "confirmation",
+      3
+    ],
+    [
+      "corporate",
+      "zerver-core",
+      112
+    ],
+    [
+      "corporate",
+      "zilencer",
+      19
+    ],
+    [
+      "zerver-core",
+      "analytics",
+      17
+    ],
+    [
+      "zerver-core",
+      "confirmation",
+      27
+    ],
+    [
+      "zerver-core",
+      "corporate",
+      30
+    ],
+    [
+      "zerver-core",
+      "zilencer",
+      6
+    ],
+    [
+      "zilencer",
+      "analytics",
+      2
+    ],
+    [
+      "zilencer",
+      "corporate",
+      17
+    ],
+    [
+      "zilencer",
+      "zerver-core",
+      118
+    ]
+  ],
+  "edges_actual_unweighted": 15,
+  "fan_in": {
+    "analytics": 3,
+    "confirmation": 2,
+    "corporate": 2,
+    "pgroonga": 0,
+    "zerver-core": 4,
+    "zilencer": 4
+  },
+  "fan_out": {
+    "analytics": 2,
+    "confirmation": 2,
+    "corporate": 4,
+    "pgroonga": 0,
+    "zerver-core": 4,
+    "zilencer": 3
+  },
+  "instability": {
+    "analytics": 0.4,
+    "confirmation": 0.5,
+    "corporate": 0.6667,
+    "pgroonga": null,
+    "zerver-core": 0.5,
+    "zilencer": 0.4286
+  },
+  "instability_mean": 0.499,
+  "dependency_attraction": 0.6667,
+  "cycles": [
+    [
+      "analytics",
+      "confirmation",
+      "corporate",
+      "zerver-core",
+      "zilencer"
+    ]
+  ],
+  "newman_q": 0.0673,
+  "symbol_surface": {
+    "analytics": 58,
+    "confirmation": 12,
+    "corporate": 270,
+    "pgroonga": 0,
+    "zerver-core": 4500,
+    "zilencer": 117
+  },
+  "edge_sites": {
+    "analytics->zerver-core": [
+      {
+        "importer": "analytics.lib.time_utils",
+        "imported": "zerver.lib.timestamp",
+        "line": 4,
+        "stmt": "from zerver.lib.timestamp import floor_to_day, floor_to_hour, verify_UTC"
+      },
+      {
+        "importer": "analytics.lib.counts",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 25,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "analytics.lib.counts",
+        "imported": "zerver.models",
+        "line": 24,
+        "stmt": "from zerver.models import Message, Realm, Stream, UserActivityInterval, UserProfile"
+      },
+      {
+        "importer": "analytics.lib.counts",
+        "imported": "zerver.lib.timestamp",
+        "line": 23,
+        "stmt": "from zerver.lib.timestamp import ceiling_to_day, ceiling_to_hour, floor_to_hour, verify_UTC"
+      },
+      {
+        "importer": "analytics.urls",
+        "imported": "zerver.lib.rest",
+        "line": 15,
+        "stmt": "from zerver.lib.rest import rest_path"
+      },
+      {
+        "importer": "analytics.management.commands.check_analytics_state",
+        "imported": "zerver.lib.management",
+        "line": 11,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "analytics.management.commands.check_analytics_state",
+        "imported": "zerver.models",
+        "line": 13,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "analytics.management.commands.check_analytics_state",
+        "imported": "zerver.lib.timestamp",
+        "line": 12,
+        "stmt": "from zerver.lib.timestamp import TimeZoneNotUTCError, floor_to_day, floor_to_hour, verify_UTC"
+      },
+      {
+        "importer": "analytics.management.commands.update_analytics_counts",
+        "imported": "zerver.lib.remote_server",
+        "line": 14,
+        "stmt": "from zerver.lib.remote_server import send_server_data_to_push_bouncer, should_send_analytics_data"
+      },
+      {
+        "importer": "analytics.management.commands.update_analytics_counts",
+        "imported": "zerver.lib.management",
+        "line": 13,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand, abort_cron_during_deploy, abort_unless_locked"
+      },
+      {
+        "importer": "analytics.management.commands.update_analytics_counts",
+        "imported": "zerver.models",
+        "line": 16,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "analytics.management.commands.update_analytics_counts",
+        "imported": "zerver.lib.timestamp",
+        "line": 15,
+        "stmt": "from zerver.lib.timestamp import floor_to_hour"
+      },
+      {
+        "importer": "analytics.models",
+        "imported": "zerver.models",
+        "line": 8,
+        "stmt": "from zerver.models import Realm, Stream, UserProfile"
+      },
+      {
+        "importer": "analytics.models",
+        "imported": "zerver.lib.timestamp",
+        "line": 7,
+        "stmt": "from zerver.lib.timestamp import floor_to_day"
+      },
+      {
+        "importer": "analytics.management.commands.clear_analytics_tables",
+        "imported": "zerver.lib.management",
+        "line": 8,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.streams",
+        "line": 35,
+        "stmt": "from zerver.lib.streams import access_stream_by_id"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 37,
+        "stmt": "from zerver.lib.typed_endpoint import PathOnly, typed_endpoint"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.exceptions",
+        "line": 32,
+        "stmt": "from zerver.lib.exceptions import JsonableError"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.i18n",
+        "line": 33,
+        "stmt": "from zerver.lib.i18n import get_and_set_request_language, get_language_translation_data"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.decorator",
+        "line": 25,
+        "stmt": "from zerver.decorator import ("
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.response",
+        "line": 34,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.models",
+        "line": 38,
+        "stmt": "from zerver.models import Client, Realm, Stream, UserProfile"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.lib.timestamp",
+        "line": 36,
+        "stmt": "from zerver.lib.timestamp import convert_to_UTC"
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zerver.models.realms",
+        "line": 39,
+        "stmt": "from zerver.models.realms import get_realm"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 31,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.actions.create_realm",
+        "line": 20,
+        "stmt": "from zerver.actions.create_realm import do_create_realm"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.streams",
+        "line": 26,
+        "stmt": "from zerver.lib.streams import get_default_values_for_stream_permission_group_settings"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.apps",
+        "line": 84,
+        "stmt": "from zerver.apps import flush_cache"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.stream_color",
+        "line": 24,
+        "stmt": "from zerver.lib.stream_color import STREAM_ASSIGNMENT_COLORS"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.storage",
+        "line": 23,
+        "stmt": "from zerver.lib.storage import static_path"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.stream_subscription",
+        "line": 25,
+        "stmt": "from zerver.lib.stream_subscription import create_stream_subscription"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.management",
+        "line": 22,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.create_user",
+        "line": 21,
+        "stmt": "from zerver.lib.create_user import create_user"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.timestamp",
+        "line": 27,
+        "stmt": "from zerver.lib.timestamp import floor_to_day"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.models",
+        "line": 29,
+        "stmt": "from zerver.models import Attachment, Client, Realm, RealmAuditLog, Recipient, Stream, UserProfile"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.lib.upload",
+        "line": 28,
+        "stmt": "from zerver.lib.upload import upload_message_attachment_from_request"
+      },
+      {
+        "importer": "analytics.management.commands.populate_analytics_db",
+        "imported": "zerver.models.groups",
+        "line": 30,
+        "stmt": "from zerver.models.groups import NamedUserGroup, SystemGroups, UserGroupMembership"
+      },
+      {
+        "importer": "analytics.management.commands.clear_single_stat",
+        "imported": "zerver.lib.management",
+        "line": 8,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      }
+    ],
+    "analytics->zilencer": [
+      {
+        "importer": "analytics.lib.counts",
+        "imported": "zilencer.models",
+        "line": 28,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "analytics.views.stats",
+        "imported": "zilencer.models",
+        "line": 42,
+        "stmt": "from zilencer.models import RemoteInstallationCount, RemoteRealmCount, RemoteZulipServer"
+      }
+    ],
+    "confirmation->zerver-core": [
+      {
+        "importer": "confirmation.models",
+        "imported": "zerver.models.prereg_users",
+        "line": 33,
+        "stmt": "from zerver.models.prereg_users import RealmCreationStatus"
+      },
+      {
+        "importer": "confirmation.models",
+        "imported": "zerver.views.registration",
+        "line": 306,
+        "stmt": "from zerver.views.registration import prepare_realm_creation_url"
+      },
+      {
+        "importer": "confirmation.models",
+        "imported": "zerver.models",
+        "line": 24,
+        "stmt": "from zerver.models import ("
+      },
+      {
+        "importer": "confirmation.models",
+        "imported": "zerver.lib.types",
+        "line": 23,
+        "stmt": "from zerver.lib.types import UNSET, Unset"
+      }
+    ],
+    "confirmation->zilencer": [
+      {
+        "importer": "confirmation.models",
+        "imported": "zilencer.models",
+        "line": 36,
+        "stmt": "from zilencer.models import ("
+      }
+    ],
+    "corporate->analytics": [
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "analytics.lib.counts",
+        "line": 14,
+        "stmt": "from analytics.lib.counts import COUNT_STATS"
+      },
+      {
+        "importer": "corporate.lib.activity",
+        "imported": "analytics.views.stats",
+        "line": 135,
+        "stmt": "from analytics.views.stats import stats_for_realm"
+      },
+      {
+        "importer": "corporate.lib.activity",
+        "imported": "analytics.views.stats",
+        "line": 158,
+        "stmt": "from analytics.views.stats import stats_for_remote_installation"
+      }
+    ],
+    "corporate->confirmation": [
+      {
+        "importer": "corporate.views.support",
+        "imported": "confirmation.models",
+        "line": 23,
+        "stmt": "from confirmation.models import Confirmation, confirmation_url"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "confirmation.settings",
+        "line": 24,
+        "stmt": "from confirmation.settings import STATUS_USED"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "confirmation.models",
+        "line": 19,
+        "stmt": "from confirmation.models import ("
+      }
+    ],
+    "corporate->zerver-core": [
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.actions.create_realm",
+        "line": 32,
+        "stmt": "from zerver.actions.create_realm import do_change_realm_subdomain"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.models.users",
+        "line": 68,
+        "stmt": "from zerver.models.users import get_user_profile_by_id"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.rate_limiter",
+        "line": 45,
+        "stmt": "from zerver.lib.rate_limiter import rate_limit_request_by_ip"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.validator",
+        "line": 54,
+        "stmt": "from zerver.lib.validator import check_date"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.views.invite",
+        "line": 69,
+        "stmt": "from zerver.views.invite import get_invitee_emails_set"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 49,
+        "stmt": "from zerver.lib.typed_endpoint import ("
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.decorator",
+        "line": 43,
+        "stmt": "from zerver.decorator import require_server_admin, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.forms",
+        "line": 44,
+        "stmt": "from zerver.forms import check_subdomain_available"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.models.realms",
+        "line": 63,
+        "stmt": "from zerver.models.realms import ("
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.actions.users",
+        "line": 42,
+        "stmt": "from zerver.actions.users import do_delete_user_preserving_messages"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.subdomains",
+        "line": 48,
+        "stmt": "from zerver.lib.subdomains import get_subdomain_from_hostname"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.actions.realm_settings",
+        "line": 33,
+        "stmt": "from zerver.actions.realm_settings import ("
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.send_email",
+        "line": 47,
+        "stmt": "from zerver.lib.send_email import FromAddress, send_email"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.models",
+        "line": 55,
+        "stmt": "from zerver.models import ("
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zerver.lib.realm_icon",
+        "line": 46,
+        "stmt": "from zerver.lib.realm_icon import realm_icon_url"
+      },
+      {
+        "importer": "corporate.management.commands.initialize_fixed_price_plan",
+        "imported": "zerver.lib.timestamp",
+        "line": 7,
+        "stmt": "from zerver.lib.timestamp import timestamp_to_datetime"
+      },
+      {
+        "importer": "corporate.models.customers",
+        "imported": "zerver.models",
+        "line": 5,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "corporate.views.webhook",
+        "imported": "zproject.config",
+        "line": 10,
+        "stmt": "from zproject.config import get_secret"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.logging_util",
+        "line": 48,
+        "stmt": "from zerver.lib.logging_util import log_to_file"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.models.users",
+        "line": 60,
+        "stmt": "from zerver.models.users import get_system_bot"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.cache",
+        "line": 46,
+        "stmt": "from zerver.lib.cache import cache_with_key, get_realm_seat_count_cache_key"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zproject.config",
+        "line": 74,
+        "stmt": "from zproject.config import get_secret"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.utils",
+        "line": 55,
+        "stmt": "from zerver.lib.utils import assert_is_not_none"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.actions.message_send",
+        "line": 4259,
+        "stmt": "from zerver.actions.message_send import ("
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.actions.message_send",
+        "line": 4537,
+        "stmt": "from zerver.actions.message_send import internal_send_private_message"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.timestamp",
+        "line": 54,
+        "stmt": "from zerver.lib.timestamp import datetime_to_timestamp, timestamp_to_datetime"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.models.realms",
+        "line": 58,
+        "stmt": "from zerver.models.realms import get_org_type_display_name, get_realm"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.models.streams",
+        "line": 59,
+        "stmt": "from zerver.models.streams import get_stream"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 57,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.actions.realm_settings",
+        "line": 4491,
+        "stmt": "from zerver.actions.realm_settings import do_change_realm_plan_type"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.actions.realm_settings",
+        "line": 4513,
+        "stmt": "from zerver.actions.realm_settings import do_change_realm_plan_type"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.exceptions",
+        "line": 47,
+        "stmt": "from zerver.lib.exceptions import JsonableError"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.lib.send_email",
+        "line": 49,
+        "stmt": "from zerver.lib.send_email import ("
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zerver.models",
+        "line": 56,
+        "stmt": "from zerver.models import Realm, RealmAuditLog, Stream, UserProfile"
+      },
+      {
+        "importer": "corporate.models.plans",
+        "imported": "zerver.models",
+        "line": 6,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "corporate.lib.decorator",
+        "imported": "zerver.lib.subdomains",
+        "line": 19,
+        "stmt": "from zerver.lib.subdomains import get_subdomain"
+      },
+      {
+        "importer": "corporate.lib.decorator",
+        "imported": "zerver.lib.exceptions",
+        "line": 18,
+        "stmt": "from zerver.lib.exceptions import RemoteBillingAuthenticationError"
+      },
+      {
+        "importer": "corporate.lib.decorator",
+        "imported": "zerver.lib.url_encoding",
+        "line": 20,
+        "stmt": "from zerver.lib.url_encoding import append_url_query_string"
+      },
+      {
+        "importer": "corporate.lib.registration",
+        "imported": "zerver.models.users",
+        "line": 9,
+        "stmt": "from zerver.models.users import get_system_bot"
+      },
+      {
+        "importer": "corporate.lib.registration",
+        "imported": "zerver.actions.create_user",
+        "line": 6,
+        "stmt": "from zerver.actions.create_user import send_group_direct_message_to_admins"
+      },
+      {
+        "importer": "corporate.lib.registration",
+        "imported": "zerver.lib.exceptions",
+        "line": 7,
+        "stmt": "from zerver.lib.exceptions import InvitationError, JsonableError"
+      },
+      {
+        "importer": "corporate.lib.registration",
+        "imported": "zerver.models",
+        "line": 8,
+        "stmt": "from zerver.models import Realm, UserProfile"
+      },
+      {
+        "importer": "corporate.views.upgrade",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 18,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.upgrade",
+        "imported": "zerver.decorator",
+        "line": 16,
+        "stmt": "from zerver.decorator import require_billing_access, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.upgrade",
+        "imported": "zerver.lib.response",
+        "line": 17,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.upgrade",
+        "imported": "zerver.models",
+        "line": 19,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 32,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType, RealmAuditLog"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.models.users",
+        "line": 34,
+        "stmt": "from zerver.models.users import UserProfile"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 30,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.decorator",
+        "line": 29,
+        "stmt": "from zerver.decorator import require_server_admin"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.models",
+        "line": 31,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "corporate.views.installation_activity",
+        "imported": "zerver.models.realms",
+        "line": 33,
+        "stmt": "from zerver.models.realms import get_org_type_display_name"
+      },
+      {
+        "importer": "corporate.views.sponsorship",
+        "imported": "zerver.decorator",
+        "line": 11,
+        "stmt": "from zerver.decorator import require_billing_access, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.sponsorship",
+        "imported": "zerver.lib.response",
+        "line": 12,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.sponsorship",
+        "imported": "zerver.models",
+        "line": 13,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "corporate.lib.billing_management",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "corporate.lib.billing_management",
+        "imported": "zerver.models.realms",
+        "line": 8,
+        "stmt": "from zerver.models.realms import Realm"
+      },
+      {
+        "importer": "corporate.views.session",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 13,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.session",
+        "imported": "zerver.decorator",
+        "line": 11,
+        "stmt": "from zerver.decorator import require_billing_access"
+      },
+      {
+        "importer": "corporate.views.session",
+        "imported": "zerver.lib.response",
+        "line": 12,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.session",
+        "imported": "zerver.models",
+        "line": 14,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "corporate.lib.remote_billing_util",
+        "imported": "zerver.lib.exceptions",
+        "line": 8,
+        "stmt": "from zerver.lib.exceptions import JsonableError, RemoteBillingAuthenticationError"
+      },
+      {
+        "importer": "corporate.lib.remote_billing_util",
+        "imported": "zerver.lib.timestamp",
+        "line": 9,
+        "stmt": "from zerver.lib.timestamp import datetime_to_timestamp"
+      },
+      {
+        "importer": "corporate.views.realm_activity",
+        "imported": "zerver.models.users",
+        "line": 22,
+        "stmt": "from zerver.models.users import UserProfile"
+      },
+      {
+        "importer": "corporate.views.realm_activity",
+        "imported": "zerver.models",
+        "line": 21,
+        "stmt": "from zerver.models import Realm, UserActivity"
+      },
+      {
+        "importer": "corporate.views.realm_activity",
+        "imported": "zerver.decorator",
+        "line": 20,
+        "stmt": "from zerver.decorator import require_server_admin"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.lib.subdomains",
+        "line": 26,
+        "stmt": "from zerver.lib.subdomains import is_subdomain_root_or_alias"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 27,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.context_processors",
+        "line": 18,
+        "stmt": "from zerver.context_processors import get_realm_from_request, latest_info_context"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.decorator",
+        "line": 19,
+        "stmt": "from zerver.decorator import add_google_analytics, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.lib.realm_description",
+        "line": 24,
+        "stmt": "from zerver.lib.realm_description import get_realm_text_description"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.models",
+        "line": 28,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.lib.realm_icon",
+        "line": 25,
+        "stmt": "from zerver.lib.realm_icon import get_realm_icon_url"
+      },
+      {
+        "importer": "corporate.views.portico",
+        "imported": "zerver.lib.github",
+        "line": 20,
+        "stmt": "from zerver.lib.github import ("
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 27,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType, RealmAuditLog"
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zerver.actions.realm_settings",
+        "line": 24,
+        "stmt": "from zerver.actions.realm_settings import RealmDeactivationReasonType"
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zerver.models",
+        "line": 26,
+        "stmt": "from zerver.models import Realm, UserProfile"
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zerver.lib.timestamp",
+        "line": 25,
+        "stmt": "from zerver.lib.timestamp import timestamp_to_datetime"
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zerver.models.realms",
+        "line": 28,
+        "stmt": "from zerver.models.realms import get_org_type_display_name"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.remote_server",
+        "line": 46,
+        "stmt": "from zerver.lib.remote_server import RealmDataForAnalytics, UserDataForRemoteBilling"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 50,
+        "stmt": "from zerver.lib.typed_endpoint import PathOnly, typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.exceptions",
+        "line": 38,
+        "stmt": "from zerver.lib.exceptions import ("
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.rate_limiter",
+        "line": 45,
+        "stmt": "from zerver.lib.rate_limiter import rate_limit_request_by_ip, readable_expiry_string_for_html"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.response",
+        "line": 47,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.send_email",
+        "line": 48,
+        "stmt": "from zerver.lib.send_email import FromAddress, send_email"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zerver.lib.timestamp",
+        "line": 49,
+        "stmt": "from zerver.lib.timestamp import datetime_to_timestamp"
+      },
+      {
+        "importer": "corporate.urls",
+        "imported": "zerver.lib.url_redirects",
+        "line": 91,
+        "stmt": "from zerver.lib.url_redirects import LANDING_PAGE_REDIRECTS"
+      },
+      {
+        "importer": "corporate.urls",
+        "imported": "zerver.lib.rest",
+        "line": 90,
+        "stmt": "from zerver.lib.rest import rest_path"
+      },
+      {
+        "importer": "corporate.views.event_status",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 14,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.event_status",
+        "imported": "zerver.decorator",
+        "line": 12,
+        "stmt": "from zerver.decorator import require_billing_access, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.event_status",
+        "imported": "zerver.lib.response",
+        "line": 13,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.event_status",
+        "imported": "zerver.models",
+        "line": 15,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "corporate.lib.activity",
+        "imported": "zerver.lib.pysa",
+        "line": 20,
+        "stmt": "from zerver.lib.pysa import mark_sanitized"
+      },
+      {
+        "importer": "corporate.lib.activity",
+        "imported": "zerver.models",
+        "line": 21,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 19,
+        "stmt": "from zerver.lib.typed_endpoint import typed_endpoint"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.lib.exceptions",
+        "line": 17,
+        "stmt": "from zerver.lib.exceptions import JsonableError"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.decorator",
+        "line": 16,
+        "stmt": "from zerver.decorator import process_as_post, require_billing_access, zulip_login_required"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.lib.response",
+        "line": 18,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.models",
+        "line": 21,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zerver.lib.typed_endpoint_validators",
+        "line": 20,
+        "stmt": "from zerver.lib.typed_endpoint_validators import check_int_in"
+      },
+      {
+        "importer": "corporate.models.sponsorships",
+        "imported": "zerver.models",
+        "line": 7,
+        "stmt": "from zerver.models import Realm, UserProfile"
+      },
+      {
+        "importer": "corporate.views.remote_activity",
+        "imported": "zerver.decorator",
+        "line": 19,
+        "stmt": "from zerver.decorator import require_server_admin"
+      },
+      {
+        "importer": "corporate.views.remote_activity",
+        "imported": "zerver.models.realms",
+        "line": 20,
+        "stmt": "from zerver.models.realms import get_org_type_display_name"
+      },
+      {
+        "importer": "corporate.views.plan_activity",
+        "imported": "zerver.decorator",
+        "line": 10,
+        "stmt": "from zerver.decorator import require_server_admin"
+      },
+      {
+        "importer": "corporate.views.user_activity",
+        "imported": "zerver.models.users",
+        "line": 16,
+        "stmt": "from zerver.models.users import get_user_profile_by_id"
+      },
+      {
+        "importer": "corporate.views.user_activity",
+        "imported": "zerver.models",
+        "line": 15,
+        "stmt": "from zerver.models import UserActivity, UserProfile"
+      },
+      {
+        "importer": "corporate.views.user_activity",
+        "imported": "zerver.decorator",
+        "line": 14,
+        "stmt": "from zerver.decorator import require_server_admin"
+      },
+      {
+        "importer": "corporate.lib.stripe_event_handler",
+        "imported": "zerver.models.users",
+        "line": 20,
+        "stmt": "from zerver.models.users import get_active_user_profile_by_id_in_realm"
+      },
+      {
+        "importer": "corporate.lib.stripe_event_handler",
+        "imported": "zerver.lib.send_email",
+        "line": 19,
+        "stmt": "from zerver.lib.send_email import FromAddress, send_email"
+      },
+      {
+        "importer": "corporate.views.audit_logs",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 9,
+        "stmt": "from zerver.models.realm_audit_logs import AbstractRealmAuditLog, AuditLogEventType"
+      },
+      {
+        "importer": "corporate.views.audit_logs",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 8,
+        "stmt": "from zerver.lib.typed_endpoint import PathOnly"
+      },
+      {
+        "importer": "corporate.views.audit_logs",
+        "imported": "zerver.decorator",
+        "line": 7,
+        "stmt": "from zerver.decorator import require_server_admin"
+      }
+    ],
+    "corporate->zilencer": [
+      {
+        "importer": "corporate.views.support",
+        "imported": "zilencer.lib.remote_counts",
+        "line": 70,
+        "stmt": "from zilencer.lib.remote_counts import MissingDataError, compute_max_monthly_messages"
+      },
+      {
+        "importer": "corporate.views.support",
+        "imported": "zilencer.models",
+        "line": 71,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.models.customers",
+        "imported": "zilencer.models",
+        "line": 6,
+        "stmt": "from zilencer.models import RemoteRealm, RemoteZulipServer"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zilencer.lib.remote_counts",
+        "line": 61,
+        "stmt": "from zilencer.lib.remote_counts import MissingDataError"
+      },
+      {
+        "importer": "corporate.lib.stripe",
+        "imported": "zilencer.models",
+        "line": 62,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.lib.decorator",
+        "imported": "zilencer.models",
+        "line": 21,
+        "stmt": "from zilencer.models import RemoteRealm"
+      },
+      {
+        "importer": "corporate.views.upgrade",
+        "imported": "zilencer.lib.remote_counts",
+        "line": 20,
+        "stmt": "from zilencer.lib.remote_counts import MissingDataError"
+      },
+      {
+        "importer": "corporate.lib.billing_management",
+        "imported": "zilencer.models",
+        "line": 9,
+        "stmt": "from zilencer.models import RemoteRealm, RemoteZulipServer"
+      },
+      {
+        "importer": "corporate.lib.remote_billing_util",
+        "imported": "zilencer.models",
+        "line": 10,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zilencer.lib.remote_counts",
+        "line": 29,
+        "stmt": "from zilencer.lib.remote_counts import MissingDataError"
+      },
+      {
+        "importer": "corporate.lib.support",
+        "imported": "zilencer.models",
+        "line": 30,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zilencer.views",
+        "line": 61,
+        "stmt": "from zilencer.views import handle_customer_migration_from_server_to_realm"
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zilencer.models",
+        "line": 52,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.views.remote_billing_page",
+        "imported": "zilencer.auth",
+        "line": 51,
+        "stmt": "from zilencer.auth import rate_limit_remote_server"
+      },
+      {
+        "importer": "corporate.lib.activity",
+        "imported": "zilencer.models",
+        "line": 22,
+        "stmt": "from zilencer.models import ("
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zilencer.lib.remote_counts",
+        "line": 22,
+        "stmt": "from zilencer.lib.remote_counts import MissingDataError"
+      },
+      {
+        "importer": "corporate.views.billing_page",
+        "imported": "zilencer.models",
+        "line": 23,
+        "stmt": "from zilencer.models import RemoteRealm, RemoteZulipServer"
+      },
+      {
+        "importer": "corporate.views.remote_activity",
+        "imported": "zilencer.models",
+        "line": 21,
+        "stmt": "from zilencer.models import get_remote_customer_user_count"
+      },
+      {
+        "importer": "corporate.views.audit_logs",
+        "imported": "zilencer.models",
+        "line": 10,
+        "stmt": "from zilencer.models import RemoteRealmAuditLog, RemoteZulipServer, RemoteZulipServerAuditLog"
+      }
+    ],
+    "zerver-core->analytics": [
+      {
+        "importer": "zerver.actions.invites",
+        "imported": "analytics.models",
+        "line": 17,
+        "stmt": "from analytics.models import RealmCount"
+      },
+      {
+        "importer": "zerver.actions.invites",
+        "imported": "analytics.lib.counts",
+        "line": 16,
+        "stmt": "from analytics.lib.counts import COUNT_STATS, do_increment_logging_stat"
+      },
+      {
+        "importer": "zerver.lib.message",
+        "imported": "analytics.lib.counts",
+        "line": 15,
+        "stmt": "from analytics.lib.counts import COUNT_STATS"
+      },
+      {
+        "importer": "zerver.lib.message",
+        "imported": "analytics.models",
+        "line": 16,
+        "stmt": "from analytics.models import RealmCount"
+      },
+      {
+        "importer": "zerver.lib.cache_helpers",
+        "imported": "analytics.models",
+        "line": 16,
+        "stmt": "from analytics.models import RealmCount"
+      },
+      {
+        "importer": "zerver.lib.stream_traffic",
+        "imported": "analytics.lib.counts",
+        "line": 6,
+        "stmt": "from analytics.lib.counts import COUNT_STATS"
+      },
+      {
+        "importer": "zerver.lib.stream_traffic",
+        "imported": "analytics.models",
+        "line": 7,
+        "stmt": "from analytics.models import StreamCount"
+      },
+      {
+        "importer": "zerver.actions.message_flags",
+        "imported": "analytics.lib.counts",
+        "line": 10,
+        "stmt": "from analytics.lib.counts import COUNT_STATS, do_increment_logging_stat"
+      },
+      {
+        "importer": "zerver.lib.remote_server",
+        "imported": "analytics.models",
+        "line": 16,
+        "stmt": "from analytics.models import InstallationCount, RealmCount"
+      },
+      {
+        "importer": "zerver.lib.remote_server",
+        "imported": "analytics.lib.counts",
+        "line": 15,
+        "stmt": "from analytics.lib.counts import LOGGING_COUNT_STAT_PROPERTIES_NOT_SENT_TO_BOUNCER"
+      },
+      {
+        "importer": "zerver.views.message_summary",
+        "imported": "analytics.lib.counts",
+        "line": 6,
+        "stmt": "from analytics.lib.counts import COUNT_STATS"
+      },
+      {
+        "importer": "zerver.lib.push_notifications",
+        "imported": "analytics.lib.counts",
+        "line": 35,
+        "stmt": "from analytics.lib.counts import COUNT_STATS, do_increment_logging_stat"
+      },
+      {
+        "importer": "zerver.models.realms",
+        "imported": "analytics.models",
+        "line": 1207,
+        "stmt": "from analytics.models import RealmCount"
+      },
+      {
+        "importer": "zerver.lib.export",
+        "imported": "analytics.models",
+        "line": 39,
+        "stmt": "from analytics.models import RealmCount, StreamCount, UserCount"
+      },
+      {
+        "importer": "zerver.views.realm_export",
+        "imported": "analytics.models",
+        "line": 9,
+        "stmt": "from analytics.models import RealmCount"
+      },
+      {
+        "importer": "zerver.actions.message_summary",
+        "imported": "analytics.lib.counts",
+        "line": 10,
+        "stmt": "from analytics.lib.counts import COUNT_STATS, do_increment_logging_stat"
+      },
+      {
+        "importer": "zerver.lib.import_realm",
+        "imported": "analytics.models",
+        "line": 26,
+        "stmt": "from analytics.models import RealmCount, StreamCount, UserCount"
+      }
+    ],
+    "zerver-core->confirmation": [
+      {
+        "importer": "zerver.views.realm",
+        "imported": "confirmation.models",
+        "line": 15,
+        "stmt": "from confirmation.models import Confirmation, ConfirmationKeyError, get_object_from_key"
+      },
+      {
+        "importer": "zerver.management.commands.generate_realm_creation_link",
+        "imported": "confirmation.models",
+        "line": 7,
+        "stmt": "from confirmation.models import generate_realm_creation_url"
+      },
+      {
+        "importer": "zerver.views.auth",
+        "imported": "confirmation.models",
+        "line": 32,
+        "stmt": "from confirmation.models import ("
+      },
+      {
+        "importer": "zerver.actions.invites",
+        "imported": "confirmation.settings",
+        "line": 18,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.actions.invites",
+        "imported": "confirmation.models",
+        "line": 19,
+        "stmt": "from confirmation.models import ("
+      },
+      {
+        "importer": "zerver.actions.user_settings",
+        "imported": "confirmation.models",
+        "line": 10,
+        "stmt": "from confirmation.models import Confirmation, create_confirmation_link"
+      },
+      {
+        "importer": "zerver.actions.user_settings",
+        "imported": "confirmation.settings",
+        "line": 11,
+        "stmt": "from confirmation.settings import STATUS_REVOKED, STATUS_USED"
+      },
+      {
+        "importer": "zerver.signals",
+        "imported": "confirmation.models",
+        "line": 13,
+        "stmt": "from confirmation.models import one_click_unsubscribe_link"
+      },
+      {
+        "importer": "zerver.lib.digest",
+        "imported": "confirmation.models",
+        "line": 17,
+        "stmt": "from confirmation.models import one_click_unsubscribe_link"
+      },
+      {
+        "importer": "zerver.views.registration",
+        "imported": "confirmation.models",
+        "line": 31,
+        "stmt": "from confirmation.models import ("
+      },
+      {
+        "importer": "zerver.views.registration",
+        "imported": "confirmation.settings",
+        "line": 30,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.views.development.email_log",
+        "imported": "confirmation.models",
+        "line": 11,
+        "stmt": "from confirmation.models import Confirmation"
+      },
+      {
+        "importer": "zerver.lib.email_notifications",
+        "imported": "confirmation.models",
+        "line": 27,
+        "stmt": "from confirmation.models import one_click_unsubscribe_link"
+      },
+      {
+        "importer": "zerver.actions.data_import",
+        "imported": "confirmation.settings",
+        "line": 13,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.lib.send_email",
+        "imported": "confirmation.models",
+        "line": 35,
+        "stmt": "from confirmation.models import generate_key"
+      },
+      {
+        "importer": "zerver.actions.create_user",
+        "imported": "confirmation.settings",
+        "line": 13,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.views.invite",
+        "imported": "confirmation.settings",
+        "line": 11,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.views.tusd",
+        "imported": "confirmation.models",
+        "line": 14,
+        "stmt": "from confirmation.models import Confirmation, ConfirmationKeyError, get_object_from_key"
+      },
+      {
+        "importer": "zerver.management.commands.send_custom_email",
+        "imported": "confirmation.models",
+        "line": 10,
+        "stmt": "from confirmation.models import one_click_unsubscribe_link"
+      },
+      {
+        "importer": "zerver.actions.realm_settings",
+        "imported": "confirmation.models",
+        "line": 14,
+        "stmt": "from confirmation.models import Confirmation, create_confirmation_link, generate_key"
+      },
+      {
+        "importer": "zerver.views.unsubscribe",
+        "imported": "confirmation.models",
+        "line": 7,
+        "stmt": "from confirmation.models import Confirmation, ConfirmationKeyError, get_object_from_key"
+      },
+      {
+        "importer": "zerver.actions.create_realm",
+        "imported": "confirmation.settings",
+        "line": 11,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.models.prereg_users",
+        "imported": "confirmation.settings",
+        "line": 8,
+        "stmt": "from confirmation import settings as confirmation_settings"
+      },
+      {
+        "importer": "zerver.models.prereg_users",
+        "imported": "confirmation.models",
+        "line": 157,
+        "stmt": "from confirmation.models import Confirmation"
+      },
+      {
+        "importer": "zerver.views.development.registration",
+        "imported": "confirmation.models",
+        "line": 7,
+        "stmt": "from confirmation.models import Confirmation, create_confirmation_link"
+      },
+      {
+        "importer": "zerver.lib.invites",
+        "imported": "confirmation.models",
+        "line": 4,
+        "stmt": "from confirmation.models import Confirmation"
+      },
+      {
+        "importer": "zerver.views.user_settings",
+        "imported": "confirmation.models",
+        "line": 21,
+        "stmt": "from confirmation.models import ("
+      }
+    ],
+    "zerver-core->corporate": [
+      {
+        "importer": "zerver.views.auth",
+        "imported": "corporate.lib.stripe",
+        "line": 481,
+        "stmt": "from corporate.lib.stripe import is_free_trial_offer_enabled"
+      },
+      {
+        "importer": "zerver.actions.invites",
+        "imported": "corporate.lib.registration",
+        "line": 209,
+        "stmt": "from corporate.lib.registration import check_spare_licenses_available_for_inviting_new_users"
+      },
+      {
+        "importer": "zerver.views.registration",
+        "imported": "corporate.lib.registration",
+        "line": 575,
+        "stmt": "from corporate.lib.registration import ("
+      },
+      {
+        "importer": "zerver.views.registration",
+        "imported": "corporate.lib.stripe",
+        "line": 578,
+        "stmt": "from corporate.lib.stripe import LicenseLimitError"
+      },
+      {
+        "importer": "zerver.management.commands.delete_realm",
+        "imported": "corporate.models.customers",
+        "line": 40,
+        "stmt": "from corporate.models.customers import get_customer_by_realm"
+      },
+      {
+        "importer": "zerver.management.commands.delete_realm",
+        "imported": "corporate.models.plans",
+        "line": 41,
+        "stmt": "from corporate.models.plans import CustomerPlan"
+      },
+      {
+        "importer": "zerver.views.home",
+        "imported": "corporate.views.portico",
+        "line": 180,
+        "stmt": "from corporate.views.portico import hello_view"
+      },
+      {
+        "importer": "zerver.lib.send_email",
+        "imported": "corporate.views.remote_billing_page",
+        "line": 816,
+        "stmt": "from corporate.views.remote_billing_page import ("
+      },
+      {
+        "importer": "zerver.lib.send_email",
+        "imported": "corporate.lib.stripe",
+        "line": 815,
+        "stmt": "from corporate.lib.stripe import BILLING_SUPPORT_EMAIL"
+      },
+      {
+        "importer": "zerver.actions.create_user",
+        "imported": "corporate.lib.registration",
+        "line": 120,
+        "stmt": "from corporate.lib.registration import generate_licenses_low_warning_message_if_required"
+      },
+      {
+        "importer": "zerver.actions.create_user",
+        "imported": "corporate.lib.stripe",
+        "line": 532,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.create_user",
+        "imported": "corporate.lib.stripe",
+        "line": 680,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.create_user",
+        "imported": "corporate.lib.stripe",
+        "line": 761,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.users",
+        "imported": "corporate.lib.stripe",
+        "line": 486,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.users",
+        "imported": "corporate.lib.stripe",
+        "line": 646,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.management.commands.send_custom_email",
+        "imported": "corporate.lib.stripe",
+        "line": 16,
+        "stmt": "from corporate.lib.stripe import BILLING_SUPPORT_EMAIL"
+      },
+      {
+        "importer": "zerver.context_processors",
+        "imported": "corporate.lib.decorator",
+        "line": 100,
+        "stmt": "from corporate.lib.decorator import is_self_hosting_management_subdomain"
+      },
+      {
+        "importer": "zerver.actions.realm_settings",
+        "imported": "corporate.lib.stripe",
+        "line": 615,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.realm_settings",
+        "imported": "corporate.lib.stripe",
+        "line": 807,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.actions.realm_settings",
+        "imported": "corporate.models.plans",
+        "line": 340,
+        "stmt": "from corporate.models.plans import CustomerPlan"
+      },
+      {
+        "importer": "zerver.actions.create_realm",
+        "imported": "corporate.lib.stripe",
+        "line": 398,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zerver.forms",
+        "imported": "corporate.lib.registration",
+        "line": 324,
+        "stmt": "from corporate.lib.registration import ("
+      },
+      {
+        "importer": "zerver.forms",
+        "imported": "corporate.lib.stripe",
+        "line": 327,
+        "stmt": "from corporate.lib.stripe import LicenseLimitError"
+      },
+      {
+        "importer": "zerver.models.realms",
+        "imported": "corporate.lib.stripe",
+        "line": 1161,
+        "stmt": "from corporate.lib.stripe import get_cached_seat_count"
+      },
+      {
+        "importer": "zerver.models.realms",
+        "imported": "corporate.lib.stripe",
+        "line": 1169,
+        "stmt": "from corporate.lib.stripe import get_cached_seat_count"
+      },
+      {
+        "importer": "zerver.lib.workplace_users",
+        "imported": "corporate.models.customers",
+        "line": 97,
+        "stmt": "from corporate.models.customers import get_customer_by_realm"
+      },
+      {
+        "importer": "zerver.lib.workplace_users",
+        "imported": "corporate.models.plans",
+        "line": 71,
+        "stmt": "from corporate.models.plans import get_current_plan_by_realm"
+      },
+      {
+        "importer": "zerver.lib.events",
+        "imported": "corporate.models.customers",
+        "line": 158,
+        "stmt": "from corporate.models.customers import get_customer_by_realm"
+      },
+      {
+        "importer": "zerver.views.users",
+        "imported": "corporate.lib.registration",
+        "line": 315,
+        "stmt": "from corporate.lib.registration import ("
+      },
+      {
+        "importer": "zerver.management.commands.change_user_role",
+        "imported": "corporate.lib.registration",
+        "line": 81,
+        "stmt": "from corporate.lib.registration import ("
+      }
+    ],
+    "zerver-core->zilencer": [
+      {
+        "importer": "zerver.lib.send_email",
+        "imported": "zilencer.models",
+        "line": 45,
+        "stmt": "from zilencer.models import RemoteZulipServer"
+      },
+      {
+        "importer": "zerver.lib.request",
+        "imported": "zilencer.models",
+        "line": 17,
+        "stmt": "from zilencer.models import RemoteZulipServer"
+      },
+      {
+        "importer": "zerver.management.commands.send_custom_email",
+        "imported": "zilencer.models",
+        "line": 17,
+        "stmt": "from zilencer.models import RemoteRealmBillingUser, RemoteServerBillingUser, RemoteZulipServer"
+      },
+      {
+        "importer": "zerver.lib.push_notifications",
+        "imported": "zilencer.lib.push_notifications",
+        "line": 1541,
+        "stmt": "from zilencer.lib.push_notifications import send_e2ee_push_notifications"
+      },
+      {
+        "importer": "zerver.lib.push_notifications",
+        "imported": "zilencer.models",
+        "line": 89,
+        "stmt": "from zilencer.models import RemotePushDevice, RemotePushDeviceToken, RemoteZulipServer"
+      },
+      {
+        "importer": "zerver.lib.push_registration",
+        "imported": "zilencer.views",
+        "line": 31,
+        "stmt": "from zilencer.views import do_register_remote_push_device"
+      }
+    ],
+    "zilencer->analytics": [
+      {
+        "importer": "zilencer.views",
+        "imported": "analytics.lib.counts",
+        "line": 38,
+        "stmt": "from analytics.lib.counts import ("
+      },
+      {
+        "importer": "zilencer.models",
+        "imported": "analytics.models",
+        "line": 13,
+        "stmt": "from analytics.models import BaseCount"
+      }
+    ],
+    "zilencer->corporate": [
+      {
+        "importer": "zilencer.urls",
+        "imported": "corporate.views.remote_billing_page",
+        "line": 6,
+        "stmt": "from corporate.views.remote_billing_page import remote_realm_billing_entry"
+      },
+      {
+        "importer": "zilencer.management.commands.downgrade_small_realms_behind_on_payments",
+        "imported": "corporate.lib.stripe",
+        "line": 5,
+        "stmt": "from corporate.lib.stripe import downgrade_small_realms_behind_on_payments_as_needed"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "corporate.models.licenses",
+        "line": 22,
+        "stmt": "from corporate.models.licenses import LicenseLedger"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "corporate.models.customers",
+        "line": 21,
+        "stmt": "from corporate.models.customers import Customer"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "corporate.lib.stripe",
+        "line": 13,
+        "stmt": "from corporate.lib.stripe import ("
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "corporate.models.plans",
+        "line": 23,
+        "stmt": "from corporate.models.plans import CustomerPlan"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.models.customers",
+        "line": 45,
+        "stmt": "from corporate.models.customers import get_customer_by_remote_realm"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 146,
+        "stmt": "from corporate.lib.stripe import RemoteServerBillingSession"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 923,
+        "stmt": "from corporate.lib.stripe import get_push_status_for_remote_request"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 1230,
+        "stmt": "from corporate.lib.stripe import BILLING_SUPPORT_EMAIL, RemoteRealmBillingSession"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 1434,
+        "stmt": "from corporate.lib.stripe import RemoteRealmBillingSession, RemoteServerBillingSession"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 1584,
+        "stmt": "from corporate.lib.stripe import ("
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.lib.stripe",
+        "line": 1845,
+        "stmt": "from corporate.lib.stripe import get_push_status_for_remote_request"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "corporate.models.plans",
+        "line": 46,
+        "stmt": "from corporate.models.plans import CustomerPlan, get_current_plan_by_customer"
+      },
+      {
+        "importer": "zilencer.management.commands.switch_realm_from_standard_to_plus_plan",
+        "imported": "corporate.lib.stripe",
+        "line": 10,
+        "stmt": "from corporate.lib.stripe import RealmBillingSession"
+      },
+      {
+        "importer": "zilencer.management.commands.switch_realm_from_standard_to_plus_plan",
+        "imported": "corporate.models.plans",
+        "line": 11,
+        "stmt": "from corporate.models.plans import CustomerPlan"
+      },
+      {
+        "importer": "zilencer.management.commands.invoice_plans",
+        "imported": "corporate.lib.stripe",
+        "line": 11,
+        "stmt": "from corporate.lib.stripe import invoice_plans_as_needed"
+      }
+    ],
+    "zilencer->zerver-core": [
+      {
+        "importer": "zilencer.management.commands.render_messages",
+        "imported": "zerver.lib.management",
+        "line": 10,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.render_messages",
+        "imported": "zerver.models",
+        "line": 12,
+        "stmt": "from zerver.models import Message"
+      },
+      {
+        "importer": "zilencer.management.commands.render_messages",
+        "imported": "zerver.lib.markdown",
+        "line": 11,
+        "stmt": "from zerver.lib.markdown import render_message_markdown"
+      },
+      {
+        "importer": "zilencer.management.commands.compare_messages",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.profile_request",
+        "imported": "zerver.views.message_fetch",
+        "line": 16,
+        "stmt": "from zerver.views.message_fetch import get_messages_backend"
+      },
+      {
+        "importer": "zilencer.management.commands.profile_request",
+        "imported": "zerver.lib.request",
+        "line": 12,
+        "stmt": "from zerver.lib.request import RequestNotes"
+      },
+      {
+        "importer": "zilencer.management.commands.profile_request",
+        "imported": "zerver.lib.management",
+        "line": 11,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.profile_request",
+        "imported": "zerver.middleware",
+        "line": 14,
+        "stmt": "from zerver.middleware import LogRequests"
+      },
+      {
+        "importer": "zilencer.management.commands.profile_request",
+        "imported": "zerver.models",
+        "line": 15,
+        "stmt": "from zerver.models import UserMessage"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.lib.subdomains",
+        "line": 31,
+        "stmt": "from zerver.lib.subdomains import get_subdomain"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.lib.request",
+        "line": 29,
+        "stmt": "from zerver.lib.request import RequestNotes"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.lib.exceptions",
+        "line": 21,
+        "stmt": "from zerver.lib.exceptions import ("
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.lib.rest",
+        "line": 30,
+        "stmt": "from zerver.lib.rest import default_never_cache_responses, get_target_view_function_or_response"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.lib.rate_limiter",
+        "line": 28,
+        "stmt": "from zerver.lib.rate_limiter import should_rate_limit"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.decorator",
+        "line": 20,
+        "stmt": "from zerver.decorator import get_basic_credentials, process_client"
+      },
+      {
+        "importer": "zilencer.auth",
+        "imported": "zerver.models",
+        "line": 32,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "zilencer.management.commands.print_initial_password",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.print_initial_password",
+        "imported": "zerver.lib.initial_password",
+        "line": 6,
+        "stmt": "from zerver.lib.initial_password import initial_password"
+      },
+      {
+        "importer": "zilencer.management.commands.downgrade_small_realms_behind_on_payments",
+        "imported": "zerver.lib.management",
+        "line": 6,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand, abort_unless_locked"
+      },
+      {
+        "importer": "zilencer.management.commands.manage_push_registration_encryption_keys",
+        "imported": "zerver.lib.management",
+        "line": 11,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.lib.streams",
+        "line": 31,
+        "stmt": "from zerver.lib.streams import create_stream_if_needed"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.actions.create_realm",
+        "line": 25,
+        "stmt": "from zerver.actions.create_realm import do_create_realm"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.lib.remote_server",
+        "line": 30,
+        "stmt": "from zerver.lib.remote_server import get_realms_info_for_push_bouncer"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.apps",
+        "line": 28,
+        "stmt": "from zerver.apps import flush_cache"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.actions.create_user",
+        "line": 26,
+        "stmt": "from zerver.actions.create_user import do_create_user"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 33,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.lib.management",
+        "line": 29,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.actions.streams",
+        "line": 27,
+        "stmt": "from zerver.actions.streams import bulk_add_subscriptions"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zproject.config",
+        "line": 43,
+        "stmt": "from zproject.config import get_secret"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.models",
+        "line": 32,
+        "stmt": "from zerver.models import Realm, UserProfile"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_billing_realms",
+        "imported": "zerver.models.realms",
+        "line": 34,
+        "stmt": "from zerver.models.realms import get_realm"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.remote_server",
+        "line": 77,
+        "stmt": "from zerver.lib.remote_server import ("
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.rate_limiter",
+        "line": 76,
+        "stmt": "from zerver.lib.rate_limiter import rate_limit_endpoint_absolute, rate_limit_request_by_ip"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.outgoing_http",
+        "line": 61,
+        "stmt": "from zerver.lib.outgoing_http import OutgoingSession"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.typed_endpoint_validators",
+        "line": 95,
+        "stmt": "from zerver.lib.typed_endpoint_validators import check_string_fixed_length"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.request",
+        "line": 83,
+        "stmt": "from zerver.lib.request import RequestNotes"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.typed_endpoint",
+        "line": 87,
+        "stmt": "from zerver.lib.typed_endpoint import ("
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.queue",
+        "line": 75,
+        "stmt": "from zerver.lib.queue import queue_event_on_commit"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.push_notifications",
+        "line": 62,
+        "stmt": "from zerver.lib.push_notifications import ("
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.email_validation",
+        "line": 49,
+        "stmt": "from zerver.lib.email_validation import validate_is_not_disposable"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.decorator",
+        "line": 47,
+        "stmt": "from zerver.decorator import require_post"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.timestamp",
+        "line": 86,
+        "stmt": "from zerver.lib.timestamp import datetime_to_timestamp, timestamp_to_datetime"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.types",
+        "line": 96,
+        "stmt": "from zerver.lib.types import RemoteRealmDictValue"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.models.realms",
+        "line": 98,
+        "stmt": "from zerver.models.realms import DisposableEmailError, Realm"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 97,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.exceptions",
+        "line": 50,
+        "stmt": "from zerver.lib.exceptions import ("
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.devices",
+        "line": 48,
+        "stmt": "from zerver.lib.devices import b64decode_token_id_base64"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.response",
+        "line": 84,
+        "stmt": "from zerver.lib.response import json_success"
+      },
+      {
+        "importer": "zilencer.views",
+        "imported": "zerver.lib.send_email",
+        "line": 85,
+        "stmt": "from zerver.lib.send_email import FromAddress"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.create_realm",
+        "line": 27,
+        "stmt": "from zerver.actions.create_realm import do_create_realm"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.users",
+        "line": 90,
+        "stmt": "from zerver.models.users import get_user, get_user_by_delivery_email, get_user_profile_by_id"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.alert_words",
+        "line": 82,
+        "stmt": "from zerver.models.alert_words import flush_alert_word"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.remote_server",
+        "line": 52,
+        "stmt": "from zerver.lib.remote_server import get_realms_info_for_push_bouncer"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.scheduled_messages",
+        "line": 40,
+        "stmt": "from zerver.actions.scheduled_messages import check_schedule_message"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.digest",
+        "line": 46,
+        "stmt": "from zerver.lib.digest import DIGEST_CUTOFF"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.upload",
+        "line": 58,
+        "stmt": "from zerver.lib.upload import upload_message_attachment_from_request"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.utils",
+        "line": 60,
+        "stmt": "from zerver.lib.utils import generate_api_key"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.groups",
+        "line": 84,
+        "stmt": "from zerver.models.groups import NamedUserGroup, SystemGroups"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.recipients",
+        "line": 88,
+        "stmt": "from zerver.models.recipients import get_or_create_direct_message_group"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.clients",
+        "line": 83,
+        "stmt": "from zerver.models.clients import get_client"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.stream_color",
+        "line": 55,
+        "stmt": "from zerver.lib.stream_color import STREAM_ASSIGNMENT_COLORS"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.storage",
+        "line": 54,
+        "stmt": "from zerver.lib.storage import static_path"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.stream_subscription",
+        "line": 56,
+        "stmt": "from zerver.lib.stream_subscription import bulk_create_stream_subscriptions"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.management",
+        "line": 48,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.realm_emoji",
+        "line": 34,
+        "stmt": "from zerver.actions.realm_emoji import check_add_realm_emoji"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.message_send",
+        "line": 33,
+        "stmt": "from zerver.actions.message_send import build_message_send_dict, do_send_messages"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.push_notifications",
+        "line": 51,
+        "stmt": "from zerver.lib.push_notifications import logger as push_notifications_logger"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.onboarding",
+        "line": 49,
+        "stmt": "from zerver.lib.onboarding import create_if_missing_realm_internal_bots"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.generate_test_data",
+        "line": 47,
+        "stmt": "from zerver.lib.generate_test_data import create_test_data, generate_topics"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.bulk_create",
+        "line": 45,
+        "stmt": "from zerver.lib.bulk_create import bulk_create_streams"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.user_groups",
+        "line": 42,
+        "stmt": "from zerver.actions.user_groups import create_user_group_in_database"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.types",
+        "line": 57,
+        "stmt": "from zerver.lib.types import AnalyticsDataUploadLevel, ProfileFieldData"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.realms",
+        "line": 87,
+        "stmt": "from zerver.models.realms import get_realm"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.users",
+        "line": 44,
+        "stmt": "from zerver.actions.users import do_change_user_role"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.channel_folders",
+        "line": 26,
+        "stmt": "from zerver.actions.channel_folders import check_add_channel_folder"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.streams",
+        "line": 89,
+        "stmt": "from zerver.models.streams import get_stream"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 86,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.user_settings",
+        "line": 43,
+        "stmt": "from zerver.actions.user_settings import do_change_user_setting"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.users",
+        "line": 59,
+        "stmt": "from zerver.lib.users import add_service"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.server_initialization",
+        "line": 53,
+        "stmt": "from zerver.lib.server_initialization import create_internal_realm, create_users"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.realm_settings",
+        "line": 36,
+        "stmt": "from zerver.actions.realm_settings import ("
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.realm_linkifiers",
+        "line": 35,
+        "stmt": "from zerver.actions.realm_linkifiers import do_add_linkifier"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.streams",
+        "line": 41,
+        "stmt": "from zerver.actions.streams import bulk_add_subscriptions"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models",
+        "line": 61,
+        "stmt": "from zerver.models import ("
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.lib.onboarding_steps",
+        "line": 50,
+        "stmt": "from zerver.lib.onboarding_steps import ALL_ONBOARDING_STEPS"
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.actions.custom_profile_fields",
+        "line": 28,
+        "stmt": "from zerver.actions.custom_profile_fields import ("
+      },
+      {
+        "importer": "zilencer.management.commands.populate_db",
+        "imported": "zerver.models.onboarding_steps",
+        "line": 85,
+        "stmt": "from zerver.models.onboarding_steps import OnboardingStep"
+      },
+      {
+        "importer": "zilencer.management.commands.calculate_first_visible_message_id",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand, abort_unless_locked"
+      },
+      {
+        "importer": "zilencer.management.commands.calculate_first_visible_message_id",
+        "imported": "zerver.lib.message",
+        "line": 8,
+        "stmt": "from zerver.lib.message import maybe_update_first_visible_message_id"
+      },
+      {
+        "importer": "zilencer.management.commands.calculate_first_visible_message_id",
+        "imported": "zerver.models",
+        "line": 9,
+        "stmt": "from zerver.models import Realm"
+      },
+      {
+        "importer": "zilencer.management.commands.switch_realm_from_standard_to_plus_plan",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.lib.push_notifications",
+        "imported": "zerver.models.realms",
+        "line": 21,
+        "stmt": "from zerver.models.realms import Realm"
+      },
+      {
+        "importer": "zilencer.lib.push_notifications",
+        "imported": "zerver.lib.devices",
+        "line": 12,
+        "stmt": "from zerver.lib.devices import b64decode_token_id_base64, b64encode_token_id_int"
+      },
+      {
+        "importer": "zilencer.lib.push_notifications",
+        "imported": "zerver.lib.push_notifications",
+        "line": 13,
+        "stmt": "from zerver.lib.push_notifications import ("
+      },
+      {
+        "importer": "zilencer.management.commands.mark_all_messages_unread",
+        "imported": "zerver.lib.management",
+        "line": 9,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.mark_all_messages_unread",
+        "imported": "zerver.models",
+        "line": 10,
+        "stmt": "from zerver.models import UserMessage"
+      },
+      {
+        "importer": "zilencer.management.commands.invoice_plans",
+        "imported": "zerver.lib.management",
+        "line": 8,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand, abort_unless_locked"
+      },
+      {
+        "importer": "zilencer.management.commands.sync_api_key",
+        "imported": "zerver.lib.management",
+        "line": 7,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.sync_api_key",
+        "imported": "zerver.models.realms",
+        "line": 9,
+        "stmt": "from zerver.models.realms import get_realm"
+      },
+      {
+        "importer": "zilencer.management.commands.sync_api_key",
+        "imported": "zerver.models.users",
+        "line": 10,
+        "stmt": "from zerver.models.users import get_user_by_delivery_email"
+      },
+      {
+        "importer": "zilencer.management.commands.sync_api_key",
+        "imported": "zerver.models",
+        "line": 8,
+        "stmt": "from zerver.models import UserProfile"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.lib.streams",
+        "line": 12,
+        "stmt": "from zerver.lib.streams import ensure_stream"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.actions.user_settings",
+        "line": 9,
+        "stmt": "from zerver.actions.user_settings import do_change_avatar_fields"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.lib.emoji",
+        "line": 10,
+        "stmt": "from zerver.lib.emoji import get_emoji_data"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.actions.create_user",
+        "line": 5,
+        "stmt": "from zerver.actions.create_user import do_create_user"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.lib.management",
+        "line": 11,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.actions.streams",
+        "line": 8,
+        "stmt": "from zerver.actions.streams import bulk_add_subscriptions"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.models",
+        "line": 14,
+        "stmt": "from zerver.models import Message, UserProfile"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.actions.message_send",
+        "line": 6,
+        "stmt": "from zerver.actions.message_send import do_send_messages, internal_prep_stream_message"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.lib.upload",
+        "line": 13,
+        "stmt": "from zerver.lib.upload import upload_avatar_image"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.models.realms",
+        "line": 15,
+        "stmt": "from zerver.models.realms import get_realm"
+      },
+      {
+        "importer": "zilencer.management.commands.add_mock_conversation",
+        "imported": "zerver.actions.reactions",
+        "line": 7,
+        "stmt": "from zerver.actions.reactions import do_add_reaction"
+      },
+      {
+        "importer": "zilencer.models",
+        "imported": "zerver.models.realm_audit_logs",
+        "line": 16,
+        "stmt": "from zerver.models.realm_audit_logs import AuditLogEventType"
+      },
+      {
+        "importer": "zilencer.models",
+        "imported": "zerver.models",
+        "line": 15,
+        "stmt": "from zerver.models import AbstractPushDeviceToken, AbstractRealmAuditLog, Realm, UserProfile"
+      },
+      {
+        "importer": "zilencer.models",
+        "imported": "zerver.lib.rate_limiter",
+        "line": 14,
+        "stmt": "from zerver.lib.rate_limiter import RateLimitedObject"
+      },
+      {
+        "importer": "zilencer.management.commands.queue_rate",
+        "imported": "zerver.lib.management",
+        "line": 8,
+        "stmt": "from zerver.lib.management import ZulipBaseCommand"
+      },
+      {
+        "importer": "zilencer.management.commands.queue_rate",
+        "imported": "zerver.lib.queue",
+        "line": 9,
+        "stmt": "from zerver.lib.queue import SimpleQueueClient, queue_json_publish_rollback_unsafe"
+      },
+      {
+        "importer": "zilencer.management.commands.queue_rate",
+        "imported": "zerver.worker.test",
+        "line": 10,
+        "stmt": "from zerver.worker.test import BatchNoopWorker, NoopWorker"
+      }
+    ]
+  }
+}

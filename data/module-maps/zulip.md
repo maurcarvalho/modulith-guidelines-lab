@@ -108,3 +108,47 @@ boundary job in `.github/workflows/` (zulip-ci.yml runs lint/tests/mypy, none
 boundary-scoped). Django itself does not enforce inter-app references.
 boundary_decl = other (Django INSTALLED_APPS + app packages, units without
 edges); boundary_enforcement = none; boundary_ci_blocking = null.
+
+## Measurement-time annotations (Phase 3 full evaluation, 2026-07-18)
+
+Frozen map unchanged; annotations only.
+
+### Guarded-edge audit (actual graph, grimp 3.15)
+
+Of the 15 module-level edges, the two core->optional-app edges predicted at
+screening are confirmed guarded, and two more core->satellite edges are HARD:
+
+- `zerver-core -> corporate` (30 import sites): 25 inside `settings.BILLING_ENABLED`
+  / `CORPORATE_ENABLED` guards, 5 function-local lazy imports without a visible
+  guard in the 6-line window (zerver/context_processors.py:100,
+  zerver/models/realms.py:1161+1169, zerver/lib/workplace_users.py:71+97).
+- `zerver-core -> zilencer` (6 sites): 6/6 guarded by `settings.ZILENCER_ENABLED`.
+- `zerver-core -> analytics` (17 sites): 16 top-level unguarded + 1 lazy: a HARD
+  reverse dependency; the core does not treat analytics as optional.
+- `zerver-core -> confirmation` (27 sites): 26 top-level unguarded + 1 lazy: HARD.
+
+Guard flags counted as channels (never merged into or subtracted from edges):
+ZILENCER_ENABLED 47, CORPORATE_ENABLED 47, BILLING_ENABLED 67 sites in zerver/.
+
+### Cross-app relational (schema) coupling
+
+AST count of ForeignKey/OneToOneField/ManyToManyField fields in non-migration
+models whose target class is owned by another app: 13 total
+(analytics->zerver 5, confirmation->zerver 1, corporate->zerver 2,
+corporate->zilencer 2, zilencer->zerver 3). Zero cross-app STRING FKs
+(`ForeignKey("app.Model")` across apps): all string-form FKs are same-app.
+These fields ride the import edges already in the graph (annotated subset, not
+added). Single shared PostgreSQL schema; per-app migration ownership is
+Django-native, not a repo-chosen discipline.
+
+### CCI map variants
+
+- Canonical: data/raw/zulip/cci-map.json = frozen map with zerver-core residual
+  as a mapped module (named-first glob order so app templates match before the
+  residual's `templates/*.html`).
+- Sensitivity A (named-apps-only, residual dropped): data/raw/zulip/cci-named-map.json.
+- Sensitivity B (named-conditioned denominator, full-partition span):
+  data/raw/zulip/cci_named_conditioned.py. Rationale: module_map_coverage 0.104
+  makes the canonical CCI mostly a statement about zerver-only commits
+  (span=1 by construction); variant B asks how often a change that exercises a
+  declared app boundary also crosses it (n200 0.265, months12 0.3368).

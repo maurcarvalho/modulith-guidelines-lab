@@ -83,3 +83,95 @@ grep -n 'tach\|lint-imports' workdir/posthog/.github/workflows/ci-backend.yml
 # --- Merge convention ----------------------------------------------------
 git -C workdir/posthog log --no-merges -20 --format='%s'
 # -> 20/20 subjects end in "(#NNNNN)"; 0 merge commits in 24 months -> squash
+
+# =========================================================================
+# Stage: Phase 3 FULL EVALUATION (2026-07-18)
+# Evaluator: python-modularity-evaluator
+# Tools: git 2.50.1, python3.13 (uv venv), tach 0.35.0, grimp 3.15,
+#        import-linter 2.11.x (installed, not separately run: tach check
+#        covers the boundary contracts; importlinter contracts are
+#        intra-product), networkx 3.6.1, cloc 2.10 (LOC reused from screening)
+# Execution dir: lab root. VENV = uv venv --python 3.13 (see below).
+
+# --- Tool install (versions in scripts/ENVIRONMENT.md) -------------------
+uv venv --python 3.13 .venv-posthog
+uv pip install --python .venv-posthog/bin/python 'tach~=0.34' 'grimp~=3.14' 'import-linter~=2.11' networkx
+
+# --- Declared-boundary check with the repo's own tool --------------------
+( cd workdir/posthog && <VENV>/bin/tach check --dependencies --interfaces )
+# -> "All modules validated!" exit 0 (data/raw/posthog/tach_check.txt)
+#    (warning about '<root>' in config under default root_module=ignore)
+
+# --- Actual graph (grimp, tool-resolved) + declared graph + graph health --
+<VENV>/bin/python scripts/posthog_graph.py workdir/posthog data/module-maps/posthog.json data/raw/posthog
+# -> data/raw/posthog/graph.json (module edges, violations, SCCs, fans,
+#    instability, newman_q, dependency_attraction, declared_unused)
+# -> data/raw/posthog/import_sites.json (6,317 cross-named-module import
+#    sites with line numbers: ISI sampling universe)
+# Key outputs: 4,415 py modules kept, 17,266 file edges, 338 named-module
+# edges vs 411 declared; violations tach-semantics 3 (all TYPE_CHECKING-only,
+# tach ignores typing imports hence its clean pass), raw-direct 9 (6 extra
+# are edges into tach 'utility' modules = implicitly declared);
+# declared_unused 82; 1 SCC of 56 modules (declared graph itself has a
+# 62-module SCC: cycle is declared/tolerated, forbid_circular unset).
+
+# --- CCI (shared script, Amendment 2 pattern + posthog-bot) --------------
+python3 scripts/git_cci.py --repo workdir/posthog --map data/module-maps/posthog.json \
+  --pin-date 2026-07-17 \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|posthog-bot' \
+  > data/raw/posthog/cci.json
+# -> n50 0.32, n200 0.23, months12 0.2553 (14,545 commits), pr_linkage 1.0
+
+# --- Surface metrics, api_boundary_ratio, per-PR CCI, ISI draw -----------
+<VENV>/bin/python scripts/posthog_metrics.py workdir/posthog data/module-maps/posthog.json data/raw/posthog
+# -> data/raw/posthog/metrics2.json
+#    complexity_concentration 25.0362 (surface proxy: module-level public
+#    def/class symbols; posthog core 8,514 vs mean 340);
+#    api_boundary_ratio 0.2898 = 415 facade-hitting / 1,432 sites whose
+#    TARGET is a products.* module (facade convention scope; targets
+#    posthog/ee/common have no public-surface convention: adapter delta);
+#    per-PR CCI == commit CCI (squash, PR numbers unique 1:1);
+#    ISI sample seed 20260718 (20 sites -> data/raw/posthog/isi-sample.md)
+
+# --- Contract stability (two latest repo-global semver minors) -----------
+git -C workdir/posthog tag | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -3
+# -> 1.42.0, 1.43.0, 1.43.1: latest two minors 1.43 (patch 1.43.1) vs 1.42.0
+#    (release-1.38.1/release-1.22.0-beta and all agent-skills-v*/posthog-cli*/
+#     hobby-*/posthog-live-*/posthog-symbol-data* tags are prerelease or
+#     component-scoped: skipped per playbook rule)
+git -C workdir/posthog archive 1.42.0 posthog ee | tar -x -C <tmp>/rel142
+git -C workdir/posthog archive 1.43.1 posthog ee | tar -x -C <tmp>/rel1431
+# python (inline, ast): public top-level def/class per non-test py file,
+# stability = |prev ∩ cur| / |prev| = 1242/1323 = 0.9388
+# ADAPTER DELTA: tags date to 2023-05, predating products/; surface is the
+# then-existing posthog+ee tree; path-derived symbol proxy (no export
+# convention).
+
+# --- Study A adoption evidence -------------------------------------------
+head .github/CODEOWNERS                                  # not used for ownership
+grep -n 'owners' workdir/posthog/products/logs/product.yaml   # per-product owners
+grep -n 'turbo-discover\|affected' workdir/posthog/.github/workflows/ci-backend.yml
+grep -En 'prometheus|statshog|opentelemetry|structlog' workdir/posthog/pyproject.toml
+ls -d workdir/posthog/products/*/backend/migrations | wc -l   # -> 63
+head -30 workdir/posthog/posthog/product_db_router.py         # per-product DBs
+rg -li 'rollback|compensat' workdir/posthog/posthog/temporal workdir/posthog/products/*/backend/temporal -g '*.py'  # -> 0 non-test
+# -> data/raw/posthog/adoption.json
+
+# --- String-reference channels (counted, never merged into edges) --------
+# run from workdir/posthog; scope posthog products ee common; excludes
+# tests/migrations/evals globs (see invocation):
+# rg -c -g '*.py' -g '!**/test*/**' -g '!**/tests/**' -g '!**/migrations/**' \
+#    -g '!**/evals/**' -g '!**/e2e/**' -g '!test_*.py' -g '!conftest.py' <pattern> ...
+# (ForeignKey|OneToOneField|ManyToManyField)\(["']      -> 407
+# apps\.get_model\(|\.get_model\(["']                   -> 44
+# import_module\(                                       -> 26
+# import_string\(                                       -> 1
+# @receiver\(                                           -> 158
+# Signal\(                                              -> 21
+# send_task\(                                           -> 2
+# app\.task\(|shared_task\(                             -> 212
+
+# --- Consolidation --------------------------------------------------------
+# data/raw/posthog/metrics.json written from graph.json + cci.json +
+# metrics2.json + contract-stability inline run; guarded-edge annotations
+# appended to data/module-maps/posthog.md

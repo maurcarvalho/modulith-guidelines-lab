@@ -1,0 +1,51 @@
+{
+  "repo": "wagtail/wagtail",
+  "url": "https://github.com/wagtail/wagtail.git",
+  "sha": "af68909d2ee1408c1035ac028e7d552d51a605fd",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "boundary_decl": {
+    "value": "none",
+    "note": "Django AppConfig manifests declare module IDENTITY (22 app packages: wagtail/apps.py, wagtail/*/apps.py, wagtail/contrib/*/apps.py) but no dependency edges and no boundary tool (no .importlinter, no import-linter in pyproject.toml/tox.ini/ruff.toml/Makefile, no ArchUnit-equivalent)",
+    "evidence": "find wagtail -name apps.py; grep -i import.linter pyproject.toml tox.ini ruff.toml Makefile -> none (commands.sh, screening section)"
+  },
+  "boundary_ci_blocking": {
+    "value": false,
+    "evidence": ".github/workflows/ = test.yml, codeql-analysis.yml, latest-deps.yml, zizmor.yml; no boundary-checking job; pre-commit hooks are ruff/ty/prettier/eslint/stylelint/curlylint/djhtml/semgrep (semgrep = .semgrep.yml translation-string rules only)"
+  },
+  "codeowners_per_module": {
+    "value": false,
+    "evidence": "no .github/CODEOWNERS or CODEOWNERS at HEAD"
+  },
+  "per_module_lint_budgets": {
+    "value": false,
+    "evidence": "ruff.toml [lint.per-file-ignores] carries test-scope relaxations (wagtail/test/**), not per-module budgets"
+  },
+  "schema_separation": {
+    "value": true,
+    "note": "Django-native per-app migration ownership: 11 app packages ship their own migrations/ dirs (core, documents, embeds, images, locales, search, sites, users, contrib/forms, contrib/redirects, contrib/search_promotions). Present by construction for Django apps; the discriminating signal is cross-app FKs, which wagtail wires through CONCRETE imported model classes (string-FK count = 0; see string_reference_channels), so schema coupling is visible in the import graph rather than hidden in strings",
+    "evidence": "ls -d wagtail/*/migrations wagtail/contrib/*/migrations -> 11; rg string-FK pattern -> 0 (commands.sh)"
+  },
+  "versioned_contracts": {
+    "value": true,
+    "note": "wagtail/api ships side-by-side versioned API surfaces: wagtail/api/v2/ and wagtail/api/v3/, each with its own AppConfig; DRF serializers/routers per version; consumed in-repo by documents/api/v2 and images' API endpoints",
+    "evidence": "ls wagtail/api -> conf.py v2 v3; wagtail/api/v2/apps.py + wagtail/api/v3/apps.py"
+  },
+  "compensation_logic": {
+    "value": false,
+    "evidence": "rg -i 'saga|outbox|compensat' over non-test wagtail/ -> no application hits (matches only in test text)"
+  },
+  "ci_scope": {
+    "value": "whole-repo",
+    "evidence": ".github/workflows/test.yml runs the full backend matrix on every push/PR; the only path filter is paths-ignore: docs/** (no affected-module selection)"
+  },
+  "observability": {
+    "value": "none",
+    "module_attributed": false,
+    "evidence": "no opentelemetry/prometheus/statsd/sentry/datadog in pyproject.toml dependencies or optional-dependencies (wagtail is a pip-installed platform; observability is delegated to the host project)"
+  },
+  "extension_mechanisms_in_lieu_of_contracts": {
+    "note": "Study A texture: the platform's designed integration surface is the wagtail.hooks string registry (95 non-test registration sites via per-app wagtail_hooks.py, discovered by wagtail/utils/apps.py::get_app_submodules) plus Django signals (19 definitions, 36 connect/@receiver wirings) and telepath adapter registration (23 sites); none of these declare or enforce dependency direction",
+    "evidence": "channel counts in metrics.json string_reference_channels; commands.sh channel section"
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "seed": 20260718,
+  "total_sites": 399,
+  "pair_weights": {
+    "analytics->zerver-core": 38,
+    "analytics->zilencer": 2,
+    "confirmation->zerver-core": 4,
+    "confirmation->zilencer": 1,
+    "corporate->analytics": 3,
+    "corporate->confirmation": 3,
+    "corporate->zerver-core": 112,
+    "corporate->zilencer": 19,
+    "zerver-core->analytics": 17,
+    "zerver-core->confirmation": 27,
+    "zerver-core->corporate": 30,
+    "zerver-core->zilencer": 6,
+    "zilencer->analytics": 2,
+    "zilencer->corporate": 17,
+    "zilencer->zerver-core": 118
+  },
+  "sample": [
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 7,
+      "importer": "zilencer.management.commands.profile_request",
+      "imported": "zerver.middleware",
+      "line": 14,
+      "stmt": "from zerver.middleware import LogRequests"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 33,
+      "importer": "zilencer.views",
+      "imported": "zerver.lib.outgoing_http",
+      "line": 61,
+      "stmt": "from zerver.lib.outgoing_http import OutgoingSession"
+    },
+    {
+      "pair": "corporate->zerver-core",
+      "site_index": 73,
+      "importer": "corporate.views.portico",
+      "imported": "zerver.lib.github",
+      "line": 20,
+      "stmt": "from zerver.lib.github import ("
+    },
+    {
+      "pair": "analytics->zerver-core",
+      "site_index": 22,
+      "importer": "analytics.views.stats",
+      "imported": "zerver.lib.timestamp",
+      "line": 36,
+      "stmt": "from zerver.lib.timestamp import convert_to_UTC"
+    },
+    {
+      "pair": "analytics->zerver-core",
+      "site_index": 30,
+      "importer": "analytics.management.commands.populate_analytics_db",
+      "imported": "zerver.lib.stream_subscription",
+      "line": 25,
+      "stmt": "from zerver.lib.stream_subscription import create_stream_subscription"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 69,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.lib.bulk_create",
+      "line": 45,
+      "stmt": "from zerver.lib.bulk_create import bulk_create_streams"
+    },
+    {
+      "pair": "analytics->zerver-core",
+      "site_index": 29,
+      "importer": "analytics.management.commands.populate_analytics_db",
+      "imported": "zerver.lib.storage",
+      "line": 23,
+      "stmt": "from zerver.lib.storage import static_path"
+    },
+    {
+      "pair": "corporate->analytics",
+      "site_index": 1,
+      "importer": "corporate.lib.activity",
+      "imported": "analytics.views.stats",
+      "line": 135,
+      "stmt": "from analytics.views.stats import stats_for_realm"
+    },
+    {
+      "pair": "corporate->confirmation",
+      "site_index": 2,
+      "importer": "corporate.views.remote_billing_page",
+      "imported": "confirmation.models",
+      "line": 19,
+      "stmt": "from confirmation.models import ("
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 60,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.lib.stream_color",
+      "line": 55,
+      "stmt": "from zerver.lib.stream_color import STREAM_ASSIGNMENT_COLORS"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 59,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.models.clients",
+      "line": 83,
+      "stmt": "from zerver.models.clients import get_client"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 85,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.actions.custom_profile_fields",
+      "line": 28,
+      "stmt": "from zerver.actions.custom_profile_fields import ("
+    },
+    {
+      "pair": "corporate->zerver-core",
+      "site_index": 20,
+      "importer": "corporate.lib.stripe",
+      "imported": "zerver.lib.cache",
+      "line": 46,
+      "stmt": "from zerver.lib.cache import cache_with_key, get_realm_seat_count_cache_key"
+    },
+    {
+      "pair": "corporate->zerver-core",
+      "site_index": 29,
+      "importer": "corporate.lib.stripe",
+      "imported": "zerver.actions.realm_settings",
+      "line": 4491,
+      "stmt": "from zerver.actions.realm_settings import do_change_realm_plan_type"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 66,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.lib.push_notifications",
+      "line": 51,
+      "stmt": "from zerver.lib.push_notifications import logger as push_notifications_logger"
+    },
+    {
+      "pair": "corporate->zerver-core",
+      "site_index": 44,
+      "importer": "corporate.views.upgrade",
+      "imported": "zerver.lib.response",
+      "line": 17,
+      "stmt": "from zerver.lib.response import json_success"
+    },
+    {
+      "pair": "corporate->zerver-core",
+      "site_index": 93,
+      "importer": "corporate.lib.activity",
+      "imported": "zerver.models",
+      "line": 21,
+      "stmt": "from zerver.models import Realm"
+    },
+    {
+      "pair": "zerver-core->confirmation",
+      "site_index": 24,
+      "importer": "zerver.views.development.registration",
+      "imported": "confirmation.models",
+      "line": 7,
+      "stmt": "from confirmation.models import Confirmation, create_confirmation_link"
+    },
+    {
+      "pair": "corporate->zilencer",
+      "site_index": 16,
+      "importer": "corporate.views.billing_page",
+      "imported": "zilencer.models",
+      "line": 23,
+      "stmt": "from zilencer.models import RemoteRealm, RemoteZulipServer"
+    },
+    {
+      "pair": "zilencer->zerver-core",
+      "site_index": 79,
+      "importer": "zilencer.management.commands.populate_db",
+      "imported": "zerver.lib.server_initialization",
+      "line": 53,
+      "stmt": "from zerver.lib.server_initialization import create_internal_realm, create_users"
+    }
+  ]
+}

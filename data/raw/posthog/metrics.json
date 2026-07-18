@@ -1,0 +1,62 @@
+{
+  "url": "https://github.com/PostHog/posthog.git",
+  "sha": "09130e65b6212bc0a8314741c478ca9924358b3b",
+  "clone_date": "2026-07-17",
+  "loc_total": 6086548,
+  "loc_application": 2383998,
+  "module_map_coverage": 0.742,
+  "modules_declared": 74,
+  "modules_detected": 74,
+  "edges_declared": 411,
+  "edges_actual": 338,
+  "violations": 3,
+  "violation_rate": 0.0089,
+  "guarded_violations": 3,
+  "declared_unused_edges": 82,
+  "cycles": 1,
+  "largest_cycle_size": 56,
+  "fan_in_max": 66,
+  "fan_in_median": 2.0,
+  "fan_out_max": 52,
+  "fan_out_median": 3.0,
+  "instability_mean": 0.5767,
+  "newman_q": 0.4097,
+  "dependency_attraction": 0.8919,
+  "complexity_concentration": 25.0362,
+  "api_boundary_ratio": 0.2898,
+  "contract_stability": 0.9388,
+  "isi": {
+    "value": 0.35,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": { "contract": 7, "model": 9, "functional": 4, "intrusive": 0 },
+    "seed": 20260718,
+    "note": "two-stage pair-weighted design over 6,317 grimp-resolved cross-module import sites; dominated by shared-core model coupling into/out of the 'posthog' hub; product-to-product sites are mostly facade-mediated; researcher verification pending at FINDINGS stage"
+  },
+  "cci": {
+    "n50": 0.32,
+    "n200": 0.23,
+    "months12": 0.2553,
+    "per_pr": 0.32,
+    "commits_counted": { "n50": 50, "n200": 200, "months12": 14545, "per_pr_units": 50 }
+  },
+  "string_reference_channels": {
+    "django_string_fk": 407,
+    "apps_get_model": 44,
+    "importlib_import_module": 26,
+    "import_string": 1,
+    "signal_receivers": 158,
+    "signal_definitions": 21,
+    "celery_send_task": 2,
+    "celery_task_decorators": 212
+  },
+  "graph_precision": "tool-resolved",
+  "measurement_minutes": { "map": 5, "graph": 45, "cci": 12, "adoption": 20, "isi": 30, "total": 135 },
+  "god_modules": [
+    "ee", "posthog", "products.actions", "products.ai_observability",
+    "products.cdp", "products.cohorts", "products.dashboards", "products.demo",
+    "products.event_definitions", "products.experiments", "products.feature_flags",
+    "products.notifications", "products.product_analytics", "products.signals",
+    "products.surveys", "products.tasks", "products.warehouse_sources"
+  ]
+}

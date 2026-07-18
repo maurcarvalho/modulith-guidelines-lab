@@ -1,0 +1,170 @@
+{
+ "repo": "home-assistant/core",
+ "url": "https://github.com/home-assistant/core.git",
+ "sha": "57c3b9fc31a609ae1d4028f412b127fd492d6e49",
+ "clone_date": "2026-07-17",
+ "seed": 20260718,
+ "design": "two-stage: pair drawn w/o replacement proportional to import-site weight, then one uniform site within pair; sites are non-test by construction (graph covers homeassistant/ package only)",
+ "sites": [
+  {
+   "src": "system_health",
+   "dst": "websocket_api",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.system_health",
+   "line_number": 13,
+   "line_contents": "from homeassistant.components import websocket_api"
+  },
+  {
+   "src": "rapt_ble",
+   "dst": "bluetooth",
+   "pair_sites": 5,
+   "importer": "homeassistant.components.rapt_ble.config_flow",
+   "line_number": 8,
+   "line_contents": "from homeassistant.components import bluetooth"
+  },
+  {
+   "src": "rtorrent",
+   "dst": "sensor",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.rtorrent.sensor",
+   "line_number": 9,
+   "line_contents": "from homeassistant.components.sensor import ("
+  },
+  {
+   "src": "cloud",
+   "dst": "http",
+   "pair_sites": 3,
+   "importer": "homeassistant.components.cloud.http_api",
+   "line_number": 31,
+   "line_contents": "from homeassistant.components.http import KEY_HASS, HomeAssistantView, require_admin"
+  },
+  {
+   "src": "zha",
+   "dst": "update",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.zha.update",
+   "line_number": 10,
+   "line_contents": "from homeassistant.components.update import ("
+  },
+  {
+   "src": "zone",
+   "dst": "device_tracker",
+   "pair_sites": 3,
+   "importer": "homeassistant.components.zone",
+   "line_number": 536,
+   "line_contents": "from homeassistant.components.device_tracker import (  # noqa: PLC0415"
+  },
+  {
+   "src": "screenlogic",
+   "dst": "light",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.screenlogic.light",
+   "line_number": 9,
+   "line_contents": "from homeassistant.components.light import ("
+  },
+  {
+   "src": "openai_conversation",
+   "dst": "tts",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.openai_conversation.tts",
+   "line_number": 10,
+   "line_contents": "from homeassistant.components.tts import ("
+  },
+  {
+   "src": "airobot",
+   "dst": "climate",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.airobot.climate",
+   "line_number": 14,
+   "line_contents": "from homeassistant.components.climate import ("
+  },
+  {
+   "src": "airzone_cloud",
+   "dst": "diagnostics",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.airzone_cloud.diagnostics",
+   "line_number": 22,
+   "line_contents": "from homeassistant.components.diagnostics import async_redact_data"
+  },
+  {
+   "src": "conversation",
+   "dst": "http",
+   "pair_sites": 2,
+   "importer": "homeassistant.components.conversation.http",
+   "line_number": 9,
+   "line_contents": "from homeassistant.components import http, websocket_api"
+  },
+  {
+   "src": "smhi",
+   "dst": "weather",
+   "pair_sites": 3,
+   "importer": "homeassistant.components.smhi.weather",
+   "line_number": 8,
+   "line_contents": "from homeassistant.components.weather import ("
+  },
+  {
+   "src": "bang_olufsen",
+   "dst": "sensor",
+   "pair_sites": 2,
+   "importer": "homeassistant.components.bang_olufsen.sensor",
+   "line_number": 11,
+   "line_contents": "from homeassistant.components.sensor import ("
+  },
+  {
+   "src": "matter",
+   "dst": "climate",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.matter.climate",
+   "line_number": 11,
+   "line_contents": "from homeassistant.components.climate import ("
+  },
+  {
+   "src": "bosch_alarm",
+   "dst": "switch",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.bosch_alarm.switch",
+   "line_number": 10,
+   "line_contents": "from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription"
+  },
+  {
+   "src": "aws_s3",
+   "dst": "backup",
+   "pair_sites": 3,
+   "importer": "homeassistant.components.aws_s3.backup",
+   "line_number": 12,
+   "line_contents": "from homeassistant.components.backup import ("
+  },
+  {
+   "src": "goodwe",
+   "dst": "number",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.goodwe.number",
+   "line_number": 10,
+   "line_contents": "from homeassistant.components.number import ("
+  },
+  {
+   "src": "google_mail",
+   "dst": "application_credentials",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.google_mail.application_credentials",
+   "line_number": 3,
+   "line_contents": "from homeassistant.components.application_credentials import AuthorizationServer"
+  },
+  {
+   "src": "zwave_js",
+   "dst": "update",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.zwave_js.update",
+   "line_number": 21,
+   "line_contents": "from homeassistant.components.update import ("
+  },
+  {
+   "src": "homeassistant",
+   "dst": "system_health",
+   "pair_sites": 1,
+   "importer": "homeassistant.components.homeassistant.system_health",
+   "line_number": 5,
+   "line_contents": "from homeassistant.components import system_health"
+  }
+ ]
+}

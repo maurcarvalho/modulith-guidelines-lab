@@ -125,3 +125,31 @@ service accounts found in the 24-month author/email audit.
 a `(#NNNN)` squash suffix (81%). The 163 merge commits are automated
 release-branch synchronization ("ci: merge release to main" / "ci: merge main
 to release"), not PR merges.
+
+## Full-evaluation annotations (Phase 3, 2026-07-18)
+
+Frozen decisions above are unchanged; this section adds the annotations the
+protocol assigns to the map log at measurement time.
+
+- **Adapter delta (public-surface proxy)**: Django apps have no public-API
+  convention, so `api_boundary_ratio` is n/c `no-public-surface-convention`;
+  `complexity_concentration` and `contract_stability` use the path-derived
+  defined-symbol proxy (top-level `def`/`class` per module, ast-parsed), per
+  the playbook's proxy split. Commands: `scripts/datatracker_surface.py`.
+- **Guarded/optional edges**: none found. Python here uses no conditional
+  cross-app import idiom (no try/except ImportError around `ietf.*` imports
+  in the graph pass or the ISI sample); `guarded_violations` = 0 and
+  violations are n/c anyway (no declared graph).
+- **CCI derivation**: `data/raw/datatracker/cci-map.json` = this map's module
+  globs, with the test-file excludes REMOVED (protocol test-co-change rule)
+  and migrations/vendored excludes retained; consumed via
+  `scripts/git_cci.py --apply-excludes`. Derivation, not a revision.
+- **Tooling workaround**: grimp 3.13/3.15 panics on the PEP 263
+  `# coding: latin-1` line in `ietf/cookies/__init__.py`; the line was
+  neutralized during the scan and restored (file has two comment lines, zero
+  imports; graph unaffected). Logged in commands.sh step 11.
+- **String-dispatch confirmation**: the two screening-flagged subsystems are
+  heavily used cross-app: 121 mailtrigger slug-dispatch sites and 21
+  dbtemplate DB-template path-dispatch sites outside their owning apps
+  (counts and definitions in `data/raw/datatracker/channels.json`); counted,
+  never merged into graph edges.

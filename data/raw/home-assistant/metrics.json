@@ -1,0 +1,148 @@
+{
+ "repo": "home-assistant/core",
+ "url": "https://github.com/home-assistant/core.git",
+ "sha": "57c3b9fc31a609ae1d4028f412b127fd492d6e49",
+ "clone_date": "2026-07-17",
+ "group": "A",
+ "loc_total": 3608435,
+ "loc_application": 1100324,
+ "loc_by_language": {
+  "Python": 1100324
+ },
+ "loc_by_language_note": "application scope is Python-only (homeassistant/ minus generated/ and translations/); repo-wide: Python 2,661,041, JSON 876,869, YAML 56,338 (cloc 2.10 at screening, same SHA)",
+ "mechanism_claimed": "per-integration manifest.json (domain identity + dependencies/after_dependencies) enforced by hassfest (AST import validation, blocking CI job)",
+ "ground_truth_found": true,
+ "modules_declared": 1355,
+ "modules_detected": 1355,
+ "module_map_coverage": 0.98,
+ "edges_declared": 641,
+ "edges_declared_hard": 503,
+ "edges_declared_after_dependencies_guarded": 138,
+ "edges_actual": 4484,
+ "violations": 4022,
+ "violation_rate": 0.897,
+ "violations_scope": "full graph (all 4,484 named->named edges; declared-vs-actual is fully mechanical here, no sampling needed)",
+ "guarded_violations": 4022,
+ "guarded_violations_note": "the ecosystem's guarded idiom is hassfest's own sanctioning: every one of the 4,022 undeclared edges is excused by ALLOWED_USED_COMPONENTS (3,655; blanket allow-list of 75 platform/internal domains), platform-file idiom (301), bluetooth_adapters wrapper (52), IGNORE_VIOLATIONS grandfather list (13), discovery-key rule (1); residue hassfest would flag: 0, consistent with green CI",
+ "declared_unused_edges": 179,
+ "declared_unused_note": "179 of 641 declared edges (140 hard, 39 after) have no observed import: manifest edges encode setup ordering, not only imports; 99 actual edges are covered only by an after_dependencies (guarded) entry",
+ "cycles": 3,
+ "largest_cycle_size": 70,
+ "cycles_detail": {
+  "actual_scc_sizes": [
+   70,
+   4,
+   2
+  ],
+  "declared_graph_sccs": 0,
+  "note": "hassfest enforces acyclicity of the DECLARED graph (verified: 0 SCCs hard and hard+after); the ACTUAL import graph has a 70-integration SCC (cloud, http, sensor, automation, backup, bluetooth, camera, ...)"
+ },
+ "fan_in_max": 769,
+ "fan_in_max_module": "sensor",
+ "fan_out_max": 40,
+ "fan_out_max_module": "esphome",
+ "median_fan_in": 0,
+ "median_fan_out": 2,
+ "instability_mean": 0.932,
+ "instability_modules_with_edges": 1309,
+ "newman_q": 0.2039,
+ "newman_q_note": "file-level undirected deduped reference graph (54,179 edges over 9,683 mapped python modules) under the map partition (1,355 named + residual core community); the ubiquitous integration->kernel imports depress Q",
+ "dependency_attraction": 0.5675,
+ "dependency_attraction_module": "sensor (fan-in 769 of 1,355)",
+ "complexity_concentration": 2.7984,
+ "complexity_concentration_scope": "sampled 20 modules (10 central + 10 stratified random, seed 20260718); proxy = top-level non-underscore defined symbols (no public-surface convention, adapter delta in module map); max = sensor (170) vs sample mean; central-heavy sample biases the max upward (caveat)",
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "integration packages curate no exports (__init__.py is setup code, no __all__); hassfest permits deep submodule imports; the absence is itself a Study A enforcement-gap datum",
+ "contract_stability": 0.9983,
+ "contract_stability_detail": {
+  "tags": [
+   "2026.6.0",
+   "2026.7.0"
+  ],
+  "prev_symbols": 1171,
+  "kept": 1169,
+  "modules_nc": [
+   "llm"
+  ],
+  "scope": "sampled 20 modules; symbol proxy as above"
+ },
+ "isi": {
+  "value": 0.85,
+  "sample_size": 20,
+  "verified_share": 1.0,
+  "levels": {
+   "contract": 17,
+   "model": 1,
+   "functional": 2,
+   "intrusive": 0
+  },
+  "seed": 20260718,
+  "note": "draw dominated by entity-platform base-class subclassing (the coupling channel hassfest's allow-list sanctions without declaration); no intrusive site drawn"
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "god_modules_note": "median fan-in = 0 (most integrations are never imported), so the 3x-median rule is structurally inert on the fan-in side; 267 modules exceed 3x median fan-out (6) or have any fan-in; detail in metrics_graph.json",
+ "cci": {
+  "n50": 0.16,
+  "n200": 0.075,
+  "months12": 0.0932,
+  "per_pr": 0.16,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 15734,
+   "per_pr_units": 50
+  },
+  "pr_linkage_share": {
+   "n50": 1.0,
+   "n200": 1.0,
+   "months12": 0.9912
+  },
+  "per_pr_note": "squash convention, PR linkage 100%, 0 duplicate PR numbers in the last 500 subjects: per-PR grouping is identity",
+  "bot_commits_excluded": 689,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot",
+  "qualifying_commits": 105539,
+  "all_history": {
+   "cci": 0.1289,
+   "commits_counted": 105539
+  },
+  "exclusions_note": "CCI map re-includes tests/components/<domain>/**; excludes generated/**, translations/** (Lokalise sync), 125 virtual dirs, tooling test dirs (data/raw/home-assistant/cci_map.json)"
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/home-assistant/adoption.json",
+ "module_map_path": "data/module-maps/home-assistant.md",
+ "commands_path": "data/raw/home-assistant/commands.sh",
+ "string_reference_channels": {
+  "hass_data_registry_access": 1902,
+  "event_bus_fire": 168,
+  "service_call_sites": 243,
+  "platform_forward_entry_setups": 873,
+  "dynamic_integration_import": 53,
+  "dispatcher_signals": 1534
+ },
+ "string_reference_note": "counts over homeassistant/ (application scope), never merged into graph edges; hass.data cross-domain reads, string-typed bus events, 'domain.service' calls, platform forwarding and async_get_integration dynamic loading are invisible to the static graph",
+ "graph_precision": "tool-resolved",
+ "measurement_minutes": {
+  "map": 5,
+  "graph": 40,
+  "cci": 15,
+  "adoption": 25,
+  "isi": 25,
+  "total": 110
+ },
+ "sampled": true,
+ "sampling_criteria": "protocol step 10 (1,355 modules > 200): 10 most central by unweighted degree in the actual named graph + 10 random stratified by manifest integration_type proportional to map composition (unset 3, device 2, hub 2, service 2, system 1; largest-remainder), seed 20260718; sampled scope: complexity_concentration, contract_stability, ISI frame; full-graph scope: edges, violations, fans, SCCs, instability, attraction, newman_q",
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10 (screening reuse, same SHA)",
+  "python3.13 (3.13.0)",
+  "grimp 3.15",
+  "ripgrep 14.1.1"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "Change coupling is excellent (CCI 0.16/0.075/0.093 at n50/n200/12mo, well under the 0.2 default) and sampled ISI is 0.85 (17/20 contract-level), dependency attraction 0.5675 and contract stability 0.9983 all pass the paper's gates. But the declared boundary system covers only 10.3% of the actual import structure: 4,022 of 4,484 cross-integration edges (89.7%) are absent from manifests, every one sanctioned by hassfest's own 75-domain blanket allow-list, platform-file idiom, or grandfather list, and the enforced-acyclic declared graph coexists with a 70-integration cycle in actual imports (newman_q 0.204). The manifest mechanism governs setup ordering and hassfest makes it blocking, but the import-boundary discipline it appears to promise is institutionally waived for the platform core.",
+ "caveats": "Static graph misses HA's runtime channels (counted, not merged: 1,902 hass.data accesses, 1,534 dispatcher signal sites, 873 platform forwards, 243 string service calls, 168 bus events, 53 dynamic imports); residual core kernel excluded from the named graph (1,355 named->core edges would otherwise dominate attraction); complexity_concentration/contract_stability use a defined-symbol proxy on the 20-module sample (central-heavy max bias); api_boundary_ratio n/c no-public-surface-convention; god_modules n/c metric-degenerate (median fan-in 0); newman_q computed under the map partition including the residual community; violations counted with TYPE_CHECKING imports included (0 module edges were typechecking-only)."
+}

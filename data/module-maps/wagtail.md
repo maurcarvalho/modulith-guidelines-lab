@@ -77,7 +77,33 @@ files after exclusions; counter in data/raw/wagtail/commands.sh).
 
 ## Guarded / optional edges
 
-Not analyzed at screening (blind rule). To annotate at measurement time.
+Annotated at measurement (2026-07-18): 14 `except ImportError` sites in the mapped
+scope, ALL wrapping optional EXTERNAL dependencies (embeds finder backends,
+frontend_cache backends, images heif support); none guards a cross-module wagtail
+import, so there are no guarded cross-module edges. Violations themselves are n/c
+`no-declared-graph` (Django apps declare identity, not edges).
+
+## Measurement-time annotations (Phase 3, 2026-07-18)
+
+- **Glob precedence rule** (consumers of this JSON): exclude globs first, then the
+  LONGEST matching module/residual glob wins. Needed because fnmatch `*` crosses
+  `/`, so core's `wagtail/*.py` catch-all would otherwise absorb every .py file.
+  Implemented in scripts/wagtail_graph.py and the contract-stability classifier.
+- **CCI map derivation**: scripts/git_cci.py is first-match, so
+  data/raw/wagtail/cci_map.json is derived mechanically from this JSON (specific
+  modules first, core last; test files re-admitted per the cci note below;
+  wagtail/utils/** added to excludes so the catch-all cannot absorb the residual;
+  wagtail/test/** and wagtail/tests/** fall to core, the owning root app).
+  Derivation script verbatim in data/raw/wagtail/commands.sh. git_cci.py gained an
+  OPT-IN `--apply-excludes` flag for this (default behavior unchanged; logged in
+  scripts/ENVIRONMENT.md).
+- **Channel merge rule**: NONE of the counted string-reference channels (hooks
+  registry, signals, apps.get_model/resolve_model_string, swappable-model settings,
+  import_string, telepath) are merged into graph edges; counts live in
+  data/raw/wagtail/metrics.json `string_reference_channels`.
+- **Adapter deltas at measurement**: complexity_concentration and
+  contract_stability use the path-derived public defined-symbol surface proxy (no
+  Django export convention); api_boundary_ratio n/c `no-public-surface-convention`.
 
 ## Known invisible channels (named, to be COUNTED at measurement, not merged into edges)
 

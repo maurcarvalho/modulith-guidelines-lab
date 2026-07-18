@@ -1,0 +1,30 @@
+{
+  "repo": "zulip/zulip",
+  "url": "https://github.com/zulip/zulip.git",
+  "sha": "7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "other",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "other = Django app registry: INSTALLED_APPS in zproject/computed_settings.py:273 (confirmation, zerver, conditional pgroonga) + EXTRA_INSTALLED_APPS defaults (analytics in zproject/default_settings.py:455; zilencer/analytics/corporate in zproject/dev_settings.py:80); declares module identity (each app a top-level package with own migrations/), never inter-app edges; no .importlinter, no import-linter/grimp contract in pyproject.toml or uv.lock",
+    "boundary_enforcement": "none: no dedicated boundary checker; no cross-app import rule in tools/linter_lib/custom_check.py or tools/lint; ruff TID selector present but no banned-module configuration; Django does not enforce inter-app references; ZILENCER_ENABLED/CORPORATE_ENABLED settings-flag guards (47+47 sites in zerver/) are runtime feature gating for optional Zulip Cloud apps, not boundary enforcement",
+    "boundary_ci_blocking": "null: no boundary tool exists to gate; .github/workflows/zulip-ci.yml runs lint/tests/mypy, none boundary-scoped",
+    "codeowners_per_module": "no CODEOWNERS file (.github/, root, docs/)",
+    "lint_budgets_per_module": "single repo-wide pyproject.toml [tool.ruff] + mypy config; no per-app budgets or per-app ignore ledgers",
+    "schema_separation": "true via Django-native per-app migration ownership (analytics 23, confirmation 19, corporate 49, zilencer 72, pgroonga 4, zerver 784 migration files); NOT a repo-chosen discipline: single shared PostgreSQL schema, and 13 cross-app relational fields (AST count, non-migration models: analytics->zerver 5, confirmation->zerver 1, corporate->zerver 2, corporate->zilencer 2, zilencer->zerver 3) create hard FK edges across app boundaries",
+    "versioned_contracts": "false for inter-module contracts: Zulip's versioned contract machinery (version.py API_FEATURE_LEVEL 507, zerver/lib/event_schema.py, api_docs/ changelog) faces external clients (checklist rule: external client-facing API versioning alone does not count); the inter-app seams exchange unversioned Python objects and ORM models directly",
+    "compensation_logic": "zero saga/compensation/'transactional outbox' hits in app python sources (rg -iE 'saga|transactional outbox|compensat' over analytics confirmation corporate zilencer zerver)",
+    "ci_scope": "whole-repo: zulip-ci.yml triggers on push/pull_request with no path filters and runs the full lint+test+mypy suite; production-suite.yml is path-filtered but by build-input areas (puppet, scripts, migrations, web build configs), not by module",
+    "observability": "other = sentry-sdk (error tracking; pyproject.toml, zproject/sentry.py, zerver/middleware.py) plus repo-idiomatic logging/queue monitoring; prometheus-client is a dependency only for an ops-side memcached exporter (pyproject.toml comment 'Used for monitoring memcached'; sole import site puppet/kandra/files/memcached_exporter, outside application code); no opentelemetry/statsd in application dependencies",
+    "observability_module_attributed": "false: sentry attribution is by traceback/endpoint, not by app/module label; no per-app metric labels anywhere in zerver/zproject"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "repo": "PostHog/posthog",
+  "url": "https://github.com/PostHog/posthog.git",
+  "sha": "09130e65b6212bc0a8314741c478ca9924358b3b",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "dedicated-tool",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": true,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "affected-only",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "tach.toml (Tach 0.35: 74 named modules + <root>, per-module depends_on = full declared dependency graph; 3 utility modules) plus [tool.importlinter] in pyproject.toml ('presentation must use facade' forbidden contract per product); enum 'other' because Tach is not in the closed list; products/architecture.md documents the design",
+    "boundary_enforcement": "dedicated tools: 'Check module boundaries (tach)' runs 'tach check --dependencies --interfaces' and the next step runs 'lint-imports', both in the repo-checks job of .github/workflows/ci-backend.yml",
+    "boundary_ci_blocking": "both steps are plain run steps (no continue-on-error); the job's 'Flag deterministic failure' step converts any static-check failure into a run-cancel; tach.toml is in the workflow's change-trigger paths",
+    "codeowners_per_module": ".github/CODEOWNERS explicitly not used for ownership ('WE DO NOT USE CODEOWNERS FOR MANAGING ORDINARY RISK', 0 products/ entries); the equivalent mechanism is per-product products/<name>/product.yaml 'owners:' lists resolved against the root owners.yaml team registry",
+    "lint_budgets_per_module": "pyproject.toml [tool.importlinter] ignore_imports: per-product grandfathered-violation allowlists with burn-down TODOs ('delete each entry', 'backend:contract-check stays off until this list is empty') for agent_platform, mcp_analytics, mcp_store, notifications, tracing, user_interviews, logs, notebooks, data_warehouse",
+    "schema_separation": "63 products/*/backend/migrations/ dirs (per-product Django migration ownership); posthog/product_db_router.py ProductDBRouter + posthog/product_db_config.py route product models to separate per-product databases (<db>_db_writer/_reader/_direct aliases)",
+    "versioned_contracts": "no inter-module contract version registry found; facade contracts are unversioned frozen dataclasses (products/architecture.md); scattered intra-feature schema_version fields (e.g. products/engineering_analytics/backend/logic/quarantine.py) and the generated shared posthog/schema.py carry no version negotiation between modules; client-facing API versioning does not count per dictionary",
+    "compensation_logic": "no saga/compensation/outbox pattern found in application code (rg 'compensat|outbox' hits are HR-data fields in warehouse_sources sources and test files); Temporal durable workflows (posthog/temporal + 19 products/*/backend/temporal dirs) are the async orchestration substrate but contain no explicit compensation handlers (rg 'rollback|compensat' over temporal dirs: 0 non-test hits)",
+    "ci_scope": ".github/workflows/ci-backend.yml turbo-discover job (line ~350) + .github/scripts/turbo-discover.js: Turbo query affectedness over the module graph selects backend:test targets per product ('turbo-discover reads the module graph for the dependent'); extensive dorny/paths-filter path gates on top",
+    "observability": "pyproject.toml: opentelemetry-sdk 1.33.1 + instrumentation packages (lines 162-165), django-prometheus 2.4.1, statshog 1.0.6 (statsd), django-structlog 9.1.0; 'otel' recorded as the standards-based channel, prometheus/statsd also present",
+    "observability_module_attributed": "instrumentation is global, not module-keyed: posthog/metrics.py counters (KLUDGES_COUNTER, TOMBSTONE_COUNTER) carry no product/module label; no per-product metric-label convention found in products/*/backend"
+  }
+}

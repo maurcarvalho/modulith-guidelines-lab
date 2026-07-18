@@ -165,3 +165,49 @@ to the exclusion set: **PostHog Bot <69588470+posthog-bot@users.noreply.github.c
   caveats at measurement time).
 - `**/migrations/**` excluded from LOC/graph/CCI as generated, yet used as
   Study A schema-separation evidence (see Exclusions).
+
+## Measurement-time annotations (Phase 3 full evaluation, 2026-07-18)
+
+The frozen map above is unchanged; this section records the guarded-edge and
+scope annotations the protocol requires at measurement time.
+
+- **Violation set (canonical, tach semantics)**: 3 actual edges outside the
+  declared direct graph, ALL guarded by `if TYPE_CHECKING:` (typing-only
+  imports; tach ignores them, hence `tach check` passes clean while grimp
+  parses them): ee -> products.slack_app (ee/hogai/chat_agent/runner.py:25,
+  ee/hogai/core/runner.py:9), products.access_control ->
+  products.event_definitions (backend/property_access_control.py:90),
+  products.early_access_features -> products.surveys
+  (management command migrate_enrollments_to_waitlist_surveys.py:9).
+  guarded_violations = 3 = violations.
+- **Utility-module rule (logged merging rule)**: tach marks
+  common.hogql_parser, common.hogvm.python, common.alerting `utility = true`
+  (usable by any module without declaration). 6 raw undeclared edges into
+  utility modules (posthog/endpoints/error_tracking/product_analytics/
+  web_analytics -> common.hogvm.python; logs -> common.alerting) are counted
+  as DECLARED in the canonical numbers; the raw-direct variant (9 violations)
+  is in graph.json.
+- **`# tach-ignore` inline suppressions**: 5 occurrences at the pin, all in
+  products/signals/backend/test/ files (outside the graph scope; test-only
+  coupling to products.tasks models). No production tach-ignore.
+- **importlinter grandfathered allowlist**: ~90 ignore_imports entries in
+  pyproject.toml, all intra-product facade-bypass (presentation -> backend
+  internals) except 2 cross-product entries (products.logs presentation ->
+  products.exports.backend.models.exported_asset and ->
+  products.cdp.backend.models.hog_functions.hog_function); both target
+  modules ARE in products.logs' tach depends_on, so they are declared edges,
+  annotated here as facade-bypass debt, not boundary violations.
+- **Declared graph is itself cyclic**: tach.toml's depends_on graph contains
+  a 62-module SCC (posthog core declares depends_on 58 modules while 66
+  modules depend on it; forbid_circular_dependencies unset). The actual
+  graph's single 56-module SCC is therefore a declared/tolerated structure,
+  not enforcement drift.
+- **Scope notes**: ee/hogai/eval (eval-CI code) is inside tach's checked
+  scope (tach excludes only products/*/evals + eval_harness) and stays in
+  the graph. products.slack_app has no backend/facade dir; 35/69 products
+  have one (facade rollout in progress per architecture.md).
+- **Adapter deltas exercised**: complexity_concentration uses the
+  path-derived public def/class symbol surface (no Python export convention
+  repo-wide); api_boundary_ratio computed only over sites whose target is a
+  products.* module (facade convention scope); contract_stability computed
+  on tags 1.42.0 vs 1.43.1 (2023, pre-products/ tree: posthog+ee only).

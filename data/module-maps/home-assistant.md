@@ -129,3 +129,58 @@ is the practical reading, log criteria at measurement time; (3) hassfest's own
 violation notion (undeclared import) coincides with the paper's undeclared-edge
 violation, making this repo the cleanest declared-vs-actual comparison in the
 Python stratum.
+
+## Phase 3 annotations (2026-07-18, full evaluation; map itself unchanged)
+
+- **Residual scope in graph metrics**: the named module graph (violations, fans,
+  instability, attraction, cycles, god rule) is computed over the 1,355 named
+  integrations only. Edges touching the residual `core` kernel are recorded as
+  annotation, not graph edges: every named module imports core (1,355 named->core
+  edges) and core imports 52 named integrations (bootstrap pre-imports et al.);
+  including the kernel would make attraction = 1.0 by construction and describe
+  the framework, not the designed module system.
+- **Declared-graph reading**: manifest `dependencies` = hard declared edges (503 pairs),
+  `after_dependencies` = declared-but-guarded ordering edges (138 pairs,
+  disjoint; union 641). 99 actual import edges are covered ONLY by an
+  after_dependencies entry (guarded declared edges, annotated in
+  metrics_graph.json). hassfest enforces acyclicity of the declared graph
+  (verified: 0 SCCs) while the actual import graph has SCCs [70, 4, 2].
+- **Violations and the grandfather annotation**: violations = actual named->named
+  import edges absent from the declared union = 4,022 of 4,484 (rate 0.897).
+  Every one is sanctioned by hassfest's own rules (breakdown:
+  ALLOWED_USED_COMPONENTS blanket allow-list of 75 domains 3,655; platform-file
+  idiom 301; bluetooth_adapters wrapper 52; IGNORE_VIOLATIONS grandfather list
+  13; discovery-key rule 1; residue hassfest would flag: 0, consistent with the
+  repo's green hassfest CI). These are recorded as guarded_violations = 4,022;
+  the ecosystem's guarded idiom is the enforcement tool's allow-list, not
+  defined?()-style code guards. TYPE_CHECKING-only module edges: 0 (every edge
+  with typechecking sites also has >= 1 runtime site).
+- **CCI-stage map**: data/raw/home-assistant/cci_map.json, derived mechanically
+  from this map (per-domain globs + tests/components/<domain>/**; residual core
+  = homeassistant/** + tests/** ordered last; excludes: generated/**,
+  */translations/** (Lokalise sync commits), 125 virtual dirs, tooling test
+  dirs). git_cci.py --apply-excludes consumes it.
+- **Giant sampling (protocol step 10)**: 1,355 modules > 200 -> sampled = true.
+  10 most central by unweighted degree in the actual named graph (sensor,
+  binary_sensor, switch, diagnostics, button, light, climate, media_player,
+  select, number: all platform/base components) + 10 random stratified by
+  manifest integration_type proportional to composition (unset 3, device 2,
+  hub 2, service 2, system 1; largest-remainder), seed 20260718
+  (data/raw/home-assistant/sampled.json). Sampled scope: complexity
+  concentration, contract stability, ISI frame. Full-graph scope: edges,
+  violations, fans, SCCs, instability, attraction, newman_q (cheap under grimp).
+- **Adapter delta (public surface)**: HA integrations have no public-API export
+  convention (`__init__.py` carries setup code, no `__all__` curation; hassfest
+  permits deep submodule imports). api_boundary_ratio therefore n/c
+  `no-public-surface-convention` (a Study A enforcement-gap datum).
+  complexity_concentration and contract_stability use the path-derived
+  defined-symbol proxy allowed by playbook §4: top-level non-underscore
+  def/class/assign names per module file.
+- **god_modules**: n/c `metric-degenerate`: median fan-in = 0 (most of the 1,355
+  integrations are leaves nobody imports), so the 3x-median rule is structurally
+  inert on the fan-in side; for transparency, 267 modules exceed 3x median
+  fan-out (6) or have fan-in > 0; detail in metrics_graph.json.
+- **contract_stability tags**: repo-global CalVer tags parse as semver;
+  2026.6.0 vs 2026.7.0 (latest two minors, patch tags skipped). Sampled module
+  `llm` does not exist at either tag (added in the 2026.8 dev cycle) -> module
+  n/c, aggregate over the remaining 19.

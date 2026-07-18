@@ -1,0 +1,30 @@
+{
+  "repo": "ietf-tools/datatracker",
+  "url": "https://github.com/ietf-tools/datatracker.git",
+  "sha": "a828b395dd0c275ae2b1e9ab6ac4e0343f7708d0",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "Django INSTALLED_APPS (ietf/settings.py:452-513) declares 31 first-party app units (+2 URL-routed app packages, ietf/urls.py:44,50): identity only, no inter-app dependency declarations and no import restriction; recorded as 'other' because INSTALLED_APPS is a framework registration, not a boundary mechanism",
+    "boundary_enforcement": "no import-linter anywhere (no .importlinter, no importlinter section in mypy.ini or requirements.txt; setup.cfg/pyproject.toml/tox.ini absent), no ArchUnit-style test, no custom boundary script in .github/workflows; Django does not restrict cross-app imports",
+    "boundary_ci_blocking": "null because boundary_enforcement = none (.github/workflows has build/test/codeql/dependency-review jobs only)",
+    "codeowners_per_module": "no CODEOWNERS file exists (.github/ contains ISSUE_TEMPLATE, dependabot.yml, semantic.yml, workflows only)",
+    "lint_budgets_per_module": "single repo-wide mypy.ini; no flake8/ruff/pylint config at HEAD (a legacy .pylintrc appears only in dev/build/exclude-patterns.txt); no per-app lint or violation budgets",
+    "schema_separation": "Django-native per-app migration ownership: every app owns ietf/<app>/migrations/ (present by construction); single shared PostgreSQL database, and cross-app coupling shows in the schema: 10 cross-app string FKs (e.g. ietf/group/models.py ForeignKey('doc.Document')) plus pervasive imported-model FKs (e.g. ietf/community/models.py FK to Person, Group, Document)",
+    "versioned_contracts": "no inter-module event/schema version fields or registries; drf-spectacular/tastypie (requirements.txt) version the EXTERNAL client-facing API only, which does not count per the field definition",
+    "compensation_logic": "rg -il 'outbox|saga' over ietf/**/*.py matches test files only (word occurrences in test fixtures); no saga/compensation/outbox pattern in application code",
+    "ci_scope": ".github/workflows/ci-run-tests.yml triggers on pull_request with paths: client/**, ietf/**, playwright/**, requirements.txt, package.json: area-level path filters, not module-graph-driven; all tests run whenever any ietf/** path changes, hence path-filtered, not affected-only",
+    "observability": "requirements.txt pins opentelemetry-sdk, opentelemetry-instrumentation-django/psycopg2/pymemcache/requests, opentelemetry-exporter-otlp-proto-http, plus scout-apm; ietf/middleware.py:11 and ietf/context_processors.py:8 use opentelemetry.propagate.inject",
+    "observability_module_attributed": "OTel Django auto-instrumentation attributes spans by request route and DB call, not by app/module label; no per-app instrumentation attribute found (rg 'opentelemetry' in ietf/ matches only middleware.py and context_processors.py)"
+  }
+}

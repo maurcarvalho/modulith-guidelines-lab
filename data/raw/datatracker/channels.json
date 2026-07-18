@@ -1,0 +1,50 @@
+{
+  "repo": "ietf-tools/datatracker",
+  "url": "https://github.com/ietf-tools/datatracker.git",
+  "sha": "a828b395dd0c275ae2b1e9ab6ac4e0343f7708d0",
+  "clone_date": "2026-07-17",
+  "scope": "non-test, non-migration application Python under ietf/ (same scope as the import graph); counting commands in commands.sh; counts are reported, never merged into graph edges",
+  "channels": {
+    "string_fk_cross_app": {
+      "count": 10,
+      "definition": "ForeignKey/OneToOneField/ManyToManyField with a quoted 'app.Model' target in a DIFFERENT app",
+      "examples": ["ietf/group/models.py ForeignKey('doc.Document')", "ietf/status/models.py ForeignKey('person.Person')", "ietf/doc/models.py ForeignKey('review.ReviewRequest')"]
+    },
+    "string_fk_total": {
+      "count": 51,
+      "definition": "all string-form relation fields incl. same-app and self references (forward declarations)"
+    },
+    "apps_get_model_runtime": {
+      "count": 1,
+      "definition": "apps.get_model()/get_model() outside migrations and tests",
+      "examples": ["ietf/utils/validators.py (generic validator resolving 'app.Model' strings)"]
+    },
+    "importlib_import_module_runtime": {
+      "count": 3,
+      "definition": "importlib.import_module()/import_module() outside tests and the test runner",
+      "examples": ["ietf/ietfauth/views.py x2 (password-hash lib by dotted string)", "ietf/api/management/commands/makeresources.py ('%s.resources' % app.name)"]
+    },
+    "django_signal_wiring_sites": {
+      "count": 6,
+      "definition": "@receiver decorators + <signal>.connect() sites (SMTP server.connect excluded)",
+      "examples": ["ietf/community/signals.py @receiver(post_save)", "ietf/api/serializer.py post_save/post_delete/m2m_changed.connect", "ietf/nomcom/models.py post_delete.connect"]
+    },
+    "celery_shared_task_defs": {
+      "count": 47,
+      "definition": "@shared_task definitions across 12 apps; dispatch schedule lives in the django_celery_beat DatabaseScheduler (task names as strings in the DB, invisible to static analysis; CELERY_BEAT_SCHEDULER in ietf/settings.py)"
+    },
+    "dbtemplate_db_path_dispatch_sites": {
+      "count": 21,
+      "definition": "DBTemplate.objects.<get/filter/create>(path=...) sites OUTSIDE ietf/dbtemplate (templates stored in the database, addressed by path string); the dbtemplate loader also sits in the global template chain (ietf/settings.py:405 'ietf.dbtemplate.template.Loader'), so any render-by-path can hit a DB template"
+    },
+    "mailtrigger_slug_dispatch_sites": {
+      "count": 121,
+      "definition": "gather_address_lists()/gather_relevant_expansions() call sites OUTSIDE ietf/mailtrigger: mail routing dispatched by string slug against mailtrigger's DB tables"
+    },
+    "settings_dotted_string_refs": {
+      "count": 49,
+      "definition": "quoted 'ietf.*' dotted-path strings in ietf/settings.py outside INSTALLED_APPS (middleware, template loaders/context processors, auth backends, form renderers, test runner, etc.)"
+    }
+  },
+  "note": "the two repo-specific string-dispatch subsystems flagged at screening (dbtemplate, mailtrigger) are both real and heavily used: 21 + 121 dispatch sites ride on top of the static import edges to those apps"
+}
