@@ -488,15 +488,56 @@ higher, pass; descriptive after Amendment 1), cycles per module D 0.0 vs C 0.043
 pass, and narrow: the margin is 0.023, so this reading is directional rather than
 emphatic).
 
+**ISI second rating: executed, kappa 0.847 on the verified subset.** Every ISI
+sample in the corpus was independently re-classified against
+`analysis/ISI_Classification_Rulebook.md` — a decision tree derived from Khononov's
+four integration levels — using only the Site, Pair and Evidence columns, with the
+recorded level withheld until after the second rater had committed a label. The same
+classifier and prompt ran on all 31 samples, which is what lets reliability measured
+on the verified subset transfer to the pending one
+(`analysis/ISI-RULEBOOK-PASS.md`, `analysis/isi_reliability.json`):
+
+| Block | Sites | Percent agreement | Kappa | Ordinal-weighted | Contract-binary |
+|---|---|---|---|---|---|
+| 12 author-verified repos | 239 | 0.904 | 0.847 | 0.795 | 0.833 |
+| 19 pending repos | 365 | 0.885 | 0.811 | 0.727 | 0.820 |
+| all 31 | 604 | 0.892 | 0.829 | 0.763 | 0.825 |
+
+On the 12 verified repos the first-pass column is the author-verified label, so this
+block is a genuine inter-rater comparison and closes the "agreement rate cannot be
+reported yet" gap noted in earlier drafts: kappa 0.847 is almost-perfect on the
+Landis-Koch bands, and 0.833 on the contract-vs-not distinction the metric actually
+consumes. Ordinal weights use Khononov's numeric strengths (contract 1, model 3,
+functional 8, intrusive 10); the weighted value being *lower* than the plain one
+says the residual disagreements are not confined to adjacent levels.
+
+**Convention drift found by that pass.** Because the second rating recomputes ISI
+under both utility-function conventions, the recorded value can be checked against
+each. 18 of the 26 repositories with utility sites track the lab's logged
+convention (a shared domain-free helper counts as functional) and 8 track the
+strict-Khononov reading (it counts as contract). The two repositories with the
+largest utility caseload are both in the second group: kibana (11 utility sites,
+0.85 recorded vs 0.25 under the logged convention) and spree (10 sites, 0.70 vs
+0.10). This is a construct-validity issue independent of which convention is
+correct — whichever the author adopts must be applied to all 31 samples, and today
+it is not. kibana is already marked `verified_share` 1.0, so its verification may
+need to be reopened rather than confirmed.
+
 **Remaining open obligation (T6 stays partial until it closes):**
 
-1. **ISI researcher verification on the remaining 18 repos.** Their
-   `verified_share` is 0.0: backstage, canvas-lms, documenso, elasticsearch,
-   forem, ghost, gitlabhq, keycloak, magento2, n8n, ofbiz-framework, openproject,
-   posthog, shopware, solidus, spree, sylius, wagtail. The human-LLM agreement
-   rate (percent + kappa) cannot be reported yet, and the RQ3 ISI delta of +0.80
-   must be read as provisional until this closes. The verified-only subset delta
-   in Section 5 bounds the exposure but does not remove it.
+1. **ISI author verification on the remaining 18 repos.** Their `verified_share`
+   is 0.0: backstage, canvas-lms, documenso, elasticsearch, forem, ghost,
+   gitlabhq, keycloak, magento2, n8n, ofbiz-framework, openproject, posthog,
+   shopware, solidus, spree, sylius, wagtail. The machine second rating above is a
+   reliability measurement, not a substitute for that sign-off: `verified_share`
+   denotes *author* verification and was deliberately left untouched by the pass.
+   The RQ3 ISI delta of +0.80 must still be read as provisional until the author
+   closes it, and the verified-only subset delta in Section 5 bounds the exposure
+   without removing it. What the pass does change is the size of the task:
+   `analysis/ISI-ADJUDICATION-WORKLIST.md` reduces it to 42 sites across those 19
+   repositories — the disagreements, tiered so that the 33 which cross the
+   contract boundary (the only ones that can move an ISI value) are separated from
+   the 9 that cannot — plus the one convention decision above.
 
 ## 10. Threats to validity
 

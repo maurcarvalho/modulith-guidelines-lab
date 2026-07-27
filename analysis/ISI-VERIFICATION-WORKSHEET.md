@@ -7,6 +7,19 @@ correct in place if needed, then set `isi.verified_share` to 1.0 in the repo's
 metrics.json and note any corrections. Re-run `python3 scripts/aggregate.py`
 and `python3 scripts/summary_stats.py` afterward if any value changed.
 
+**Start from the worklist, not from the samples.** A machine second rating has since
+re-classified all 604 sites against `analysis/ISI_Classification_Rulebook.md`
+(`analysis/ISI-RULEBOOK-PASS.md`). It agrees with the author on 90.4 % of the sites
+already verified, kappa 0.847. It does **not** set `verified_share` anywhere — that
+field denotes author verification and a machine rating is a second rater, not a
+sign-off. What it does is shrink the reading: `analysis/ISI-ADJUDICATION-WORKLIST.md`
+lists the 42 sites in these 19 repositories where the two raters disagree, with the
+33 that cross the contract boundary (the only ones that can move an ISI value)
+separated from the 9 that cannot. Working the worklist first and the full samples
+second turns this from a 604-site re-read into a 42-site adjudication plus one
+metric-definition decision (the utility-function convention, §3 of the pass report).
+Ticking a box below still means the author read that repository's sample.
+
 - [ ] **abpframework/abp** (10 sites): [data/raw/abp/isi-sample.md](data/raw/abp/isi-sample.md)
 - [ ] **backstage/backstage** (20 sites): [data/raw/backstage/isi-sample.md](data/raw/backstage/isi-sample.md)
 - [ ] **instructure/canvas-lms** (20 sites): [data/raw/canvas-lms/isi-sample.md](data/raw/canvas-lms/isi-sample.md)

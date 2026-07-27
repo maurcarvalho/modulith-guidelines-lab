@@ -1,0 +1,712 @@
+{
+  "meta": {
+    "generated": "2026-07-27",
+    "status": "CANDIDATE FRAME - NOT the sampling frame of the study",
+    "purpose": "Additional repositories found in the 2026-07-27 GitHub sweeps, offered as input to a FUTURE round or to a reviewer-requested corpus extension. repos.json remains the canonical, frozen sampling frame behind the 30-repo corpus; nothing in this file has been screened under EXPERIMENT_DESIGN.md inclusion criteria, and no entry here may enter data/ or any derived table without going through the Phase 2 screening protocol first.",
+    "provenance": "Verified by blobless tree probe (git clone --depth 1 --filter=blob:none --no-checkout, then git ls-tree -r --name-only HEAD) plus targeted raw.githubusercontent.com fetches. The GitHub Search API is unavailable from the session, so no entry originates from a search query. LOC figures marked MEASURED were produced by cloc or wc -l on a real clone.",
+    "group_tags_note": "Group tags here follow the same A/B/C/D/TOOL vocabulary as repos.json but were assigned by sweep evidence only, never by screening. Where a repo already exists in repos.json, the repos.json tag wins - see reclassification_queries.",
+    "counts": {
+      "A": 13,
+      "B": 24,
+      "C": 19
+    },
+    "total": 56
+  },
+  "reclassification_queries": [
+    {
+      "repo": "netbox-community/netbox",
+      "frozen_group": "B",
+      "sweep_group": "C",
+      "issue": "The control sweep found no declared module graph (single root pyproject.toml, no .importlinter, no tach.toml) and would classify NetBox as a control. repos.json has it as a group B claimant. One of the two is wrong. Resolve against the screening row in data/repos.csv before either tag is used again.",
+      "recommendation": "Frozen tag stands until the screening evidence is re-read; do not propagate the C tag."
+    },
+    {
+      "repo": "wagtail/wagtail",
+      "frozen_group": "B",
+      "sweep_group": "C",
+      "issue": "Same conflict, and higher stakes: wagtail is a MEASURED corpus subject (it is one of the three clean-environment reproduce spot-checks and appears in the ISI verification worksheet). If the sweep is right, a control was measured as a claimant.",
+      "recommendation": "Frozen tag stands - the measured evidence outweighs a tree probe - but the conflict should be checked explicitly, because a claimant that turns out to have no declared boundary is a construct-validity threat worth a sentence in FINDINGS if confirmed."
+    }
+  ],
+  "ecosystem_finding": "Three ecosystems could not produce a control repository at scale, because their default build tooling forces boundary declaration: Java/Kotlin (Maven/Gradle multi-module), C#/.NET (.csproj ProjectReference graphs) and Rust (Cargo workspaces). Every large repository checked in those ecosystems was disqualified on structure alone. nextcloud/android is the only JVM control found (a single Gradle module at ~175k LOC); no C#/.NET control was found at all; the only single-crate Rust candidate (starship, ~51k LOC) is below the size floor. Implication for the paper: 'declares boundaries' is partly a property of the language ecosystem rather than of team philosophy, which bounds how far any cross-language comparison can be pushed and belongs in the external-validity discussion.",
+  "matched_pairs": [
+    {
+      "control": "gogs/gogs",
+      "subject": "go-gitea/gitea",
+      "held_constant": "Common ancestor - Gitea forked from Gogs in 2016. Same domain, same language, same internal/ layout.",
+      "caveat": "8x size divergence (~59k vs ~486k LOC). Every metric must be size-normalized and the divergence discussed as a confound."
+    },
+    {
+      "control": "mpv-player/mpv",
+      "subject": "videolan/vlc",
+      "held_constant": "Domain (media player) + language (C)",
+      "caveat": null
+    },
+    {
+      "control": "libretro/RetroArch",
+      "subject": "scummvm/scummvm",
+      "held_constant": "Domain (emulation / game engine) + language (C/C++)",
+      "caveat": null
+    },
+    {
+      "control": "salesagility/SuiteCRM",
+      "subject": "civicrm/civicrm-core",
+      "held_constant": "Domain (CRM) + language (PHP)",
+      "caveat": null
+    },
+    {
+      "control": "sharetribe/sharetribe",
+      "subject": "spree/spree, solidusio/solidus",
+      "held_constant": "Domain (marketplace / commerce) + language (Ruby)",
+      "caveat": null
+    },
+    {
+      "control": "zammad/zammad",
+      "subject": "instructure/canvas-lms, opf/openproject",
+      "held_constant": "Large Rails application + language (Ruby)",
+      "caveat": null
+    },
+    {
+      "control": "jitsi/jitsi-meet",
+      "subject": "RocketChat/Rocket.Chat",
+      "held_constant": "Domain (real-time communication) + language (TypeScript)",
+      "caveat": null
+    }
+  ],
+  "patterns_named": {
+    "ceremonial_manifest": "A project that adopted the FORM of a module system without the CONTENT. matomo-org/matomo ships ~200 plugin.json manifests that are literally {\"name\": \"X\"} with no requires block; LimeSurvey's config.xml has no dependency block either. Both were rejected as weak claimant SUBJECTS in an earlier sweep; the same evidence qualifies them as CONTROLS.",
+    "false_friend": "The word 'module' without a dependency declaration. saltstack/salt has the richest module vocabulary of any repository examined (execution modules, state modules, runners, beacons, engines, returners, renderers) and no module boundaries at all. A reader classifying by how often the docs say 'module' would rank Salt as highly modular - precisely the failure mode the study measures."
+  },
+  "longitudinal_case": "apache/superset was a control until 2025, when it extracted an editable-path superset-core package declared in its root pyproject.toml, with 9 production files importing superset_core. Re-running the instrument at pre-2025 tags measures a 'was a control, became modular' transition directly - a within-repository design that removes the between-repository confounds entirely.",
+  "substitute_bench": "Verified controls held in reserve, rejected only on size or redundancy: caddyserver/caddy, curl/curl, redis/redis, ansible/ansible, hashicorp/consul, redmine/redmine, loomio/loomio, alphagov/whitehall, paperless-ngx/paperless-ngx, LimeSurvey/LimeSurvey, starship/starship.",
+  "enforcement_spectrum": {
+    "note": "Secondary independent variable proposed by the sweep: violation rate should decrease monotonically as enforcement moves earlier in the toolchain. Examples are drawn from repos.json and from this file.",
+    "regimes": [
+      {
+        "regime": "compile-time",
+        "fails": "will not compile",
+        "examples": [
+          "apache/datafusion",
+          "zed-industries/zed"
+        ],
+        "detail": "Rust Cargo workspaces - expected ceiling, near-zero violations"
+      },
+      {
+        "regime": "build-time",
+        "fails": "will not build",
+        "examples": [
+          "cockroachdb/cockroach",
+          "chromium/chromium"
+        ],
+        "detail": "Bazel + gazelle in CI; checkdeps"
+      },
+      {
+        "regime": "runtime-classloader",
+        "fails": "fails on boot",
+        "examples": [
+          "wildfly/wildfly",
+          "apache/nifi"
+        ],
+        "detail": "JBoss module.xml; NAR bundles"
+      },
+      {
+        "regime": "runtime-application",
+        "fails": "fails in production",
+        "examples": [
+          "getsentry/sentry"
+        ],
+        "detail": "silo decorators"
+      },
+      {
+        "regime": "lint-time-ratcheted",
+        "fails": "CI red above a pinned baseline",
+        "examples": [
+          "n8n-io/n8n",
+          "bitwarden/clients",
+          "payloadcms/payload"
+        ],
+        "detail": "turbo boundaries + committed .boundaries-baseline.json"
+      },
+      {
+        "regime": "test-time",
+        "fails": "a test suite goes red",
+        "examples": [
+          "apache/flink",
+          "EventStore/EventStore"
+        ],
+        "detail": "ArchUnit violation stores"
+      },
+      {
+        "regime": "written-rule-only",
+        "fails": "nothing fails",
+        "examples": [
+          "go-gitea/gitea"
+        ],
+        "detail": "docs/guidelines-backend.md dependency-direction rule"
+      }
+    ],
+    "external_validation": "n8n-io/n8n commits .boundaries-baseline.json (169 tolerated issues at probe time) and apache/flink commits ArchUnit violation stores. These are violation counts the projects published themselves - running the instrument against them is an independent check on the instrument, not on the repository."
+  },
+  "new_candidates": [
+    {
+      "repo": "apache/airflow",
+      "group": "A",
+      "language": "Python",
+      "loc_tier": "~2M+ (core + 90 provider packages)",
+      "mechanism": "Provider packages: each integration is an independently released distribution under providers/*, declared via provider.yaml + get_provider_info(); core exposes a stable plugin/extension API",
+      "ground_truth": "providers/*/provider.yaml (package-name, versions, integrations, hooks, operators, connection-types) + providers/*/pyproject.toml declaring inter-provider dependencies; airflow/plugins_manager.py registry",
+      "claim_source": "https://airflow.apache.org/docs/apache-airflow-providers/",
+      "notes": "Airflow deliberately extracted every integration out of core into separately versioned providers - one of the clearest 'modularization in progress' histories in the Python ecosystem. Measure core->provider and provider->provider leakage. Pairs with dagster (same domain, different mechanism)."
+    },
+    {
+      "repo": "drupal/drupal",
+      "group": "A",
+      "language": "PHP",
+      "loc_tier": "~2M+ (core + contrib surface)",
+      "mechanism": "Module system: every feature is a module with a .info.yml manifest declaring dependencies, plus Symfony-style service containers and a plugin/annotation discovery layer",
+      "ground_truth": "core/modules/*/*.info.yml with 'dependencies:' lists; core/*/*.services.yml; plugin annotations discovered at runtime",
+      "claim_source": "https://www.drupal.org/docs/develop/creating-modules",
+      "notes": "Drupal's .info.yml is a complete declared dependency graph across ~80 core modules and thousands of contrib modules. Classic case where the declared graph exists but PHP has no compiler-level enforcement, so undeclared coupling is cheap - exactly the gap this experiment measures."
+    },
+    {
+      "repo": "typo3/typo3",
+      "group": "A",
+      "language": "PHP",
+      "loc_tier": "~2M+",
+      "mechanism": "Extension architecture: typo3/sysext/* are separately composer-published extensions, each with ext_emconf.php (constraints on other extensions) and its own composer.json",
+      "ground_truth": "typo3/sysext/*/composer.json (require blocks referencing sibling typo3/cms-* packages) + typo3/sysext/*/ext_emconf.php 'constraints => depends'",
+      "claim_source": "https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/Index.html",
+      "notes": "Dual declaration (composer.json AND ext_emconf.php) for the same boundary - a free consistency check: where the two disagree, the declared graph is already unreliable before measuring actual imports. Compare against Drupal as a same-language, same-era CMS."
+    },
+    {
+      "repo": "jenkinsci/jenkins",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "~2M+ (core alone ~1M; ecosystem 1900+ plugins)",
+      "mechanism": "Plugin architecture with per-plugin classloaders; core declares extension points via the ExtensionPoint interface and @Extension annotations, plugins declare dependencies in their Maven pom / MANIFEST",
+      "ground_truth": "core/src/main/java/**/ExtensionPoint implementations and @Extension annotations (the declared extension surface); plugin .hpi MANIFEST 'Plugin-Dependencies' headers; Maven multi-module pom graph (core, war, cli, test)",
+      "claim_source": "https://www.jenkins.io/doc/developer/extensions/",
+      "notes": "The archetypal 'extensible core' claim in Java. Measurable question: how much of core's internal API is reachable from plugins outside the declared ExtensionPoint surface. The 1900+ plugin ecosystem lives in separate repos, so scope the measurement to the core repo's own module graph."
+    },
+    {
+      "repo": "mozilla/gecko-dev",
+      "group": "A",
+      "language": "C++/C/JS",
+      "loc_tier": "A (387,841 tracked files, 39,733 C/C++ files) - among the largest C++ codebases in existence",
+      "mechanism": "moz.build per-directory build manifests declaring SOURCES, EXPORTS, DIRS and LOCAL_INCLUDES per module - Mozilla's own declared-boundary build system",
+      "ground_truth": "2,605 moz.build files, one per source directory (accessible/*, dom/*, gfx/*, js/src/*, netwerk/*, ...), forming an explicit directory-level dependency and visibility graph",
+      "claim_source": "https://firefox-source-docs.mozilla.org/build/buildsystem/mozbuild-files.html",
+      "notes": "VERIFIED: 2,605 moz.build files. The closest available analogue to Chromium's DEPS/checkdeps mechanism already in the roster, which makes the two a natural within-mechanism pair at browser scale. gecko-dev is the official git mirror of the canonical Mercurial tree. Exclude third_party/ from LOC and module analysis."
+    },
+    {
+      "repo": "apache/camel",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "~3.9M (26,152 .java files x ~149 sampled lines/file) - largest Java candidate found",
+      "mechanism": "Component-based integration framework: every connector is a separate Maven module/artifact with its own declared dependencies",
+      "ground_truth": "715 pom.xml total; 315 component poms matching components/camel-*/pom.xml (camel-kafka, camel-jms, camel-activemq, ...) - 315 declared component modules",
+      "claim_source": "https://camel.apache.org/manual/component.html",
+      "notes": "VERIFIED: 315 component poms. Extension-heavy at extreme scale. Caveat for the metric: hundreds of near-identical thin component modules will inflate a naive module count, so weight by module size. Natural same-language comparison against apache/nifi and apache/cxf."
+    },
+    {
+      "repo": "apache/ignite",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "~2.36M (10,683 .java files x ~221 sampled lines/file)",
+      "mechanism": "Optional pluggable modules under modules/, all shipped but disabled by default, enabled by adding the module to the classpath as a Maven dependency",
+      "ground_truth": "34 modules/*/pom.xml declared optional modules (kubernetes, spring, indexing, calcite, ...)",
+      "claim_source": "https://ignite.apache.org/docs/latest/setup",
+      "notes": "VERIFIED: 34 module poms. Distributed database/compute grid. The 'disabled by default' design is a strong claim: if a module is genuinely optional, core must not depend on it - directly falsifiable by the import graph."
+    },
+    {
+      "repo": "sakaiproject/sakai",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "A (17,531 tracked files, 6,619 .java plus large JSP/Velocity/JS volumes) - ~20 years of accumulated tool development",
+      "mechanism": "Maven multi-module build where every LMS 'tool' is decomposed into api / impl / tool modules, each its own pom",
+      "ground_truth": "458 pom.xml files following the api/impl/tool triple (announcement/announcement-api/api/pom.xml, announcement/announcement-impl/impl/pom.xml, announcement/announcement-tool/tool/pom.xml, ...)",
+      "claim_source": "https://confluence.sakaiproject.org/pages/viewpage.action?pageId=122618440",
+      "notes": "VERIFIED: 458 poms. The api/impl separation is an explicit, testable claim - impl modules should be reachable only through their api. Education domain, pairs with moodle (A), canvas-lms (B) and openedx (B) for a four-way LMS comparison across four languages."
+    },
+    {
+      "repo": "metasfresh/metasfresh",
+      "group": "A",
+      "language": "Java",
+      "loc_tier": "A, 2M+ (22,735 .java files of 43,045 tracked) - largest candidate probed in the enterprise sweep",
+      "mechanism": "Maven multi-module build splitting business domains into de.metas.* modules under backend/",
+      "ground_truth": "208 pom.xml total, 112 directly under backend/ (de.metas.banking, de.metas.business, de.metas.contracts, de.metas.dunning, de.metas.document.archive, ...)",
+      "claim_source": "https://docs.metasfresh.org/webui_collection/EN/FunctionalModules.html",
+      "notes": "VERIFIED: 112 backend module poms. ERP for wholesale distribution/manufacturing, descended from the Compiere/Adempiere lineage - so it pairs with idempiere to compare modularity outcomes within one architectural family at very different scales."
+    },
+    {
+      "repo": "cockroachdb/cockroach",
+      "group": "A",
+      "language": "Go",
+      "loc_tier": "~2M+ (20,515 tracked files, 9,442 .go files)",
+      "mechanism": "Documented layered architecture (SQL -> DistSQL -> KV -> storage) plus a per-package Bazel dependency graph that CI keeps in sync with the real import graph",
+      "ground_truth": "1,572 BUILD.bazel files under pkg/, each declaring an exact deps=[...] list; docs/design.md describes the SQL-over-distributed-KV layering",
+      "claim_source": "https://github.com/cockroachdb/cockroach/blob/master/docs/design.md",
+      "notes": "VERIFIED: 1,572 BUILD.bazel files. CI-ENFORCED GROUND TRUTH: gazelle/buildifier checks fail if the declared deps drift from actual Go imports, so the declared graph cannot silently rot. Expect a near-zero violation rate at the Bazel level - which makes it the ideal high-water mark against which unenforced declarations are compared. The interesting violations here are of the layering rule in design.md, which Bazel does NOT enforce."
+    },
+    {
+      "repo": "o3de/o3de",
+      "group": "A",
+      "language": "C++",
+      "loc_tier": "A (30,364 tracked files, 15,849 C/C++ files)",
+      "mechanism": "Gems: self-contained, independently versionable modules each with its own gem.json manifest, CMakeLists.txt and declared target_link_libraries",
+      "ground_truth": "356 CMakeLists.txt; 100+ Gems under Gems/ (Atom, EMotionFX, AudioSystem, Camera, Compression, DebugDraw, ...) each with its own CMakeLists.txt and gem.json",
+      "claim_source": "https://docs.o3de.org/docs/user-guide/programming/gems/overview/",
+      "notes": "VERIFIED: 356 CMakeLists, 20+ Gems confirmed in a partial listing. Gems are the headline architectural unit and are documented as individually enable/disable-able per project, which is a falsifiable claim. Game-engine domain, pairs with blender, godot and scummvm. Exclude 3rdParty/ from LOC."
+    },
+    {
+      "repo": "blender/blender",
+      "group": "A",
+      "language": "C++/C/Python",
+      "loc_tier": "A (20,334 tracked files, 6,733 C/C++ files; source/blender alone commonly cited at 2-3M+ LOC)",
+      "mechanism": "Per-subsystem CMakeLists.txt under source/blender/* with explicit target_link_libraries declaring the inter-subsystem dependency graph",
+      "ground_truth": "219 CMakeLists.txt; ~30 subsystem targets directly under source/blender/ (blenkernel, blenlib, blenloader, bmesh, compositor, depsgraph, draw, editors, freestyle, geometry, gpu, imbuf, makesdna, makesrna, modifiers, nodes, render, sequencer, ...)",
+      "claim_source": "https://developer.blender.org/docs/features/code_layout/",
+      "notes": "VERIFIED: 219 CMakeLists, ~30 subsystem targets. CMake target_link_libraries is a genuine declared graph that the linker enforces for symbols but NOT for header includes - so the measurable violation is #include reach-in across targets that link-order happens to tolerate. Exclude extern/ and intern/."
+    },
+    {
+      "repo": "scummvm/scummvm",
+      "group": "A",
+      "language": "C++",
+      "loc_tier": "A (24,376 tracked files, 20,424 C/C++ files across ~90 game engines)",
+      "mechanism": "Game-engine plugin architecture: engines/*/module.mk build declarations, each supported engine an independently toggleable module implementing a common Engine interface",
+      "ground_truth": "190 module.mk files, mostly under engines/ (~90 engine directories: agi, agos, ags, bladerunner, buried, cge, chewy, ...)",
+      "claim_source": "https://wiki.scummvm.org/index.php?title=HOWTO-Engines",
+      "notes": "VERIFIED: 190 module.mk files. An unusually clean natural experiment: ~90 nominally independent engines that share one core. Engines should never reference each other - any engine-to-engine edge is an unambiguous violation, with no interpretation needed. Best signal-to-noise ratio of any Group A candidate."
+    },
+    {
+      "repo": "RocketChat/Rocket.Chat",
+      "group": "B",
+      "language": "TypeScript/JavaScript (Meteor + Node)",
+      "loc_tier": "~1M (~9k TS/JS files)",
+      "mechanism": "yarn-workspaces monorepo (apps/*, packages/*, ee/apps/*, ee/packages/*) + internal service layer (core-services) + Apps-Engine plugin system",
+      "ground_truth": "root package.json 'workspaces' globs; 73 workspace package.json files each declaring its dependencies; packages/core-services (service contracts); apps/meteor/server/services/* and ee/apps/* (extracted services); packages/apps-engine; apps/meteor/app/* (37 legacy Meteor feature packages)",
+      "claim_source": "https://developer.rocket.chat/docs/repository-structure",
+      "notes": "HIGH-VALUE SUBJECT: a modularization in progress. New code lives in declared workspace packages (machine-readable dependency graph via package.json), while the legacy Meteor core in apps/meteor/app/ has no declared boundaries. Measure the two halves separately AND the edges between them - the leakage from packages/* into apps/meteor is the experiment. Also a hybrid monolith/microservice split (ee/apps/* run as separate processes), so 'declared' includes process boundaries. Pairs with zulip (C) and mattermost as same-domain comparisons."
+    },
+    {
+      "repo": "go-gitea/gitea",
+      "group": "B",
+      "language": "Go",
+      "loc_tier": "~500k-800k",
+      "mechanism": "Written, directional layering rule enforced by review: cmd -> routers -> services -> models -> modules, where a package may import to its right but never to its left",
+      "ground_truth": "docs/guidelines-backend.md (the layering rule, verbatim) + the actual package tree cmd/, routers/, services/, models/, modules/; Go's import graph is trivially extractable via 'go list -deps'",
+      "claim_source": "https://github.com/go-gitea/gitea/blob/main/docs/guidelines-backend.md",
+      "notes": "VERIFIED against the primary source. Ideal subject: an unambiguous, directional, written rule with zero tooling to enforce it - so every violation is measurable and attributable. The cleanest 'stated rule vs. real import graph' test case in the whole roster."
+    },
+    {
+      "repo": "mattermost/mattermost",
+      "group": "B",
+      "language": "Go + TypeScript",
+      "loc_tier": "~1M+",
+      "mechanism": "Go multi-module monorepo (server/, webapp/, api/, e2e-tests/ each with their own go.mod / package.json) plus a plugin system with declared manifests and an RPC-isolated plugin API",
+      "ground_truth": "server/go.mod, server/public/go.mod (the plugin-facing stable API extracted as its own module), webapp/ yarn workspaces; plugin.json manifest schema in server/public/plugin",
+      "claim_source": "https://developers.mattermost.com/integrate/plugins/",
+      "notes": "Extracting server/public as a separate Go module is an explicit, compiler-enforced boundary: anything in it is public API, anything outside it is not. Same-domain comparison against Rocket.Chat (B) and zulip (B), with three different mechanisms for the same product category."
+    },
+    {
+      "repo": "element-hq/synapse",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "~150k-250k",
+      "mechanism": "Module API: a documented, versioned extension surface (synapse.module_api) plus internal handler/storage layering, with a worker architecture that turns some internal boundaries into process boundaries",
+      "ground_truth": "synapse/module_api/__init__.py (the declared public extension API), synapse/handlers/, synapse/storage/databases/main/* layering; docs/modules/*.md documents each callback surface",
+      "claim_source": "https://element-hq.github.io/synapse/latest/modules/index.html",
+      "notes": "Two boundary types in one repo again: a declared plugin API and a worker/process split. Python's dynamic imports make undeclared reach-in trivial, so the expected violation rate is high - useful as a same-language contrast to the OpenStack entry-point repos."
+    },
+    {
+      "repo": "openproject/openproject",
+      "group": "B",
+      "language": "Ruby on Rails",
+      "loc_tier": "~500k-700k",
+      "mechanism": "Rails engines: every feature area is a mountable engine under modules/*, each with its own gemspec, engine.rb and OpenProject::Plugins::ActsAsOpEngine registration",
+      "ground_truth": "modules/*/openproject-*.gemspec (~30 engines: costs, budgets, meeting, documents, bim, boards, team_planner, reporting, ldap_groups, ...) + modules/*/lib/open_project/*/engine.rb declaring dependencies via the plugin registration DSL",
+      "claim_source": "https://www.openproject.org/docs/development/create-openproject-plugin/",
+      "notes": "The largest open-source Rails app with a real gemspec-per-module boundary that this survey found - and the closest available public stand-in for the Shopify/Gusto packwerk write-ups whose actual codebases are closed. Critical for the Ruby arm of the study, since no open-source Rails app shipping packwerk package.yml files exists."
+    },
+    {
+      "repo": "decidim/decidim",
+      "group": "B",
+      "language": "Ruby on Rails",
+      "loc_tier": "~300k-500k",
+      "mechanism": "One gem per participatory-democracy module (decidim-proposals, decidim-meetings, decidim-budgets, decidim-accountability, ...), each an independently released Rails engine with its own gemspec declaring dependencies on decidim-core",
+      "ground_truth": "decidim-*/decidim-*.gemspec (~25 gems) each with explicit add_dependency lines + decidim-*/lib/decidim/*/engine.rb and component_manifest registrations",
+      "claim_source": "https://docs.decidim.org/en/develop/develop/modules",
+      "notes": "Gem-per-module with real declared dependency edges (not just names), which is stronger ground truth than a plain Rails engines directory. Civic-tech domain, used by city governments. Pairs with openproject as a Ruby gemspec-boundary comparison."
+    },
+    {
+      "repo": "bitwarden/clients",
+      "group": "B",
+      "language": "TypeScript (Angular)",
+      "loc_tier": "~350-450k (5,858 .ts files of 8,302 tracked)",
+      "mechanism": "Nx monorepo with project.json tags (scope:*, type:lib|app) plus hand-authored ESLint no-restricted-imports rules enforcing a layered dependency graph",
+      "ground_truth": "40 apps/*/package.json and libs/*/package.json with matching project.json tag sets; root nx.json wiring @bitwarden/nx-plugin; eslint.config.mjs (766 lines) with a libs/common/src/**/*.ts block banning imports from ~10 sibling libs",
+      "claim_source": "https://github.com/bitwarden/clients (nx.json + eslint.config.mjs are the primary source)",
+      "notes": "GOLD, VERIFIED. The repo's own comment calls the lint rules 'bandaids ... will be removed after Nx is implemented and existing circular dependencies are removed' - i.e. the maintainers state on the record that the declared boundary is aspirational and that cycles exist. A rare case where the project itself predicts the finding."
+    },
+    {
+      "repo": "payloadcms/payload",
+      "group": "B",
+      "language": "TypeScript",
+      "loc_tier": "~350-450k (6,790 .ts/.tsx files of 8,675 tracked)",
+      "mechanism": "pnpm/turbo monorepo with a first-party @payloadcms/eslint-plugin shipping custom rules that enforce package-boundary hygiene",
+      "ground_truth": "44 packages/*/package.json (db-mongodb, db-postgres, richtext-lexical, plugin-seo, plugin-stripe, ui, next, graphql, ...); packages/eslint-plugin/customRules/no-relative-monorepo-imports.js and no-imports-from-exports-dir.js",
+      "claim_source": "https://payloadcms.com/docs/plugins/overview",
+      "notes": "GOLD, VERIFIED (rule source read directly). Writing a bespoke ESLint plugin purely for monorepo import hygiene is the strongest form of executable boundary available in the JS ecosystem short of Nx enforce-module-boundaries. Contrast with strapi/directus, which have the same monorepo shape and no enforcement."
+    },
+    {
+      "repo": "apache/flink",
+      "group": "B",
+      "language": "Java/Scala",
+      "loc_tier": "~1.9M (14,855 .java/.scala files x ~127 sampled lines/file) - top of the Group B range",
+      "mechanism": "Maven multi-module build with documented module-dependency rules, plus a dedicated flink-architecture-tests module that enforces layering with ArchUnit",
+      "ground_truth": "178 pom.xml total; 38 top-level flink-*/pom.xml modules (flink-core, flink-clients, flink-connectors, flink-datastream, ...); flink-architecture-tests/ with executable ArchUnit rules and violation-store files",
+      "claim_source": "https://flink.apache.org/how-to-contribute/code-style-and-quality-common/",
+      "notes": "GOLD, VERIFIED. ArchUnit violation stores are the JVM equivalent of n8n's boundaries baseline: a committed, machine-readable list of known violations. Two independent projects in two ecosystems both ratchet against a frozen violation count - strong evidence for the paper that 'declared but violated' is the normal steady state, not an anomaly."
+    },
+    {
+      "repo": "EventStore/EventStore",
+      "group": "B",
+      "language": "C#",
+      "loc_tier": "~450-550k (3,991 .cs files of 4,732 tracked)",
+      "mechanism": "Per-project ProjectReference graph (95 .csproj) plus a hand-rolled, CI-executed reflection test enforcing a specific layering rule",
+      "ground_truth": "95 .csproj files; src/KurrentDB.Components.Tests/ComponentArchitectureTests.cs contains the xUnit test Components_must_not_inject_IPublisher, which scans the components assembly via Assembly.GetTypes() and fails the build if any Blazor component injects IPublisher directly instead of going through a *Service",
+      "claim_source": "https://github.com/EventStore/EventStore (rule intent documented in-code above the test); project rebranded to https://github.com/kurrent-io/KurrentDB",
+      "notes": "GOLD, VERIFIED (test source fetched and read). Not NetArchTest or ArchUnitNET but a real, currently-passing, CI-executed architecture test - DIY rather than library-based. NOTE THE RENAME: EventStore/EventStore now redirects to kurrent-io/KurrentDB; both resolve to the same codebase."
+    },
+    {
+      "repo": "wildfly/wildfly",
+      "group": "B",
+      "language": "Java",
+      "loc_tier": "~1.0M (10,032 .java files x ~104 sampled lines/file)",
+      "mechanism": "JBoss Modules classloading: every module has a module.xml explicitly declaring <dependencies> on other named modules, with no implicit classpath at all",
+      "ground_truth": "580 module.xml files declaring module identity plus explicit dependency lists (e.g. modules/system/layers/base/org/hibernate/.../module.xml)",
+      "claim_source": "https://docs.jboss.org/author/display/WFLY/Class%20Loading%20in%20WildFly.html",
+      "notes": "VERIFIED: 580 module.xml files. Arguably the most explicit machine-readable module-dependency artifact in the entire roster - a complete dependency graph parses directly out of XML, and the classloader enforces it at runtime. Together with cockroachdb (Bazel) this anchors the enforced end of the enforcement spectrum."
+    },
+    {
+      "repo": "tryton/tryton",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "~150-400k (2,198 .py files of 13,273 tracked; monorepo aggregating trytond core plus all official modules)",
+      "mechanism": "Every module directory carries a tryton.cfg with an explicit '[tryton] depends:' list naming the modules it requires",
+      "ground_truth": "221 tryton.cfg files, 217 of them under modules/ (account, account_invoice, account_asset, account_budget, ...); modules/account_invoice/tryton.cfg declares 'depends: account, account_product, company, currency, ir, party, product, res' plus 'extras_depend: bank'",
+      "claim_source": "https://docs.tryton.org/7.2/server/topics/modules/index.html",
+      "notes": "VERIFIED: 221 tryton.cfg, real depends blocks confirmed. 217 declared modules with explicit dependency edges in a dynamically typed language with zero enforcement - the highest-leverage combination for this experiment. Direct structural analogue of Odoo's __manifest__.py (A), enabling a within-mechanism ERP comparison."
+    },
+    {
+      "repo": "tine-groupware/tine",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~400k (2,855 .php files of 13,765 tracked)",
+      "mechanism": "Groupware suite split into ~31 'applications', each with a Setup/setup.xml manifest declaring an explicit <depends><application>...</application></depends> list consumed by the installer",
+      "ground_truth": "31 tine20/*/Setup/setup.xml files, each with a real <depends> block (verified: tine20/Crm/Setup/setup.xml declares Tasks and Sales)",
+      "claim_source": "https://github.com/tine-groupware/tine",
+      "notes": "VERIFIED: 31 setup.xml with real depends blocks. IMPORTANT - the old repo tine20/tine20 was archived in Dec 2023; the live repo is tine-groupware/tine. One of the strongest PHP ground truths because setup.xml declares an actual dependency graph, not just module names - pairs with civicrm (also dependency-bearing) against matomo/LimeSurvey (name-only)."
+    },
+    {
+      "repo": "openstack/neutron",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "430,499 LOC MEASURED (2,078 .py files, counted directly rather than estimated)",
+      "mechanism": "stevedore entry-point driver/plugin registry: ML2 type drivers, mechanism drivers, extension drivers, service plugins, IPAM drivers and agent extensions are all declared as named entry points",
+      "ground_truth": "pyproject.toml declaring 25 distinct [project.entry-points.\"neutron.*\"] groups (neutron.core_plugins, neutron.service_plugins, neutron.ml2.type_drivers, neutron.ml2.mechanism_drivers, neutron.ml2.extension_drivers, neutron.ipam_drivers, neutron.agent.l2.extensions, neutron.agent.l3.extensions, neutron.interface_drivers, neutron.firewall_drivers, ...), each mapping names to module:Class paths",
+      "claim_source": "https://docs.openstack.org/neutron/latest/admin/config-ml2.html",
+      "notes": "VERIFIED, and the only candidate in the sweep with an exactly measured LOC figure. The richest declared-boundary artifact found in the Python ecosystem. Entry points declare the plugin surface but say nothing about what a plugin may import - so expect a large declared/actual gap by construction."
+    },
+    {
+      "repo": "apache/datafusion",
+      "group": "B",
+      "language": "Rust",
+      "loc_tier": "~100-400k (1,643 .rs files of 3,749 tracked, 51 Cargo.toml)",
+      "mechanism": "Cargo workspace split into ~16 named sub-crates by architectural concern, documented by the maintainers as done specifically 'to enforce modularity and reduce compilation time'",
+      "ground_truth": "51 Cargo.toml files; the official architecture section publishes a crate-by-crate responsibility table (datafusion_common, datafusion_catalog, datafusion_datasource, datafusion_session, datafusion_execution, datafusion_expr, datafusion_functions*, datafusion_optimizer, datafusion_physical_expr, datafusion_physical_plan, datafusion_physical_optimizer, datafusion_sql)",
+      "claim_source": "https://docs.rs/datafusion/latest/datafusion/index.html#architecture",
+      "notes": "VERIFIED: 51 Cargo.toml. HIGH VALUE - an official, maintainer-published crate responsibility table that names modularity as the motivation, paired with a compiler-enforced crate graph. Rust is the strongest enforcement regime in the roster: cross-crate access requires an explicit pub export, so the expected violation rate is structurally near zero. Serves as the enforcement-ceiling reference."
+    },
+    {
+      "repo": "civicrm/civicrm-core",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~600k-1M (4,995 .php files of 7,914 tracked)",
+      "mechanism": "Extension system: each directory under ext/ carries an info.xml manifest declaring key, type and <requires> dependencies, parsed by the extension loader (civix/cv)",
+      "ground_truth": "58 ext/*/info.xml files (civi_case, civi_event, civi_contribute, civi_member, civi_report, afform/core, authx, ...)",
+      "claim_source": "https://docs.civicrm.org/dev/en/latest/extensions/info-xml/",
+      "notes": "VERIFIED: 58 info.xml with real requires. PARTIAL MODULARIZATION, which is the point: only newer functional areas are packaged as extensions, while the historical core (CRM/, api/, templates/) is not modularized at all. Same two-halves structure as Rocket.Chat - measure each half and the edges between them. Nonprofit/civic CRM domain."
+    },
+    {
+      "repo": "apache/nifi",
+      "group": "B",
+      "language": "Java",
+      "loc_tier": "~1.0M (8,714 .java files x ~114 sampled lines/file)",
+      "mechanism": "NAR (NiFi Archive) extension bundles: each extension is packaged as an isolated NAR with its OWN CLASSLOADER and declared Maven dependencies",
+      "ground_truth": "716 pom.xml total; 160 NAR module poms matching *-nar/pom.xml under nifi-nar-bundles/ (nifi-standard-nar, nifi-kafka-nar, nifi-hadoop-nar, ...)",
+      "claim_source": "https://nifi.apache.org/docs/nifi-docs/html/developer-guide.html",
+      "notes": "VERIFIED: 160 NAR modules. Classloader isolation makes this an unusually direct test: an undeclared cross-NAR dependency does not compile-fail, it fails at runtime with NoClassDefFoundError. The boundary is enforced, but only at the last possible moment - a distinct enforcement regime from Bazel (build time) and Rust (compile time)."
+    },
+    {
+      "repo": "symfony/symfony",
+      "group": "B",
+      "language": "PHP",
+      "loc_tier": "~1.5M (10,777 .php files of 14,136 tracked; file count inflated by extensive per-component test suites)",
+      "mechanism": "Monorepo of independently versioned Components, Bridges and Bundles, each with its own composer.json declaring require/require-dev, subtree-split into standalone packages on every release",
+      "ground_truth": "67 src/Symfony/{Component,Bridge,Bundle}/*/composer.json (Console, DependencyInjection, HttpFoundation, Bridge/Doctrine, Bundle/FrameworkBundle, ...); 192 composer.json repo-wide including fixtures",
+      "claim_source": "https://symfony.com/components",
+      "notes": "VERIFIED: 67 component manifests. POSITIVE CONTROL for PHP: designed for modularity from day one and mechanically validated every release, because a subtree split that references an undeclared sibling produces a broken standalone package. Contrast against the organically grown PHP CMS/ERP repos (magento, drupal, typo3, dolibarr) that use the same composer.json mechanism with no split discipline."
+    },
+    {
+      "repo": "galaxyproject/galaxy",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "589,644 LOC MEASURED (2,475 .py files)",
+      "mechanism": "Monorepo split into independently versioned pip packages, each with its own pyproject.toml declaring dependencies on sibling galaxy-* packages",
+      "ground_truth": "26 packages/*/pyproject.toml (app, auth, config, data, files, job_execution, objectstore, schema, tool_util, web_apps, web_framework, ...); packages/app/pyproject.toml declares dependencies=[galaxy-auth, galaxy-config, galaxy-data, ...]",
+      "claim_source": "https://docs.galaxyproject.org/en/release_18.05/slideshow/architecture/galaxy_architecture.html",
+      "notes": "VERIFIED: 26 package manifests with real cross-package dependency edges. The cleanest 'per-package pyproject.toml in a monorepo' specimen found - declared edges, not just an enumeration. Scientific-workflow domain. Pairs with dagster on mechanism and with airflow on domain."
+    },
+    {
+      "repo": "dagster-io/dagster",
+      "group": "B",
+      "language": "Python",
+      "loc_tier": "969,199 LOC MEASURED (6,204 .py files) - top of the Group B range",
+      "mechanism": "Monorepo of independently published integration packages under python_modules/libraries/*, each with its own pyproject.toml declaring dagster and sibling dagster-* packages as dependencies",
+      "ground_truth": "70 python_modules/libraries/*/pyproject.toml (dagster-dbt, dagster-aws, dagster-azure, dagster-k8s, dagster-duckdb, dagster-deltalake, ...) plus core packages (dagster, dagster-graphql, dagster-webserver); 183 pyproject.toml repo-wide",
+      "claim_source": "https://docs.dagster.io/integrations/libraries",
+      "notes": "VERIFIED: 70 library manifests, dependency edges confirmed in dagster-dbt. Same-domain comparison against apache/airflow (A), which solved the identical integration-explosion problem with provider packages - two orchestrators, two mechanisms, measurable difference in leakage."
+    },
+    {
+      "repo": "openedx/edx-platform",
+      "group": "B",
+      "language": "Python (Django)",
+      "loc_tier": "739,072 LOC MEASURED (4,376 .py files)",
+      "mechanism": "Django App Plugin framework: a djangoapp's AppConfig declares a machine-readable plugin_app = {...} dict (PluginURLs, PluginSettings, PluginSignals, PluginContexts) specifying which project it extends and in which settings context",
+      "ground_truth": "19 apps.py files declaring plugin_app (lms/djangoapps/discussion, grades, instructor, program_enrollments; openedx/core/djangoapps/bookmarks, content_libraries, course_apps, courseware_api, credentials, discussions, user_authn, ...)",
+      "claim_source": "https://docs.openedx.org/projects/edx-django-utils/en/latest/plugins/readme.html",
+      "notes": "VERIFIED: 19 plugin_app declarations. Note the ratio - 19 declared plugin boundaries across 739k LOC, so almost the entire codebase sits OUTSIDE the declared graph. That makes it a high-value low-coverage case: the interesting metric is not the violation rate inside the declared graph but the fraction of the system the declaration covers at all. XBlocks live in external repos and are out of scope here."
+    },
+    {
+      "repo": "VideoLAN/vlc",
+      "group": "B",
+      "language": "C/C++",
+      "loc_tier": "~2M per VLC's own docs (5,608 tracked files, 3,136 C/C++ files)",
+      "mechanism": "Everything is a loadable module with a capability system: each module self-describes via vlc_module_begin()/vlc_module_end() macros, with category-level Makefile.am build declarations above them",
+      "ground_truth": "62 Makefile.am under modules/; 28 category directories (access, codec, demux, mux, packetizer, stream_filter, stream_out, video_filter, video_output, audio_filter, audio_output, gui, control, ...); the per-module vlc_module_begin() descriptor inside each .c file is the finer-grained boundary",
+      "claim_source": "https://wiki.videolan.org/Hacker_Guide/Modules_source_tree/",
+      "notes": "VERIFIED: 62 Makefile.am, 28 categories. VLC's hacker guide states outright that 'everything is a module' - the strongest plain-language modularity claim in the media-player space. Two granularities to measure: the coarse Makefile.am category graph and the fine vlc_module_begin capability descriptors. Record both."
+    },
+    {
+      "repo": "zed-industries/zed",
+      "group": "B",
+      "language": "Rust",
+      "loc_tier": "~300-800k (1,915 .rs files of 4,217 tracked) - upper Group B",
+      "mechanism": "Cargo workspace with 256 crates under crates/, each independently versioned with explicit Cargo.toml dependency declarations",
+      "ground_truth": "256 Cargo.toml files; crates/ subtree with 3,126 tracked paths (editor, workspace, gpui, project, language, collab, ...)",
+      "claim_source": "https://zed.dev/blog/gpui-2-on-preview",
+      "notes": "VERIFIED: 256 crates - the finest-grained decomposition in the roster by crate count relative to LOC. Tests the opposite hypothesis from the giants: does extreme granularity produce a cleaner graph, or just a large, cyclic one? Compare directly against elsa-core's 122 .csproj and camel's 315 poms as fellow high-granularity cases. Single deployable desktop app."
+    },
+    {
+      "repo": "smartstore/Smartstore",
+      "group": "B",
+      "language": "C#",
+      "loc_tier": "~350-400k (3,178 .cs files of 5,712 tracked)",
+      "mechanism": "Per-project ProjectReference graph plus explicit plugin manifests: every optional feature ships as a module under src/Smartstore.Modules/ with its own module.json descriptor",
+      "ground_truth": "33 .csproj files; Smartstore.sln and Smartstore.Tools.sln; 17 module.json manifests under src/Smartstore.Modules/ (Smartstore.PayPal, Smartstore.Stripe, Smartstore.AmazonPay, Smartstore.WebApi, Smartstore.Shipping, Smartstore.Tax, Smartstore.Google.Auth, ...)",
+      "claim_source": "https://smartstore.com/en/smartstore-as-modules-microservices-architecture/",
+      "notes": "VERIFIED: 33 .csproj, 17 module.json. module.json is a close analogue of OrchardCore's Manifest, so the roster now holds two independent .NET e-commerce module systems (plus nopCommerce and Dnn.Platform) - enough for a within-language, within-domain, across-mechanism comparison."
+    },
+    {
+      "repo": "WordPress/wordpress-develop",
+      "group": "C",
+      "language": "PHP",
+      "loc_tier": "~500k-800k",
+      "mechanism": "None declared for core itself: WordPress core is a deliberately procedural, globally-scoped codebase; extensibility is provided by a runtime hook system (actions/filters), not by module boundaries",
+      "ground_truth": "No manifest declares internal core boundaries. Derive modules from src/wp-includes/ and src/wp-admin/ top-level file groupings; the hook registry (add_action/add_filter call sites) is the only declared extension surface",
+      "claim_source": "https://developer.wordpress.org/plugins/hooks/ (extension model, explicitly NOT an internal module system)",
+      "notes": "CONTROL GROUP. Added specifically to break the control group's Ruby monoculture - before this, every group C repo was Ruby, confounding language with philosophy. WordPress is the largest widely-deployed codebase that makes no internal modularity claim at all, so it sets the floor the group A/B repos must beat."
+    },
+    {
+      "repo": "zammad/zammad",
+      "group": "C",
+      "language": "Ruby (Rails) + TypeScript/Vue",
+      "loc_tier": "~345k Ruby (5,478 files) + 143k TypeScript + 56k Vue + 10k ERB (MEASURED with cloc)",
+      "mechanism": "None declared. A conventional Rails application: one Gemfile, no gemspec anywhere, no Rails engines, no packwerk, no architecture-test suite",
+      "ground_truth": "No declared-boundary artifact exists. Derive modules from the conventional Rails partition (app/models, app/controllers, app/services, app/jobs, app/policies, app/graphql, app/channels, app/mailers) and, on a second independent axis, from app/frontend/apps/{desktop,mobile}",
+      "claim_source": "None. README describes only the product (open-source helpdesk), never the architecture",
+      "notes": "CONTROL, GOLD, VERIFIED. The strongest control found in the sweep and the fix for the group's biggest weakness: at ~345k Ruby LOC it is 10-17x the size of Campfire (~20k) and Fizzy (~30k), so the control group finally has a Ruby entry at the same scale as its Rails subjects. Verified by tree probe (13,240 tracked files, 6,253 .rb/.erb/.rake) with zero hits for package.yml, packwerk.yml, .gemspec or engines/. Natural pair with instructure/canvas-lms and openproject/openproject."
+    },
+    {
+      "repo": "wikimedia/mediawiki",
+      "group": "C",
+      "language": "PHP (+ substantial JavaScript)",
+      "loc_tier": "~796k PHP excluding tests + ~235k JS (MEASURED); >1M total",
+      "mechanism": "None declared for core. MediaWiki's extensibility is a hook system plus externally-installed extensions; the extensions live in SEPARATE repositories, so no extension.json or skin.json manifest exists anywhere in this tree",
+      "ground_truth": "No manifest declares internal core boundaries. Derive modules from the ~100+ subsystem namespaces under includes/ (Block, User, Revision, Page, Parser, ...) plus the top-level maintenance/, resources/, languages/ groupings",
+      "claim_source": "None. README claims only external extensibility ('hundreds of extensions'), never internal module boundaries",
+      "notes": "CONTROL, GOLD, VERIFIED. The largest control in the roster and the structural twin of WordPress: enormous, deployed everywhere, extensible only through runtime hooks, and completely silent about internal architecture. Probe found composer.json = 2 (root + one test fixture), package.json = 3 (root + two Selenium test dirs), extension.json = 0, skin.json = 0. Sets the floor that every group A/B PHP subject must beat."
+    },
+    {
+      "repo": "salesagility/SuiteCRM",
+      "group": "C",
+      "language": "PHP",
+      "loc_tier": "~705k PHP excluding tests and vendor (MEASURED); 9,542 tracked files, 4,652 .php",
+      "mechanism": "None declared. The modules/ directory holds ~150 CRM 'modules' in the DOMAIN sense (Accounts, Bugs, Calendar, AOS_Invoices, ...) but no manifest.php, module.xml, or any file declaring dependencies between them",
+      "ground_truth": "No declared graph. Derive modules from modules/<ModuleName>/ (~150 partitions, 3,381 files) plus include/, service/, api/, custom/ as coarser buckets",
+      "claim_source": "None. README describes only the technology stack ('based on Apache, PHP and MySQL')",
+      "notes": "CONTROL, GOLD, VERIFIED. The best matched pair in the control group: same domain AND same language as civicrm/civicrm-core (group B), which declares dependencies via info.xml <requires>. SuiteCRM has the identical 'modules' vocabulary with nothing behind it — composer.json = 1, package.json = 0, zero dependency manifests. The word 'module' as a pure false friend is exactly what the experiment exists to detect."
+    },
+    {
+      "repo": "git/git",
+      "group": "C",
+      "language": "C (plus Perl/Tcl/shell for auxiliary tools)",
+      "loc_tier": "~426k LOC in .c/.h excluding vendored deps (MEASURED); 982 .c/.h files of 4,827 tracked",
+      "mechanism": "None declared. One monolithic Makefile builds the whole program; organization is by naming convention, explicitly not by enforced boundaries",
+      "ground_truth": "No declared graph; #include is the only dependency edge. builtin/ (130 files, one per subcommand) is a clean partition, as are the small subsystem dirs (reftable/, xdiff/, compat/, refs/, trace2/, odb/, negotiator/, ewah/, sha1dc/). CAVEAT: ~470 core files (diff*.c, refs*.c, revision walking, object handling) sit FLAT at the repository root, so a full partition needs filename-prefix clustering, not directory structure alone",
+      "claim_source": "None. Documentation/CodingGuidelines covers style only ('imitate the local code style'); there is no ARCHITECTURE.md and no HACKING file",
+      "notes": "CONTROL, GOLD, VERIFIED. The canonical flat C monolith and probably the most-studied codebase in existence, which makes it a rhetorically powerful floor. Probe found zero DEPS, moz.build, BUILD, BUILD.bazel, module.mk, SCsub or config.py; the 5 CMakeLists.txt are contrib/legacy support, not an internal library graph. Report the root-flatness caveat with any Newman Q figure."
+    },
+    {
+      "repo": "saltstack/salt",
+      "group": "C",
+      "language": "Python",
+      "loc_tier": "~281k Python LOC in salt/ excluding tests, 959 files (MEASURED with cloc); 2,942 .py of 5,341 tracked",
+      "mechanism": "None declared. A rich runtime plugin-LOADER vocabulary (execution modules, state modules, runners, beacons, engines, returners, renderers) that loads code dynamically but declares no dependencies between internal packages",
+      "ground_truth": "No declared graph. Derive modules from the ~45 subpackages under salt/ (modules, states, runners, wheel, grains, pillar, beacons, engines, returners, renderers, matchers, utils, transport, loader, cli, client, cloud, config, auth, acl, cache, channel, daemons, executors, fileserver, netapi, output, proxy, sdb, serializers, spm, thorium, tokens, tops, ...)",
+      "claim_source": "None declaring boundaries. doc/topics/development/architecture.rst describes the master/minion runtime model and the loader for end users, with no 'X may not import Y' rule anywhere",
+      "notes": "CONTROL, GOLD, VERIFIED. Methodologically the most interesting control in the group: Salt has the richest module VOCABULARY of any repo in the roster and no module BOUNDARIES at all. If a naive reader classified repos by how often the word 'module' appears in the docs, Salt would look highly modular — which is precisely the failure mode the experiment measures. Single root pyproject.toml/setup.cfg/setup.py, no .importlinter, no tach.toml."
+    },
+    {
+      "repo": "rclone/rclone",
+      "group": "C",
+      "language": "Go",
+      "loc_tier": "~365k LOC across 1,132 .go files (MEASURED)",
+      "mechanism": "None declared. Exactly one go.mod at the repository root — a single Go module with no workspace, no go.work, no build-level visibility rules",
+      "ground_truth": "No declared graph. backend/ holds ~55 self-contained provider packages (s3, drive, dropbox, sftp, webdav, onedrive, b2, azureblob, ...) registered into fs/ by blank imports in backend/all/all.go — registration with no manifest and no declared cross-backend dependency. Plus cmd/, fs/, vfs/, lib/, librclone/. Extract the actual graph with 'go list -deps'",
+      "claim_source": "None declaring boundaries. CONTRIBUTING.md has a 'Code Organisation' section that describes what each directory is FOR but states no import-direction rule; AGENTS.md adds only a code-content guideline that fs/ and vfs/ stay backend-agnostic",
+      "notes": "CONTROL, GOLD, VERIFIED. The best-structured control in the group: >350k LOC, one module, and ~55 fine-grained directory-derivable packages with zero declared dependency contract. Note the honest borderline in CONTRIBUTING.md — it describes organization without prescribing direction, which is exactly the line between a control and a Gitea-style written rule. Worth quoting in the methods section to show where the classification boundary was drawn."
+    },
+    {
+      "repo": "minio/minio",
+      "group": "C",
+      "language": "Go",
+      "loc_tier": "~350k LOC across 902 .go files (MEASURED)",
+      "mechanism": "None declared. One real go.mod at root; the five other go.mod files are standalone debug CLI helpers under docs/debugging/, not workspace members",
+      "ground_truth": "No declared graph. internal/ has ~30 named packages (config, s3select, bucket, event, grid, disk, logger, http, crypto, dsync, kms, hash, store, lock, ...). CAVEAT: cmd/ is 470 files in one large flat package holding the core server and erasure-coding logic, so the partition is coarser than rclone's",
+      "claim_source": "None. The docs/*/DESIGN.md files and architecture diagrams describe erasure-set and drive topology (a deployment concern), not Go package boundaries — verified by reading docs/distributed/DESIGN.md",
+      "notes": "CONTROL, VERIFIED. Strong on size, weaker on granularity. The concentration of core logic in a single flat cmd/ package is itself a data point rather than a defect: it is what an unconstrained large Go codebase drifts toward, and it should show up as an extreme fan-in god module in the metrics."
+    },
+    {
+      "repo": "syncthing/syncthing",
+      "group": "C",
+      "language": "Go",
+      "loc_tier": "~121k LOC across 546 .go files (MEASURED)",
+      "mechanism": "None declared. Single go.mod at root, no go.work, no boundary tooling of any kind",
+      "ground_truth": "No declared graph. lib/ contains ~40 well-separated packages (fs, config, model, protocol, api, osutil, connections, versioner, discover, relay, scanner, upgrade, dialer, nat, ignore, beacon, events, upnp, stun, ...), plus cmd/, gui/, internal/. Very clean directory-derivable partition",
+      "claim_source": "None. GOALS.md is a product philosophy document (data safety, security, usability) that mentions codebase maintainability in one line and module boundaries never",
+      "notes": "CONTROL, VERIFIED. A mid-size control with an unusually clean package fan-out for a project that never declared one — useful as a test of the hypothesis that discipline without enforcement can still produce separation. If Syncthing scores well, that weakens the 'enforcement is necessary' claim, which makes it a genuinely informative subject either way."
+    },
+    {
+      "repo": "gogs/gogs",
+      "group": "C",
+      "language": "Go",
+      "loc_tier": "~59k LOC across 302 .go files (MEASURED) — SMALL, see the caveat in notes",
+      "mechanism": "None declared. Single go.mod at root. The pnpm-workspace.yaml / moon.yml at the root govern frontend asset bundling only and declare nothing about Go packages",
+      "ground_truth": "No declared graph. internal/ has ~35 packages (route, database, gitx, auth, context, markup, form, cryptox, dbx, osx, lfsx, email, ssh, cron, ...) — the same layout style Gitea inherited. Extract the actual graph with 'go list -deps'",
+      "claim_source": "None. AGENTS.md is a terse coding-convention guide (error handling, testify, localization, UI) with no architecture section; CLAUDE.md just redirects to it",
+      "notes": "CONTROL, VERIFIED — THE MATCHED PAIR. Gitea forked from Gogs in 2016. Gitea (group B) later wrote an explicit directional layering rule in docs/guidelines-backend.md ('a package on the left may import a package on its right, but never the reverse'); Gogs never wrote one, and the scout confirmed no equivalent exists anywhere in the tree. Same domain, same language, common ancestor, same internal/ layout — the modularity claim is very nearly the only variable that differs. This is the most controlled comparison available in the entire roster. MANDATORY CAVEAT: the codebases have diverged 8x in size (Gogs 59k LOC / 302 files vs Gitea 486k LOC / 2,999 files), so every metric must be size-normalized before the pair is interpreted, and the divergence itself is a confound to discuss rather than hide."
+    },
+    {
+      "repo": "mpv-player/mpv",
+      "group": "C",
+      "language": "C (some C++ in filters/wrappers)",
+      "loc_tier": "~216k LOC across 597 .c/.h files (MEASURED)",
+      "mechanism": "None declared. The 14 meson.build files are per-directory source LISTS feeding one monolithic mpv binary — verified they are not per-directory add_library targets with declared internal dependencies. No CMake at all",
+      "ground_truth": "No declared graph; #include is the only dependency edge. Derive modules from the clean subsystem directories: player/, video/, audio/, demux/, stream/, filters/, sub/, input/, osdep/, options/, common/, misc/, ta/ (roughly 15-100 files each, well balanced)",
+      "claim_source": "None. DOCS/contribute.md covers commit hygiene and workflow only; no ARCHITECTURE.md exists",
+      "notes": "CONTROL, VERIFIED — MATCHED PAIR against VideoLAN/vlc (group A/B), which declares every module through the vlc_module_begin macro. Same domain, same language, same era, comparable scale, and mpv has no per-module manifest whatsoever. Better balanced directory structure than git or redis, so the directory partition is trustworthy here. The meson.build proliferation looks like a disqualifier at first glance and is not — the scout inspected the files to confirm."
+    },
+    {
+      "repo": "libretro/RetroArch",
+      "group": "C",
+      "language": "C (small C++ portions)",
+      "loc_tier": "~700k-1M LOC of real frontend code. RAW count is 1.71M but MUST be filtered: intl/ (~496k, generated per-language UI string tables) and gfx/include/ (~200k, vendored GL/Vulkan/D3D headers) are not application code, and deps/ (369k) is vendored",
+      "mechanism": "None declared for the frontend itself. The libretro core API loads emulator cores, but those cores live in entirely separate repositories — this repo ships no module.mk, Kconfig, or manifest for its own gfx/menu/input subsystems",
+      "ground_truth": "No declared graph. Derive modules from gfx/, menu/, input/, audio/, network/, tasks/, frontend/, cheevos/, settings/. MANDATORY: exclude intl/, gfx/include/ and deps/ before computing anything or Newman Q will be distorted by giant low-connectivity blobs",
+      "claim_source": "None for internal structure. The README's 'modular' language refers to the external core-loading API, the same way VLC or a browser describes plugins",
+      "notes": "CONTROL, VERIFIED — MATCHED PAIR against scummvm/scummvm (group A), which declares each engine through module.mk. Both are frontends that load pluggable game/emulation units; ScummVM declares its units in-tree, RetroArch does not. The LOC filtering requirement is the price of admission — carry the exclusion list into the evaluator invocation or the numbers will be nonsense. The 17 CMakeLists.txt and the qb/ quickbuild generator were inspected and are not a declared module system."
+    },
+    {
+      "repo": "nextcloud/android",
+      "group": "C",
+      "language": "Kotlin/Java (Android)",
+      "loc_tier": "~175k LOC across 1,190 .java/.kt files in the app module (MEASURED)",
+      "mechanism": "None declared. Effectively ONE Gradle module: only 3 build.gradle.kts files exist (root, app, appscan), and appscan is a 2-file F-Droid-only document-scanner extraction. Zero pom.xml, zero module-info.java, zero MANIFEST.MF, zero ArchUnit",
+      "ground_truth": "No declared graph. Derive modules from the package hierarchy: com/owncloud/android/{authentication, datamodel, datastorage, db, features, files, jobs, media, operations, providers, services, syncadapter, ui, utils} plus com/nextcloud/{appReview, client, model, repository, ui, utils} — about 20 packages. Extract the actual graph with jdeps",
+      "claim_source": "None. CONTRIBUTING.md and the repo's own convention docs impose only file-level rules (max 300 lines per file, one top-level type per file) — never a module or layering rule",
+      "notes": "CONTROL, VERIFIED — AND THE ONLY JVM CONTROL THAT EXISTS. See the ecosystem finding in meta.control_group_note: essentially every large Java/Kotlin project is a declared Maven/Gradle multi-module graph, so a 175k-LOC JVM codebase built as a single module is a genuine rarity. Without this entry the control group would have no JVM representation at all, and language would be confounded with philosophy for every Java subject in groups A and B. Domain-adjacent (not language-matched) to nextcloud/server."
+    },
+    {
+      "repo": "WeblateOrg/weblate",
+      "group": "C",
+      "language": "Python (Django)",
+      "loc_tier": "~268k Python LOC across 888 files, migrations only ~15k (MEASURED with cloc)",
+      "mechanism": "None declared. Root pyproject.toml + setup.py only; no import-linter, no tach.toml, no architecture tests",
+      "ground_truth": "No declared graph. Derive modules from the ~25 Django app directories under weblate/ (accounts, addons, api, auth, billing, checks, configuration, fonts, formats, glossary, lang, legal, machinery, memory, metrics, screenshots, trans, utils, vcs, wladmin, workspaces)",
+      "claim_source": "None. No ARCHITECTURE.md; grep across docs/*.rst for layering language returned nothing",
+      "notes": "CONTROL, VERIFIED. A second large Django control alongside NetBox, which matters because one Django app is not evidence about Django — with two, the framework's conventional app boundary can be tested as a factor rather than assumed."
+    },
+    {
+      "repo": "matomo-org/matomo",
+      "group": "C",
+      "language": "PHP (+ JavaScript front-end)",
+      "loc_tier": "~380k PHP LOC excluding vendor, node_modules and tests (MEASURED)",
+      "mechanism": "None effective. A plugins/ directory of ~200 plugins whose plugin.json manifests are HOLLOW — the scout fetched plugins/Ecommerce/plugin.json and plugins/CustomDimensions/plugin.json and both are literally {\"name\": \"X\"} with no requires or dependency block at all",
+      "ground_truth": "No declared graph despite the presence of manifest FILES. Derive modules from core/ (framework) versus plugins/<Name>/ (~200 domain plugins). CAVEAT: the repo commits vendored node_modules, so filter them before counting anything",
+      "claim_source": "None substantive. The plugin.json files exist but declare nothing",
+      "notes": "CONTROL, VERIFIED — RECLASSIFIED. Matomo was rejected in the previous sweep as a weak group B SUBJECT precisely because its manifests are empty. That reasoning inverts: a manifest that declares nothing is the signature of a control, not a failed subject. It is also the roster's only example of the 'ceremonial manifest' pattern — a project that adopted the FORM of a module system without the CONTENT — which deserves its own paragraph in the results. Domain-adjacent to PostHog (analytics), though not language-matched."
+    },
+    {
+      "repo": "phpbb/phpbb",
+      "group": "C",
+      "language": "PHP",
+      "loc_tier": "~303k PHP LOC excluding tests and vendor (MEASURED); 1,879 .php of 2,983 tracked",
+      "mechanism": "None declared. Of 15 composer.json files only 4 are shipped code (the rest are test fixtures), and phpBB/phpbb/composer.json was fetched and declares only {'php': '^8.2'} — no internal inter-module dependencies. No deptrac, PHPat or PHPArkitect",
+      "ground_truth": "No declared graph. Derive modules from the PSR-4 namespaces under phpBB/phpbb/* (auth, cache, db, event, notification, search, ...) for a fine partition, or phpBB/includes, phpBB/styles, phpBB/language for coarser buckets",
+      "claim_source": "None",
+      "notes": "CONTROL, VERIFIED. A large, very old, widely deployed PHP application with a namespace structure and no dependency declarations — a good middle case between WordPress (no structure at all) and the group B PHP subjects (full declared graphs). Note that the composer.json count of 15 is a trap: 11 are under tests/ and vagrant/."
+    },
+    {
+      "repo": "sharetribe/sharetribe",
+      "group": "C",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~59k Ruby + 18k Haml + 22k SCSS + 22k JS + 5k ERB = ~126k total application LOC (MEASURED with cloc)",
+      "mechanism": "None declared. No package.yml, no packwerk.yml, no gemspec anywhere in 3,930 tracked files",
+      "ground_truth": "No declared graph. Derive modules from app/{models, controllers, services, helpers, mailers, jobs}; the marketplace domain objects (listings, transactions, community, payments) form visible clusters without any formal boundary",
+      "claim_source": "None",
+      "notes": "CONTROL, VERIFIED. The legacy open-source Sharetribe Go marketplace codebase (the commercial product moved to closed-source Flex, but this repo remains public). Rejected as a packwerk subject in the previous sweep, which is exactly what qualifies it here. Pairs on domain with medusa, vendure, spree and solidus, and on language with spree/solidus specifically."
+    },
+    {
+      "repo": "mrdoob/three.js",
+      "group": "C",
+      "language": "JavaScript (with TypeScript type definitions)",
+      "loc_tier": "~181k LOC in src/ alone; ~376k including the examples/jsm addons (MEASURED)",
+      "mechanism": "None declared. A single npm package: package.json count = 2 and the second is a documentation-generator template. No workspaces field, no nx.json, no turbo.json, no lerna.json, no dependency-cruiser",
+      "ground_truth": "No declared graph. Derive modules from the ~16 subdirectories of src/ (animation, audio, cameras, core, extras, geometries, helpers, lights, loaders, materials, math, nodes, objects, renderers, scenes, textures). Extract the actual graph with madge or dependency-cruiser in report-only mode",
+      "claim_source": "None. README and docs cover usage, never internal structure",
+      "notes": "CONTROL, VERIFIED. The cleanest single-package JavaScript repo found at this scale, and necessary because groups A and B are heavy with TypeScript monorepos (n8n, cal.com, twenty, medusa, vendure, payload, backstage, Rocket.Chat) that all declare workspace boundaries. Without a JS/TS control, the whole JavaScript half of the roster would have no floor to be measured against. Different domain (3D graphics), so it is a language control rather than a matched pair."
+    },
+    {
+      "repo": "jitsi/jitsi-meet",
+      "group": "C",
+      "language": "TypeScript/JavaScript",
+      "loc_tier": "~224k LOC in the main app excluding react-native-sdk/ and tests/ (MEASURED)",
+      "mechanism": "None declared. package.json count = 3: root, plus react-native-sdk/ (a separate bundled product) and tests/prosody/ (an XMPP test-server plugin). No workspaces key in the root manifest, no nx.json, turbo.json, lerna.json or pnpm-workspace.yaml anywhere",
+      "ground_truth": "No declared graph. Derive modules from react/features/ — ~50 self-contained feature directories (chat, lobby, filmstrip, e2ee, breakout-rooms, invite, ...). MANDATORY: exclude the react-native-sdk/ subtree, which is a second product in the same repository",
+      "claim_source": "None",
+      "notes": "CONTROL, VERIFIED. A second TypeScript control that pairs on domain-adjacency with RocketChat/Rocket.Chat (real-time communications, same language) — video conferencing rather than chat, so adjacent rather than exact. The ~50 feature directories under react/features/ are a genuinely fine-grained partition arrived at by convention alone, with no tooling enforcing it, which makes it a good test of feature-folder discipline at scale."
+    }
+  ]
+}
