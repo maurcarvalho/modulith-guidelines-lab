@@ -26,19 +26,41 @@
   "api_boundary_ratio": 0.2898,
   "contract_stability": 0.9388,
   "isi": {
-    "value": 0.35,
+    "value": 0.45,
     "sample_size": 20,
     "verified_share": 0.0,
-    "levels": { "contract": 7, "model": 9, "functional": 4, "intrusive": 0 },
+    "levels": {
+      "contract": 9,
+      "model": 9,
+      "functional": 2,
+      "intrusive": 0
+    },
     "seed": 20260718,
-    "note": "two-stage pair-weighted design over 6,317 grimp-resolved cross-module import sites; dominated by shared-core model coupling into/out of the 'posthog' hub; product-to-product sites are mostly facade-mediated; researcher verification pending at FINDINGS stage"
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 2,
+    "note": "two-stage pair-weighted design over 6,317 grimp-resolved cross-module import sites; dominated by shared-core model coupling into/out of the 'posthog' hub; product-to-product sites are mostly facade-mediated; researcher verification pending at FINDINGS stage",
+    "pre_convention": {
+      "value": 0.35,
+      "sample_size": 20,
+      "levels": {
+        "contract": 7,
+        "model": 9,
+        "functional": 4,
+        "intrusive": 0
+      }
+    }
   },
   "cci": {
     "n50": 0.32,
     "n200": 0.23,
     "months12": 0.2553,
     "per_pr": 0.32,
-    "commits_counted": { "n50": 50, "n200": 200, "months12": 14545, "per_pr_units": 50 }
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 14545,
+      "per_pr_units": 50
+    }
   },
   "string_reference_channels": {
     "django_string_fk": 407,
@@ -51,12 +73,31 @@
     "celery_task_decorators": 212
   },
   "graph_precision": "tool-resolved",
-  "measurement_minutes": { "map": 5, "graph": 45, "cci": 12, "adoption": 20, "isi": 30, "total": 135 },
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 45,
+    "cci": 12,
+    "adoption": 20,
+    "isi": 30,
+    "total": 135
+  },
   "god_modules": [
-    "ee", "posthog", "products.actions", "products.ai_observability",
-    "products.cdp", "products.cohorts", "products.dashboards", "products.demo",
-    "products.event_definitions", "products.experiments", "products.feature_flags",
-    "products.notifications", "products.product_analytics", "products.signals",
-    "products.surveys", "products.tasks", "products.warehouse_sources"
+    "ee",
+    "posthog",
+    "products.actions",
+    "products.ai_observability",
+    "products.cdp",
+    "products.cohorts",
+    "products.dashboards",
+    "products.demo",
+    "products.event_definitions",
+    "products.experiments",
+    "products.feature_flags",
+    "products.notifications",
+    "products.product_analytics",
+    "products.signals",
+    "products.surveys",
+    "products.tasks",
+    "products.warehouse_sources"
   ]
 }

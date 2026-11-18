@@ -6,7 +6,14 @@
   "group": "B",
   "loc_total": 1295024,
   "loc_application": 318308,
-  "loc_by_language": {"Python": 134231, "TypeScript": 113994, "CSS": 36961, "HTML": 16530, "Handlebars": 14166, "JavaScript": 2426},
+  "loc_by_language": {
+    "Python": 134231,
+    "TypeScript": 113994,
+    "CSS": 36961,
+    "HTML": 16530,
+    "Handlebars": 14166,
+    "JavaScript": 2426
+  },
   "mechanism_claimed": "well-factored Django apps (ground truth: zerver/ + satellite apps)",
   "ground_truth_found": true,
   "modules_declared": 6,
@@ -14,14 +21,30 @@
   "modules_detected": 5,
   "module_map_coverage": 0.1044,
   "residual_module": "zerver-core (zerver 720 + zproject 18 of 824 non-test non-migration python files; 649 of 734 graph file nodes)",
-  "edges_declared": {"nc": "no-declared-graph"},
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
   "edges_actual": 15,
-  "violations": {"nc": "no-declared-graph"},
-  "violation_rate": {"nc": "no-declared-graph"},
-  "declared_unused_edges": {"nc": "no-declared-graph"},
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
   "cycles": 1,
   "largest_cycle_size": 5,
-  "cycle_members": [["analytics", "confirmation", "corporate", "zerver-core", "zilencer"]],
+  "cycle_members": [
+    [
+      "analytics",
+      "confirmation",
+      "corporate",
+      "zerver-core",
+      "zilencer"
+    ]
+  ],
   "median_fan_in": 2.5,
   "median_fan_out": 2.5,
   "instability_mean": 0.499,
@@ -31,35 +54,102 @@
   "complexity_concentration": 5.447,
   "complexity_concentration_detail": {
     "proxy": "path-derived defined-symbol surface (top-level def/class per module); no public-surface convention (empty __init__.py in analytics/corporate/zilencer, __all__ in only 2 of 824 files); adapter delta logged in module map",
-    "surfaces": {"zerver-core": 4500, "corporate": 270, "zilencer": 117, "analytics": 58, "confirmation": 12, "pgroonga": 0},
+    "surfaces": {
+      "zerver-core": 4500,
+      "corporate": 270,
+      "zilencer": 117,
+      "analytics": 58,
+      "confirmation": 12,
+      "pgroonga": 0
+    },
     "largest": "zerver-core (residual)",
     "mean_all_6": 826.17,
     "named_only_variant": 2.954,
     "named_only_note": "corporate 270 / named-mean 91.4; the canonical 5.447 is dominated by the residual, which is the coverage finding itself"
   },
-  "api_boundary_ratio": {"nc": "no-public-surface-convention"},
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
   "contract_stability": 1.0,
   "contract_stability_detail": {
     "proxy": "path-derived defined-symbol surface diff (adapter delta); tags 12.0 -> 12.1, the two latest repo-global semver minors (shared-* and zulip-server-* path-scoped tags skipped)",
-    "prev_symbols": 4912, "new_symbols": 4914, "retained": 4912,
+    "prev_symbols": 4912,
+    "new_symbols": 4914,
+    "retained": 4912,
     "note": "Zulip's X.Y numbering makes 12.1 a maintenance-level release; the semver minor rule was applied mechanically, so 1.0 reflects a bugfix-only delta, not demonstrated cross-minor discipline"
   },
-  "isi": {"value": 0.0, "sample_size": 20, "verified_share": 1.0,
-          "levels": {"contract": 0, "model": 6, "functional": 11, "intrusive": 3},
-          "seed": 20260718,
-          "note": "zero contract-level sites; satellites consume core domain models, business actions, and in 3 sites core internals (middleware, logger state, another app's view callable); Zulip's real versioned contract (API feature level 507) faces external clients, not the inter-app seams"},
-  "god_modules": {"nc": "metric-degenerate"},
+  "isi": {
+    "value": 0.15,
+    "sample_size": 20,
+    "verified_share": 1.0,
+    "levels": {
+      "contract": 3,
+      "model": 6,
+      "functional": 8,
+      "intrusive": 3
+    },
+    "seed": 20260718,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 3,
+    "note": "zero contract-level sites; satellites consume core domain models, business actions, and in 3 sites core internals (middleware, logger state, another app's view callable); Zulip's real versioned contract (API feature level 507) faces external clients, not the inter-app seams",
+    "pre_convention": {
+      "value": 0.0,
+      "sample_size": 20,
+      "levels": {
+        "contract": 0,
+        "model": 6,
+        "functional": 11,
+        "intrusive": 3
+      }
+    }
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
   "god_modules_note": "6 partition nodes < 8 (rule threshold); the de facto attractor is the residual zerver-core",
   "cci": {
-    "n50": 0.0, "n200": 0.025, "months12": 0.0525, "per_pr": {"nc": "no-pr-linkage"},
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 1829, "per_pr_units": 0},
-    "all_history": {"cci": 0.0483, "commits_counted": 29586},
-    "pr_linkage_share": {"n50": 0.0, "n200": 0.0, "months12": 0.0},
+    "n50": 0.0,
+    "n200": 0.025,
+    "months12": 0.0525,
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 1829,
+      "per_pr_units": 0
+    },
+    "all_history": {
+      "cci": 0.0483,
+      "commits_counted": 29586
+    },
+    "pr_linkage_share": {
+      "n50": 0.0,
+      "n200": 0.0,
+      "months12": 0.0
+    },
     "bot_commits_excluded": 1,
     "total_nonmerge_commits": 71231,
     "variants": {
-      "named_apps_only": {"n50": 0.0, "n200": 0.03, "months12": 0.0386, "months12_commits": 285, "all_history": 0.0983, "qualifying": 3694, "file": "data/raw/zulip/cci-named.json"},
-      "named_conditioned_full_span": {"n50": 0.1, "n200": 0.265, "months12": 0.3368, "months12_commits": 285, "all_history": 0.3871, "qualifying": 3694, "file": "data/raw/zulip/cci-named-conditioned.json"}
+      "named_apps_only": {
+        "n50": 0.0,
+        "n200": 0.03,
+        "months12": 0.0386,
+        "months12_commits": 285,
+        "all_history": 0.0983,
+        "qualifying": 3694,
+        "file": "data/raw/zulip/cci-named.json"
+      },
+      "named_conditioned_full_span": {
+        "n50": 0.1,
+        "n200": 0.265,
+        "months12": 0.3368,
+        "months12_commits": 285,
+        "all_history": 0.3871,
+        "qualifying": 3694,
+        "file": "data/raw/zulip/cci-named-conditioned.json"
+      }
     },
     "variant_note": "canonical CCI is coverage-conditioned by construction: ~87% of qualifying commits touch only the zerver-core residual (span=1). Variant B (denominator = commits touching a named app, span over the full partition) is the informative reading: when a declared boundary is exercised, 26.5% (n200) to 33.7% (12mo) of changes also cross to another partition module, above the paper's 0.2 default"
   },
@@ -67,7 +157,9 @@
   "adoption_json_path": "data/raw/zulip/adoption.json",
   "module_map_path": "data/module-maps/zulip.md",
   "commands_path": "data/raw/zulip/commands.sh",
-  "guarded_violations": {"nc": "no-declared-graph"},
+  "guarded_violations": {
+    "nc": "no-declared-graph"
+  },
   "guarded_edges_note": "violations undefined (no declared graph) but guarded ACTUAL edges audited: zerver-core->corporate 25 of 30 sites guarded (5 lazy-unguarded), zerver-core->zilencer 6 of 6 guarded; zerver-core->analytics (16 top-level) and zerver-core->confirmation (26 top-level) are HARD unguarded reverse dependencies",
   "string_reference_channels": {
     "zilencer_enabled_guard_sites": 47,
@@ -85,15 +177,42 @@
   },
   "string_channels_note": "channels counted, never merged into graph edges; cross_app_relational_fields_class_based is an annotated SUBSET of existing import edges (schema coupling texture); queue channels are string-named intra-deployable dispatch, almost entirely within zerver-core",
   "graph_precision": "tool-resolved",
-  "measurement_minutes": {"map": 3, "graph": 25, "cci": 20, "adoption": 20, "isi": 25, "total": 105},
+  "measurement_minutes": {
+    "map": 3,
+    "graph": 25,
+    "cci": 20,
+    "adoption": 20,
+    "isi": 25,
+    "total": 105
+  },
   "sampled": false,
   "sampling_criteria": null,
-  "tools_used": ["git 2.50.1 (Apple Git-155)", "cloc 2.10", "python3.13 3.13.0", "grimp 3.15", "ripgrep", "scripts/zulip_graph.py", "scripts/git_cci.py"],
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3.13 3.13.0",
+    "grimp 3.15",
+    "ripgrep",
+    "scripts/zulip_graph.py",
+    "scripts/git_cci.py"
+  ],
   "detail_files": {
     "graph": "data/raw/zulip/graph.json",
-    "cci": ["data/raw/zulip/cci.json", "data/raw/zulip/cci-named.json", "data/raw/zulip/cci-named-conditioned.json", "data/raw/zulip/cci-map.json", "data/raw/zulip/cci-named-map.json"],
-    "cloc": ["data/raw/zulip/cloc-full.json", "data/raw/zulip/cloc-app.json"],
-    "isi": ["data/raw/zulip/isi-sample.md", "data/raw/zulip/isi-drawn.json"],
+    "cci": [
+      "data/raw/zulip/cci.json",
+      "data/raw/zulip/cci-named.json",
+      "data/raw/zulip/cci-named-conditioned.json",
+      "data/raw/zulip/cci-map.json",
+      "data/raw/zulip/cci-named-map.json"
+    ],
+    "cloc": [
+      "data/raw/zulip/cloc-full.json",
+      "data/raw/zulip/cloc-app.json"
+    ],
+    "isi": [
+      "data/raw/zulip/isi-sample.md",
+      "data/raw/zulip/isi-drawn.json"
+    ],
     "contract_stability": "data/raw/zulip/contract-stability.json"
   },
   "verdict": "coupled-monolith",

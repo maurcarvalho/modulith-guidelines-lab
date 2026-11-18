@@ -30,8 +30,8 @@ All fixes use existing package data; no new collection was performed.
    passing on all three metrics (the instability margin is narrow and is said
    to be).
 2. **Verified-only ISI delta reported (R1 W1, R4 W2).** Next to the pooled
-   +0.80, Section 5 reports the contrast on the 12 verified repos: 5 enforced
-   vs 7 unenforced, medians 0.85 vs 0.30, Cliff's delta +1.00, with the two
+   +0.71, Section 5 reports the contrast on the 12 verified repos: 5 enforced
+   vs 7 unenforced, medians 0.85 vs 0.35, Cliff's delta +1.00, with the two
    cautions that the delta resolves in 1/35 steps and the verified enforced
    subset is not a random draw of its arm.
 3. **Arm-assignment sensitivity added (R4 W5, fix 3).** The four headline
@@ -70,7 +70,7 @@ All fixes use existing package data; no new collection was performed.
    applicability-conditioned thresholds rather than citing the corpus while
    keeping the original numbers.
 2. **ISI author verification on 18 repos.** The one remaining reliability
-   obligation. Until it closes, the +0.80 pooled delta, the within-Rails +0.63,
+   obligation. Until it closes, the +0.71 pooled delta, the within-Rails +0.56,
    the ISI sensitivity verdict, and the fork-pair vignette are provisional; the
    verified-subset delta bounds the exposure but does not remove it.
 3. **The n=3 unenforced cells (api_boundary_ratio, violation_rate).**
@@ -78,3 +78,5 @@ All fixes use existing package data; no new collection was performed.
    a public-surface convention or a declared graph are mostly unenforced).
    These deltas stay flagged at every mention and should enter the paper as
    direction-only statements.
+
+**Convention update (3 Oct 2026).** ISI figures in this file were refreshed after the utility-function convention was adopted and applied to all 31 samples (FINDINGS Section 9, `scripts/isi_apply_convention.py`). The review items above were not re-run; their verdicts refer to the pre-convention draft and hold unchanged in direction.

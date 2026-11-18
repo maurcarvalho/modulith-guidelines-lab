@@ -163,7 +163,7 @@ Distribution summary (F2, F3; percentiles by linear interpolation; defaults mark
 | Complexity concentration | 30 | 7.76 | 5.76-19.06 | 3.06-31.8 | <= 3.0 | 1/30 |
 | API boundary ratio | 15 | 0.894 | 0.454-0.989 | 0.176-0.999 | >= 0.95 | 7/15 |
 | Contract stability | 28 | 0.9971 | 0.987-1.0 | 0.953-1.0 | >= 0.9 | 28/28 |
-| ISI | 30 | 0.425 | 0.263-0.688 | 0.0-0.878 | >= 0.8 | 7/30 |
+| ISI | 30 | 0.475 | 0.400-0.813 | 0.10-0.90 | >= 0.8 | 8/30 |
 | Violation rate | 19 | 0.221 | 0.019-0.591 | 0.0-0.900 | none | n/a |
 
 n/c handling, closed vocabulary: 50 of 570 metric rows are n/c. Reasons:
@@ -194,9 +194,13 @@ Placement notes per metric:
   and on the surface proxies used where no public convention exists, the measured
   module surfaces almost never change between releases. The claim reaches no further
   than those release pairs and those proxies.
-- **ISI.** Median 0.425; the enforced-arm median is 0.65. All seven passers of 0.8
-  (strapi 0.80; Ghost, home-assistant, kibana, OrchardCore 0.85; backstage, shopware
-  0.90) sit in the enforced arm.
+- **ISI.** Median 0.475; the enforced-arm median is 0.70. All eight passers of 0.8
+  (Ghost, kibana, OrchardCore, strapi 0.85; backstage, home-assistant, shopware
+  0.90; vendure 0.95) sit in the enforced arm. Values follow the utility-function
+  convention adopted on 3 Oct 2026 (Section 9): a shared domain-free helper call
+  counts as contract, per Khononov pp. 134 and 143, applied to all 31 samples by
+  `scripts/isi_apply_convention.py`; the pre-convention values are preserved in
+  each `metrics.json` under `isi.pre_convention`.
 - **Cycles.** Four actual graphs are acyclic: elasticsearch, Ghost, strapi, vendure.
   elasticsearch is the only acyclic graph at platform scale (182 modules, 660 edges).
   Large strongly connected components are common elsewhere: kibana 368 modules (48%
@@ -215,15 +219,17 @@ resolved cross-component string-channel sites against 7,197 import sites (Sectio
 
 Group C controls fail uniformly wherever coverage permits measurement. datatracker,
 the high-coverage control (0.948), shows a 24-app strongly connected component,
-attraction 0.912, and ISI 0.40. mastodon, forem, and outline score ISI 0.0. The
+attraction 0.912, and ISI 0.45. forem, mastodon, and outline score ISI 0.05, 0.10,
+and 0.20, the three lowest values in the corpus. The
 low-coverage controls pass CCI vacuously, which Section 6 treats as an applicability
 condition rather than a pass.
 
 ## 4b. Metric agreement across dimensions
 
 The maximum off-diagonal Spearman correlation among the six threshold metrics is
-|rho| = 0.42, between ISI and api_boundary_ratio (n = 15 pairwise). The next largest
-is contract_stability vs CCI 12mo at -0.33; every other pair sits below |rho| = 0.27
+|rho| = 0.53, between ISI and api_boundary_ratio (n = 15 pairwise), the two metrics
+that both read surface discipline. The next largest is contract_stability vs CCI
+12mo at -0.33; every other pair sits below |rho| = 0.25
 (F7, `summary_stats.json`). The dimensions dissociate: change coupling, structural
 coupling, and surface discipline move independently in this corpus. openproject
 passes CCI while 92.5% of its edges are undeclared; home-assistant passes every
@@ -279,19 +285,20 @@ values stochastically larger):
 
 | Metric | Enforced median | Unenforced median | Cliff's delta |
 |---|---|---|---|
-| ISI | 0.65 | 0.25 | +0.80 |
+| ISI | 0.70 | 0.40 | +0.71 |
 | API boundary ratio | 0.974 (n=12) | 0.219 (n=3) | +0.94 |
 | newman_q (descriptive) | 0.357 | 0.201 | +0.62 |
 | Dependency attraction | 0.800 | 0.889 | -0.43 |
 | Violation rate | 0.205 (n=16) | 0.487 (n=3) | -0.33 |
 | CCI 12mo | 0.2548 (n=16) | 0.2025 | +0.21 |
 
-Boundary-plane metrics separate the arms strongly. ISI at +0.80 is the strongest
-contrast: no unenforced repo reaches 0.8, and the arm distributions barely overlap.
+Boundary-plane metrics separate the arms strongly. ISI at +0.71 is the strongest
+contrast computable on the full corpus: no unenforced repo reaches 0.8, and the arm
+distributions barely overlap.
 This delta is provisional until the ISI author verification in Section 9 closes,
 because 18 of the 30 per-repo ISI values are still first-pass classifications. On
 the verified-only subset (the 12 repos with `verified_share` 1.0), the contrast is
-5 enforced vs 7 unenforced, medians 0.85 vs 0.30, Cliff's delta +1.00 (complete
+5 enforced vs 7 unenforced, medians 0.85 vs 0.35, Cliff's delta +1.00 (complete
 separation). Two cautions apply to that subset number: with 5 x 7 = 35 pairs the
 delta resolves in steps of 1/35, and the verified enforced five (home-assistant,
 kibana, OrchardCore, strapi, vendure) include four of the seven 0.8-passers, so
@@ -312,13 +319,13 @@ the four headline deltas under each reassignment:
 
 | Metric | Baseline delta (n) | home-assistant to unenforced | magento2 to enforced |
 |---|---|---|---|
-| ISI | +0.80 (17 vs 13) | +0.69 (16 vs 14) | +0.82 (18 vs 12) |
+| ISI | +0.71 (17 vs 13) | +0.59 (16 vs 14) | +0.75 (18 vs 12) |
 | Violation rate | -0.33 (16 vs 3) | -0.53 (15 vs 4) | -0.71 (17 vs 2) |
 | newman_q (descriptive) | +0.62 (17 vs 13) | +0.65 (16 vs 14) | +0.56 (18 vs 12) |
 | CCI 12mo | +0.21 (16 vs 13) | +0.31 (15 vs 14) | +0.16 (17 vs 12) |
 
 The boundary-plane separation survives both perturbations: ISI stays at or above
-+0.69 and newman_q at or above +0.56. The violation-rate delta swings widely
++0.59 and newman_q at or above +0.56. The violation-rate delta swings widely
 (-0.33 to -0.71) because its unenforced cell holds only 2 to 4 repos; it should be
 read as direction, not magnitude. CCI stays adverse to the expected direction in
 all three variants.
@@ -341,7 +348,7 @@ framework idiom constant:
 
 | Metric | Enforced median | Unenforced median | Cliff's delta |
 |---|---|---|---|
-| ISI | 0.525 | 0.125 | +0.63 |
+| ISI | 0.60 | 0.25 | +0.56 |
 | CCI 12mo | 0.110 (n=3) | 0.160 | -0.17 |
 | Dependency attraction | 0.829 | 0.907 | -0.50 |
 | newman_q (descriptive) | 0.276 | 0.258 | +0.13 |
@@ -363,7 +370,7 @@ three pre-registered verdict outcomes are confirm, reframe, revise.
 | Default | Admits | Verdict | One-sentence evidence |
 |---|---|---|---|
 | Complexity concentration <= 3.0 | 1/30 | **revise** | The corpus median is 7.76 and only home-assistant passes; at repo scale the ratio is dominated by the designed hub or residual core, so 3.0 is not meaningful there. |
-| ISI >= 0.8 | 7/30 | **reframe** (aspirational) | All seven passers are enforced, but the enforced median is 0.65, so 0.8 marks the ceiling of current practice, not an entry gate. |
+| ISI >= 0.8 | 8/30 | **reframe** (aspirational) | All eight passers are enforced, but the enforced median is 0.70 and the corpus third quartile is 0.81, so 0.8 marks the upper quartile of current practice, not an entry gate. |
 | CCI 12mo <= 0.2 | 10/29 | **reframe** (with applicability conditions) | The pooled contrast runs backwards (+0.21) and several passes are vacuous, so the threshold only means something under the three stated conditions: covered partition, active history, comparable granularity. |
 | Dependency attraction <= 0.8 | 11/30 | **confirm** (granularity caveat) | The default sits mid-distribution and the enforced arm passes at 53% vs 15%, but hub-and-spoke designs straddle it (spree exactly 0.80, elasticsearch 0.824, ofbiz 0.96 or 0.78 depending on the denominator). |
 | Contract stability >= 0.9 | 28/28 | **revise** upward or reframe | The gate is inert in the wild: the corpus median is 0.9971 and the sweep shows no discrimination until about 0.99. |
@@ -375,8 +382,9 @@ moves change the verdict for a quarter of the corpus. The attraction sweep shows
 maximum arm separation slightly above the default (at 0.86, enforced 71% vs
 unenforced 23%). The contract-stability sweep stays at or above 93% pass until 0.96
 and only reaches half the corpus at 0.9976. The ISI sweep near the enforced median
-(0.65) admits roughly half the enforced arm and almost none of the unenforced arm,
-which supports an entry-value framing at the observed median with 0.8 as the target.
+(0.70) admits 65% of the enforced arm and none of the unenforced arm, and near the
+corpus median (0.48) admits 71% against 23%, which supports an entry-value framing
+at the observed median with 0.8 as the target.
 
 ## 7. Granularity
 
@@ -425,7 +433,7 @@ change metrics alone.
 
 **home-assistant: the institutional waiver.** Recorded verdict partially-modular,
 and the surprise of the corpus. It passes more of the paper's gates than any other
-repo (CCI 0.093, ISI 0.85, attraction 0.568, contract stability 0.998, complexity
+repo (CCI 0.093, ISI 0.90, attraction 0.568, contract stability 0.998, complexity
 concentration 2.80, the corpus's only pass), and its hassfest validation is real and
 blocking. But the declared manifest graph covers 10.3% of actual import structure:
 4,022 of 4,484 cross-integration edges (89.7%) have no manifest counterpart, and
@@ -511,17 +519,26 @@ consumes. Ordinal weights use Khononov's numeric strengths (contract 1, model 3,
 functional 8, intrusive 10); the weighted value being *lower* than the plain one
 says the residual disagreements are not confined to adjacent levels.
 
-**Convention drift found by that pass.** Because the second rating recomputes ISI
-under both utility-function conventions, the recorded value can be checked against
-each. 18 of the 26 repositories with utility sites track the lab's logged
-convention (a shared domain-free helper counts as functional) and 8 track the
-strict-Khononov reading (it counts as contract). The two repositories with the
-largest utility caseload are both in the second group: kibana (11 utility sites,
-0.85 recorded vs 0.25 under the logged convention) and spree (10 sites, 0.70 vs
-0.10). This is a construct-validity issue independent of which convention is
-correct — whichever the author adopts must be applied to all 31 samples, and today
-it is not. kibana is already marked `verified_share` 1.0, so its verification may
-need to be reopened rather than confirmed.
+**Convention drift found by that pass, and its resolution.** Because the second
+rating recomputes ISI under both utility-function conventions, the recorded value
+could be checked against each. 18 of the 26 repositories with utility sites tracked
+the lab's logged convention (a shared domain-free helper counts as functional) and
+8 tracked the strict-Khononov reading (it counts as contract), among them the two
+with the largest utility caseload, kibana (11 sites) and spree (10). On 3 Oct 2026
+the author adopted the Khononov reading: the functional level requires shared
+business logic (pp. 125-126, 128), so a domain-free helper passing primitives is the
+data-coupling analog and classifies as contract (pp. 134, 143). The rule is written
+into `ISI_Classification_Rulebook.md` Section 4 and applied to all 31 samples by
+`scripts/isi_apply_convention.py`, which rewrites each `metrics.json` ISI block from
+the first-pass labels with utility sites set to contract, maps ofbiz-framework's
+lab-local "implementation" label to intrusive, excludes discourse S19 (false
+positive) from the denominator, and keeps the previous block under
+`isi.pre_convention`. Twenty of 31 values rose, none fell; the largest shift is
+vendure (0.65 to 0.95), and kibana and spree are unchanged because their recorded
+labels already followed the book. The corpus median moved from 0.425 to 0.475 and
+the enforced-vs-unenforced Cliff's delta from +0.80 to +0.71; every ISI figure in
+this document reflects the new values. `verified_share` was not touched by the
+script: it records author verification, which the convention does not perform.
 
 **Remaining open obligation (T6 stays partial until it closes):**
 
@@ -531,13 +548,14 @@ need to be reopened rather than confirmed.
    shopware, solidus, spree, sylius, wagtail. The machine second rating above is a
    reliability measurement, not a substitute for that sign-off: `verified_share`
    denotes *author* verification and was deliberately left untouched by the pass.
-   The RQ3 ISI delta of +0.80 must still be read as provisional until the author
+   The RQ3 ISI delta of +0.71 must still be read as provisional until the author
    closes it, and the verified-only subset delta in Section 5 bounds the exposure
    without removing it. What the pass does change is the size of the task:
    `analysis/ISI-ADJUDICATION-WORKLIST.md` reduces it to 42 sites across those 19
    repositories — the disagreements, tiered so that the 33 which cross the
    contract boundary (the only ones that can move an ISI value) are separated from
-   the 9 that cannot — plus the one convention decision above.
+   the 9 that cannot. The convention decision is closed (above); the T1 sites that
+   were utility cases are settled by it and drop out of the list.
 
 ## 10. Threats to validity
 
@@ -582,7 +600,8 @@ What the data supports. In this corpus, boundary-plane metrics (ISI, API boundar
 ratio, violation rate, attraction) separate repos with blocking enforcement from
 repos without it, and the separation survives the within-Rails control, the two arm-reassignment
 perturbations, and restriction to the verified ISI subset. The measured
-dissociation (max |rho| = 0.42) is consistent with the paper's composite-gate
+dissociation (max |rho| = 0.53, between the two surface-discipline metrics; every
+cross-dimension pair below 0.34) is consistent with the paper's composite-gate
 design.
 Two defaults are confirmed where computable, two need reframing, and two need
 revision, each with its evidence in Section 6.

@@ -1,157 +1,169 @@
 {
- "repo": "magento/magento2",
- "url": "https://github.com/magento/magento2.git",
- "sha": "515d3dd3f21d961885d965a4dbea36c818ef0779",
- "clone_date": "2026-07-17",
- "group": "B",
- "loc_total": 2683010,
- "loc_application": 1107132,
- "loc_by_language": {
-  "PHP": 809326,
-  "XML": 94853,
-  "JavaScript": 87764,
-  "LESS": 60324,
-  "HTML": 28184,
-  "XSD": 12552,
-  "CSS": 10637,
-  "GraphQL": 3450,
-  "XHTML": 42
- },
- "mechanism_claimed": "module system (app/code etc/module.xml + composer.json per module)",
- "ground_truth_found": true,
- "modules_declared": 222,
- "modules_detected": 222,
- "module_map_coverage": 0.8016,
- "edges_declared": 1121,
- "edges_declared_soft": 443,
- "edges_actual": 933,
- "reference_sites_total": 7672,
- "framework_use_sites": 15981,
- "violations": 20,
- "violation_rate": 0.0214,
- "guarded_violations": 20,
- "declared_unused_edges": 208,
- "declared_unused_with_fqcn_or_xml_evidence": 166,
- "declared_unused_dead": 42,
- "violation_variants": {
-  "canonical_use_only": {
-   "edges": 933,
-   "violations": 20,
-   "violation_rate": 0.0214
+  "repo": "magento/magento2",
+  "url": "https://github.com/magento/magento2.git",
+  "sha": "515d3dd3f21d961885d965a4dbea36c818ef0779",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "loc_total": 2683010,
+  "loc_application": 1107132,
+  "loc_by_language": {
+    "PHP": 809326,
+    "XML": 94853,
+    "JavaScript": 87764,
+    "LESS": 60324,
+    "HTML": 28184,
+    "XSD": 12552,
+    "CSS": 10637,
+    "GraphQL": 3450,
+    "XHTML": 42
   },
-  "A_use_plus_inline_fqcn": {
-   "edges": 1107,
-   "violations": 46,
-   "violation_rate": 0.0416
+  "mechanism_claimed": "module system (app/code etc/module.xml + composer.json per module)",
+  "ground_truth_found": true,
+  "modules_declared": 222,
+  "modules_detected": 222,
+  "module_map_coverage": 0.8016,
+  "edges_declared": 1121,
+  "edges_declared_soft": 443,
+  "edges_actual": 933,
+  "reference_sites_total": 7672,
+  "framework_use_sites": 15981,
+  "violations": 20,
+  "violation_rate": 0.0214,
+  "guarded_violations": 20,
+  "declared_unused_edges": 208,
+  "declared_unused_with_fqcn_or_xml_evidence": 166,
+  "declared_unused_dead": 42,
+  "violation_variants": {
+    "canonical_use_only": {
+      "edges": 933,
+      "violations": 20,
+      "violation_rate": 0.0214
+    },
+    "A_use_plus_inline_fqcn": {
+      "edges": 1107,
+      "violations": 46,
+      "violation_rate": 0.0416
+    },
+    "B_plus_di_xml_type_refs": {
+      "edges": 1188,
+      "violations": 116,
+      "violation_rate": 0.0976
+    }
   },
-  "B_plus_di_xml_type_refs": {
-   "edges": 1188,
-   "violations": 116,
-   "violation_rate": 0.0976
-  }
- },
- "cycles": 2,
- "largest_cycle_size": 48,
- "scc_sizes": [
-  48,
-  2
- ],
- "median_fan_in": 0,
- "median_fan_out": 3,
- "fan_in_max": 115,
- "fan_out_max": 24,
- "instability_mean": 0.7326,
- "newman_q": 0.1463,
- "newman_q_basis": {
-  "file_nodes": 11748,
-  "file_edges": 29815,
-  "note": "file-level use-statement reference graph (PSR-4 resolved, undirected, deduped) under the module partition incl. residual magento-platform block for lib/internal framework files"
- },
- "dependency_attraction": 0.518,
- "dependency_attraction_module": "Magento_Store (fan-in 115 of 222 modules)",
- "complexity_concentration": 35.143,
- "complexity_concentration_basis": {
-  "surface": "PHP files under app/code/Magento/<Dir>/Api/** at HEAD (PSR-4: one exported symbol per file)",
-  "largest_module": "Magento_Sales",
-  "largest_surface": 82,
-  "avg_all_222": 2.333,
-  "modules_with_api_dir": 49,
-  "variant_avg_over_api_modules_only": 7.757
- },
- "api_boundary_ratio": 0.2194,
- "api_boundary_ratio_basis": "cross-module use-sites targeting Api\\ namespace (1683) / all cross-module use-sites (7672); Magento's declared public surface = Api/ service-contract dirs",
- "contract_stability": 1.0,
- "contract_stability_basis": {
-  "tags": [
-   "2.4.8",
-   "2.4.9"
+  "cycles": 2,
+  "largest_cycle_size": 48,
+  "scc_sizes": [
+    48,
+    2
   ],
-  "adapter_delta": "Magento release nomenclature: 2.4.x increments are the platform's minor releases, -pN suffixes are patch releases; strict semver would call these patch positions. Surface = app/code/Magento/<Dir>/Api/**.php file-symbol lists (PSR-4: 1 file = 1 exported class/interface); method-level signature changes not captured (blob:none clone).",
-  "exports_prev": 517,
-  "retained": 517,
-  "added": 1
- },
- "isi": {
-  "value": 0.45,
-  "sample_size": 20,
-  "verified_share": 0.0,
-  "levels": {
-   "contract": 9,
-   "model": 5,
-   "functional": 3,
-   "intrusive": 3
+  "median_fan_in": 0,
+  "median_fan_out": 3,
+  "fan_in_max": 115,
+  "fan_out_max": 24,
+  "instability_mean": 0.7326,
+  "newman_q": 0.1463,
+  "newman_q_basis": {
+    "file_nodes": 11748,
+    "file_edges": 29815,
+    "note": "file-level use-statement reference graph (PSR-4 resolved, undirected, deduped) under the module partition incl. residual magento-platform block for lib/internal framework files"
   },
-  "log": "data/raw/magento2/isi-sample.md",
-  "seed": 20260718
- },
- "god_modules": {
-  "nc": "metric-degenerate"
- },
- "god_modules_note": "median fan-in = 0 across 222 modules (leaf-heavy: GraphQl/adminui companions), so the 3x-median rule is structurally inert on the fan-in side; supplementary fan-out-only list (fan_out > 9) in data/raw/magento2/graph.json god_modules; de-facto hubs by fan-in: Magento_Store 115, Magento_Catalog 79, Magento_Backend 63, Magento_Customer 50, Magento_Quote 44, Magento_Sales 38",
- "cci": {
-  "n50": 0.18,
-  "n200": 0.14,
-  "months12": 0.1912,
-  "per_pr": {
-   "nc": "no-pr-linkage"
+  "dependency_attraction": 0.518,
+  "dependency_attraction_module": "Magento_Store (fan-in 115 of 222 modules)",
+  "complexity_concentration": 35.143,
+  "complexity_concentration_basis": {
+    "surface": "PHP files under app/code/Magento/<Dir>/Api/** at HEAD (PSR-4: one exported symbol per file)",
+    "largest_module": "Magento_Sales",
+    "largest_surface": 82,
+    "avg_all_222": 2.333,
+    "modules_with_api_dir": 49,
+    "variant_avg_over_api_modules_only": 7.757
   },
-  "commits_counted": {
-   "n50": 50,
-   "n200": 200,
-   "months12": 2856,
-   "per_pr_units": 0
+  "api_boundary_ratio": 0.2194,
+  "api_boundary_ratio_basis": "cross-module use-sites targeting Api\\ namespace (1683) / all cross-module use-sites (7672); Magento's declared public surface = Api/ service-contract dirs",
+  "contract_stability": 1.0,
+  "contract_stability_basis": {
+    "tags": [
+      "2.4.8",
+      "2.4.9"
+    ],
+    "adapter_delta": "Magento release nomenclature: 2.4.x increments are the platform's minor releases, -pN suffixes are patch releases; strict semver would call these patch positions. Surface = app/code/Magento/<Dir>/Api/**.php file-symbol lists (PSR-4: 1 file = 1 exported class/interface); method-level signature changes not captured (blob:none clone).",
+    "exports_prev": 517,
+    "retained": 517,
+    "added": 1
   },
-  "pr_linkage_share_12mo": 0.0025,
-  "bot_commits_excluded": 1,
-  "note": "map variant data/raw/magento2/cci-map.json relaxes only **/Test/** (module-owned tests count for CCI); magento-devops-queue-mgr-svc is merges-only, excluded by --no-merges; engcom-* vendor-worker accounts judged human (screening log)"
- },
- "merge_convention": "merge-commit",
- "string_reference_channels": {
-  "di_xml_cross_module_type_refs": 1247,
-  "di_xml_plugins_total": 604,
-  "events_xml_cross_module_observers": 11,
-  "layout_xml_cross_module_class_refs": 646,
-  "webapi_xml_cross_module_service_refs": 0,
-  "graphql_cross_module_resolver_refs": 0,
-  "fqcn_inline_sites_cross_module": 12276
- },
- "graph_precision": "scan-verified",
- "sampled": true,
- "sampling_criteria": "222 modules > 200 (protocol step 10): full-graph metrics computed on all 222 modules (cheap: single PSR-4-deterministic scan); the 20-module sample (10 most central by total degree + 10 random, GraphQl-companion stratum 2/10 per 19.8% share, seed 20260718) scopes the ISI sampling frame; sample in data/raw/magento2/sample.json",
- "measurement_minutes": {
-  "map": 5,
-  "graph": 35,
-  "cci": 6,
-  "adoption": 15,
-  "isi": 40,
-  "total": 101
- },
- "tools_used": [
-  "git 2.50.1 (Apple Git-155)",
-  "cloc 2.10 (screening LOC)",
-  "python3 3.9.4 stdlib (scripts/magento2_graph.py, magento2_variants.py, magento2_isi_sample.py, git_cci.py)"
- ],
- "adoption_json_path": "data/raw/magento2/adoption.json",
- "module_map_path": "data/module-maps/magento2.md",
- "commands_path": "data/raw/magento2/commands.sh"
+  "isi": {
+    "value": 0.5,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 10,
+      "model": 5,
+      "functional": 2,
+      "intrusive": 3
+    },
+    "seed": 20260718,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 1,
+    "note": null,
+    "pre_convention": {
+      "value": 0.45,
+      "sample_size": 20,
+      "levels": {
+        "contract": 9,
+        "model": 5,
+        "functional": 3,
+        "intrusive": 3
+      }
+    }
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
+  "god_modules_note": "median fan-in = 0 across 222 modules (leaf-heavy: GraphQl/adminui companions), so the 3x-median rule is structurally inert on the fan-in side; supplementary fan-out-only list (fan_out > 9) in data/raw/magento2/graph.json god_modules; de-facto hubs by fan-in: Magento_Store 115, Magento_Catalog 79, Magento_Backend 63, Magento_Customer 50, Magento_Quote 44, Magento_Sales 38",
+  "cci": {
+    "n50": 0.18,
+    "n200": 0.14,
+    "months12": 0.1912,
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 2856,
+      "per_pr_units": 0
+    },
+    "pr_linkage_share_12mo": 0.0025,
+    "bot_commits_excluded": 1,
+    "note": "map variant data/raw/magento2/cci-map.json relaxes only **/Test/** (module-owned tests count for CCI); magento-devops-queue-mgr-svc is merges-only, excluded by --no-merges; engcom-* vendor-worker accounts judged human (screening log)"
+  },
+  "merge_convention": "merge-commit",
+  "string_reference_channels": {
+    "di_xml_cross_module_type_refs": 1247,
+    "di_xml_plugins_total": 604,
+    "events_xml_cross_module_observers": 11,
+    "layout_xml_cross_module_class_refs": 646,
+    "webapi_xml_cross_module_service_refs": 0,
+    "graphql_cross_module_resolver_refs": 0,
+    "fqcn_inline_sites_cross_module": 12276
+  },
+  "graph_precision": "scan-verified",
+  "sampled": true,
+  "sampling_criteria": "222 modules > 200 (protocol step 10): full-graph metrics computed on all 222 modules (cheap: single PSR-4-deterministic scan); the 20-module sample (10 most central by total degree + 10 random, GraphQl-companion stratum 2/10 per 19.8% share, seed 20260718) scopes the ISI sampling frame; sample in data/raw/magento2/sample.json",
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 35,
+    "cci": 6,
+    "adoption": 15,
+    "isi": 40,
+    "total": 101
+  },
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10 (screening LOC)",
+    "python3 3.9.4 stdlib (scripts/magento2_graph.py, magento2_variants.py, magento2_isi_sample.py, git_cci.py)"
+  ],
+  "adoption_json_path": "data/raw/magento2/adoption.json",
+  "module_map_path": "data/module-maps/magento2.md",
+  "commands_path": "data/raw/magento2/commands.sh"
 }

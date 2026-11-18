@@ -9,7 +9,7 @@ against real systems.**
 ![datapoints](https://img.shields.io/badge/metric_rows-570-blue)
 ![reproduced](https://img.shields.io/badge/spot--check-3%2F3_byte--identical-brightgreen)
 ![map-reliability](https://img.shields.io/badge/map_agreement-%CE%BA_0.94--1.00-brightgreen)
-![freeze](https://img.shields.io/badge/data-frozen_v1-informational)
+![freeze](https://img.shields.io/badge/data-frozen_v2-informational)
 
 This repository is the replication package for the empirical study accompanying the
 paper *Architectural Guidelines for Preserving Modularity in Evolving Monolithic
@@ -58,7 +58,7 @@ covers [Grafana](https://github.com/grafana/grafana), [Odoo](https://github.com/
 
 ## Findings at a glance
 
-Data freeze `data-freeze-v1`. Full detail with per-claim traceability in
+Data freeze `data-freeze-v2`. Full detail with per-claim traceability in
 [`analysis/FINDINGS.md`](analysis/FINDINGS.md).
 
 ### 1. The Enforcement Gap is real and measurable
@@ -80,9 +80,10 @@ tool's own allow-lists).
 
 ![Enforced vs unenforced split](analysis/figures/png/enforced-split.png)
 
-Integration Strength Index separates the arms at Cliff's delta **+0.80** (medians
-0.65 vs 0.25; +1.00 on the author-verified subset, provisional pending full
-verification), Newman Q at **+0.62**, violation rate at **-0.33**. The separations
+Integration Strength Index separates the arms at Cliff's delta **+0.71** (medians
+0.70 vs 0.40; +1.00 on the author-verified subset, provisional pending full
+verification; values follow the utility-function convention adopted 3 Oct 2026,
+see FINDINGS Section 9), Newman Q at **+0.62**, violation rate at **-0.33**. The separations
 survive arm-reassignment sensitivity checks. Change coupling (CCI) does not separate
 the arms pooled; the study documents three applicability conditions (active
 multi-stream history, map coverage of the changed code, partition granularity) under
@@ -97,7 +98,7 @@ which it becomes informative.
 | Dependency Attraction <= 0.8 | admits 11/30, sits mid-distribution | **consistent**, granularity caveat |
 | API Boundary Ratio >= 0.95 | admits 7/15 where computable | **consistent**; the 15 n/c repos lack any public-surface convention, itself an Enforcement Gap datum |
 | CCI <= 0.2 | admits 10/29 | **reframe** with applicability conditions |
-| ISI >= 0.8 | admits 7/30, enforced median 0.65 | **reframe** as aspirational target |
+| ISI >= 0.8 | admits 8/30, enforced median 0.70 | **reframe** as aspirational target |
 | Complexity Concentration <= 3.0 | admits 1/30 | **revise**: residual-dominated at repo scale |
 | Contract Stability >= 0.9 | admits 28/28 (median 0.9971) | **revise**: inert in the wild |
 
@@ -255,7 +256,7 @@ per-ecosystem rationale in [`REPO_CANDIDATES.md`](REPO_CANDIDATES.md).
 
 This package is archived as an immutable deposit with a DOI at submission time:
 **DOI: [to be minted at deposit]**. Until then, this repository tree at tag
-`data-freeze-v1` is the authoritative version.
+`data-freeze-v2` is the authoritative version.
 
 ## License
 

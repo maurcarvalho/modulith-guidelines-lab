@@ -1,195 +1,207 @@
 {
- "repo": "n8n-io/n8n",
- "url": "https://github.com/n8n-io/n8n.git",
- "sha": "26caaa876f2b787cd665631ce9cf656fd4abca01",
- "clone_date": "2026-07-17",
- "group": "B",
- "loc_total": 3788253,
- "loc_application": 1543099,
- "loc_by_language": {
-  "TypeScript": 1286968,
-  "Vuejs Component": 231975,
-  "SCSS": 12753,
-  "JavaScript": 4887,
-  "Python": 4068,
-  "Handlebars": 1894,
-  "CSS": 333,
-  "HTML": 221
- },
- "mechanism_claimed": "pnpm workspace packages (per-package manifests) + turbo boundaries ratchet",
- "ground_truth_found": true,
- "modules_declared": 73,
- "modules_detected": 56,
- "module_map_coverage": 1.0,
- "edges_declared": 182,
- "edges_actual": 173,
- "violations": 3,
- "violation_rate": 0.0173,
- "violation_detail": {
-  "edges": [
-   {
-    "edge": "@n8n/node-cli -> n8n-workflow",
-    "sites": 43,
-    "note": "entirely inside src/template/templates/** scaffolding payload; 33 of 39 files sit under nested template package.json manifests that DO declare n8n-workflow (turbo attributes them there and flags only the 6 templates/shared/ files)"
-   },
-   {
-    "edge": "@n8n/instance-ai -> @n8n/ai-workflow-builder",
-    "sites": 3,
-    "note": "relative reach-ins (../../../ai-workflow-builder.ee/...) from the evaluations/ harness"
-   },
-   {
-    "edge": "@n8n/instance-ai -> n8n",
-    "sites": 1,
-    "note": "relative reach-in (../../../../cli/src/modules/instance-ai/node-definition-resolver) from evaluations/harness/stub-services.ts; creates the only 2-cycle with the declared n8n -> @n8n/instance-ai edge"
-   }
+  "repo": "n8n-io/n8n",
+  "url": "https://github.com/n8n-io/n8n.git",
+  "sha": "26caaa876f2b787cd665631ce9cf656fd4abca01",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "loc_total": 3788253,
+  "loc_application": 1543099,
+  "loc_by_language": {
+    "TypeScript": 1286968,
+    "Vuejs Component": 231975,
+    "SCSS": 12753,
+    "JavaScript": 4887,
+    "Python": 4068,
+    "Handlebars": 1894,
+    "CSS": 333,
+    "HTML": 221
+  },
+  "mechanism_claimed": "pnpm workspace packages (per-package manifests) + turbo boundaries ratchet",
+  "ground_truth_found": true,
+  "modules_declared": 73,
+  "modules_detected": 56,
+  "module_map_coverage": 1.0,
+  "edges_declared": 182,
+  "edges_actual": 173,
+  "violations": 3,
+  "violation_rate": 0.0173,
+  "violation_detail": {
+    "edges": [
+      {
+        "edge": "@n8n/node-cli -> n8n-workflow",
+        "sites": 43,
+        "note": "entirely inside src/template/templates/** scaffolding payload; 33 of 39 files sit under nested template package.json manifests that DO declare n8n-workflow (turbo attributes them there and flags only the 6 templates/shared/ files)"
+      },
+      {
+        "edge": "@n8n/instance-ai -> @n8n/ai-workflow-builder",
+        "sites": 3,
+        "note": "relative reach-ins (../../../ai-workflow-builder.ee/...) from the evaluations/ harness"
+      },
+      {
+        "edge": "@n8n/instance-ai -> n8n",
+        "sites": 1,
+        "note": "relative reach-in (../../../../cli/src/modules/instance-ai/node-definition-resolver) from evaluations/harness/stub-services.ts; creates the only 2-cycle with the declared n8n -> @n8n/instance-ai edge"
+      }
+    ],
+    "transitive_variant": "identical (violations counted against the direct declared graph; none of the 3 edges is in the transitive closure of declared edges either)"
+  },
+  "boundaries_baseline_reconciliation": {
+    "repo_baseline_issues": 168,
+    "repo_baseline_semantics": "post-build count from scripts/check-boundaries.mjs (CI builds dist first, ~8 extra issues) after exempting @nodes-testing/* path-alias imports",
+    "our_turbo_run_raw": 604,
+    "our_turbo_run_breakdown": "409 @nodes-testing/* leaves-package (exempted by the repo wrapper) + 153 cannot-import (59 eslint + 50 @n8n/eslint-config in per-package eslint.config.mjs dev files, ~25 unprefixed node builtins mostly in vendored @n8n/typeorm, 6 n8n-workflow in node-cli templates/shared, misc) + 14 relative leaves-package reach-ins + 26 type-declaration-package + 2 other; net after exemption 195 on a cold no-install checkout vs 168 CI post-build (delta: environment resolution of dev tooling packages plus dist artifacts)",
+    "strict_class_agreement": "turbo's undeclared-WORKSPACE-package class in non-test source = 6 sites (node-cli templates/shared -> n8n-workflow) + 4 relative reach-ins; our map-frozen attribution (no nested-manifest override, evaluations/ in scope) yields the same underlying imports as 3 edges / 47 sites"
+  },
+  "declared_unused_edges": 12,
+  "declared_unused_list": [
+    "@n8n/ai-utilities->@n8n/config",
+    "@n8n/ai-workflow-builder->@n8n/config",
+    "@n8n/ai-workflow-builder->n8n-core",
+    "@n8n/api-types->@n8n/config",
+    "@n8n/instance-ai->@n8n/mcp-browser",
+    "@n8n/n8n-nodes-langchain->@n8n/errors",
+    "@n8n/task-runner->@n8n/errors",
+    "n8n->@n8n/ai-node-sdk",
+    "n8n->n8n-editor-ui",
+    "n8n->n8n-nodes-base",
+    "n8n-core->@n8n/workflow-sdk",
+    "n8n-nodes-base->@n8n/client-oauth2"
   ],
-  "transitive_variant": "identical (violations counted against the direct declared graph; none of the 3 edges is in the transitive closure of declared edges either)"
- },
- "boundaries_baseline_reconciliation": {
-  "repo_baseline_issues": 168,
-  "repo_baseline_semantics": "post-build count from scripts/check-boundaries.mjs (CI builds dist first, ~8 extra issues) after exempting @nodes-testing/* path-alias imports",
-  "our_turbo_run_raw": 604,
-  "our_turbo_run_breakdown": "409 @nodes-testing/* leaves-package (exempted by the repo wrapper) + 153 cannot-import (59 eslint + 50 @n8n/eslint-config in per-package eslint.config.mjs dev files, ~25 unprefixed node builtins mostly in vendored @n8n/typeorm, 6 n8n-workflow in node-cli templates/shared, misc) + 14 relative leaves-package reach-ins + 26 type-declaration-package + 2 other; net after exemption 195 on a cold no-install checkout vs 168 CI post-build (delta: environment resolution of dev tooling packages plus dist artifacts)",
-  "strict_class_agreement": "turbo's undeclared-WORKSPACE-package class in non-test source = 6 sites (node-cli templates/shared -> n8n-workflow) + 4 relative reach-ins; our map-frozen attribution (no nested-manifest override, evaluations/ in scope) yields the same underlying imports as 3 edges / 47 sites"
- },
- "declared_unused_edges": 12,
- "declared_unused_list": [
-  "@n8n/ai-utilities->@n8n/config",
-  "@n8n/ai-workflow-builder->@n8n/config",
-  "@n8n/ai-workflow-builder->n8n-core",
-  "@n8n/api-types->@n8n/config",
-  "@n8n/instance-ai->@n8n/mcp-browser",
-  "@n8n/n8n-nodes-langchain->@n8n/errors",
-  "@n8n/task-runner->@n8n/errors",
-  "n8n->@n8n/ai-node-sdk",
-  "n8n->n8n-editor-ui",
-  "n8n->n8n-nodes-base",
-  "n8n-core->@n8n/workflow-sdk",
-  "n8n-nodes-base->@n8n/client-oauth2"
- ],
- "declared_unused_note": "declared graph includes devDependencies; several unused edges are build/runtime-packaging edges (n8n->n8n-editor-ui and n8n->n8n-nodes-base are consumed at runtime via filesystem/package loading, not static imports)",
- "cycles": 1,
- "largest_cycle_size": 2,
- "cycle_members": [
-  [
-   "n8n",
-   "@n8n/instance-ai"
-  ]
- ],
- "fan_in_max": 21,
- "fan_in_median": 1.0,
- "fan_out_max": 27,
- "fan_out_median": 1.5,
- "instability_mean": 0.4742,
- "newman_q": 0.5187,
- "newman_q_basis": "file-level reference graph, 10756 nodes / 34202 undirected deduped edges, module partition of the frozen map",
- "dependency_attraction": 0.375,
- "complexity_concentration": 14.8595,
- "complexity_concentration_basis": "defined-export proxy (export declarations per module, .vue SFC = 1 component export; adapter delta in module map); largest surface n8n-nodes-base = 7356 vs mean 495 across 56 modules; nodes-base is the 400+ connector catalog, its surface is the product",
- "api_boundary_ratio": 0.9868,
- "api_boundary_ratio_basis": "14065 cross-package sites; 13880 enter via bare package name or an exports-declared subpath; 185 bypass (deep subpaths into packages without matching exports + 4 relative reach-ins); CAVEAT: 15 packages declare wildcard './*' exports which legitimize 869 of the 1124 subpath sites by convention",
- "contract_stability": 0.9932,
- "contract_stability_basis": "n8n@2.30.0 vs n8n@2.31.0 (two latest repo-global minors; prereleases and path-scoped tags like n8n-workflow@* skipped); (file, exported-symbol) pairs per module, 55 modules present in both tags, 28997/29195 retained; least stable @n8n/scheduler 0.5472",
- "isi": {
-  "value": 0.65,
-  "sample_size": 20,
-  "verified_share": 0.0,
-  "levels": {
-   "contract": 13,
-   "model": 2,
-   "functional": 5,
-   "intrusive": 0
+  "declared_unused_note": "declared graph includes devDependencies; several unused edges are build/runtime-packaging edges (n8n->n8n-editor-ui and n8n->n8n-nodes-base are consumed at runtime via filesystem/package loading, not static imports)",
+  "cycles": 1,
+  "largest_cycle_size": 2,
+  "cycle_members": [
+    [
+      "n8n",
+      "@n8n/instance-ai"
+    ]
+  ],
+  "fan_in_max": 21,
+  "fan_in_median": 1.0,
+  "fan_out_max": 27,
+  "fan_out_median": 1.5,
+  "instability_mean": 0.4742,
+  "newman_q": 0.5187,
+  "newman_q_basis": "file-level reference graph, 10756 nodes / 34202 undirected deduped edges, module partition of the frozen map",
+  "dependency_attraction": 0.375,
+  "complexity_concentration": 14.8595,
+  "complexity_concentration_basis": "defined-export proxy (export declarations per module, .vue SFC = 1 component export; adapter delta in module map); largest surface n8n-nodes-base = 7356 vs mean 495 across 56 modules; nodes-base is the 400+ connector catalog, its surface is the product",
+  "api_boundary_ratio": 0.9868,
+  "api_boundary_ratio_basis": "14065 cross-package sites; 13880 enter via bare package name or an exports-declared subpath; 185 bypass (deep subpaths into packages without matching exports + 4 relative reach-ins); CAVEAT: 15 packages declare wildcard './*' exports which legitimize 869 of the 1124 subpath sites by convention",
+  "contract_stability": 0.9932,
+  "contract_stability_basis": "n8n@2.30.0 vs n8n@2.31.0 (two latest repo-global minors; prereleases and path-scoped tags like n8n-workflow@* skipped); (file, exported-symbol) pairs per module, 55 modules present in both tags, 28997/29195 retained; least stable @n8n/scheduler 0.5472",
+  "isi": {
+    "value": 0.7,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 14,
+      "model": 2,
+      "functional": 4,
+      "intrusive": 0
+    },
+    "seed": 20260718,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 1,
+    "note": "two-stage pair-weighted design; dominant pattern is contract-level integration through the n8n-workflow SDK interface types; model-level = ORM entities imported from @n8n/db; researcher verification pending at FINDINGS stage",
+    "pre_convention": {
+      "value": 0.65,
+      "sample_size": 20,
+      "levels": {
+        "contract": 13,
+        "model": 2,
+        "functional": 5,
+        "intrusive": 0
+      }
+    }
   },
-  "seed": 20260718,
-  "note": "two-stage pair-weighted design; dominant pattern is contract-level integration through the n8n-workflow SDK interface types; model-level = ORM entities imported from @n8n/db; researcher verification pending at FINDINGS stage"
- },
- "god_modules": [
-  "@n8n/ai-utilities",
-  "@n8n/ai-workflow-builder",
-  "@n8n/api-types",
-  "@n8n/backend-common",
-  "@n8n/backend-network",
-  "@n8n/config",
-  "@n8n/constants",
-  "@n8n/db",
-  "@n8n/decorators",
-  "@n8n/design-system",
-  "@n8n/di",
-  "@n8n/errors",
-  "@n8n/instance-ai",
-  "@n8n/n8n-nodes-langchain",
-  "@n8n/permissions",
-  "@n8n/rest-api-client",
-  "@n8n/task-runner",
-  "@n8n/utils",
-  "n8n",
-  "n8n-core",
-  "n8n-editor-ui",
-  "n8n-nodes-base",
-  "n8n-workflow"
- ],
- "god_modules_note": "23/56 flagged; the 3x-median rule is sensitive here because median fan-in is 1 (many small leaf libraries) while the platform backbone (n8n-workflow fan-in 21, @n8n/utils 20, @n8n/di 13) and the deployable (n8n fan-out 27, n8n-editor-ui 16) concentrate degree",
- "cci": {
-  "n50": 0.32,
-  "n200": 0.5,
-  "months12": 0.3947,
-  "per_pr": 0.32,
-  "per_pr_note": "squash convention with 100% (#NNNN) linkage in the n50 window: one commit = one PR, per-PR grouping is the identity, value equals commit-level CCI",
-  "commits_counted": {
-   "n50": 50,
-   "n200": 200,
-   "months12": 6081,
-   "per_pr_units": 50
+  "god_modules": [
+    "@n8n/ai-utilities",
+    "@n8n/ai-workflow-builder",
+    "@n8n/api-types",
+    "@n8n/backend-common",
+    "@n8n/backend-network",
+    "@n8n/config",
+    "@n8n/constants",
+    "@n8n/db",
+    "@n8n/decorators",
+    "@n8n/design-system",
+    "@n8n/di",
+    "@n8n/errors",
+    "@n8n/instance-ai",
+    "@n8n/n8n-nodes-langchain",
+    "@n8n/permissions",
+    "@n8n/rest-api-client",
+    "@n8n/task-runner",
+    "@n8n/utils",
+    "n8n",
+    "n8n-core",
+    "n8n-editor-ui",
+    "n8n-nodes-base",
+    "n8n-workflow"
+  ],
+  "god_modules_note": "23/56 flagged; the 3x-median rule is sensitive here because median fan-in is 1 (many small leaf libraries) while the platform backbone (n8n-workflow fan-in 21, @n8n/utils 20, @n8n/di 13) and the deployable (n8n fan-out 27, n8n-editor-ui 16) concentrate degree",
+  "cci": {
+    "n50": 0.32,
+    "n200": 0.5,
+    "months12": 0.3947,
+    "per_pr": 0.32,
+    "per_pr_note": "squash convention with 100% (#NNNN) linkage in the n50 window: one commit = one PR, per-PR grouping is the identity, value equals commit-level CCI",
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 6081,
+      "per_pr_units": 50
+    },
+    "bot_commits_excluded": 482,
+    "multi_module": {
+      "n50": 16,
+      "n200": 100,
+      "months12": 2400
+    },
+    "all_history": {
+      "cci": 0.2408,
+      "commits_counted": 16056
+    }
   },
-  "bot_commits_excluded": 482,
-  "multi_module": {
-   "n50": 16,
-   "n200": 100,
-   "months12": 2400
+  "merge_convention": "squash",
+  "sites_total": 14065,
+  "sites_type_only": 661,
+  "sites_dynamic": 24,
+  "sites_via_vue_scan": 2496,
+  "string_reference_channels": {
+    "di_service_decorators": 659,
+    "di_container_get": 1107,
+    "event_service_emit": 184,
+    "scaling_pubsub_publish": 3,
+    "dynamic_import_computed": 18,
+    "vite_virtual_icons_imports": 239,
+    "node_type_string_refs": 958,
+    "fs_path_cross_package": 6,
+    "load_class_in_isolation": 3
   },
-  "all_history": {
-   "cci": 0.2408,
-   "commits_counted": 16056
-  }
- },
- "merge_convention": "squash",
- "sites_total": 14065,
- "sites_type_only": 661,
- "sites_dynamic": 24,
- "sites_via_vue_scan": 2496,
- "string_reference_channels": {
-  "di_service_decorators": 659,
-  "di_container_get": 1107,
-  "event_service_emit": 184,
-  "scaling_pubsub_publish": 3,
-  "dynamic_import_computed": 18,
-  "vite_virtual_icons_imports": 239,
-  "node_type_string_refs": 958,
-  "fs_path_cross_package": 6,
-  "load_class_in_isolation": 3
- },
- "guarded_violations": 0,
- "graph_precision": "tool-resolved",
- "graph_precision_note": "82% of sites (11569) parsed by dependency-cruiser 18.1.0 with per-package tsconfig (--ts-pre-compilation-deps); 18% (2496) from the .vue SFC regex scan (dependency-cruiser cannot parse Vue SFCs), edges spot-verified; specifier-to-package mapping is exact in a pnpm workspace",
- "measurement_minutes": {
-  "map": 5,
-  "graph": 45,
-  "cci": 5,
-  "adoption": 12,
-  "isi": 12,
-  "total": 79
- },
- "sampled": false,
- "sampling_criteria": null,
- "tools_used": [
-  "dependency-cruiser 18.1.0",
-  "typescript 5.9.3",
-  "node 22.9.0",
-  "turbo 2.9.15 (pnpm dlx, pnpm 10.32.1)",
-  "git 2.50.1",
-  "cloc 2.10",
-  "ripgrep 14.1.1",
-  "python3 3.9.4 (stdlib-only scripts)"
- ],
- "nc_reasons": {}
+  "guarded_violations": 0,
+  "graph_precision": "tool-resolved",
+  "graph_precision_note": "82% of sites (11569) parsed by dependency-cruiser 18.1.0 with per-package tsconfig (--ts-pre-compilation-deps); 18% (2496) from the .vue SFC regex scan (dependency-cruiser cannot parse Vue SFCs), edges spot-verified; specifier-to-package mapping is exact in a pnpm workspace",
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 45,
+    "cci": 5,
+    "adoption": 12,
+    "isi": 12,
+    "total": 79
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "dependency-cruiser 18.1.0",
+    "typescript 5.9.3",
+    "node 22.9.0",
+    "turbo 2.9.15 (pnpm dlx, pnpm 10.32.1)",
+    "git 2.50.1",
+    "cloc 2.10",
+    "ripgrep 14.1.1",
+    "python3 3.9.4 (stdlib-only scripts)"
+  ],
+  "nc_reasons": {}
 }
