@@ -1,0 +1,5516 @@
+{
+ "elasticsearch": {
+  "sha": "1ced785cfb634fcaa70eaf653b82b380a70fd837",
+  "parser": "tree-sitter 0.26.1, tree-sitter-language-pack 1.25.2",
+  "frozen_script": "scripts/elasticsearch_graph.py",
+  "files_parsed": 16760,
+  "files_with_parse_errors": 3,
+  "tree_sites_by_kind": {
+   "import": 77421,
+   "inline-fqn": 266
+  },
+  "scan_reproduced": true,
+  "edges_scan": 660,
+  "edges_tree": 660,
+  "edges_both": 660,
+  "edges_only_scan": 0,
+  "edges_only_tree": 0,
+  "jaccard": 1.0,
+  "only_scan": [],
+  "only_tree": [],
+  "sites_scan": 77421,
+  "sites_tree": 77687,
+  "shared_edges_with_different_site_counts": 51,
+  "metrics": {
+   "violations": {
+    "frozen": 278,
+    "tree": 278
+   },
+   "cycles": {
+    "frozen": 0,
+    "tree": 0
+   },
+   "largest_cycle": {
+    "frozen": 0,
+    "tree": 0
+   },
+   "dependency_attraction": {
+    "frozen": 0.8242,
+    "tree": 0.8242
+   }
+  },
+  "metrics_changed": [],
+  "tree_edges": [
+   {
+    "from": "libs:cli",
+    "to": "libs:cli-terminal",
+    "sites": 2
+   },
+   {
+    "from": "libs:cli",
+    "to": "libs:core",
+    "sites": 4
+   },
+   {
+    "from": "libs:cli",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "libs:core",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "libs:entitlement",
+    "to": "libs:core",
+    "sites": 23
+   },
+   {
+    "from": "libs:entitlement",
+    "to": "libs:logging",
+    "sites": 18
+   },
+   {
+    "from": "libs:entitlement",
+    "to": "libs:x-content",
+    "sites": 5
+   },
+   {
+    "from": "libs:exponential-histogram",
+    "to": "libs:core",
+    "sites": 11
+   },
+   {
+    "from": "libs:exponential-histogram",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "libs:foreign-library",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "libs:gpu-codec",
+    "to": "libs:core",
+    "sites": 4
+   },
+   {
+    "from": "libs:gpu-codec",
+    "to": "libs:logging",
+    "sites": 8
+   },
+   {
+    "from": "libs:gpu-codec",
+    "to": "server",
+    "sites": 6
+   },
+   {
+    "from": "libs:ip-location-api",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "libs:core",
+    "sites": 8
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "libs:ip-location-api",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:ingest-common",
+    "sites": 35
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:ingest-ip-location",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:ip-location",
+    "sites": 6
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:lang-mustache",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:lang-painless",
+    "sites": 4
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "modules:user-agent",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "server",
+    "sites": 50
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "xpack:core",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "xpack:mapper-constant-keyword",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "xpack:redact",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "xpack:spatial",
+    "sites": 1
+   },
+   {
+    "from": "libs:logstash-bridge",
+    "to": "xpack:wildcard",
+    "sites": 1
+   },
+   {
+    "from": "libs:native",
+    "to": "libs:core",
+    "sites": 7
+   },
+   {
+    "from": "libs:native",
+    "to": "libs:foreign-adapter",
+    "sites": 8
+   },
+   {
+    "from": "libs:native",
+    "to": "libs:foreign-library",
+    "sites": 36
+   },
+   {
+    "from": "libs:native",
+    "to": "libs:logging",
+    "sites": 14
+   },
+   {
+    "from": "libs:parquet-rs",
+    "to": "libs:native",
+    "sites": 2
+   },
+   {
+    "from": "libs:plugin-analysis-api",
+    "to": "libs:plugin-api",
+    "sites": 8
+   },
+   {
+    "from": "libs:plugin-scanner",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "libs:plugin-scanner",
+    "to": "libs:plugin-api",
+    "sites": 2
+   },
+   {
+    "from": "libs:plugin-scanner",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "libs:simdvec",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "libs:simdvec",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "libs:simdvec",
+    "to": "libs:native",
+    "sites": 33
+   },
+   {
+    "from": "libs:ssl-config",
+    "to": "libs:core",
+    "sites": 12
+   },
+   {
+    "from": "libs:swisshash",
+    "to": "libs:core",
+    "sites": 7
+   },
+   {
+    "from": "libs:swisshash",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "libs:swisshash",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "libs:swisshash",
+    "to": "server",
+    "sites": 24
+   },
+   {
+    "from": "libs:tdigest",
+    "to": "libs:core",
+    "sites": 13
+   },
+   {
+    "from": "libs:user-agent-api",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "libs:web-utils",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "libs:workload-identity-aws",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "libs:workload-identity-aws",
+    "to": "server",
+    "sites": 1
+   },
+   {
+    "from": "libs:x-content",
+    "to": "libs:core",
+    "sites": 32
+   },
+   {
+    "from": "modules:aggregations",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "modules:aggregations",
+    "to": "libs:x-content",
+    "sites": 47
+   },
+   {
+    "from": "modules:aggregations",
+    "to": "modules:lang-painless",
+    "sites": 4
+   },
+   {
+    "from": "modules:aggregations",
+    "to": "server",
+    "sites": 330
+   },
+   {
+    "from": "modules:analysis-common",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:analysis-common",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "modules:analysis-common",
+    "to": "server",
+    "sites": 650
+   },
+   {
+    "from": "modules:apm",
+    "to": "libs:core",
+    "sites": 19
+   },
+   {
+    "from": "modules:apm",
+    "to": "libs:logging",
+    "sites": 6
+   },
+   {
+    "from": "modules:apm",
+    "to": "libs:ssl-config",
+    "sites": 5
+   },
+   {
+    "from": "modules:apm",
+    "to": "server",
+    "sites": 112
+   },
+   {
+    "from": "modules:data-streams",
+    "to": "libs:core",
+    "sites": 33
+   },
+   {
+    "from": "modules:data-streams",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "modules:data-streams",
+    "to": "libs:x-content",
+    "sites": 10
+   },
+   {
+    "from": "modules:data-streams",
+    "to": "server",
+    "sites": 946
+   },
+   {
+    "from": "modules:dot-prefix-validation",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:dot-prefix-validation",
+    "to": "server",
+    "sites": 35
+   },
+   {
+    "from": "modules:health-shards-availability",
+    "to": "server",
+    "sites": 5
+   },
+   {
+    "from": "modules:ingest-attachment",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:ingest-attachment",
+    "to": "server",
+    "sites": 30
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:core",
+    "sites": 9
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:dissect",
+    "sites": 1
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:grok",
+    "sites": 8
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:user-agent-api",
+    "sites": 3
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:web-utils",
+    "sites": 2
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "libs:x-content",
+    "sites": 10
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "modules:ingest-common",
+    "to": "server",
+    "sites": 269
+   },
+   {
+    "from": "modules:ingest-ip-location",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "modules:ingest-ip-location",
+    "to": "libs:ip-location-api",
+    "sites": 5
+   },
+   {
+    "from": "modules:ingest-ip-location",
+    "to": "server",
+    "sites": 27
+   },
+   {
+    "from": "modules:ingest-otel",
+    "to": "modules:ingest-common",
+    "sites": 1
+   },
+   {
+    "from": "modules:ingest-otel",
+    "to": "server",
+    "sites": 8
+   },
+   {
+    "from": "modules:ip-location",
+    "to": "libs:core",
+    "sites": 45
+   },
+   {
+    "from": "modules:ip-location",
+    "to": "libs:ip-location-api",
+    "sites": 77
+   },
+   {
+    "from": "modules:ip-location",
+    "to": "libs:x-content",
+    "sites": 51
+   },
+   {
+    "from": "modules:ip-location",
+    "to": "server",
+    "sites": 389
+   },
+   {
+    "from": "modules:kibana",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:kibana",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:kibana",
+    "to": "server",
+    "sites": 19
+   },
+   {
+    "from": "modules:lang-expression",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:lang-expression",
+    "to": "server",
+    "sites": 71
+   },
+   {
+    "from": "modules:lang-mustache",
+    "to": "libs:core",
+    "sites": 10
+   },
+   {
+    "from": "modules:lang-mustache",
+    "to": "libs:x-content",
+    "sites": 25
+   },
+   {
+    "from": "modules:lang-mustache",
+    "to": "server",
+    "sites": 152
+   },
+   {
+    "from": "modules:lang-painless",
+    "to": "libs:core",
+    "sites": 14
+   },
+   {
+    "from": "modules:lang-painless",
+    "to": "libs:geo",
+    "sites": 2
+   },
+   {
+    "from": "modules:lang-painless",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "modules:lang-painless",
+    "to": "libs:x-content",
+    "sites": 54
+   },
+   {
+    "from": "modules:lang-painless",
+    "to": "server",
+    "sites": 155
+   },
+   {
+    "from": "modules:legacy-geo",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "modules:legacy-geo",
+    "to": "libs:geo",
+    "sites": 43
+   },
+   {
+    "from": "modules:legacy-geo",
+    "to": "libs:x-content",
+    "sites": 22
+   },
+   {
+    "from": "modules:legacy-geo",
+    "to": "server",
+    "sites": 79
+   },
+   {
+    "from": "modules:mapper-extras",
+    "to": "libs:x-content",
+    "sites": 13
+   },
+   {
+    "from": "modules:mapper-extras",
+    "to": "server",
+    "sites": 198
+   },
+   {
+    "from": "modules:parent-join",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "modules:parent-join",
+    "to": "libs:x-content",
+    "sites": 17
+   },
+   {
+    "from": "modules:parent-join",
+    "to": "server",
+    "sites": 199
+   },
+   {
+    "from": "modules:percolator",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "modules:percolator",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "modules:percolator",
+    "to": "libs:x-content",
+    "sites": 10
+   },
+   {
+    "from": "modules:percolator",
+    "to": "server",
+    "sites": 102
+   },
+   {
+    "from": "modules:rank-eval",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "modules:rank-eval",
+    "to": "libs:x-content",
+    "sites": 64
+   },
+   {
+    "from": "modules:rank-eval",
+    "to": "server",
+    "sites": 108
+   },
+   {
+    "from": "modules:reindex",
+    "to": "libs:core",
+    "sites": 48
+   },
+   {
+    "from": "modules:reindex",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "modules:reindex",
+    "to": "libs:ssl-config",
+    "sites": 3
+   },
+   {
+    "from": "modules:reindex",
+    "to": "libs:x-content",
+    "sites": 34
+   },
+   {
+    "from": "modules:reindex",
+    "to": "server",
+    "sites": 583
+   },
+   {
+    "from": "modules:reindex-management",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "modules:reindex-management",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "modules:reindex-management",
+    "to": "libs:x-content",
+    "sites": 5
+   },
+   {
+    "from": "modules:reindex-management",
+    "to": "modules:reindex",
+    "sites": 1
+   },
+   {
+    "from": "modules:reindex-management",
+    "to": "server",
+    "sites": 119
+   },
+   {
+    "from": "modules:repository-azure",
+    "to": "libs:core",
+    "sites": 24
+   },
+   {
+    "from": "modules:repository-azure",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:repository-azure",
+    "to": "modules:transport-netty4",
+    "sites": 1
+   },
+   {
+    "from": "modules:repository-azure",
+    "to": "server",
+    "sites": 108
+   },
+   {
+    "from": "modules:repository-gcs",
+    "to": "libs:core",
+    "sites": 18
+   },
+   {
+    "from": "modules:repository-gcs",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:repository-gcs",
+    "to": "server",
+    "sites": 104
+   },
+   {
+    "from": "modules:repository-s3",
+    "to": "libs:core",
+    "sites": 21
+   },
+   {
+    "from": "modules:repository-s3",
+    "to": "libs:logging",
+    "sites": 6
+   },
+   {
+    "from": "modules:repository-s3",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:repository-s3",
+    "to": "server",
+    "sites": 145
+   },
+   {
+    "from": "modules:repository-url",
+    "to": "libs:core",
+    "sites": 12
+   },
+   {
+    "from": "modules:repository-url",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:repository-url",
+    "to": "server",
+    "sites": 51
+   },
+   {
+    "from": "modules:rest-root",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "modules:rest-root",
+    "to": "server",
+    "sites": 39
+   },
+   {
+    "from": "modules:runtime-fields-common",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "modules:runtime-fields-common",
+    "to": "libs:dissect",
+    "sites": 1
+   },
+   {
+    "from": "modules:runtime-fields-common",
+    "to": "libs:grok",
+    "sites": 3
+   },
+   {
+    "from": "modules:runtime-fields-common",
+    "to": "modules:lang-painless",
+    "sites": 5
+   },
+   {
+    "from": "modules:runtime-fields-common",
+    "to": "server",
+    "sites": 8
+   },
+   {
+    "from": "modules:streams",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "modules:streams",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:streams",
+    "to": "server",
+    "sites": 84
+   },
+   {
+    "from": "modules:systemd",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:systemd",
+    "to": "libs:native",
+    "sites": 2
+   },
+   {
+    "from": "modules:systemd",
+    "to": "server",
+    "sites": 5
+   },
+   {
+    "from": "modules:transport-netty4",
+    "to": "libs:core",
+    "sites": 22
+   },
+   {
+    "from": "modules:transport-netty4",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "modules:transport-netty4",
+    "to": "server",
+    "sites": 182
+   },
+   {
+    "from": "modules:user-agent",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "modules:user-agent",
+    "to": "libs:user-agent-api",
+    "sites": 9
+   },
+   {
+    "from": "modules:user-agent",
+    "to": "libs:x-content",
+    "sites": 8
+   },
+   {
+    "from": "modules:user-agent",
+    "to": "server",
+    "sites": 10
+   },
+   {
+    "from": "modules:workload-identity",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "modules:workload-identity",
+    "to": "libs:logging",
+    "sites": 12
+   },
+   {
+    "from": "modules:workload-identity",
+    "to": "libs:ssl-config",
+    "sites": 3
+   },
+   {
+    "from": "modules:workload-identity",
+    "to": "libs:x-content",
+    "sites": 7
+   },
+   {
+    "from": "modules:workload-identity",
+    "to": "server",
+    "sites": 39
+   },
+   {
+    "from": "plugins:analysis-icu",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "plugins:analysis-icu",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "plugins:analysis-icu",
+    "to": "server",
+    "sites": 74
+   },
+   {
+    "from": "plugins:analysis-kuromoji",
+    "to": "server",
+    "sites": 65
+   },
+   {
+    "from": "plugins:analysis-nori",
+    "to": "server",
+    "sites": 32
+   },
+   {
+    "from": "plugins:analysis-phonetic",
+    "to": "server",
+    "sites": 9
+   },
+   {
+    "from": "plugins:analysis-smartcn",
+    "to": "server",
+    "sites": 23
+   },
+   {
+    "from": "plugins:analysis-stempel",
+    "to": "server",
+    "sites": 18
+   },
+   {
+    "from": "plugins:analysis-ukrainian",
+    "to": "server",
+    "sites": 9
+   },
+   {
+    "from": "plugins:discovery-azure-classic",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "plugins:discovery-azure-classic",
+    "to": "libs:logging",
+    "sites": 6
+   },
+   {
+    "from": "plugins:discovery-azure-classic",
+    "to": "server",
+    "sites": 24
+   },
+   {
+    "from": "plugins:discovery-ec2",
+    "to": "libs:core",
+    "sites": 8
+   },
+   {
+    "from": "plugins:discovery-ec2",
+    "to": "libs:logging",
+    "sites": 8
+   },
+   {
+    "from": "plugins:discovery-ec2",
+    "to": "server",
+    "sites": 27
+   },
+   {
+    "from": "plugins:discovery-gce",
+    "to": "libs:core",
+    "sites": 7
+   },
+   {
+    "from": "plugins:discovery-gce",
+    "to": "libs:logging",
+    "sites": 10
+   },
+   {
+    "from": "plugins:discovery-gce",
+    "to": "server",
+    "sites": 26
+   },
+   {
+    "from": "plugins:mapper-annotated-text",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "plugins:mapper-annotated-text",
+    "to": "server",
+    "sites": 32
+   },
+   {
+    "from": "plugins:mapper-murmur3",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "plugins:mapper-murmur3",
+    "to": "server",
+    "sites": 20
+   },
+   {
+    "from": "plugins:mapper-size",
+    "to": "server",
+    "sites": 14
+   },
+   {
+    "from": "plugins:repository-hdfs",
+    "to": "libs:core",
+    "sites": 4
+   },
+   {
+    "from": "plugins:repository-hdfs",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "plugins:repository-hdfs",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "plugins:repository-hdfs",
+    "to": "server",
+    "sites": 38
+   },
+   {
+    "from": "plugins:store-smb",
+    "to": "server",
+    "sites": 7
+   },
+   {
+    "from": "server",
+    "to": "libs:cli",
+    "sites": 24
+   },
+   {
+    "from": "server",
+    "to": "libs:cli-terminal",
+    "sites": 13
+   },
+   {
+    "from": "server",
+    "to": "libs:core",
+    "sites": 2457
+   },
+   {
+    "from": "server",
+    "to": "libs:entitlement",
+    "sites": 7
+   },
+   {
+    "from": "server",
+    "to": "libs:exponential-histogram",
+    "sites": 15
+   },
+   {
+    "from": "server",
+    "to": "libs:foreign-library",
+    "sites": 1
+   },
+   {
+    "from": "server",
+    "to": "libs:geo",
+    "sites": 158
+   },
+   {
+    "from": "server",
+    "to": "libs:grok",
+    "sites": 3
+   },
+   {
+    "from": "server",
+    "to": "libs:ip-location-api",
+    "sites": 6
+   },
+   {
+    "from": "server",
+    "to": "libs:logging",
+    "sites": 154
+   },
+   {
+    "from": "server",
+    "to": "libs:lz4",
+    "sites": 2
+   },
+   {
+    "from": "server",
+    "to": "libs:native",
+    "sites": 10
+   },
+   {
+    "from": "server",
+    "to": "libs:plugin-analysis-api",
+    "sites": 5
+   },
+   {
+    "from": "server",
+    "to": "libs:plugin-api",
+    "sites": 8
+   },
+   {
+    "from": "server",
+    "to": "libs:simdvec",
+    "sites": 97
+   },
+   {
+    "from": "server",
+    "to": "libs:tdigest",
+    "sites": 9
+   },
+   {
+    "from": "server",
+    "to": "libs:user-agent-api",
+    "sites": 4
+   },
+   {
+    "from": "server",
+    "to": "libs:x-content",
+    "sites": 2919
+   },
+   {
+    "from": "tools:ansi-console",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "tools:ansi-console",
+    "to": "server",
+    "sites": 1
+   },
+   {
+    "from": "tools:cli-launcher",
+    "to": "libs:cli",
+    "sites": 4
+   },
+   {
+    "from": "tools:cli-launcher",
+    "to": "libs:cli-terminal",
+    "sites": 2
+   },
+   {
+    "from": "tools:cli-launcher",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "tools:cli-launcher",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "tools:geoip-cli",
+    "to": "libs:cli",
+    "sites": 4
+   },
+   {
+    "from": "tools:geoip-cli",
+    "to": "libs:cli-terminal",
+    "sites": 1
+   },
+   {
+    "from": "tools:geoip-cli",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "tools:geoip-cli",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "tools:geoip-cli",
+    "to": "server",
+    "sites": 1
+   },
+   {
+    "from": "tools:keystore-cli",
+    "to": "libs:cli",
+    "sites": 21
+   },
+   {
+    "from": "tools:keystore-cli",
+    "to": "libs:cli-terminal",
+    "sites": 10
+   },
+   {
+    "from": "tools:keystore-cli",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "tools:keystore-cli",
+    "to": "server",
+    "sites": 28
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:cli",
+    "sites": 22
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:cli-terminal",
+    "sites": 11
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:core",
+    "sites": 8
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:entitlement",
+    "sites": 1
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:plugin-scanner",
+    "sites": 2
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "libs:x-content",
+    "sites": 8
+   },
+   {
+    "from": "tools:plugin-cli",
+    "to": "server",
+    "sites": 28
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "libs:cli",
+    "sites": 15
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "libs:cli-terminal",
+    "sites": 5
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "libs:server-launcher-common",
+    "sites": 1
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "libs:x-content",
+    "sites": 5
+   },
+   {
+    "from": "tools:server-cli",
+    "to": "server",
+    "sites": 46
+   },
+   {
+    "from": "tools:server-launcher",
+    "to": "libs:cli-terminal",
+    "sites": 1
+   },
+   {
+    "from": "tools:server-launcher",
+    "to": "libs:server-launcher-common",
+    "sites": 4
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "libs:cli",
+    "sites": 13
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "libs:cli-terminal",
+    "sites": 3
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "server",
+    "sites": 8
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "tools:server-cli",
+    "sites": 3
+   },
+   {
+    "from": "tools:windows-service-cli",
+    "to": "tools:server-launcher",
+    "sites": 2
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "libs:core",
+    "sites": 29
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "libs:exponential-histogram",
+    "sites": 21
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "libs:tdigest",
+    "sites": 1
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "libs:x-content",
+    "sites": 59
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "server",
+    "sites": 917
+   },
+   {
+    "from": "xpack:analytics",
+    "to": "xpack:core",
+    "sites": 35
+   },
+   {
+    "from": "xpack:apm-data",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "xpack:apm-data",
+    "to": "server",
+    "sites": 10
+   },
+   {
+    "from": "xpack:apm-data",
+    "to": "xpack:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:async",
+    "to": "server",
+    "sites": 6
+   },
+   {
+    "from": "xpack:async",
+    "to": "xpack:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:async-search",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:async-search",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "xpack:async-search",
+    "to": "server",
+    "sites": 138
+   },
+   {
+    "from": "xpack:async-search",
+    "to": "xpack:core",
+    "sites": 47
+   },
+   {
+    "from": "xpack:autoscaling",
+    "to": "libs:core",
+    "sites": 14
+   },
+   {
+    "from": "xpack:autoscaling",
+    "to": "libs:x-content",
+    "sites": 42
+   },
+   {
+    "from": "xpack:autoscaling",
+    "to": "server",
+    "sites": 315
+   },
+   {
+    "from": "xpack:autoscaling",
+    "to": "xpack:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:blob-cache",
+    "to": "libs:core",
+    "sites": 21
+   },
+   {
+    "from": "xpack:blob-cache",
+    "to": "libs:native",
+    "sites": 3
+   },
+   {
+    "from": "xpack:blob-cache",
+    "to": "server",
+    "sites": 48
+   },
+   {
+    "from": "xpack:ccr",
+    "to": "libs:core",
+    "sites": 49
+   },
+   {
+    "from": "xpack:ccr",
+    "to": "libs:x-content",
+    "sites": 8
+   },
+   {
+    "from": "xpack:ccr",
+    "to": "server",
+    "sites": 897
+   },
+   {
+    "from": "xpack:ccr",
+    "to": "xpack:core",
+    "sites": 122
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:core",
+    "sites": 732
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:exponential-histogram",
+    "sites": 5
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:grok",
+    "sites": 4
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:ssl-config",
+    "sites": 35
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:tdigest",
+    "sites": 2
+   },
+   {
+    "from": "xpack:core",
+    "to": "libs:x-content",
+    "sites": 2516
+   },
+   {
+    "from": "xpack:core",
+    "to": "server",
+    "sites": 6922
+   },
+   {
+    "from": "xpack:deprecation",
+    "to": "libs:core",
+    "sites": 8
+   },
+   {
+    "from": "xpack:deprecation",
+    "to": "libs:x-content",
+    "sites": 10
+   },
+   {
+    "from": "xpack:deprecation",
+    "to": "server",
+    "sites": 202
+   },
+   {
+    "from": "xpack:deprecation",
+    "to": "xpack:core",
+    "sites": 49
+   },
+   {
+    "from": "xpack:diskbbq",
+    "to": "server",
+    "sites": 19
+   },
+   {
+    "from": "xpack:diskbbq",
+    "to": "xpack:core",
+    "sites": 5
+   },
+   {
+    "from": "xpack:dlm-frozen-transition",
+    "to": "libs:core",
+    "sites": 9
+   },
+   {
+    "from": "xpack:dlm-frozen-transition",
+    "to": "libs:logging",
+    "sites": 8
+   },
+   {
+    "from": "xpack:dlm-frozen-transition",
+    "to": "modules:data-streams",
+    "sites": 7
+   },
+   {
+    "from": "xpack:dlm-frozen-transition",
+    "to": "server",
+    "sites": 131
+   },
+   {
+    "from": "xpack:dlm-frozen-transition",
+    "to": "xpack:core",
+    "sites": 9
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "libs:core",
+    "sites": 11
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "libs:exponential-histogram",
+    "sites": 7
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "libs:tdigest",
+    "sites": 1
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "libs:x-content",
+    "sites": 18
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "modules:data-streams",
+    "sites": 1
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "server",
+    "sites": 240
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "xpack:analytics",
+    "sites": 2
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "xpack:core",
+    "sites": 25
+   },
+   {
+    "from": "xpack:downsample",
+    "to": "xpack:mapper-aggregate-metric",
+    "sites": 3
+   },
+   {
+    "from": "xpack:encryption",
+    "to": "libs:core",
+    "sites": 13
+   },
+   {
+    "from": "xpack:encryption",
+    "to": "libs:x-content",
+    "sites": 15
+   },
+   {
+    "from": "xpack:encryption",
+    "to": "server",
+    "sites": 130
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "libs:core",
+    "sites": 16
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "libs:geo",
+    "sites": 1
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "libs:x-content",
+    "sites": 15
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "modules:reindex",
+    "sites": 4
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "server",
+    "sites": 444
+   },
+   {
+    "from": "xpack:enrich",
+    "to": "xpack:core",
+    "sites": 64
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "libs:core",
+    "sites": 70
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "libs:logging",
+    "sites": 14
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "libs:x-content",
+    "sites": 607
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "modules:lang-mustache",
+    "sites": 1
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "server",
+    "sites": 1675
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "xpack:core",
+    "sites": 97
+   },
+   {
+    "from": "xpack:ent-search",
+    "to": "xpack:search-business-rules",
+    "sites": 5
+   },
+   {
+    "from": "xpack:eql",
+    "to": "libs:core",
+    "sites": 26
+   },
+   {
+    "from": "xpack:eql",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:eql",
+    "to": "libs:x-content",
+    "sites": 25
+   },
+   {
+    "from": "xpack:eql",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:eql",
+    "to": "server",
+    "sites": 424
+   },
+   {
+    "from": "xpack:eql",
+    "to": "xpack:core",
+    "sites": 28
+   },
+   {
+    "from": "xpack:eql",
+    "to": "xpack:ql",
+    "sites": 716
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:core",
+    "sites": 1724
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:dissect",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:exponential-histogram",
+    "sites": 67
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:geo",
+    "sites": 123
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:grok",
+    "sites": 15
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:h3",
+    "sites": 10
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:ip-location-api",
+    "sites": 16
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:logging",
+    "sites": 142
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:swisshash",
+    "sites": 4
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:tdigest",
+    "sites": 10
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:user-agent-api",
+    "sites": 17
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:web-utils",
+    "sites": 16
+   },
+   {
+    "from": "xpack:esql",
+    "to": "libs:x-content",
+    "sites": 165
+   },
+   {
+    "from": "xpack:esql",
+    "to": "server",
+    "sites": 5209
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:core",
+    "sites": 166
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:encryption",
+    "sites": 15
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:esql-core",
+    "sites": 181
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:kql",
+    "sites": 7
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:mapper-version",
+    "sites": 7
+   },
+   {
+    "from": "xpack:esql",
+    "to": "xpack:ml",
+    "sites": 10
+   },
+   {
+    "from": "xpack:esql-core",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-core",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-core",
+    "to": "server",
+    "sites": 9
+   },
+   {
+    "from": "xpack:esql-datasource-azure",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-azure",
+    "to": "modules:workload-identity",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-azure",
+    "to": "server",
+    "sites": 11
+   },
+   {
+    "from": "xpack:esql-datasource-azure",
+    "to": "xpack:esql",
+    "sites": 26
+   },
+   {
+    "from": "xpack:esql-datasource-brotli",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-brotli",
+    "to": "xpack:esql",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-bzip2",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-bzip2",
+    "to": "server",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-bzip2",
+    "to": "xpack:esql",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-compression-libs",
+    "to": "libs:native",
+    "sites": 4
+   },
+   {
+    "from": "xpack:esql-datasource-compression-libs",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "server",
+    "sites": 16
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "xpack:esql",
+    "sites": 62
+   },
+   {
+    "from": "xpack:esql-datasource-csv",
+    "to": "xpack:esql-core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-gcs",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-gcs",
+    "to": "modules:workload-identity",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-gcs",
+    "to": "server",
+    "sites": 9
+   },
+   {
+    "from": "xpack:esql-datasource-gcs",
+    "to": "xpack:esql",
+    "sites": 21
+   },
+   {
+    "from": "xpack:esql-datasource-grpc",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-grpc",
+    "to": "server",
+    "sites": 7
+   },
+   {
+    "from": "xpack:esql-datasource-grpc",
+    "to": "xpack:esql",
+    "sites": 36
+   },
+   {
+    "from": "xpack:esql-datasource-gzip",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-gzip",
+    "to": "xpack:esql",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-http",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-http",
+    "to": "server",
+    "sites": 8
+   },
+   {
+    "from": "xpack:esql-datasource-http",
+    "to": "xpack:esql",
+    "sites": 27
+   },
+   {
+    "from": "xpack:esql-datasource-iceberg",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-iceberg",
+    "to": "server",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-iceberg",
+    "to": "xpack:esql",
+    "sites": 36
+   },
+   {
+    "from": "xpack:esql-datasource-lz4",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-lz4",
+    "to": "xpack:esql",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "libs:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "libs:logging",
+    "sites": 12
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "server",
+    "sites": 15
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "xpack:esql",
+    "sites": 80
+   },
+   {
+    "from": "xpack:esql-datasource-ndjson",
+    "to": "xpack:esql-core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-netty-commons",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "libs:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "libs:logging",
+    "sites": 6
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "libs:x-content",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "server",
+    "sites": 10
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "xpack:esql",
+    "sites": 86
+   },
+   {
+    "from": "xpack:esql-datasource-orc",
+    "to": "xpack:esql-core",
+    "sites": 4
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "libs:core",
+    "sites": 25
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "libs:logging",
+    "sites": 14
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "server",
+    "sites": 29
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "xpack:esql",
+    "sites": 182
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "xpack:esql-core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-parquet",
+    "to": "xpack:esql-datasource-compression-libs",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-parquet-rs",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-parquet-rs",
+    "to": "libs:logging",
+    "sites": 6
+   },
+   {
+    "from": "xpack:esql-datasource-parquet-rs",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-parquet-rs",
+    "to": "server",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-parquet-rs",
+    "to": "xpack:esql",
+    "sites": 72
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "libs:logging",
+    "sites": 9
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "libs:workload-identity-aws",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "modules:workload-identity",
+    "sites": 5
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "server",
+    "sites": 17
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "xpack:esql",
+    "sites": 28
+   },
+   {
+    "from": "xpack:esql-datasource-s3",
+    "to": "xpack:esql-datasource-netty-commons",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-snappy",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:esql-datasource-snappy",
+    "to": "server",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-snappy",
+    "to": "xpack:esql",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-zstd",
+    "to": "server",
+    "sites": 2
+   },
+   {
+    "from": "xpack:esql-datasource-zstd",
+    "to": "xpack:esql",
+    "sites": 3
+   },
+   {
+    "from": "xpack:esql-datasource-zstd",
+    "to": "xpack:esql-datasource-compression-libs",
+    "sites": 1
+   },
+   {
+    "from": "xpack:fleet",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:fleet",
+    "to": "libs:x-content",
+    "sites": 18
+   },
+   {
+    "from": "xpack:fleet",
+    "to": "server",
+    "sites": 203
+   },
+   {
+    "from": "xpack:fleet",
+    "to": "xpack:core",
+    "sites": 9
+   },
+   {
+    "from": "xpack:frozen-indices",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:frozen-indices",
+    "to": "server",
+    "sites": 10
+   },
+   {
+    "from": "xpack:frozen-indices",
+    "to": "xpack:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:geoip-enterprise-downloader",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:geoip-enterprise-downloader",
+    "to": "server",
+    "sites": 19
+   },
+   {
+    "from": "xpack:geoip-enterprise-downloader",
+    "to": "xpack:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:gpu",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:gpu",
+    "to": "libs:gpu-codec",
+    "sites": 6
+   },
+   {
+    "from": "xpack:gpu",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:gpu",
+    "to": "server",
+    "sites": 52
+   },
+   {
+    "from": "xpack:gpu",
+    "to": "xpack:core",
+    "sites": 17
+   },
+   {
+    "from": "xpack:graph",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:graph",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:graph",
+    "to": "server",
+    "sites": 64
+   },
+   {
+    "from": "xpack:graph",
+    "to": "xpack:core",
+    "sites": 36
+   },
+   {
+    "from": "xpack:identity-provider",
+    "to": "libs:core",
+    "sites": 24
+   },
+   {
+    "from": "xpack:identity-provider",
+    "to": "libs:ssl-config",
+    "sites": 1
+   },
+   {
+    "from": "xpack:identity-provider",
+    "to": "libs:x-content",
+    "sites": 49
+   },
+   {
+    "from": "xpack:identity-provider",
+    "to": "server",
+    "sites": 267
+   },
+   {
+    "from": "xpack:identity-provider",
+    "to": "xpack:core",
+    "sites": 39
+   },
+   {
+    "from": "xpack:ilm",
+    "to": "libs:core",
+    "sites": 47
+   },
+   {
+    "from": "xpack:ilm",
+    "to": "libs:x-content",
+    "sites": 38
+   },
+   {
+    "from": "xpack:ilm",
+    "to": "server",
+    "sites": 510
+   },
+   {
+    "from": "xpack:ilm",
+    "to": "xpack:core",
+    "sites": 246
+   },
+   {
+    "from": "xpack:inference",
+    "to": "libs:core",
+    "sites": 550
+   },
+   {
+    "from": "xpack:inference",
+    "to": "libs:logging",
+    "sites": 24
+   },
+   {
+    "from": "xpack:inference",
+    "to": "libs:x-content",
+    "sites": 857
+   },
+   {
+    "from": "xpack:inference",
+    "to": "server",
+    "sites": 4537
+   },
+   {
+    "from": "xpack:inference",
+    "to": "xpack:core",
+    "sites": 449
+   },
+   {
+    "from": "xpack:kibana",
+    "to": "libs:x-content",
+    "sites": 4
+   },
+   {
+    "from": "xpack:kibana",
+    "to": "server",
+    "sites": 3
+   },
+   {
+    "from": "xpack:kibana",
+    "to": "xpack:core",
+    "sites": 13
+   },
+   {
+    "from": "xpack:kql",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:kql",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "xpack:kql",
+    "to": "libs:x-content",
+    "sites": 6
+   },
+   {
+    "from": "xpack:kql",
+    "to": "server",
+    "sites": 38
+   },
+   {
+    "from": "xpack:logsdb",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:logsdb",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:logsdb",
+    "to": "modules:mapper-extras",
+    "sites": 2
+   },
+   {
+    "from": "xpack:logsdb",
+    "to": "server",
+    "sites": 113
+   },
+   {
+    "from": "xpack:logsdb",
+    "to": "xpack:core",
+    "sites": 17
+   },
+   {
+    "from": "xpack:logstash",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:logstash",
+    "to": "libs:x-content",
+    "sites": 10
+   },
+   {
+    "from": "xpack:logstash",
+    "to": "server",
+    "sites": 124
+   },
+   {
+    "from": "xpack:logstash",
+    "to": "xpack:core",
+    "sites": 18
+   },
+   {
+    "from": "xpack:mapper-aggregate-metric",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:mapper-aggregate-metric",
+    "to": "libs:x-content",
+    "sites": 4
+   },
+   {
+    "from": "xpack:mapper-aggregate-metric",
+    "to": "server",
+    "sites": 182
+   },
+   {
+    "from": "xpack:mapper-aggregate-metric",
+    "to": "xpack:core",
+    "sites": 10
+   },
+   {
+    "from": "xpack:mapper-constant-keyword",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:mapper-constant-keyword",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:mapper-constant-keyword",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:mapper-constant-keyword",
+    "to": "server",
+    "sites": 40
+   },
+   {
+    "from": "xpack:mapper-constant-keyword",
+    "to": "xpack:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:mapper-counted-keyword",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:mapper-counted-keyword",
+    "to": "server",
+    "sites": 39
+   },
+   {
+    "from": "xpack:mapper-unsigned-long",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:mapper-unsigned-long",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:mapper-unsigned-long",
+    "to": "server",
+    "sites": 86
+   },
+   {
+    "from": "xpack:mapper-version",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:mapper-version",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:mapper-version",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:mapper-version",
+    "to": "server",
+    "sites": 49
+   },
+   {
+    "from": "xpack:migrate",
+    "to": "libs:core",
+    "sites": 30
+   },
+   {
+    "from": "xpack:migrate",
+    "to": "libs:x-content",
+    "sites": 51
+   },
+   {
+    "from": "xpack:migrate",
+    "to": "server",
+    "sites": 498
+   },
+   {
+    "from": "xpack:migrate",
+    "to": "xpack:core",
+    "sites": 11
+   },
+   {
+    "from": "xpack:ml",
+    "to": "libs:core",
+    "sites": 347
+   },
+   {
+    "from": "xpack:ml",
+    "to": "libs:geo",
+    "sites": 5
+   },
+   {
+    "from": "xpack:ml",
+    "to": "libs:grok",
+    "sites": 2
+   },
+   {
+    "from": "xpack:ml",
+    "to": "libs:logging",
+    "sites": 26
+   },
+   {
+    "from": "xpack:ml",
+    "to": "libs:x-content",
+    "sites": 437
+   },
+   {
+    "from": "xpack:ml",
+    "to": "modules:lang-mustache",
+    "sites": 2
+   },
+   {
+    "from": "xpack:ml",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:ml",
+    "to": "server",
+    "sites": 4535
+   },
+   {
+    "from": "xpack:ml",
+    "to": "xpack:autoscaling",
+    "sites": 13
+   },
+   {
+    "from": "xpack:ml",
+    "to": "xpack:core",
+    "sites": 2508
+   },
+   {
+    "from": "xpack:ml-package-loader",
+    "to": "libs:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:ml-package-loader",
+    "to": "libs:x-content",
+    "sites": 7
+   },
+   {
+    "from": "xpack:ml-package-loader",
+    "to": "server",
+    "sites": 81
+   },
+   {
+    "from": "xpack:ml-package-loader",
+    "to": "xpack:core",
+    "sites": 18
+   },
+   {
+    "from": "xpack:monitoring",
+    "to": "libs:core",
+    "sites": 45
+   },
+   {
+    "from": "xpack:monitoring",
+    "to": "libs:ssl-config",
+    "sites": 1
+   },
+   {
+    "from": "xpack:monitoring",
+    "to": "libs:x-content",
+    "sites": 40
+   },
+   {
+    "from": "xpack:monitoring",
+    "to": "server",
+    "sites": 312
+   },
+   {
+    "from": "xpack:monitoring",
+    "to": "xpack:core",
+    "sites": 148
+   },
+   {
+    "from": "xpack:old-lucene-versions",
+    "to": "libs:core",
+    "sites": 16
+   },
+   {
+    "from": "xpack:old-lucene-versions",
+    "to": "server",
+    "sites": 60
+   },
+   {
+    "from": "xpack:old-lucene-versions",
+    "to": "xpack:core",
+    "sites": 21
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "libs:core",
+    "sites": 8
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "libs:exponential-histogram",
+    "sites": 15
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "libs:x-content",
+    "sites": 15
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "server",
+    "sites": 125
+   },
+   {
+    "from": "xpack:otel-data",
+    "to": "xpack:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:profiling",
+    "to": "libs:core",
+    "sites": 19
+   },
+   {
+    "from": "xpack:profiling",
+    "to": "libs:x-content",
+    "sites": 26
+   },
+   {
+    "from": "xpack:profiling",
+    "to": "server",
+    "sites": 261
+   },
+   {
+    "from": "xpack:profiling",
+    "to": "xpack:core",
+    "sites": 31
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "libs:core",
+    "sites": 5
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "libs:logging",
+    "sites": 13
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "libs:x-content",
+    "sites": 22
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "server",
+    "sites": 147
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "xpack:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:prometheus",
+    "to": "xpack:esql",
+    "sites": 144
+   },
+   {
+    "from": "xpack:ql",
+    "to": "libs:core",
+    "sites": 23
+   },
+   {
+    "from": "xpack:ql",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:ql",
+    "to": "libs:x-content",
+    "sites": 6
+   },
+   {
+    "from": "xpack:ql",
+    "to": "server",
+    "sites": 303
+   },
+   {
+    "from": "xpack:ql",
+    "to": "xpack:core",
+    "sites": 22
+   },
+   {
+    "from": "xpack:ql",
+    "to": "xpack:mapper-version",
+    "sites": 4
+   },
+   {
+    "from": "xpack:rank-rrf",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:rank-rrf",
+    "to": "libs:x-content",
+    "sites": 30
+   },
+   {
+    "from": "xpack:rank-rrf",
+    "to": "server",
+    "sites": 101
+   },
+   {
+    "from": "xpack:rank-rrf",
+    "to": "xpack:core",
+    "sites": 8
+   },
+   {
+    "from": "xpack:rank-vectors",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:rank-vectors",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:rank-vectors",
+    "to": "server",
+    "sites": 63
+   },
+   {
+    "from": "xpack:rank-vectors",
+    "to": "xpack:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:redact",
+    "to": "libs:grok",
+    "sites": 5
+   },
+   {
+    "from": "xpack:redact",
+    "to": "server",
+    "sites": 11
+   },
+   {
+    "from": "xpack:redact",
+    "to": "xpack:core",
+    "sites": 7
+   },
+   {
+    "from": "xpack:repositories-metering-api",
+    "to": "libs:x-content",
+    "sites": 5
+   },
+   {
+    "from": "xpack:repositories-metering-api",
+    "to": "server",
+    "sites": 62
+   },
+   {
+    "from": "xpack:rollup",
+    "to": "libs:core",
+    "sites": 10
+   },
+   {
+    "from": "xpack:rollup",
+    "to": "libs:x-content",
+    "sites": 17
+   },
+   {
+    "from": "xpack:rollup",
+    "to": "server",
+    "sites": 386
+   },
+   {
+    "from": "xpack:rollup",
+    "to": "xpack:core",
+    "sites": 96
+   },
+   {
+    "from": "xpack:search-business-rules",
+    "to": "libs:x-content",
+    "sites": 20
+   },
+   {
+    "from": "xpack:search-business-rules",
+    "to": "server",
+    "sites": 40
+   },
+   {
+    "from": "xpack:searchable-snapshots",
+    "to": "libs:core",
+    "sites": 44
+   },
+   {
+    "from": "xpack:searchable-snapshots",
+    "to": "libs:x-content",
+    "sites": 11
+   },
+   {
+    "from": "xpack:searchable-snapshots",
+    "to": "server",
+    "sites": 548
+   },
+   {
+    "from": "xpack:searchable-snapshots",
+    "to": "xpack:blob-cache",
+    "sites": 35
+   },
+   {
+    "from": "xpack:searchable-snapshots",
+    "to": "xpack:core",
+    "sites": 44
+   },
+   {
+    "from": "xpack:secure-settings",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:secure-settings",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:secure-settings",
+    "to": "server",
+    "sites": 39
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:cli",
+    "sites": 65
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:cli-terminal",
+    "sites": 16
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:core",
+    "sites": 266
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:ssl-config",
+    "sites": 30
+   },
+   {
+    "from": "xpack:security",
+    "to": "libs:x-content",
+    "sites": 233
+   },
+   {
+    "from": "xpack:security",
+    "to": "modules:transport-netty4",
+    "sites": 13
+   },
+   {
+    "from": "xpack:security",
+    "to": "server",
+    "sites": 3041
+   },
+   {
+    "from": "xpack:security",
+    "to": "xpack:core",
+    "sites": 1905
+   },
+   {
+    "from": "xpack:shutdown",
+    "to": "libs:core",
+    "sites": 9
+   },
+   {
+    "from": "xpack:shutdown",
+    "to": "libs:x-content",
+    "sites": 7
+   },
+   {
+    "from": "xpack:shutdown",
+    "to": "server",
+    "sites": 158
+   },
+   {
+    "from": "xpack:shutdown",
+    "to": "xpack:core",
+    "sites": 4
+   },
+   {
+    "from": "xpack:slm",
+    "to": "libs:core",
+    "sites": 23
+   },
+   {
+    "from": "xpack:slm",
+    "to": "libs:x-content",
+    "sites": 15
+   },
+   {
+    "from": "xpack:slm",
+    "to": "server",
+    "sites": 373
+   },
+   {
+    "from": "xpack:slm",
+    "to": "xpack:core",
+    "sites": 110
+   },
+   {
+    "from": "xpack:snapshot-based-recoveries",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:snapshot-based-recoveries",
+    "to": "server",
+    "sites": 20
+   },
+   {
+    "from": "xpack:snapshot-based-recoveries",
+    "to": "xpack:core",
+    "sites": 3
+   },
+   {
+    "from": "xpack:snapshot-repo-test-kit",
+    "to": "libs:core",
+    "sites": 22
+   },
+   {
+    "from": "xpack:snapshot-repo-test-kit",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:snapshot-repo-test-kit",
+    "to": "libs:x-content",
+    "sites": 14
+   },
+   {
+    "from": "xpack:snapshot-repo-test-kit",
+    "to": "server",
+    "sites": 320
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "libs:core",
+    "sites": 12
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "libs:geo",
+    "sites": 63
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "libs:h3",
+    "sites": 14
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "libs:x-content",
+    "sites": 43
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "modules:legacy-geo",
+    "sites": 1
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "server",
+    "sites": 665
+   },
+   {
+    "from": "xpack:spatial",
+    "to": "xpack:core",
+    "sites": 22
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:cli",
+    "sites": 9
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:cli-terminal",
+    "sites": 1
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:core",
+    "sites": 32
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:geo",
+    "sites": 15
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:sql",
+    "to": "libs:x-content",
+    "sites": 55
+   },
+   {
+    "from": "xpack:sql",
+    "to": "modules:aggregations",
+    "sites": 5
+   },
+   {
+    "from": "xpack:sql",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:sql",
+    "to": "server",
+    "sites": 598
+   },
+   {
+    "from": "xpack:sql",
+    "to": "xpack:core",
+    "sites": 34
+   },
+   {
+    "from": "xpack:sql",
+    "to": "xpack:mapper-version",
+    "sites": 2
+   },
+   {
+    "from": "xpack:sql",
+    "to": "xpack:ql",
+    "sites": 1866
+   },
+   {
+    "from": "xpack:stack",
+    "to": "libs:x-content",
+    "sites": 3
+   },
+   {
+    "from": "xpack:stack",
+    "to": "server",
+    "sites": 24
+   },
+   {
+    "from": "xpack:stack",
+    "to": "xpack:core",
+    "sites": 17
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "libs:core",
+    "sites": 196
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "libs:logging",
+    "sites": 53
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "libs:x-content",
+    "sites": 39
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "server",
+    "sites": 1949
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "xpack:blob-cache",
+    "sites": 69
+   },
+   {
+    "from": "xpack:stateless",
+    "to": "xpack:core",
+    "sites": 50
+   },
+   {
+    "from": "xpack:stateless-health-shards-availability",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:stateless-health-shards-availability",
+    "to": "server",
+    "sites": 29
+   },
+   {
+    "from": "xpack:stateless-master-failover",
+    "to": "libs:logging",
+    "sites": 2
+   },
+   {
+    "from": "xpack:stateless-master-failover",
+    "to": "server",
+    "sites": 4
+   },
+   {
+    "from": "xpack:stateless-no-wait-for-active-shards",
+    "to": "server",
+    "sites": 9
+   },
+   {
+    "from": "xpack:stateless-sigterm",
+    "to": "libs:core",
+    "sites": 6
+   },
+   {
+    "from": "xpack:stateless-sigterm",
+    "to": "server",
+    "sites": 50
+   },
+   {
+    "from": "xpack:stateless-sigterm",
+    "to": "xpack:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:stateless-sigterm",
+    "to": "xpack:shutdown",
+    "sites": 6
+   },
+   {
+    "from": "xpack:text-structure",
+    "to": "libs:core",
+    "sites": 15
+   },
+   {
+    "from": "xpack:text-structure",
+    "to": "libs:grok",
+    "sites": 16
+   },
+   {
+    "from": "xpack:text-structure",
+    "to": "libs:x-content",
+    "sites": 9
+   },
+   {
+    "from": "xpack:text-structure",
+    "to": "server",
+    "sites": 92
+   },
+   {
+    "from": "xpack:text-structure",
+    "to": "xpack:core",
+    "sites": 48
+   },
+   {
+    "from": "xpack:transform",
+    "to": "libs:core",
+    "sites": 79
+   },
+   {
+    "from": "xpack:transform",
+    "to": "libs:geo",
+    "sites": 2
+   },
+   {
+    "from": "xpack:transform",
+    "to": "libs:x-content",
+    "sites": 25
+   },
+   {
+    "from": "xpack:transform",
+    "to": "server",
+    "sites": 1030
+   },
+   {
+    "from": "xpack:transform",
+    "to": "xpack:core",
+    "sites": 543
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "libs:geo",
+    "sites": 18
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "libs:h3",
+    "sites": 1
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "libs:x-content",
+    "sites": 5
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "server",
+    "sites": 87
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "xpack:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:vector-tile",
+    "to": "xpack:spatial",
+    "sites": 3
+   },
+   {
+    "from": "xpack:voting-only-node",
+    "to": "server",
+    "sites": 36
+   },
+   {
+    "from": "xpack:voting-only-node",
+    "to": "xpack:core",
+    "sites": 10
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "libs:cli",
+    "sites": 6
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "libs:cli-terminal",
+    "sites": 1
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "libs:core",
+    "sites": 94
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "libs:x-content",
+    "sites": 300
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "server",
+    "sites": 731
+   },
+   {
+    "from": "xpack:watcher",
+    "to": "xpack:core",
+    "sites": 461
+   },
+   {
+    "from": "xpack:wildcard",
+    "to": "libs:core",
+    "sites": 1
+   },
+   {
+    "from": "xpack:wildcard",
+    "to": "libs:x-content",
+    "sites": 2
+   },
+   {
+    "from": "xpack:wildcard",
+    "to": "modules:lang-painless",
+    "sites": 3
+   },
+   {
+    "from": "xpack:wildcard",
+    "to": "server",
+    "sites": 54
+   },
+   {
+    "from": "xpack:write-load-forecaster",
+    "to": "libs:core",
+    "sites": 2
+   },
+   {
+    "from": "xpack:write-load-forecaster",
+    "to": "libs:logging",
+    "sites": 4
+   },
+   {
+    "from": "xpack:write-load-forecaster",
+    "to": "server",
+    "sites": 29
+   },
+   {
+    "from": "xpack:write-load-forecaster",
+    "to": "xpack:core",
+    "sites": 3
+   }
+  ]
+ },
+ "keycloak": {
+  "sha": "33695405ea86a5741dbe07f406b10a02aacb5a4b",
+  "parser": "tree-sitter 0.26.1, tree-sitter-language-pack 1.25.2",
+  "frozen_script": "scripts/keycloak_graph.py",
+  "files_parsed": 5085,
+  "files_with_parse_errors": 0,
+  "tree_sites_by_kind": {
+   "import": 18531,
+   "inline-fqn": 55,
+   "same-package": 1084
+  },
+  "scan_reproduced": true,
+  "edges_scan": 74,
+  "edges_tree": 74,
+  "edges_both": 74,
+  "edges_only_scan": 0,
+  "edges_only_tree": 0,
+  "jaccard": 1.0,
+  "only_scan": [],
+  "only_tree": [],
+  "sites_scan": 19616,
+  "sites_tree": 19670,
+  "shared_edges_with_different_site_counts": 9,
+  "metrics": {
+   "violations": {
+    "frozen": 14,
+    "tree": 14
+   },
+   "cycles": {
+    "frozen": 1,
+    "tree": 1
+   },
+   "largest_cycle": {
+    "frozen": 4,
+    "tree": 4
+   },
+   "dependency_attraction": {
+    "frozen": 0.8947,
+    "tree": 0.8947
+   }
+  },
+  "metrics_changed": [],
+  "tree_edges": [
+   {
+    "from": "authz",
+    "to": "common",
+    "sites": 15
+   },
+   {
+    "from": "authz",
+    "to": "core",
+    "sites": 103
+   },
+   {
+    "from": "authz",
+    "to": "server-spi",
+    "sites": 71
+   },
+   {
+    "from": "authz",
+    "to": "server-spi-private",
+    "sites": 160
+   },
+   {
+    "from": "authzen",
+    "to": "common",
+    "sites": 6
+   },
+   {
+    "from": "authzen",
+    "to": "core",
+    "sites": 7
+   },
+   {
+    "from": "authzen",
+    "to": "server-spi",
+    "sites": 15
+   },
+   {
+    "from": "authzen",
+    "to": "server-spi-private",
+    "sites": 28
+   },
+   {
+    "from": "authzen",
+    "to": "services",
+    "sites": 8
+   },
+   {
+    "from": "core",
+    "to": "common",
+    "sites": 89
+   },
+   {
+    "from": "crypto",
+    "to": "common",
+    "sites": 54
+   },
+   {
+    "from": "crypto",
+    "to": "core",
+    "sites": 66
+   },
+   {
+    "from": "crypto",
+    "to": "server-spi",
+    "sites": 13
+   },
+   {
+    "from": "crypto",
+    "to": "server-spi-private",
+    "sites": 7
+   },
+   {
+    "from": "federation",
+    "to": "common",
+    "sites": 27
+   },
+   {
+    "from": "federation",
+    "to": "core",
+    "sites": 22
+   },
+   {
+    "from": "federation",
+    "to": "model",
+    "sites": 55
+   },
+   {
+    "from": "federation",
+    "to": "quarkus",
+    "sites": 1
+   },
+   {
+    "from": "federation",
+    "to": "server-spi",
+    "sites": 353
+   },
+   {
+    "from": "federation",
+    "to": "server-spi-private",
+    "sites": 70
+   },
+   {
+    "from": "federation",
+    "to": "services",
+    "sites": 14
+   },
+   {
+    "from": "integration",
+    "to": "common",
+    "sites": 19
+   },
+   {
+    "from": "integration",
+    "to": "core",
+    "sites": 213
+   },
+   {
+    "from": "model",
+    "to": "common",
+    "sites": 222
+   },
+   {
+    "from": "model",
+    "to": "core",
+    "sites": 252
+   },
+   {
+    "from": "model",
+    "to": "federation",
+    "sites": 2
+   },
+   {
+    "from": "model",
+    "to": "quarkus",
+    "sites": 21
+   },
+   {
+    "from": "model",
+    "to": "server-spi",
+    "sites": 1783
+   },
+   {
+    "from": "model",
+    "to": "server-spi-private",
+    "sites": 950
+   },
+   {
+    "from": "model",
+    "to": "services",
+    "sites": 64
+   },
+   {
+    "from": "quarkus",
+    "to": "authz",
+    "sites": 1
+   },
+   {
+    "from": "quarkus",
+    "to": "common",
+    "sites": 81
+   },
+   {
+    "from": "quarkus",
+    "to": "core",
+    "sites": 31
+   },
+   {
+    "from": "quarkus",
+    "to": "model",
+    "sites": 39
+   },
+   {
+    "from": "quarkus",
+    "to": "server-spi",
+    "sites": 66
+   },
+   {
+    "from": "quarkus",
+    "to": "server-spi-private",
+    "sites": 49
+   },
+   {
+    "from": "quarkus",
+    "to": "services",
+    "sites": 60
+   },
+   {
+    "from": "rest",
+    "to": "common",
+    "sites": 8
+   },
+   {
+    "from": "rest",
+    "to": "core",
+    "sites": 10
+   },
+   {
+    "from": "rest",
+    "to": "model",
+    "sites": 2
+   },
+   {
+    "from": "rest",
+    "to": "scim",
+    "sites": 3
+   },
+   {
+    "from": "rest",
+    "to": "server-spi",
+    "sites": 107
+   },
+   {
+    "from": "rest",
+    "to": "server-spi-private",
+    "sites": 31
+   },
+   {
+    "from": "rest",
+    "to": "services",
+    "sites": 53
+   },
+   {
+    "from": "saml-core",
+    "to": "common",
+    "sites": 9
+   },
+   {
+    "from": "saml-core",
+    "to": "saml-core-api",
+    "sites": 612
+   },
+   {
+    "from": "saml-core-api",
+    "to": "common",
+    "sites": 2
+   },
+   {
+    "from": "scim",
+    "to": "common",
+    "sites": 13
+   },
+   {
+    "from": "scim",
+    "to": "core",
+    "sites": 20
+   },
+   {
+    "from": "scim",
+    "to": "integration",
+    "sites": 1
+   },
+   {
+    "from": "scim",
+    "to": "model",
+    "sites": 10
+   },
+   {
+    "from": "scim",
+    "to": "server-spi",
+    "sites": 95
+   },
+   {
+    "from": "scim",
+    "to": "server-spi-private",
+    "sites": 35
+   },
+   {
+    "from": "scim",
+    "to": "services",
+    "sites": 9
+   },
+   {
+    "from": "server-spi",
+    "to": "common",
+    "sites": 23
+   },
+   {
+    "from": "server-spi",
+    "to": "core",
+    "sites": 36
+   },
+   {
+    "from": "server-spi-private",
+    "to": "common",
+    "sites": 81
+   },
+   {
+    "from": "server-spi-private",
+    "to": "core",
+    "sites": 287
+   },
+   {
+    "from": "server-spi-private",
+    "to": "server-spi",
+    "sites": 1565
+   },
+   {
+    "from": "services",
+    "to": "common",
+    "sites": 578
+   },
+   {
+    "from": "services",
+    "to": "core",
+    "sites": 1997
+   },
+   {
+    "from": "services",
+    "to": "model",
+    "sites": 11
+   },
+   {
+    "from": "services",
+    "to": "quarkus",
+    "sites": 5
+   },
+   {
+    "from": "services",
+    "to": "saml-core",
+    "sites": 122
+   },
+   {
+    "from": "services",
+    "to": "saml-core-api",
+    "sites": 226
+   },
+   {
+    "from": "services",
+    "to": "server-spi",
+    "sites": 5023
+   },
+   {
+    "from": "services",
+    "to": "server-spi-private",
+    "sites": 3374
+   },
+   {
+    "from": "ssf",
+    "to": "common",
+    "sites": 17
+   },
+   {
+    "from": "ssf",
+    "to": "core",
+    "sites": 26
+   },
+   {
+    "from": "ssf",
+    "to": "model",
+    "sites": 19
+   },
+   {
+    "from": "ssf",
+    "to": "server-spi",
+    "sites": 155
+   },
+   {
+    "from": "ssf",
+    "to": "server-spi-private",
+    "sites": 37
+   },
+   {
+    "from": "ssf",
+    "to": "services",
+    "sites": 29
+   },
+   {
+    "from": "util",
+    "to": "common",
+    "sites": 2
+   }
+  ]
+ },
+ "ofbiz-framework": {
+  "sha": "2bc6eefafc91857d2de72c968e1b197790f5451d",
+  "parser": "tree-sitter 0.26.1, tree-sitter-language-pack 1.25.2",
+  "frozen_script": "scripts/ofbiz_graph.py",
+  "files_parsed": 1543,
+  "files_with_parse_errors": 0,
+  "tree_sites_by_kind": {
+   "import": 7196,
+   "inline-fqn": 70
+  },
+  "scan_reproduced": true,
+  "edges_scan": 159,
+  "edges_tree": 160,
+  "edges_both": 159,
+  "edges_only_scan": 0,
+  "edges_only_tree": 1,
+  "jaccard": 0.9938,
+  "only_scan": [],
+  "only_tree": [
+   {
+    "from": "base",
+    "to": "security",
+    "sites": 1,
+    "examples": [
+     {
+      "file": "framework/base/src/main/java/org/apache/ofbiz/base/util/HttpRequestFileUpload.java",
+      "ref": "org.apache.ofbiz.security.SecuredUpload",
+      "line": 285,
+      "kind": "inline-fqn"
+     }
+    ]
+   }
+  ],
+  "sites_scan": 7197,
+  "sites_tree": 7266,
+  "shared_edges_with_different_site_counts": 26,
+  "metrics": {
+   "violations": {
+    "frozen": null,
+    "tree": null
+   },
+   "cycles": {
+    "frozen": 2,
+    "tree": 2
+   },
+   "largest_cycle": {
+    "frozen": 10,
+    "tree": 10
+   },
+   "dependency_attraction": {
+    "frozen": 0.9615,
+    "tree": 0.9615
+   }
+  },
+  "metrics_changed": [],
+  "tree_edges": [
+   {
+    "from": "accounting",
+    "to": "base",
+    "sites": 135
+   },
+   {
+    "from": "accounting",
+    "to": "common",
+    "sites": 2
+   },
+   {
+    "from": "accounting",
+    "to": "entity",
+    "sites": 183
+   },
+   {
+    "from": "accounting",
+    "to": "order",
+    "sites": 12
+   },
+   {
+    "from": "accounting",
+    "to": "party",
+    "sites": 7
+   },
+   {
+    "from": "accounting",
+    "to": "product",
+    "sites": 7
+   },
+   {
+    "from": "accounting",
+    "to": "security",
+    "sites": 2
+   },
+   {
+    "from": "accounting",
+    "to": "service",
+    "sites": 61
+   },
+   {
+    "from": "base",
+    "to": "common",
+    "sites": 1
+   },
+   {
+    "from": "base",
+    "to": "entity",
+    "sites": 17
+   },
+   {
+    "from": "base",
+    "to": "root",
+    "sites": 12
+   },
+   {
+    "from": "base",
+    "to": "security",
+    "sites": 1
+   },
+   {
+    "from": "base",
+    "to": "service",
+    "sites": 6
+   },
+   {
+    "from": "base",
+    "to": "webapp",
+    "sites": 3
+   },
+   {
+    "from": "base",
+    "to": "widget",
+    "sites": 5
+   },
+   {
+    "from": "catalina",
+    "to": "base",
+    "sites": 13
+   },
+   {
+    "from": "catalina",
+    "to": "common",
+    "sites": 2
+   },
+   {
+    "from": "catalina",
+    "to": "entity",
+    "sites": 8
+   },
+   {
+    "from": "catalina",
+    "to": "root",
+    "sites": 2
+   },
+   {
+    "from": "catalina",
+    "to": "webapp",
+    "sites": 1
+   },
+   {
+    "from": "common",
+    "to": "base",
+    "sites": 148
+   },
+   {
+    "from": "common",
+    "to": "entity",
+    "sites": 140
+   },
+   {
+    "from": "common",
+    "to": "security",
+    "sites": 5
+   },
+   {
+    "from": "common",
+    "to": "service",
+    "sites": 67
+   },
+   {
+    "from": "common",
+    "to": "webapp",
+    "sites": 9
+   },
+   {
+    "from": "common",
+    "to": "widget",
+    "sites": 13
+   },
+   {
+    "from": "commonext",
+    "to": "base",
+    "sites": 1
+   },
+   {
+    "from": "commonext",
+    "to": "entity",
+    "sites": 5
+   },
+   {
+    "from": "commonext",
+    "to": "product",
+    "sites": 1
+   },
+   {
+    "from": "content",
+    "to": "base",
+    "sites": 323
+   },
+   {
+    "from": "content",
+    "to": "common",
+    "sites": 5
+   },
+   {
+    "from": "content",
+    "to": "entity",
+    "sites": 235
+   },
+   {
+    "from": "content",
+    "to": "minilang",
+    "sites": 11
+   },
+   {
+    "from": "content",
+    "to": "security",
+    "sites": 13
+   },
+   {
+    "from": "content",
+    "to": "service",
+    "sites": 87
+   },
+   {
+    "from": "content",
+    "to": "webapp",
+    "sites": 25
+   },
+   {
+    "from": "content",
+    "to": "widget",
+    "sites": 25
+   },
+   {
+    "from": "datafile",
+    "to": "base",
+    "sites": 13
+   },
+   {
+    "from": "datafile",
+    "to": "common",
+    "sites": 1
+   },
+   {
+    "from": "entity",
+    "to": "base",
+    "sites": 301
+   },
+   {
+    "from": "entity",
+    "to": "entityext",
+    "sites": 1
+   },
+   {
+    "from": "entity",
+    "to": "minilang",
+    "sites": 1
+   },
+   {
+    "from": "entity",
+    "to": "root",
+    "sites": 1
+   },
+   {
+    "from": "entityext",
+    "to": "base",
+    "sites": 60
+   },
+   {
+    "from": "entityext",
+    "to": "entity",
+    "sites": 92
+   },
+   {
+    "from": "entityext",
+    "to": "root",
+    "sites": 2
+   },
+   {
+    "from": "entityext",
+    "to": "security",
+    "sites": 2
+   },
+   {
+    "from": "entityext",
+    "to": "service",
+    "sites": 37
+   },
+   {
+    "from": "humanres",
+    "to": "base",
+    "sites": 3
+   },
+   {
+    "from": "humanres",
+    "to": "entity",
+    "sites": 7
+   },
+   {
+    "from": "humanres",
+    "to": "party",
+    "sites": 2
+   },
+   {
+    "from": "manufacturing",
+    "to": "base",
+    "sites": 65
+   },
+   {
+    "from": "manufacturing",
+    "to": "content",
+    "sites": 1
+   },
+   {
+    "from": "manufacturing",
+    "to": "entity",
+    "sites": 100
+   },
+   {
+    "from": "manufacturing",
+    "to": "order",
+    "sites": 6
+   },
+   {
+    "from": "manufacturing",
+    "to": "party",
+    "sites": 1
+   },
+   {
+    "from": "manufacturing",
+    "to": "product",
+    "sites": 4
+   },
+   {
+    "from": "manufacturing",
+    "to": "service",
+    "sites": 46
+   },
+   {
+    "from": "marketing",
+    "to": "base",
+    "sites": 19
+   },
+   {
+    "from": "marketing",
+    "to": "entity",
+    "sites": 30
+   },
+   {
+    "from": "marketing",
+    "to": "minilang",
+    "sites": 1
+   },
+   {
+    "from": "marketing",
+    "to": "party",
+    "sites": 4
+   },
+   {
+    "from": "marketing",
+    "to": "product",
+    "sites": 1
+   },
+   {
+    "from": "marketing",
+    "to": "service",
+    "sites": 11
+   },
+   {
+    "from": "marketing",
+    "to": "webapp",
+    "sites": 2
+   },
+   {
+    "from": "minilang",
+    "to": "base",
+    "sites": 307
+   },
+   {
+    "from": "minilang",
+    "to": "entity",
+    "sites": 88
+   },
+   {
+    "from": "minilang",
+    "to": "security",
+    "sites": 3
+   },
+   {
+    "from": "minilang",
+    "to": "service",
+    "sites": 16
+   },
+   {
+    "from": "order",
+    "to": "accounting",
+    "sites": 4
+   },
+   {
+    "from": "order",
+    "to": "base",
+    "sites": 242
+   },
+   {
+    "from": "order",
+    "to": "common",
+    "sites": 6
+   },
+   {
+    "from": "order",
+    "to": "content",
+    "sites": 4
+   },
+   {
+    "from": "order",
+    "to": "entity",
+    "sites": 306
+   },
+   {
+    "from": "order",
+    "to": "marketing",
+    "sites": 1
+   },
+   {
+    "from": "order",
+    "to": "minilang",
+    "sites": 1
+   },
+   {
+    "from": "order",
+    "to": "party",
+    "sites": 28
+   },
+   {
+    "from": "order",
+    "to": "product",
+    "sites": 107
+   },
+   {
+    "from": "order",
+    "to": "security",
+    "sites": 5
+   },
+   {
+    "from": "order",
+    "to": "service",
+    "sites": 105
+   },
+   {
+    "from": "order",
+    "to": "webapp",
+    "sites": 17
+   },
+   {
+    "from": "order",
+    "to": "widget",
+    "sites": 1
+   },
+   {
+    "from": "party",
+    "to": "accounting",
+    "sites": 7
+   },
+   {
+    "from": "party",
+    "to": "base",
+    "sites": 71
+   },
+   {
+    "from": "party",
+    "to": "common",
+    "sites": 3
+   },
+   {
+    "from": "party",
+    "to": "content",
+    "sites": 3
+   },
+   {
+    "from": "party",
+    "to": "entity",
+    "sites": 112
+   },
+   {
+    "from": "party",
+    "to": "minilang",
+    "sites": 2
+   },
+   {
+    "from": "party",
+    "to": "product",
+    "sites": 1
+   },
+   {
+    "from": "party",
+    "to": "security",
+    "sites": 2
+   },
+   {
+    "from": "party",
+    "to": "service",
+    "sites": 29
+   },
+   {
+    "from": "party",
+    "to": "webapp",
+    "sites": 1
+   },
+   {
+    "from": "product",
+    "to": "base",
+    "sites": 385
+   },
+   {
+    "from": "product",
+    "to": "common",
+    "sites": 13
+   },
+   {
+    "from": "product",
+    "to": "content",
+    "sites": 11
+   },
+   {
+    "from": "product",
+    "to": "entity",
+    "sites": 482
+   },
+   {
+    "from": "product",
+    "to": "order",
+    "sites": 14
+   },
+   {
+    "from": "product",
+    "to": "party",
+    "sites": 7
+   },
+   {
+    "from": "product",
+    "to": "security",
+    "sites": 12
+   },
+   {
+    "from": "product",
+    "to": "service",
+    "sites": 150
+   },
+   {
+    "from": "product",
+    "to": "webapp",
+    "sites": 32
+   },
+   {
+    "from": "rest-api",
+    "to": "base",
+    "sites": 38
+   },
+   {
+    "from": "rest-api",
+    "to": "entity",
+    "sites": 23
+   },
+   {
+    "from": "rest-api",
+    "to": "service",
+    "sites": 40
+   },
+   {
+    "from": "rest-api",
+    "to": "webapp",
+    "sites": 6
+   },
+   {
+    "from": "root",
+    "to": "base",
+    "sites": 3
+   },
+   {
+    "from": "security",
+    "to": "base",
+    "sites": 30
+   },
+   {
+    "from": "security",
+    "to": "entity",
+    "sites": 19
+   },
+   {
+    "from": "security",
+    "to": "service",
+    "sites": 1
+   },
+   {
+    "from": "security",
+    "to": "webapp",
+    "sites": 8
+   },
+   {
+    "from": "securityext",
+    "to": "base",
+    "sites": 14
+   },
+   {
+    "from": "securityext",
+    "to": "entity",
+    "sites": 25
+   },
+   {
+    "from": "securityext",
+    "to": "party",
+    "sites": 2
+   },
+   {
+    "from": "securityext",
+    "to": "product",
+    "sites": 2
+   },
+   {
+    "from": "securityext",
+    "to": "security",
+    "sites": 2
+   },
+   {
+    "from": "securityext",
+    "to": "service",
+    "sites": 7
+   },
+   {
+    "from": "securityext",
+    "to": "webapp",
+    "sites": 2
+   },
+   {
+    "from": "service",
+    "to": "base",
+    "sites": 301
+   },
+   {
+    "from": "service",
+    "to": "entity",
+    "sites": 170
+   },
+   {
+    "from": "service",
+    "to": "root",
+    "sites": 6
+   },
+   {
+    "from": "service",
+    "to": "security",
+    "sites": 9
+   },
+   {
+    "from": "testtools",
+    "to": "base",
+    "sites": 22
+   },
+   {
+    "from": "testtools",
+    "to": "entity",
+    "sites": 6
+   },
+   {
+    "from": "testtools",
+    "to": "minilang",
+    "sites": 4
+   },
+   {
+    "from": "testtools",
+    "to": "root",
+    "sites": 2
+   },
+   {
+    "from": "testtools",
+    "to": "security",
+    "sites": 4
+   },
+   {
+    "from": "testtools",
+    "to": "service",
+    "sites": 10
+   },
+   {
+    "from": "webapp",
+    "to": "base",
+    "sites": 236
+   },
+   {
+    "from": "webapp",
+    "to": "common",
+    "sites": 4
+   },
+   {
+    "from": "webapp",
+    "to": "entity",
+    "sites": 124
+   },
+   {
+    "from": "webapp",
+    "to": "minilang",
+    "sites": 2
+   },
+   {
+    "from": "webapp",
+    "to": "root",
+    "sites": 1
+   },
+   {
+    "from": "webapp",
+    "to": "security",
+    "sites": 21
+   },
+   {
+    "from": "webapp",
+    "to": "service",
+    "sites": 42
+   },
+   {
+    "from": "webapp",
+    "to": "widget",
+    "sites": 11
+   },
+   {
+    "from": "webtools",
+    "to": "base",
+    "sites": 142
+   },
+   {
+    "from": "webtools",
+    "to": "datafile",
+    "sites": 3
+   },
+   {
+    "from": "webtools",
+    "to": "entity",
+    "sites": 97
+   },
+   {
+    "from": "webtools",
+    "to": "entityext",
+    "sites": 3
+   },
+   {
+    "from": "webtools",
+    "to": "minilang",
+    "sites": 3
+   },
+   {
+    "from": "webtools",
+    "to": "root",
+    "sites": 1
+   },
+   {
+    "from": "webtools",
+    "to": "security",
+    "sites": 5
+   },
+   {
+    "from": "webtools",
+    "to": "service",
+    "sites": 36
+   },
+   {
+    "from": "webtools",
+    "to": "testtools",
+    "sites": 1
+   },
+   {
+    "from": "webtools",
+    "to": "webapp",
+    "sites": 8
+   },
+   {
+    "from": "webtools",
+    "to": "widget",
+    "sites": 26
+   },
+   {
+    "from": "widget",
+    "to": "base",
+    "sites": 376
+   },
+   {
+    "from": "widget",
+    "to": "entity",
+    "sites": 108
+   },
+   {
+    "from": "widget",
+    "to": "minilang",
+    "sites": 8
+   },
+   {
+    "from": "widget",
+    "to": "root",
+    "sites": 1
+   },
+   {
+    "from": "widget",
+    "to": "security",
+    "sites": 8
+   },
+   {
+    "from": "widget",
+    "to": "service",
+    "sites": 51
+   },
+   {
+    "from": "widget",
+    "to": "webapp",
+    "sites": 34
+   },
+   {
+    "from": "workeffort",
+    "to": "base",
+    "sites": 60
+   },
+   {
+    "from": "workeffort",
+    "to": "common",
+    "sites": 2
+   },
+   {
+    "from": "workeffort",
+    "to": "content",
+    "sites": 3
+   },
+   {
+    "from": "workeffort",
+    "to": "entity",
+    "sites": 63
+   },
+   {
+    "from": "workeffort",
+    "to": "security",
+    "sites": 1
+   },
+   {
+    "from": "workeffort",
+    "to": "service",
+    "sites": 37
+   },
+   {
+    "from": "workeffort",
+    "to": "webapp",
+    "sites": 7
+   }
+  ]
+ },
+ "plausible": {
+  "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+  "parser": "tree-sitter 0.26.1, tree-sitter-language-pack 1.25.2",
+  "frozen_script": "scripts/plausible_graph.py",
+  "files_parsed": 697,
+  "files_with_parse_errors": 4,
+  "tree_sites_by_kind": {
+   "alias": 341,
+   "import": 4,
+   "ref": 2647,
+   "require": 20,
+   "use": 93
+  },
+  "scan_reproduced": true,
+  "edges_scan": 146,
+  "edges_tree": 148,
+  "edges_both": 146,
+  "edges_only_scan": 0,
+  "edges_only_tree": 2,
+  "jaccard": 0.9865,
+  "only_scan": [],
+  "only_tree": [
+   {
+    "from": "consolidated_view",
+    "to": "auth",
+    "sites": 8,
+    "examples": [
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "152:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "15:Plausible.Auth.User",
+      "kind": "alias"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "19:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "20:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "25:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "26:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "33:Plausible.Auth.User",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/consolidated_view.ex",
+      "ref": "34:Plausible.Auth.User",
+      "kind": "ref"
+     }
+    ]
+   },
+   {
+    "from": "installation_support",
+    "to": "site",
+    "sites": 11,
+    "examples": [
+     {
+      "file": "extra/lib/plausible/installation_support/checks/detection.ex",
+      "ref": "66:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "15:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "16:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "20:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "23:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "28:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "34:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "37:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/url.ex",
+      "ref": "40:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/verify_installation.ex",
+      "ref": "92:State",
+      "kind": "ref"
+     },
+     {
+      "file": "extra/lib/plausible/installation_support/checks/verify_installation_cache_bust.ex",
+      "ref": "22:State",
+      "kind": "ref"
+     }
+    ]
+   }
+  ],
+  "sites_scan": 2723,
+  "sites_tree": 3105,
+  "shared_edges_with_different_site_counts": 47,
+  "metrics": {
+   "violations": {
+    "frozen": null,
+    "tree": null
+   },
+   "cycles": {
+    "frozen": 1,
+    "tree": 1
+   },
+   "largest_cycle": {
+    "frozen": 25,
+    "tree": 25
+   },
+   "dependency_attraction": {
+    "frozen": 0.96,
+    "tree": 0.96
+   }
+  },
+  "metrics_changed": [],
+  "tree_edges": [
+   {
+    "from": "annotations",
+    "to": "auth",
+    "sites": 10
+   },
+   {
+    "from": "annotations",
+    "to": "billing",
+    "sites": 1
+   },
+   {
+    "from": "annotations",
+    "to": "core",
+    "sites": 17
+   },
+   {
+    "from": "annotations",
+    "to": "site",
+    "sites": 9
+   },
+   {
+    "from": "annotations",
+    "to": "stats",
+    "sites": 3
+   },
+   {
+    "from": "annotations",
+    "to": "teams",
+    "sites": 1
+   },
+   {
+    "from": "audit",
+    "to": "core",
+    "sites": 4
+   },
+   {
+    "from": "auth",
+    "to": "audit",
+    "sites": 5
+   },
+   {
+    "from": "auth",
+    "to": "billing",
+    "sites": 7
+   },
+   {
+    "from": "auth",
+    "to": "core",
+    "sites": 120
+   },
+   {
+    "from": "auth",
+    "to": "segments",
+    "sites": 1
+   },
+   {
+    "from": "auth",
+    "to": "site",
+    "sites": 2
+   },
+   {
+    "from": "auth",
+    "to": "teams",
+    "sites": 49
+   },
+   {
+    "from": "billing",
+    "to": "auth",
+    "sites": 4
+   },
+   {
+    "from": "billing",
+    "to": "core",
+    "sites": 22
+   },
+   {
+    "from": "billing",
+    "to": "site",
+    "sites": 7
+   },
+   {
+    "from": "billing",
+    "to": "teams",
+    "sites": 38
+   },
+   {
+    "from": "cache",
+    "to": "core",
+    "sites": 2
+   },
+   {
+    "from": "consolidated_view",
+    "to": "auth",
+    "sites": 8
+   },
+   {
+    "from": "consolidated_view",
+    "to": "billing",
+    "sites": 2
+   },
+   {
+    "from": "consolidated_view",
+    "to": "cache",
+    "sites": 1
+   },
+   {
+    "from": "consolidated_view",
+    "to": "core",
+    "sites": 9
+   },
+   {
+    "from": "consolidated_view",
+    "to": "site",
+    "sites": 15
+   },
+   {
+    "from": "consolidated_view",
+    "to": "teams",
+    "sites": 40
+   },
+   {
+    "from": "core",
+    "to": "annotations",
+    "sites": 6
+   },
+   {
+    "from": "core",
+    "to": "audit",
+    "sites": 14
+   },
+   {
+    "from": "core",
+    "to": "auth",
+    "sites": 231
+   },
+   {
+    "from": "core",
+    "to": "billing",
+    "sites": 203
+   },
+   {
+    "from": "core",
+    "to": "cache",
+    "sites": 7
+   },
+   {
+    "from": "core",
+    "to": "consolidated_view",
+    "sites": 20
+   },
+   {
+    "from": "core",
+    "to": "customer_support",
+    "sites": 13
+   },
+   {
+    "from": "core",
+    "to": "data_migration",
+    "sites": 2
+   },
+   {
+    "from": "core",
+    "to": "event",
+    "sites": 5
+   },
+   {
+    "from": "core",
+    "to": "funnel",
+    "sites": 20
+   },
+   {
+    "from": "core",
+    "to": "goals",
+    "sites": 48
+   },
+   {
+    "from": "core",
+    "to": "google",
+    "sites": 9
+   },
+   {
+    "from": "core",
+    "to": "help_scout",
+    "sites": 7
+   },
+   {
+    "from": "core",
+    "to": "imported",
+    "sites": 52
+   },
+   {
+    "from": "core",
+    "to": "ingestion",
+    "sites": 22
+   },
+   {
+    "from": "core",
+    "to": "installation_support",
+    "sites": 25
+   },
+   {
+    "from": "core",
+    "to": "plugins",
+    "sites": 13
+   },
+   {
+    "from": "core",
+    "to": "s3",
+    "sites": 7
+   },
+   {
+    "from": "core",
+    "to": "segments",
+    "sites": 15
+   },
+   {
+    "from": "core",
+    "to": "session",
+    "sites": 8
+   },
+   {
+    "from": "core",
+    "to": "shield",
+    "sites": 49
+   },
+   {
+    "from": "core",
+    "to": "site",
+    "sites": 278
+   },
+   {
+    "from": "core",
+    "to": "stats",
+    "sites": 138
+   },
+   {
+    "from": "core",
+    "to": "teams",
+    "sites": 247
+   },
+   {
+    "from": "customer_support",
+    "to": "auth",
+    "sites": 3
+   },
+   {
+    "from": "customer_support",
+    "to": "core",
+    "sites": 20
+   },
+   {
+    "from": "customer_support",
+    "to": "site",
+    "sites": 3
+   },
+   {
+    "from": "customer_support",
+    "to": "teams",
+    "sites": 10
+   },
+   {
+    "from": "data_migration",
+    "to": "auth",
+    "sites": 3
+   },
+   {
+    "from": "data_migration",
+    "to": "billing",
+    "sites": 2
+   },
+   {
+    "from": "data_migration",
+    "to": "core",
+    "sites": 87
+   },
+   {
+    "from": "data_migration",
+    "to": "ingestion",
+    "sites": 2
+   },
+   {
+    "from": "data_migration",
+    "to": "site",
+    "sites": 10
+   },
+   {
+    "from": "data_migration",
+    "to": "teams",
+    "sites": 4
+   },
+   {
+    "from": "event",
+    "to": "core",
+    "sites": 1
+   },
+   {
+    "from": "event",
+    "to": "ingestion",
+    "sites": 4
+   },
+   {
+    "from": "funnel",
+    "to": "billing",
+    "sites": 2
+   },
+   {
+    "from": "funnel",
+    "to": "core",
+    "sites": 9
+   },
+   {
+    "from": "funnel",
+    "to": "goals",
+    "sites": 2
+   },
+   {
+    "from": "funnel",
+    "to": "site",
+    "sites": 11
+   },
+   {
+    "from": "goals",
+    "to": "billing",
+    "sites": 2
+   },
+   {
+    "from": "goals",
+    "to": "core",
+    "sites": 10
+   },
+   {
+    "from": "goals",
+    "to": "funnel",
+    "sites": 3
+   },
+   {
+    "from": "goals",
+    "to": "segments",
+    "sites": 1
+   },
+   {
+    "from": "goals",
+    "to": "site",
+    "sites": 23
+   },
+   {
+    "from": "goals",
+    "to": "stats",
+    "sites": 1
+   },
+   {
+    "from": "google",
+    "to": "core",
+    "sites": 30
+   },
+   {
+    "from": "google",
+    "to": "site",
+    "sites": 3
+   },
+   {
+    "from": "google",
+    "to": "stats",
+    "sites": 3
+   },
+   {
+    "from": "help_scout",
+    "to": "auth",
+    "sites": 1
+   },
+   {
+    "from": "help_scout",
+    "to": "billing",
+    "sites": 16
+   },
+   {
+    "from": "help_scout",
+    "to": "core",
+    "sites": 19
+   },
+   {
+    "from": "help_scout",
+    "to": "site",
+    "sites": 1
+   },
+   {
+    "from": "help_scout",
+    "to": "teams",
+    "sites": 10
+   },
+   {
+    "from": "imported",
+    "to": "auth",
+    "sites": 4
+   },
+   {
+    "from": "imported",
+    "to": "core",
+    "sites": 25
+   },
+   {
+    "from": "imported",
+    "to": "google",
+    "sites": 1
+   },
+   {
+    "from": "imported",
+    "to": "ingestion",
+    "sites": 1
+   },
+   {
+    "from": "imported",
+    "to": "s3",
+    "sites": 1
+   },
+   {
+    "from": "imported",
+    "to": "site",
+    "sites": 17
+   },
+   {
+    "from": "imported",
+    "to": "stats",
+    "sites": 4
+   },
+   {
+    "from": "ingestion",
+    "to": "cache",
+    "sites": 1
+   },
+   {
+    "from": "ingestion",
+    "to": "core",
+    "sites": 26
+   },
+   {
+    "from": "ingestion",
+    "to": "event",
+    "sites": 3
+   },
+   {
+    "from": "ingestion",
+    "to": "goals",
+    "sites": 1
+   },
+   {
+    "from": "ingestion",
+    "to": "installation_support",
+    "sites": 1
+   },
+   {
+    "from": "ingestion",
+    "to": "session",
+    "sites": 3
+   },
+   {
+    "from": "ingestion",
+    "to": "shield",
+    "sites": 6
+   },
+   {
+    "from": "ingestion",
+    "to": "site",
+    "sites": 5
+   },
+   {
+    "from": "installation_support",
+    "to": "core",
+    "sites": 7
+   },
+   {
+    "from": "installation_support",
+    "to": "site",
+    "sites": 11
+   },
+   {
+    "from": "plugins",
+    "to": "billing",
+    "sites": 4
+   },
+   {
+    "from": "plugins",
+    "to": "core",
+    "sites": 40
+   },
+   {
+    "from": "plugins",
+    "to": "funnel",
+    "sites": 6
+   },
+   {
+    "from": "plugins",
+    "to": "goals",
+    "sites": 6
+   },
+   {
+    "from": "plugins",
+    "to": "site",
+    "sites": 28
+   },
+   {
+    "from": "plugins",
+    "to": "teams",
+    "sites": 1
+   },
+   {
+    "from": "s3",
+    "to": "core",
+    "sites": 2
+   },
+   {
+    "from": "segments",
+    "to": "auth",
+    "sites": 2
+   },
+   {
+    "from": "segments",
+    "to": "billing",
+    "sites": 1
+   },
+   {
+    "from": "segments",
+    "to": "core",
+    "sites": 21
+   },
+   {
+    "from": "segments",
+    "to": "goals",
+    "sites": 2
+   },
+   {
+    "from": "segments",
+    "to": "site",
+    "sites": 25
+   },
+   {
+    "from": "segments",
+    "to": "stats",
+    "sites": 18
+   },
+   {
+    "from": "session",
+    "to": "cache",
+    "sites": 7
+   },
+   {
+    "from": "session",
+    "to": "core",
+    "sites": 9
+   },
+   {
+    "from": "session",
+    "to": "ingestion",
+    "sites": 4
+   },
+   {
+    "from": "shield",
+    "to": "auth",
+    "sites": 1
+   },
+   {
+    "from": "shield",
+    "to": "cache",
+    "sites": 4
+   },
+   {
+    "from": "shield",
+    "to": "core",
+    "sites": 18
+   },
+   {
+    "from": "shield",
+    "to": "site",
+    "sites": 35
+   },
+   {
+    "from": "site",
+    "to": "auth",
+    "sites": 13
+   },
+   {
+    "from": "site",
+    "to": "billing",
+    "sites": 5
+   },
+   {
+    "from": "site",
+    "to": "cache",
+    "sites": 3
+   },
+   {
+    "from": "site",
+    "to": "consolidated_view",
+    "sites": 3
+   },
+   {
+    "from": "site",
+    "to": "core",
+    "sites": 61
+   },
+   {
+    "from": "site",
+    "to": "goals",
+    "sites": 3
+   },
+   {
+    "from": "site",
+    "to": "imported",
+    "sites": 2
+   },
+   {
+    "from": "site",
+    "to": "segments",
+    "sites": 2
+   },
+   {
+    "from": "site",
+    "to": "stats",
+    "sites": 1
+   },
+   {
+    "from": "site",
+    "to": "teams",
+    "sites": 26
+   },
+   {
+    "from": "stats",
+    "to": "billing",
+    "sites": 3
+   },
+   {
+    "from": "stats",
+    "to": "cache",
+    "sites": 1
+   },
+   {
+    "from": "stats",
+    "to": "consolidated_view",
+    "sites": 2
+   },
+   {
+    "from": "stats",
+    "to": "core",
+    "sites": 74
+   },
+   {
+    "from": "stats",
+    "to": "event",
+    "sites": 1
+   },
+   {
+    "from": "stats",
+    "to": "funnel",
+    "sites": 6
+   },
+   {
+    "from": "stats",
+    "to": "goals",
+    "sites": 22
+   },
+   {
+    "from": "stats",
+    "to": "imported",
+    "sites": 7
+   },
+   {
+    "from": "stats",
+    "to": "ingestion",
+    "sites": 1
+   },
+   {
+    "from": "stats",
+    "to": "segments",
+    "sites": 5
+   },
+   {
+    "from": "stats",
+    "to": "shield",
+    "sites": 1
+   },
+   {
+    "from": "stats",
+    "to": "site",
+    "sites": 24
+   },
+   {
+    "from": "stats",
+    "to": "teams",
+    "sites": 1
+   },
+   {
+    "from": "teams",
+    "to": "annotations",
+    "sites": 4
+   },
+   {
+    "from": "teams",
+    "to": "audit",
+    "sites": 2
+   },
+   {
+    "from": "teams",
+    "to": "auth",
+    "sites": 58
+   },
+   {
+    "from": "teams",
+    "to": "billing",
+    "sites": 73
+   },
+   {
+    "from": "teams",
+    "to": "consolidated_view",
+    "sites": 1
+   },
+   {
+    "from": "teams",
+    "to": "core",
+    "sites": 195
+   },
+   {
+    "from": "teams",
+    "to": "goals",
+    "sites": 1
+   },
+   {
+    "from": "teams",
+    "to": "segments",
+    "sites": 4
+   },
+   {
+    "from": "teams",
+    "to": "site",
+    "sites": 34
+   },
+   {
+    "from": "teams",
+    "to": "stats",
+    "sites": 3
+   }
+  ]
+ }
+}
