@@ -1,0 +1,381 @@
+{
+ "seed": 20261118,
+ "drawn": [
+  {
+   "pair": "fasp->core",
+   "file": "app/models/fasp/follow_recommendation.rb",
+   "line": 3,
+   "text": "class Fasp::FollowRecommendation < ApplicationRecord"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/announcements/tests_controller.rb",
+   "line": 15,
+   "text": "@announcement = Announcement.find(params[:announcement_id])"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/controllers/settings/privacy_controller.rb",
+   "line": 12,
+   "text": "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/api/v1/admin/domain_blocks_controller.rb",
+   "line": 36,
+   "text": "DomainBlockWorker.perform_async(@domain_block.id)"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/services/favourite_service.rb",
+   "line": 36,
+   "text": "ActivityPub::DeliveryWorker.perform_async(build_json(favourite), favourite.account_id, status.account.inbox_url)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/workers/activitypub/fetch_all_replies_worker.rb",
+   "line": 65,
+   "text": "FetchReplyWorker.perform_async(root_status_uri, { **options.deep_stringify_keys.except(''), '' => root_status_body })"
+  },
+  {
+   "pair": "core->fasp",
+   "file": "app/models/concerns/account/fasp_concern.rb",
+   "line": 35,
+   "text": "Fasp::AnnounceAccountLifecycleEventWorker.perform_async(uri, '')"
+  },
+  {
+   "pair": "trends->core",
+   "file": "app/controllers/api/v1/admin/trends/links/preview_card_providers_controller.rb",
+   "line": 32,
+   "text": "provider = PreviewCardProvider.find(params[:id])"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/export_domain_blocks_controller.rb",
+   "line": 28,
+   "text": "@form = Form::DomainBlockBatch.new"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/block.rb",
+   "line": 14,
+   "text": "UnfollowService.new.call(@account, target_account) if @account.following?(target_account)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/api/v1/admin/ip_blocks_controller.rb",
+   "line": 3,
+   "text": "class Api::V1::Admin::IpBlocksController < Api::BaseController"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/create.rb",
+   "line": 307,
+   "text": "Conversation.find_or_create_by!(uri: uri)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/undo.rb",
+   "line": 97,
+   "text": "FollowRequest.find_by(account: @account, target_account: target_account)&.destroy"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/fetch_remote_status_service.rb",
+   "line": 69,
+   "text": "actor = ActivityPub::TagManager.instance.uri_to_resource(uri, Account)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/process_featured_collection_service.rb",
+   "line": 60,
+   "text": "name: (@json[''] || '')[0, Collection::NAME_LENGTH_HARD_LIMIT],"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/synchronize_followers_service.rb",
+   "line": 42,
+   "text": "UnfollowService.new.call(unexpected_follower, @account)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/fetch_featured_collection_service.rb",
+   "line": 77,
+   "text": "FeaturedTag.create!(account: @account, name: name)"
+  },
+  {
+   "pair": "core->admin",
+   "file": "app/models/report.rb",
+   "line": 133,
+   "text": "Admin::ActionLog.where("
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/workers/activitypub/synchronize_featured_collection_worker.rb",
+   "line": 11,
+   "text": "ActivityPub::FetchFeaturedCollectionService.new.call(Account.find(account_id), **options)"
+  },
+  {
+   "pair": "fasp->core",
+   "file": "app/models/fasp/subscription.rb",
+   "line": 8,
+   "text": "validates :category, presence: true, inclusion: Fasp::DATA_CATEGORIES"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/system_check/media_privacy_check.rb",
+   "line": 37,
+   "text": "Request.new(:get, directory_url, allow_local: true).perform do |res|"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/metrics/measure/instance_statuses_measure.rb",
+   "line": 23,
+   "text": "Status.joins(:account).merge(Account.where(domain: domain)).count"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/models/relay.rb",
+   "line": 22,
+   "text": "activity_id = ActivityPub::TagManager.instance.generate_uri_for(nil)"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/services/delete_collection_item_service.rb",
+   "line": 23,
+   "text": "ActiveModelSerializers::SerializableResource.new(@collection_item, serializer: ActivityPub::RemoveFeaturedItemSerializer, adapter: ActivityPub::Adapter).to_json"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/services/report_service.rb",
+   "line": 67,
+   "text": "ActivityPub::DeliveryWorker.perform_async(payload, some_local_account.id, inbox_url)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/dashboard_controller.rb",
+   "line": 10,
+   "text": "@pending_appeals_count = Appeal.pending.async_count"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/services/resolve_account_service.rb",
+   "line": 69,
+   "text": "@account = ActivityPub::FetchRemoteAccountService.new.call(actor_url, suppress_errors: @options[:suppress_errors])"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/api/v1/admin/account_actions_controller.rb",
+   "line": 25,
+   "text": "@account = Account.find(params[:account_id])"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/metrics/measure/instance_media_attachments_measure.rb",
+   "line": 31,
+   "text": "domain = Instance.by_domain_and_subdomains(params[:domain]).select(:domain) if params[:include_subdomains]"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/delete.rb",
+   "line": 15,
+   "text": "DeleteAccountService.new.call(@account, reserve_username: false, skip_activitypub: true)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/process_status_update_service.rb",
+   "line": 411,
+   "text": "HtmlAwareFormatter.new(old, false).to_s != HtmlAwareFormatter.new(new, false).to_s"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/accounts_controller.rb",
+   "line": 144,
+   "text": "@account = Account.find(params[:id])"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/fetch_featured_collection_service.rb",
+   "line": 57,
+   "text": "StatusPin.create!(account: @account, status_id: status_id)"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/follow.rb",
+   "line": 37,
+   "text": "LocalNotificationWorker.perform_async(target_account.id, ::Follow.find_by(account: @account, target_account: target_account).id, '', '')"
+  },
+  {
+   "pair": "core->annual_report",
+   "file": "app/serializers/initial_state_serializer.rb",
+   "line": 99,
+   "text": "current_campaign = AnnualReport.current_campaign"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/create.rb",
+   "line": 21,
+   "text": "Status.uncached do"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/metrics/measure/instance_reports_measure.rb",
+   "line": 23,
+   "text": "Report.where(target_account: Account.where(domain: domain)).count"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/terms_of_service/generates_controller.rb",
+   "line": 36,
+   "text": ".expect(terms_of_service_generator: [*TermsOfService::Generator::VARIABLES])"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/workers/tagged_collection_resolve_worker.rb",
+   "line": 15,
+   "text": "collection ||= ActivityPub::FetchRemoteFeaturedCollectionService.new.call(uri, request_id: options[''])"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/controllers/concerns/account_controller_concern.rb",
+   "line": 35,
+   "text": "ActivityPub::TagManager.instance.uri_for(@account),"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/process_featured_collection_service.rb",
+   "line": 5,
+   "text": "include Lockable"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/prepare_followers_synchronization_service.rb",
+   "line": 3,
+   "text": "class ActivityPub::PrepareFollowersSynchronizationService < BaseService"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/delete.rb",
+   "line": 58,
+   "text": "@quote = Quote.find_by(approval_uri: object_uri, quoted_account: @account, state: [:pending, :accepted])"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/fetch_remote_poll_service.rb",
+   "line": 3,
+   "text": "class ActivityPub::FetchRemotePollService < BaseService"
+  },
+  {
+   "pair": "trends->core",
+   "file": "app/models/trends/links.rb",
+   "line": 140,
+   "text": "PreviewCardTrend.where(preview_card_id: to_delete.map { |(_, preview_card)| preview_card.id }).delete_all if to_delete.any?"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/workers/activitypub/move_distribution_worker.rb",
+   "line": 5,
+   "text": "include Payloadable"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/models/relay.rb",
+   "line": 51,
+   "text": "object: ActivityPub::TagManager::COLLECTIONS[:public],"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/controllers/api/v1/profile/avatars_controller.rb",
+   "line": 10,
+   "text": "ActivityPub::UpdateDistributionWorker.perform_in(ActivityPub::UpdateDistributionWorker::DEBOUNCE_DELAY, @account.id)"
+  },
+  {
+   "pair": "core->admin",
+   "file": "app/services/webhook_service.rb",
+   "line": 21,
+   "text": ".new(@event, serializer: REST::Admin::WebhookEventSerializer, scope: nil, scope_name: :current_user)"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/workers/scheduler/self_destruct_scheduler.rb",
+   "line": 74,
+   "text": "serializer: ActivityPub::DeleteActorSerializer,"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/email_subscriptions_controller.rb",
+   "line": 10,
+   "text": "@roles = UserRole.where('', UserRole::FLAGS[:manage_email_subscriptions] | UserRole::FLAGS[:administrator])"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/controllers/follower_accounts_controller.rb",
+   "line": 76,
+   "text": "id: ActivityPub::TagManager.instance.followers_uri_for(@account),"
+  },
+  {
+   "pair": "activitypub->core",
+   "file": "app/lib/activitypub/activity/create.rb",
+   "line": 330,
+   "text": "mime_type.present? && !MediaAttachment.supported_mime_types.include?(mime_type)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/models/admin/base_action.rb",
+   "line": 6,
+   "text": "include AccountableConcern"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/system_check/media_privacy_check.rb",
+   "line": 79,
+   "text": "attachment = Account.representative.media_attachments.take"
+  },
+  {
+   "pair": "core->trends",
+   "file": "app/models/trends.rb",
+   "line": 17,
+   "text": "@statuses ||= Trends::Statuses.new"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/lib/admin/metrics/measure/instance_followers_measure.rb",
+   "line": 23,
+   "text": "Follow.joins(:account).merge(Account.where(domain: domain)).count"
+  },
+  {
+   "pair": "admin->trends",
+   "file": "app/helpers/admin/filter_helper.rb",
+   "line": 8,
+   "text": "Trends::TagFilter::KEYS,"
+  },
+  {
+   "pair": "core->activitypub",
+   "file": "app/workers/scheduler/self_destruct_scheduler.rb",
+   "line": 63,
+   "text": "ActivityPub::DeliveryWorker.push_bulk(inboxes, limit: 1_000) do |inbox_url|"
+  },
+  {
+   "pair": "trends->core",
+   "file": "app/models/trends/links.rb",
+   "line": 73,
+   "text": "score_at_threshold  = PreviewCardTrend.where(language: language).allowed.by_rank.ranked_below(options[:review_threshold]).first&.score || 0"
+  }
+ ],
+ "rejected": [
+  {
+   "pair": "activitypub->core",
+   "file": "app/services/activitypub/fetch_remote_account_service.rb",
+   "line": 9,
+   "text": "Rails.logger.debug { ''Expected Account, got",
+   "reason": "constant matched inside a log-message string"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/rules_controller.rb",
+   "line": 3,
+   "text": "module Admin",
+   "reason": "namespace declaration, not a reference"
+  }
+ ]
+}

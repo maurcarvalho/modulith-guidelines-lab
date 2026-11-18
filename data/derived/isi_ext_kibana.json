@@ -1,0 +1,41 @@
+{
+ "repo": "kibana",
+ "seed": 20261118,
+ "n_new": 60,
+ "levels_new": {
+  "contract": 53,
+  "model": 6,
+  "functional": 1,
+  "intrusive": 0
+ },
+ "isi_new": 0.8833,
+ "isi_frozen_20": 0.85,
+ "isi_combined_80": 0.875,
+ "abs_diff_new_vs_frozen": 0.0333,
+ "rejected_draws": [
+  {
+   "id": 2,
+   "pair": "@kbn/index-management-plugin -> @kbn/core",
+   "site": "x-pack/platform/plugins/shared/index_management/__jest__/client_integration/helpers/setup_environment.tsx:28",
+   "reason": "test harness file (__jest__/client_integration helper importing core mocks); not caught by the non-test path filter"
+  },
+  {
+   "id": 19,
+   "pair": "@kbn/security-solution-plugin -> @kbn/security-solution-navigation",
+   "site": "x-pack/solutions/security/plugins/security_solution/public/common/mock/endpoint/app_root_provider.tsx:19",
+   "reason": "test-support file under a mock/ directory (mock app root provider); not caught by the non-test path filter"
+  },
+  {
+   "id": 37,
+   "pair": "@kbn/alerting-plugin -> @kbn/data-views-plugin",
+   "site": "x-pack/platform/plugins/shared/alerting/server/mocks.ts:13",
+   "reason": "test-support file (server/mocks.ts importing public/mocks, uses jest.fn); not caught by the non-test path filter"
+  },
+  {
+   "id": 62,
+   "pair": "@kbn/es-query -> @kbn/es-query-constants",
+   "site": "src/platform/packages/shared/kbn-es-query/src/filters/stubs/phrases_filter.ts:10",
+   "reason": "test fixture under filters/stubs/ (stub filter data, not exported from the package entry); not caught by the non-test path filter"
+  }
+ ]
+}

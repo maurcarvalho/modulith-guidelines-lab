@@ -1,0 +1,882 @@
+[
+ {
+  "pair": [
+   "products.tracing",
+   "posthog"
+  ],
+  "importer": "products.tracing.backend.routes",
+  "imported": "posthog.api.routing",
+  "line_number": 1,
+  "line_contents": "from posthog.api.routing import RouterRegistry",
+  "id": 1
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.exports"
+  ],
+  "importer": "posthog.tasks.exporter",
+  "imported": "products.exports.backend.tasks.failure_handler",
+  "line_number": 14,
+  "line_contents": "from products.exports.backend.tasks.failure_handler import USER_QUERY_ERRORS, classify_failure_type",
+  "id": 2
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.utils.helpers",
+  "imported": "posthog.hogql_queries.ai.team_taxonomy_query_runner",
+  "line_number": 41,
+  "line_contents": "from posthog.hogql_queries.ai.team_taxonomy_query_runner import TeamTaxonomyQueryRunner",
+  "id": 3
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.replay"
+  ],
+  "importer": "posthog.temporal.session_replay.session_summary.state",
+  "imported": "products.replay.backend.models.session_summaries",
+  "line_number": 12,
+  "line_contents": "from products.replay.backend.models.session_summaries import ExtraSummaryContext, SingleSessionSummary",
+  "id": 4
+ },
+ {
+  "pair": [
+   "products.endpoints",
+   "posthog"
+  ],
+  "importer": "products.endpoints.backend.logic.strategies",
+  "imported": "posthog.clickhouse.query_tagging",
+  "line_number": 33,
+  "line_contents": "from posthog.clickhouse.query_tagging import Product",
+  "id": 5
+ },
+ {
+  "pair": [
+   "products.notifications",
+   "posthog"
+  ],
+  "importer": "products.notifications.backend.resolvers",
+  "imported": "posthog.models",
+  "line_number": 24,
+  "line_contents": "from posthog.models import OrganizationMembership",
+  "id": 6
+ },
+ {
+  "pair": [
+   "products.mcp_analytics",
+   "posthog"
+  ],
+  "importer": "products.mcp_analytics.backend.management.commands.seed_mcp_sessions",
+  "imported": "posthog.persons_seed",
+  "line_number": 17,
+  "line_contents": "from posthog.persons_seed import insert_seed_distinct_id, insert_seed_person, update_seed_person",
+  "id": 7
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.signals"
+  ],
+  "importer": "posthog.temporal.ai_observability.eval_reports.emit_signal",
+  "imported": "products.signals.backend.facade.api",
+  "line_number": 191,
+  "line_contents": "from products.signals.backend.facade.api import emit_signal",
+  "id": 8
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.clickhouse.materialized_columns.columns",
+  "imported": "posthog.settings",
+  "line_number": 31,
+  "line_contents": "from posthog.settings import (",
+  "id": 9
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.feature_flags"
+  ],
+  "importer": "posthog.tasks.scheduled",
+  "imported": "products.feature_flags.backend.tasks",
+  "line_number": 83,
+  "line_contents": "from products.feature_flags.backend.tasks import (",
+  "id": 10
+ },
+ {
+  "pair": [
+   "products.replay_vision",
+   "posthog"
+  ],
+  "importer": "products.replay_vision.backend.temporal.activities.embed_observation",
+  "imported": "posthog.api.embedding_worker",
+  "line_number": 20,
+  "line_contents": "from posthog.api.embedding_worker import emit_embedding_request",
+  "id": 11
+ },
+ {
+  "pair": [
+   "products.conversations",
+   "posthog"
+  ],
+  "importer": "products.conversations.backend.api.restore",
+  "imported": "posthog.tasks.email",
+  "line_number": 31,
+  "line_contents": "from posthog.tasks.email import send_conversation_restore_email",
+  "id": 12
+ },
+ {
+  "pair": [
+   "products.exports",
+   "posthog"
+  ],
+  "importer": "products.exports.backend.temporal.subscriptions.insight_snapshot",
+  "imported": "posthog.caching.fetch_from_cache",
+  "line_number": 25,
+  "line_contents": "from posthog.caching.fetch_from_cache import InsightResult, NothingInCacheResult",
+  "id": 13
+ },
+ {
+  "pair": [
+   "products.endpoints",
+   "posthog"
+  ],
+  "importer": "products.endpoints.backend.insight_transformers",
+  "imported": "posthog.schema",
+  "line_number": 17,
+  "line_contents": "from posthog.schema import HogQLQueryModifiers, HogQLQueryResponse",
+  "id": 14
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.context.context",
+  "imported": "posthog.sync",
+  "line_number": 31,
+  "line_contents": "from posthog.sync import database_sync_to_async",
+  "id": 15
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.conversations"
+  ],
+  "importer": "posthog.utils",
+  "imported": "products.conversations.backend.services.identity",
+  "line_number": 720,
+  "line_contents": "from products.conversations.backend.services.identity import compute_identity_hash",
+  "id": 16
+ },
+ {
+  "pair": [
+   "products.actions",
+   "posthog"
+  ],
+  "importer": "products.actions.backend.api.action",
+  "imported": "posthog.api.routing",
+  "line_number": 26,
+  "line_contents": "from posthog.api.routing import TeamAndOrgViewSetMixin",
+  "id": 17
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.actions"
+  ],
+  "importer": "posthog.session_recordings.queries.utils",
+  "imported": "products.actions.backend.models.action",
+  "line_number": 26,
+  "line_contents": "from products.actions.backend.models.action import Action",
+  "id": 18
+ },
+ {
+  "pair": [
+   "products.tasks",
+   "posthog"
+  ],
+  "importer": "products.tasks.backend.presentation.serializers",
+  "imported": "posthog.api.scoped_related_fields",
+  "line_number": 18,
+  "line_contents": "from posthog.api.scoped_related_fields import TeamScopedPrimaryKeyRelatedField",
+  "id": 19
+ },
+ {
+  "pair": [
+   "products.product_analytics",
+   "posthog"
+  ],
+  "importer": "products.product_analytics.backend.api.insight",
+  "imported": "posthog.utils",
+  "line_number": 2681,
+  "line_contents": "from posthog.utils import cast_timestamp_or_now",
+  "id": 20
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.chat_agent.rag.nodes",
+  "imported": "posthog.hogql_queries.ai.team_taxonomy_query_runner",
+  "line_number": 17,
+  "line_contents": "from posthog.hogql_queries.ai.team_taxonomy_query_runner import TeamTaxonomyQueryRunner",
+  "id": 21
+ },
+ {
+  "pair": [
+   "products.business_knowledge",
+   "posthog"
+  ],
+  "importer": "products.business_knowledge.backend.models.knowledge_source",
+  "imported": "posthog.models.activity_logging.model_activity",
+  "line_number": 3,
+  "line_contents": "from posthog.models.activity_logging.model_activity import ModelActivityMixin",
+  "id": 22
+ },
+ {
+  "pair": [
+   "products.logs",
+   "posthog"
+  ],
+  "importer": "products.logs.backend.presentation.views.explain",
+  "imported": "posthog.event_usage",
+  "line_number": 34,
+  "line_contents": "from posthog.event_usage import report_user_action",
+  "id": 23
+ },
+ {
+  "pair": [
+   "products.customer_analytics",
+   "posthog"
+  ],
+  "importer": "products.customer_analytics.backend.management.commands.seed_customer_analytics_accounts",
+  "imported": "posthog.models",
+  "line_number": 27,
+  "line_contents": "from posthog.models import OrganizationMembership, Team, User",
+  "id": 24
+ },
+ {
+  "pair": [
+   "products.mcp_analytics",
+   "posthog"
+  ],
+  "importer": "products.mcp_analytics.backend.hogql_queries.tool_tables",
+  "imported": "posthog.clickhouse.query_tagging",
+  "line_number": 48,
+  "line_contents": "from posthog.clickhouse.query_tagging import Feature, Product, tags_context",
+  "id": 25
+ },
+ {
+  "pair": [
+   "products.signals",
+   "posthog"
+  ],
+  "importer": "products.signals.backend.management.commands.create_github_app",
+  "imported": "posthog.egress.github.transport",
+  "line_number": 44,
+  "line_contents": "from posthog.egress.github.transport import github_request",
+  "id": 26
+ },
+ {
+  "pair": [
+   "products.web_analytics",
+   "posthog"
+  ],
+  "importer": "products.web_analytics.backend.hogql_queries.web_lazy_precompute_common",
+  "imported": "posthog.models",
+  "line_number": 32,
+  "line_contents": "from posthog.models import Team",
+  "id": 27
+ },
+ {
+  "pair": [
+   "products.signals",
+   "posthog"
+  ],
+  "importer": "products.signals.backend.scout_harness.views",
+  "imported": "posthog.api.routing",
+  "line_number": 40,
+  "line_contents": "from posthog.api.routing import TeamAndOrgViewSetMixin",
+  "id": 28
+ },
+ {
+  "pair": [
+   "products.slack_app",
+   "posthog"
+  ],
+  "importer": "products.slack_app.backend.api",
+  "imported": "posthog.event_usage",
+  "line_number": 24,
+  "line_contents": "from posthog.event_usage import groups",
+  "id": 29
+ },
+ {
+  "pair": [
+   "products.demo",
+   "posthog"
+  ],
+  "importer": "products.demo.backend.logic.matrix.persons_db_sync",
+  "imported": "posthog.models.person.sql",
+  "line_number": 27,
+  "line_contents": "from posthog.models.person.sql import SELECT_PERSON_DISTINCT_ID2S_OF_TEAM, SELECT_PERSONS_OF_TEAM",
+  "id": 30
+ },
+ {
+  "pair": [
+   "posthog",
+   "ee"
+  ],
+  "importer": "posthog.urls",
+  "imported": "ee.urls",
+  "line_number": 101,
+  "line_contents": "from ee.urls import (",
+  "id": 31
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.context.survey.context",
+  "imported": "posthog.schema",
+  "line_number": 1,
+  "line_contents": "from posthog.schema import HogQLQuery",
+  "id": 32
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.tasks"
+  ],
+  "importer": "posthog.temporal.ai.slack_app.eval_slack_repo_selection",
+  "imported": "products.tasks.backend.facade.repo_selection",
+  "line_number": 88,
+  "line_contents": "from products.tasks.backend.facade.repo_selection import (",
+  "id": 33
+ },
+ {
+  "pair": [
+   "products.dashboards",
+   "posthog"
+  ],
+  "importer": "products.dashboards.backend.widget_access",
+  "imported": "posthog.auth",
+  "line_number": 8,
+  "line_contents": "from posthog.auth import IDJagAccessTokenAuthentication, OAuthAccessTokenAuthentication, PersonalAPIKeyAuthentication",
+  "id": 34
+ },
+ {
+  "pair": [
+   "products.ai_observability",
+   "posthog"
+  ],
+  "importer": "products.ai_observability.backend.api.clustering",
+  "imported": "posthog.api.monitoring",
+  "line_number": 17,
+  "line_contents": "from posthog.api.monitoring import monitor",
+  "id": 35
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.context.survey.context",
+  "imported": "posthog.models",
+  "line_number": 4,
+  "line_contents": "from posthog.models import Team, User",
+  "id": 36
+ },
+ {
+  "pair": [
+   "products.tasks",
+   "posthog"
+  ],
+  "importer": "products.tasks.backend.models",
+  "imported": "posthog.models.utils",
+  "line_number": 39,
+  "line_contents": "from posthog.models.utils import DeletedMetaFields, UUIDModel",
+  "id": 37
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.eval.schema",
+  "imported": "posthog.schema",
+  "line_number": 11,
+  "line_contents": "from posthog.schema import ActorsPropertyTaxonomyResponse, EventTaxonomyItem, TeamTaxonomyItem",
+  "id": 38
+ },
+ {
+  "pair": [
+   "products.experiments",
+   "posthog"
+  ],
+  "importer": "products.experiments.backend.hogql_queries.experiment_metric_values",
+  "imported": "posthog.models.team.team",
+  "line_number": 18,
+  "line_contents": "from posthog.models.team.team import Team",
+  "id": 39
+ },
+ {
+  "pair": [
+   "products.replay_vision",
+   "posthog"
+  ],
+  "importer": "products.replay_vision.backend.api.observations",
+  "imported": "posthog.api.streaming",
+  "line_number": 23,
+  "line_contents": "from posthog.api.streaming import sse_streaming_response",
+  "id": 40
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.api.integration",
+  "imported": "posthog.api.utils",
+  "line_number": 9,
+  "line_contents": "from posthog.api.utils import action",
+  "id": 41
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.cdp"
+  ],
+  "importer": "posthog.plugins.site",
+  "imported": "products.cdp.backend.models.plugin",
+  "line_number": 92,
+  "line_contents": "from products.cdp.backend.models.plugin import PluginConfig, PluginSourceFile",
+  "id": 42
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.api.integration",
+  "imported": "posthog.models.integration",
+  "line_number": 10,
+  "line_contents": "from posthog.models.integration import Integration, SlackIntegration, SlackIntegrationError",
+  "id": 43
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.api.vercel.vercel_sso",
+  "imported": "posthog.models.organization_integration",
+  "line_number": 15,
+  "line_contents": "from posthog.models.organization_integration import OrganizationIntegration",
+  "id": 44
+ },
+ {
+  "pair": [
+   "posthog",
+   "ee"
+  ],
+  "importer": "posthog.api.rest_router",
+  "imported": "ee.api.vercel.vercel_installation",
+  "line_number": 23,
+  "line_contents": "from ee.api.vercel import vercel_installation, vercel_product, vercel_proxy, vercel_resource",
+  "id": 45
+ },
+ {
+  "pair": [
+   "products.error_tracking",
+   "posthog"
+  ],
+  "importer": "products.error_tracking.backend.hogql_queries.error_tracking_breakdowns_query_runner",
+  "imported": "posthog.utils",
+  "line_number": 18,
+  "line_contents": "from posthog.utils import relative_date_parse",
+  "id": 46
+ },
+ {
+  "pair": [
+   "products.wizard",
+   "posthog"
+  ],
+  "importer": "products.wizard.backend.management.commands.clear_wizard_sessions",
+  "imported": "posthog.cloud_utils",
+  "line_number": 31,
+  "line_contents": "from posthog.cloud_utils import is_cloud",
+  "id": 47
+ },
+ {
+  "pair": [
+   "products.alerts",
+   "posthog"
+  ],
+  "importer": "products.alerts.backend.models.alert",
+  "imported": "posthog.constants",
+  "line_number": 16,
+  "line_contents": "from posthog.constants import AvailableFeature",
+  "id": 48
+ },
+ {
+  "pair": [
+   "products.ai_observability",
+   "posthog"
+  ],
+  "importer": "products.ai_observability.backend.api.evaluation_summary",
+  "imported": "posthog.hogql_queries.ai.ai_table_resolver",
+  "line_number": 31,
+  "line_contents": "from posthog.hogql_queries.ai.ai_table_resolver import query_ai_events",
+  "id": 49
+ },
+ {
+  "pair": [
+   "products.notebooks",
+   "posthog"
+  ],
+  "importer": "products.notebooks.backend.apps",
+  "imported": "posthog.models.user",
+  "line_number": 17,
+  "line_contents": "from posthog.models.user import User",
+  "id": 50
+ },
+ {
+  "pair": [
+   "products.product_analytics",
+   "posthog"
+  ],
+  "importer": "products.product_analytics.backend.api.insight",
+  "imported": "posthog.hogql_queries.apply_dashboard_filters",
+  "line_number": 80,
+  "line_contents": "from posthog.hogql_queries.apply_dashboard_filters import (",
+  "id": 51
+ },
+ {
+  "pair": [
+   "products.tasks",
+   "posthog"
+  ],
+  "importer": "products.tasks.backend.logic.services.custom_prompt_multi_turn_runner",
+  "imported": "posthog.temporal.common.client",
+  "line_number": 16,
+  "line_contents": "from posthog.temporal.common.client import async_connect",
+  "id": 52
+ },
+ {
+  "pair": [
+   "products.marketing_analytics",
+   "posthog"
+  ],
+  "importer": "products.marketing_analytics.backend.api",
+  "imported": "posthog.api.mixins",
+  "line_number": 20,
+  "line_contents": "from posthog.api.mixins import validated_request",
+  "id": 53
+ },
+ {
+  "pair": [
+   "products.visual_review",
+   "posthog"
+  ],
+  "importer": "products.visual_review.backend.presentation.views",
+  "imported": "posthog.api.routing",
+  "line_number": 28,
+  "line_contents": "from posthog.api.routing import TeamAndOrgViewSetMixin",
+  "id": 54
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.access_control"
+  ],
+  "importer": "posthog.taxonomy.property_definition_api",
+  "imported": "products.access_control.backend.property_access_control",
+  "line_number": 746,
+  "line_contents": "from products.access_control.backend.property_access_control import get_restricted_property_names",
+  "id": 55
+ },
+ {
+  "pair": [
+   "posthog",
+   "ee"
+  ],
+  "importer": "posthog.caching.organization_serializer_cache",
+  "imported": "ee.models.explicit_team_membership",
+  "line_number": 24,
+  "line_contents": "from ee.models.explicit_team_membership import ExplicitTeamMembership",
+  "id": 56
+ },
+ {
+  "pair": [
+   "products.product_analytics",
+   "posthog"
+  ],
+  "importer": "products.product_analytics.backend.hogql_queries.paths.paths_query_runner",
+  "imported": "posthog.hogql_queries.insights.funnels.utils",
+  "line_number": 36,
+  "line_contents": "from posthog.hogql_queries.insights.funnels.utils import funnel_window_interval_unit_to_sql",
+  "id": 57
+ },
+ {
+  "pair": [
+   "products.tasks",
+   "posthog"
+  ],
+  "importer": "products.tasks.backend.temporal.process_task.activities.get_task_processing_context",
+  "imported": "posthog.models",
+  "line_number": 10,
+  "line_contents": "from posthog.models import Team",
+  "id": 58
+ },
+ {
+  "pair": [
+   "products.data_modeling",
+   "posthog"
+  ],
+  "importer": "products.data_modeling.backend.models.github_synced_model",
+  "imported": "posthog.models.utils",
+  "line_number": 3,
+  "line_contents": "from posthog.models.utils import CreatedMetaFields, UpdatedMetaFields, UUIDModel",
+  "id": 59
+ },
+ {
+  "pair": [
+   "ee",
+   "posthog"
+  ],
+  "importer": "ee.hogai.llm_traces_summaries.summarize_traces",
+  "imported": "posthog.models.team.team",
+  "line_number": 5,
+  "line_contents": "from posthog.models.team.team import Team",
+  "id": 60
+ },
+ {
+  "pair": [
+   "products.user_interviews",
+   "posthog"
+  ],
+  "importer": "products.user_interviews.backend.presentation.webhooks",
+  "imported": "posthog.api.embedding_worker",
+  "line_number": 35,
+  "line_contents": "from posthog.api.embedding_worker import emit_embedding_request",
+  "id": 61
+ },
+ {
+  "pair": [
+   "products.experiments",
+   "posthog"
+  ],
+  "importer": "products.experiments.backend.hogql_queries.funnel_step_builder",
+  "imported": "posthog.schema",
+  "line_number": 11,
+  "line_contents": "from posthog.schema import ActionsNode, EventsNode, ExperimentDataWarehouseNode",
+  "id": 62
+ },
+ {
+  "pair": [
+   "products.tasks",
+   "products.slack_app"
+  ],
+  "importer": "products.tasks.backend.facade.api",
+  "imported": "products.slack_app.backend.models",
+  "line_number": 1731,
+  "line_contents": "from products.slack_app.backend.models import (  # noqa: PLC0415 \u2014 cross-product import kept off the api import path",
+  "id": 63
+ },
+ {
+  "pair": [
+   "products.access_control",
+   "posthog"
+  ],
+  "importer": "products.access_control.backend.property_access_control",
+  "imported": "posthog.models",
+  "line_number": 88,
+  "line_contents": "from posthog.models import User",
+  "id": 64
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.error_tracking"
+  ],
+  "importer": "posthog.models.remote_config",
+  "imported": "products.error_tracking.backend.facade",
+  "line_number": 213,
+  "line_contents": "from products.error_tracking.backend.facade import build_error_tracking_config",
+  "id": 65
+ },
+ {
+  "pair": [
+   "products.alerts",
+   "posthog"
+  ],
+  "importer": "products.alerts.backend.evaluation.funnels",
+  "imported": "posthog.tasks.alerts.trends",
+  "line_number": 8,
+  "line_contents": "from posthog.tasks.alerts.trends import query_excludes_incomplete_periods",
+  "id": 66
+ },
+ {
+  "pair": [
+   "products.web_analytics",
+   "posthog"
+  ],
+  "importer": "products.web_analytics.backend.tasks.lazy_precompute_revalidation",
+  "imported": "posthog.tasks.utils",
+  "line_number": 28,
+  "line_contents": "from posthog.tasks.utils import CeleryQueue",
+  "id": 67
+ },
+ {
+  "pair": [
+   "products.marketing_analytics",
+   "products.analytics_platform"
+  ],
+  "importer": "products.marketing_analytics.dags.marketing_precompute",
+  "imported": "products.analytics_platform.backend.lazy_computation.lazy_computation_executor",
+  "line_number": 56,
+  "line_contents": "from products.analytics_platform.backend.lazy_computation.lazy_computation_executor import (",
+  "id": 68
+ },
+ {
+  "pair": [
+   "ee",
+   "products.ai_observability"
+  ],
+  "importer": "ee.hogai.tools.read_data.tool",
+  "imported": "products.ai_observability.backend.summarization.utils",
+  "line_number": 34,
+  "line_contents": "from products.ai_observability.backend.summarization.utils import get_summary_cache_key",
+  "id": 69
+ },
+ {
+  "pair": [
+   "products.marketing_analytics",
+   "posthog"
+  ],
+  "importer": "products.marketing_analytics.backend.services.event_suggestions",
+  "imported": "posthog.clickhouse.query_tagging",
+  "line_number": 18,
+  "line_contents": "from posthog.clickhouse.query_tagging import Feature, Product, tags_context",
+  "id": 70
+ },
+ {
+  "pair": [
+   "products.warehouse_sources",
+   "posthog"
+  ],
+  "importer": "products.warehouse_sources.backend.temporal.data_imports.pipelines.pipeline_v3.kafka.consumer",
+  "imported": "posthog.utils",
+  "line_number": 20,
+  "line_contents": "from posthog.utils import get_machine_id",
+  "id": 71
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.logs"
+  ],
+  "importer": "posthog.tasks.scheduled",
+  "imported": "products.logs.backend.facade.tasks",
+  "line_number": 93,
+  "line_contents": "from products.logs.backend.facade.tasks import logs_alert_events_cleanup_task",
+  "id": 72
+ },
+ {
+  "pair": [
+   "products.error_tracking",
+   "posthog"
+  ],
+  "importer": "products.error_tracking.backend.presentation.views.symbol_sets",
+  "imported": "posthog.api.utils",
+  "line_number": 11,
+  "line_contents": "from posthog.api.utils import action",
+  "id": 73
+ },
+ {
+  "pair": [
+   "products.replay_vision",
+   "posthog"
+  ],
+  "importer": "products.replay_vision.backend.quota",
+  "imported": "posthog.settings.utils",
+  "line_number": 14,
+  "line_contents": "from posthog.settings.utils import get_from_env",
+  "id": 74
+ },
+ {
+  "pair": [
+   "products.dashboards",
+   "posthog"
+  ],
+  "importer": "products.dashboards.backend.api.dashboard",
+  "imported": "posthog.models.tagged_item",
+  "line_number": 75,
+  "line_contents": "from posthog.models.tagged_item import TaggedItem",
+  "id": 75
+ },
+ {
+  "pair": [
+   "products.mcp_store",
+   "posthog"
+  ],
+  "importer": "products.mcp_store.backend.proxy",
+  "imported": "posthog.settings",
+  "line_number": 14,
+  "line_contents": "from posthog.settings import SERVER_GATEWAY_INTERFACE",
+  "id": 76
+ },
+ {
+  "pair": [
+   "products.visual_review",
+   "posthog"
+  ],
+  "importer": "products.visual_review.backend.logic",
+  "imported": "posthog.models.user_integration",
+  "line_number": 1565,
+  "line_contents": "from posthog.models.user_integration import UserGitHubIntegration, UserIntegration",
+  "id": 77
+ },
+ {
+  "pair": [
+   "products.ai_observability",
+   "posthog"
+  ],
+  "importer": "products.ai_observability.backend.api.models",
+  "imported": "posthog.api.documentation",
+  "line_number": 8,
+  "line_contents": "from posthog.api.documentation import _FallbackSerializer",
+  "id": 78
+ },
+ {
+  "pair": [
+   "posthog",
+   "products.ai_observability"
+  ],
+  "importer": "posthog.temporal.ai_observability.eval_reports.delivery",
+  "imported": "products.ai_observability.backend.models.evaluation_reports",
+  "line_number": 410,
+  "line_contents": "from products.ai_observability.backend.models.evaluation_reports import EvaluationReport, EvaluationReportRun",
+  "id": 79
+ },
+ {
+  "pair": [
+   "products.conversations",
+   "posthog"
+  ],
+  "importer": "products.conversations.backend.models.team_conversations_slack_config",
+  "imported": "posthog.models.team.extensions",
+  "line_number": 7,
+  "line_contents": "from posthog.models.team.extensions import register_team_extension_signal",
+  "id": 80
+ }
+]

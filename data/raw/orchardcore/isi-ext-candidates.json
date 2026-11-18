@@ -1,0 +1,623 @@
+{
+ "seed": 20261118,
+ "site_frame": 1857,
+ "pair_frame": 456,
+ "excluded_original": 20,
+ "attempts": 70,
+ "rejected": [
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.AzureAI/Startup.cs",
+   "line": 12,
+   "pair": "OrchardCore.AzureAI -> OrchardCore.Deployment.Remote",
+   "ns": "OrchardCore.Deployment",
+   "surface": "internal",
+   "text": "using OrchardCore.Deployment;",
+   "reason": "pair attribution artifact: the using resolves to OrchardCore.Deployment (AddDeployment, Deployment.Abstractions); no Deployment.Remote type is used"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.Queries/Startup.cs",
+   "line": 4,
+   "pair": "OrchardCore.Queries -> OrchardCore.Deployment.Remote",
+   "ns": "OrchardCore.Deployment",
+   "surface": "internal",
+   "text": "using OrchardCore.Deployment;",
+   "reason": "pair attribution artifact: the using resolves to OrchardCore.Deployment (AddDeployment, Deployment.Abstractions); no Deployment.Remote type is used"
+  },
+  {
+   "file": "src/OrchardCore/OrchardCore.Roles.Core/DefaultSystemRoleProvider.cs",
+   "line": 5,
+   "pair": "OrchardCore.Roles -> OrchardCore.Security",
+   "ns": "OrchardCore.Security",
+   "surface": "internal",
+   "text": "using OrchardCore.Security;",
+   "reason": "intra-module: Role and IRole are hosted in OrchardCore.Roles.Abstractions, the source module itself"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.Layers/Drivers/LayerSiteSettingsDisplayDriver.cs",
+   "line": 8,
+   "pair": "OrchardCore.Layers -> OrchardCore.Settings",
+   "ns": "OrchardCore.Settings",
+   "surface": "internal",
+   "text": "using OrchardCore.Settings;",
+   "reason": "pair attribution artifact: the types used are hosted in platform core, none in the target module"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentLocalization/Drivers/ContentCulturePickerNavbarDisplayDriver.cs",
+   "line": 8,
+   "pair": "OrchardCore.ContentLocalization -> OrchardCore.Localization",
+   "ns": "OrchardCore.Localization",
+   "surface": "internal",
+   "text": "using OrchardCore.Localization;",
+   "reason": "pair attribution artifact: the types used are hosted in platform core, none in the target module"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.RateLimits/Startup.cs",
+   "line": 7,
+   "pair": "OrchardCore.RateLimits -> OrchardCore.Deployment.Remote",
+   "ns": "OrchardCore.Deployment",
+   "surface": "internal",
+   "text": "using OrchardCore.Deployment;",
+   "reason": "pair attribution artifact: the using resolves to OrchardCore.Deployment (AddDeployment, Deployment.Abstractions); no Deployment.Remote type is used"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentLocalization/Drivers/LocalizationPartDisplayDriver.cs",
+   "line": 9,
+   "pair": "OrchardCore.ContentLocalization -> OrchardCore.Localization",
+   "ns": "OrchardCore.Localization",
+   "surface": "internal",
+   "text": "using OrchardCore.Localization;",
+   "reason": "pair attribution artifact: the types used are hosted in platform core, none in the target module"
+  },
+  {
+   "file": "src/OrchardCore.Modules/OrchardCore.OpenId/Startup.cs",
+   "line": 36,
+   "pair": "OrchardCore.OpenId -> OrchardCore.Security",
+   "ns": "OrchardCore.Security",
+   "surface": "internal",
+   "text": "using OrchardCore.Security;",
+   "reason": "pair attribution artifact: the types used are hosted in OrchardCore.Roles.Abstractions and platform core, none in the target module"
+  }
+ ],
+ "sample": [
+  {
+   "id": "E1",
+   "file": "src/OrchardCore.Modules/OrchardCore.UrlRewriting/Startup.cs",
+   "line": 7,
+   "pair": "OrchardCore.UrlRewriting -> OrchardCore.Recipes",
+   "ns": "OrchardCore.Recipes",
+   "surface": "internal",
+   "text": "using OrchardCore.Recipes;"
+  },
+  {
+   "id": "E2",
+   "file": "src/OrchardCore.Modules/OrchardCore.Elasticsearch/Migrations/PermissionMigrations.cs",
+   "line": 7,
+   "pair": "OrchardCore.Elasticsearch -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing",
+   "surface": "internal",
+   "text": "using OrchardCore.Indexing;"
+  },
+  {
+   "id": "E3",
+   "file": "src/OrchardCore.Modules/OrchardCore.Search/Deployment/SearchSettingsDeploymentStep.cs",
+   "line": 2,
+   "pair": "OrchardCore.Search -> OrchardCore.Deployment",
+   "ns": "OrchardCore.Deployment",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Deployment;"
+  },
+  {
+   "id": "E4",
+   "file": "src/OrchardCore.Modules/OrchardCore.Facebook/StartupPixel.cs",
+   "line": 7,
+   "pair": "OrchardCore.Facebook -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "internal",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E5",
+   "file": "src/OrchardCore.Modules/OrchardCore.ReCaptcha/Users/Handlers/LoginFormEventEventHandler.cs",
+   "line": 3,
+   "pair": "OrchardCore.ReCaptcha -> OrchardCore.Users",
+   "ns": "OrchardCore.Users",
+   "surface": "core",
+   "text": "using OrchardCore.Users;"
+  },
+  {
+   "id": "E6",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentTypes/Startup.cs",
+   "line": 12,
+   "pair": "OrchardCore.ContentTypes -> OrchardCore.Recipes",
+   "ns": "OrchardCore.Recipes",
+   "surface": "internal",
+   "text": "using OrchardCore.Recipes;"
+  },
+  {
+   "id": "E7",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Sitemaps/ContentTypesSitemapSourceModifiedDateProvider.cs",
+   "line": 4,
+   "pair": "OrchardCore.Contents -> OrchardCore.Sitemaps",
+   "ns": "OrchardCore.Sitemaps.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Sitemaps.Models;"
+  },
+  {
+   "id": "E8",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Liquid/ContentItemFilter.cs",
+   "line": 4,
+   "pair": "OrchardCore.Contents -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E9",
+   "file": "src/OrchardCore.Modules/OrchardCore.Roles/Workflows/Activities/UnassignUserRoleTask.cs",
+   "line": 5,
+   "pair": "OrchardCore.Roles -> OrchardCore.Users",
+   "ns": "OrchardCore.Users.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Users.Services;"
+  },
+  {
+   "id": "E10",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Liquid/ContentAnchorTag.cs",
+   "line": 11,
+   "pair": "OrchardCore.Contents -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E11",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/AdminNodes/ContentTypesAdminNodeDriver.cs",
+   "line": 7,
+   "pair": "OrchardCore.Contents -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "core",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E12",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/UserPickerFieldIndexHandler.cs",
+   "line": 2,
+   "pair": "OrchardCore.ContentFields -> OrchardCore.Contents",
+   "ns": "OrchardCore.Contents.Indexing",
+   "surface": "core",
+   "text": "using OrchardCore.Contents.Indexing;"
+  },
+  {
+   "id": "E13",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Deployment/ExportContentToDeploymentTarget/ExportContentToDeploymentTargetStartup.cs",
+   "line": 8,
+   "pair": "OrchardCore.Contents -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "internal",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E14",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/AuditTrail/Services/ContentAuditTrailEventHandler.cs",
+   "line": 1,
+   "pair": "OrchardCore.Contents -> OrchardCore.AuditTrail",
+   "ns": "OrchardCore.AuditTrail.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.AuditTrail.Services;"
+  },
+  {
+   "id": "E15",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Workflows/Activities/UnpublishContentTask.cs",
+   "line": 6,
+   "pair": "OrchardCore.Contents -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Services;"
+  },
+  {
+   "id": "E16",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentPreview/Handlers/PreviewPartHandler.cs",
+   "line": 8,
+   "pair": "OrchardCore.ContentPreview -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E17",
+   "file": "src/OrchardCore.Modules/OrchardCore.Tenants/Workflows/Activities/SetupTenantTask.cs",
+   "line": 14,
+   "pair": "OrchardCore.Tenants -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Services;"
+  },
+  {
+   "id": "E18",
+   "file": "src/OrchardCore.Modules/OrchardCore.ReverseProxy/Startup.cs",
+   "line": 12,
+   "pair": "OrchardCore.ReverseProxy -> OrchardCore.Settings",
+   "ns": "OrchardCore.Settings.Deployment",
+   "surface": "internal",
+   "text": "using OrchardCore.Settings.Deployment;"
+  },
+  {
+   "id": "E19",
+   "file": "src/OrchardCore/OrchardCore.AzureAI.Core/Models/SearchIndexDefinition.cs",
+   "line": 1,
+   "pair": "OrchardCore.AzureAI -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Indexing.Models;"
+  },
+  {
+   "id": "E20",
+   "file": "src/OrchardCore/OrchardCore.Elasticsearch.Core/Services/ElasticsearchSearchContext.cs",
+   "line": 2,
+   "pair": "OrchardCore.Elasticsearch -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Indexing.Models;"
+  },
+  {
+   "id": "E21",
+   "file": "src/OrchardCore.Modules/OrchardCore.Media.AmazonS3/Startup.cs",
+   "line": 18,
+   "pair": "OrchardCore.Media.AmazonS3 -> OrchardCore.Media",
+   "ns": "OrchardCore.Media.Core.Events",
+   "surface": "core",
+   "text": "using OrchardCore.Media.Core.Events;"
+  },
+  {
+   "id": "E22",
+   "file": "src/OrchardCore.Modules/OrchardCore.Flows/Settings/FlowPartSettingsDisplayDriver.cs",
+   "line": 3,
+   "pair": "OrchardCore.Flows -> OrchardCore.ContentTypes",
+   "ns": "OrchardCore.ContentTypes.Editors",
+   "surface": "abstractions",
+   "text": "using OrchardCore.ContentTypes.Editors;"
+  },
+  {
+   "id": "E23",
+   "file": "src/OrchardCore.Modules/OrchardCore.Sitemaps/Controllers/SitemapIndexController.cs",
+   "line": 8,
+   "pair": "OrchardCore.Sitemaps -> OrchardCore.Admin",
+   "ns": "OrchardCore.Admin",
+   "surface": "internal",
+   "text": "using OrchardCore.Admin;"
+  },
+  {
+   "id": "E24",
+   "file": "src/OrchardCore.Modules/OrchardCore.DataLocalization/Deployment/TranslationsDeploymentStep.cs",
+   "line": 2,
+   "pair": "OrchardCore.DataLocalization -> OrchardCore.Deployment",
+   "ns": "OrchardCore.Deployment",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Deployment;"
+  },
+  {
+   "id": "E25",
+   "file": "src/OrchardCore.Modules/OrchardCore.Markdown/GraphQL/MarkdownFieldQueryObjectType.cs",
+   "line": 8,
+   "pair": "OrchardCore.Markdown -> OrchardCore.Apis.GraphQL",
+   "ns": "OrchardCore.Apis.GraphQL",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Apis.GraphQL;"
+  },
+  {
+   "id": "E26",
+   "file": "src/OrchardCore.Modules/OrchardCore.Users/Deployment/AllUsersDeploymentStepDriver.cs",
+   "line": 1,
+   "pair": "OrchardCore.Users -> OrchardCore.Deployment",
+   "ns": "OrchardCore.Deployment",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Deployment;"
+  },
+  {
+   "id": "E27",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Workflows/Activities/RetrieveContentTask.cs",
+   "line": 5,
+   "pair": "OrchardCore.Contents -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Activities",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Activities;"
+  },
+  {
+   "id": "E28",
+   "file": "src/OrchardCore.Modules/OrchardCore.Forms/Startup.cs",
+   "line": 14,
+   "pair": "OrchardCore.Forms -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Helpers",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Helpers;"
+  },
+  {
+   "id": "E29",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentFields/GraphQL/Types/HtmlFieldQueryObjectType.cs",
+   "line": 8,
+   "pair": "OrchardCore.ContentFields -> OrchardCore.Apis.GraphQL",
+   "ns": "OrchardCore.Apis.GraphQL",
+   "surface": "internal",
+   "text": "using OrchardCore.Apis.GraphQL;"
+  },
+  {
+   "id": "E30",
+   "file": "src/OrchardCore.Modules/OrchardCore.Tenants/Workflows/Activities/CreateTenantTask.cs",
+   "line": 4,
+   "pair": "OrchardCore.Tenants -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Abstractions.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Abstractions.Models;"
+  },
+  {
+   "id": "E31",
+   "file": "src/OrchardCore.Modules/OrchardCore.Autoroute/Startup.cs",
+   "line": 32,
+   "pair": "OrchardCore.Autoroute -> OrchardCore.Sitemaps",
+   "ns": "OrchardCore.Sitemaps.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Sitemaps.Services;"
+  },
+  {
+   "id": "E32",
+   "file": "src/OrchardCore.Modules/OrchardCore.Liquid/Indexing/LiquidPartIndexHandler.cs",
+   "line": 1,
+   "pair": "OrchardCore.Liquid -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Indexing;"
+  },
+  {
+   "id": "E33",
+   "file": "src/OrchardCore.Modules/OrchardCore.Facebook/AdminMenu.cs",
+   "line": 3,
+   "pair": "OrchardCore.Facebook -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "core",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E34",
+   "file": "src/OrchardCore.Modules/OrchardCore.Users/Workflows/Drivers/UserDisabledEventDisplayDriver.cs",
+   "line": 5,
+   "pair": "OrchardCore.Users -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Display",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Display;"
+  },
+  {
+   "id": "E35",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Services/DefaultContentPickerResultProvider.cs",
+   "line": 4,
+   "pair": "OrchardCore.ContentFields -> OrchardCore.ContentLocalization",
+   "ns": "OrchardCore.ContentLocalization",
+   "surface": "abstractions",
+   "text": "using OrchardCore.ContentLocalization;"
+  },
+  {
+   "id": "E36",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Deployment/Download/DownloadController.cs",
+   "line": 6,
+   "pair": "OrchardCore.Contents -> OrchardCore.Admin",
+   "ns": "OrchardCore.Admin",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Admin;"
+  },
+  {
+   "id": "E37",
+   "file": "src/OrchardCore.Modules/OrchardCore.Autoroute/Sitemaps/AutorouteContentTypeProvider.cs",
+   "line": 6,
+   "pair": "OrchardCore.Autoroute -> OrchardCore.Sitemaps",
+   "ns": "OrchardCore.Sitemaps.Builders",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Sitemaps.Builders;"
+  },
+  {
+   "id": "E38",
+   "file": "src/OrchardCore.Modules/OrchardCore.AzureAI/Drivers/AzureAISearchIndexRebuildDeploymentStepDriver.cs",
+   "line": 4,
+   "pair": "OrchardCore.AzureAI -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Indexing;"
+  },
+  {
+   "id": "E39",
+   "file": "src/OrchardCore.Modules/OrchardCore.Lucene/Services/LuceneContentPickerResultProvider.cs",
+   "line": 4,
+   "pair": "OrchardCore.Lucene -> OrchardCore.Indexing",
+   "ns": "OrchardCore.Indexing",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Indexing;"
+  },
+  {
+   "id": "E40",
+   "file": "src/OrchardCore.Modules/OrchardCore.Workflows/Drivers/ForLoopTaskDisplayDriver.cs",
+   "line": 4,
+   "pair": "OrchardCore.Workflows -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E41",
+   "file": "src/OrchardCore.Modules/OrchardCore.Deployment/Controllers/DeploymentPlanController.cs",
+   "line": 15,
+   "pair": "OrchardCore.Deployment -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "core",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E42",
+   "file": "src/OrchardCore.Modules/OrchardCore.Cors/Controllers/AdminController.cs",
+   "line": 5,
+   "pair": "OrchardCore.Cors -> OrchardCore.Admin",
+   "ns": "OrchardCore.Admin",
+   "surface": "internal",
+   "text": "using OrchardCore.Admin;"
+  },
+  {
+   "id": "E43",
+   "file": "src/OrchardCore.Modules/OrchardCore.Roles/Startup.cs",
+   "line": 13,
+   "pair": "OrchardCore.Roles -> OrchardCore.Recipes",
+   "ns": "OrchardCore.Recipes",
+   "surface": "internal",
+   "text": "using OrchardCore.Recipes;"
+  },
+  {
+   "id": "E44",
+   "file": "src/OrchardCore.Modules/OrchardCore.Tenants/Workflows/Activities/DisableTenantTask.cs",
+   "line": 7,
+   "pair": "OrchardCore.Tenants -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Services",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Services;"
+  },
+  {
+   "id": "E45",
+   "file": "src/OrchardCore.Modules/OrchardCore.OpenId/Recipes/OpenIdValidationSettingsStep.cs",
+   "line": 4,
+   "pair": "OrchardCore.OpenId -> OrchardCore.Recipes",
+   "ns": "OrchardCore.Recipes.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Recipes.Models;"
+  },
+  {
+   "id": "E46",
+   "file": "src/OrchardCore.Modules/OrchardCore.Users/AuditTrail/ResetPassword/UserResetPasswordEventHandler.cs",
+   "line": 4,
+   "pair": "OrchardCore.Users -> OrchardCore.AuditTrail",
+   "ns": "OrchardCore.AuditTrail.Services.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.AuditTrail.Services.Models;"
+  },
+  {
+   "id": "E47",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentLocalization/Sitemaps/LocalizedContentItemsQueryProvider.cs",
+   "line": 6,
+   "pair": "OrchardCore.ContentLocalization -> OrchardCore.Sitemaps",
+   "ns": "OrchardCore.Sitemaps.Builders",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Sitemaps.Builders;"
+  },
+  {
+   "id": "E48",
+   "file": "src/OrchardCore.Modules/OrchardCore.Resources/Liquid/StyleBlock.cs",
+   "line": 8,
+   "pair": "OrchardCore.Resources -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E49",
+   "file": "src/OrchardCore.Modules/OrchardCore.Queries/Sql/Controllers/AdminController.cs",
+   "line": 11,
+   "pair": "OrchardCore.Queries -> OrchardCore.Liquid",
+   "ns": "OrchardCore.Liquid",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Liquid;"
+  },
+  {
+   "id": "E50",
+   "file": "src/OrchardCore.Modules/OrchardCore.Sms/Activities/SmsTask.cs",
+   "line": 4,
+   "pair": "OrchardCore.Sms -> OrchardCore.Workflows",
+   "ns": "OrchardCore.Workflows.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Workflows.Models;"
+  },
+  {
+   "id": "E51",
+   "file": "src/OrchardCore.Modules/OrchardCore.Lists/AdminNodes/ListsAdminNode.cs",
+   "line": 1,
+   "pair": "OrchardCore.Lists -> OrchardCore.AdminMenu",
+   "ns": "OrchardCore.AdminMenu.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.AdminMenu.Models;"
+  },
+  {
+   "id": "E52",
+   "file": "src/OrchardCore/OrchardCore.Lucene.Core/Services/LuceneSearchService.cs",
+   "line": 5,
+   "pair": "OrchardCore.Lucene -> OrchardCore.Search",
+   "ns": "OrchardCore.Search.Abstractions",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Search.Abstractions;"
+  },
+  {
+   "id": "E53",
+   "file": "src/OrchardCore.Modules/OrchardCore.Contents/Deployment/AddToDeploymentPlan/AddToDeploymentPlanController.cs",
+   "line": 4,
+   "pair": "OrchardCore.Contents -> OrchardCore.Admin",
+   "ns": "OrchardCore.Admin",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Admin;"
+  },
+  {
+   "id": "E54",
+   "file": "src/OrchardCore.Modules/OrchardCore.CustomSettings/Deployment/CustomSettingsDeploymentStepDriver.cs",
+   "line": 3,
+   "pair": "OrchardCore.CustomSettings -> OrchardCore.Deployment",
+   "ns": "OrchardCore.Deployment",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Deployment;"
+  },
+  {
+   "id": "E55",
+   "file": "src/OrchardCore.Modules/OrchardCore.Facebook/Widgets/Settings/FacebookPluginPartSettingsDisplayDriver.cs",
+   "line": 3,
+   "pair": "OrchardCore.Facebook -> OrchardCore.ContentTypes",
+   "ns": "OrchardCore.ContentTypes.Editors",
+   "surface": "abstractions",
+   "text": "using OrchardCore.ContentTypes.Editors;"
+  },
+  {
+   "id": "E56",
+   "file": "src/OrchardCore.Modules/OrchardCore.Search/Deployment/SearchSettingsDeploymentSource.cs",
+   "line": 2,
+   "pair": "OrchardCore.Search -> OrchardCore.Deployment",
+   "ns": "OrchardCore.Deployment",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Deployment;"
+  },
+  {
+   "id": "E57",
+   "file": "src/OrchardCore.Modules/OrchardCore.Placements/Startup.cs",
+   "line": 7,
+   "pair": "OrchardCore.Placements -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "internal",
+   "text": "using OrchardCore.Navigation;"
+  },
+  {
+   "id": "E58",
+   "file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Settings/LocalizationSetContentPickerFieldSettingsDriver.cs",
+   "line": 3,
+   "pair": "OrchardCore.ContentFields -> OrchardCore.ContentTypes",
+   "ns": "OrchardCore.ContentTypes.Editors",
+   "surface": "abstractions",
+   "text": "using OrchardCore.ContentTypes.Editors;"
+  },
+  {
+   "id": "E59",
+   "file": "src/OrchardCore.Modules/OrchardCore.Users/Drivers/UserMenuNavbarDisplayDriver.cs",
+   "line": 1,
+   "pair": "OrchardCore.Users -> OrchardCore.Admin",
+   "ns": "OrchardCore.Admin.Models",
+   "surface": "abstractions",
+   "text": "using OrchardCore.Admin.Models;"
+  },
+  {
+   "id": "E60",
+   "file": "src/OrchardCore.Modules/OrchardCore.Media/MediaCacheAdminMenu.cs",
+   "line": 2,
+   "pair": "OrchardCore.Media -> OrchardCore.Navigation",
+   "ns": "OrchardCore.Navigation",
+   "surface": "core",
+   "text": "using OrchardCore.Navigation;"
+  }
+ ]
+}

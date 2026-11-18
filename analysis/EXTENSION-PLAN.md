@@ -86,4 +86,19 @@ adversarial review reads the post-convention findings.
 
 Append-only. Any departure from this plan is logged here with date and reason.
 
-(none yet)
+- 2026-11-18, E3. Draw rejections were stricter than in the frozen samples, which
+  kept some sites of these kinds: namespace-declaration lines (forem, mastodon: 3),
+  test-support files the frame's path filter misses (kibana: 4, ofbiz-framework: 1),
+  references attributed to a module that hosts no type used in the file
+  (OrchardCore: 8), and a dead import and a docblock-only mention (magento2: 2).
+  Every rejection is logged per site and replaced by the next draw of the same
+  seeded stream. Reason: the plan said "scan artifacts" without defining them.
+- 2026-11-18, E3. kibana pairs were drawn with replacement (sites deduplicated),
+  where the frozen draw kept 20 distinct pairs. magento2 drew pairs without
+  replacement within the new 60. Reason: the plan did not fix this choice.
+- 2026-11-18, E3. The per-site labels were assigned by LLM raters and tallied into
+  `data/derived/isi_ext_<repo>.json`; only the draws are script-reproducible. The
+  tallies are recomputable from the label column of each `isi-sample-ext.md`.
+- 2026-11-18, E2. The PHP cross-check added a stricter "code-backed" variant that
+  drops module pairs resting on an import used only in a docblock. Reported next
+  to the planned comparison, not in place of it.
