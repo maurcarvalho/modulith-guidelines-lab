@@ -1,0 +1,136 @@
+{
+ "repo": "getsentry/sentry",
+ "url": "https://github.com/getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "clone_date": "2026-07-17",
+ "scope": "4346 mapped non-migration .py files under src/sentry (frozen map exclusions)",
+ "custom_signal_definitions": 70,
+ "counts": {
+  "apps_get_model_sites": 13,
+  "cross_module_import_sites_into_rpc_service_packages": 837,
+  "cross_module_import_sites_total": 13336,
+  "hybrid_cloud_fk_cross_module": 50,
+  "hybrid_cloud_fk_cross_named_to_named": 17,
+  "hybrid_cloud_fk_cross_named_to_residual": 16,
+  "hybrid_cloud_fk_cross_residual_to_named": 17,
+  "hybrid_cloud_fk_sites": 72,
+  "hybrid_cloud_fk_unresolved": 0,
+  "import_string_or_import_module_sites": 38,
+  "outbox_category_reference_sites": 117,
+  "outbox_receiver_sites": 23,
+  "registry_register_decorator_sites": 310,
+  "rpc_create_delegation_sites": 36,
+  "rpc_method_decorator_sites": 243,
+  "rpc_model_classes": 95,
+  "rpc_service_classes": 36,
+  "settings_dotted_path_strings": 324,
+  "signal_connect_sites": 163,
+  "signal_receiver_decorator_sites": 58,
+  "signal_send_sites": 91,
+  "silo_decorator_sites": 1134,
+  "string_fk_cross_module": 91,
+  "string_fk_cross_named_to_named": 8,
+  "string_fk_cross_named_to_residual": 71,
+  "string_fk_cross_residual_to_named": 12,
+  "string_fk_sites": 367,
+  "string_fk_unresolved": 0,
+  "task_definitions": 295,
+  "task_name_string_registrations": 290,
+  "taskworker_import_strings": 145,
+  "taskworker_schedule_task_name_strings": 60
+ },
+ "silo_decorator_kinds": {
+  "endpoint": 647,
+  "view": 138,
+  "model": 296,
+  "function": 53
+ },
+ "named_vs_residual": {
+  "apps_get_model_sites": {
+   "residual": 9,
+   "named": 4
+  },
+  "import_string_or_import_module_sites": {
+   "residual": 32,
+   "named": 6
+  },
+  "outbox_category_reference_sites": {
+   "residual": 45,
+   "named": 72
+  },
+  "outbox_receiver_sites": {
+   "residual": 23
+  },
+  "registry_register_decorator_sites": {
+   "residual": 104,
+   "named": 206
+  },
+  "rpc_create_delegation_sites": {
+   "residual": 8,
+   "named": 28
+  },
+  "rpc_method_decorator_sites": {
+   "residual": 81,
+   "named": 162
+  },
+  "rpc_model_classes": {
+   "residual": 40,
+   "named": 55
+  },
+  "rpc_service_classes": {
+   "residual": 8,
+   "named": 28
+  },
+  "signal_connect_sites": {
+   "residual": 136,
+   "named": 27
+  },
+  "signal_receiver_decorator_sites": {
+   "residual": 28,
+   "named": 30
+  },
+  "signal_send_sites": {
+   "residual": 48,
+   "named": 43
+  },
+  "silo_decorator_sites": {
+   "residual": 546,
+   "named": 588
+  },
+  "task_definitions": {
+   "residual": 139,
+   "named": 156
+  },
+  "task_name_string_registrations": {
+   "residual": 138,
+   "named": 152
+  }
+ },
+ "cross_module_fk_pairs_top_string_plus_hybrid": {
+  "sentry_core->users": 26,
+  "sentry_apps->sentry_core": 10,
+  "explore->sentry_core": 9,
+  "workflow_engine->sentry_core": 9,
+  "hybridcloud->sentry_core": 8,
+  "integrations->sentry_core": 8,
+  "seer->sentry_core": 8,
+  "explore->users": 7,
+  "incidents->sentry_core": 7,
+  "discover->sentry_core": 5,
+  "notifications->sentry_core": 5,
+  "preprod->sentry_core": 4,
+  "users->sentry_core": 3,
+  "data_secrecy->users": 2,
+  "flags->sentry_core": 2,
+  "hybridcloud->users": 2,
+  "incidents->snuba": 2,
+  "insights->sentry_core": 2,
+  "sentry_core->integrations": 2,
+  "sentry_apps->users": 2,
+  "snuba->sentry_core": 2,
+  "data_secrecy->sentry_core": 1,
+  "discover->users": 1,
+  "discover->explore": 1,
+  "insights->users": 1
+ }
+}

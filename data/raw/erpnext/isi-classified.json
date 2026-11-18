@@ -1,0 +1,197 @@
+{
+ "repo": "frappe/erpnext",
+ "url": "https://github.com/frappe/erpnext.git",
+ "sha": "ca5bec2b77b34c92f48eaa89ab258806c952dd3b",
+ "clone_date": "2026-07-17",
+ "seed": 20261118,
+ "levels": {
+  "contract": 11,
+  "model": 2,
+  "functional": 7,
+  "intrusive": 0
+ },
+ "isi": 0.55,
+ "utility_sites": 10,
+ "sites": [
+  {
+   "n": 1,
+   "pair": "stock->manufacturing",
+   "file": "erpnext/stock/doctype/stock_entry/stock_entry.py",
+   "line": 1167,
+   "level": "functional",
+   "branch": "Q2 transactional",
+   "utility_convention": false
+  },
+  {
+   "n": 2,
+   "pair": "assets->accounts",
+   "file": "erpnext/assets/doctype/asset/asset.py",
+   "line": 979,
+   "level": "functional",
+   "branch": "Q2 transactional",
+   "utility_convention": false
+  },
+  {
+   "n": 3,
+   "pair": "accounts->core",
+   "file": "erpnext/accounts/doctype/bank_clearance/bank_clearance.py",
+   "line": 14,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config lookup)",
+   "utility_convention": true
+  },
+  {
+   "n": 4,
+   "pair": "assets->core",
+   "file": "erpnext/assets/doctype/asset_capitalization/services/gl_composer.py",
+   "line": 8,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config/feature flag)",
+   "utility_convention": true
+  },
+  {
+   "n": 5,
+   "pair": "core->utilities",
+   "file": "erpnext/controllers/queries.py",
+   "line": 30,
+   "level": "contract",
+   "branch": "Q4 plain call, plain values; Section 4 utility convention (generic query helper)",
+   "utility_convention": true
+  },
+  {
+   "n": 6,
+   "pair": "selling->subcontracting",
+   "file": "erpnext/selling/doctype/sales_order/services/subcontracting.py",
+   "line": 58,
+   "level": "functional",
+   "branch": "Q2 sequential/transactional",
+   "utility_convention": false
+  },
+  {
+   "n": 7,
+   "pair": "selling->stock",
+   "file": "erpnext/selling/doctype/customer/customer.py",
+   "line": 31,
+   "level": "functional",
+   "branch": "Q2 shared business rule",
+   "utility_convention": false
+  },
+  {
+   "n": 8,
+   "pair": "assets->stock",
+   "file": "erpnext/assets/doctype/asset_capitalization/asset_capitalization.py",
+   "line": 32,
+   "level": "functional",
+   "branch": "Q2 business algorithm (valuation); not a domain-free helper",
+   "utility_convention": false
+  },
+  {
+   "n": 9,
+   "pair": "accounts->core",
+   "file": "erpnext/accounts/doctype/account/account.py",
+   "line": 10,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config lookup)",
+   "utility_convention": true
+  },
+  {
+   "n": 10,
+   "pair": "assets->accounts",
+   "file": "erpnext/assets/doctype/asset_depreciation_schedule/deppreciation_schedule_controller.py",
+   "line": 17,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives (connascence of position)",
+   "utility_convention": false
+  },
+  {
+   "n": 11,
+   "pair": "setup->stock",
+   "file": "erpnext/setup/doctype/item_group/item_group.py",
+   "line": 20,
+   "level": "model",
+   "branch": "Q3 internal domain model (connascence of type)",
+   "utility_convention": false
+  },
+  {
+   "n": 12,
+   "pair": "subcontracting->core",
+   "file": "erpnext/subcontracting/doctype/subcontracting_receipt/services/gl_composer.py",
+   "line": 21,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config/feature flag)",
+   "utility_convention": true
+  },
+  {
+   "n": 13,
+   "pair": "assets->accounts",
+   "file": "erpnext/assets/doctype/asset/depreciation.py",
+   "line": 27,
+   "level": "functional",
+   "branch": "Q2 transactional",
+   "utility_convention": false
+  },
+  {
+   "n": 14,
+   "pair": "assets->core",
+   "file": "erpnext/assets/doctype/asset_capitalization/asset_capitalization.py",
+   "line": 12,
+   "level": "contract",
+   "branch": "Q4 plain call; Section 4 utility convention (generic input normalization)",
+   "utility_convention": true
+  },
+  {
+   "n": 15,
+   "pair": "accounts->core",
+   "file": "erpnext/accounts/report/consolidated_trial_balance/consolidated_trial_balance.py",
+   "line": 8,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config lookup)",
+   "utility_convention": true
+  },
+  {
+   "n": 16,
+   "pair": "assets->core",
+   "file": "erpnext/assets/doctype/asset_repair/services/gl_composer.py",
+   "line": 8,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config/feature flag)",
+   "utility_convention": true
+  },
+  {
+   "n": 17,
+   "pair": "accounts->stock",
+   "file": "erpnext/accounts/services/child_item_update.py",
+   "line": 13,
+   "level": "functional",
+   "branch": "Q2 shared business behavior",
+   "utility_convention": false
+  },
+  {
+   "n": 18,
+   "pair": "buying->accounts",
+   "file": "erpnext/buying/doctype/purchase_order/purchase_order.py",
+   "line": 43,
+   "level": "model",
+   "branch": "Q3 internal domain model (connascence of type)",
+   "utility_convention": false
+  },
+  {
+   "n": 19,
+   "pair": "stock->core",
+   "file": "erpnext/stock/stock_ledger.py",
+   "line": 28,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config lookup / feature flag)",
+   "utility_convention": true
+  },
+  {
+   "n": 20,
+   "pair": "core->accounts",
+   "file": "erpnext/controllers/accounts_controller.py",
+   "line": 1165,
+   "level": "contract",
+   "branch": "Q4 plain call, primitives; Section 4 utility convention (config lookup)",
+   "utility_convention": true
+  }
+ ]
+}

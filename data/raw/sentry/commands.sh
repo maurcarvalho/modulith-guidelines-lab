@@ -76,3 +76,85 @@ head -60 workdir/sentry/tools/flake8_plugin.py                        # S005/S00
 git -C workdir/sentry log -2000 --format='%H %P' | awk 'NF>2' | wc -l   # 2 merge commits / 2000
 git -C workdir/sentry log --no-merges -500 --format='%s' | grep -cE '\(#[0-9]+\)$'  # 491/500
 # -> squash
+
+# ==============================================================================
+# HELD-OUT REPLICATION, FULL EVALUATION (2026-11-18), executed from the lab root
+# Repo: getsentry/sentry   URL: https://github.com/getsentry/sentry
+# SHA:  cd97a3d139ee7bbd1f8c983824435d574fd0d578   Clone date: 2026-07-17
+# Tools: git 2.50.1, python3.13 3.13.0, grimp 3.15, networkx 3.6.1, ripgrep 14.1.1
+# Frozen map consumed as is: data/module-maps/sentry.json (36 named + sentry_core)
+# LOC: reused from the screening cloc runs above (same SHA); not recomputed.
+# ==============================================================================
+
+# --- 11. verify pin ------------------------------------------------------------
+git -C workdir/sentry rev-parse HEAD   # cd97a3d139ee7bbd1f8c983824435d574fd0d578
+
+# --- 12. actual graph (grimp, tool-resolved) + graph metrics --------------------
+# The script builds a shadow copy of src/sentry/**/*.py in workdir/sentry-shadow and
+# adds 98 empty __init__.py files: grimp skips implicit namespace subpackages and
+# would drop 542 of the 4,556 mapped files. Synthetic nodes are removed again.
+python3.13 scripts/sentry_graph.py workdir/sentry data/module-maps/sentry.json \
+  data/raw/sentry/graph.json workdir/sentry-shadow
+# -> files 4556 (named 2608, coverage 0.5724); 37-node partition: 276 module edges,
+#    1 SCC of 36, median fan-in 5 / fan-out 6, instability_mean 0.5446,
+#    attraction 0.973 (sentry_core), Q 0.2485, complexity_concentration 17.2631,
+#    13,336 cross-module import sites (graph_sites.json). Named-only: 206 edges,
+#    SCC of 23, attraction 0.5278 (users), Q 0.6131, concentration 6.3311.
+
+# --- 13. CCI (Amendment 2 pattern + the screening service accounts) -------------
+# cci-map.json / cci-named-map.json derived mechanically from the frozen map:
+# module-owned tests mirrored (tests/sentry/<app>/**), residual last (first-match),
+# canonical excludes kept except tests/**.
+python3.13 - <<'PY'
+import json
+mm = json.load(open('data/module-maps/sentry.json'))
+def with_tests(globs):
+    return globs + [g.replace('src/sentry/', 'tests/sentry/', 1) for g in globs]
+exclude = [g for g in mm['exclude'] if g != 'tests/**']
+named = {k: with_tests(v) for k, v in mm['modules'].items()}
+hdr = {"derived_from": "data/module-maps/sentry.json (mechanical; see commands.sh)",
+       "repo": mm["repo"], "url": mm["url"], "sha": mm["sha"], "clone_date": mm["clone_date"]}
+full = dict(named); full[mm['residual']] = with_tests(mm['residual_globs'])
+json.dump({**hdr, "modules": full, "exclude": exclude}, open('data/raw/sentry/cci-map.json', 'w'), indent=1)
+json.dump({**hdr, "variant": "named-apps-only (residual dropped)", "modules": named, "exclude": exclude},
+          open('data/raw/sentry/cci-named-map.json', 'w'), indent=1)
+PY
+BOTS='\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|getsentry-bot|bot@sentry\.io|bot@getsentry\.com'
+python3.13 scripts/git_cci.py --repo workdir/sentry --map data/raw/sentry/cci-map.json \
+  --pin-date 2026-07-17 --apply-excludes --exclude-authors "$BOTS" > data/raw/sentry/cci.json
+# -> n50 0.40, n200 0.33, months12 0.2661 (8741), all-history 0.1673 (48926); 1820 bot commits excluded
+python3.13 scripts/git_cci.py --repo workdir/sentry --map data/raw/sentry/cci-named-map.json \
+  --pin-date 2026-07-17 --apply-excludes --exclude-authors "$BOTS" > data/raw/sentry/cci-named.json
+# -> named-apps-only: n50 0.22, n200 0.195, months12 0.1838 (5288), all-history 0.1632 (17518)
+PYTHONPATH=scripts python3.13 scripts/sentry_cci_per_pr.py workdir/sentry data/raw/sentry/cci-map.json \
+  2026-07-17 "$BOTS" > data/raw/sentry/cci-per-pr.json
+# -> per-PR == per-commit (squash, 1 PR per commit): n50 0.40, n200 0.33, months12 0.2661
+
+# --- 14. runtime channels (counted, never merged into edges) --------------------
+PYTHONPATH=scripts python3.13 scripts/sentry_channels.py workdir/sentry data/module-maps/sentry.json \
+  data/raw/sentry/graph_sites.json > data/raw/sentry/channels.json
+# -> string FK 367 sites / 91 cross-module; HybridCloudForeignKey 72 / 50; signals:
+#    58 @receiver, 163 connect, 91 send; tasks: 295 definitions, 290 name strings,
+#    145 import strings, 60 schedule strings; silo decorators 1134; RPC: 36 services,
+#    243 methods, 95 DTO classes; outbox 117 category refs
+
+# --- 15. contract stability (two latest repo-global minor tags) -----------------
+git -C workdir/sentry tag | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -5   # ... 26.6.0 26.7.0
+for t in 26.6.0 26.7.0; do mkdir -p workdir/sentry-$t; \
+  git -C workdir/sentry archive $t -- ':(glob)src/sentry/**/*.py' | tar -x -C workdir/sentry-$t; done
+PYTHONPATH=scripts python3.13 scripts/sentry_contract_stability.py data/module-maps/sentry.json \
+  workdir/sentry-26.6.0 workdir/sentry-26.7.0 26.6.0 26.7.0 > data/raw/sentry/contract-stability.json
+# -> 17601 / 17845 retained = 0.9863 (named-only 0.9905)
+rm -rf workdir/sentry-26.6.0 workdir/sentry-26.7.0
+
+# --- 16. ISI sample (two-stage weighted, seed 20261118) -------------------------
+python3.13 scripts/sentry_isi_sample.py data/raw/sentry/graph_sites.json data/raw/sentry/isi-drawn.json
+# -> 20 sites; classification in data/raw/sentry/isi-sample.md:
+#    contract 9 / model 9 / functional 2 / intrusive 0 -> ISI 0.45 (unverified first pass)
+
+# --- 17. Study A adoption evidence (data/raw/sentry/adoption.json) --------------
+grep -cE '^/src/sentry/[a-z_]+/' workdir/sentry/.github/CODEOWNERS                    # 317
+ls -d workdir/sentry/src/sentry/*/migrations | wc -l                                  # 16
+grep -n 'paths-filter\|Selective testing' workdir/sentry/.github/workflows/backend.yml
+grep -n -iE 'statsd|datadog|prometheus|sentry-sdk' workdir/sentry/pyproject.toml
+grep -n 'version bits' workdir/sentry/src/sentry/hybridcloud/rpc/service.py           # line 792

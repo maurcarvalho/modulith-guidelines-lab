@@ -1,0 +1,30 @@
+{
+  "repo": "saleor/saleor",
+  "url": "https://github.com/saleor/saleor.git",
+  "sha": "5656e26e190fd42a022145591e01edec264ae398",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "as recorded at screening (data/screening/saleor.json): Django INSTALLED_APPS (saleor/settings.py:296-340) declares 27 local app units, identity only, no inter-app dependency declarations; recorded as 'other'",
+    "boundary_enforcement": "as recorded at screening: no .importlinter, no [tool.importlinter] in pyproject.toml or setup.cfg; ruff has no banned-import boundary rules; .semgrep/ holds best-practice, correctness (celery, django), and security rules, none about inter-app imports; AGENTS.md bans Django signals as a written rule without a lint",
+    "boundary_ci_blocking": "null because boundary_enforcement = none (.github/workflows: tests-and-linters, graphql-inspector for the external schema, migration checks, release and deploy jobs)",
+    "codeowners_per_module": ".github/CODEOWNERS has one line, '* <one engineering team>': no per-module ownership",
+    "lint_budgets_per_module": "single repo-wide ruff and mypy configuration in pyproject.toml; the only mypy override is ignore_errors for saleor.*.migrations.* (pyproject.toml:261-263); no per-app budgets",
+    "schema_separation": "Django-native per-app migration ownership: 26 saleor/<app>/migrations directories; one shared PostgreSQL database; cross-app schema coupling is direct: 46 cross-app string foreign keys in non-migration model files (data/raw/saleor/channels.json), plus imported-model foreign keys",
+    "versioned_contracts": "no inter-module event or schema version fields or registries; saleor/webhook/payload_helpers.py:25 stamps outgoing payloads with the release version for external consumers, and graphql-inspector diffs the external GraphQL schema: both are client-facing and do not count per the field definition",
+    "compensation_logic": "case-insensitive search for outbox|saga|compensat over non-test saleor/**/*.py hits only saleor/order/utils.py (a gift_card_compensation price variable); no saga, compensation, or outbox pattern by name. Near miss noted: webhook deliveries are persisted (EventDelivery) and dispatched on commit via saleor/core/utils/events.py call_event, toward external apps, not between modules",
+    "ci_scope": ".github/workflows/tests-and-linters.yml triggers on pull_request with paths '**.py', Dockerfile, 'saleor/**', pyproject.toml: area-level path filters; the whole test suite runs on any Python change; not module-graph-driven",
+    "observability": "pyproject.toml:73-76 pins opentelemetry-api, opentelemetry-sdk, opentelemetry-semantic-conventions, opentelemetry-distro[otlp]; saleor/core/telemetry/ wraps tracer and meter; sentry-sdk (pyproject.toml:65) is error tracking",
+    "observability_module_attributed": "saleor/core/telemetry/utils.py:22-24 defines two instrumentation scopes only (saleor.core, saleor.service); tracer and meter use sits in core, graphql, and webhook; no per-app scope or label"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "repo": "pimcore/pimcore",
+  "url": "https://github.com/pimcore/pimcore.git",
+  "sha": "8c45ef1975025a63565cd4766ce259d0301581dd",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "screening fact (data/screening/pimcore.json): seven Symfony bundle classes under bundles/*/src/Pimcore*Bundle.php plus dedicated PSR-4 prefixes in the root composer.json; no per-bundle composer.json, so units are declared and edges are not",
+    "boundary_enforcement": "screening fact: no deptrac/phparkitect/phpat config; phpstan.neon includes only ergebnis rules, phpstan-symfony, parameters and a baseline (no layer rules); composer.json has no boundary tool",
+    "boundary_ci_blocking": "null because boundary_enforcement = none (.github/workflows/static-analysis.yaml and psalm.yml run generic static analysis only)",
+    "codeowners_per_module": ".github/CODEOWNERS holds one rule, for .github/workflows/ only",
+    "lint_budgets_per_module": "phpstan-baseline.neon is one repo-global baseline",
+    "schema_separation": "migration ownership is per unit: lib/Migrations, bundles/CoreBundle/src/Migrations, bundles/GenericExecutionEngineBundle/src/Migrations, bundles/UuidBundle/src/Migrations; SeoBundle and UuidBundle ship their own install.sql/uninstall.sql under src/Resources, ApplicationLoggerBundle creates its tables in src/Installer.php; one shared database, base schema in bundles/InstallBundle/dump/install.sql",
+    "versioned_contracts": "lib/Messenger/*Message.php and lib/Event/*Events.php carry no version fields or registry (grep -rniE 'schema_?version|message_?version|eventVersion' over lib bundles models: 0 hits)",
+    "compensation_logic": "grep -rliE 'outbox|saga|compensat' over lib bundles models: one hit, models/Asset/MetaData/EmbeddedMetaDataTrait.php (exposure compensation metadata, unrelated)",
+    "ci_scope": ".github/workflows/static-analysis.yaml and codeception.yaml run the full matrix on every pull request; paths-ignore covers only doc/** and bundles/**/public/**",
+    "observability": "no open-telemetry/prometheus/statsd/datadog package in composer.json require; grep -rliE 'opentelemetry|prometheus|statsd' over lib bundles models: 0 hits"
+  }
+}

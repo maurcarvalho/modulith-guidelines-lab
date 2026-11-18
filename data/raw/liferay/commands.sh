@@ -104,3 +104,124 @@ EOF
 head -12 workdir/liferay/modules/apps/blogs/blogs-api/bnd.bnd        # Bundle-SymbolicName + Export-Package
 head -8  workdir/liferay/modules/apps/blogs/blogs-service/build.gradle  # per-bundle dependency list
 grep -n "baseline" workdir/liferay/modules/build.gradle | head -3    # com.liferay.baseline (bnd baseline semver check)
+
+# =============================================================================
+# HELD-OUT REPLICATION (extension E1), full evaluation, 2026-11-18
+# Clone URL: https://github.com/liferay/liferay-portal.git
+# Pinned SHA: 95cae24eab26962f806ee68250fc9379e76b2a3e   Clone date: 2026-07-17
+# Frozen map consumed as-is: data/module-maps/liferay.json (1,696 bundles).
+# Tools: git 2.50.1, python3.13 3.13.0 (stdlib only), cloc 2.10 (screening LOC reused).
+# =============================================================================
+
+# --- History for CCI (the screening clone is depth 1) -------------------------
+git -C workdir/liferay rev-parse HEAD   # 95cae24eab26962f806ee68250fc9379e76b2a3e
+git -C workdir/liferay -c gc.auto=0 fetch --depth 600 --filter=blob:none origin 95cae24eab26962f806ee68250fc9379e76b2a3e
+git -C workdir/liferay -c gc.auto=0 fetch --shallow-since=2025-07-01 --filter=blob:none origin 95cae24eab26962f806ee68250fc9379e76b2a3e
+git -C workdir/liferay rev-list --count HEAD   # 82520; oldest commit 2025-07-02
+# One shallow boundary commit, dated before the 12-month cutoff (2025-07-17), so
+# its whole-tree "root" diff never enters a reported window.
+
+# --- Declared graph, actual graph, public surface, giant sampling, ISI draw ---
+python3.13 scripts/liferay_graph.py
+# -> data/raw/liferay/graph.json, sampling.json, isi_candidates.json (seed 20261118)
+# Spot verification (scan-verified tier): 6 seeded random edges checked against
+# their declaring build.gradle line, plus a negative control showing the
+# instrument is not vacuous (1,889 edges would be violations if only project()
+# lines counted as declared; 43 edges rest on .iml entries of Ant-built bundles).
+python3.13 - <<'PY'
+import json, random
+g = json.load(open('data/raw/liferay/graph.json'))
+r = random.Random(20261118)
+for k in r.sample(sorted(g['edge_sites']), 6):
+    print(k, g['edge_sites'][k], g['declared_edges'].get(k))
+print(sum(1 for k in g['edge_sites'] if not any(x.startswith('gradle-project') for x in g['declared_edges'].get(k, []))))
+print(sum(1 for k in g['edge_sites'] if g['declared_edges'].get(k) == ['iml-module']))
+PY
+# Enforcement evidence: compile classpath is non-transitive for bundle projects
+sed -n 2205,2215p workdir/liferay/modules/sdk/gradle-plugins-defaults/src/main/java/com/liferay/gradle/plugins/defaults/LiferayOSGiDefaultsPlugin.java
+
+# --- Runtime-coupling channels (counted, never merged into edges) -------------
+python3.13 scripts/liferay_channels.py > data/raw/liferay/channels.json
+
+# --- CCI (Amendment 2 pattern + audited service account liferay-release) ------
+git -C workdir/liferay log --no-merges --since=2025-07-17 --format='%an <%ae>' | sort | uniq -c | sort -rn | head -25
+git -C workdir/liferay log --no-merges --author='eng-release-team' --oneline | wc -l   # 28 ("Update Translations")
+P='\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|liferay-release|eng-release-team'
+python3.13 scripts/git_cci.py --repo workdir/liferay --map data/module-maps/liferay.json \
+  --pin-date 2026-07-17 --exclude-authors "$P" > data/raw/liferay/cci.json          # headline
+python3.13 scripts/git_cci.py --repo workdir/liferay --map data/module-maps/liferay.json \
+  --pin-date 2026-07-17 --exclude-authors "$P" --apply-excludes > data/raw/liferay/cci_apply_excludes.json   # sensitivity
+# Sensitivity: release-tooling commits identified by SUBJECT under the
+# integrator's identity ("artifact:ignore <bundle>", source-formatter "SF").
+git -C workdir/liferay log --no-merges --author='brian.chan' --format='%s' | sed -E 's/^LP[DS]-[0-9]+ ?//' | cut -c1-25 | sort | uniq -c | sort -rn | head -8
+python3.13 - <<'PY' > data/raw/liferay/cci_releng_sensitivity.json
+import json, re, subprocess, sys
+sys.path.insert(0, "scripts")
+from git_cci import match_module
+mm = json.load(open("data/module-maps/liferay.json"))
+bot = re.compile(r"\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|liferay-release|eng-release-team", re.I)
+releng = re.compile(r"^(LP[DS]-\d+ )?(artifact:\w+|(auto )?SF\b)", re.I)
+p = subprocess.Popen(["git", "log", "--name-only", "--no-renames", "--no-merges",
+                      "--pretty=format:@%H|%cI|%an|%ae|%s"], cwd="workdir/liferay",
+                     stdout=subprocess.PIPE, text=True, errors="replace")
+commits, cur = [], None
+for line in p.stdout:
+    line = line.rstrip("\n")
+    if line.startswith("@"):
+        sha, date, an, ae, subj = line[1:].split("|", 4)
+        cur = (date, subj, set(), an + "|" + ae)
+        commits.append(cur)
+    elif line.strip():
+        m = match_module(line.strip(), mm["modules"])
+        if m:
+            cur[2].add(m)
+commits = [c for c in commits if not bot.search(c[3])]
+dropped = [c for c in commits if releng.search(c[1])]
+q = [c for c in commits if c[2] and not releng.search(c[1])]
+cut = "2025-07-17"
+def cci(w):
+    span = [len(c[2]) for c in w]
+    return {"commits_counted": len(w), "multi_module": sum(s >= 2 for s in span),
+            "cci": round(sum(s >= 2 for s in span) / len(w), 4),
+            "mean_span": round(sum(span) / len(w), 3)}
+print(json.dumps({"repo": "liferay/liferay-portal", "url": "https://github.com/liferay/liferay-portal.git",
+  "sha": "95cae24eab26962f806ee68250fc9379e76b2a3e", "clone_date": "2026-07-17",
+  "subject_pattern_dropped": releng.pattern, "releng_commits_dropped": len(dropped),
+  "releng_dropped_by_kind": {"artifact": sum("artifact:" in c[1] for c in dropped),
+                             "sf": sum("artifact:" not in c[1] for c in dropped)},
+  "n50": cci(q[:50]), "n200": cci(q[:200]),
+  "months12": cci([c for c in q if c[0][:10] >= cut])}, indent=1))
+PY
+
+# --- Contract stability (two latest quarterly release tags at or before pin) --
+TMP="$(mktemp -d)"
+git -C workdir/liferay ls-remote --tags origin | grep -v '\^{}' | awk '{print $2}' | sed 's#refs/tags/##' > "$TMP/tags.txt"
+grep -E '^20[0-9]{2}\.q' "$TMP/tags.txt"   # 2026.q1.0 2026.q2.0 2026.q3.0 (q3 postdates the pin)
+git -C workdir/liferay -c gc.auto=0 fetch --depth 1 --filter=blob:none --no-tags origin \
+  refs/tags/2026.q1.0:refs/tags/2026.q1.0 refs/tags/2026.q2.0:refs/tags/2026.q2.0
+git -C workdir/liferay rev-list --count HEAD   # still 82520 (tags sit on release branches, not ancestors of HEAD)
+for t in 2026.q1.0 2026.q2.0; do
+  git -C workdir/liferay ls-tree -r $t | grep -E '(/bnd\.bnd|/packageinfo)$' \
+    | grep -E '	(modules/(apps|core|dxp|util)/|portal-kernel/|portal-impl/|util-)' | awk '{print $3}'
+done | sort -u > "$TMP/blobs.txt"
+git -C workdir/liferay -c gc.auto=0 -c fetch.negotiationAlgorithm=noop fetch origin --no-tags \
+  --no-write-fetch-head --recurse-submodules=no --filter=blob:none --stdin < "$TMP/blobs.txt"
+python3.13 scripts/liferay_contract_stability.py > data/raw/liferay/contract_stability.json
+
+# --- Study A evidence reads -> data/raw/liferay/adoption.json -----------------
+wc -l workdir/liferay/.github/CODEOWNERS; grep -c "@liferay" workdir/liferay/.github/CODEOWNERS
+git -C workdir/liferay ls-files | grep -c '/service\.xml$'      # 146
+git -C workdir/liferay ls-files | grep -c 'packageinfo$'         # 2975
+git -C workdir/liferay ls-files | grep -Ec '/upgrade/registry/[A-Za-z]*UpgradeStepRegistrator\.java$'   # 224
+grep -rn "Liferay-Require-SchemaVersion" --include=bnd.bnd workdir/liferay/modules | wc -l   # 123
+grep -n "relevant.engine.enabled\|modules-compile-rule\|modules-semantic-versioning-rule" workdir/liferay/test.properties
+grep -rlE "class \w*(Saga|Outbox|Compensat)\w*" --include='*.java' workdir/liferay/modules/apps workdir/liferay/modules/dxp workdir/liferay/portal-kernel/src workdir/liferay/portal-impl/src | head
+grep -rn "opentelemetry\|micrometer\|prometheus" --include=build.gradle workdir/liferay/modules/apps workdir/liferay/modules/dxp | head -5
+grep -n "amespace" workdir/liferay/portal-kernel/src/com/liferay/portal/kernel/monitoring/DataSample.java
+
+# --- ISI: 20 seeded sites (isi_candidates.json) classified with the rulebook
+# decision tree incl. the Section 4 utility convention; LLM first pass, logged
+# per site in data/raw/liferay/isi-sample.md (verified_share 0.0).
+
+# --- Assemble the record of superset -----------------------------------------
+python3.13 scripts/liferay_metrics.py   # -> data/raw/liferay/metrics.json + summary.json (protocol summary)

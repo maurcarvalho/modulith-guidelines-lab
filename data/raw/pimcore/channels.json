@@ -1,0 +1,76 @@
+{
+ "repo": "pimcore/pimcore",
+ "url": "https://github.com/pimcore/pimcore.git",
+ "sha": "8c45ef1975025a63565cd4766ce259d0301581dd",
+ "clone_date": "2026-07-17",
+ "rule": "counted separately, never merged into graph edges; cross-module only",
+ "definitions": {
+  "named_service_ids": 41,
+  "class_named_service_definitions": 332,
+  "event_name_strings": 194,
+  "yaml_files": 64
+ },
+ "string_reference_channels": {
+  "service_ids": 72,
+  "event_names": 0,
+  "string_class_names": 378
+ },
+ "by_component": {
+  "service_ids": {
+   "php": 40,
+   "yaml": 32
+  },
+  "event_names": {},
+  "string_class_names": {
+   "php": 3,
+   "yaml": 375
+  }
+ },
+ "by_module_pair": {
+  "string_class_names": {
+   "CoreBundle -> core": 376,
+   "GenericExecutionEngineBundle -> core": 2
+  },
+  "service_ids": {
+   "CoreBundle -> core": 32,
+   "core -> CoreBundle": 40
+  }
+ },
+ "samples": {
+  "string_class_names.php": [
+   "bundles/CoreBundle/src/Command/InternalModelDaoMappingGeneratorCommand.php:51 Pimcore\\Model\\AbstractModel",
+   "bundles/CoreBundle/src/DependencyInjection/Compiler/SerializerPass.php:37 Pimcore\\Serializer\\Serializer",
+   "bundles/CoreBundle/src/DependencyInjection/Compiler/SerializerPass.php:41 Pimcore\\Serializer\\Serializer"
+  ],
+  "service_ids.php": [
+   "lib/Cache.php:57 pimcore.cache.adapter.null_tag_aware",
+   "lib/Mail.php:598 pimcore.templating.engine.delegating",
+   "lib/Model/AbstractModel.php:241 pimcore.model.factory",
+   "lib/Tool.php:484 pimcore.http_client",
+   "lib/Tool/Serialize.php:53 pimcore.serializer",
+   "models/Asset.php:378 pimcore.class.resolver.asset",
+   "models/Asset.php:276 pimcore.class.resolver.asset",
+   "models/Asset.php:1427 pimcore.implementation_loader.asset.metadata.data"
+  ],
+  "string_class_names.yaml": [
+   "bundles/CoreBundle/config/aliases.yaml:6 Pimcore\\Kernel: '@kernel'",
+   "bundles/CoreBundle/config/aliases.yaml:14 Pimcore\\Document\\Renderer\\DocumentRenderer:",
+   "bundles/CoreBundle/config/aliases.yaml:15 alias: Pimcore\\Document\\Renderer\\DocumentRendererInterface",
+   "bundles/CoreBundle/config/aliases.yaml:17 message: 'The \"%alias_id%\" alias is deprecated, use \"Pimcore\\Document\\Renderer\\D",
+   "bundles/CoreBundle/config/aliases.yaml:21 Pimcore\\Localization\\LocaleService:",
+   "bundles/CoreBundle/config/aliases.yaml:22 alias: Pimcore\\Localization\\LocaleServiceInterface",
+   "bundles/CoreBundle/config/aliases.yaml:24 message: 'The \"%alias_id%\" alias is deprecated, use \"Pimcore\\Localization\\Locale",
+   "bundles/CoreBundle/config/aliases.yaml:29 alias: Pimcore\\Localization\\LocaleServiceInterface"
+  ],
+  "service_ids.yaml": [
+   "bundles/CoreBundle/config/aliases.yaml:10 Symfony\\Contracts\\Translation\\TranslatorInterface: '@Pimcore\\Translation\\Transla",
+   "bundles/CoreBundle/config/cache.yaml:49 - '@Pimcore\\Cache\\Core\\WriteLock'",
+   "bundles/CoreBundle/config/commands.yaml:18 - '@Pimcore\\Cache\\Symfony\\CacheClearer'",
+   "bundles/CoreBundle/config/commands.yaml:19 - '@Pimcore\\Tool\\AssetsInstaller'",
+   "bundles/CoreBundle/config/commands.yaml:24 - '@Pimcore\\Image\\Optimizer'",
+   "bundles/CoreBundle/config/commands.yaml:30 - '@Pimcore\\Maintenance\\Executor'",
+   "bundles/CoreBundle/config/commands.yaml:38 - '@Pimcore\\Extension\\Bundle\\PimcoreBundleManager'",
+   "bundles/CoreBundle/config/commands.yaml:45 - '@Pimcore\\Extension\\Bundle\\PimcoreBundleManager'"
+  ]
+ }
+}

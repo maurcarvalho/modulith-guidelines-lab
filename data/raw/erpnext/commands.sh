@@ -68,3 +68,68 @@ ls .github/workflows/              # no boundary/import checker job
 head -30 .github/workflows/linters.yml   # pre-commit + semgrep, blocking on PRs, but:
 head -30 semgrep/test-correctness.yml    # semgrep rules are test-hygiene only, not boundaries
 grep -n "frappe-dependencies" -A2 pyproject.toml  # framework pin, not module boundaries
+
+# ============================================================================
+# FULL EVALUATION (held-out replication, extension E1), executed 2026-11-18.
+# Clone URL: https://github.com/frappe/erpnext.git
+# Pinned SHA: ca5bec2b77b34c92f48eaa89ab258806c952dd3b   Clone date: 2026-07-17
+# Run from the lab root. Frozen map data/module-maps/erpnext.json consumed as is.
+# Tools: git 2.50.1, python3.13 3.13.0, grimp 3.15 (scripts/ENVIRONMENT.md pins).
+# LOC: screening outputs cloc_total.json / cloc_app.json reused (same SHA).
+# ============================================================================
+
+# 10. Verify the pin
+git -C workdir/erpnext rev-parse HEAD            # ca5bec2b77b34c92f48eaa89ab258806c952dd3b
+
+# 11. Actual graph (grimp, tool-resolved) + graph health + import sites
+python3.13 scripts/erpnext_graph.py              # -> data/raw/erpnext/graph.json, sites.jsonl
+# 22 nodes (21 named + residual core), 92 edges (71 named-only), 744 import sites,
+# 1 cycle of 14, median fan-in 1.5 / fan-out 4.0, instability 0.6085,
+# dependency_attraction 0.5909, newman_q 0.3852 (1959 file nodes, 1548 file edges).
+# grimp skips 399 files in directories without __init__.py (ast supplement in
+# graph.json, reported only, not merged).
+
+# 12. String-reference channels (counted, never merged into edges)
+python3.13 scripts/erpnext_channels.py           # -> data/raw/erpnext/channels.json
+
+# 13. CCI (scripts/git_cci.py; Amendment 2 pattern + screening service accounts)
+#     cci_map.json / cci_map_named.json derived from the frozen map: named modules
+#     as erpnext/<dir>/* globs, residual core as a mapped module (canonical) or
+#     dropped (variant); exclude list = lockfiles and generated dirs.
+BOTS='\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|mergify|MochaMind|Frappe PR Bot|frappe-pr-bot'
+python3.13 scripts/git_cci.py --repo workdir/erpnext --map data/raw/erpnext/cci_map.json \
+  --pin-date 2026-07-17 --apply-excludes --exclude-authors "$BOTS" > data/raw/erpnext/cci.json
+python3.13 scripts/git_cci.py --repo workdir/erpnext --map data/raw/erpnext/cci_map_named.json \
+  --pin-date 2026-07-17 --apply-excludes --exclude-authors "$BOTS" > data/raw/erpnext/cci_named_only.json
+# canonical: n50 0.28, n200 0.19, 12 months 0.148 (4087 commits); pr_linkage_share
+# 0.30 / 0.21 / 0.156 < 0.5 -> per-PR CCI n/c no-pr-linkage
+
+# 14. Surface proxy: complexity_concentration at HEAD, contract_stability between
+#     the two latest repo-global semver minor tags (Python-only sparse worktrees)
+git -C workdir/erpnext tag --sort=-v:refname | head -3      # v16.28.0, v16.27.0, v16.26.2
+for t in v16.27.0 v16.28.0; do
+  git -C workdir/erpnext worktree add --no-checkout --detach ../erpnext-$t $t
+  git -C workdir/erpnext-$t sparse-checkout set --no-cone '/erpnext/**/*.py'
+  git -C workdir/erpnext-$t checkout -q $t
+done
+python3.13 scripts/erpnext_graph.py surface workdir/erpnext-v16.27.0 workdir/erpnext-v16.28.0
+# -> data/raw/erpnext/contract_stability.json (complexity_concentration 6.1624,
+#    contract_stability 0.9992)
+for t in v16.27.0 v16.28.0; do git -C workdir/erpnext worktree remove --force ../erpnext-$t; done
+
+# 15. Study A evidence (-> data/raw/erpnext/adoption.json)
+cat workdir/erpnext/CODEOWNERS
+grep -n -A12 '^on:' workdir/erpnext/.github/workflows/server-tests-mariadb.yml   # paths-ignore by file type
+grep -n 'tool.ruff' workdir/erpnext/pyproject.toml
+grep -rnilE 'opentelemetry|prometheus|statsd|sentry' --include='*.py' --include='*.toml' --include='*.txt' workdir/erpnext   # no hits
+grep -rniE 'saga|outbox|compensat' --include='*.py' workdir/erpnext/erpnext | grep -v 'test_'   # 1 hit, a leave-type naming string; no compensation logic
+wc -l workdir/erpnext/erpnext/patches.txt        # one global patch list
+
+# 16. ISI: two-stage weighted draw, 20 sites, seed 20261118; classification with
+#     analysis/ISI_Classification_Rulebook.md (Section 2 tree + Section 4 utility
+#     convention) logged in data/raw/erpnext/isi-sample.md and isi-classified.json
+#     (LLM first pass, verified_share 0.0)
+python3.13 scripts/erpnext_isi_sample.py > data/raw/erpnext/isi-drawn.json
+# contract 11, model 2, functional 7, intrusive 0 -> ISI 0.55
+
+# 17. data/raw/erpnext/metrics.json assembled from the JSON outputs above.

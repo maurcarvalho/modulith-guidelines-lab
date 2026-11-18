@@ -1,0 +1,931 @@
+messages	core	app/builders/messages/message_builder.rb	2	::FileTypeHelper	FileTypeHelper	include ::FileTypeHelper
+messages	core	app/builders/messages/message_builder.rb	3	::EmailHelper	EmailHelper	include ::EmailHelper
+messages	core	app/builders/messages/message_builder.rb	4	::DataHelper	DataHelper	include ::DataHelper
+messages	core	app/builders/messages/message_builder.rb	139	AgentBot	AgentBot	AgentBot.where(account_id: [nil, @conversation.account.id]).find_by(id: @params[:sender_id])
+messages	core	app/builders/messages/message_builder.rb	232	UserDrop	UserDrop	'agent' => UserDrop.new(sender)
+messages	core	app/builders/messages/messenger/message_builder.rb	2	::FileTypeHelper	FileTypeHelper	include ::FileTypeHelper
+messages	core	app/builders/messages/facebook/message_builder.rb	33	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @inbox.account).capture_exception
+messages	core	app/builders/messages/facebook/message_builder.rb	40	::ContactInboxWithContactBuilder	ContactInboxWithContactBuilder	@contact_inbox = ::ContactInboxWithContactBuilder.new(
+messages	core	app/builders/messages/facebook/message_builder.rb	61	Conversation	Conversation	Conversation.where(conversation_params).order(created_at: :desc).first || build_conversation
+messages	core	app/builders/messages/facebook/message_builder.rb	69	Conversation	Conversation	last_conversation = Conversation.where(conversation_params).where.not(status: :resolved).order(created_at: :desc).first
+messages	core	app/builders/messages/facebook/message_builder.rb	76	Conversation	Conversation	Conversation.create!(conversation_params.merge(
+messages	core	app/builders/messages/facebook/message_builder.rb	161	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @inbox.account).capture_exception unless @outgoing_echo
+messages	core	app/builders/messages/facebook/message_builder.rb	165	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @inbox.account).capture_exception
+messages	core	app/builders/messages/instagram/base_message_builder.rb	72	Conversation	Conversation	Conversation.where(conversation_params)
+messages	core	app/builders/messages/instagram/base_message_builder.rb	138	Conversation	Conversation	Conversation.create!(conversation_params.merge(
+messages	core	app/builders/messages/instagram/base_message_builder.rb	182	Message	Message	@message = Message.find_by(source_id: source_id)
+messages	core	app/builders/messages/instagram/base_message_builder.rb	193	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: @inbox.account).capture_exception
+messages	core	app/builders/messages/instagram/message_builder.rb	40	GlobalConfigService	GlobalConfigService	"https://graph.instagram.com/#{GlobalConfigService.load('INSTAGRAM_API_VERSION', 'v22.0')}"
+messages	core	app/builders/messages/instagram/messenger/message_builder.rb	21	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @inbox.account).capture_exception
+messages	core	app/builders/messages/instagram/messenger/message_builder.rb	26	Conversation	Conversation	Conversation.where(conversation_params)
+conversations	core	app/builders/v2/reports/conversations/base_report_builder.rb	7	Reports::ReportMetricRegistry	Reports::ReportMetricRegistry	return unless Reports::ReportMetricRegistry.supported?(metric)
+conversations	core	app/builders/v2/reports/conversations/base_report_builder.rb	9	V2::Reports::Timeseries::ReportBuilder	V2::Reports::Timeseries::ReportBuilder	V2::Reports::Timeseries::ReportBuilder
+core	messages	app/builders/campaigns/campaign_conversation_builder.rb	15	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(@campaign.sender, @conversation, message_params).perform
+core	conversations	app/models/custom_attribute_definition.rb	78	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	filters_changed = ::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).custom_attribute_definition_changed!(self)
+core	conversations	app/models/account.rb	189	::Conversations::UnreadCounts::Store	Conversations::UnreadCounts::Store	::Conversations::UnreadCounts::Store.clear_account!(id)
+core	conversations	app/models/inbox.rb	275	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	invalidator = ::Conversations::UnreadCounts::FilteredCountInvalidator.new(account)
+core	twilio	app/models/campaign.rb	84	Twilio::OneoffSmsCampaignService	Twilio::OneoffSmsCampaignService	Twilio::OneoffSmsCampaignService.new(campaign: self).perform
+core	whatsapp	app/models/campaign.rb	88	Whatsapp::OneoffCampaignService	Whatsapp::OneoffCampaignService	Whatsapp::OneoffCampaignService.new(campaign: self).perform
+core	conversations	app/models/campaign.rb	93	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	filters_changed = ::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).conversation_changed!
+core	conversations	app/models/account_user.rb	90	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).user_visibility_changed!(user_id: user_id)
+core	messages	app/models/message.rb	175	Messages::WebhookContentNormalizer	Messages::WebhookContentNormalizer	content: Messages::WebhookContentNormalizer.normalize(content),
+core	messages	app/models/message.rb	176	Messages::WebhookContentNormalizer	Messages::WebhookContentNormalizer	processed_message_content: Messages::WebhookContentNormalizer.normalize(processed_message_content)
+core	messages	app/models/message.rb	268	Messages::SearchDataPresenter	Messages::SearchDataPresenter	Messages::SearchDataPresenter.new(self).search_data
+core	messages	app/models/message.rb	313	Messages::InReplyToMessageBuilder	Messages::InReplyToMessageBuilder	Messages::InReplyToMessageBuilder.new(
+core	conversations	app/models/team.rb	83	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	invalidator = ::Conversations::UnreadCounts::FilteredCountInvalidator.new(account)
+core	notification	app/models/notification.rb	156	Notification::PushNotificationJob	Notification::PushNotificationJob	Notification::PushNotificationJob.perform_later(self) if user_subscribed_to_notification?('push')
+core	notification	app/models/notification.rb	161	Notification::EmailNotificationJob	Notification::EmailNotificationJob	Notification::EmailNotificationJob.perform_later(self) if user_subscribed_to_notification?('email')
+core	notification	app/models/notification.rb	163	Notification::RemoveDuplicateNotificationJob	Notification::RemoveDuplicateNotificationJob	Notification::RemoveDuplicateNotificationJob.perform_later(self)
+core	conversations	app/models/custom_filter.rb	50	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account)
+core	conversations	app/models/conversation.rb	141	Conversations::MessageWindowService	Conversations::MessageWindowService	Conversations::MessageWindowService.new(self).can_reply?
+core	conversations	app/models/conversation.rb	332	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).conversation_changed!
+core	conversations	app/models/conversation_participant.rb	44	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).user_visibility_changed!(user_id: user_id)
+core	conversations	app/models/inbox_member.rb	40	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(inbox&.account).user_visibility_changed!(user_id: user_id)
+core	conversations	app/models/team_member.rb	27	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(team&.account).user_visibility_changed!(user_id: user_id)
+channel	core	app/models/channel/sms.rb	18	ApplicationRecord	ApplicationRecord	class Channel::Sms < ApplicationRecord
+channel	core	app/models/channel/email.rb	38	ApplicationRecord	ApplicationRecord	class Channel::Email < ApplicationRecord
+channel	core	app/models/channel/instagram.rb	17	ApplicationRecord	ApplicationRecord	class Channel::Instagram < ApplicationRecord
+channel	core	app/models/channel/instagram.rb	38	::ContactInboxWithContactBuilder	ContactInboxWithContactBuilder	@contact_inbox = ::ContactInboxWithContactBuilder.new({
+channel	instagram	app/models/channel/instagram.rb	73	Instagram::RefreshOauthTokenService	Instagram::RefreshOauthTokenService	Instagram::RefreshOauthTokenService.new(channel: self).access_token
+channel	core	app/models/channel/tiktok.rb	19	ApplicationRecord	ApplicationRecord	class Channel::Tiktok < ApplicationRecord
+channel	core	app/models/channel/tiktok.rb	43	Tiktok::TokenService	Tiktok::TokenService	Tiktok::TokenService.new(channel: self).access_token
+channel	core	app/models/channel/api.rb	22	ApplicationRecord	ApplicationRecord	class Channel::Api < ApplicationRecord
+channel	core	app/models/channel/api.rb	32	Limits::URL_LENGTH_LIMIT	Limits	validates :webhook_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
+channel	core	app/models/channel/twilio_sms.rb	29	ApplicationRecord	ApplicationRecord	class Channel::TwilioSms < ApplicationRecord
+channel	core	app/models/channel/telegram.rb	17	ApplicationRecord	ApplicationRecord	class Channel::Telegram < ApplicationRecord
+channel	core	app/models/channel/telegram.rb	40	Telegram::SendAttachmentsService	Telegram::SendAttachmentsService	message_id = Telegram::SendAttachmentsService.new(message: message).perform if message.attachments.present?
+channel	core	app/models/channel/web_widget.rb	29	ApplicationRecord	ApplicationRecord	class Channel::WebWidget < ApplicationRecord
+channel	core	app/models/channel/web_widget.rb	104	::ContactInboxWithContactBuilder	ContactInboxWithContactBuilder	::ContactInboxWithContactBuilder.new({
+channel	core	app/models/channel/line.rb	18	ApplicationRecord	ApplicationRecord	class Channel::Line < ApplicationRecord
+channel	core	app/models/channel/whatsapp.rb	20	ApplicationRecord	ApplicationRecord	class Channel::Whatsapp < ApplicationRecord
+channel	whatsapp	app/models/channel/whatsapp.rb	67	Whatsapp::Providers::WhatsappCloudService	Whatsapp::Providers::WhatsappCloudService	Whatsapp::Providers::WhatsappCloudService.new(whatsapp_channel: self)
+channel	whatsapp	app/models/channel/whatsapp.rb	69	Whatsapp::Providers::Whatsapp360DialogService	Whatsapp::Providers::Whatsapp360DialogService	Whatsapp::Providers::Whatsapp360DialogService.new(whatsapp_channel: self)
+channel	whatsapp	app/models/channel/whatsapp.rb	155	Whatsapp::WebhookSetupService	Whatsapp::WebhookSetupService	Whatsapp::WebhookSetupService.new(self, provider_config['business_account_id'], provider_config['api_key'])
+channel	whatsapp	app/models/channel/whatsapp.rb	159	Whatsapp::WebhookTeardownService	Whatsapp::WebhookTeardownService	Whatsapp::WebhookTeardownService.new(self).perform
+channel	core	app/models/channel/twitter_profile.rb	19	ApplicationRecord	ApplicationRecord	class Channel::TwitterProfile < ApplicationRecord
+channel	core	app/models/channel/twitter_profile.rb	41	::ContactInboxWithContactBuilder	ContactInboxWithContactBuilder	::ContactInboxWithContactBuilder.new({
+channel	core	app/models/channel/facebook_page.rb	20	ApplicationRecord	ApplicationRecord	class Channel::FacebookPage < ApplicationRecord
+channel	core	app/models/channel/facebook_page.rb	42	::ContactInboxWithContactBuilder	ContactInboxWithContactBuilder	@contact_inbox = ::ContactInboxWithContactBuilder.new({
+integrations	core	app/models/integrations/app.rb	2	Linear::IntegrationHelper	Linear::IntegrationHelper	include Linear::IntegrationHelper
+integrations	core	app/models/integrations/app.rb	40	Current	Current	generate_linear_token(Current.account.id)
+integrations	core	app/models/integrations/app.rb	46	GlobalConfigService	GlobalConfigService	client_id = GlobalConfigService.load('SLACK_CLIENT_ID', nil)
+integrations	core	app/models/integrations/app.rb	58	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('SLACK_CLIENT_SECRET', nil).present?
+integrations	core	app/models/integrations/app.rb	60	GlobalConfigService	GlobalConfigService	account.feature_enabled?('linear_integration') && GlobalConfigService.load('LINEAR_CLIENT_ID', nil).present?
+integrations	core	app/models/integrations/app.rb	73	GlobalConfigService	GlobalConfigService	app_id = GlobalConfigService.load('LINEAR_CLIENT_ID', nil)
+integrations	core	app/models/integrations/app.rb	97	Current	Current	Current.account.hooks.where(app_id: id)
+integrations	core	app/models/integrations/app.rb	101	Current	Current	"#{ENV.fetch('FRONTEND_URL', nil)}/app/accounts/#{Current.account.id}/settings/integrations/slack"
+integrations	core	app/models/integrations/app.rb	127	GlobalConfigService	GlobalConfigService	account.feature_enabled?('shopify_integration') && GlobalConfigService.load('SHOPIFY_CLIENT_ID', nil).present?
+integrations	core	app/models/integrations/app.rb	131	GlobalConfigService	GlobalConfigService	account.feature_enabled?('notion_integration') && GlobalConfigService.load('NOTION_CLIENT_ID', nil).present?
+integrations	core	app/models/integrations/hook.rb	17	ApplicationRecord	ApplicationRecord	class Integrations::Hook < ApplicationRecord
+integrations	crm	app/models/integrations/hook.rb	174	::Crm::SetupJob	Crm::SetupJob	::Crm::SetupJob.perform_later(id)
+captain	core	app/policies/captain/tasks_policy.rb	1	ApplicationPolicy	ApplicationPolicy	class Captain::TasksPolicy < ApplicationPolicy
+core	conversations	app/dispatchers/async_dispatcher.rb	20	Conversations::UnreadCounts::Listener	Conversations::UnreadCounts::Listener	Conversations::UnreadCounts::Listener.instance,
+core	messages	app/presenters/message_content_presenter.rb	3	Messages::MarkdownRendererService	Messages::MarkdownRendererService	Messages::MarkdownRendererService.new(
+core	messages	app/presenters/message_content_presenter.rb	11	Messages::WebhookContentNormalizer	Messages::WebhookContentNormalizer	Messages::WebhookContentNormalizer.normalize(content_with_survey_link)
+core	channel	app/finders/email_channel_finder.rb	46	Channel::Email	Channel::Email	Channel::Email.find_by('lower(email) = ? OR lower(forward_to_email) = ?', normalized_email, normalized_email)
+core	conversations	app/finders/conversation_finder.rb	118	Conversations::PermissionFilterService	Conversations::PermissionFilterService	@conversations = Conversations::PermissionFilterService.new(
+core	conversations	app/jobs/trigger_scheduled_items_job.rb	12	Conversations::ReopenSnoozedConversationsJob	Conversations::ReopenSnoozedConversationsJob	Conversations::ReopenSnoozedConversationsJob.perform_later
+core	notification	app/jobs/trigger_scheduled_items_job.rb	15	Notification::ReopenSnoozedNotificationsJob	Notification::ReopenSnoozedNotificationsJob	Notification::ReopenSnoozedNotificationsJob.perform_later
+core	whatsapp	app/jobs/trigger_scheduled_items_job.rb	21	Channels::Whatsapp::TemplatesSyncSchedulerJob	Channels::Whatsapp::TemplatesSyncSchedulerJob	Channels::Whatsapp::TemplatesSyncSchedulerJob.perform_later
+core	data_import	app/jobs/data_import_job.rb	14	DataImport::ContactManager	DataImport::ContactManager	@contact_manager = DataImport::ContactManager.new(@data_import.account)
+core	integrations	app/jobs/update_slack_message_job.rb	8	Integrations::Slack::UpdateSlackMessageService	Integrations::Slack::UpdateSlackMessageService	Integrations::Slack::UpdateSlackMessageService.new(message: message, hook: hook).perform
+core	twilio	app/jobs/send_reply_job.rb	6	::Twilio::SendOnTwilioService	Twilio::SendOnTwilioService	'Channel::TwilioSms' => ::Twilio::SendOnTwilioService,
+core	whatsapp	app/jobs/send_reply_job.rb	9	::Whatsapp::SendOnWhatsappService	Whatsapp::SendOnWhatsappService	'Channel::Whatsapp' => ::Whatsapp::SendOnWhatsappService,
+core	instagram	app/jobs/send_reply_job.rb	11	::Instagram::SendOnInstagramService	Instagram::SendOnInstagramService	'Channel::Instagram' => ::Instagram::SendOnInstagramService,
+core	messages	app/jobs/send_reply_job.rb	14	::Messages::SendEmailNotificationService	Messages::SendEmailNotificationService	'Channel::WebWidget' => ::Messages::SendEmailNotificationService,
+core	messages	app/jobs/send_reply_job.rb	15	::Messages::SendEmailNotificationService	Messages::SendEmailNotificationService	'Channel::Api' => ::Messages::SendEmailNotificationService
+core	instagram	app/jobs/send_reply_job.rb	34	::Instagram::Messenger::SendOnInstagramService	Instagram::Messenger::SendOnInstagramService	::Instagram::Messenger::SendOnInstagramService.new(message: message).perform
+core	integrations	app/jobs/hook_job.rb	38	Integrations::Slack::UpdateSlackMessageService::SUPPORTED_CONTENT_TYPES	Integrations::Slack::UpdateSlackMessageService	return unless message.content_type.in?(Integrations::Slack::UpdateSlackMessageService::SUPPORTED_CONTENT_TYPES)
+core	integrations	app/jobs/hook_job.rb	50	Integrations::Dialogflow::ProcessorService	Integrations::Dialogflow::ProcessorService	Integrations::Dialogflow::ProcessorService.new(event_name: event_name, hook: hook, event_data: event_data).perform
+core	integrations	app/jobs/hook_job.rb	57	Integrations::GoogleTranslate::DetectLanguageService	Integrations::GoogleTranslate::DetectLanguageService	Integrations::GoogleTranslate::DetectLanguageService.new(hook: hook, message: message).perform
+core	integrations	app/jobs/hook_job.rb	64	Integrations::Linear::AutoLinkService	Integrations::Linear::AutoLinkService	Integrations::Linear::AutoLinkService.new(account: hook.account, message: message).perform
+core	crm	app/jobs/hook_job.rb	90	Crm::Leadsquared::ProcessorService	Crm::Leadsquared::ProcessorService	processor = Crm::Leadsquared::ProcessorService.new(hook)
+core	integrations	app/jobs/slack_unfurl_job.rb	10	Integrations::Slack::SlackLinkUnfurlService	Integrations::Slack::SlackLinkUnfurlService	Integrations::Slack::SlackLinkUnfurlService.new(params: @params, integration_hook: @integration_hook).perform
+core	integrations	app/jobs/slack_unfurl_job.rb	23	Integrations::Hook	Integrations::Hook	@integration_hook = Integrations::Hook.find_by(account_id: account_id, app_id: 'slack')
+core	conversations	app/jobs/bulk_actions_job.rb	66	Conversations::PermissionFilterService	Conversations::PermissionFilterService	Conversations::PermissionFilterService.new(scope, @user, @account).perform
+core	integrations	app/jobs/send_on_slack_job.rb	8	Integrations::Slack::SendOnSlackService	Integrations::Slack::SendOnSlackService	Integrations::Slack::SendOnSlackService.new(message: message, hook: hook).perform
+notification	core	app/jobs/notification/remove_old_notification_job.rb	1	ApplicationJob	ApplicationJob	class Notification::RemoveOldNotificationJob < ApplicationJob
+notification	core	app/jobs/notification/remove_old_notification_job.rb	15	Notification	Notification	Notification.where('created_at < ?', OLD_NOTIFICATION_THRESHOLD.ago)
+notification	core	app/jobs/notification/remove_old_notification_job.rb	27	Notification	Notification	Notification.group(:user_id)
+notification	core	app/jobs/notification/remove_old_notification_job.rb	35	Notification	Notification	cutoff = Notification.where(user_id: user_id)
+notification	core	app/jobs/notification/remove_old_notification_job.rb	49	Notification	Notification	Notification.where(user_id: user_id)
+notification	core	app/jobs/notification/reopen_snoozed_notifications_job.rb	1	ApplicationJob	ApplicationJob	class Notification::ReopenSnoozedNotificationsJob < ApplicationJob
+notification	core	app/jobs/notification/reopen_snoozed_notifications_job.rb	5	Notification	Notification	Notification.where(snoozed_until: 3.days.ago..Time.current).find_in_batches(batch_size: 100) do |notifications_batch|
+notification	core	app/jobs/notification/remove_duplicate_notification_job.rb	1	ApplicationJob	ApplicationJob	class Notification::RemoveDuplicateNotificationJob < ApplicationJob
+notification	core	app/jobs/notification/remove_duplicate_notification_job.rb	5	Notification	Notification	return unless notification.is_a?(Notification)
+notification	core	app/jobs/notification/remove_duplicate_notification_job.rb	11	Notification	Notification	duplicate_notifications = Notification.where(user_id: user_id, primary_actor_id: primary_actor_id)
+notification	core	app/jobs/notification/push_notification_job.rb	1	ApplicationJob	ApplicationJob	class Notification::PushNotificationJob < ApplicationJob
+notification	core	app/jobs/notification/delete_notification_job.rb	1	ApplicationJob	ApplicationJob	class Notification::DeleteNotificationJob < ApplicationJob
+notification	core	app/jobs/notification/email_notification_job.rb	1	ApplicationJob	ApplicationJob	class Notification::EmailNotificationJob < ApplicationJob
+crm	core	app/jobs/crm/setup_job.rb	1	ApplicationJob	ApplicationJob	class Crm::SetupJob < ApplicationJob
+crm	integrations	app/jobs/crm/setup_job.rb	5	Integrations::Hook	Integrations::Hook	hook = Integrations::Hook.find_by(id: hook_id)
+crm	core	app/jobs/crm/setup_job.rb	15	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: hook.account).capture_exception
+core	conversations	app/jobs/agents/destroy_job.rb	39	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).conversation_changed!
+data_import	core	app/jobs/data_imports/intercom/base_job.rb	1	ApplicationJob	ApplicationJob	class DataImports::Intercom::BaseJob < ApplicationJob
+conversations	core	app/jobs/conversations/resolution_job.rb	1	ApplicationJob	ApplicationJob	class Conversations::ResolutionJob < ApplicationJob
+conversations	core	app/jobs/conversations/resolution_job.rb	6	Limits::BULK_ACTIONS_LIMIT	Limits	resolvable_conversations = conversation_scope(account).limit(Limits::BULK_ACTIONS_LIMIT)
+conversations	core	app/jobs/conversations/resolution_job.rb	10	::MessageTemplates::Template::AutoResolve	MessageTemplates::Template::AutoResolve	::MessageTemplates::Template::AutoResolve.new(conversation: conversation).perform if account.auto_resolve_message.present?
+conversations	core	app/jobs/conversations/reopen_snoozed_conversations_job.rb	1	ApplicationJob	ApplicationJob	class Conversations::ReopenSnoozedConversationsJob < ApplicationJob
+conversations	core	app/jobs/conversations/reopen_snoozed_conversations_job.rb	5	Conversation	Conversation	Conversation.where(status: :snoozed).where(snoozed_until: 3.days.ago..Time.current).all.find_each(batch_size: 100, &:open!)
+conversations	core	app/jobs/conversations/activity_message_job.rb	1	ApplicationJob	ApplicationJob	class Conversations::ActivityMessageJob < ApplicationJob
+conversations	core	app/jobs/conversations/update_message_status_job.rb	1	ApplicationJob	ApplicationJob	class Conversations::UpdateMessageStatusJob < ApplicationJob
+conversations	core	app/jobs/conversations/update_message_status_job.rb	10	Conversation	Conversation	conversation = Conversation.find_by(id: conversation_id)
+conversations	messages	app/jobs/conversations/update_message_status_job.rb	18	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, status).perform
+conversations	core	app/jobs/conversations/user_mention_job.rb	1	ApplicationJob	ApplicationJob	class Conversations::UserMentionJob < ApplicationJob
+conversations	core	app/jobs/conversations/user_mention_job.rb	6	Mention	Mention	mention = Mention.find_by(
+conversations	core	app/jobs/conversations/user_mention_job.rb	13	Mention	Mention	Mention.create!(
+core	conversations	app/jobs/account/conversations_resolution_scheduler_job.rb	6	Conversations::ResolutionJob	Conversations::ResolutionJob	Conversations::ResolutionJob.perform_later(account: account)
+core	twilio	app/jobs/webhooks/twilio_delivery_status_job.rb	5	::Twilio::DeliveryStatusService	Twilio::DeliveryStatusService	::Twilio::DeliveryStatusService.new(params: params).perform
+core	twilio	app/jobs/webhooks/twilio_events_job.rb	9	::Twilio::IncomingMessageService	Twilio::IncomingMessageService	::Twilio::IncomingMessageService.new(params: params).perform
+core	channel	app/jobs/webhooks/sms_events_job.rb	9	Channel::Sms	Channel::Sms	channel = Channel::Sms.find_by(phone_number: params[:to])
+core	integrations	app/jobs/webhooks/facebook_events_job.rb	6	::Integrations::Facebook::MessageParser	Integrations::Facebook::MessageParser	response = ::Integrations::Facebook::MessageParser.new(message)
+core	integrations	app/jobs/webhooks/facebook_events_job.rb	15	::Integrations::Facebook::MessageCreator	Integrations::Facebook::MessageCreator	::Integrations::Facebook::MessageCreator.new(response).perform
+core	integrations	app/jobs/webhooks/facebook_delivery_job.rb	5	::Integrations::Facebook::MessageParser	Integrations::Facebook::MessageParser	response = ::Integrations::Facebook::MessageParser.new(message)
+core	integrations	app/jobs/webhooks/facebook_delivery_job.rb	6	Integrations::Facebook::DeliveryStatus	Integrations::Facebook::DeliveryStatus	Integrations::Facebook::DeliveryStatus.new(params: response).perform
+core	channel	app/jobs/webhooks/tiktok_events_job.rb	51	Channel::Tiktok	Channel::Tiktok	@channel ||= Channel::Tiktok.find_by(business_id: business_id)
+core	channel	app/jobs/webhooks/line_events_job.rb	15	Channel::Line	Channel::Line	@channel = Channel::Line.find_by(line_channel_id: @params[:line_channel_id]) if @params[:line_channel_id]
+core	channel	app/jobs/webhooks/telegram_events_job.rb	7	Channel::Telegram	Channel::Telegram	channel = Channel::Telegram.find_by(bot_token: params[:bot_token])
+core	whatsapp	app/jobs/webhooks/whatsapp_events_job.rb	76	Whatsapp::IncomingMessageWhatsappCloudService	Whatsapp::IncomingMessageWhatsappCloudService	Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: channel.inbox, params: params, outgoing_echo: true).perform
+core	whatsapp	app/jobs/webhooks/whatsapp_events_job.rb	82	Whatsapp::IncomingMessageWhatsappCloudService	Whatsapp::IncomingMessageWhatsappCloudService	Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: channel.inbox, params: params).perform
+core	whatsapp	app/jobs/webhooks/whatsapp_events_job.rb	84	Whatsapp::IncomingMessageService	Whatsapp::IncomingMessageService	Whatsapp::IncomingMessageService.new(inbox: channel.inbox, params: params).perform
+core	channel	app/jobs/webhooks/whatsapp_events_job.rb	143	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp.find_by(phone_number: params[:phone_number])
+core	channel	app/jobs/webhooks/whatsapp_events_job.rb	158	Channel::Whatsapp	Channel::Whatsapp	channel = Channel::Whatsapp.find_by(phone_number: phone_number)
+core	instagram	app/jobs/webhooks/instagram_events_job.rb	77	Instagram::TestEventService	Instagram::TestEventService	Instagram::TestEventService.new(messaging).perform if messaging.present?
+core	channel	app/jobs/webhooks/instagram_events_job.rb	121	Channel::Instagram	Channel::Instagram	channel = Channel::Instagram.find_by(instagram_id: instagram_id)
+core	channel	app/jobs/webhooks/instagram_events_job.rb	123	Channel::FacebookPage	Channel::FacebookPage	channel ||= Channel::FacebookPage.find_by(instagram_id: instagram_id)
+core	channel	app/jobs/webhooks/instagram_events_job.rb	133	Channel::Instagram	Channel::Instagram	if channel.is_a?(Channel::Instagram)
+core	instagram	app/jobs/webhooks/instagram_events_job.rb	134	::Instagram::MessageText	Instagram::MessageText	::Instagram::MessageText.new(messaging, channel).perform
+core	instagram	app/jobs/webhooks/instagram_events_job.rb	136	::Instagram::Messenger::MessageText	Instagram::Messenger::MessageText	::Instagram::Messenger::MessageText.new(messaging, channel).perform
+core	instagram	app/jobs/webhooks/instagram_events_job.rb	142	::Instagram::ReadStatusService	Instagram::ReadStatusService	::Instagram::ReadStatusService.new(params: messaging, channel: channel).perform
+core	integrations	app/jobs/migration/validate_openai_hooks_job.rb	5	Integrations::Hook	Integrations::Hook	scope = Integrations::Hook.where(app_id: 'openai', status: 'enabled')
+core	integrations	app/jobs/migration/validate_openai_hooks_job.rb	12	Integrations::Openai::KeyValidator	Integrations::Openai::KeyValidator	next if Integrations::Openai::KeyValidator.valid?(hook.settings&.dig('api_key'))
+whatsapp	core	app/jobs/channels/whatsapp/templates_sync_job.rb	1	ApplicationJob	ApplicationJob	class Channels::Whatsapp::TemplatesSyncJob < ApplicationJob
+whatsapp	core	app/jobs/channels/whatsapp/templates_sync_scheduler_job.rb	1	ApplicationJob	ApplicationJob	class Channels::Whatsapp::TemplatesSyncSchedulerJob < ApplicationJob
+whatsapp	channel	app/jobs/channels/whatsapp/templates_sync_scheduler_job.rb	5	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp.joins(:account)
+whatsapp	core	app/jobs/channels/whatsapp/templates_sync_scheduler_job.rb	6	Account	Account	.merge(Account.active)
+whatsapp	core	app/jobs/channels/whatsapp/templates_sync_scheduler_job.rb	9	Limits::BULK_EXTERNAL_HTTP_CALLS_LIMIT	Limits	.limit(Limits::BULK_EXTERNAL_HTTP_CALLS_LIMIT)
+twilio	core	app/jobs/channels/twilio/templates_sync_job.rb	1	ApplicationJob	ApplicationJob	class Channels::Twilio::TemplatesSyncJob < ApplicationJob
+core	channel	app/controllers/widget_tests_controller.rb	31	Channel::WebWidget	Channel::WebWidget	@inbox_id ||= params[:inbox_id] || Channel::WebWidget.first.inbox.id
+core	channel	app/controllers/oauth_callback_controller.rb	44	Channel::Email	Channel::Email	Channel::Email.find_by(email: users_data['email'], account: account)
+core	channel	app/controllers/oauth_callback_controller.rb	77	Channel::Email	Channel::Email	channel_email = Channel::Email.create!(email: users_data['email'], account: account)
+core	channel	app/controllers/widgets_controller.rb	28	::Channel::WebWidget	Channel::WebWidget	@web_widget = ::Channel::WebWidget.find_by!(website_token: permitted_params[:website_token])
+core	channel	app/controllers/google/callbacks_controller.rb	7	Channel::Email	Channel::Email	imap_channel = Channel::Email.find_by(imap_login: users_data['email'], account: account)
+core	channel	app/controllers/google/callbacks_controller.rb	10	Channel::Email	Channel::Email	Channel::Email.find_by(email: users_data['email'], account: account)
+core	channel	app/controllers/platform/api/v1/email_channel_migrations_controller.rb	60	Channel::Email	Channel::Email	Channel::Email.create!(
+core	channel	app/controllers/public/api/v1/inboxes_controller.rb	7	::Channel::Api	Channel::Api	@inbox_channel = ::Channel::Api.find_by!(identifier: params[:id])
+core	channel	app/controllers/public/api/v1/inboxes_controller.rb	15	::Channel::Api	Channel::Api	@inbox_channel = ::Channel::Api.find_by!(identifier: params[:inbox_id])
+core	conversations	app/controllers/public/api/v1/inboxes/conversations_controller.rb	42	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(@conversation.id, @conversation.contact_last_seen_at)
+core	conversations	app/controllers/api/v1/widget/conversations_controller.rb	33	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(conversation.id, conversation.contact_last_seen_at)
+integrations	core	app/controllers/api/v1/widget/integrations/dyte_controller.rb	1	Api::V1::Widget::BaseController	Api::V1::Widget::BaseController	class Api::V1::Widget::Integrations::DyteController < Api::V1::Widget::BaseController
+integrations	core	app/controllers/api/v1/integrations/webhooks_controller.rb	1	ApplicationController	ApplicationController	class Api::V1::Integrations::WebhooksController < ApplicationController
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	24	DataImports::Intercom::Client::AuthenticationError	DataImports::Intercom::Client::AuthenticationError	rescue DataImports::Intercom::Client::AuthenticationError
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	26	DataImports::Intercom::Client::Error	DataImports::Intercom::Client::Error	rescue DataImports::Intercom::Client::Error
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	39	DataImports::Intercom::ImportJob	DataImports::Intercom::ImportJob	DataImports::Intercom::ImportJob.perform_later(@data_import, @data_import.active_intercom_import_run_id)
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	41	DataImports::Intercom::Client::AuthenticationError	DataImports::Intercom::Client::AuthenticationError	rescue DataImports::Intercom::Client::AuthenticationError
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	43	DataImports::Intercom::Client::Error	DataImports::Intercom::Client::Error	rescue DataImports::Intercom::Client::Error
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	50	DataImports::Intercom::RestartService	DataImports::Intercom::RestartService	restart_service = DataImports::Intercom::RestartService.new(account: Current.account, data_import: @data_import)
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	58	DataImports::Intercom::ImportJob	DataImports::Intercom::ImportJob	DataImports::Intercom::ImportJob.perform_later(@data_import, @data_import.active_intercom_import_run_id) if restart_result == :enqueue
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	102	DataImports::Intercom::CreationService	DataImports::Intercom::CreationService	DataImports::Intercom::CreationService.new(
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	110	DataImports::Intercom::Importer::DEFAULT_IMPORT_TYPES	DataImports::Intercom::Importer	return DataImports::Intercom::Importer::DEFAULT_IMPORT_TYPES unless permitted_params.key?(:import_types)
+core	data_import	app/controllers/api/v1/accounts/data_imports_controller.rb	118	DataImports::Intercom::CredentialsValidator	DataImports::Intercom::CredentialsValidator	DataImports::Intercom::CredentialsValidator.new(
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	142	Channel::WebWidget::EDITABLE_ATTRS	Channel::WebWidget	return unless permitted_params(Channel::WebWidget::EDITABLE_ATTRS)[:channel].key? :selected_feature_flags
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	144	Channel::WebWidget::EDITABLE_ATTRS	Channel::WebWidget	@inbox.channel.selected_feature_flags = permitted_params(Channel::WebWidget::EDITABLE_ATTRS)[:channel][:selected_feature_flags]
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	212	Channel::WebWidget	Channel::WebWidget	'web_widget' => Channel::WebWidget,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	213	Channel::Api	Channel::Api	'api' => Channel::Api,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	214	Channel::Email	Channel::Email	'email' => Channel::Email,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	215	Channel::Line	Channel::Line	'line' => Channel::Line,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	216	Channel::Telegram	Channel::Telegram	'telegram' => Channel::Telegram,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	217	Channel::Whatsapp	Channel::Whatsapp	'whatsapp' => Channel::Whatsapp,
+core	channel	app/controllers/api/v1/accounts/inboxes_controller.rb	218	Channel::Sms	Channel::Sms	'sms' => Channel::Sms
+core	notification	app/controllers/api/v1/accounts/notifications_controller.rb	44	::Notification::DeleteNotificationJob	Notification::DeleteNotificationJob	::Notification::DeleteNotificationJob.perform_later(Current.user, Current.account, type: :read)
+core	notification	app/controllers/api/v1/accounts/notifications_controller.rb	46	::Notification::DeleteNotificationJob	Notification::DeleteNotificationJob	::Notification::DeleteNotificationJob.perform_later(Current.user, Current.account, type: :all)
+core	messages	app/controllers/api/v1/accounts/conversations_controller.rb	42	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(Current.user, @conversation, params[:message]).perform if params[:message].present?
+core	conversations	app/controllers/api/v1/accounts/conversations_controller.rb	51	::Conversations::FilterService	Conversations::FilterService	result = ::Conversations::FilterService.new(params.permit!, current_user, current_account).perform
+core	conversations	app/controllers/api/v1/accounts/conversations_controller.rb	110	::Conversations::TypingStatusManager	Conversations::TypingStatusManager	typing_status_manager = ::Conversations::TypingStatusManager.new(@conversation, Current.user, params)
+core	notification	app/controllers/api/v1/accounts/conversations_controller.rb	120	Notification::MarkConversationReadService	Notification::MarkConversationReadService	Notification::MarkConversationReadService.new(user: Current.user, account: Current.account, conversation: @conversation).perform
+core	conversations	app/controllers/api/v1/accounts/conversations_controller.rb	143	::Conversations::DeleteService	Conversations::DeleteService	::Conversations::DeleteService.new(conversation: @conversation, user: Current.user, ip: request.ip).perform
+core	conversations	app/controllers/api/v1/accounts/conversations_controller.rb	166	::Conversations::UnreadCounts::Notifier	Conversations::UnreadCounts::Notifier	::Conversations::UnreadCounts::Notifier.new(@conversation).perform
+core	conversations	app/controllers/api/v1/accounts/conversations_controller.rb	167	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(Current.account).conversation_changed!
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::TasksController < Api::V1::Accounts::BaseController
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	6	Current	Current	account: Current.account,
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	17	Current	Current	account: Current.account,
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	26	Current	Current	account: Current.account,
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	28	Current	Current	user: Current.user
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	36	Current	Current	account: Current.account,
+captain	core	app/controllers/api/v1/accounts/captain/tasks_controller.rb	45	Current	Current	account: Current.account,
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::PreferencesController < Api::V1::Accounts::BaseController
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	22	Llm::Models	Llm::Models	providers: Llm::Models.providers,
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	23	Llm::Models	Llm::Models	models: Llm::Models.models,
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	58	Llm::Models	Llm::Models	Llm::Models.feature_keys.map(&:to_sym)
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	62	Current	Current	preferences = Current.account.captain_preferences
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	65	Llm::Models	Llm::Models	Llm::Models.feature_keys.index_with do |feature_key|
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	66	Llm::Models	Llm::Models	config = Llm::Models.feature_config(feature_key)
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	67	Llm::FeatureRouter	Llm::FeatureRouter	route = Llm::FeatureRouter.resolve(feature: feature_key, account: Current.account)
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	67	Current	Current	route = Llm::FeatureRouter.resolve(feature: feature_key, account: Current.account)
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	80	Llm::FeatureRouter::CAPTAIN_V2_ASSISTANT_MODEL	Llm::FeatureRouter	return Llm::FeatureRouter::CAPTAIN_V2_ASSISTANT_MODEL if feature_key == 'assistant' && Current.account.feature_enabled?('captain_integration_v2')
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	80	Current	Current	return Llm::FeatureRouter::CAPTAIN_V2_ASSISTANT_MODEL if feature_key == 'assistant' && Current.account.feature_enabled?('captain_integration_v2')
+captain	core	app/controllers/api/v1/accounts/captain/preferences_controller.rb	82	Llm::Models	Llm::Models	Llm::Models.default_model_for(feature_key)
+core	conversations	app/controllers/api/v1/accounts/contacts/attachments_controller.rb	5	Conversations::PermissionFilterService	Conversations::PermissionFilterService	conversations = Conversations::PermissionFilterService.new(
+core	conversations	app/controllers/api/v1/accounts/contacts/conversations_controller.rb	9	Conversations::PermissionFilterService	Conversations::PermissionFilterService	conversations = Conversations::PermissionFilterService.new(
+integrations	core	app/controllers/api/v1/accounts/integrations/apps_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::AppsController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/apps_controller.rb	13	Current	Current	@apps = Integrations::App.all.select { |app| app.active?(Current.account) }
+integrations	core	app/controllers/api/v1/accounts/integrations/notion_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::NotionController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/notion_controller.rb	12	Current	Current	@hook = Integrations::Hook.where(account: Current.account).find_by(app_id: 'notion')
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::LinearController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	31	Current	Current	issue = linear_processor_service.create_issue(permitted_params, Current.user)
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	35	Linear::ActivityMessageService	Linear::ActivityMessageService	Linear::ActivityMessageService.new(
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	39	Current	Current	user: Current.user
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	48	Current	Current	issue = linear_processor_service.link_issue(conversation_link, issue_id, title, Current.user)
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	52	Linear::ActivityMessageService	Linear::ActivityMessageService	Linear::ActivityMessageService.new(
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	56	Current	Current	user: Current.user
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	70	Linear::ActivityMessageService	Linear::ActivityMessageService	Linear::ActivityMessageService.new(
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	74	Current	Current	user: Current.user
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	105	Current	Current	"#{ENV.fetch('FRONTEND_URL', nil)}/app/accounts/#{Current.account.id}/conversations/#{@conversation.display_id}"
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	109	Current	Current	@conversation = Current.account.conversations.find_by!(display_id: permitted_params[:conversation_id])
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	113	Current	Current	Integrations::Linear::ProcessorService.new(account: Current.account)
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	122	Current	Current	@hook = Integrations::Hook.where(account: Current.account).find_by(app_id: 'linear')
+integrations	core	app/controllers/api/v1/accounts/integrations/linear_controller.rb	129	Linear	Linear	linear_client = Linear.new(@hook.access_token, refresh_token: @hook.settings&.[]('refresh_token'))
+integrations	core	app/controllers/api/v1/accounts/integrations/hooks_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::HooksController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/hooks_controller.rb	6	Current	Current	@hook = Current.account.hooks.create!(permitted_params)
+integrations	core	app/controllers/api/v1/accounts/integrations/hooks_controller.rb	35	Current	Current	@hook = Current.account.hooks.find(params[:id])
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::DyteController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	7	Current	Current	render_response(dyte_processor_service.create_a_meeting(Current.user))
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	18	Current	Current	dyte_processor_service.add_participant_to_meeting(@message.content_attributes['data']['meeting_id'], Current.user, @message)
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	33	Current	Current	Integrations::Dyte::ProcessorService.new(account: Current.account, conversation: @conversation)
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	41	Current	Current	@conversation = Current.account.conversations.find_by!(display_id: permitted_params[:conversation_id])
+integrations	core	app/controllers/api/v1/accounts/integrations/dyte_controller.rb	45	Current	Current	@message = Current.account.messages.find(permitted_params[:message_id])
+integrations	core	app/controllers/api/v1/accounts/integrations/shopify_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::ShopifyController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/shopify_controller.rb	2	Shopify::IntegrationHelper	Shopify::IntegrationHelper	include Shopify::IntegrationHelper
+integrations	core	app/controllers/api/v1/accounts/integrations/shopify_controller.rb	11	Current	Current	state = generate_shopify_token(Current.account.id)
+integrations	core	app/controllers/api/v1/accounts/integrations/shopify_controller.rb	48	Current	Current	@contact ||= Current.account.contacts.find_by(id: params[:contact_id])
+integrations	core	app/controllers/api/v1/accounts/integrations/shopify_controller.rb	52	Current	Current	@hook = Integrations::Hook.find_by!(account: Current.account, app_id: 'shopify')
+integrations	core	app/controllers/api/v1/accounts/integrations/slack_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Integrations::SlackController < Api::V1::Accounts::BaseController
+integrations	core	app/controllers/api/v1/accounts/integrations/slack_controller.rb	11	Current	Current	account: Current.account,
+integrations	core	app/controllers/api/v1/accounts/integrations/slack_controller.rb	31	Current	Current	@hook = Integrations::Hook.where(account: Current.account).find_by(app_id: 'slack')
+conversations	core	app/controllers/api/v1/accounts/conversations/messages_controller.rb	9	Current	Current	user = Current.user || @resource
+conversations	messages	app/controllers/api/v1/accounts/conversations/messages_controller.rb	10	Messages::MessageBuilder	Messages::MessageBuilder	mb = Messages::MessageBuilder.new(user, @conversation, params)
+conversations	messages	app/controllers/api/v1/accounts/conversations/messages_controller.rb	17	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, permitted_params[:status], permitted_params[:external_error]).perform
+conversations	messages	app/controllers/api/v1/accounts/conversations/messages_controller.rb	31	Messages::StatusUpdateService	Messages::StatusUpdateService	service = Messages::StatusUpdateService.new(message, 'sent')
+conversations	core	app/controllers/api/v1/accounts/conversations/messages_controller.rb	34	::SendReplyJob	SendReplyJob	::SendReplyJob.perform_later(message.id)
+conversations	integrations	app/controllers/api/v1/accounts/conversations/messages_controller.rb	42	Integrations::GoogleTranslate::ProcessorService	Integrations::GoogleTranslate::ProcessorService	translated_content = Integrations::GoogleTranslate::ProcessorService.new(
+conversations	core	app/controllers/api/v1/accounts/conversations/messages_controller.rb	67	MessageFinder	MessageFinder	@message_finder ||= MessageFinder.new(@conversation, params)
+conversations	core	app/controllers/api/v1/accounts/conversations/direct_uploads_controller.rb	30	Current	Current	return if Current.account.api_and_webhooks_enabled?
+conversations	core	app/controllers/api/v1/accounts/conversations/direct_uploads_controller.rb	36	Current	Current	@conversation ||= Current.account.conversations.find_by(display_id: params[:conversation_id])
+conversations	core	app/controllers/api/v1/accounts/conversations/base_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Conversations::BaseController < Api::V1::Accounts::BaseController
+conversations	core	app/controllers/api/v1/accounts/conversations/base_controller.rb	7	Current	Current	@conversation ||= Current.account.conversations.find_by!(display_id: params[:conversation_id])
+conversations	core	app/controllers/api/v1/accounts/conversations/assignments_controller.rb	27	User	User	when User
+conversations	core	app/controllers/api/v1/accounts/conversations/assignments_controller.rb	29	AgentBot	AgentBot	when AgentBot
+conversations	core	app/controllers/api/v1/accounts/conversations/assignments_controller.rb	37	Current	Current	@team = Current.account.teams.find_by(id: params[:team_id])
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Conversations::UnreadCountsController < Api::V1::Accounts::BaseController
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	6	Current	Current	instrumentation.summarize_request(account_id: Current.account.id) { unread_counts }
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	16	Current	Current	::Conversations::UnreadCounts::Counter.new(account: Current.account, user: Current.user).perform
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	16	Current	Current	::Conversations::UnreadCounts::Counter.new(account: Current.account, user: Current.user).perform
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	20	Current	Current	Current.account.feature_enabled?(::Conversations::UnreadCounts::FilteredCounter::FEATURE_FLAG)
+conversations	core	app/controllers/api/v1/accounts/conversations/unread_counts_controller.rb	28	Current	Current	return if Current.account.feature_enabled?('conversation_unread_counts')
+conversations	core	app/controllers/api/v1/accounts/conversations/participants_controller.rb	2	Events::Types	Events::Types	include Events::Types
+conversations	core	app/controllers/api/v1/accounts/conversations/participants_controller.rb	56	Current	Current	return unless Current.account.feature_enabled?('conversation_unread_counts')
+conversations	core	app/controllers/api/v1/accounts/conversations/participants_controller.rb	57	Current	Current	return unless Current.account.feature_enabled?('unread_count_for_filters')
+conversations	core	app/controllers/api/v1/accounts/conversations/draft_messages_controller.rb	3	Redis::Alfred	Redis::Alfred	render json: { has_draft: false } and return unless Redis::Alfred.exists?(draft_redis_key)
+conversations	core	app/controllers/api/v1/accounts/conversations/draft_messages_controller.rb	5	Redis::Alfred	Redis::Alfred	draft_message = Redis::Alfred.get(draft_redis_key)
+conversations	core	app/controllers/api/v1/accounts/conversations/draft_messages_controller.rb	10	Redis::Alfred	Redis::Alfred	Redis::Alfred.set(draft_redis_key, draft_message_params)
+conversations	core	app/controllers/api/v1/accounts/conversations/draft_messages_controller.rb	15	Redis::Alfred	Redis::Alfred	Redis::Alfred.delete(draft_redis_key)
+conversations	core	app/controllers/api/v1/accounts/conversations/draft_messages_controller.rb	22	Redis::Alfred::CONVERSATION_DRAFT_MESSAGE	Redis::Alfred	format(Redis::Alfred::CONVERSATION_DRAFT_MESSAGE, id: @conversation.id)
+instagram	core	app/controllers/api/v1/accounts/instagram/authorizations_controller.rb	1	Api::V1::Accounts::OauthAuthorizationController	Api::V1::Accounts::OauthAuthorizationController	class Api::V1::Accounts::Instagram::AuthorizationsController < Api::V1::Accounts::OauthAuthorizationController
+instagram	core	app/controllers/api/v1/accounts/instagram/authorizations_controller.rb	14	Current	Current	state: generate_instagram_token(Current.account.id, params[:return_to])
+whatsapp	core	app/controllers/api/v1/accounts/whatsapp/authorizations_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Whatsapp::AuthorizationsController < Api::V1::Accounts::BaseController
+whatsapp	core	app/controllers/api/v1/accounts/whatsapp/authorizations_controller.rb	13	CustomExceptions::Inbox::LimitExceeded	CustomExceptions::Inbox::LimitExceeded	rescue CustomExceptions::Inbox::LimitExceeded => e
+whatsapp	core	app/controllers/api/v1/accounts/whatsapp/authorizations_controller.rb	23	Current	Current	account: Current.account,
+whatsapp	core	app/controllers/api/v1/accounts/whatsapp/authorizations_controller.rb	31	Current	Current	@inbox = Current.account.inboxes.find(params[:inbox_id])
+whatsapp	core	app/controllers/api/v1/accounts/whatsapp/authorizations_controller.rb	49	Current	Current	return Current.account.feature_enabled?('whatsapp_reconfigure') if channel.provider_config['source'] == 'embedded_signup'
+core	twilio	app/controllers/api/v1/accounts/channels/twilio_channels_controller.rb	39	::Twilio::WebhookSetupService	Twilio::WebhookSetupService	::Twilio::WebhookSetupService.new(inbox: @inbox).perform
+core	conversations	app/controllers/api/v2/accounts/reports_controller.rb	8	V2::Reports::Conversations::ReportBuilder	V2::Reports::Conversations::ReportBuilder	builder = V2::Reports::Conversations::ReportBuilder.new(Current.account, report_params)
+core	conversations	app/controllers/api/v2/accounts/reports_controller.rb	181	V2::Reports::Conversations::MetricBuilder	V2::Reports::Conversations::MetricBuilder	builder = V2::Reports::Conversations::MetricBuilder
+core	notification	app/controllers/super_admin/push_diagnostics_controller.rb	43	Notification::PushTestService	Notification::PushTestService	@results = Notification::PushTestService.new(
+core	channel	app/controllers/tiktok/callbacks_controller.rb	100	Channel::Tiktok	Channel::Tiktok	channel_tiktok = Channel::Tiktok.create!(
+core	channel	app/controllers/tiktok/callbacks_controller.rb	120	Channel::Tiktok	Channel::Tiktok	Channel::Tiktok.find_by(business_id: short_term_access_token[:business_id], account: account)
+core	channel	app/controllers/webhooks/whatsapp_controller.rb	20	Channel::Whatsapp	Channel::Whatsapp	channel = Channel::Whatsapp.find_by(phone_number: params[:phone_number])
+core	channel	app/controllers/webhooks/whatsapp_controller.rb	33	Channel::Whatsapp	Channel::Whatsapp	@whatsapp_channel ||= whatsapp_business_payload_channel || Channel::Whatsapp.find_by(phone_number: params[:phone_number])
+core	channel	app/controllers/webhooks/whatsapp_controller.rb	52	Channel::Whatsapp	Channel::Whatsapp	channel = Channel::Whatsapp.find_by(phone_number: phone_number)
+core	channel	app/controllers/webhooks/instagram_controller.rb	61	Channel::Instagram	Channel::Instagram	Channel::Instagram.find_by(instagram_id: instagram_id),
+core	channel	app/controllers/webhooks/instagram_controller.rb	62	Channel::FacebookPage	Channel::FacebookPage	Channel::FacebookPage.find_by(instagram_id: instagram_id)
+core	integrations	app/controllers/webhooks/shopify_controller.rb	33	Integrations::Hook	Integrations::Hook	Integrations::Hook.where(app_id: 'shopify', reference_id: shop_domain).destroy_all
+instagram	core	app/controllers/instagram/callbacks_controller.rb	1	ApplicationController	ApplicationController	class Instagram::CallbacksController < ApplicationController
+instagram	core	app/controllers/instagram/callbacks_controller.rb	14	CustomExceptions::Inbox::LimitExceeded	CustomExceptions::Inbox::LimitExceeded	rescue CustomExceptions::Inbox::LimitExceeded => e
+instagram	core	app/controllers/instagram/callbacks_controller.rb	46	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error).capture_exception
+instagram	channel	app/controllers/instagram/callbacks_controller.rb	121	Channel::Instagram	Channel::Instagram	Channel::Instagram.find_by(instagram_id: instagram_id, account: account)
+instagram	channel	app/controllers/instagram/callbacks_controller.rb	141	Channel::Instagram	Channel::Instagram	channel_instagram = Channel::Instagram.create!(
+instagram	core	app/controllers/instagram/callbacks_controller.rb	173	Account	Account	@account ||= Account.find(account_id)
+twilio	core	app/controllers/twilio/delivery_status_controller.rb	1	ApplicationController	ApplicationController	class Twilio::DeliveryStatusController < ApplicationController
+twilio	core	app/controllers/twilio/delivery_status_controller.rb	3	Webhooks::TwilioDeliveryStatusJob	Webhooks::TwilioDeliveryStatusJob	Webhooks::TwilioDeliveryStatusJob.perform_later(permitted_params.to_unsafe_hash)
+twilio	core	app/controllers/twilio/callback_controller.rb	1	ApplicationController	ApplicationController	class Twilio::CallbackController < ApplicationController
+twilio	core	app/controllers/twilio/callback_controller.rb	3	Webhooks::TwilioEventsJob	Webhooks::TwilioEventsJob	Webhooks::TwilioEventsJob.perform_later(permitted_params.to_unsafe_hash)
+core	messages	app/listeners/notification_listener.rb	53	Messages::MentionService	Messages::MentionService	Messages::MentionService.new(message: message).perform
+core	messages	app/listeners/notification_listener.rb	54	Messages::NewMessageNotificationService	Messages::NewMessageNotificationService	Messages::NewMessageNotificationService.new(message: message).perform
+core	conversations	app/listeners/action_cable_listener.rb	94	::Conversations::UnreadCounts::BroadcastScope	Conversations::UnreadCounts::BroadcastScope	account, inbox_members = ::Conversations::UnreadCounts::BroadcastScope.new(event).perform
+core	channel	app/helpers/billing_helper.rb	19	Channel::WebWidget	Channel::WebWidget	account.inboxes.where.not(channel_type: Channel::WebWidget.to_s).count
+core	channel	app/helpers/api/v1/inboxes_helper.rb	3	Channel::Telegram	Channel::Telegram	return channel.try(:bot_name) if channel.is_a?(Channel::Telegram)
+core	conversations	app/helpers/api/v2/accounts/reports_helper.rb	50	V2::Reports::Conversations::MetricBuilder	V2::Reports::Conversations::MetricBuilder	builder = V2::Reports::Conversations::MetricBuilder.new(Current.account, build_params(type: :account))
+instagram	core	app/helpers/instagram/integration_helper.rb	44	GlobalConfigService	GlobalConfigService	@client_secret ||= GlobalConfigService.load('INSTAGRAM_APP_SECRET', nil)
+core	twilio	app/services/csat_template_management_service.rb	53	Twilio::CsatTemplateService	Twilio::CsatTemplateService	template_service = Twilio::CsatTemplateService.new(@inbox.channel)
+core	whatsapp	app/services/csat_template_management_service.rb	59	Whatsapp::CsatTemplateService	Whatsapp::CsatTemplateService	Whatsapp::CsatTemplateService.new(@inbox.channel).create_template(template_config)
+core	twilio	app/services/csat_template_management_service.rb	111	Twilio::CsatTemplateService	Twilio::CsatTemplateService	template_service = Twilio::CsatTemplateService.new(@inbox.channel)
+core	whatsapp	app/services/csat_template_management_service.rb	133	Whatsapp::CsatTemplateService	Whatsapp::CsatTemplateService	status_result = Whatsapp::CsatTemplateService.new(@inbox.channel).get_template_status(template_name)
+core	twilio	app/services/csat_template_management_service.rb	169	Twilio::CsatTemplateService	Twilio::CsatTemplateService	template_service = Twilio::CsatTemplateService.new(@inbox.channel)
+core	whatsapp	app/services/csat_template_management_service.rb	185	Whatsapp::CsatTemplateService	Whatsapp::CsatTemplateService	csat_template_service = Whatsapp::CsatTemplateService.new(@inbox.channel)
+core	captain	app/services/csat_template_utility_analysis_service.rb	17	Captain::CsatUtilityAnalysisService	Captain::CsatUtilityAnalysisService	llm_output = Captain::CsatUtilityAnalysisService.new(
+core	twilio	app/services/csat_survey_service.rb	98	Twilio::CsatTemplateService	Twilio::CsatTemplateService	template_service = Twilio::CsatTemplateService.new(inbox.channel)
+core	twilio	app/services/csat_survey_service.rb	159	Twilio::SendOnTwilioService	Twilio::SendOnTwilioService	send_service = Twilio::SendOnTwilioService.new(message: message)
+core	conversations	app/services/csat_survey_service.rb	179	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(conversation, activity_message_params) if content
+core	channel	app/services/twitter/send_on_twitter_service.rb	9	Channel::TwitterProfile	Channel::TwitterProfile	Channel::TwitterProfile
+core	channel	app/services/twitter/webhooks_base_service.rb	20	::Channel::TwitterProfile	Channel::TwitterProfile	twitter_profile = ::Channel::TwitterProfile.find_by(profile_id: profile_id)
+messages	core	app/services/messages/markdown_renderer_service.rb	44	BaseMarkdownRenderer	BaseMarkdownRenderer	markdown_renderer = BaseMarkdownRenderer.new
+messages	conversations	app/services/messages/mention_service.rb	10	Conversations::UserMentionJob	Conversations::UserMentionJob	Conversations::UserMentionJob.perform_later(validated_mentioned_ids, message.conversation.id, message.account.id)
+messages	core	app/services/messages/mention_service.rb	55	NotificationBuilder	NotificationBuilder	NotificationBuilder.new(
+messages	core	app/services/messages/mention_service.rb	57	User	User	user: User.find(user_id),
+messages	core	app/services/messages/new_message_notification_service.rb	20	NotificationBuilder	NotificationBuilder	NotificationBuilder.new(
+messages	core	app/services/messages/new_message_notification_service.rb	31	User	User	participating_users -= [sender] if sender.is_a?(User)
+messages	core	app/services/messages/new_message_notification_service.rb	36	NotificationBuilder	NotificationBuilder	NotificationBuilder.new(
+messages	core	app/services/messages/send_email_notification_service.rb	8	::Redis::Alfred::CONVERSATION_MAILER_KEY	Redis::Alfred	conversation_mail_key = format(::Redis::Alfred::CONVERSATION_MAILER_KEY, conversation_id: conversation.id)
+messages	core	app/services/messages/send_email_notification_service.rb	13	Redis::Alfred	Redis::Alfred	return unless Redis::Alfred.set(conversation_mail_key, message.id, nx: true, ex: 1.hour.to_i)
+messages	core	app/services/messages/send_email_notification_service.rb	15	ConversationReplyEmailJob	ConversationReplyEmailJob	ConversationReplyEmailJob.set(wait: 2.minutes).perform_later(conversation.id, message.id)
+messages	core	app/services/messages/status_update_service.rb	27	Message	Message	return false unless Message.statuses.key?(status)
+core	channel	app/services/sms/send_on_sms_service.rb	5	Channel::Sms	Channel::Sms	Channel::Sms
+notification	core	app/services/notification/push_test_service.rb	8	GlobalConfigService	GlobalConfigService	format(DEFAULT_TITLE, installation_name: GlobalConfigService.load('INSTALLATION_NAME', 'Chatwoot'))
+notification	core	app/services/notification/push_test_service.rb	44	VapidService	VapidService	return result(subscription, 'browser_push', :skipped, 'VAPID keys not configured') unless VapidService.public_key
+notification	core	app/services/notification/push_test_service.rb	64	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil),
+notification	core	app/services/notification/push_test_service.rb	65	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_test_service.rb	76	ChatwootHub	ChatwootHub	response = ChatwootHub.send_push_with_response(fcm_options(subscription))
+notification	core	app/services/notification/push_test_service.rb	85	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil) && GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_test_service.rb	85	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil) && GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_test_service.rb	104	VapidService	VapidService	public_key: VapidService.public_key,
+notification	core	app/services/notification/push_test_service.rb	105	VapidService	VapidService	private_key: VapidService.private_key
+notification	core	app/services/notification/mark_conversation_read_service.rb	5	User	User	return unless user.is_a?(User)
+notification	core	app/services/notification/push_notification_service.rb	46	VapidService	VapidService	VapidService.public_key && subscription.browser_push?
+notification	core	app/services/notification/push_notification_service.rb	57	VapidService	VapidService	public_key: VapidService.public_key,
+notification	core	app/services/notification/push_notification_service.rb	58	VapidService	VapidService	private_key: VapidService.private_key
+notification	core	app/services/notification/push_notification_service.rb	85	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: notification.account).capture_exception
+notification	core	app/services/notification/push_notification_service.rb	95	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil), GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_notification_service.rb	95	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil), GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_notification_service.rb	107	ChatwootHub	ChatwootHub	ChatwootHub.send_push(fcm_options(subscription))
+notification	core	app/services/notification/push_notification_service.rb	111	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil) && GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/push_notification_service.rb	111	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('FIREBASE_PROJECT_ID', nil) && GlobalConfigService.load('FIREBASE_CREDENTIALS', nil)
+notification	core	app/services/notification/email_notification_service.rb	21	AgentNotifications::ConversationNotificationsMailer	AgentNotifications::ConversationNotificationsMailer	AgentNotifications::ConversationNotificationsMailer.with(account: notification.account).public_send(
+core	conversations	app/services/linear/activity_message_service.rb	17	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(conversation, activity_message_params(content))
+crm	core	app/services/crm/leadsquared/setup_service.rb	17	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @hook.account).capture_exception
+crm	core	app/services/crm/leadsquared/setup_service.rb	20	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @hook.account).capture_exception
+crm	core	app/services/crm/leadsquared/setup_service.rb	107	::GlobalConfig	GlobalConfig	::GlobalConfig.get('BRAND_NAME')['BRAND_NAME'].presence || 'Chatwoot'
+crm	core	app/services/crm/leadsquared/processor_service.rb	73	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @account).capture_exception
+crm	core	app/services/crm/leadsquared/processor_service.rb	76	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @account).capture_exception
+crm	core	app/services/crm/leadsquared/processor_service.rb	125	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: @account).capture_exception
+crm	core	app/services/crm/leadsquared/mappers/contact_mapper.rb	47	::GlobalConfig	GlobalConfig	::GlobalConfig.get('BRAND_NAME')['BRAND_NAME'] || 'Chatwoot'
+crm	core	app/services/crm/leadsquared/mappers/conversation_mapper.rb	106	::GlobalConfig	GlobalConfig	::GlobalConfig.get('BRAND_NAME')['BRAND_NAME'] || 'Chatwoot'
+core	conversations	app/services/labels/destroy_service.rb	68	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	::Conversations::UnreadCounts::FilteredCountInvalidator.new(account).conversation_changed!
+data_import	core	app/services/data_imports/intercom/importer.rb	210	Contact	Contact	contact = Contact.transaction do
+data_import	core	app/services/data_imports/intercom/importer.rb	242	Contact	Contact	result = Contact.insert_all!([attrs], returning: %w[id])
+data_import	core	app/services/data_imports/intercom/importer.rb	243	Contact	Contact	Contact.find(result.rows.first.first)
+data_import	core	app/services/data_imports/intercom/importer.rb	334	Contact	Contact	attrs[:contact_type] = Contact.contact_types[:lead] if attrs[:email].present? || attrs[:phone_number].present?
+data_import	core	app/services/data_imports/intercom/importer.rb	349	Conversation	Conversation	status: Conversation.statuses['resolved'],
+data_import	core	app/services/data_imports/intercom/importer.rb	360	Conversation	Conversation	Conversation.transaction do
+data_import	core	app/services/data_imports/intercom/importer.rb	361	Conversation	Conversation	result = Conversation.insert_all!([attrs], returning: %w[id])
+data_import	core	app/services/data_imports/intercom/importer.rb	362	Conversation	Conversation	chatwoot_conversation = Conversation.find(result.rows.first.first)
+data_import	core	app/services/data_imports/intercom/importer.rb	422	Message	Message	Message.transaction do
+data_import	core	app/services/data_imports/intercom/importer.rb	425	Message	Message	result = Message.insert_all!([attrs], returning: %w[id])
+data_import	core	app/services/data_imports/intercom/importer.rb	426	Message	Message	message = Message.find(result.rows.first.first)
+data_import	core	app/services/data_imports/intercom/importer.rb	452	DataImportMapping	DataImportMapping	DataImportMapping.create!(
+data_import	core	app/services/data_imports/intercom/importer.rb	473	Message	Message	message_type: Message.message_types[message_type],
+data_import	core	app/services/data_imports/intercom/importer.rb	474	Message	Message	content_type: Message.content_types['text'],
+data_import	core	app/services/data_imports/intercom/importer.rb	478	Message	Message	status: Message.statuses['sent'],
+data_import	core	app/services/data_imports/intercom/importer.rb	532	ContactInbox	ContactInbox	ContactInbox.find_or_create_by!(contact: contact, inbox: inbox) do |contact_inbox|
+data_import	core	app/services/data_imports/intercom/importer.rb	601	DataImportMapping	DataImportMapping	DataImportMapping.find_by(
+data_import	core	app/services/data_imports/intercom/importer.rb	610	DataImportMapping	DataImportMapping	DataImportMapping.find_or_initialize_by(
+data_import	core	app/services/data_imports/intercom/credentials_validator.rb	23	DataImport::IMPORT_TYPES	DataImport	invalid_types = @import_types - DataImport::IMPORT_TYPES
+core	messages	app/services/macros/execution_service.rb	36	Messages::MessageBuilder	Messages::MessageBuilder	mb = Messages::MessageBuilder.new(@user, @conversation.reload, params)
+core	messages	app/services/macros/execution_service.rb	46	Messages::MessageBuilder	Messages::MessageBuilder	mb = Messages::MessageBuilder.new(@user, @conversation.reload, params)
+core	messages	app/services/macros/execution_service.rb	62	Messages::MessageBuilder	Messages::MessageBuilder	mb = Messages::MessageBuilder.new(@user, @conversation.reload, params)
+core	channel	app/services/facebook/send_on_facebook_service.rb	5	Channel::FacebookPage	Channel::FacebookPage	Channel::FacebookPage
+core	messages	app/services/facebook/send_on_facebook_service.rb	19	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', e.message).perform
+core	messages	app/services/facebook/send_on_facebook_service.rb	27	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', external_error(parsed_result)).perform
+core	messages	app/services/facebook/send_on_facebook_service.rb	38	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', 'Facebook was unable to process this request').perform
+core	messages	app/services/facebook/send_on_facebook_service.rb	42	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', 'Request timed out, please try again later').perform
+core	channel	app/services/line/send_on_line_service.rb	5	Channel::Line	Channel::Line	Channel::Line
+core	messages	app/services/line/send_on_line_service.rb	17	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'delivered').perform
+core	messages	app/services/line/send_on_line_service.rb	20	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', external_error(parsed_json)).perform
+conversations	core	app/services/conversations/assignment_service.rb	37	AgentBot	AgentBot	@agent_bot ||= AgentBot.accessible_to(conversation.account).find_by(id: assignee_id)
+conversations	core	app/services/conversations/permission_filter_service.rb	23	AccountUser	AccountUser	AccountUser.find_by(account_id: account.id, user_id: user.id)
+conversations	core	app/services/conversations/message_window_service.rb	64	GlobalConfigService	GlobalConfigService	GlobalConfigService.load(config_key, nil) ? MESSAGING_WINDOW_7_DAYS : MESSAGING_WINDOW_24_HOURS
+conversations	core	app/services/conversations/filter_service.rb	1	FilterService	FilterService	class Conversations::FilterService < FilterService
+conversations	core	app/services/conversations/delete_service.rb	6	::DeleteObjectJob	DeleteObjectJob	::DeleteObjectJob.perform_later(conversation, user, ip)
+conversations	core	app/services/conversations/delete_service.rb	14	Imap::DeletedMessageTracker	Imap::DeletedMessageTracker	Imap::DeletedMessageTracker.new(inbox: conversation.inbox).record(conversation.messages.incoming.pluck(:source_id))
+conversations	core	app/services/conversations/typing_status_manager.rb	2	Events::Types	Events::Types	include Events::Types
+conversations	core	app/services/conversations/unread_counts/counter.rb	55	Redis::LockManager	Redis::LockManager	lock_manager = Redis::LockManager.new
+conversations	core	app/services/conversations/unread_counts/counter.rb	72	Redis::Alfred::UNREAD_CONVERSATIONS_BASE_BUILD_LOCK	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_BASE_BUILD_LOCK, account_id: account.id)
+conversations	core	app/services/conversations/unread_counts/counter.rb	76	Redis::Alfred::UNREAD_CONVERSATIONS_ASSIGNMENT_BUILD_LOCK	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_ASSIGNMENT_BUILD_LOCK, account_id: account.id)
+conversations	core	app/services/conversations/unread_counts/listener.rb	1	BaseListener	BaseListener	class Conversations::UnreadCounts::Listener < BaseListener
+conversations	core	app/services/conversations/unread_counts/listener.rb	2	Events::Types	Events::Types	include Events::Types
+conversations	core	app/services/conversations/unread_counts/listener.rb	63	Account	Account	account = Account.find_by(id: conversation_data[:account_id])
+conversations	core	app/services/conversations/unread_counts/refresher.rb	107	Message	Message	incoming_messages = incoming_messages.where(Message.arel_table[:created_at].gt(conversation.agent_last_seen_at))
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	80	Redis::Alfred	Redis::Alfred	results = Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	118	CustomFilter	CustomFilter	return raw_filter_type if CustomFilter.filter_types.key?(raw_filter_type)
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	119	CustomFilter	CustomFilter	return CustomFilter.filter_types.key(raw_filter_type) if raw_filter_type.is_a?(Integer)
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	121	CustomFilter	CustomFilter	CustomFilter.filter_types.key(raw_filter_type.to_i) || raw_filter_type.to_s
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	131	CustomAttributeDefinition	CustomAttributeDefinition	return raw_attribute_model if CustomAttributeDefinition.attribute_models.key?(raw_attribute_model)
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	132	CustomAttributeDefinition	CustomAttributeDefinition	return CustomAttributeDefinition.attribute_models.key(raw_attribute_model) if raw_attribute_model.is_a?(Integer)
+conversations	core	app/services/conversations/unread_counts/filtered_count_invalidator.rb	134	CustomAttributeDefinition	CustomAttributeDefinition	CustomAttributeDefinition.attribute_models.key(raw_attribute_model.to_i) || raw_attribute_model.to_s
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	3	Redis::Alfred::UNREAD_CONVERSATIONS_V2_CONVERSATION_VERSION	Redis::Alfred	account_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_CONVERSATION_VERSION, account_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	7	Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_VERSION	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_VERSION, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	11	Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_COUNTS	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_COUNTS, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	15	Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_BUILD_LOCK	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_BUILD_LOCK, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	19	Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_REFRESH_THROTTLE	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_BUILT_IN_FILTER_REFRESH_THROTTLE, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	23	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_VERSION	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_VERSION, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	27	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	31	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_BUILD_LOCK	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_BUILD_LOCK, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	35	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_REFRESH_THROTTLE	Redis::Alfred	user_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FOLDER_INDEX_REFRESH_THROTTLE, account_id, user_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	39	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_VERSION	Redis::Alfred	filter_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_VERSION, account_id, filter_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	43	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_COUNT	Redis::Alfred	filter_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_COUNT, account_id, filter_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	47	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_BUILD_LOCK	Redis::Alfred	filter_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_BUILD_LOCK, account_id, filter_id)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store_keys.rb	51	Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_REFRESH_THROTTLE	Redis::Alfred	filter_key(Redis::Alfred::UNREAD_CONVERSATIONS_V2_FILTER_REFRESH_THROTTLE, account_id, filter_id)
+conversations	core	app/services/conversations/unread_counts/filter_query_counter.rb	139	Message	Message	.merge(Message.incoming.reorder(nil))
+conversations	core	app/services/conversations/unread_counts/filter_query_counter.rb	146	Conversation	Conversation	conversations = Conversation.arel_table
+conversations	core	app/services/conversations/unread_counts/filter_query_counter.rb	147	Message	Message	messages = Message.arel_table
+conversations	core	app/services/conversations/unread_counts/builder.rb	50	Message	Message	.merge(Message.incoming.reorder(nil))
+conversations	core	app/services/conversations/unread_counts/builder.rb	57	Conversation	Conversation	conversations = Conversation.arel_table
+conversations	core	app/services/conversations/unread_counts/builder.rb	58	Message	Message	messages = Message.arel_table
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	130	Redis::Alfred	Redis::Alfred	Redis::Alfred.delete(filter_count_key(account_id, filter_id))
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	143	Redis::Alfred	Redis::Alfred	Redis::Alfred.with do |conn|
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	156	Redis::Alfred	Redis::Alfred	Redis::Alfred.get(key).to_i
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	169	Redis::Alfred	Redis::Alfred	Redis::Alfred.setex(key, JSON.generate(payload), Conversations::UnreadCounts::FILTERED_COUNT_REDIS_TTL)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	173	Redis::Alfred	Redis::Alfred	value = Redis::Alfred.get(key)
+conversations	core	app/services/conversations/unread_counts/filtered_count_store.rb	211	Redis::Alfred	Redis::Alfred	Redis::Alfred.set(key, Time.current.to_i, nx: true, ex: Conversations::UnreadCounts::FILTERED_COUNT_MIN_REFRESH_INTERVAL) ? true : false
+conversations	core	app/services/conversations/unread_counts/broadcast_scope.rb	24	Account	Account	account = Account.find_by(id: conversation_data[:account_id])
+conversations	core	app/services/conversations/unread_counts/broadcast_scope.rb	32	User	User	return User.none if inbox.blank?
+conversations	core	app/services/conversations/unread_counts/notifier.rb	2	Events::Types	Events::Types	include Events::Types
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	3	Redis::Alfred::UNREAD_CONVERSATIONS_INBOX	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_INBOX, account_id: account_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	7	Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX, account_id: account_id, label_id: label_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	11	Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX, account_id: account_id, team_id: team_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	15	Redis::Alfred::UNREAD_CONVERSATIONS_INBOX_UNASSIGNED	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_INBOX_UNASSIGNED, account_id: account_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	19	Redis::Alfred::UNREAD_CONVERSATIONS_INBOX_ASSIGNEE	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_INBOX_ASSIGNEE, account_id: account_id, inbox_id: inbox_id, user_id: user_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	23	Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX_UNASSIGNED	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX_UNASSIGNED, account_id: account_id, label_id: label_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	28	Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX_ASSIGNEE	Redis::Alfred	Redis::Alfred::UNREAD_CONVERSATIONS_LABEL_INBOX_ASSIGNEE,
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	37	Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX_UNASSIGNED	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX_UNASSIGNED, account_id: account_id, team_id: team_id, inbox_id: inbox_id)
+conversations	core	app/services/conversations/unread_counts/store_keys.rb	41	Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX_ASSIGNEE	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_TEAM_INBOX_ASSIGNEE, account_id: account_id, team_id: team_id, inbox_id: inbox_id, user_id: user_id)
+conversations	core	app/services/conversations/unread_counts/store.rb	6	Redis::Alfred	Redis::Alfred	Redis::Alfred.exists?(base_ready_key(account_id))
+conversations	core	app/services/conversations/unread_counts/store.rb	10	Redis::Alfred	Redis::Alfred	Redis::Alfred.exists?(assignment_ready_key(account_id))
+conversations	core	app/services/conversations/unread_counts/store.rb	14	Redis::Alfred	Redis::Alfred	Redis::Alfred.set(base_ready_key(account_id), Time.current.to_i, ex: Conversations::UnreadCounts::READY_TTL)
+conversations	core	app/services/conversations/unread_counts/store.rb	18	Redis::Alfred	Redis::Alfred	Redis::Alfred.set(assignment_ready_key(account_id), Time.current.to_i, ex: Conversations::UnreadCounts::READY_TTL)
+conversations	core	app/services/conversations/unread_counts/store.rb	57	Redis::Alfred	Redis::Alfred	Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/store.rb	77	Redis::Alfred	Redis::Alfred	counts = Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/store.rb	87	Redis::Alfred	Redis::Alfred	memberships = Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/store.rb	96	Redis::Alfred::UNREAD_CONVERSATIONS_BASE_READY	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_BASE_READY, account_id: account_id)
+conversations	core	app/services/conversations/unread_counts/store.rb	100	Redis::Alfred::UNREAD_CONVERSATIONS_ASSIGNMENT_READY	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_ASSIGNMENT_READY, account_id: account_id)
+conversations	core	app/services/conversations/unread_counts/store.rb	104	Redis::Alfred::UNREAD_CONVERSATIONS_ACCOUNT_PREFIX	Redis::Alfred	format(Redis::Alfred::UNREAD_CONVERSATIONS_ACCOUNT_PREFIX, account_id: account_id)
+conversations	core	app/services/conversations/unread_counts/store.rb	159	Redis::Alfred	Redis::Alfred	results = Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/store.rb	172	Redis::Alfred	Redis::Alfred	Redis::Alfred.pipelined do |pipeline|
+conversations	core	app/services/conversations/unread_counts/store.rb	181	Redis::Alfred	Redis::Alfred	Redis::Alfred.scan_each(match: pattern, count: 1000) do |key|
+conversations	core	app/services/conversations/unread_counts/store.rb	182	Redis::Alfred	Redis::Alfred	Redis::Alfred.delete(key)
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	140	CustomExceptions::CustomFilter::InvalidAttribute	CustomExceptions::CustomFilter::InvalidAttribute	rescue CustomExceptions::CustomFilter::InvalidAttribute,
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	141	CustomExceptions::CustomFilter::InvalidOperator	CustomExceptions::CustomFilter::InvalidOperator	CustomExceptions::CustomFilter::InvalidOperator,
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	142	CustomExceptions::CustomFilter::InvalidQueryOperator	CustomExceptions::CustomFilter::InvalidQueryOperator	CustomExceptions::CustomFilter::InvalidQueryOperator,
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	143	CustomExceptions::CustomFilter::InvalidValue	CustomExceptions::CustomFilter::InvalidValue	CustomExceptions::CustomFilter::InvalidValue
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	183	Message	Message	.merge(Message.incoming.reorder(nil))
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	190	Conversation	Conversation	conversations = Conversation.arel_table
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	191	Message	Message	messages = Message.arel_table
+conversations	core	app/services/conversations/unread_counts/filtered_counter.rb	198	Redis::LockManager	Redis::LockManager	def lock_manager = @lock_manager ||= Redis::LockManager.new
+core	messages	app/services/automation_rules/action_service.rb	35	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(nil, @conversation, params).perform
+core	messages	app/services/automation_rules/action_service.rb	47	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(nil, @conversation, params).perform
+core	messages	app/services/automation_rules/action_service.rb	54	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(nil, @conversation.reload, params).perform
+core	channel	app/services/telegram/send_on_telegram_service.rb	5	Channel::Telegram	Channel::Telegram	Channel::Telegram
+core	conversations	app/services/message_templates/template/auto_resolve.rb	31	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(conversation, activity_message_params) if content
+core	conversations	app/services/tiktok/read_status_service.rb	9	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(conversation.id, last_read_timestamp)
+core	channel	app/services/tiktok/send_on_tiktok_service.rb	8	Channel::Tiktok	Channel::Tiktok	Channel::Tiktok
+core	messages	app/services/tiktok/send_on_tiktok_service.rb	16	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'delivered').perform
+core	messages	app/services/tiktok/send_on_tiktok_service.rb	19	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', e.message).perform
+instagram	conversations	app/services/instagram/read_status_service.rb	7	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(message.conversation.id, message.created_at) if message.present?
+instagram	core	app/services/instagram/base_send_service.rb	1	Base::SendOnChannelService	Base::SendOnChannelService	class Instagram::BaseSendService < Base::SendOnChannelService
+instagram	core	app/services/instagram/base_send_service.rb	26	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: message.account, user: message.sender).capture_exception
+instagram	messages	app/services/instagram/base_send_service.rb	64	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', external_error).perform
+instagram	core	app/services/instagram/message_text.rb	71	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(exception, account: @inbox.account).capture_exception
+instagram	core	app/services/instagram/message_text.rb	79	GlobalConfigService	GlobalConfigService	"https://graph.instagram.com/#{GlobalConfigService.load('INSTAGRAM_API_VERSION', 'v22.0')}"
+instagram	messages	app/services/instagram/message_text.rb	85	Messages::Instagram::MessageBuilder	Messages::Instagram::MessageBuilder	Messages::Instagram::MessageBuilder.new(@messaging, @inbox, outgoing_echo: agent_message_via_echo?).perform
+instagram	channel	app/services/instagram/send_on_instagram_service.rb	5	Channel::Instagram	Channel::Instagram	Channel::Instagram
+instagram	core	app/services/instagram/send_on_instagram_service.rb	25	GlobalConfig	GlobalConfig	global_config = GlobalConfig.get('ENABLE_INSTAGRAM_CHANNEL_HUMAN_AGENT')
+instagram	channel	app/services/instagram/test_event_service.rb	23	Channel::Instagram	Channel::Instagram	channel = Channel::Instagram.last
+instagram	core	app/services/instagram/test_event_service.rb	25	::Inbox	Inbox	@inbox = ::Inbox.find_by(channel: channel)
+instagram	core	app/services/instagram/test_event_service.rb	47	Conversation	Conversation	Conversation.find_by(conversation_params) || build_conversation(conversation_params)
+instagram	core	app/services/instagram/test_event_service.rb	62	Conversation	Conversation	Conversation.create!(
+instagram	core	app/services/instagram/webhooks_base_service.rb	11	::Inbox	Inbox	@inbox = ::Inbox.find_by(channel: @channel)
+instagram	core	app/services/instagram/webhooks_base_service.rb	26	Avatar::AvatarFromUrlJob	Avatar::AvatarFromUrlJob	Avatar::AvatarFromUrlJob.perform_later(@contact, user['profile_pic']) if user['profile_pic']
+instagram	core	app/services/instagram/messenger/message_text.rb	23	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: @inbox.account).capture_exception
+instagram	core	app/services/instagram/messenger/message_text.rb	48	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: @inbox.account).capture_exception
+instagram	messages	app/services/instagram/messenger/message_text.rb	54	Messages::Instagram::Messenger::MessageBuilder	Messages::Instagram::Messenger::MessageBuilder	Messages::Instagram::Messenger::MessageBuilder.new(@messaging, @inbox, outgoing_echo: agent_message_via_echo?).perform
+instagram	channel	app/services/instagram/messenger/send_on_instagram_service.rb	5	Channel::FacebookPage	Channel::FacebookPage	Channel::FacebookPage
+instagram	core	app/services/instagram/messenger/send_on_instagram_service.rb	12	GlobalConfigService	GlobalConfigService	app_secret_proof = calculate_app_secret_proof(GlobalConfigService.load('FB_APP_SECRET', ''), access_token)
+instagram	core	app/services/instagram/messenger/send_on_instagram_service.rb	32	GlobalConfig	GlobalConfig	global_config = GlobalConfig.get('ENABLE_MESSENGER_CHANNEL_HUMAN_AGENT')
+core	channel	app/services/email/send_on_email_service.rb	5	Channel::Email	Channel::Email	Channel::Email
+core	messages	app/services/email/send_on_email_service.rb	16	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', e.message).perform
+whatsapp	core	app/services/whatsapp/facebook_api_client.rb	8	GlobalConfigService	GlobalConfigService	@api_version = GlobalConfigService.load('WHATSAPP_API_VERSION', 'v22.0')
+whatsapp	core	app/services/whatsapp/facebook_api_client.rb	15	GlobalConfigService	GlobalConfigService	client_id: GlobalConfigService.load('WHATSAPP_APP_ID', ''),
+whatsapp	core	app/services/whatsapp/facebook_api_client.rb	16	GlobalConfigService	GlobalConfigService	client_secret: GlobalConfigService.load('WHATSAPP_APP_SECRET', ''),
+whatsapp	core	app/services/whatsapp/facebook_api_client.rb	133	GlobalConfigService	GlobalConfigService	app_id = GlobalConfigService.load('WHATSAPP_APP_ID', '')
+whatsapp	core	app/services/whatsapp/facebook_api_client.rb	134	GlobalConfigService	GlobalConfigService	app_secret = GlobalConfigService.load('WHATSAPP_APP_SECRET', '')
+whatsapp	core	app/services/whatsapp/incoming_message_base_service.rb	125	::Conversation	Conversation	@conversation = ::Conversation.create!(conversation_params)
+whatsapp	core	app/services/whatsapp/csat_template_service.rb	22	CsatTemplateNameService	CsatTemplateNameService	template_name ||= CsatTemplateNameService.csat_template_name(@whatsapp_channel.inbox.id)
+whatsapp	core	app/services/whatsapp/csat_template_service.rb	54	CsatTemplateNameService	CsatTemplateNameService	CsatTemplateNameService.generate_next_template_name(base_name, @whatsapp_channel.inbox.id, current_template_name)
+whatsapp	channel	app/services/whatsapp/webhook_teardown_service.rb	56	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp
+whatsapp	core	app/services/whatsapp/send_on_whatsapp_service.rb	1	Base::SendOnChannelService	Base::SendOnChannelService	class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
+whatsapp	channel	app/services/whatsapp/send_on_whatsapp_service.rb	5	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp
+whatsapp	channel	app/services/whatsapp/channel_creation_service.rb	28	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp.find_by(
+whatsapp	channel	app/services/whatsapp/channel_creation_service.rb	42	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp.build(
+whatsapp	core	app/services/whatsapp/channel_creation_service.rb	62	Inbox	Inbox	Inbox.create!(
+whatsapp	core	app/services/whatsapp/message_dedup_lock.rb	6	Redis::RedisKeys::MESSAGE_SOURCE_KEY	Redis::RedisKeys	KEY_PREFIX = Redis::RedisKeys::MESSAGE_SOURCE_KEY
+whatsapp	core	app/services/whatsapp/message_dedup_lock.rb	17	::Redis::Alfred	Redis::Alfred	::Redis::Alfred.set(@key, true, nx: true, ex: @ttl)
+whatsapp	core	app/services/whatsapp/incoming_message_identifier_helper.rb	34	ContactInboxSourceIdResolver	ContactInboxSourceIdResolver	ContactInboxSourceIdResolver.new(
+whatsapp	core	app/services/whatsapp/health_service.rb	7	GlobalConfigService	GlobalConfigService	@api_version = GlobalConfigService.load('WHATSAPP_API_VERSION', 'v22.0')
+whatsapp	core	app/services/whatsapp/incoming_message_service_helpers.rb	83	Message	Message	@message = Message.find_by(source_id: source_id)
+whatsapp	channel	app/services/whatsapp/webhook_setup_service.rb	83	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp
+whatsapp	core	app/services/whatsapp/liquid_template_processor_service.rb	39	ContactDrop	ContactDrop	'contact' => ContactDrop.new(contact),
+whatsapp	core	app/services/whatsapp/liquid_template_processor_service.rb	40	UserDrop	UserDrop	'agent' => UserDrop.new(campaign.sender),
+whatsapp	core	app/services/whatsapp/liquid_template_processor_service.rb	41	InboxDrop	InboxDrop	'inbox' => InboxDrop.new(campaign.inbox),
+whatsapp	core	app/services/whatsapp/liquid_template_processor_service.rb	42	AccountDrop	AccountDrop	'account' => AccountDrop.new(campaign.account)
+whatsapp	core	app/services/whatsapp/providers/whatsapp_cloud_service.rb	83	CsatTemplateNameService	CsatTemplateNameService	template_name ||= CsatTemplateNameService.csat_template_name(whatsapp_channel.inbox.id)
+twilio	channel	app/services/twilio/delivery_status_service.rb	48	::Channel::TwilioSms	Channel::TwilioSms	::Channel::TwilioSms.find_by(messaging_service_sid: params[:MessagingServiceSid])
+twilio	channel	app/services/twilio/delivery_status_service.rb	50	::Channel::TwilioSms	Channel::TwilioSms	::Channel::TwilioSms.find_by(account_sid: params[:AccountSid], phone_number: params[:From])
+twilio	core	app/services/twilio/csat_template_service.rb	110	CsatTemplateNameService	CsatTemplateNameService	CsatTemplateNameService.generate_next_template_name(base_name, @twilio_channel.inbox.id, current_template_name)
+twilio	core	app/services/twilio/incoming_message_service.rb	2	::FileTypeHelper	FileTypeHelper	include ::FileTypeHelper
+twilio	channel	app/services/twilio/incoming_message_service.rb	30	::Channel::TwilioSms	Channel::TwilioSms	@twilio_channel ||= ::Channel::TwilioSms.find_by(messaging_service_sid: params[:MessagingServiceSid]) if params[:MessagingServiceSid].present?
+twilio	channel	app/services/twilio/incoming_message_service.rb	32	::Channel::TwilioSms	Channel::TwilioSms	@twilio_channel ||= ::Channel::TwilioSms.find_by(account_sid: params[:AccountSid],
+twilio	core	app/services/twilio/incoming_message_service.rb	115	::Conversation	Conversation	@conversation = ::Conversation.create!(conversation_params)
+twilio	core	app/services/twilio/whatsapp_identifier_helper.rb	2	RegexHelper::WHATSAPP_BSUID_PATTERN	RegexHelper	TWILIO_WHATSAPP_BSUID_SOURCE_ID_REGEX = Regexp.new("\\Awhatsapp:#{RegexHelper::WHATSAPP_BSUID_PATTERN}\\z")
+twilio	whatsapp	app/services/twilio/whatsapp_identifier_helper.rb	7	Whatsapp::IdentifierSyncService	Whatsapp::IdentifierSyncService	Whatsapp::IdentifierSyncService.new(contact_inbox: @contact_inbox, contact: @contact).perform(
+twilio	whatsapp	app/services/twilio/whatsapp_identifier_helper.rb	41	Whatsapp::PhoneNumberNormalizationService	Whatsapp::PhoneNumberNormalizationService	Whatsapp::PhoneNumberNormalizationService.new(inbox).normalize_and_find_contact_by_provider("whatsapp:#{phone_number}", :twilio)
+twilio	core	app/services/twilio/whatsapp_identifier_helper.rb	57	ContactInboxSourceIdResolver	ContactInboxSourceIdResolver	ContactInboxSourceIdResolver.new(
+twilio	core	app/services/twilio/send_on_twilio_service.rb	1	Base::SendOnChannelService	Base::SendOnChannelService	class Twilio::SendOnTwilioService < Base::SendOnChannelService
+twilio	channel	app/services/twilio/send_on_twilio_service.rb	25	Channel::TwilioSms	Channel::TwilioSms	Channel::TwilioSms
+twilio	messages	app/services/twilio/send_on_twilio_service.rb	36	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', e.message).perform
+twilio	core	app/services/twilio/oneoff_sms_campaign_service.rb	23	Liquid::CampaignTemplateService	Liquid::CampaignTemplateService	content = Liquid::CampaignTemplateService.new(campaign: campaign, contact: contact).call(campaign.message)
+captain	core	enterprise/app/builders/captain/assistant_drilldown_builder.rb	122	V2::Reports::DrilldownRecordSerializer	V2::Reports::DrilldownRecordSerializer	@record_serializer ||= V2::Reports::DrilldownRecordSerializer.new(account, metric, false, records)
+captain	core	enterprise/app/builders/captain/assistant_stats_window.rb	12	TimezoneHelper	TimezoneHelper	include TimezoneHelper
+captain	core	enterprise/app/builders/captain/assistant_stats_builder.rb	84	Message	Message	public_clause = "message_type = #{Message.message_types[:outgoing]} AND private = false"
+core	captain	enterprise/app/models/article_embedding.rb	29	Captain::Llm::UpdateEmbeddingJob	Captain::Llm::UpdateEmbeddingJob	Captain::Llm::UpdateEmbeddingJob.perform_later(self, term)
+core	captain	enterprise/app/models/copilot_message.rb	41	Captain::Copilot::ResponseJob	Captain::Copilot::ResponseJob	Captain::Copilot::ResponseJob.perform_later(
+core	conversations	enterprise/app/models/custom_role.rb	66	::Conversations::UnreadCounts::FilteredCountInvalidator	Conversations::UnreadCounts::FilteredCountInvalidator	invalidator = ::Conversations::UnreadCounts::FilteredCountInvalidator.new(account)
+captain	core	enterprise/app/models/captain/custom_tool.rb	26	ApplicationRecord	ApplicationRecord	class Captain::CustomTool < ApplicationRecord
+captain	core	enterprise/app/models/captain/custom_tool.rb	87	Account	Account	Account.lock.find(account_id)
+captain	core	enterprise/app/models/captain/message_report.rb	22	ApplicationRecord	ApplicationRecord	class Captain::MessageReport < ApplicationRecord
+captain	core	enterprise/app/models/captain/scenario.rb	23	ApplicationRecord	ApplicationRecord	class Captain::Scenario < ApplicationRecord
+captain	core	enterprise/app/models/captain/document.rb	30	ApplicationRecord	ApplicationRecord	class Captain::Document < ApplicationRecord
+captain	core	enterprise/app/models/captain/faq_observation.rb	16	ApplicationRecord	ApplicationRecord	class Captain::FaqObservation < ApplicationRecord
+captain	core	enterprise/app/models/captain/faq_suggestion.rb	17	ApplicationRecord	ApplicationRecord	class Captain::FaqSuggestion < ApplicationRecord
+captain	core	enterprise/app/models/captain/assistant_response.rb	26	ApplicationRecord	ApplicationRecord	class Captain::AssistantResponse < ApplicationRecord
+captain	core	enterprise/app/models/captain/assistant.rb	19	ApplicationRecord	ApplicationRecord	class Captain::Assistant < ApplicationRecord
+captain	core	enterprise/app/models/captain/agent_session.rb	32	ApplicationRecord	ApplicationRecord	class Captain::AgentSession < ApplicationRecord
+core	captain	enterprise/app/models/enterprise/activity_message_handler.rb	3	Captain::Assistant	Captain::Assistant	return super unless Current.executed_by.instance_of?(Captain::Assistant)
+core	conversations	enterprise/app/models/enterprise/message.rb	52	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(
+core	twilio	enterprise/app/models/enterprise/channel/twilio_sms.rb	16	Voice::Provider::Twilio::Adapter	Voice::Provider::Twilio::Adapter	Voice::Provider::Twilio::Adapter.new(self).initiate_call(
+core	twilio	enterprise/app/models/enterprise/channel/twilio_sms.rb	59	Twilio::VoiceTeardownService	Twilio::VoiceTeardownService	Twilio::VoiceTeardownService.new(channel: self).perform
+core	twilio	enterprise/app/models/enterprise/channel/twilio_sms.rb	67	::Twilio::VoiceWebhookSetupService	Twilio::VoiceWebhookSetupService	service = ::Twilio::VoiceWebhookSetupService.new(channel: self)
+captain	core	enterprise/app/policies/captain/custom_tool_policy.rb	1	ApplicationPolicy	ApplicationPolicy	class Captain::CustomToolPolicy < ApplicationPolicy
+captain	core	enterprise/app/policies/captain/scenario_policy.rb	1	ApplicationPolicy	ApplicationPolicy	class Captain::ScenarioPolicy < ApplicationPolicy
+captain	core	enterprise/app/policies/captain/assistant_policy.rb	1	ApplicationPolicy	ApplicationPolicy	class Captain::AssistantPolicy < ApplicationPolicy
+core	conversations	enterprise/app/finders/call_finder.rb	33	Conversations::PermissionFilterService	Conversations::PermissionFilterService	Conversations::PermissionFilterService.new(@current_account.conversations, @current_user, @current_account).perform.select(:id)
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	1	ApplicationJob	ApplicationJob	class Captain::InboxPendingConversationsResolutionJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	16	Current	Current	Current.reset
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	26	Current	Current	Current.executed_by = inbox.captain_assistant
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	35	Current	Current	Current.executed_by = inbox.captain_assistant
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	59	Limits::BULK_ACTIONS_LIMIT	Limits	.limit(Limits::BULK_ACTIONS_LIMIT)
+captain	core	enterprise/app/jobs/captain/inbox_pending_conversations_resolution_job.rb	99	::MessageTemplates::Template::OutOfOffice	MessageTemplates::Template::OutOfOffice	::MessageTemplates::Template::OutOfOffice.perform_if_applicable(conversation)
+captain	core	enterprise/app/jobs/captain/tools/firecrawl_parser_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Tools::FirecrawlParserJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/tools/simple_page_crawl_parser_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Tools::SimplePageCrawlParserJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/llm/update_embedding_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Llm::UpdateEmbeddingJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/copilot/response_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Copilot::ResponseJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/articles/translate_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Articles::TranslateJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/articles/translate_job.rb	38	Article	Article	root_id = Article.find_root_article_id(@source_article)
+captain	core	enterprise/app/jobs/captain/articles/translate_job.rb	51	Article	Article	associated_article_id: Article.find_root_article_id(@source_article)
+captain	core	enterprise/app/jobs/captain/documents/perform_sync_job.rb	1	MutexApplicationJob	MutexApplicationJob	class Captain::Documents::PerformSyncJob < MutexApplicationJob
+captain	core	enterprise/app/jobs/captain/documents/perform_sync_job.rb	17	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: document.account).capture_exception
+captain	core	enterprise/app/jobs/captain/documents/perform_sync_job.rb	113	::Redis::Alfred::CAPTAIN_DOCUMENT_SYNC_MUTEX	Redis::Alfred	format(::Redis::Alfred::CAPTAIN_DOCUMENT_SYNC_MUTEX, document_id: document.id)
+captain	core	enterprise/app/jobs/captain/documents/response_builder_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Documents::ResponseBuilderJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/documents/schedule_syncs_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Documents::ScheduleSyncsJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/documents/schedule_syncs_job.rb	16	Enterprise::Account	Enterprise::Account	sync_intervals = Enterprise::Account.captain_document_sync_intervals
+captain	core	enterprise/app/jobs/captain/documents/schedule_syncs_job.rb	19	Account	Account	Account.joins(:captain_documents).distinct.find_each(batch_size: 100) do |account|
+captain	core	enterprise/app/jobs/captain/documents/schedule_syncs_job.rb	77	InstallationConfig	InstallationConfig	configured_value = InstallationConfig.find_by(name: config_key)&.value
+captain	core	enterprise/app/jobs/captain/documents/schedule_syncs_job.rb	90	ChatwootApp	ChatwootApp	plan = 'enterprise' if plan.blank? && ChatwootApp.self_hosted_enterprise?
+captain	core	enterprise/app/jobs/captain/documents/crawl_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Documents::CrawlJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/documents/crawl_job.rb	7	InstallationConfig	InstallationConfig	elsif InstallationConfig.find_by(name: 'CAPTAIN_FIRECRAWL_API_KEY')&.value.present?
+captain	core	enterprise/app/jobs/captain/conversation/v1_false_promise_handler.rb	26	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: account).capture_exception
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	1	ApplicationJob	ApplicationJob	class Captain::Conversation::ResponseBuilderJob < ApplicationJob
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	17	Current	Current	Current.executed_by = @assistant
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	30	Current	Current	Current.executed_by = nil
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	132	::MessageTemplates::Template::OutOfOffice	MessageTemplates::Template::OutOfOffice	::MessageTemplates::Template::OutOfOffice.perform_if_applicable(@conversation)
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	160	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: account).capture_exception
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	173	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(error, account: account).capture_exception
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	181	Conversation	Conversation	status = Conversation.uncached { Conversation.where(id: @conversation.id).pick(:status) }
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	181	Conversation	Conversation	status = Conversation.uncached { Conversation.where(id: @conversation.id).pick(:status) }
+captain	core	enterprise/app/jobs/captain/conversation/response_builder_job.rb	182	Conversation	Conversation	status == 'pending' || status == Conversation.statuses[:pending]
+captain	core	enterprise/app/jobs/captain/conversation/v1_action_classifier.rb	19	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: account).capture_exception
+messages	core	enterprise/app/jobs/messages/audio_transcription_job.rb	1	ApplicationJob	ApplicationJob	class Messages::AudioTranscriptionJob < ApplicationJob
+messages	core	enterprise/app/jobs/messages/audio_transcription_job.rb	16	Attachment	Attachment	attachment = Attachment.find_by(id: attachment_id)
+core	captain	enterprise/app/jobs/enterprise/internal/trigger_daily_scheduled_items_job.rb	5	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob.perform_later('enterprise')
+core	captain	enterprise/app/jobs/enterprise/internal/trigger_daily_scheduled_items_job.rb	6	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob.perform_later('business') if business_auto_sync_due?
+core	captain	enterprise/app/jobs/enterprise/internal/trigger_daily_scheduled_items_job.rb	7	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob	Captain::Documents::ScheduleSyncsJob.perform_later('startups') if startup_auto_sync_due?
+core	captain	enterprise/app/jobs/enterprise/account/conversations_resolution_scheduler_job.rb	17	Captain::InboxPendingConversationsResolutionJob	Captain::InboxPendingConversationsResolutionJob	Captain::InboxPendingConversationsResolutionJob.perform_later(
+core	whatsapp	enterprise/app/jobs/enterprise/webhooks/whatsapp_events_job.rb	38	Whatsapp::IncomingCallService	Whatsapp::IncomingCallService	Whatsapp::IncomingCallService.new(inbox: channel.inbox, params: { calls: [call_payload], contacts: contacts }).perform
+core	whatsapp	enterprise/app/jobs/enterprise/webhooks/whatsapp_events_job.rb	46	Whatsapp::IncomingCallService	Whatsapp::IncomingCallService	Whatsapp::IncomingCallService.new(inbox: channel.inbox, params: { statuses: [status_payload] }).perform
+core	whatsapp	enterprise/app/jobs/enterprise/webhooks/whatsapp_events_job.rb	58	Whatsapp::CallPermissionReplyService	Whatsapp::CallPermissionReplyService	Whatsapp::CallPermissionReplyService.new(inbox: channel.inbox, params: params).perform
+twilio	core	enterprise/app/jobs/voice/provider/twilio/recording_attachment_job.rb	1	ApplicationJob	ApplicationJob	class Voice::Provider::Twilio::RecordingAttachmentJob < ApplicationJob
+twilio	core	enterprise/app/jobs/voice/provider/twilio/recording_attachment_job.rb	7	Call	Call	call = Call.find_by(id: call_id)
+core	channel	enterprise/app/controllers/enterprise/api/v1/accounts/inboxes_controller.rb	52	Channel::Whatsapp	Channel::Whatsapp	return true if channel.is_a?(Channel::Whatsapp) && channel.voice_calling_supported?
+core	channel	enterprise/app/controllers/enterprise/api/v1/accounts/inboxes_controller.rb	71	Channel::TwilioSms	Channel::TwilioSms	return Channel::TwilioSms if permitted_params[:channel][:type] == 'voice'
+core	captain	enterprise/app/controllers/enterprise/api/v1/accounts/articles/bulk_actions_controller.rb	13	Captain::Articles::TranslateJob	Captain::Articles::TranslateJob	Captain::Articles::TranslateJob.perform_later(
+core	captain	enterprise/app/controllers/enterprise/webhooks/firecrawl_controller.rb	5	Captain::Tools::FirecrawlParserJob	Captain::Tools::FirecrawlParserJob	Captain::Tools::FirecrawlParserJob.perform_later(assistant_id: assistant.id, payload: payload) if crawl_page_event?
+core	captain	enterprise/app/controllers/enterprise/webhooks/firecrawl_controller.rb	12	Captain::FirecrawlHelper	Captain::FirecrawlHelper	include Captain::FirecrawlHelper
+core	captain	enterprise/app/controllers/enterprise/webhooks/firecrawl_controller.rb	23	Captain::Assistant	Captain::Assistant	@assistant ||= Captain::Assistant.find(permitted_params[:assistant_id])
+core	twilio	enterprise/app/controllers/api/v1/accounts/conference_controller.rb	6	Voice::Provider::Twilio::TokenService	Voice::Provider::Twilio::TokenService	render json: Voice::Provider::Twilio::TokenService.new(
+core	twilio	enterprise/app/controllers/api/v1/accounts/conference_controller.rb	16	Voice::Provider::Twilio::ConferenceService	Voice::Provider::Twilio::ConferenceService	conference_service = Voice::Provider::Twilio::ConferenceService.new(call: call)
+core	twilio	enterprise/app/controllers/api/v1/accounts/conference_controller.rb	32	Voice::Provider::Twilio::ConferenceService	Voice::Provider::Twilio::ConferenceService	Voice::Provider::Twilio::ConferenceService.new(call: call).end_conference
+core	voice	enterprise/app/controllers/api/v1/accounts/conference_controller.rb	80	Voice::CallMessageBuilder	Voice::CallMessageBuilder	Voice::CallMessageBuilder.new(call).update_status!(status: 'rejected', agent: Current.user) if rejected
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	12	Voice::CallErrors::NotRinging	Voice::CallErrors::NotRinging	rescue_from Voice::CallErrors::NotRinging,
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	13	Voice::CallErrors::AlreadyAccepted	Voice::CallErrors::AlreadyAccepted	Voice::CallErrors::AlreadyAccepted,
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	14	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed,
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	16	Voice::CallErrors::CallAlreadyEnded	Voice::CallErrors::CallAlreadyEnded	rescue_from Voice::CallErrors::CallAlreadyEnded, with: :render_call_ended
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	17	Voice::CallErrors::NoCallPermission	Voice::CallErrors::NoCallPermission	rescue_from Voice::CallErrors::NoCallPermission, with: :render_permission_request
+core	voice	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	44	Voice::CallMessageBuilder	Voice::CallMessageBuilder	@message = Voice::CallMessageBuilder.new(@call).perform!
+core	whatsapp	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	52	Whatsapp::CallService	Whatsapp::CallService	@call_service ||= Whatsapp::CallService.new(call: @call, agent: Current.user, sdp_answer: params[:sdp_answer])
+core	channel	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	71	Channel::Whatsapp	Channel::Whatsapp	return if channel.is_a?(Channel::Whatsapp) && channel.voice_enabled?
+core	conversations	enterprise/app/controllers/api/v1/accounts/whatsapp_calls_controller.rb	181	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/documents_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::DocumentsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/documents_controller.rb	53	Current	Current	@documents = Current.account.captain_documents.with_attached_pdf_file.includes(:assistant)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/documents_controller.rb	76	Current	Current	@assistant = Current.account.captain_assistants.find_by(id: document_params[:assistant_id])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/documents_controller.rb	135	Current	Current	@current_sync_interval = Current.account.captain_document_sync_interval
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/inboxes_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::InboxesController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/inboxes_controller.rb	11	Current	Current	inbox = Current.account.inboxes.find(assistant_params[:inbox_id])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/inboxes_controller.rb	29	Current	Current	@account_assistants ||= Current.account.captain_assistants
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::AssistantsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	42	Current	Current	assistant = Captain::Assistant.new(account: Current.account)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	78	Current	Current	account: Current.account,
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	80	Current	Current	first_name: Current.user.name.to_s.split.first,
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	90	Current	Current	"captain_overview_summary/#{@assistant.id}/#{Current.user.id}/#{range}/#{Date.current}"
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistants_controller.rb	98	Current	Current	@account_assistants ||= Captain::Assistant.for_account(Current.account.id)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/message_reports_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::MessageReportsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/message_reports_controller.rb	9	Current	Current	user: Current.user,
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/message_reports_controller.rb	18	ChatwootApp	ChatwootApp	render json: { error: 'Not available' }, status: :not_found unless ChatwootApp.chatwoot_cloud?
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/message_reports_controller.rb	22	Current	Current	@message = Current.account.messages.find(permitted_params[:message_id])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_messages_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::CopilotMessagesController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_messages_controller.rb	18	Current	Current	@copilot_message.enqueue_response_job(params[:conversation_id], Current.user.id)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_messages_controller.rb	24	Current	Current	@copilot_thread = Current.account.copilot_threads.find_by!(
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_messages_controller.rb	26	Current	Current	user: Current.user
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistant_responses_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::AssistantResponsesController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistant_responses_controller.rb	21	Current	Current	@response = Current.account.captain_assistant_responses.new(response_params)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistant_responses_controller.rb	22	Current	Current	@response.documentable = Current.user
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistant_responses_controller.rb	61	Current	Current	@assistant = Current.account.captain_assistants.find_by(id: params[:assistant_id])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/assistant_responses_controller.rb	65	Current	Current	@responses = Current.account.captain_assistant_responses.includes(:assistant, :documentable).ordered
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/scenarios_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::ScenariosController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/scenarios_controller.rb	14	Current	Current	@scenario = assistant_scenarios.create!(scenario_params.merge(account: Current.account))
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/scenarios_controller.rb	33	Current	Current	@account_assistants ||= Current.account.captain_assistants
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/bulk_actions_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::BulkActionsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/bulk_actions_controller.rb	40	Current	Current	responses = Current.account.captain_assistant_responses.where(id: params[:ids])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/bulk_actions_controller.rb	65	Current	Current	documents = Current.account.captain_documents.where(id: params[:ids])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/bulk_actions_controller.rb	75	Current	Current	Current.account.captain_documents.where(id: params[:ids]).find_each(batch_size: 100) do |document|
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::CopilotThreadsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	5	Current	Current	@copilot_threads = Current.account.copilot_threads
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	6	Current	Current	.where(user_id: Current.user.id)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	15	Current	Current	@copilot_thread = Current.account.copilot_threads.create!(
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	17	Current	Current	user: Current.user,
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	33	Current	Current	if Current.account.usage_limits[:captain][:responses][:current_available].positive?
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	34	Current	Current	copilot_message.enqueue_response_job(copilot_thread_params[:conversation_id], Current.user.id)
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb	48	Current	Current	Current.account.captain_assistants.find(copilot_thread_params[:assistant_id])
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/custom_tools_controller.rb	1	Api::V1::Accounts::BaseController	Api::V1::Accounts::BaseController	class Api::V1::Accounts::Captain::CustomToolsController < Api::V1::Accounts::BaseController
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/custom_tools_controller.rb	39	Current	Current	return if Current.account.feature_enabled?('custom_tools') || Current.account.feature_enabled?('captain_integration_v2')
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/custom_tools_controller.rb	39	Current	Current	return if Current.account.feature_enabled?('custom_tools') || Current.account.feature_enabled?('captain_integration_v2')
+captain	core	enterprise/app/controllers/api/v1/accounts/captain/custom_tools_controller.rb	49	Current	Current	@account_custom_tools ||= Current.account.captain_custom_tools
+core	voice	enterprise/app/controllers/api/v1/accounts/contacts/calls_controller.rb	9	Voice::OutboundCallBuilder	Voice::OutboundCallBuilder	call = Voice::OutboundCallBuilder.perform!(
+core	conversations	enterprise/app/controllers/api/v1/accounts/companies/conversations_controller.rb	9	Conversations::PermissionFilterService	Conversations::PermissionFilterService	@conversations = Conversations::PermissionFilterService.new(
+twilio	core	enterprise/app/controllers/twilio/voice_controller.rb	1	ApplicationController	ApplicationController	class Twilio::VoiceController < ApplicationController
+twilio	voice	enterprise/app/controllers/twilio/voice_controller.rb	12	Voice::StatusUpdateService	Voice::StatusUpdateService	Voice::StatusUpdateService.new(
+twilio	voice	enterprise/app/controllers/twilio/voice_controller.rb	45	Voice::Conference::Manager	Voice::Conference::Manager	Voice::Conference::Manager.new(
+twilio	voice	enterprise/app/controllers/twilio/voice_controller.rb	55	Voice::RecordingStatusService	Voice::RecordingStatusService	Voice::RecordingStatusService.new(
+twilio	voice	enterprise/app/controllers/twilio/voice_controller.rb	108	Voice::InboundCallBuilder	Voice::InboundCallBuilder	Voice::InboundCallBuilder.perform!(
+twilio	core	enterprise/app/controllers/twilio/voice_controller.rb	137	Call	Call	Call.where(inbox_id: inbox.id, provider: :twilio)
+twilio	channel	enterprise/app/controllers/twilio/voice_controller.rb	204	Channel::TwilioSms	Channel::TwilioSms	channel = Channel::TwilioSms.find_by!(phone_number: phone_number)
+core	captain	enterprise/app/listeners/captain_listener.rb	10	Captain::Llm::ContactNotesService	Captain::Llm::ContactNotesService	Captain::Llm::ContactNotesService.new(assistant, conversation).generate_and_update_notes if assistant.config['feature_memory'].present?
+core	captain	enterprise/app/listeners/captain_listener.rb	11	Captain::Llm::ConversationFaqService	Captain::Llm::ConversationFaqService	Captain::Llm::ConversationFaqService.new(assistant, conversation).generate_and_deduplicate if assistant.config['feature_faq'].present?
+captain	integrations	enterprise/app/helpers/captain/chat_response_helper.rb	2	Integrations::LlmInstrumentationConstants	Integrations::LlmInstrumentationConstants	include Integrations::LlmInstrumentationConstants
+captain	integrations	enterprise/app/helpers/captain/chat_generation_recorder.rb	3	Integrations::LlmInstrumentationConstants	Integrations::LlmInstrumentationConstants	include Integrations::LlmInstrumentationConstants
+captain	integrations	enterprise/app/helpers/captain/chat_helper.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/helpers/captain/firecrawl_helper.rb	3	InstallationConfig	InstallationConfig	api_key = InstallationConfig.find_by(name: 'CAPTAIN_FIRECRAWL_API_KEY')&.value
+captain	messages	enterprise/app/services/captain/open_ai_message_builder_service.rb	65	Messages::AudioTranscriptionService	Messages::AudioTranscriptionService	result = Messages::AudioTranscriptionService.new(attachment).perform
+captain	integrations	enterprise/app/services/captain/assistant/agent_runner_service.rb	5	Integrations::LlmInstrumentationConstants	Integrations::LlmInstrumentationConstants	include Integrations::LlmInstrumentationConstants
+captain	core	enterprise/app/services/captain/assistant/agent_runner_service.rb	27	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @conversation&.account).capture_exception
+captain	core	enterprise/app/services/captain/assistant/agent_runner_service.rb	115	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+captain	core	enterprise/app/services/captain/assistant/agent_runner_service.rb	119	OpentelemetryConfig	OpentelemetryConfig	tracer: OpentelemetryConfig.tracer,
+captain	core	enterprise/app/services/captain/assistant/agent_runner_service.rb	154	ChatwootApp	ChatwootApp	if ChatwootApp.otel_enabled?
+captain	core	enterprise/app/services/captain/assistant/session_capture_service.rb	19	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @assistant.account).capture_exception
+captain	core	enterprise/app/services/captain/assistant/session_capture_service.rb	32	Llm::Models	Llm::Models	llm_model: "#{Llm::Models.provider_for(model)}-#{model}",
+captain	integrations	enterprise/app/services/captain/assistant/instrumentation_attribute_provider.rb	4	Integrations::LlmInstrumentationConstants	Integrations::LlmInstrumentationConstants	include Integrations::LlmInstrumentationConstants
+captain	core	enterprise/app/services/captain/tools/base_service.rb	45	AccountUser	AccountUser	account_user = AccountUser.find_by(account_id: @assistant.account_id, user_id: @user.id)
+captain	core	enterprise/app/services/captain/tools/base_tool.rb	21	AccountUser	AccountUser	account_user = AccountUser.find_by(account_id: @assistant.account_id, user_id: @user.id)
+captain	core	enterprise/app/services/captain/tools/firecrawl_service.rb	6	InstallationConfig	InstallationConfig	InstallationConfig.find_by(name: 'CAPTAIN_FIRECRAWL_API_KEY')&.value
+captain	core	enterprise/app/services/captain/tools/firecrawl_service.rb	11	InstallationConfig	InstallationConfig	@api_key = InstallationConfig.find_by!(name: 'CAPTAIN_FIRECRAWL_API_KEY').value
+captain	core	enterprise/app/services/captain/tools/simple_page_crawl_service.rb	44	SafeFetch	SafeFetch	SafeFetch.fetch(external_link, validate_content_type: false) do |result|
+captain	core	enterprise/app/services/captain/tools/simple_page_crawl_service.rb	49	SafeFetch::HttpError	SafeFetch::HttpError	rescue SafeFetch::HttpError => e
+captain	core	enterprise/app/services/captain/tools/simple_page_crawl_service.rb	52	SafeFetch::Error	SafeFetch::Error	rescue SafeFetch::Error
+captain	integrations	enterprise/app/services/captain/tools/instrumentation.rb	3	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/tools/copilot/search_conversations_service.rb	44	Conversation	Conversation	status.present? && Conversation.statuses.key?(status)
+captain	core	enterprise/app/services/captain/tools/copilot/search_conversations_service.rb	48	Conversation	Conversation	priority.present? && Conversation.priorities.key?(priority)
+captain	conversations	enterprise/app/services/captain/tools/copilot/search_conversations_service.rb	52	Conversations::PermissionFilterService	Conversations::PermissionFilterService	Conversations::PermissionFilterService.new(
+captain	integrations	enterprise/app/services/captain/tools/copilot/search_linear_issues_service.rb	12	Integrations::Linear::ProcessorService	Integrations::Linear::ProcessorService	linear_service = Integrations::Linear::ProcessorService.new(account: @assistant.account)
+captain	core	enterprise/app/services/captain/tools/copilot/search_articles_service.rb	29	Article	Article	articles = Article.where(account_id: @assistant.account_id)
+captain	core	enterprise/app/services/captain/tools/copilot/get_conversation_service.rb	10	Conversation	Conversation	conversation = Conversation.find_by(display_id: conversation_id, account_id: @assistant.account_id)
+captain	core	enterprise/app/services/captain/tools/copilot/get_contact_service.rb	9	Contact	Contact	contact = Contact.find_by(id: contact_id, account_id: @assistant.account_id)
+captain	core	enterprise/app/services/captain/tools/copilot/get_article_service.rb	9	Article	Article	article = Article.find_by(id: article_id, account_id: @assistant.account_id)
+captain	core	enterprise/app/services/captain/tools/copilot/search_contacts_service.rb	12	Contact	Contact	contacts = Contact.where(account_id: @assistant.account_id)
+captain	core	enterprise/app/services/captain/llm/pdf_processing_service.rb	1	Llm::LegacyBaseOpenAiService	Llm::LegacyBaseOpenAiService	class Captain::Llm::PdfProcessingService < Llm::LegacyBaseOpenAiService
+captain	integrations	enterprise/app/services/captain/llm/pdf_processing_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/pdf_processing_service.rb	13	CustomExceptions::Pdf::UploadError	CustomExceptions::Pdf::UploadError	raise CustomExceptions::Pdf::UploadError, I18n.t('captain.documents.pdf_upload_failed') if file_id.blank?
+captain	core	enterprise/app/services/captain/llm/pdf_processing_service.rb	37	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+captain	core	enterprise/app/services/captain/llm/contact_notes_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::ContactNotesService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/contact_notes_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/contact_notes_service.rb	31	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @conversation.account).capture_exception
+captain	core	enterprise/app/services/captain/llm/assistant_false_promise_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::AssistantFalsePromiseService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/assistant_false_promise_service.rb	4	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/assistant_false_promise_service.rb	31	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @conversation.account).capture_exception
+captain	core	enterprise/app/services/captain/llm/paginated_faq_generator_service.rb	1	Llm::LegacyBaseOpenAiService	Llm::LegacyBaseOpenAiService	class Captain::Llm::PaginatedFaqGeneratorService < Llm::LegacyBaseOpenAiService
+captain	integrations	enterprise/app/services/captain/llm/paginated_faq_generator_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/paginated_faq_generator_service.rb	18	Llm::FeatureRouter	Llm::FeatureRouter	@model = Llm::FeatureRouter.resolve(feature: 'pdf_faq_generation', account: document.account)[:model]
+captain	core	enterprise/app/services/captain/llm/paginated_faq_generator_service.rb	22	CustomExceptions::Pdf::FaqGenerationError	CustomExceptions::Pdf::FaqGenerationError	raise CustomExceptions::Pdf::FaqGenerationError, I18n.t('captain.documents.missing_openai_file_id') if @document&.openai_file_id.blank?
+captain	core	enterprise/app/services/captain/llm/conversation_faq_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::ConversationFaqService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/conversation_faq_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/conversation_faq_service.rb	8	Llm::Models	Llm::Models	super(feature: LLM_FEATURE, account: conversation.account, fallback_model: Llm::Models.default_model_for(LLM_FEATURE))
+captain	integrations	enterprise/app/services/captain/llm/embedding_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/embedding_service.rb	7	Llm::Config	Llm::Config	Llm::Config.initialize!
+captain	core	enterprise/app/services/captain/llm/embedding_service.rb	13	InstallationConfig	InstallationConfig	InstallationConfig.find_by(name: 'CAPTAIN_EMBEDDING_MODEL')&.value.presence || LlmConstants::DEFAULT_EMBEDDING_MODEL
+captain	core	enterprise/app/services/captain/llm/embedding_service.rb	13	LlmConstants::DEFAULT_EMBEDDING_MODEL	LlmConstants	InstallationConfig.find_by(name: 'CAPTAIN_EMBEDDING_MODEL')&.value.presence || LlmConstants::DEFAULT_EMBEDDING_MODEL
+captain	core	enterprise/app/services/captain/llm/assistant_action_classifier_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::AssistantActionClassifierService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/assistant_action_classifier_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/assistant_action_classifier_service.rb	29	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @conversation.account).capture_exception
+captain	core	enterprise/app/services/captain/llm/article_translation_service.rb	37	InstallationConfig	InstallationConfig	@translation_model ||= InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || GPT_MODEL
+captain	core	enterprise/app/services/captain/llm/contact_attributes_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::ContactAttributesService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/contact_attributes_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/contact_attributes_service.rb	30	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: @conversation.account).capture_exception
+captain	core	enterprise/app/services/captain/llm/faq_generator_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::FaqGeneratorService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/llm/faq_generator_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	enterprise/app/services/captain/llm/assistant_chat_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Llm::AssistantChatService < Llm::BaseAiService
+captain	core	enterprise/app/services/captain/copilot/chat_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Copilot::ChatService < Llm::BaseAiService
+captain	core	enterprise/app/services/captain/onboarding/website_analyzer_service.rb	1	Llm::BaseAiService	Llm::BaseAiService	class Captain::Onboarding::WebsiteAnalyzerService < Llm::BaseAiService
+captain	integrations	enterprise/app/services/captain/onboarding/website_analyzer_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+messages	core	enterprise/app/services/messages/reindex_service.rb	5	ChatwootApp	ChatwootApp	return unless ChatwootApp.advanced_search_allowed?
+messages	core	enterprise/app/services/messages/audio_transcription_service.rb	1	Llm::LegacyBaseOpenAiService	Llm::LegacyBaseOpenAiService	class Messages::AudioTranscriptionService< Llm::LegacyBaseOpenAiService
+messages	integrations	enterprise/app/services/messages/audio_transcription_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+messages	core	enterprise/app/services/messages/audio_transcription_service.rb	17	Llm::FeatureRouter	Llm::FeatureRouter	@transcription_model = Llm::FeatureRouter.resolve(feature: 'audio_transcription', account: account)[:model]
+messages	core	enterprise/app/services/messages/audio_transcription_service.rb	115	ChatwootApp	ChatwootApp	return unless ChatwootApp.advanced_search_allowed?
+conversations	core	enterprise/app/services/enterprise/conversations/permission_filter_service.rb	28	Conversation	Conversation	Conversation.none
+conversations	core	enterprise/app/services/enterprise/conversations/permission_filter_service.rb	34	ConversationParticipant	ConversationParticipant	participant_conversation_ids = ConversationParticipant.where(account_id: account.id, user_id: user.id).select(:conversation_id)
+core	captain	enterprise/app/services/enterprise/message_templates/hook_execution_service.rb	36	Captain::Conversation::ResponseBuilderJob	Captain::Conversation::ResponseBuilderJob	Captain::Conversation::ResponseBuilderJob.perform_later(*job_args)
+core	captain	enterprise/app/services/enterprise/message_templates/hook_execution_service.rb	39	Captain::Conversation::ResponseBuilderJob	Captain::Conversation::ResponseBuilderJob	Captain::Conversation::ResponseBuilderJob.set(wait: wait_time).perform_later(*job_args)
+core	captain	enterprise/app/services/enterprise/onboarding/web_widget_creation_service.rb	5	Captain::Llm::WidgetTaglineService	Captain::Llm::WidgetTaglineService	response = Captain::Llm::WidgetTaglineService.new(account: @account).perform
+whatsapp	core	enterprise/app/services/enterprise/whatsapp/providers/whatsapp_cloud_service.rb	63	GlobalConfigService	GlobalConfigService	version = GlobalConfigService.load('WHATSAPP_API_VERSION', WHATSAPP_CALLING_API_VERSION_FALLBACK)
+whatsapp	voice	enterprise/app/services/enterprise/whatsapp/providers/whatsapp_cloud_service.rb	108	Voice::CallErrors::NoCallPermission	Voice::CallErrors::NoCallPermission	raise Voice::CallErrors::NoCallPermission, error_msg if error_code == Voice::CallErrors::NO_CALL_PERMISSION_CODE
+whatsapp	voice	enterprise/app/services/enterprise/whatsapp/providers/whatsapp_cloud_service.rb	108	Voice::CallErrors::NO_CALL_PERMISSION_CODE	Voice::CallErrors	raise Voice::CallErrors::NoCallPermission, error_msg if error_code == Voice::CallErrors::NO_CALL_PERMISSION_CODE
+whatsapp	voice	enterprise/app/services/enterprise/whatsapp/providers/whatsapp_cloud_service.rb	110	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	raise Voice::CallErrors::CallFailed, error_msg
+core	integrations	enterprise/app/services/internal/account_analysis/content_evaluator_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+voice	core	enterprise/app/services/voice/outbound_call_builder.rb	43	ContactInbox	ContactInbox	ContactInbox.find_or_create_by!(
+voice	core	enterprise/app/services/voice/outbound_call_builder.rb	66	Call	Call	call = Call.create!(
+voice	core	enterprise/app/services/voice/inbound_call_builder.rb	42	Call	Call	Call.where(account_id: account.id, inbox_id: inbox.id)
+voice	core	enterprise/app/services/voice/inbound_call_builder.rb	56	ContactInbox	ContactInbox	ContactInbox.create!(contact: ensure_contact!, inbox: inbox, source_id: sid)
+voice	whatsapp	enterprise/app/services/voice/inbound_call_builder.rb	82	Whatsapp::PhoneNumberNormalizationService	Whatsapp::PhoneNumberNormalizationService	Whatsapp::PhoneNumberNormalizationService.new(inbox).normalize_and_find_contact_by_provider(digits, :cloud)
+voice	core	enterprise/app/services/voice/inbound_call_builder.rb	103	Call	Call	call = Call.create!(
+voice	core	enterprise/app/services/voice/recording_status_service.rb	8	Call	Call	call = Call.where(account_id: account.id).by_twilio_conference_sid(conference_sid).first
+voice	twilio	enterprise/app/services/voice/recording_status_service.rb	11	Voice::Provider::Twilio::RecordingAttachmentJob	Voice::Provider::Twilio::RecordingAttachmentJob	Voice::Provider::Twilio::RecordingAttachmentJob.perform_later(
+voice	messages	enterprise/app/services/voice/call_message_builder.rb	35	Messages::MessageBuilder	Messages::MessageBuilder	Messages::MessageBuilder.new(sender, call.conversation, params).perform
+voice	core	enterprise/app/services/voice/status_update_service.rb	22	Call	Call	call = Call.where(account_id: account.id).find_by(provider: :twilio, provider_call_id: call_sid)
+voice	core	enterprise/app/services/voice/call_status/manager.rb	5	Call::STATUSES	Call	return unless Call::STATUSES.include?(status)
+voice	core	enterprise/app/services/voice/call_status/manager.rb	9	Call::TERMINAL_STATUSES	Call	return if Call::TERMINAL_STATUSES.include?(call.status)
+voice	core	enterprise/app/services/voice/call_status/manager.rb	28	Call::TERMINAL_STATUSES	Call	elsif Call::TERMINAL_STATUSES.include?(status)
+voice	conversations	enterprise/app/services/voice/conference/manager.rb	57	Conversations::AssignmentService	Conversations::AssignmentService	Conversations::AssignmentService.new(conversation: conversation, assignee_id: user_id).perform
+voice	core	enterprise/app/services/voice/conference/manager.rb	81	Call::TERMINAL_STATUSES	Call	return if Call::TERMINAL_STATUSES.include?(call.status)
+twilio	core	enterprise/app/services/voice/provider/twilio/conference_service.rb	40	CustomExceptions::CallAlreadyAccepted	CustomExceptions::CallAlreadyAccepted	raise CustomExceptions::CallAlreadyAccepted.new(agent_name: agent&.available_name || agent&.name)
+twilio	conversations	enterprise/app/services/voice/provider/twilio/conference_service.rb	49	Conversations::AssignmentService	Conversations::AssignmentService	Conversations::AssignmentService.new(conversation: conversation, assignee_id: user.id).perform
+twilio	core	enterprise/app/services/voice/provider/twilio/recording_attachment_service.rb	11	SafeFetch	SafeFetch	SafeFetch.fetch(
+core	captain	enterprise/app/services/onboarding/help_center_curator.rb	48	Captain::Llm::HelpCenterCurationService	Captain::Llm::HelpCenterCurationService	response = Captain::Llm::HelpCenterCurationService.new(account: @account, links: links).perform
+core	captain	enterprise/app/services/onboarding/help_center_article_builder.rb	58	Captain::Llm::ArticleWriterService	Captain::Llm::ArticleWriterService	response = Captain::Llm::ArticleWriterService.new(
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	5	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	raise Voice::CallErrors::CallFailed, 'sdp_answer is required' if sdp_answer.blank?
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	53	Voice::CallErrors::AlreadyAccepted	Voice::CallErrors::AlreadyAccepted	raise Voice::CallErrors::AlreadyAccepted, 'Call already accepted by another agent' if call.in_progress?
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	54	Voice::CallErrors::CallAlreadyEnded	Voice::CallErrors::CallAlreadyEnded	raise Voice::CallErrors::CallAlreadyEnded, 'Call already ended' if call.terminal?
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	55	Voice::CallErrors::NotRinging	Voice::CallErrors::NotRinging	raise Voice::CallErrors::NotRinging, 'Call is not in ringing state' unless call.ringing?
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	81	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	raise Voice::CallErrors::CallFailed, "Meta #{method} failed" unless success
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	82	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	rescue Voice::CallErrors::CallFailed
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	86	Voice::CallErrors::CallFailed	Voice::CallErrors::CallFailed	raise Voice::CallErrors::CallFailed, "Meta #{method} failed"
+whatsapp	voice	enterprise/app/services/whatsapp/call_service.rb	98	Voice::CallMessageBuilder	Voice::CallMessageBuilder	Voice::CallMessageBuilder.new(call).update_status!(status: status, agent: agent, duration_seconds: duration_seconds)
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	31	Call	Call	call = Call.whatsapp.find_by(provider_call_id: payload[:id])
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	56	Call	Call	call = Call.whatsapp.find_by(provider_call_id: payload[:id])
+whatsapp	voice	enterprise/app/services/whatsapp/incoming_call_service.rb	98	Voice::InboundCallBuilder	Voice::InboundCallBuilder	call = Voice::InboundCallBuilder.perform!(inbox: inbox, from_number: "+#{payload[:from]}", call_sid: payload[:id],
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	107	Call	Call	extra_meta = { 'sdp_offer' => sdp_offer, 'ice_servers' => Call.default_ice_servers }
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	142	Call	Call	call = Call.whatsapp.find_by(provider_call_id: payload[:id])
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	170	Redis::Alfred	Redis::Alfred	Redis::Alfred.setex(
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	180	Redis::Alfred	Redis::Alfred	raw = Redis::Alfred.get(key)
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	183	Redis::Alfred	Redis::Alfred	Redis::Alfred.delete(key)
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	188	Redis::Alfred::WHATSAPP_CALL_TERMINATE_TOMBSTONE	Redis::Alfred	format(Redis::Alfred::WHATSAPP_CALL_TERMINATE_TOMBSTONE, call_id: provider_call_id)
+whatsapp	voice	enterprise/app/services/whatsapp/incoming_call_service.rb	209	Voice::CallMessageBuilder	Voice::CallMessageBuilder	Voice::CallMessageBuilder.new(call).update_status!(status: status, agent: call.accepted_by_agent,
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	232	Call	Call	sdp_offer: sdp_offer, ice_servers: Call.default_ice_servers,
+whatsapp	core	enterprise/app/services/whatsapp/incoming_call_service.rb	242	User	User	User.where(id: user_ids).pluck(:pubsub_token).compact
+whatsapp	conversations	enterprise/app/services/whatsapp/call_permission_reply_service.rb	25	::Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	::Conversations::ActivityMessageJob.perform_later(
+captain	core	enterprise/lib/captain/conversation_completion_service.rb	19	InstallationConfig	InstallationConfig	model: InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_MODEL')&.value.presence || GPT_MODEL,
+captain	core	enterprise/lib/captain/tools/add_label_to_conversation_tool.rb	25	Label	Label	account_scoped(Label).find_by(title: label_name)
+captain	core	enterprise/lib/captain/tools/update_priority_tool.rb	36	Conversation	Conversation	@valid_priorities ||= [nil] + Conversation.priorities.keys
+captain	core	enterprise/lib/captain/tools/http_tool.rb	38	SafeFetch	SafeFetch	SafeFetch.fetch(
+captain	core	enterprise/lib/captain/tools/handoff_tool.rb	20	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e).capture_exception
+captain	core	enterprise/lib/captain/tools/handoff_tool.rb	49	::MessageTemplates::Template::OutOfOffice	MessageTemplates::Template::OutOfOffice	::MessageTemplates::Template::OutOfOffice.perform_if_applicable(conversation)
+captain	core	enterprise/lib/captain/tools/base_public_tool.rb	30	::Conversation	Conversation	account_scoped(::Conversation).find_by(id: conversation_id)
+captain	core	enterprise/lib/captain/tools/base_public_tool.rb	37	::Contact	Contact	account_scoped(::Contact).find_by(id: contact_id)
+core	captain	enterprise/lib/enterprise/captain/reply_suggestion_service.rb	22	Captain::Tools::SearchReplyDocumentationService	Captain::Tools::SearchReplyDocumentationService	Captain::Tools::SearchReplyDocumentationService.new(account: account, assistant: assistant)
+captain	integrations	lib/captain/base_task_service.rb	2	Integrations::LlmInstrumentation	Integrations::LlmInstrumentation	include Integrations::LlmInstrumentation
+captain	core	lib/captain/base_task_service.rb	4	Llm::ExceptionTrackable	Llm::ExceptionTrackable	include Llm::ExceptionTrackable
+captain	core	lib/captain/base_task_service.rb	11	Llm::Config::DEFAULT_MODEL	Llm::Config	GPT_MODEL = Llm::Config::DEFAULT_MODEL
+captain	core	lib/captain/base_task_service.rb	35	InstallationConfig	InstallationConfig	endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
+captain	core	lib/captain/base_task_service.rb	62	Llm::FeatureRouter	Llm::FeatureRouter	route = Llm::FeatureRouter.resolve(feature: feature, account: account)
+captain	core	lib/captain/base_task_service.rb	71	Llm::Config	Llm::Config	Llm::Config.with_api_key(credential[:api_key], api_base: api_base) do |context|
+captain	core	lib/captain/base_task_service.rb	205	InstallationConfig	InstallationConfig	@system_api_key ||= InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_API_KEY')&.value
+captain	core	lib/captain/label_suggestion_service.rb	38	::Redis::Alfred::OPENAI_CONVERSATION_KEY	Redis::Alfred	::Redis::Alfred::OPENAI_CONVERSATION_KEY,
+captain	core	lib/captain/label_suggestion_service.rb	48	Redis::Alfred	Redis::Alfred	cached = Redis::Alfred.get(cache_key)
+captain	core	lib/captain/label_suggestion_service.rb	55	Redis::Alfred	Redis::Alfred	Redis::Alfred.setex(cache_key, response.to_json) if cache_key
+captain	integrations	lib/captain/tool_instrumentation.rb	3	Integrations::LlmInstrumentationConstants	Integrations::LlmInstrumentationConstants	include Integrations::LlmInstrumentationConstants
+captain	core	lib/captain/tool_instrumentation.rb	9	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+captain	core	lib/captain/tool_instrumentation.rb	24	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: account).capture_exception
+captain	core	lib/captain/tool_instrumentation.rb	42	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+captain	core	lib/captain/reply_suggestion_service.rb	34	LlmFormatter::ConversationLlmFormatter	LlmFormatter::ConversationLlmFormatter	LlmFormatter::ConversationLlmFormatter.new(conversation).format(token_limit: TOKEN_LIMIT)
+core	channel	lib/test_data/inbox_creator.rb	4	Channel::Api	Channel::Api	channel = Channel::Api.create!(account: account)
+integrations	core	lib/integrations/llm_base_service.rb	3	Llm::ExceptionTrackable	Llm::ExceptionTrackable	include Llm::ExceptionTrackable
+integrations	core	lib/integrations/llm_base_service.rb	10	Llm::Config::DEFAULT_MODEL	Llm::Config	GPT_MODEL = Llm::Config::DEFAULT_MODEL
+integrations	core	lib/integrations/llm_base_service.rb	40	::Redis::Alfred::OPENAI_CONVERSATION_KEY	Redis::Alfred	format(::Redis::Alfred::OPENAI_CONVERSATION_KEY, event_name: event_name, conversation_id: conversation.id,
+integrations	core	lib/integrations/llm_base_service.rb	48	Redis::Alfred	Redis::Alfred	deserialize_cached_value(Redis::Alfred.get(cache_key))
+integrations	core	lib/integrations/llm_base_service.rb	67	Redis::Alfred	Redis::Alfred	Redis::Alfred.setex(cache_key, response.to_json)
+integrations	core	lib/integrations/llm_base_service.rb	87	InstallationConfig	InstallationConfig	endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
+integrations	core	lib/integrations/llm_base_service.rb	106	Llm::Config	Llm::Config	Llm::Config.with_api_key(credential[:api_key], api_base: api_base) do |context|
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	9	OpentelemetryConfig	OpentelemetryConfig	@tracer ||= OpentelemetryConfig.tracer
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	13	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	26	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	38	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	53	ChatwootApp	ChatwootApp	return unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation_spans.rb	77	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: resolve_account(params)).capture_exception
+integrations	core	lib/integrations/llm_instrumentation.rb	11	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	23	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: resolve_account(params)).capture_exception
+integrations	core	lib/integrations/llm_instrumentation.rb	28	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	46	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: resolve_account(params)).capture_exception
+integrations	core	lib/integrations/llm_instrumentation.rb	53	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	67	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	79	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	91	ChatwootApp	ChatwootApp	return yield unless ChatwootApp.otel_enabled?
+integrations	core	lib/integrations/llm_instrumentation.rb	105	Account	Account	return params[:account] if params[:account].is_a?(Account)
+integrations	core	lib/integrations/llm_instrumentation.rb	106	Account	Account	return Account.find_by(id: params[:account_id]) if params[:account_id].present?
+integrations	core	lib/integrations/bot_processor_service.rb	10	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: (hook&.account || agent_bot&.account)).capture_exception
+integrations	core	lib/integrations/llm_instrumentation_helpers.rb	13	LlmConstants::PROVIDER_PREFIXES	LlmConstants	LlmConstants::PROVIDER_PREFIXES.each do |provider, prefixes|
+integrations	core	lib/integrations/captain/processor_service.rb	34	GlobalConfigService	GlobalConfigService	url = "#{GlobalConfigService.load('CAPTAIN_API_URL',
+integrations	core	lib/integrations/linear/auto_link_service.rb	17	User	User	message.private? && message.content.present? && message.sender.is_a?(User)
+integrations	core	lib/integrations/linear/auto_link_service.rb	78	Linear::ActivityMessageService	Linear::ActivityMessageService	Linear::ActivityMessageService.new(
+integrations	core	lib/integrations/linear/access_token_service.rb	109	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('LINEAR_CLIENT_ID', nil)
+integrations	core	lib/integrations/linear/access_token_service.rb	113	GlobalConfigService	GlobalConfigService	GlobalConfigService.load('LINEAR_CLIENT_SECRET', nil)
+integrations	core	lib/integrations/linear/processor_service.rb	80	Linear	Linear	@linear_client ||= Linear.new(linear_access_token)
+integrations	core	lib/integrations/dyte/processor_service.rb	72	Dyte	Dyte	@dyte_client ||= Dyte.new(*realtimekit_credentials)
+integrations	channel	lib/integrations/facebook/message_creator.rb	32	Channel::FacebookPage	Channel::FacebookPage	Channel::FacebookPage.where(page_id: response.sender_id).each do |page|
+integrations	messages	lib/integrations/facebook/message_creator.rb	33	Messages::Facebook::MessageBuilder	Messages::Facebook::MessageBuilder	mb = Messages::Facebook::MessageBuilder.new(response, page.inbox, outgoing_echo: true)
+integrations	channel	lib/integrations/facebook/message_creator.rb	39	Channel::FacebookPage	Channel::FacebookPage	Channel::FacebookPage.where(page_id: response.recipient_id).each do |page|
+integrations	messages	lib/integrations/facebook/message_creator.rb	40	Messages::Facebook::MessageBuilder	Messages::Facebook::MessageBuilder	mb = Messages::Facebook::MessageBuilder.new(response, page.inbox)
+integrations	conversations	lib/integrations/facebook/delivery_status.rb	18	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(conversation.id, timestamp, :delivered)
+integrations	conversations	lib/integrations/facebook/delivery_status.rb	23	::Conversations::UpdateMessageStatusJob	Conversations::UpdateMessageStatusJob	::Conversations::UpdateMessageStatusJob.perform_later(conversation.id, timestamp, :read)
+integrations	core	lib/integrations/facebook/delivery_status.rb	27	::ContactInbox	ContactInbox	::ContactInbox.find_by(source_id: params.sender_id)&.contact
+integrations	core	lib/integrations/facebook/delivery_status.rb	31	::Conversation	Conversation	@conversation ||= ::Conversation.find_by(contact_id: contact.id) if contact.present?
+integrations	channel	lib/integrations/facebook/delivery_status.rb	35	Channel::FacebookPage	Channel::FacebookPage	@facebook_channel ||= Channel::FacebookPage.find_by(page_id: params.recipient_id)
+integrations	core	lib/integrations/facebook/message_parser.rb	64	GlobalConfigService	GlobalConfigService	app_id && app_id == GlobalConfigService.load('FB_APP_ID', '').to_i
+integrations	core	lib/integrations/slack/send_on_slack_service.rb	1	Base::SendOnChannelService	Base::SendOnChannelService	class Integrations::Slack::SendOnSlackService < Base::SendOnChannelService
+integrations	core	lib/integrations/slack/send_on_slack_service.rb	2	RegexHelper	RegexHelper	include RegexHelper
+integrations	channel	lib/integrations/slack/send_on_slack_service.rb	31	Channel::TwitterProfile	Channel::TwitterProfile	return false if channel.is_a?(Channel::TwitterProfile) && conversation.additional_attributes['type'] == 'tweet'
+integrations	core	lib/integrations/slack/send_on_slack_service.rb	177	Contact	Contact	if sender.instance_of?(Contact)
+integrations	core	lib/integrations/slack/send_on_slack_service.rb	179	User	User	elsif sender.instance_of?(User)
+integrations	core	lib/integrations/slack/slack_link_unfurl_service.rb	65	Conversation	Conversation	Conversation.find_by(display_id: conversation_id, account_id: integration_hook.account_id)
+integrations	core	lib/integrations/slack/update_slack_message_service.rb	2	RegexHelper	RegexHelper	include RegexHelper
+integrations	core	lib/integrations/slack/incoming_message_builder.rb	22	SlackUnfurlJob	SlackUnfurlJob	SlackUnfurlJob.perform_later(params)
+integrations	core	lib/integrations/slack/slack_message_helper.rb	8	ChatwootExceptionTracker	ChatwootExceptionTracker	ChatwootExceptionTracker.new(e, account: conversation.account).capture_exception
+integrations	core	lib/integrations/slack/slack_message_helper.rb	86	Conversation	Conversation	@conversation ||= Conversation.where(identifier: params[:event][:thread_ts]).first
+integrations	core	lib/integrations/slack/hook_builder.rb	35	GlobalConfigService	GlobalConfigService	client_id: GlobalConfigService.load('SLACK_CLIENT_ID', 'TEST_CLIENT_ID'),
+integrations	core	lib/integrations/slack/hook_builder.rb	36	GlobalConfigService	GlobalConfigService	client_secret: GlobalConfigService.load('SLACK_CLIENT_SECRET', 'TEST_CLIENT_SECRET'),
+integrations	core	lib/integrations/openai/key_validator.rb	23	InstallationConfig	InstallationConfig	endpoint = InstallationConfig.find_by(name: 'CAPTAIN_OPEN_AI_ENDPOINT')&.value.presence || 'https://api.openai.com/'
+core	channel	lib/seeders/inbox_seeder.rb	32	Channel::WebWidget	Channel::WebWidget	channel = Channel::WebWidget.create!(account: @account, website_url: "https://#{@company_data['domain']}")
+core	channel	lib/seeders/inbox_seeder.rb	37	Channel::FacebookPage	Channel::FacebookPage	channel = Channel::FacebookPage.create!(account: @account, user_access_token: SecureRandom.hex, page_access_token: SecureRandom.hex,
+core	channel	lib/seeders/inbox_seeder.rb	43	Channel::TwitterProfile	Channel::TwitterProfile	channel = Channel::TwitterProfile.create!(account: @account, twitter_access_token: SecureRandom.hex,
+core	channel	lib/seeders/inbox_seeder.rb	50	Channel::Whatsapp	Channel::Whatsapp	Channel::Whatsapp.insert(
+core	channel	lib/seeders/inbox_seeder.rb	61	Channel::Whatsapp	Channel::Whatsapp	channel = Channel::Whatsapp.find_by(account_id: @account.id)
+core	channel	lib/seeders/inbox_seeder.rb	67	Channel::Sms	Channel::Sms	channel = Channel::Sms.create!(account: @account, phone_number: Faker::PhoneNumber.cell_phone_in_e164)
+core	channel	lib/seeders/inbox_seeder.rb	72	Channel::Email	Channel::Email	channel = Channel::Email.create!(account: @account, email: "test#{SecureRandom.hex}@#{@company_data['domain']}",
+core	channel	lib/seeders/inbox_seeder.rb	78	Channel::Api	Channel::Api	channel = Channel::Api.create!(account: @account)
+core	channel	lib/seeders/inbox_seeder.rb	85	Channel::Telegram	Channel::Telegram	Channel::Telegram.insert(
+core	channel	lib/seeders/inbox_seeder.rb	95	Channel::Telegram	Channel::Telegram	channel = Channel::Telegram.find_by(bot_token: bot_token)
+core	channel	lib/seeders/inbox_seeder.rb	101	Channel::Line	Channel::Line	channel = Channel::Line.create!(account: @account, line_channel_id: SecureRandom.hex, line_channel_secret: SecureRandom.hex,
+core	captain	lib/seeders/reports/report_data_seeder.rb	100	Captain::Assistant	Captain::Assistant	assistant_ids = Captain::Assistant.for_account(@account.id).select(:id)
+core	captain	lib/seeders/reports/report_data_seeder.rb	101	Captain::AssistantResponse	Captain::AssistantResponse	Captain::AssistantResponse.by_account(@account.id).delete_all
+core	captain	lib/seeders/reports/report_data_seeder.rb	102	Captain::Document	Captain::Document	Captain::Document.for_account(@account.id).delete_all
+core	captain	lib/seeders/reports/report_data_seeder.rb	104	Captain::Assistant	Captain::Assistant	Captain::Assistant.for_account(@account.id).delete_all
+core	channel	lib/seeders/reports/report_data_seeder.rb	186	Channel::WebWidget	Channel::WebWidget	channel = Channel::WebWidget.create!(
+core	captain	lib/seeders/reports/report_data_seeder.rb	239	Captain::Assistant	Captain::Assistant	@assistant = Captain::Assistant.create!(
+core	captain	lib/seeders/reports/report_data_seeder.rb	256	Captain::Document	Captain::Document	Captain::Document.create!(
+core	captain	lib/seeders/reports/report_data_seeder.rb	269	Captain::AssistantResponse	Captain::AssistantResponse	Captain::AssistantResponse.create!(
+core	conversations	lib/webhooks/trigger.rb	88	Conversations::ActivityMessageJob	Conversations::ActivityMessageJob	Conversations::ActivityMessageJob.perform_later(conversation, activity_message_params(conversation, content))
+core	messages	lib/webhooks/trigger.rb	101	Messages::StatusUpdateService	Messages::StatusUpdateService	Messages::StatusUpdateService.new(message, 'failed', error.message).perform

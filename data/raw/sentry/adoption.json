@@ -1,0 +1,31 @@
+{
+ "repo": "getsentry/sentry",
+ "url": "https://github.com/getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "boundary_decl": "other",
+ "boundary_enforcement": "dedicated-tool",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": true,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": true,
+ "compensation_logic": true,
+ "ci_scope": "path-filtered",
+ "observability": "statsd",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "as recorded at screening (data/screening/sentry.json), unchanged: backend INSTALLED_APPS (src/sentry/conf/server.py:453-507) declares 36 units and no edges; frontend eslint-plugin-boundaries zones in eslint.config.ts declare edges between product tiers. The declared-edge partition is NOT the measured backend map",
+  "boundary_enforcement": "eslint-plugin-boundaries (frontend only). Backend: no import-linter/tach/grimp config; tools/flake8_plugin.py S005/S007/S017 are narrow import rules, not an inter-app checker",
+  "boundary_ci_blocking": ".github/workflows/frontend.yml eslint job (frontend scope only); the measured backend partition has no blocking boundary check",
+  "codeowners_per_module": ".github/CODEOWNERS: 317 entries of the form /src/sentry/<dir>/ (e.g. seer 5, workflow_engine 2); .github/workflows/codeowners-coverage.yml",
+  "lint_budgets_per_module": "none found as a boundary/violation budget; the mypy stronglist (tests/sentry/test_mypy_stronglist.py) is a path-level typing ratchet, not counted",
+  "schema_separation": "16 named apps own a migrations/ dir (ls -d src/sentry/*/migrations); cross-boundary schema coupling is quantified in metrics.json string_reference_channels (91 cross-module string FKs, 50 cross-module HybridCloudForeignKey sites)",
+  "versioned_contracts": "inter-module RPC registry: 36 RpcService classes, 243 rpc-method decorators, 95 RpcModel DTO classes (src/sentry/hybridcloud/rpc/service.py and src/sentry/*/services/**); a typed inter-module schema registry is present, but no version field is in use (service.py:792 'We aren't using the version bits currently'). Coded true on the registry criterion; read with that limit",
+  "compensation_logic": "transactional outbox: src/sentry/hybridcloud/outbox/** and models/outbox.py (ControlOutbox/CellOutbox), 117 OutboxCategory reference sites, 23 outbox signal receivers",
+  "ci_scope": ".github/workflows/backend.yml: dorny/paths-filter over .github/file-filters.yml plus coverage-based selective testing on PRs (lines 79-140); selection is by path and test coverage, not by a module graph",
+  "observability": "pyproject.toml: statsd>=3.3.0, datadog>=0.49.1, sentry-sdk; sentry.utils.metrics facade (metrics.incr/timing) used across apps",
+  "observability_module_attributed": "metric keys carry area prefixes by naming convention only; no enforced per-app tag found (not audited exhaustively)"
+ }
+}

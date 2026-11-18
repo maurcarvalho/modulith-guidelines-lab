@@ -1,0 +1,1850 @@
+{
+ "repo": "getsentry/sentry",
+ "url": "https://github.com/getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "clone_date": "2026-07-17",
+ "tool": "grimp 3.15 + networkx 3.6.1",
+ "scope": "grimp.build_graph('sentry') over src/sentry; frozen map exclusions applied",
+ "grimp_modules_total": 4966,
+ "namespace_shim": {
+  "synthetic_init_files_added_in_shadow": 98,
+  "mapped_files_without_shim": 4014,
+  "mapped_files_with_shim": 4556
+ },
+ "python_files_in_graph": 4556,
+ "files_per_module": {
+  "sentry_core": 1948,
+  "integrations": 520,
+  "workflow_engine": 236,
+  "notifications": 199,
+  "seer": 198,
+  "preprod": 150,
+  "issues": 144,
+  "analytics": 123,
+  "sentry_apps": 105,
+  "search": 93,
+  "replays": 87,
+  "hybridcloud": 79,
+  "users": 72,
+  "monitors": 71,
+  "uptime": 62,
+  "sentry_metrics": 58,
+  "snuba": 57,
+  "incidents": 52,
+  "deletions": 52,
+  "releases": 28,
+  "feedback": 27,
+  "relocation": 25,
+  "explore": 23,
+  "discover": 22,
+  "auth_v2": 16,
+  "scm": 13,
+  "data_secrecy": 13,
+  "tempest": 12,
+  "services_nodestore": 12,
+  "eventstream": 10,
+  "release_health": 9,
+  "flags": 9,
+  "processing_errors": 8,
+  "insights": 7,
+  "auth_provider_fly": 6,
+  "auth_provider_google": 5,
+  "remote_subscriptions": 5
+ },
+ "module_map_coverage_graph_files": 0.5724,
+ "modules_detected": 36,
+ "partition_nodes": 37,
+ "full_partition": {
+  "nodes": 37,
+  "edges_actual": 276,
+  "density": 0.2072,
+  "fan_in": {
+   "analytics": 14,
+   "auth_v2": 1,
+   "incidents": 12,
+   "deletions": 8,
+   "discover": 7,
+   "services_nodestore": 1,
+   "users": 20,
+   "sentry_apps": 11,
+   "integrations": 13,
+   "notifications": 10,
+   "flags": 1,
+   "monitors": 4,
+   "processing_errors": 2,
+   "uptime": 6,
+   "tempest": 1,
+   "replays": 4,
+   "release_health": 5,
+   "search": 19,
+   "sentry_metrics": 5,
+   "snuba": 16,
+   "eventstream": 5,
+   "auth_provider_google": 0,
+   "auth_provider_fly": 1,
+   "issues": 17,
+   "feedback": 1,
+   "hybridcloud": 11,
+   "relocation": 1,
+   "remote_subscriptions": 1,
+   "data_secrecy": 1,
+   "workflow_engine": 15,
+   "explore": 2,
+   "insights": 2,
+   "preprod": 4,
+   "releases": 1,
+   "seer": 15,
+   "scm": 3,
+   "sentry_core": 36
+  },
+  "fan_out": {
+   "analytics": 1,
+   "auth_v2": 3,
+   "incidents": 15,
+   "deletions": 17,
+   "discover": 6,
+   "services_nodestore": 1,
+   "users": 5,
+   "sentry_apps": 10,
+   "integrations": 17,
+   "notifications": 10,
+   "flags": 1,
+   "monitors": 10,
+   "processing_errors": 4,
+   "uptime": 7,
+   "tempest": 2,
+   "replays": 7,
+   "release_health": 3,
+   "search": 11,
+   "sentry_metrics": 3,
+   "snuba": 12,
+   "eventstream": 2,
+   "auth_provider_google": 1,
+   "auth_provider_fly": 1,
+   "issues": 13,
+   "feedback": 6,
+   "hybridcloud": 5,
+   "relocation": 5,
+   "remote_subscriptions": 1,
+   "data_secrecy": 2,
+   "workflow_engine": 16,
+   "explore": 9,
+   "insights": 1,
+   "preprod": 9,
+   "releases": 7,
+   "seer": 16,
+   "scm": 3,
+   "sentry_core": 34
+  },
+  "fan_in_max": 36,
+  "fan_out_max": 34,
+  "fan_in_max_module": "sentry_core",
+  "median_fan_in": 5,
+  "median_fan_out": 6,
+  "instability": {
+   "analytics": 0.0667,
+   "auth_v2": 0.75,
+   "incidents": 0.5556,
+   "deletions": 0.68,
+   "discover": 0.4615,
+   "services_nodestore": 0.5,
+   "users": 0.2,
+   "sentry_apps": 0.4762,
+   "integrations": 0.5667,
+   "notifications": 0.5,
+   "flags": 0.5,
+   "monitors": 0.7143,
+   "processing_errors": 0.6667,
+   "uptime": 0.5385,
+   "tempest": 0.6667,
+   "replays": 0.6364,
+   "release_health": 0.375,
+   "search": 0.3667,
+   "sentry_metrics": 0.375,
+   "snuba": 0.4286,
+   "eventstream": 0.2857,
+   "auth_provider_google": 1.0,
+   "auth_provider_fly": 0.5,
+   "issues": 0.4333,
+   "feedback": 0.8571,
+   "hybridcloud": 0.3125,
+   "relocation": 0.8333,
+   "remote_subscriptions": 0.5,
+   "data_secrecy": 0.6667,
+   "workflow_engine": 0.5161,
+   "explore": 0.8182,
+   "insights": 0.3333,
+   "preprod": 0.6923,
+   "releases": 0.875,
+   "seer": 0.5161,
+   "scm": 0.5,
+   "sentry_core": 0.4857
+  },
+  "instability_mean": 0.5446,
+  "instability_modules_counted": 37,
+  "cycles": 1,
+  "largest_cycle_size": 36,
+  "scc_members": [
+   [
+    "analytics",
+    "auth_provider_fly",
+    "auth_v2",
+    "data_secrecy",
+    "deletions",
+    "discover",
+    "eventstream",
+    "explore",
+    "feedback",
+    "flags",
+    "hybridcloud",
+    "incidents",
+    "insights",
+    "integrations",
+    "issues",
+    "monitors",
+    "notifications",
+    "preprod",
+    "processing_errors",
+    "release_health",
+    "releases",
+    "relocation",
+    "remote_subscriptions",
+    "replays",
+    "scm",
+    "search",
+    "seer",
+    "sentry_apps",
+    "sentry_core",
+    "sentry_metrics",
+    "services_nodestore",
+    "snuba",
+    "tempest",
+    "uptime",
+    "users",
+    "workflow_engine"
+   ]
+  ],
+  "dependency_attraction": 0.973,
+  "god_modules": [
+   "issues",
+   "search",
+   "sentry_core",
+   "snuba",
+   "users"
+  ]
+ },
+ "named_only": {
+  "nodes": 36,
+  "edges_actual": 206,
+  "density": 0.1635,
+  "fan_in": {
+   "analytics": 13,
+   "auth_v2": 0,
+   "incidents": 11,
+   "deletions": 7,
+   "discover": 6,
+   "services_nodestore": 0,
+   "users": 19,
+   "sentry_apps": 10,
+   "integrations": 12,
+   "notifications": 9,
+   "flags": 0,
+   "monitors": 3,
+   "processing_errors": 1,
+   "uptime": 5,
+   "tempest": 0,
+   "replays": 3,
+   "release_health": 4,
+   "search": 18,
+   "sentry_metrics": 4,
+   "snuba": 15,
+   "eventstream": 4,
+   "auth_provider_google": 0,
+   "auth_provider_fly": 0,
+   "issues": 16,
+   "feedback": 0,
+   "hybridcloud": 10,
+   "relocation": 0,
+   "remote_subscriptions": 1,
+   "data_secrecy": 0,
+   "workflow_engine": 14,
+   "explore": 1,
+   "insights": 1,
+   "preprod": 3,
+   "releases": 0,
+   "seer": 14,
+   "scm": 2
+  },
+  "fan_out": {
+   "analytics": 0,
+   "auth_v2": 2,
+   "incidents": 14,
+   "deletions": 16,
+   "discover": 5,
+   "services_nodestore": 0,
+   "users": 4,
+   "sentry_apps": 9,
+   "integrations": 16,
+   "notifications": 9,
+   "flags": 0,
+   "monitors": 9,
+   "processing_errors": 3,
+   "uptime": 6,
+   "tempest": 1,
+   "replays": 6,
+   "release_health": 2,
+   "search": 10,
+   "sentry_metrics": 2,
+   "snuba": 11,
+   "eventstream": 1,
+   "auth_provider_google": 0,
+   "auth_provider_fly": 0,
+   "issues": 12,
+   "feedback": 5,
+   "hybridcloud": 4,
+   "relocation": 4,
+   "remote_subscriptions": 0,
+   "data_secrecy": 1,
+   "workflow_engine": 15,
+   "explore": 8,
+   "insights": 0,
+   "preprod": 8,
+   "releases": 6,
+   "seer": 15,
+   "scm": 2
+  },
+  "fan_in_max": 19,
+  "fan_out_max": 16,
+  "fan_in_max_module": "users",
+  "median_fan_in": 3.5,
+  "median_fan_out": 4.5,
+  "instability": {
+   "analytics": 0.0,
+   "auth_v2": 1.0,
+   "incidents": 0.56,
+   "deletions": 0.6957,
+   "discover": 0.4545,
+   "services_nodestore": null,
+   "users": 0.1739,
+   "sentry_apps": 0.4737,
+   "integrations": 0.5714,
+   "notifications": 0.5,
+   "flags": null,
+   "monitors": 0.75,
+   "processing_errors": 0.75,
+   "uptime": 0.5455,
+   "tempest": 1.0,
+   "replays": 0.6667,
+   "release_health": 0.3333,
+   "search": 0.3571,
+   "sentry_metrics": 0.3333,
+   "snuba": 0.4231,
+   "eventstream": 0.2,
+   "auth_provider_google": null,
+   "auth_provider_fly": null,
+   "issues": 0.4286,
+   "feedback": 1.0,
+   "hybridcloud": 0.2857,
+   "relocation": 1.0,
+   "remote_subscriptions": 0.0,
+   "data_secrecy": 1.0,
+   "workflow_engine": 0.5172,
+   "explore": 0.8889,
+   "insights": 0.0,
+   "preprod": 0.7273,
+   "releases": 1.0,
+   "seer": 0.5172,
+   "scm": 0.5
+  },
+  "instability_mean": 0.5517,
+  "instability_modules_counted": 32,
+  "cycles": 1,
+  "largest_cycle_size": 23,
+  "scc_members": [
+   [
+    "deletions",
+    "discover",
+    "eventstream",
+    "explore",
+    "hybridcloud",
+    "incidents",
+    "integrations",
+    "issues",
+    "monitors",
+    "notifications",
+    "preprod",
+    "processing_errors",
+    "release_health",
+    "replays",
+    "scm",
+    "search",
+    "seer",
+    "sentry_apps",
+    "sentry_metrics",
+    "snuba",
+    "uptime",
+    "users",
+    "workflow_engine"
+   ]
+  ],
+  "dependency_attraction": 0.5278,
+  "god_modules": [
+   "analytics",
+   "deletions",
+   "incidents",
+   "integrations",
+   "issues",
+   "search",
+   "seer",
+   "snuba",
+   "users",
+   "workflow_engine"
+  ]
+ },
+ "module_edges": [
+  [
+   "analytics",
+   "sentry_core"
+  ],
+  [
+   "auth_provider_fly",
+   "sentry_core"
+  ],
+  [
+   "auth_provider_google",
+   "sentry_core"
+  ],
+  [
+   "auth_v2",
+   "analytics"
+  ],
+  [
+   "auth_v2",
+   "sentry_core"
+  ],
+  [
+   "auth_v2",
+   "users"
+  ],
+  [
+   "data_secrecy",
+   "hybridcloud"
+  ],
+  [
+   "data_secrecy",
+   "sentry_core"
+  ],
+  [
+   "deletions",
+   "discover"
+  ],
+  [
+   "deletions",
+   "eventstream"
+  ],
+  [
+   "deletions",
+   "incidents"
+  ],
+  [
+   "deletions",
+   "integrations"
+  ],
+  [
+   "deletions",
+   "issues"
+  ],
+  [
+   "deletions",
+   "monitors"
+  ],
+  [
+   "deletions",
+   "notifications"
+  ],
+  [
+   "deletions",
+   "preprod"
+  ],
+  [
+   "deletions",
+   "replays"
+  ],
+  [
+   "deletions",
+   "search"
+  ],
+  [
+   "deletions",
+   "seer"
+  ],
+  [
+   "deletions",
+   "sentry_apps"
+  ],
+  [
+   "deletions",
+   "sentry_core"
+  ],
+  [
+   "deletions",
+   "snuba"
+  ],
+  [
+   "deletions",
+   "uptime"
+  ],
+  [
+   "deletions",
+   "users"
+  ],
+  [
+   "deletions",
+   "workflow_engine"
+  ],
+  [
+   "discover",
+   "incidents"
+  ],
+  [
+   "discover",
+   "notifications"
+  ],
+  [
+   "discover",
+   "search"
+  ],
+  [
+   "discover",
+   "seer"
+  ],
+  [
+   "discover",
+   "sentry_core"
+  ],
+  [
+   "discover",
+   "snuba"
+  ],
+  [
+   "eventstream",
+   "issues"
+  ],
+  [
+   "eventstream",
+   "sentry_core"
+  ],
+  [
+   "explore",
+   "discover"
+  ],
+  [
+   "explore",
+   "incidents"
+  ],
+  [
+   "explore",
+   "integrations"
+  ],
+  [
+   "explore",
+   "search"
+  ],
+  [
+   "explore",
+   "seer"
+  ],
+  [
+   "explore",
+   "sentry_core"
+  ],
+  [
+   "explore",
+   "snuba"
+  ],
+  [
+   "explore",
+   "users"
+  ],
+  [
+   "explore",
+   "workflow_engine"
+  ],
+  [
+   "feedback",
+   "hybridcloud"
+  ],
+  [
+   "feedback",
+   "issues"
+  ],
+  [
+   "feedback",
+   "search"
+  ],
+  [
+   "feedback",
+   "seer"
+  ],
+  [
+   "feedback",
+   "sentry_core"
+  ],
+  [
+   "feedback",
+   "snuba"
+  ],
+  [
+   "flags",
+   "sentry_core"
+  ],
+  [
+   "hybridcloud",
+   "analytics"
+  ],
+  [
+   "hybridcloud",
+   "integrations"
+  ],
+  [
+   "hybridcloud",
+   "seer"
+  ],
+  [
+   "hybridcloud",
+   "sentry_core"
+  ],
+  [
+   "hybridcloud",
+   "users"
+  ],
+  [
+   "incidents",
+   "analytics"
+  ],
+  [
+   "incidents",
+   "deletions"
+  ],
+  [
+   "incidents",
+   "discover"
+  ],
+  [
+   "incidents",
+   "integrations"
+  ],
+  [
+   "incidents",
+   "issues"
+  ],
+  [
+   "incidents",
+   "monitors"
+  ],
+  [
+   "incidents",
+   "notifications"
+  ],
+  [
+   "incidents",
+   "search"
+  ],
+  [
+   "incidents",
+   "seer"
+  ],
+  [
+   "incidents",
+   "sentry_apps"
+  ],
+  [
+   "incidents",
+   "sentry_core"
+  ],
+  [
+   "incidents",
+   "snuba"
+  ],
+  [
+   "incidents",
+   "uptime"
+  ],
+  [
+   "incidents",
+   "users"
+  ],
+  [
+   "incidents",
+   "workflow_engine"
+  ],
+  [
+   "insights",
+   "sentry_core"
+  ],
+  [
+   "integrations",
+   "analytics"
+  ],
+  [
+   "integrations",
+   "deletions"
+  ],
+  [
+   "integrations",
+   "discover"
+  ],
+  [
+   "integrations",
+   "hybridcloud"
+  ],
+  [
+   "integrations",
+   "incidents"
+  ],
+  [
+   "integrations",
+   "issues"
+  ],
+  [
+   "integrations",
+   "notifications"
+  ],
+  [
+   "integrations",
+   "preprod"
+  ],
+  [
+   "integrations",
+   "scm"
+  ],
+  [
+   "integrations",
+   "search"
+  ],
+  [
+   "integrations",
+   "seer"
+  ],
+  [
+   "integrations",
+   "sentry_apps"
+  ],
+  [
+   "integrations",
+   "sentry_core"
+  ],
+  [
+   "integrations",
+   "snuba"
+  ],
+  [
+   "integrations",
+   "uptime"
+  ],
+  [
+   "integrations",
+   "users"
+  ],
+  [
+   "integrations",
+   "workflow_engine"
+  ],
+  [
+   "issues",
+   "analytics"
+  ],
+  [
+   "issues",
+   "eventstream"
+  ],
+  [
+   "issues",
+   "hybridcloud"
+  ],
+  [
+   "issues",
+   "incidents"
+  ],
+  [
+   "issues",
+   "integrations"
+  ],
+  [
+   "issues",
+   "notifications"
+  ],
+  [
+   "issues",
+   "search"
+  ],
+  [
+   "issues",
+   "seer"
+  ],
+  [
+   "issues",
+   "sentry_apps"
+  ],
+  [
+   "issues",
+   "sentry_core"
+  ],
+  [
+   "issues",
+   "snuba"
+  ],
+  [
+   "issues",
+   "users"
+  ],
+  [
+   "issues",
+   "workflow_engine"
+  ],
+  [
+   "monitors",
+   "analytics"
+  ],
+  [
+   "monitors",
+   "deletions"
+  ],
+  [
+   "monitors",
+   "incidents"
+  ],
+  [
+   "monitors",
+   "issues"
+  ],
+  [
+   "monitors",
+   "notifications"
+  ],
+  [
+   "monitors",
+   "search"
+  ],
+  [
+   "monitors",
+   "sentry_core"
+  ],
+  [
+   "monitors",
+   "snuba"
+  ],
+  [
+   "monitors",
+   "users"
+  ],
+  [
+   "monitors",
+   "workflow_engine"
+  ],
+  [
+   "notifications",
+   "analytics"
+  ],
+  [
+   "notifications",
+   "hybridcloud"
+  ],
+  [
+   "notifications",
+   "incidents"
+  ],
+  [
+   "notifications",
+   "integrations"
+  ],
+  [
+   "notifications",
+   "issues"
+  ],
+  [
+   "notifications",
+   "seer"
+  ],
+  [
+   "notifications",
+   "sentry_apps"
+  ],
+  [
+   "notifications",
+   "sentry_core"
+  ],
+  [
+   "notifications",
+   "users"
+  ],
+  [
+   "notifications",
+   "workflow_engine"
+  ],
+  [
+   "preprod",
+   "analytics"
+  ],
+  [
+   "preprod",
+   "integrations"
+  ],
+  [
+   "preprod",
+   "issues"
+  ],
+  [
+   "preprod",
+   "replays"
+  ],
+  [
+   "preprod",
+   "search"
+  ],
+  [
+   "preprod",
+   "sentry_apps"
+  ],
+  [
+   "preprod",
+   "sentry_core"
+  ],
+  [
+   "preprod",
+   "users"
+  ],
+  [
+   "preprod",
+   "workflow_engine"
+  ],
+  [
+   "processing_errors",
+   "issues"
+  ],
+  [
+   "processing_errors",
+   "search"
+  ],
+  [
+   "processing_errors",
+   "sentry_core"
+  ],
+  [
+   "processing_errors",
+   "workflow_engine"
+  ],
+  [
+   "release_health",
+   "sentry_core"
+  ],
+  [
+   "release_health",
+   "sentry_metrics"
+  ],
+  [
+   "release_health",
+   "snuba"
+  ],
+  [
+   "releases",
+   "analytics"
+  ],
+  [
+   "releases",
+   "preprod"
+  ],
+  [
+   "releases",
+   "release_health"
+  ],
+  [
+   "releases",
+   "sentry_core"
+  ],
+  [
+   "releases",
+   "sentry_metrics"
+  ],
+  [
+   "releases",
+   "snuba"
+  ],
+  [
+   "releases",
+   "users"
+  ],
+  [
+   "relocation",
+   "analytics"
+  ],
+  [
+   "relocation",
+   "hybridcloud"
+  ],
+  [
+   "relocation",
+   "search"
+  ],
+  [
+   "relocation",
+   "sentry_core"
+  ],
+  [
+   "relocation",
+   "users"
+  ],
+  [
+   "remote_subscriptions",
+   "sentry_core"
+  ],
+  [
+   "replays",
+   "issues"
+  ],
+  [
+   "replays",
+   "search"
+  ],
+  [
+   "replays",
+   "seer"
+  ],
+  [
+   "replays",
+   "sentry_apps"
+  ],
+  [
+   "replays",
+   "sentry_core"
+  ],
+  [
+   "replays",
+   "snuba"
+  ],
+  [
+   "replays",
+   "users"
+  ],
+  [
+   "scm",
+   "integrations"
+  ],
+  [
+   "scm",
+   "seer"
+  ],
+  [
+   "scm",
+   "sentry_core"
+  ],
+  [
+   "search",
+   "discover"
+  ],
+  [
+   "search",
+   "eventstream"
+  ],
+  [
+   "search",
+   "insights"
+  ],
+  [
+   "search",
+   "issues"
+  ],
+  [
+   "search",
+   "seer"
+  ],
+  [
+   "search",
+   "sentry_apps"
+  ],
+  [
+   "search",
+   "sentry_core"
+  ],
+  [
+   "search",
+   "sentry_metrics"
+  ],
+  [
+   "search",
+   "snuba"
+  ],
+  [
+   "search",
+   "users"
+  ],
+  [
+   "search",
+   "workflow_engine"
+  ],
+  [
+   "seer",
+   "analytics"
+  ],
+  [
+   "seer",
+   "hybridcloud"
+  ],
+  [
+   "seer",
+   "incidents"
+  ],
+  [
+   "seer",
+   "integrations"
+  ],
+  [
+   "seer",
+   "issues"
+  ],
+  [
+   "seer",
+   "notifications"
+  ],
+  [
+   "seer",
+   "processing_errors"
+  ],
+  [
+   "seer",
+   "release_health"
+  ],
+  [
+   "seer",
+   "replays"
+  ],
+  [
+   "seer",
+   "scm"
+  ],
+  [
+   "seer",
+   "search"
+  ],
+  [
+   "seer",
+   "sentry_apps"
+  ],
+  [
+   "seer",
+   "sentry_core"
+  ],
+  [
+   "seer",
+   "snuba"
+  ],
+  [
+   "seer",
+   "users"
+  ],
+  [
+   "seer",
+   "workflow_engine"
+  ],
+  [
+   "sentry_apps",
+   "analytics"
+  ],
+  [
+   "sentry_apps",
+   "deletions"
+  ],
+  [
+   "sentry_apps",
+   "hybridcloud"
+  ],
+  [
+   "sentry_apps",
+   "incidents"
+  ],
+  [
+   "sentry_apps",
+   "integrations"
+  ],
+  [
+   "sentry_apps",
+   "issues"
+  ],
+  [
+   "sentry_apps",
+   "notifications"
+  ],
+  [
+   "sentry_apps",
+   "sentry_core"
+  ],
+  [
+   "sentry_apps",
+   "users"
+  ],
+  [
+   "sentry_apps",
+   "workflow_engine"
+  ],
+  [
+   "sentry_core",
+   "analytics"
+  ],
+  [
+   "sentry_core",
+   "auth_provider_fly"
+  ],
+  [
+   "sentry_core",
+   "auth_v2"
+  ],
+  [
+   "sentry_core",
+   "data_secrecy"
+  ],
+  [
+   "sentry_core",
+   "deletions"
+  ],
+  [
+   "sentry_core",
+   "discover"
+  ],
+  [
+   "sentry_core",
+   "eventstream"
+  ],
+  [
+   "sentry_core",
+   "explore"
+  ],
+  [
+   "sentry_core",
+   "feedback"
+  ],
+  [
+   "sentry_core",
+   "flags"
+  ],
+  [
+   "sentry_core",
+   "hybridcloud"
+  ],
+  [
+   "sentry_core",
+   "incidents"
+  ],
+  [
+   "sentry_core",
+   "insights"
+  ],
+  [
+   "sentry_core",
+   "integrations"
+  ],
+  [
+   "sentry_core",
+   "issues"
+  ],
+  [
+   "sentry_core",
+   "monitors"
+  ],
+  [
+   "sentry_core",
+   "notifications"
+  ],
+  [
+   "sentry_core",
+   "preprod"
+  ],
+  [
+   "sentry_core",
+   "processing_errors"
+  ],
+  [
+   "sentry_core",
+   "release_health"
+  ],
+  [
+   "sentry_core",
+   "releases"
+  ],
+  [
+   "sentry_core",
+   "relocation"
+  ],
+  [
+   "sentry_core",
+   "replays"
+  ],
+  [
+   "sentry_core",
+   "scm"
+  ],
+  [
+   "sentry_core",
+   "search"
+  ],
+  [
+   "sentry_core",
+   "seer"
+  ],
+  [
+   "sentry_core",
+   "sentry_apps"
+  ],
+  [
+   "sentry_core",
+   "sentry_metrics"
+  ],
+  [
+   "sentry_core",
+   "services_nodestore"
+  ],
+  [
+   "sentry_core",
+   "snuba"
+  ],
+  [
+   "sentry_core",
+   "tempest"
+  ],
+  [
+   "sentry_core",
+   "uptime"
+  ],
+  [
+   "sentry_core",
+   "users"
+  ],
+  [
+   "sentry_core",
+   "workflow_engine"
+  ],
+  [
+   "sentry_metrics",
+   "search"
+  ],
+  [
+   "sentry_metrics",
+   "sentry_core"
+  ],
+  [
+   "sentry_metrics",
+   "snuba"
+  ],
+  [
+   "services_nodestore",
+   "sentry_core"
+  ],
+  [
+   "snuba",
+   "deletions"
+  ],
+  [
+   "snuba",
+   "discover"
+  ],
+  [
+   "snuba",
+   "explore"
+  ],
+  [
+   "snuba",
+   "incidents"
+  ],
+  [
+   "snuba",
+   "issues"
+  ],
+  [
+   "snuba",
+   "release_health"
+  ],
+  [
+   "snuba",
+   "search"
+  ],
+  [
+   "snuba",
+   "sentry_core"
+  ],
+  [
+   "snuba",
+   "sentry_metrics"
+  ],
+  [
+   "snuba",
+   "uptime"
+  ],
+  [
+   "snuba",
+   "users"
+  ],
+  [
+   "snuba",
+   "workflow_engine"
+  ],
+  [
+   "tempest",
+   "sentry_core"
+  ],
+  [
+   "tempest",
+   "users"
+  ],
+  [
+   "uptime",
+   "deletions"
+  ],
+  [
+   "uptime",
+   "issues"
+  ],
+  [
+   "uptime",
+   "remote_subscriptions"
+  ],
+  [
+   "uptime",
+   "search"
+  ],
+  [
+   "uptime",
+   "seer"
+  ],
+  [
+   "uptime",
+   "sentry_core"
+  ],
+  [
+   "uptime",
+   "workflow_engine"
+  ],
+  [
+   "users",
+   "analytics"
+  ],
+  [
+   "users",
+   "hybridcloud"
+  ],
+  [
+   "users",
+   "integrations"
+  ],
+  [
+   "users",
+   "search"
+  ],
+  [
+   "users",
+   "sentry_core"
+  ],
+  [
+   "workflow_engine",
+   "deletions"
+  ],
+  [
+   "workflow_engine",
+   "eventstream"
+  ],
+  [
+   "workflow_engine",
+   "hybridcloud"
+  ],
+  [
+   "workflow_engine",
+   "incidents"
+  ],
+  [
+   "workflow_engine",
+   "integrations"
+  ],
+  [
+   "workflow_engine",
+   "issues"
+  ],
+  [
+   "workflow_engine",
+   "monitors"
+  ],
+  [
+   "workflow_engine",
+   "notifications"
+  ],
+  [
+   "workflow_engine",
+   "release_health"
+  ],
+  [
+   "workflow_engine",
+   "search"
+  ],
+  [
+   "workflow_engine",
+   "seer"
+  ],
+  [
+   "workflow_engine",
+   "sentry_apps"
+  ],
+  [
+   "workflow_engine",
+   "sentry_core"
+  ],
+  [
+   "workflow_engine",
+   "snuba"
+  ],
+  [
+   "workflow_engine",
+   "uptime"
+  ],
+  [
+   "workflow_engine",
+   "users"
+  ]
+ ],
+ "file_graph": {
+  "nodes": 4556,
+  "edges": 28666,
+  "intra_module_file_pairs": 15812,
+  "cross_module_file_pairs": 13139
+ },
+ "newman_q": 0.2485,
+ "newman_q_named_only": 0.6131,
+ "cross_module_import_sites": 13336,
+ "site_weight_split": {
+  "named_to_named": 2431,
+  "named_to_residual": 8608,
+  "residual_to_named": 2297
+ },
+ "nested_import_sites": 812,
+ "runtime_only_variant": {
+  "note": "imports under `if TYPE_CHECKING:` dropped (grimp exclude_type_checking_imports)",
+  "module_edges": 276,
+  "cross_module_import_sites": 13154,
+  "edges_only_type_checking": []
+ },
+ "pair_site_weights": {
+  "analytics->sentry_core": 3,
+  "auth_provider_fly->sentry_core": 16,
+  "auth_provider_google->sentry_core": 15,
+  "auth_v2->analytics": 2,
+  "auth_v2->sentry_core": 25,
+  "auth_v2->users": 6,
+  "data_secrecy->hybridcloud": 2,
+  "data_secrecy->sentry_core": 12,
+  "deletions->discover": 5,
+  "deletions->eventstream": 2,
+  "deletions->incidents": 17,
+  "deletions->integrations": 8,
+  "deletions->issues": 3,
+  "deletions->monitors": 11,
+  "deletions->notifications": 1,
+  "deletions->preprod": 3,
+  "deletions->replays": 1,
+  "deletions->search": 2,
+  "deletions->seer": 7,
+  "deletions->sentry_apps": 10,
+  "deletions->sentry_core": 168,
+  "deletions->snuba": 7,
+  "deletions->uptime": 5,
+  "deletions->users": 6,
+  "deletions->workflow_engine": 16,
+  "discover->incidents": 1,
+  "discover->notifications": 1,
+  "discover->search": 20,
+  "discover->seer": 1,
+  "discover->sentry_core": 115,
+  "discover->snuba": 17,
+  "eventstream->issues": 1,
+  "eventstream->sentry_core": 37,
+  "explore->discover": 8,
+  "explore->incidents": 4,
+  "explore->integrations": 1,
+  "explore->search": 7,
+  "explore->seer": 2,
+  "explore->sentry_core": 88,
+  "explore->snuba": 9,
+  "explore->users": 1,
+  "explore->workflow_engine": 3,
+  "feedback->hybridcloud": 1,
+  "feedback->issues": 7,
+  "feedback->search": 1,
+  "feedback->seer": 11,
+  "feedback->sentry_core": 125,
+  "feedback->snuba": 2,
+  "flags->sentry_core": 32,
+  "hybridcloud->analytics": 3,
+  "hybridcloud->integrations": 2,
+  "hybridcloud->seer": 1,
+  "hybridcloud->sentry_core": 211,
+  "hybridcloud->users": 11,
+  "incidents->analytics": 6,
+  "incidents->deletions": 1,
+  "incidents->discover": 2,
+  "incidents->integrations": 18,
+  "incidents->issues": 1,
+  "incidents->monitors": 2,
+  "incidents->notifications": 6,
+  "incidents->search": 9,
+  "incidents->seer": 8,
+  "incidents->sentry_apps": 12,
+  "incidents->sentry_core": 229,
+  "incidents->snuba": 47,
+  "incidents->uptime": 3,
+  "incidents->users": 23,
+  "incidents->workflow_engine": 60,
+  "insights->sentry_core": 22,
+  "integrations->analytics": 42,
+  "integrations->deletions": 2,
+  "integrations->discover": 1,
+  "integrations->hybridcloud": 21,
+  "integrations->incidents": 28,
+  "integrations->issues": 26,
+  "integrations->notifications": 105,
+  "integrations->preprod": 1,
+  "integrations->scm": 3,
+  "integrations->search": 10,
+  "integrations->seer": 41,
+  "integrations->sentry_apps": 18,
+  "integrations->sentry_core": 1584,
+  "integrations->snuba": 12,
+  "integrations->uptime": 2,
+  "integrations->users": 108,
+  "integrations->workflow_engine": 44,
+  "issues->analytics": 20,
+  "issues->eventstream": 2,
+  "issues->hybridcloud": 8,
+  "issues->incidents": 2,
+  "issues->integrations": 46,
+  "issues->notifications": 3,
+  "issues->search": 27,
+  "issues->seer": 9,
+  "issues->sentry_apps": 3,
+  "issues->sentry_core": 1026,
+  "issues->snuba": 19,
+  "issues->users": 28,
+  "issues->workflow_engine": 4,
+  "monitors->analytics": 4,
+  "monitors->deletions": 3,
+  "monitors->incidents": 1,
+  "monitors->issues": 4,
+  "monitors->notifications": 2,
+  "monitors->search": 4,
+  "monitors->sentry_core": 318,
+  "monitors->snuba": 4,
+  "monitors->users": 1,
+  "monitors->workflow_engine": 9,
+  "notifications->analytics": 11,
+  "notifications->hybridcloud": 3,
+  "notifications->incidents": 30,
+  "notifications->integrations": 135,
+  "notifications->issues": 5,
+  "notifications->seer": 3,
+  "notifications->sentry_apps": 13,
+  "notifications->sentry_core": 429,
+  "notifications->users": 45,
+  "notifications->workflow_engine": 73,
+  "preprod->analytics": 22,
+  "preprod->integrations": 22,
+  "preprod->issues": 6,
+  "preprod->replays": 1,
+  "preprod->search": 3,
+  "preprod->sentry_apps": 4,
+  "preprod->sentry_core": 489,
+  "preprod->users": 3,
+  "preprod->workflow_engine": 8,
+  "processing_errors->issues": 7,
+  "processing_errors->search": 1,
+  "processing_errors->sentry_core": 27,
+  "processing_errors->workflow_engine": 14,
+  "release_health->sentry_core": 27,
+  "release_health->sentry_metrics": 7,
+  "release_health->snuba": 17,
+  "releases->analytics": 2,
+  "releases->preprod": 2,
+  "releases->release_health": 4,
+  "releases->sentry_core": 288,
+  "releases->sentry_metrics": 1,
+  "releases->snuba": 5,
+  "releases->users": 4,
+  "relocation->analytics": 6,
+  "relocation->hybridcloud": 2,
+  "relocation->search": 1,
+  "relocation->sentry_core": 133,
+  "relocation->users": 12,
+  "remote_subscriptions->sentry_core": 8,
+  "replays->issues": 6,
+  "replays->search": 5,
+  "replays->seer": 5,
+  "replays->sentry_apps": 1,
+  "replays->sentry_core": 250,
+  "replays->snuba": 11,
+  "replays->users": 2,
+  "scm->integrations": 3,
+  "scm->seer": 1,
+  "scm->sentry_core": 13,
+  "search->discover": 8,
+  "search->eventstream": 1,
+  "search->insights": 1,
+  "search->issues": 8,
+  "search->seer": 1,
+  "search->sentry_apps": 1,
+  "search->sentry_core": 178,
+  "search->sentry_metrics": 2,
+  "search->snuba": 33,
+  "search->users": 7,
+  "search->workflow_engine": 1,
+  "seer->analytics": 8,
+  "seer->hybridcloud": 10,
+  "seer->incidents": 4,
+  "seer->integrations": 87,
+  "seer->issues": 13,
+  "seer->notifications": 9,
+  "seer->processing_errors": 1,
+  "seer->release_health": 1,
+  "seer->replays": 5,
+  "seer->scm": 6,
+  "seer->search": 23,
+  "seer->sentry_apps": 12,
+  "seer->sentry_core": 780,
+  "seer->snuba": 35,
+  "seer->users": 25,
+  "seer->workflow_engine": 4,
+  "sentry_apps->analytics": 29,
+  "sentry_apps->deletions": 6,
+  "sentry_apps->hybridcloud": 30,
+  "sentry_apps->incidents": 1,
+  "sentry_apps->integrations": 9,
+  "sentry_apps->issues": 7,
+  "sentry_apps->notifications": 1,
+  "sentry_apps->sentry_core": 430,
+  "sentry_apps->users": 47,
+  "sentry_apps->workflow_engine": 2,
+  "sentry_core->analytics": 119,
+  "sentry_core->auth_provider_fly": 1,
+  "sentry_core->auth_v2": 1,
+  "sentry_core->data_secrecy": 3,
+  "sentry_core->deletions": 18,
+  "sentry_core->discover": 14,
+  "sentry_core->eventstream": 11,
+  "sentry_core->explore": 12,
+  "sentry_core->feedback": 13,
+  "sentry_core->flags": 4,
+  "sentry_core->hybridcloud": 168,
+  "sentry_core->incidents": 29,
+  "sentry_core->insights": 5,
+  "sentry_core->integrations": 266,
+  "sentry_core->issues": 182,
+  "sentry_core->monitors": 26,
+  "sentry_core->notifications": 106,
+  "sentry_core->preprod": 3,
+  "sentry_core->processing_errors": 3,
+  "sentry_core->release_health": 13,
+  "sentry_core->releases": 19,
+  "sentry_core->relocation": 14,
+  "sentry_core->replays": 21,
+  "sentry_core->scm": 2,
+  "sentry_core->search": 262,
+  "sentry_core->seer": 133,
+  "sentry_core->sentry_apps": 102,
+  "sentry_core->sentry_metrics": 18,
+  "sentry_core->services_nodestore": 13,
+  "sentry_core->snuba": 253,
+  "sentry_core->tempest": 5,
+  "sentry_core->uptime": 15,
+  "sentry_core->users": 374,
+  "sentry_core->workflow_engine": 69,
+  "sentry_metrics->search": 1,
+  "sentry_metrics->sentry_core": 57,
+  "sentry_metrics->snuba": 5,
+  "services_nodestore->sentry_core": 14,
+  "snuba->deletions": 1,
+  "snuba->discover": 8,
+  "snuba->explore": 1,
+  "snuba->incidents": 7,
+  "snuba->issues": 2,
+  "snuba->release_health": 4,
+  "snuba->search": 105,
+  "snuba->sentry_core": 156,
+  "snuba->sentry_metrics": 18,
+  "snuba->uptime": 2,
+  "snuba->users": 1,
+  "snuba->workflow_engine": 4,
+  "tempest->sentry_core": 41,
+  "tempest->users": 1,
+  "uptime->deletions": 2,
+  "uptime->issues": 5,
+  "uptime->remote_subscriptions": 2,
+  "uptime->search": 2,
+  "uptime->seer": 3,
+  "uptime->sentry_core": 242,
+  "uptime->workflow_engine": 38,
+  "users->analytics": 3,
+  "users->hybridcloud": 40,
+  "users->integrations": 8,
+  "users->search": 1,
+  "users->sentry_core": 329,
+  "workflow_engine->deletions": 6,
+  "workflow_engine->eventstream": 4,
+  "workflow_engine->hybridcloud": 2,
+  "workflow_engine->incidents": 34,
+  "workflow_engine->integrations": 7,
+  "workflow_engine->issues": 27,
+  "workflow_engine->monitors": 3,
+  "workflow_engine->notifications": 11,
+  "workflow_engine->release_health": 1,
+  "workflow_engine->search": 3,
+  "workflow_engine->seer": 5,
+  "workflow_engine->sentry_apps": 6,
+  "workflow_engine->sentry_core": 691,
+  "workflow_engine->snuba": 11,
+  "workflow_engine->uptime": 1,
+  "workflow_engine->users": 8
+ },
+ "public_surface_proxy": {
+  "sentry_core": 8828,
+  "integrations": 1775,
+  "seer": 1078,
+  "workflow_engine": 836,
+  "issues": 639,
+  "search": 630,
+  "preprod": 571,
+  "replays": 532,
+  "notifications": 521,
+  "snuba": 491,
+  "sentry_apps": 333,
+  "monitors": 310,
+  "uptime": 268,
+  "incidents": 253,
+  "hybridcloud": 226,
+  "sentry_metrics": 211,
+  "users": 205,
+  "analytics": 174,
+  "relocation": 164,
+  "deletions": 112,
+  "scm": 112,
+  "feedback": 97,
+  "discover": 96,
+  "release_health": 90,
+  "releases": 71,
+  "explore": 68,
+  "flags": 50,
+  "eventstream": 34,
+  "processing_errors": 23,
+  "data_secrecy": 22,
+  "insights": 22,
+  "tempest": 17,
+  "auth_v2": 14,
+  "auth_provider_google": 14,
+  "auth_provider_fly": 14,
+  "remote_subscriptions": 10,
+  "services_nodestore": 10
+ },
+ "complexity_concentration": 17.2631,
+ "complexity_concentration_named_only": 6.3311
+}

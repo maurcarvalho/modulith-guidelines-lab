@@ -1,0 +1,5945 @@
+{
+ "repo": "odoo/odoo",
+ "url": "https://github.com/odoo/odoo.git",
+ "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+ "clone_date": "2026-07-17",
+ "edges_declared": 1275,
+ "edges_declared_loader_normalized": 1275,
+ "addons_with_empty_depends": [],
+ "depends_on_out_of_map_targets": [],
+ "edges_declared_transitive_closure": 12527,
+ "edges_actual": 426,
+ "violations": 135,
+ "violation_rate": 0.3169,
+ "violations_vs_loader_normalized": 135,
+ "violations_vs_transitive_closure": 11,
+ "violation_rate_vs_transitive_closure": 0.0258,
+ "violations_vs_transitive_closure_loader_normalized": 11,
+ "guarded_violations": 61,
+ "auto_install_addons": 394,
+ "declared_unused_edges": 984,
+ "actual_graph": {
+  "edges": 426,
+  "cycles": 1,
+  "scc_sizes": [
+   3
+  ],
+  "largest_cycle": [
+   "payment",
+   "payment_mercado_pago",
+   "payment_stripe"
+  ],
+  "fan_in_max": 144,
+  "fan_in_max_module": "account",
+  "fan_out_max": 6,
+  "fan_out_max_module": "account",
+  "fan_in_median": 0,
+  "fan_out_median": 1,
+  "instability_mean": 0.8512,
+  "instability_modules_with_edges": 330,
+  "dependency_attraction": 0.2357
+ },
+ "declared_graph_health_variant": {
+  "edges": 1275,
+  "cycles": 0,
+  "scc_sizes": [],
+  "largest_cycle": [],
+  "fan_in_max": 152,
+  "fan_in_max_module": "account",
+  "fan_out_max": 11,
+  "fan_out_max_module": "website",
+  "fan_in_median": 0,
+  "fan_out_median": 2,
+  "instability_mean": 0.772,
+  "instability_modules_with_edges": 611,
+  "dependency_attraction": 0.2488
+ },
+ "god_modules_3x_median_rule": {
+  "count": 77,
+  "top": [
+   "account",
+   "payment",
+   "base",
+   "portal",
+   "mail",
+   "web",
+   "website",
+   "website_sale",
+   "iap",
+   "account_edi_ubl_cii",
+   "project",
+   "website_event",
+   "website_slides",
+   "html_editor",
+   "sale",
+   "account_edi_proxy_client",
+   "l10n_latam_base",
+   "phone_validation",
+   "auth_signup",
+   "bus",
+   "crm",
+   "l10n_fr_pdp",
+   "pos_self_order",
+   "product",
+   "sale_timesheet"
+  ]
+ },
+ "newman_q_file_level": 0.1826,
+ "complexity_concentration_full_611": 32.0287,
+ "complexity_concentration_max_module": "base",
+ "complexity_concentration_sampled_20": 5.5674,
+ "surface_proxy": "top-level non-underscore defined symbols in mapped .py files (manifest excluded)",
+ "surfaces_sampled": {
+  "account": 158,
+  "payment": 33,
+  "base": 287,
+  "portal": 24,
+  "mail": 165,
+  "web": 68,
+  "website": 98,
+  "website_sale": 68,
+  "iap": 10,
+  "account_edi_ubl_cii": 82,
+  "web_tour": 4,
+  "l10n_us_account": 2,
+  "l10n_dk_nemhandel_response": 6,
+  "l10n_gn": 2,
+  "l10n_bg_ledger": 2,
+  "base_automation": 14,
+  "account_peppol_advanced_fields": 1,
+  "mrp_subcontracting_account": 3,
+  "project_hr_expense": 2,
+  "pos_mollie": 2
+ },
+ "surface_total": 5475,
+ "violations_detail": [
+  {
+   "src": "account",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/account/models/account_journal.py",
+    "imported": "odoo.addons.base.models.res_bank",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.base.models.res_bank import sanitize_account_number"
+   }
+  },
+  {
+   "src": "account",
+   "dst": "base_vat",
+   "sites": 2,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/account/models/company.py",
+    "imported": "odoo.addons.base_vat.models.res_partner",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.base_vat.models.res_partner import _ref_vat"
+   }
+  },
+  {
+   "src": "account",
+   "dst": "mail",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/account/wizard/account_move_send_wizard.py",
+    "imported": "odoo.addons.mail.tools.parser",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.mail.tools.parser import parse_res_ids"
+   }
+  },
+  {
+   "src": "account",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/account/models/account_move_line.py",
+    "imported": "odoo.addons.web.controllers.utils",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.web.controllers.utils import clean_action"
+   }
+  },
+  {
+   "src": "account_edi_ubl_cii",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/account_edi_ubl_cii/models/account_edi_common.py",
+    "imported": "odoo.addons.base.models.res_bank",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.base.models.res_bank import sanitize_account_number"
+   }
+  },
+  {
+   "src": "account_peppol",
+   "dst": "account",
+   "sites": 6,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/account_peppol/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount as CustomerPortal"
+   }
+  },
+  {
+   "src": "account_peppol_response",
+   "dst": "account_edi_proxy_client",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/account_peppol_response/models/account_edi_proxy_user.py",
+    "imported": "odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user import AccountEdiProxyError"
+   }
+  },
+  {
+   "src": "auth_passkey",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/auth_passkey/models/auth_passkey_key.py",
+    "imported": "odoo.addons.base.models.res_users",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.base.models.res_users import check_identity"
+   }
+  },
+  {
+   "src": "auth_signup",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/auth_signup/models/res_users.py",
+    "imported": "odoo.addons.base.models.ir_mail_server",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.base.models.ir_mail_server import MailDeliveryException"
+   }
+  },
+  {
+   "src": "auth_timeout",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/auth_timeout/controllers/web_home.py",
+    "imported": "odoo.addons.web.controllers.home",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.web.controllers import home as web_home"
+   }
+  },
+  {
+   "src": "auth_totp",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/auth_totp/models/res_users.py",
+    "imported": "odoo.addons.base.models.res_users",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.base.models.res_users import check_identity"
+   }
+  },
+  {
+   "src": "base_import_module",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/base_import_module/models/ir_module.py",
+    "imported": "odoo.addons.base.models.ir_asset",
+    "line_number": 28,
+    "line_contents": "from odoo.addons.base.models.ir_asset import is_wildcard_glob"
+   }
+  },
+  {
+   "src": "base_vat",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/base_vat/models/res_partner.py",
+    "imported": "odoo.addons.base.models.res_partner",
+    "line_number": 16,
+    "line_contents": "from odoo.addons.base.models.res_partner import EU_EXTRA_VAT_CODES"
+   }
+  },
+  {
+   "src": "cloud_storage_migration",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/cloud_storage_migration/models/ir_attachment.py",
+    "imported": "odoo.addons.base.models.ir_module",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.base.models.ir_module import assert_log_admin_access"
+   }
+  },
+  {
+   "src": "crm",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/crm/models/ir_config_parameter.py",
+    "imported": "odoo.addons.base.models.ir_model",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG"
+   }
+  },
+  {
+   "src": "crm",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/crm/models/crm_lead.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "crm_iap_enrich",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/crm_iap_enrich/models/crm_lead.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "crm_iap_mine",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/crm_iap_mine/models/crm_iap_lead_mining_request.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "crm_livechat",
+   "dst": "mail",
+   "sites": 3,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/crm_livechat/models/crm_lead.py",
+    "imported": "odoo.addons.mail.tools.discuss",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+   }
+  },
+  {
+   "src": "delivery",
+   "dst": "payment",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/delivery/__init__.py",
+    "imported": "odoo.addons.payment",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.payment import reset_payment_provider, setup_provider"
+   }
+  },
+  {
+   "src": "digest",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/digest/models/digest.py",
+    "imported": "odoo.addons.base.models.ir_mail_server",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.base.models.ir_mail_server import MailDeliveryException"
+   }
+  },
+  {
+   "src": "event",
+   "dst": "base",
+   "sites": 3,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/event/models/event_event.py",
+    "imported": "odoo.addons.base.models.res_partner",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.base.models.res_partner import _tz_get"
+   }
+  },
+  {
+   "src": "event_booth_sale",
+   "dst": "product",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/event_booth_sale/models/event_booth_category.py",
+    "imported": "odoo.addons.product.models.product_template",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.product.models.product_template import PRICE_CONTEXT_KEYS"
+   }
+  },
+  {
+   "src": "event_crm",
+   "dst": "phone_validation",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/event_crm/models/event_registration.py",
+    "imported": "odoo.addons.phone_validation.tools.phone_validation",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.phone_validation.tools import phone_validation"
+   }
+  },
+  {
+   "src": "event_sale",
+   "dst": "sale",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/event_sale/report/event_sale_report.py",
+    "imported": "odoo.addons.sale.models.sale_order",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.sale.models.sale_order import SALE_ORDER_STATE"
+   }
+  },
+  {
+   "src": "hr",
+   "dst": "html_editor",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr/models/hr_job.py",
+    "imported": "odoo.addons.html_editor.tools",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.html_editor.tools import handle_history_divergence"
+   }
+  },
+  {
+   "src": "hr",
+   "dst": "mail",
+   "sites": 4,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr/models/hr_employee.py",
+    "imported": "odoo.addons.mail.tools.discuss",
+    "line_number": 20,
+    "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+   }
+  },
+  {
+   "src": "hr_expense",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_expense/controllers/webmanifest.py",
+    "imported": "odoo.addons.web.controllers.webmanifest",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.web.controllers import webmanifest"
+   }
+  },
+  {
+   "src": "hr_holidays",
+   "dst": "base",
+   "sites": 3,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_holidays/models/hr_leave.py",
+    "imported": "odoo.addons.base.models.ir_model",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG"
+   }
+  },
+  {
+   "src": "hr_holidays",
+   "dst": "mail",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_holidays/controllers/main.py",
+    "imported": "odoo.addons.mail.controllers.mail",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.mail.controllers.mail import MailController"
+   }
+  },
+  {
+   "src": "hr_presence",
+   "dst": "bus",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_presence/models/ir_websocket.py",
+    "imported": "odoo.addons.bus.websocket",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.bus.websocket import wsrequest"
+   }
+  },
+  {
+   "src": "hr_skills",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/hr_skills/controllers/main.py",
+    "imported": "odoo.addons.base.models.ir_qweb",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.base.models.ir_qweb import QWebError"
+   }
+  },
+  {
+   "src": "hr_timesheet",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_timesheet/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.portal.controllers.portal import CustomerPortal, pager as portal_pager"
+   }
+  },
+  {
+   "src": "hr_timesheet",
+   "dst": "rating",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/hr_timesheet/models/project_task.py",
+    "imported": "odoo.addons.rating.models.rating_data",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.rating.models.rating_data import OPERATOR_MAPPING"
+   }
+  },
+  {
+   "src": "html_editor",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/html_editor/controllers/main.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 20,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "html_editor",
+   "dst": "mail",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/html_editor/controllers/main.py",
+    "imported": "odoo.addons.mail.tools.link_preview",
+    "line_number": 21,
+    "line_contents": "from odoo.addons.mail.tools import link_preview"
+   }
+  },
+  {
+   "src": "http_routing",
+   "dst": "base",
+   "sites": 5,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/http_routing/models/ir_http.py",
+    "imported": "odoo.addons.base.models.ir_http",
+    "line_number": 15,
+    "line_contents": "from odoo.addons.base.models import ir_http"
+   }
+  },
+  {
+   "src": "im_livechat",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/im_livechat/controllers/main.py",
+    "imported": "odoo.addons.base.models.ir_qweb_fields",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.base.models.ir_qweb_fields import nl2br"
+   }
+  },
+  {
+   "src": "im_livechat",
+   "dst": "bus",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/im_livechat/models/im_livechat_channel.py",
+    "imported": "odoo.addons.bus.websocket",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.bus.websocket import WebsocketConnectionHandler"
+   }
+  },
+  {
+   "src": "l10n_ar_withholding",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_ar_withholding/models/account_chart_template.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 2,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_be_pos_restaurant",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_be_pos_restaurant/models/template_be.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_br",
+   "dst": "mail",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_br/models/res_partner_bank.py",
+    "imported": "odoo.addons.mail.tools.mail_validation",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.mail.tools.mail_validation import mail_validate"
+   }
+  },
+  {
+   "src": "l10n_ch",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_ch/models/account_journal.py",
+    "imported": "odoo.addons.base.models.res_bank",
+    "line_number": 9,
+    "line_contents": "from odoo.addons.base.models.res_bank import sanitize_account_number"
+   }
+  },
+  {
+   "src": "l10n_dk_nemhandel",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_dk_nemhandel/models/res_company.py",
+    "imported": "odoo.addons.account.models.company",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.account.models.company import PEPPOL_LIST"
+   }
+  },
+  {
+   "src": "l10n_ec_sale",
+   "dst": "l10n_latam_base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_ec_sale/controllers/portal.py",
+    "imported": "odoo.addons.l10n_latam_base.controllers.portal",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.l10n_latam_base.controllers.portal import L10nLatamBasePortalAccount"
+   }
+  },
+  {
+   "src": "l10n_eg_edi_eta",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_eg_edi_eta/models/account_edi_format.py",
+    "imported": "odoo.addons.account.tools",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.account.tools import LegacyHTTPAdapter"
+   }
+  },
+  {
+   "src": "l10n_es_edi_facturae",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_es_edi_facturae/models/account_chart_template.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 2,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_es_edi_verifactu",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_es_edi_verifactu/models/account_chart_template.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 2,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_fr_pdp",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_fr_pdp/models/pdp_flow_xml_builder.py",
+    "imported": "odoo.addons.account.tools.dict_to_xml",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.account.tools import dict_to_xml"
+   }
+  },
+  {
+   "src": "l10n_fr_pdp",
+   "dst": "account_edi_proxy_client",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_fr_pdp/models/account_edi_proxy_user.py",
+    "imported": "odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user import AccountEdiProxyError"
+   }
+  },
+  {
+   "src": "l10n_fr_pdp",
+   "dst": "account_edi_ubl_cii",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_fr_pdp/models/account_edi_xml_ubl_21_fr.py",
+    "imported": "odoo.addons.account_edi_ubl_cii.models.account_edi_common",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.account_edi_ubl_cii.models.account_edi_common import FloatFmt"
+   }
+  },
+  {
+   "src": "l10n_fr_pdp",
+   "dst": "account_peppol",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_fr_pdp/tools/demo_utils.py",
+    "imported": "odoo.addons.account_peppol.models.res_partner",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.account_peppol.models.res_partner import ResPartner"
+   }
+  },
+  {
+   "src": "l10n_hr_edi",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_hr_edi/models/account_chart_template.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_hu_edi",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_hu_edi/models/template_hu.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 2,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_it_edi",
+   "dst": "account",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_it_edi/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "l10n_it_edi",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_it_edi/models/account_move.py",
+    "imported": "odoo.addons.base.models.ir_qweb_fields",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.base.models.ir_qweb_fields import Markup, nl2br, nl2br_enclose"
+   }
+  },
+  {
+   "src": "l10n_it_edi_doi",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_it_edi_doi/models/account_chart_template.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_jo_edi_pos",
+   "dst": "account_edi_ubl_cii",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_jo_edi_pos/models/pos_edi_ubl_21_jo.py",
+    "imported": "odoo.addons.account_edi_ubl_cii.models.account_edi_common",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.account_edi_ubl_cii.models.account_edi_common import FloatFmt"
+   }
+  },
+  {
+   "src": "l10n_kh",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_kh/models/template_kh.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_latam_base",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_latam_base/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "l10n_my_edi",
+   "dst": "account",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_my_edi/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "l10n_sa_edi",
+   "dst": "account",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_sa_edi/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "l10n_tr_nilvera_edispatch",
+   "dst": "account_edi_ubl_cii",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_tr_nilvera_edispatch/models/stock_picking.py",
+    "imported": "odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20 import UBL_NAMESPACES"
+   }
+  },
+  {
+   "src": "l10n_tr_nilvera_einvoice_extended",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_tr_nilvera_einvoice_extended/models/template_tr.py",
+    "imported": "odoo.addons.account.models.chart_template",
+    "line_number": 2,
+    "line_contents": "from odoo.addons.account.models.chart_template import template"
+   }
+  },
+  {
+   "src": "l10n_tw_edi_ecpay",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/l10n_tw_edi_ecpay/controllers/main.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.portal.controllers.portal import CustomerPortal"
+   }
+  },
+  {
+   "src": "l10n_tw_edi_ecpay_website_sale",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/l10n_tw_edi_ecpay_website_sale/controllers/main.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.portal.controllers.portal import CustomerPortal"
+   }
+  },
+  {
+   "src": "lunch",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/lunch/models/lunch_alert.py",
+    "imported": "odoo.addons.base.models.res_partner",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.base.models.res_partner import _tz_get"
+   }
+  },
+  {
+   "src": "mail",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mail/controllers/webmanifest.py",
+    "imported": "odoo.addons.web.controllers.webmanifest",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.web.controllers import webmanifest"
+   }
+  },
+  {
+   "src": "mass_mailing",
+   "dst": "base_import",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mass_mailing/models/mailing.py",
+    "imported": "odoo.addons.base_import.models.base_import",
+    "line_number": 20,
+    "line_contents": "from odoo.addons.base_import.models.base_import import ImportValidationError"
+   }
+  },
+  {
+   "src": "mass_mailing_sms",
+   "dst": "link_tracker",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mass_mailing_sms/models/mailing_mailing.py",
+    "imported": "odoo.addons.link_tracker.models.link_tracker",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.link_tracker.models.link_tracker import LINK_TRACKER_MIN_CODE_LENGTH"
+   }
+  },
+  {
+   "src": "mass_mailing_sms",
+   "dst": "phone_validation",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mass_mailing_sms/controllers/main.py",
+    "imported": "odoo.addons.phone_validation.tools.phone_validation",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.phone_validation.tools import phone_validation"
+   }
+  },
+  {
+   "src": "microsoft_outlook",
+   "dst": "google_gmail",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/microsoft_outlook/models/microsoft_outlook_mixin.py",
+    "imported": "odoo.addons.google_gmail.tools",
+    "line_number": 15,
+    "line_contents": "from odoo.addons.google_gmail.tools import get_iap_error_message"
+   }
+  },
+  {
+   "src": "mrp",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mrp/models/mrp_production.py",
+    "imported": "odoo.addons.web.controllers.utils",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.web.controllers.utils import clean_action"
+   }
+  },
+  {
+   "src": "mrp_subcontracting",
+   "dst": "portal",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/mrp_subcontracting/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.portal.controllers import portal"
+   }
+  },
+  {
+   "src": "partner_autocomplete",
+   "dst": "iap",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/partner_autocomplete/models/iap_autocomplete_api.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "payment",
+   "dst": "payment_mercado_pago",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/payment/models/res_country.py",
+    "imported": "odoo.addons.payment_mercado_pago",
+    "line_number": 7,
+    "line_contents": "import odoo.addons.payment_mercado_pago as mercado_pago"
+   }
+  },
+  {
+   "src": "payment",
+   "dst": "payment_stripe",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/payment/models/res_country.py",
+    "imported": "odoo.addons.payment_stripe",
+    "line_number": 8,
+    "line_contents": "import odoo.addons.payment_stripe as stripe"
+   }
+  },
+  {
+   "src": "point_of_sale",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/point_of_sale/controllers/main.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "point_of_sale",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/point_of_sale/models/account_journal.py",
+    "imported": "odoo.addons.base.models.ir_model",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG"
+   }
+  },
+  {
+   "src": "point_of_sale",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/point_of_sale/models/binary.py",
+    "imported": "odoo.addons.web.controllers.binary",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.web.controllers.binary import Binary"
+   }
+  },
+  {
+   "src": "pos_edi_ubl",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/pos_edi_ubl/models/pos_edi_ubl_21.py",
+    "imported": "odoo.addons.account.tools.dict_to_xml",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.account.tools import dict_to_xml"
+   }
+  },
+  {
+   "src": "pos_online_payment",
+   "dst": "payment",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/pos_online_payment/controllers/payment_portal.py",
+    "imported": "odoo.addons.payment.controllers.portal",
+    "line_number": 9,
+    "line_contents": "from odoo.addons.payment.controllers import portal as payment_portal"
+   }
+  },
+  {
+   "src": "pos_self_order",
+   "dst": "web",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/pos_self_order/controllers/webmanifest.py",
+    "imported": "odoo.addons.web.controllers.webmanifest",
+    "line_number": 9,
+    "line_contents": "from odoo.addons.web.controllers import webmanifest"
+   }
+  },
+  {
+   "src": "project",
+   "dst": "html_editor",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/project/models/project_task.py",
+    "imported": "odoo.addons.html_editor.tools",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.html_editor.tools import handle_history_divergence"
+   }
+  },
+  {
+   "src": "project_purchase",
+   "dst": "product",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/project_purchase/controllers/catalog.py",
+    "imported": "odoo.addons.product.controllers.catalog",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.product.controllers.catalog import ProductCatalogController"
+   }
+  },
+  {
+   "src": "purchase",
+   "dst": "portal",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/purchase/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.portal.controllers import portal"
+   }
+  },
+  {
+   "src": "purchase_edi_ubl_bis3",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/purchase_edi_ubl_bis3/models/purchase_edi_xml_ubl_bis3.py",
+    "imported": "odoo.addons.account.tools.dict_to_xml",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.account.tools import dict_to_xml"
+   }
+  },
+  {
+   "src": "purchase_stock",
+   "dst": "stock",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/purchase_stock/models/stock_rule.py",
+    "imported": "odoo.addons.stock.models.stock_rule",
+    "line_number": 11,
+    "line_contents": "from odoo.addons.stock.models.stock_rule import ProcurementException"
+   }
+  },
+  {
+   "src": "rating",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/rating/controllers/portal_thread.py",
+    "imported": "odoo.addons.portal.controllers.portal_thread",
+    "line_number": 3,
+    "line_contents": "from odoo.addons.portal.controllers import portal_thread"
+   }
+  },
+  {
+   "src": "sale",
+   "dst": "payment",
+   "sites": 3,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/sale/controllers/portal.py",
+    "imported": "odoo.addons.payment.utils",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.payment import utils as payment_utils"
+   }
+  },
+  {
+   "src": "sale",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/sale/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.portal.controllers.portal import pager as portal_pager"
+   }
+  },
+  {
+   "src": "sale_edi_ubl",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_edi_ubl/models/sale_edi_xml_ubl_bis3.py",
+    "imported": "odoo.addons.account.tools.dict_to_xml",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.account.tools import dict_to_xml"
+   }
+  },
+  {
+   "src": "sale_gelato",
+   "dst": "payment",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/sale_gelato/models/res_partner.py",
+    "imported": "odoo.addons.payment.utils",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.payment import utils as payment_utils"
+   }
+  },
+  {
+   "src": "sale_project",
+   "dst": "project",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_project/controllers/portal.py",
+    "imported": "odoo.addons.project.controllers.portal",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.project.controllers.portal import ProjectCustomerPortal"
+   }
+  },
+  {
+   "src": "sale_timesheet",
+   "dst": "account",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_timesheet/controllers/portal.py",
+    "imported": "odoo.addons.account.controllers.portal",
+    "line_number": 10,
+    "line_contents": "from odoo.addons.account.controllers.portal import PortalAccount"
+   }
+  },
+  {
+   "src": "sale_timesheet",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_timesheet/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.portal.controllers.portal import pager as portal_pager"
+   }
+  },
+  {
+   "src": "sale_timesheet",
+   "dst": "project",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_timesheet/controllers/portal.py",
+    "imported": "odoo.addons.project.controllers.portal",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.project.controllers.portal import ProjectCustomerPortal"
+   }
+  },
+  {
+   "src": "sale_timesheet",
+   "dst": "sale",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sale_timesheet/controllers/portal.py",
+    "imported": "odoo.addons.sale.controllers.portal",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.sale.controllers.portal import CustomerPortal"
+   }
+  },
+  {
+   "src": "sms",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/sms/tools/sms_api.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "sms_twilio",
+   "dst": "phone_validation",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/sms_twilio/tools/sms_twilio.py",
+    "imported": "odoo.addons.phone_validation.tools.phone_validation",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.phone_validation.tools import phone_validation"
+   }
+  },
+  {
+   "src": "snailmail",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/snailmail/models/snailmail_letter.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "stock",
+   "dst": "web",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/stock/models/stock_move_line.py",
+    "imported": "odoo.addons.web.controllers.utils",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.web.controllers.utils import clean_action"
+   }
+  },
+  {
+   "src": "survey",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/survey/controllers/main.py",
+    "imported": "odoo.addons.base.models.ir_qweb",
+    "line_number": 16,
+    "line_contents": "from odoo.addons.base.models.ir_qweb import keep_query"
+   }
+  },
+  {
+   "src": "website",
+   "dst": "base",
+   "sites": 8,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website/controllers/form.py",
+    "imported": "odoo.addons.base.models.ir_qweb_fields",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.base.models.ir_qweb_fields import nl2br, nl2br_enclose"
+   }
+  },
+  {
+   "src": "website",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": false,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website/models/website.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 26,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "website_blog",
+   "dst": "website",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_blog/controllers/main.py",
+    "imported": "odoo.addons.website.controllers.main",
+    "line_number": 9,
+    "line_contents": "from odoo.addons.website.controllers.main import QueryURL"
+   }
+  },
+  {
+   "src": "website_crm",
+   "dst": "phone_validation",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_crm/controllers/website_form.py",
+    "imported": "odoo.addons.phone_validation.tools.phone_validation",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.phone_validation.tools import phone_validation"
+   }
+  },
+  {
+   "src": "website_crm_iap_reveal",
+   "dst": "crm",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_crm_iap_reveal/models/crm_reveal_rule.py",
+    "imported": "odoo.addons.crm.models.crm_stage",
+    "line_number": 13,
+    "line_contents": "from odoo.addons.crm.models import crm_stage"
+   }
+  },
+  {
+   "src": "website_crm_iap_reveal",
+   "dst": "iap",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_crm_iap_reveal/models/crm_reveal_rule.py",
+    "imported": "odoo.addons.iap.tools.iap_tools",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.iap.tools import iap_tools"
+   }
+  },
+  {
+   "src": "website_crm_iap_reveal",
+   "dst": "website",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_crm_iap_reveal/controllers/website_form.py",
+    "imported": "odoo.addons.website.controllers.form",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.website.controllers.form import WebsiteForm"
+   }
+  },
+  {
+   "src": "website_customer",
+   "dst": "website",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_customer/controllers/main.py",
+    "imported": "odoo.addons.website.models.ir_http",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.website.models.ir_http import sitemap_qs2dom"
+   }
+  },
+  {
+   "src": "website_event_booth_exhibitor",
+   "dst": "website_event",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_event_booth_exhibitor/controllers/event_booth.py",
+    "imported": "odoo.addons.website_event.controllers.main",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.website_event.controllers.main import WebsiteEventController"
+   }
+  },
+  {
+   "src": "website_event_booth_sale",
+   "dst": "website_event",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_event_booth_sale/controllers/event_booth.py",
+    "imported": "odoo.addons.website_event.controllers.main",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.website_event.controllers.main import WebsiteEventController"
+   }
+  },
+  {
+   "src": "website_event_sale",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_event_sale/controllers/main.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.portal.controllers.portal import CustomerPortal"
+   }
+  },
+  {
+   "src": "website_event_track_quiz",
+   "dst": "website_event",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_event_track_quiz/controllers/community.py",
+    "imported": "odoo.addons.website_event.controllers.community",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.website_event.controllers.community import EventCommunityController"
+   }
+  },
+  {
+   "src": "website_forum",
+   "dst": "website",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_forum/controllers/website_forum.py",
+    "imported": "odoo.addons.website.models.ir_http",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.website.models.ir_http import sitemap_qs2dom"
+   }
+  },
+  {
+   "src": "website_hr_recruitment",
+   "dst": "website",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_hr_recruitment/controllers/main.py",
+    "imported": "odoo.addons.website.controllers.form",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.website.controllers.form import WebsiteForm"
+   }
+  },
+  {
+   "src": "website_livechat",
+   "dst": "mail",
+   "sites": 6,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_livechat/controllers/chatbot.py",
+    "imported": "odoo.addons.mail.tools.discuss",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+   }
+  },
+  {
+   "src": "website_mass_mailing_sms",
+   "dst": "mass_mailing",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_mass_mailing_sms/controllers/main.py",
+    "imported": "odoo.addons.mass_mailing.controllers.main",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.mass_mailing.controllers import main"
+   }
+  },
+  {
+   "src": "website_payment",
+   "dst": "payment",
+   "sites": 4,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_payment/controllers/portal.py",
+    "imported": "odoo.addons.payment.utils",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.payment import utils as payment_utils"
+   }
+  },
+  {
+   "src": "website_profile",
+   "dst": "portal",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_profile/controllers/portal.py",
+    "imported": "odoo.addons.portal.controllers.portal",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.portal.controllers.portal import CustomerPortal"
+   }
+  },
+  {
+   "src": "website_project",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_project/controllers/main.py",
+    "imported": "odoo.addons.base.models.ir_qweb_fields",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.base.models.ir_qweb_fields import nl2br, nl2br_enclose"
+   }
+  },
+  {
+   "src": "website_sale",
+   "dst": "base",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_sale/controllers/website.py",
+    "imported": "odoo.addons.base.models.ir_qweb_fields",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.base.models.ir_qweb_fields import nl2br_enclose"
+   }
+  },
+  {
+   "src": "website_sale",
+   "dst": "html_editor",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_sale/controllers/main.py",
+    "imported": "odoo.addons.html_editor.tools",
+    "line_number": 23,
+    "line_contents": "from odoo.addons.html_editor.tools import get_video_thumbnail"
+   }
+  },
+  {
+   "src": "website_sale",
+   "dst": "payment",
+   "sites": 6,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_sale/controllers/cart.py",
+    "imported": "odoo.addons.payment.utils",
+    "line_number": 12,
+    "line_contents": "from odoo.addons.payment import utils as payment_utils"
+   }
+  },
+  {
+   "src": "website_sale_collect",
+   "dst": "payment",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_sale_collect/__init__.py",
+    "imported": "odoo.addons.payment",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.payment import reset_payment_provider, setup_provider"
+   }
+  },
+  {
+   "src": "website_sale_collect",
+   "dst": "website_sale",
+   "sites": 3,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_sale_collect/controllers/delivery.py",
+    "imported": "odoo.addons.website_sale.controllers.delivery",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.website_sale.controllers.delivery import Delivery"
+   }
+  },
+  {
+   "src": "website_sale_loyalty",
+   "dst": "loyalty",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_sale_loyalty/controllers/portal.py",
+    "imported": "odoo.addons.loyalty.controllers.portal",
+    "line_number": 6,
+    "line_contents": "from odoo.addons.loyalty.controllers import portal as loyalty_portal"
+   }
+  },
+  {
+   "src": "website_sale_loyalty",
+   "dst": "payment",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_sale_loyalty/controllers/delivery.py",
+    "imported": "odoo.addons.payment.utils",
+    "line_number": 7,
+    "line_contents": "from odoo.addons.payment import utils as payment_utils"
+   }
+  },
+  {
+   "src": "website_sale_stock",
+   "dst": "website",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_sale_stock/models/product_template.py",
+    "imported": "odoo.addons.website.models.ir_http",
+    "line_number": 8,
+    "line_contents": "from odoo.addons.website.models import ir_http"
+   }
+  },
+  {
+   "src": "website_sale_stock_wishlist",
+   "dst": "website_sale",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_sale_stock_wishlist/controllers/variant.py",
+    "imported": "odoo.addons.website_sale.controllers.variant",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.website_sale.controllers.variant import WebsiteSaleVariantController"
+   }
+  },
+  {
+   "src": "website_slides",
+   "dst": "base",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_slides/controllers/legacy.py",
+    "imported": "odoo.addons.base.models.ir_qweb",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.base.models.ir_qweb import keep_query"
+   }
+  },
+  {
+   "src": "website_slides",
+   "dst": "mail",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_slides/models/mail_activity.py",
+    "imported": "odoo.addons.mail.tools.discuss",
+    "line_number": 4,
+    "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+   }
+  },
+  {
+   "src": "website_slides",
+   "dst": "portal",
+   "sites": 2,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": false,
+   "first_site": {
+    "file": "addons/website_slides/controllers/main.py",
+    "imported": "odoo.addons.portal.controllers.portal_thread",
+    "line_number": 14,
+    "line_contents": "from odoo.addons.portal.controllers.portal_thread import PortalChatter"
+   }
+  },
+  {
+   "src": "website_slides_survey",
+   "dst": "website_profile",
+   "sites": 1,
+   "in_transitive_closure": true,
+   "in_loader_normalized_direct": false,
+   "guarded_auto_install_source": true,
+   "first_site": {
+    "file": "addons/website_slides_survey/controllers/website_profile.py",
+    "imported": "odoo.addons.website_profile.controllers.main",
+    "line_number": 5,
+    "line_contents": "from odoo.addons.website_profile.controllers.main import WebsiteProfile"
+   }
+  }
+ ],
+ "declared_unused_detail": [
+  [
+   "account",
+   "analytic"
+  ],
+  [
+   "account",
+   "base_setup"
+  ],
+  [
+   "account",
+   "digest"
+  ],
+  [
+   "account",
+   "onboarding"
+  ],
+  [
+   "account_add_gln",
+   "account"
+  ],
+  [
+   "account_check_printing",
+   "account"
+  ],
+  [
+   "account_debit_note",
+   "account"
+  ],
+  [
+   "account_edi",
+   "account"
+  ],
+  [
+   "account_edi_proxy_client",
+   "account"
+  ],
+  [
+   "account_edi_proxy_client",
+   "certificate"
+  ],
+  [
+   "account_fleet",
+   "account"
+  ],
+  [
+   "account_fleet",
+   "fleet"
+  ],
+  [
+   "account_payment_interco",
+   "account_payment"
+  ],
+  [
+   "account_peppol_advanced_fields",
+   "account"
+  ],
+  [
+   "account_peppol_advanced_fields",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "account_peppol_response",
+   "account_peppol"
+  ],
+  [
+   "account_qr_code_emv",
+   "account"
+  ],
+  [
+   "account_qr_code_sepa",
+   "base_iban"
+  ],
+  [
+   "account_tax_python",
+   "account"
+  ],
+  [
+   "account_test",
+   "account"
+  ],
+  [
+   "account_update_tax_tags",
+   "account"
+  ],
+  [
+   "analytic",
+   "mail"
+  ],
+  [
+   "analytic",
+   "uom"
+  ],
+  [
+   "api_doc",
+   "web"
+  ],
+  [
+   "attachment_indexation",
+   "web"
+  ],
+  [
+   "auth_ldap",
+   "base"
+  ],
+  [
+   "auth_ldap",
+   "base_setup"
+  ],
+  [
+   "auth_oauth",
+   "base"
+  ],
+  [
+   "auth_oauth",
+   "base_setup"
+  ],
+  [
+   "auth_passkey",
+   "base_setup"
+  ],
+  [
+   "auth_passkey_portal",
+   "auth_passkey"
+  ],
+  [
+   "auth_passkey_portal",
+   "portal"
+  ],
+  [
+   "auth_password_policy",
+   "base_setup"
+  ],
+  [
+   "auth_password_policy",
+   "web"
+  ],
+  [
+   "auth_password_policy_portal",
+   "auth_password_policy"
+  ],
+  [
+   "auth_password_policy_signup",
+   "auth_password_policy"
+  ],
+  [
+   "auth_signup",
+   "mail"
+  ],
+  [
+   "auth_timeout",
+   "auth_totp"
+  ],
+  [
+   "auth_timeout",
+   "auth_totp_mail"
+  ],
+  [
+   "auth_totp_mail",
+   "mail"
+  ],
+  [
+   "auth_totp_portal",
+   "auth_totp"
+  ],
+  [
+   "auth_totp_portal",
+   "portal"
+  ],
+  [
+   "barcodes",
+   "web"
+  ],
+  [
+   "barcodes_gs1_nomenclature",
+   "barcodes"
+  ],
+  [
+   "barcodes_gs1_nomenclature",
+   "uom"
+  ],
+  [
+   "base_address_extended",
+   "base"
+  ],
+  [
+   "base_address_extended",
+   "contacts"
+  ],
+  [
+   "base_automation",
+   "base"
+  ],
+  [
+   "base_automation",
+   "digest"
+  ],
+  [
+   "base_automation",
+   "mail"
+  ],
+  [
+   "base_automation",
+   "resource"
+  ],
+  [
+   "base_automation",
+   "sms"
+  ],
+  [
+   "base_geolocalize",
+   "base_setup"
+  ],
+  [
+   "base_iban",
+   "account"
+  ],
+  [
+   "base_iban",
+   "web"
+  ],
+  [
+   "base_import",
+   "web"
+  ],
+  [
+   "base_import_module",
+   "web"
+  ],
+  [
+   "base_install_request",
+   "mail"
+  ],
+  [
+   "base_setup",
+   "web"
+  ],
+  [
+   "base_sparse_field",
+   "base"
+  ],
+  [
+   "base_vat",
+   "account"
+  ],
+  [
+   "board",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "bus",
+   "base"
+  ],
+  [
+   "calendar_sms",
+   "calendar"
+  ],
+  [
+   "calendar_sms",
+   "sms"
+  ],
+  [
+   "certificate",
+   "base_setup"
+  ],
+  [
+   "cloud_storage",
+   "base_setup"
+  ],
+  [
+   "cloud_storage_azure",
+   "cloud_storage"
+  ],
+  [
+   "cloud_storage_google",
+   "cloud_storage"
+  ],
+  [
+   "contacts",
+   "base"
+  ],
+  [
+   "contacts",
+   "mail"
+  ],
+  [
+   "crm",
+   "base_setup"
+  ],
+  [
+   "crm",
+   "calendar"
+  ],
+  [
+   "crm",
+   "contacts"
+  ],
+  [
+   "crm",
+   "digest"
+  ],
+  [
+   "crm",
+   "resource"
+  ],
+  [
+   "crm",
+   "sales_team"
+  ],
+  [
+   "crm",
+   "utm"
+  ],
+  [
+   "crm",
+   "web_tour"
+  ],
+  [
+   "crm_iap_enrich",
+   "iap_crm"
+  ],
+  [
+   "crm_iap_enrich",
+   "iap_mail"
+  ],
+  [
+   "crm_iap_mine",
+   "iap_crm"
+  ],
+  [
+   "crm_iap_mine",
+   "iap_mail"
+  ],
+  [
+   "crm_livechat",
+   "crm"
+  ],
+  [
+   "crm_livechat",
+   "im_livechat"
+  ],
+  [
+   "crm_mail_plugin",
+   "crm"
+  ],
+  [
+   "crm_sms",
+   "crm"
+  ],
+  [
+   "crm_sms",
+   "sms"
+  ],
+  [
+   "data_recycle",
+   "mail"
+  ],
+  [
+   "delivery",
+   "payment_custom"
+  ],
+  [
+   "delivery",
+   "sale"
+  ],
+  [
+   "delivery_mondialrelay",
+   "stock_delivery"
+  ],
+  [
+   "delivery_stock_picking_batch",
+   "stock_delivery"
+  ],
+  [
+   "delivery_stock_picking_batch",
+   "stock_picking_batch"
+  ],
+  [
+   "digest",
+   "mail"
+  ],
+  [
+   "digest",
+   "portal"
+  ],
+  [
+   "digest",
+   "resource"
+  ],
+  [
+   "event",
+   "barcodes"
+  ],
+  [
+   "event",
+   "base_setup"
+  ],
+  [
+   "event",
+   "mail"
+  ],
+  [
+   "event",
+   "phone_validation"
+  ],
+  [
+   "event",
+   "portal"
+  ],
+  [
+   "event",
+   "utm"
+  ],
+  [
+   "event_booth",
+   "event"
+  ],
+  [
+   "event_booth_sale",
+   "event_booth"
+  ],
+  [
+   "event_booth_sale",
+   "event_sale"
+  ],
+  [
+   "event_crm",
+   "crm"
+  ],
+  [
+   "event_crm",
+   "event"
+  ],
+  [
+   "event_crm_sale",
+   "event_crm"
+  ],
+  [
+   "event_crm_sale",
+   "event_sale"
+  ],
+  [
+   "event_product",
+   "account"
+  ],
+  [
+   "event_product",
+   "event"
+  ],
+  [
+   "event_sale",
+   "event_product"
+  ],
+  [
+   "event_sale",
+   "sale_management"
+  ],
+  [
+   "event_sms",
+   "event"
+  ],
+  [
+   "event_sms",
+   "sms"
+  ],
+  [
+   "fleet",
+   "base"
+  ],
+  [
+   "fleet",
+   "mail"
+  ],
+  [
+   "gamification",
+   "mail"
+  ],
+  [
+   "gamification_sale_crm",
+   "gamification"
+  ],
+  [
+   "gamification_sale_crm",
+   "sale_crm"
+  ],
+  [
+   "google_account",
+   "base_setup"
+  ],
+  [
+   "google_address_autocomplete",
+   "web"
+  ],
+  [
+   "google_gmail",
+   "mail"
+  ],
+  [
+   "google_recaptcha",
+   "base_setup"
+  ],
+  [
+   "hr",
+   "base_setup"
+  ],
+  [
+   "hr",
+   "digest"
+  ],
+  [
+   "hr",
+   "phone_validation"
+  ],
+  [
+   "hr",
+   "resource_mail"
+  ],
+  [
+   "hr",
+   "web"
+  ],
+  [
+   "hr_attendance",
+   "barcodes"
+  ],
+  [
+   "hr_attendance",
+   "base_geolocalize"
+  ],
+  [
+   "hr_attendance",
+   "hr"
+  ],
+  [
+   "hr_calendar",
+   "calendar"
+  ],
+  [
+   "hr_calendar",
+   "hr"
+  ],
+  [
+   "hr_expense",
+   "account"
+  ],
+  [
+   "hr_expense",
+   "hr"
+  ],
+  [
+   "hr_expense",
+   "web_tour"
+  ],
+  [
+   "hr_fleet",
+   "fleet"
+  ],
+  [
+   "hr_fleet",
+   "hr"
+  ],
+  [
+   "hr_gamification",
+   "gamification"
+  ],
+  [
+   "hr_gamification",
+   "hr"
+  ],
+  [
+   "hr_holidays",
+   "calendar"
+  ],
+  [
+   "hr_holidays",
+   "hr"
+  ],
+  [
+   "hr_holidays_attendance",
+   "hr_attendance"
+  ],
+  [
+   "hr_holidays_attendance",
+   "hr_holidays"
+  ],
+  [
+   "hr_holidays_homeworking",
+   "hr_holidays"
+  ],
+  [
+   "hr_holidays_homeworking",
+   "hr_homeworking"
+  ],
+  [
+   "hr_homeworking",
+   "hr"
+  ],
+  [
+   "hr_homeworking_calendar",
+   "calendar"
+  ],
+  [
+   "hr_hourly_cost",
+   "hr"
+  ],
+  [
+   "hr_livechat",
+   "hr"
+  ],
+  [
+   "hr_livechat",
+   "im_livechat"
+  ],
+  [
+   "hr_maintenance",
+   "hr"
+  ],
+  [
+   "hr_maintenance",
+   "maintenance"
+  ],
+  [
+   "hr_org_chart",
+   "hr"
+  ],
+  [
+   "hr_org_chart",
+   "web_hierarchy"
+  ],
+  [
+   "hr_presence",
+   "hr"
+  ],
+  [
+   "hr_presence",
+   "hr_holidays"
+  ],
+  [
+   "hr_presence",
+   "sms"
+  ],
+  [
+   "hr_recruitment",
+   "attachment_indexation"
+  ],
+  [
+   "hr_recruitment",
+   "calendar"
+  ],
+  [
+   "hr_recruitment",
+   "digest"
+  ],
+  [
+   "hr_recruitment",
+   "hr"
+  ],
+  [
+   "hr_recruitment",
+   "utm"
+  ],
+  [
+   "hr_recruitment",
+   "web_tour"
+  ],
+  [
+   "hr_recruitment_skills",
+   "hr_recruitment"
+  ],
+  [
+   "hr_recruitment_skills",
+   "hr_skills"
+  ],
+  [
+   "hr_recruitment_sms",
+   "hr_recruitment"
+  ],
+  [
+   "hr_recruitment_sms",
+   "sms"
+  ],
+  [
+   "hr_recruitment_survey",
+   "hr_recruitment"
+  ],
+  [
+   "hr_skills",
+   "hr"
+  ],
+  [
+   "hr_skills_event",
+   "event"
+  ],
+  [
+   "hr_skills_event",
+   "hr_skills"
+  ],
+  [
+   "hr_skills_slides",
+   "hr_skills"
+  ],
+  [
+   "hr_skills_slides",
+   "website_slides"
+  ],
+  [
+   "hr_skills_survey",
+   "hr_skills"
+  ],
+  [
+   "hr_skills_survey",
+   "survey"
+  ],
+  [
+   "hr_timesheet",
+   "analytic"
+  ],
+  [
+   "hr_timesheet",
+   "hr"
+  ],
+  [
+   "hr_timesheet",
+   "hr_hourly_cost"
+  ],
+  [
+   "hr_timesheet",
+   "uom"
+  ],
+  [
+   "hr_timesheet_attendance",
+   "hr_attendance"
+  ],
+  [
+   "hr_timesheet_attendance",
+   "hr_timesheet"
+  ],
+  [
+   "hr_work_entry",
+   "hr"
+  ],
+  [
+   "hr_work_entry_holidays",
+   "hr_holidays"
+  ],
+  [
+   "hr_work_entry_holidays",
+   "hr_work_entry"
+  ],
+  [
+   "html_builder",
+   "base"
+  ],
+  [
+   "html_builder",
+   "html_editor"
+  ],
+  [
+   "html_builder",
+   "mail"
+  ],
+  [
+   "html_editor",
+   "bus"
+  ],
+  [
+   "html_editor",
+   "web"
+  ],
+  [
+   "iap",
+   "base_setup"
+  ],
+  [
+   "iap",
+   "web"
+  ],
+  [
+   "iap_crm",
+   "crm"
+  ],
+  [
+   "iap_crm",
+   "iap_mail"
+  ],
+  [
+   "iap_mail",
+   "iap"
+  ],
+  [
+   "iap_mail",
+   "mail"
+  ],
+  [
+   "im_livechat",
+   "digest"
+  ],
+  [
+   "im_livechat",
+   "rating"
+  ],
+  [
+   "im_livechat",
+   "utm"
+  ],
+  [
+   "iot_base",
+   "web"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "l10n_au"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "l10n_be"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "l10n_de"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "l10n_fr_account"
+  ],
+  [
+   "l10n_account_edi_ubl_cii_tests",
+   "l10n_nl"
+  ],
+  [
+   "l10n_account_withholding_tax",
+   "account"
+  ],
+  [
+   "l10n_account_withholding_tax_pos",
+   "l10n_account_withholding_tax"
+  ],
+  [
+   "l10n_account_withholding_tax_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ae",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_ae_pos",
+   "l10n_ae"
+  ],
+  [
+   "l10n_ae_pos",
+   "l10n_gcc_pos"
+  ],
+  [
+   "l10n_anz_ubl_pint",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ar",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_ar_pos",
+   "l10n_ar"
+  ],
+  [
+   "l10n_ar_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ar_stock",
+   "l10n_ar"
+  ],
+  [
+   "l10n_ar_stock",
+   "stock_account"
+  ],
+  [
+   "l10n_ar_website_sale",
+   "l10n_ar"
+  ],
+  [
+   "l10n_ar_website_sale",
+   "website_sale"
+  ],
+  [
+   "l10n_ar_withholding",
+   "l10n_ar"
+  ],
+  [
+   "l10n_ar_withholding",
+   "l10n_latam_check"
+  ],
+  [
+   "l10n_at",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_at",
+   "base_iban"
+  ],
+  [
+   "l10n_at",
+   "base_vat"
+  ],
+  [
+   "l10n_at",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_be",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_be",
+   "base_iban"
+  ],
+  [
+   "l10n_be",
+   "base_vat"
+  ],
+  [
+   "l10n_be_pos_restaurant",
+   "l10n_be"
+  ],
+  [
+   "l10n_be_pos_restaurant",
+   "pos_restaurant"
+  ],
+  [
+   "l10n_be_pos_sale",
+   "l10n_be"
+  ],
+  [
+   "l10n_be_pos_sale",
+   "pos_sale"
+  ],
+  [
+   "l10n_bf",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_bg",
+   "base_vat"
+  ],
+  [
+   "l10n_bg_ledger",
+   "l10n_bg"
+  ],
+  [
+   "l10n_bh",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_bj",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_br",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_br",
+   "base_address_extended"
+  ],
+  [
+   "l10n_br",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_br_sales",
+   "l10n_br"
+  ],
+  [
+   "l10n_br_sales",
+   "sale"
+  ],
+  [
+   "l10n_br_website_sale",
+   "l10n_br"
+  ],
+  [
+   "l10n_br_website_sale",
+   "website_sale"
+  ],
+  [
+   "l10n_ca",
+   "base_iban"
+  ],
+  [
+   "l10n_cd",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_cf",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_cg",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_ch",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ch",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_ch_pos",
+   "l10n_ch"
+  ],
+  [
+   "l10n_ch_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ci",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_cl",
+   "base_vat"
+  ],
+  [
+   "l10n_cl",
+   "contacts"
+  ],
+  [
+   "l10n_cl",
+   "l10n_latam_base"
+  ],
+  [
+   "l10n_cl",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_cl",
+   "uom"
+  ],
+  [
+   "l10n_cm",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_cn",
+   "base"
+  ],
+  [
+   "l10n_cn_city",
+   "base_address_extended"
+  ],
+  [
+   "l10n_cn_city",
+   "l10n_cn"
+  ],
+  [
+   "l10n_co",
+   "account_debit_note"
+  ],
+  [
+   "l10n_co",
+   "l10n_latam_base"
+  ],
+  [
+   "l10n_co_pos",
+   "l10n_co"
+  ],
+  [
+   "l10n_co_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_cy",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_cy",
+   "base_vat"
+  ],
+  [
+   "l10n_cz",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_cz",
+   "base_iban"
+  ],
+  [
+   "l10n_cz",
+   "base_vat"
+  ],
+  [
+   "l10n_de",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_de",
+   "base_iban"
+  ],
+  [
+   "l10n_de",
+   "base_vat"
+  ],
+  [
+   "l10n_de",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008",
+   "account"
+  ],
+  [
+   "l10n_din5008_expense",
+   "hr_expense"
+  ],
+  [
+   "l10n_din5008_expense",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008_purchase",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008_purchase",
+   "purchase"
+  ],
+  [
+   "l10n_din5008_repair",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008_repair",
+   "repair"
+  ],
+  [
+   "l10n_din5008_sale",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008_sale",
+   "sale"
+  ],
+  [
+   "l10n_din5008_stock",
+   "l10n_din5008"
+  ],
+  [
+   "l10n_din5008_stock",
+   "stock"
+  ],
+  [
+   "l10n_dk",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_dk",
+   "base_iban"
+  ],
+  [
+   "l10n_dk",
+   "base_vat"
+  ],
+  [
+   "l10n_dk_fik",
+   "l10n_dk"
+  ],
+  [
+   "l10n_dk_nemhandel",
+   "l10n_dk"
+  ],
+  [
+   "l10n_dk_oioubl",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_dk_oioubl",
+   "l10n_dk"
+  ],
+  [
+   "l10n_do",
+   "base_iban"
+  ],
+  [
+   "l10n_dz",
+   "base_vat"
+  ],
+  [
+   "l10n_ec",
+   "account_debit_note"
+  ],
+  [
+   "l10n_ec",
+   "base"
+  ],
+  [
+   "l10n_ec",
+   "base_iban"
+  ],
+  [
+   "l10n_ec",
+   "l10n_latam_base"
+  ],
+  [
+   "l10n_ec",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_ec_sale",
+   "l10n_ec"
+  ],
+  [
+   "l10n_ec_sale",
+   "sale"
+  ],
+  [
+   "l10n_ec_stock",
+   "l10n_ec"
+  ],
+  [
+   "l10n_ec_stock",
+   "stock"
+  ],
+  [
+   "l10n_ee",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_eg_edi_eta",
+   "account_edi"
+  ],
+  [
+   "l10n_eg_edi_eta",
+   "l10n_eg"
+  ],
+  [
+   "l10n_es",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_es",
+   "base_iban"
+  ],
+  [
+   "l10n_es",
+   "base_vat"
+  ],
+  [
+   "l10n_es_edi_facturae",
+   "certificate"
+  ],
+  [
+   "l10n_es_edi_facturae",
+   "l10n_es"
+  ],
+  [
+   "l10n_es_edi_sii",
+   "account_edi"
+  ],
+  [
+   "l10n_es_edi_sii",
+   "l10n_es"
+  ],
+  [
+   "l10n_es_edi_tbai",
+   "l10n_es"
+  ],
+  [
+   "l10n_es_edi_tbai_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_es_edi_verifactu",
+   "l10n_es"
+  ],
+  [
+   "l10n_es_edi_verifactu_pos",
+   "l10n_es_edi_verifactu"
+  ],
+  [
+   "l10n_es_edi_verifactu_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_es_pos",
+   "l10n_es"
+  ],
+  [
+   "l10n_es_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_eu_oss",
+   "account"
+  ],
+  [
+   "l10n_fi",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_fi",
+   "base_iban"
+  ],
+  [
+   "l10n_fi",
+   "base_vat"
+  ],
+  [
+   "l10n_fi_sale",
+   "l10n_fi"
+  ],
+  [
+   "l10n_fi_sale",
+   "sale"
+  ],
+  [
+   "l10n_fr",
+   "base"
+  ],
+  [
+   "l10n_fr_account",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_fr_account",
+   "base_iban"
+  ],
+  [
+   "l10n_fr_account",
+   "base_vat"
+  ],
+  [
+   "l10n_fr_account",
+   "l10n_fr"
+  ],
+  [
+   "l10n_fr_facturx_chorus_pro",
+   "account"
+  ],
+  [
+   "l10n_fr_facturx_chorus_pro",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_fr_facturx_chorus_pro",
+   "l10n_fr_account"
+  ],
+  [
+   "l10n_fr_hr_holidays",
+   "hr_holidays"
+  ],
+  [
+   "l10n_fr_hr_work_entry_holidays",
+   "hr_work_entry_holidays"
+  ],
+  [
+   "l10n_fr_hr_work_entry_holidays",
+   "l10n_fr_hr_holidays"
+  ],
+  [
+   "l10n_fr_pdp",
+   "account_peppol_response"
+  ],
+  [
+   "l10n_fr_pdp",
+   "auth_totp_mail"
+  ],
+  [
+   "l10n_fr_pdp",
+   "l10n_fr_account"
+  ],
+  [
+   "l10n_fr_pdp_pos",
+   "l10n_fr_pdp"
+  ],
+  [
+   "l10n_fr_pdp_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_fr_pos_cert",
+   "l10n_fr_account"
+  ],
+  [
+   "l10n_fr_pos_cert",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ga",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_gcc_invoice",
+   "account"
+  ],
+  [
+   "l10n_gcc_invoice_stock_account",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_gcc_invoice_stock_account",
+   "stock_account"
+  ],
+  [
+   "l10n_gcc_pos",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_gcc_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_gn",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_gq",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_gr",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_gr",
+   "base_iban"
+  ],
+  [
+   "l10n_gr",
+   "base_vat"
+  ],
+  [
+   "l10n_gr_edi",
+   "l10n_gr"
+  ],
+  [
+   "l10n_gt",
+   "base"
+  ],
+  [
+   "l10n_gw",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_hk",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_hn",
+   "base"
+  ],
+  [
+   "l10n_hr",
+   "base_vat"
+  ],
+  [
+   "l10n_hr_edi",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_hr_edi",
+   "account_peppol"
+  ],
+  [
+   "l10n_hr_edi",
+   "l10n_hr"
+  ],
+  [
+   "l10n_hu",
+   "base_vat"
+  ],
+  [
+   "l10n_hu_edi",
+   "account_debit_note"
+  ],
+  [
+   "l10n_hu_edi",
+   "l10n_hu"
+  ],
+  [
+   "l10n_id",
+   "base_iban"
+  ],
+  [
+   "l10n_id",
+   "base_vat"
+  ],
+  [
+   "l10n_id_efaktur_coretax",
+   "l10n_id"
+  ],
+  [
+   "l10n_id_pos",
+   "l10n_id"
+  ],
+  [
+   "l10n_id_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ie",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ie",
+   "base_iban"
+  ],
+  [
+   "l10n_ie",
+   "base_vat"
+  ],
+  [
+   "l10n_in",
+   "account_debit_note"
+  ],
+  [
+   "l10n_in",
+   "account_tax_python"
+  ],
+  [
+   "l10n_in",
+   "base_vat"
+  ],
+  [
+   "l10n_in_edi",
+   "account_edi"
+  ],
+  [
+   "l10n_in_ewaybill_irn",
+   "l10n_in_edi"
+  ],
+  [
+   "l10n_in_ewaybill_stock",
+   "l10n_in_ewaybill"
+  ],
+  [
+   "l10n_in_ewaybill_stock",
+   "l10n_in_stock"
+  ],
+  [
+   "l10n_in_hr_holidays",
+   "hr_holidays"
+  ],
+  [
+   "l10n_in_pos",
+   "l10n_in"
+  ],
+  [
+   "l10n_in_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_in_purchase_stock",
+   "l10n_in_stock"
+  ],
+  [
+   "l10n_in_purchase_stock",
+   "purchase_stock"
+  ],
+  [
+   "l10n_in_sale",
+   "l10n_in"
+  ],
+  [
+   "l10n_in_sale",
+   "sale"
+  ],
+  [
+   "l10n_in_sale_stock",
+   "l10n_in_sale"
+  ],
+  [
+   "l10n_in_sale_stock",
+   "l10n_in_stock"
+  ],
+  [
+   "l10n_in_sale_stock",
+   "sale_stock"
+  ],
+  [
+   "l10n_in_stock",
+   "l10n_in"
+  ],
+  [
+   "l10n_in_stock",
+   "stock"
+  ],
+  [
+   "l10n_it",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_it",
+   "base_iban"
+  ],
+  [
+   "l10n_it",
+   "base_vat"
+  ],
+  [
+   "l10n_it_edi",
+   "account_debit_note"
+  ],
+  [
+   "l10n_it_edi",
+   "l10n_it"
+  ],
+  [
+   "l10n_it_edi_doi",
+   "l10n_it_edi"
+  ],
+  [
+   "l10n_it_edi_doi",
+   "sale"
+  ],
+  [
+   "l10n_it_edi_sale",
+   "l10n_it_edi"
+  ],
+  [
+   "l10n_it_edi_sale",
+   "sale"
+  ],
+  [
+   "l10n_it_stock_ddt",
+   "l10n_it_edi"
+  ],
+  [
+   "l10n_it_stock_ddt",
+   "stock_account"
+  ],
+  [
+   "l10n_it_stock_ddt",
+   "stock_delivery"
+  ],
+  [
+   "l10n_jo_edi",
+   "l10n_jo"
+  ],
+  [
+   "l10n_jo_edi_pos",
+   "pos_edi_ubl"
+  ],
+  [
+   "l10n_jp_ubl_pint",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ke_edi_tremol",
+   "l10n_ke"
+  ],
+  [
+   "l10n_kh",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_kh",
+   "l10n_account_withholding_tax"
+  ],
+  [
+   "l10n_km",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_kw",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_latam_base",
+   "base_vat"
+  ],
+  [
+   "l10n_latam_base",
+   "contacts"
+  ],
+  [
+   "l10n_latam_check",
+   "base_vat"
+  ],
+  [
+   "l10n_latam_invoice_document",
+   "account_debit_note"
+  ],
+  [
+   "l10n_lk",
+   "l10n_account_withholding_tax"
+  ],
+  [
+   "l10n_lt",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_lu",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_lu",
+   "base_iban"
+  ],
+  [
+   "l10n_lu",
+   "base_vat"
+  ],
+  [
+   "l10n_lv",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_lv",
+   "base_vat"
+  ],
+  [
+   "l10n_ma",
+   "base"
+  ],
+  [
+   "l10n_mc",
+   "account"
+  ],
+  [
+   "l10n_mc",
+   "l10n_fr_account"
+  ],
+  [
+   "l10n_ml",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_mr",
+   "base_vat"
+  ],
+  [
+   "l10n_mt",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_mt",
+   "base_vat"
+  ],
+  [
+   "l10n_mt_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_my",
+   "account_tax_python"
+  ],
+  [
+   "l10n_my_edi",
+   "l10n_my"
+  ],
+  [
+   "l10n_my_edi",
+   "l10n_my_ubl_pint"
+  ],
+  [
+   "l10n_my_edi_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_my_ubl_pint",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_mz",
+   "base"
+  ],
+  [
+   "l10n_ne",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_ng",
+   "base_vat"
+  ],
+  [
+   "l10n_nl",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_nl",
+   "base_iban"
+  ],
+  [
+   "l10n_nl",
+   "base_vat"
+  ],
+  [
+   "l10n_no",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_no",
+   "base_iban"
+  ],
+  [
+   "l10n_no",
+   "base_vat"
+  ],
+  [
+   "l10n_om",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_pe",
+   "account_debit_note"
+  ],
+  [
+   "l10n_pe",
+   "base_address_extended"
+  ],
+  [
+   "l10n_pe",
+   "base_vat"
+  ],
+  [
+   "l10n_pe",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_pe_pos",
+   "l10n_pe"
+  ],
+  [
+   "l10n_pe_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_ph",
+   "base_vat"
+  ],
+  [
+   "l10n_ph",
+   "l10n_account_withholding_tax"
+  ],
+  [
+   "l10n_pl",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_pl",
+   "base_iban"
+  ],
+  [
+   "l10n_pl",
+   "base_vat"
+  ],
+  [
+   "l10n_pl_bank_verification",
+   "l10n_pl"
+  ],
+  [
+   "l10n_pl_edi",
+   "certificate"
+  ],
+  [
+   "l10n_pl_edi",
+   "l10n_pl"
+  ],
+  [
+   "l10n_pt",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_pt",
+   "base"
+  ],
+  [
+   "l10n_pt",
+   "base_vat"
+  ],
+  [
+   "l10n_qa",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_ro",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ro",
+   "base_vat"
+  ],
+  [
+   "l10n_ro_cpv_code",
+   "l10n_ro_edi"
+  ],
+  [
+   "l10n_ro_edi",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_ro_edi",
+   "l10n_ro"
+  ],
+  [
+   "l10n_ro_edi_stock",
+   "l10n_ro_edi"
+  ],
+  [
+   "l10n_ro_edi_stock",
+   "stock_delivery"
+  ],
+  [
+   "l10n_ro_edi_stock",
+   "stock_picking_batch"
+  ],
+  [
+   "l10n_ro_edi_stock_batch",
+   "stock_picking_batch"
+  ],
+  [
+   "l10n_rs",
+   "base_vat"
+  ],
+  [
+   "l10n_rs_edi",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_rs_edi",
+   "l10n_rs"
+  ],
+  [
+   "l10n_sa",
+   "account_debit_note"
+  ],
+  [
+   "l10n_sa",
+   "l10n_gcc_invoice"
+  ],
+  [
+   "l10n_sa_edi",
+   "account_edi"
+  ],
+  [
+   "l10n_sa_edi",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_sa_edi",
+   "base_vat"
+  ],
+  [
+   "l10n_sa_edi",
+   "certificate"
+  ],
+  [
+   "l10n_sa_edi",
+   "l10n_sa"
+  ],
+  [
+   "l10n_sa_edi_pos",
+   "l10n_sa_edi"
+  ],
+  [
+   "l10n_sa_edi_pos",
+   "l10n_sa_pos"
+  ],
+  [
+   "l10n_sa_pos",
+   "l10n_gcc_pos"
+  ],
+  [
+   "l10n_sa_withholding_tax",
+   "l10n_account_withholding_tax"
+  ],
+  [
+   "l10n_sa_withholding_tax",
+   "l10n_sa"
+  ],
+  [
+   "l10n_se",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_se",
+   "base_vat"
+  ],
+  [
+   "l10n_sg",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_sg_ubl_pint",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_si",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_si",
+   "base_vat"
+  ],
+  [
+   "l10n_sk",
+   "base_iban"
+  ],
+  [
+   "l10n_sk",
+   "base_vat"
+  ],
+  [
+   "l10n_sn",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_td",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_tg",
+   "l10n_syscohada"
+  ],
+  [
+   "l10n_th",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_tr_nilvera",
+   "l10n_tr"
+  ],
+  [
+   "l10n_tr_nilvera_base_vat",
+   "base_vat"
+  ],
+  [
+   "l10n_tr_nilvera_base_vat",
+   "l10n_tr_nilvera"
+  ],
+  [
+   "l10n_tr_nilvera_edispatch",
+   "l10n_tr_nilvera"
+  ],
+  [
+   "l10n_tr_nilvera_edispatch",
+   "stock"
+  ],
+  [
+   "l10n_tr_nilvera_einvoice",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "l10n_tr_nilvera_einvoice_extended",
+   "contacts"
+  ],
+  [
+   "l10n_tr_nilvera_einvoice_extended",
+   "l10n_tr_nilvera_einvoice"
+  ],
+  [
+   "l10n_tw",
+   "base_address_extended"
+  ],
+  [
+   "l10n_tw_edi_ecpay",
+   "base_vat"
+  ],
+  [
+   "l10n_tw_edi_ecpay",
+   "l10n_tw"
+  ],
+  [
+   "l10n_tw_edi_ecpay_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_uk",
+   "base_iban"
+  ],
+  [
+   "l10n_uk",
+   "base_vat"
+  ],
+  [
+   "l10n_us",
+   "base"
+  ],
+  [
+   "l10n_us_account",
+   "l10n_us"
+  ],
+  [
+   "l10n_uy",
+   "l10n_latam_invoice_document"
+  ],
+  [
+   "l10n_uy_pos",
+   "l10n_uy"
+  ],
+  [
+   "l10n_uy_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_uz",
+   "base_vat"
+  ],
+  [
+   "l10n_vn",
+   "account_qr_code_emv"
+  ],
+  [
+   "l10n_vn",
+   "base_iban"
+  ],
+  [
+   "l10n_vn_edi_viettel",
+   "l10n_vn"
+  ],
+  [
+   "l10n_vn_edi_viettel_pos",
+   "l10n_vn_edi_viettel"
+  ],
+  [
+   "l10n_vn_edi_viettel_pos",
+   "point_of_sale"
+  ],
+  [
+   "l10n_za",
+   "base_vat"
+  ],
+  [
+   "link_tracker",
+   "utm"
+  ],
+  [
+   "loyalty",
+   "account"
+  ],
+  [
+   "loyalty",
+   "product"
+  ],
+  [
+   "lunch",
+   "mail"
+  ],
+  [
+   "mail",
+   "base_setup"
+  ],
+  [
+   "mail",
+   "html_editor"
+  ],
+  [
+   "mail",
+   "web_tour"
+  ],
+  [
+   "mail_bot_hr",
+   "hr"
+  ],
+  [
+   "mail_bot_hr",
+   "mail_bot"
+  ],
+  [
+   "mail_plugin",
+   "contacts"
+  ],
+  [
+   "mail_plugin",
+   "web"
+  ],
+  [
+   "maintenance",
+   "mail"
+  ],
+  [
+   "marketing_card",
+   "link_tracker"
+  ],
+  [
+   "marketing_card",
+   "mass_mailing"
+  ],
+  [
+   "marketing_card",
+   "website"
+  ],
+  [
+   "mass_mailing",
+   "contacts"
+  ],
+  [
+   "mass_mailing",
+   "digest"
+  ],
+  [
+   "mass_mailing",
+   "html_builder"
+  ],
+  [
+   "mass_mailing",
+   "link_tracker"
+  ],
+  [
+   "mass_mailing",
+   "mail"
+  ],
+  [
+   "mass_mailing",
+   "social_media"
+  ],
+  [
+   "mass_mailing",
+   "utm"
+  ],
+  [
+   "mass_mailing",
+   "web_tour"
+  ],
+  [
+   "mass_mailing_crm",
+   "crm"
+  ],
+  [
+   "mass_mailing_crm",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_crm_sms",
+   "mass_mailing_crm"
+  ],
+  [
+   "mass_mailing_crm_sms",
+   "mass_mailing_sms"
+  ],
+  [
+   "mass_mailing_event",
+   "event"
+  ],
+  [
+   "mass_mailing_event",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_event_sms",
+   "event"
+  ],
+  [
+   "mass_mailing_event_sms",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_event_sms",
+   "mass_mailing_event"
+  ],
+  [
+   "mass_mailing_event_sms",
+   "mass_mailing_sms"
+  ],
+  [
+   "mass_mailing_event_sms",
+   "sms"
+  ],
+  [
+   "mass_mailing_event_track",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_event_track",
+   "website_event_track"
+  ],
+  [
+   "mass_mailing_event_track_sms",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_event_track_sms",
+   "mass_mailing_sms"
+  ],
+  [
+   "mass_mailing_event_track_sms",
+   "sms"
+  ],
+  [
+   "mass_mailing_event_track_sms",
+   "website_event_track"
+  ],
+  [
+   "mass_mailing_sale",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_sale",
+   "sale"
+  ],
+  [
+   "mass_mailing_sale_sms",
+   "mass_mailing_sale"
+  ],
+  [
+   "mass_mailing_sale_sms",
+   "mass_mailing_sms"
+  ],
+  [
+   "mass_mailing_slides",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_slides",
+   "website_slides"
+  ],
+  [
+   "mass_mailing_sms",
+   "mass_mailing"
+  ],
+  [
+   "mass_mailing_sms",
+   "portal"
+  ],
+  [
+   "mass_mailing_sms",
+   "sms"
+  ],
+  [
+   "mass_mailing_themes",
+   "mass_mailing"
+  ],
+  [
+   "microsoft_account",
+   "base_setup"
+  ],
+  [
+   "microsoft_outlook",
+   "mail"
+  ],
+  [
+   "mrp",
+   "resource"
+  ],
+  [
+   "mrp_account",
+   "mrp"
+  ],
+  [
+   "mrp_account",
+   "stock_account"
+  ],
+  [
+   "mrp_landed_costs",
+   "mrp"
+  ],
+  [
+   "mrp_landed_costs",
+   "stock_landed_costs"
+  ],
+  [
+   "mrp_product_expiry",
+   "mrp"
+  ],
+  [
+   "mrp_product_expiry",
+   "product_expiry"
+  ],
+  [
+   "mrp_repair",
+   "mrp"
+  ],
+  [
+   "mrp_repair",
+   "repair"
+  ],
+  [
+   "mrp_subcontracting",
+   "mrp"
+  ],
+  [
+   "mrp_subcontracting_account",
+   "mrp_account"
+  ],
+  [
+   "mrp_subcontracting_account",
+   "mrp_subcontracting"
+  ],
+  [
+   "mrp_subcontracting_dropshipping",
+   "mrp_subcontracting"
+  ],
+  [
+   "mrp_subcontracting_dropshipping",
+   "stock_dropshipping"
+  ],
+  [
+   "mrp_subcontracting_landed_costs",
+   "mrp_subcontracting"
+  ],
+  [
+   "mrp_subcontracting_landed_costs",
+   "stock_landed_costs"
+  ],
+  [
+   "mrp_subcontracting_purchase",
+   "mrp_subcontracting"
+  ],
+  [
+   "mrp_subcontracting_purchase",
+   "purchase_mrp"
+  ],
+  [
+   "mrp_subcontracting_repair",
+   "mrp_subcontracting"
+  ],
+  [
+   "mrp_subcontracting_repair",
+   "repair"
+  ],
+  [
+   "onboarding",
+   "web"
+  ],
+  [
+   "partner_autocomplete",
+   "iap_mail"
+  ],
+  [
+   "partnership",
+   "crm"
+  ],
+  [
+   "partnership",
+   "sale"
+  ],
+  [
+   "payment",
+   "onboarding"
+  ],
+  [
+   "phone_validation",
+   "base"
+  ],
+  [
+   "phone_validation",
+   "mail"
+  ],
+  [
+   "point_of_sale",
+   "barcodes"
+  ],
+  [
+   "point_of_sale",
+   "digest"
+  ],
+  [
+   "point_of_sale",
+   "google_address_autocomplete"
+  ],
+  [
+   "point_of_sale",
+   "html_editor"
+  ],
+  [
+   "point_of_sale",
+   "iot_base"
+  ],
+  [
+   "point_of_sale",
+   "partner_autocomplete"
+  ],
+  [
+   "point_of_sale",
+   "phone_validation"
+  ],
+  [
+   "point_of_sale",
+   "resource"
+  ],
+  [
+   "point_of_sale",
+   "stock_account"
+  ],
+  [
+   "portal",
+   "auth_signup"
+  ],
+  [
+   "portal",
+   "html_editor"
+  ],
+  [
+   "portal",
+   "http_routing"
+  ],
+  [
+   "portal_rating",
+   "rating"
+  ],
+  [
+   "pos_account_tax_python",
+   "account_tax_python"
+  ],
+  [
+   "pos_account_tax_python",
+   "point_of_sale"
+  ],
+  [
+   "pos_adyen",
+   "point_of_sale"
+  ],
+  [
+   "pos_cashdro",
+   "point_of_sale"
+  ],
+  [
+   "pos_cashmatic",
+   "point_of_sale"
+  ],
+  [
+   "pos_discount",
+   "point_of_sale"
+  ],
+  [
+   "pos_dpopay",
+   "point_of_sale"
+  ],
+  [
+   "pos_edi_ubl",
+   "account_edi_ubl_cii"
+  ],
+  [
+   "pos_edi_ubl",
+   "point_of_sale"
+  ],
+  [
+   "pos_event",
+   "event_product"
+  ],
+  [
+   "pos_event",
+   "point_of_sale"
+  ],
+  [
+   "pos_event_sale",
+   "pos_event"
+  ],
+  [
+   "pos_event_sale",
+   "pos_sale"
+  ],
+  [
+   "pos_glory_cash",
+   "point_of_sale"
+  ],
+  [
+   "pos_hr",
+   "hr"
+  ],
+  [
+   "pos_hr",
+   "point_of_sale"
+  ],
+  [
+   "pos_hr_restaurant",
+   "pos_hr"
+  ],
+  [
+   "pos_hr_restaurant",
+   "pos_restaurant"
+  ],
+  [
+   "pos_imin",
+   "point_of_sale"
+  ],
+  [
+   "pos_loyalty",
+   "loyalty"
+  ],
+  [
+   "pos_loyalty",
+   "point_of_sale"
+  ],
+  [
+   "pos_mercado_pago",
+   "point_of_sale"
+  ],
+  [
+   "pos_mollie",
+   "point_of_sale"
+  ],
+  [
+   "pos_mrp",
+   "mrp"
+  ],
+  [
+   "pos_mrp",
+   "point_of_sale"
+  ],
+  [
+   "pos_online_payment",
+   "account_payment"
+  ],
+  [
+   "pos_online_payment",
+   "point_of_sale"
+  ],
+  [
+   "pos_online_payment_self_order",
+   "pos_self_order"
+  ],
+  [
+   "pos_pine_labs",
+   "point_of_sale"
+  ],
+  [
+   "pos_qfpay",
+   "point_of_sale"
+  ],
+  [
+   "pos_razorpay",
+   "point_of_sale"
+  ],
+  [
+   "pos_repair",
+   "point_of_sale"
+  ],
+  [
+   "pos_repair",
+   "repair"
+  ],
+  [
+   "pos_restaurant",
+   "point_of_sale"
+  ],
+  [
+   "pos_restaurant_adyen",
+   "pos_adyen"
+  ],
+  [
+   "pos_restaurant_adyen",
+   "pos_restaurant"
+  ],
+  [
+   "pos_restaurant_loyalty",
+   "pos_loyalty"
+  ],
+  [
+   "pos_restaurant_loyalty",
+   "pos_restaurant"
+  ],
+  [
+   "pos_restaurant_stripe",
+   "payment_stripe"
+  ],
+  [
+   "pos_restaurant_stripe",
+   "pos_restaurant"
+  ],
+  [
+   "pos_restaurant_stripe",
+   "pos_stripe"
+  ],
+  [
+   "pos_safaricom",
+   "point_of_sale"
+  ],
+  [
+   "pos_sale",
+   "point_of_sale"
+  ],
+  [
+   "pos_sale",
+   "sale_management"
+  ],
+  [
+   "pos_sale_loyalty",
+   "pos_loyalty"
+  ],
+  [
+   "pos_sale_loyalty",
+   "pos_sale"
+  ],
+  [
+   "pos_sale_margin",
+   "pos_sale"
+  ],
+  [
+   "pos_sale_margin",
+   "sale_margin"
+  ],
+  [
+   "pos_self_order",
+   "http_routing"
+  ],
+  [
+   "pos_self_order",
+   "link_tracker"
+  ],
+  [
+   "pos_self_order",
+   "pos_restaurant"
+  ],
+  [
+   "pos_self_order_adyen",
+   "pos_self_order"
+  ],
+  [
+   "pos_self_order_pine_labs",
+   "pos_pine_labs"
+  ],
+  [
+   "pos_self_order_qfpay",
+   "pos_qfpay"
+  ],
+  [
+   "pos_self_order_qfpay",
+   "pos_self_order"
+  ],
+  [
+   "pos_self_order_razorpay",
+   "pos_razorpay"
+  ],
+  [
+   "pos_self_order_sale",
+   "pos_sale"
+  ],
+  [
+   "pos_self_order_sale",
+   "pos_self_order"
+  ],
+  [
+   "pos_self_order_stripe",
+   "pos_stripe"
+  ],
+  [
+   "pos_self_order_viva_com",
+   "pos_viva_com"
+  ],
+  [
+   "pos_sms",
+   "point_of_sale"
+  ],
+  [
+   "pos_sms",
+   "sms"
+  ],
+  [
+   "pos_stripe",
+   "payment_stripe"
+  ],
+  [
+   "pos_stripe",
+   "point_of_sale"
+  ],
+  [
+   "pos_viva_com",
+   "point_of_sale"
+  ],
+  [
+   "privacy_lookup",
+   "mail"
+  ],
+  [
+   "product",
+   "base"
+  ],
+  [
+   "product",
+   "mail"
+  ],
+  [
+   "product",
+   "uom"
+  ],
+  [
+   "product_email_template",
+   "account"
+  ],
+  [
+   "product_expiry",
+   "stock"
+  ],
+  [
+   "product_margin",
+   "account"
+  ],
+  [
+   "product_matrix",
+   "account"
+  ],
+  [
+   "project",
+   "analytic"
+  ],
+  [
+   "project",
+   "base_setup"
+  ],
+  [
+   "project",
+   "digest"
+  ],
+  [
+   "project",
+   "web"
+  ],
+  [
+   "project",
+   "web_tour"
+  ],
+  [
+   "project_account",
+   "account"
+  ],
+  [
+   "project_account",
+   "project"
+  ],
+  [
+   "project_hr_expense",
+   "hr_expense"
+  ],
+  [
+   "project_hr_expense",
+   "project_account"
+  ],
+  [
+   "project_hr_skills",
+   "hr_skills"
+  ],
+  [
+   "project_hr_skills",
+   "project"
+  ],
+  [
+   "project_mail_plugin",
+   "project"
+  ],
+  [
+   "project_mrp",
+   "mrp"
+  ],
+  [
+   "project_mrp",
+   "project"
+  ],
+  [
+   "project_mrp_account",
+   "mrp_account"
+  ],
+  [
+   "project_mrp_account",
+   "project_mrp"
+  ],
+  [
+   "project_mrp_sale",
+   "project_mrp"
+  ],
+  [
+   "project_mrp_sale",
+   "sale_mrp"
+  ],
+  [
+   "project_mrp_sale",
+   "sale_project"
+  ],
+  [
+   "project_mrp_stock_landed_costs",
+   "mrp_landed_costs"
+  ],
+  [
+   "project_mrp_stock_landed_costs",
+   "project_mrp_account"
+  ],
+  [
+   "project_purchase",
+   "project_account"
+  ],
+  [
+   "project_purchase",
+   "purchase"
+  ],
+  [
+   "project_purchase_stock",
+   "project_purchase"
+  ],
+  [
+   "project_purchase_stock",
+   "project_stock"
+  ],
+  [
+   "project_sale_expense",
+   "project_hr_expense"
+  ],
+  [
+   "project_sale_expense",
+   "sale_expense"
+  ],
+  [
+   "project_sale_expense",
+   "sale_project"
+  ],
+  [
+   "project_sms",
+   "project"
+  ],
+  [
+   "project_sms",
+   "sms"
+  ],
+  [
+   "project_stock",
+   "project"
+  ],
+  [
+   "project_stock",
+   "stock"
+  ],
+  [
+   "project_stock_account",
+   "project_stock"
+  ],
+  [
+   "project_stock_account",
+   "stock_account"
+  ],
+  [
+   "project_stock_landed_costs",
+   "project_stock_account"
+  ],
+  [
+   "project_stock_landed_costs",
+   "stock_landed_costs"
+  ],
+  [
+   "project_timesheet_holidays",
+   "hr_holidays"
+  ],
+  [
+   "project_timesheet_holidays",
+   "hr_timesheet"
+  ],
+  [
+   "project_todo",
+   "project"
+  ],
+  [
+   "purchase",
+   "account"
+  ],
+  [
+   "purchase_edi_ubl_bis3",
+   "purchase"
+  ],
+  [
+   "purchase_mrp",
+   "mrp"
+  ],
+  [
+   "purchase_mrp",
+   "purchase_stock"
+  ],
+  [
+   "purchase_product_matrix",
+   "product_matrix"
+  ],
+  [
+   "purchase_product_matrix",
+   "purchase"
+  ],
+  [
+   "purchase_repair",
+   "purchase_stock"
+  ],
+  [
+   "purchase_repair",
+   "repair"
+  ],
+  [
+   "purchase_requisition",
+   "purchase"
+  ],
+  [
+   "purchase_requisition_sale",
+   "purchase_requisition"
+  ],
+  [
+   "purchase_requisition_sale",
+   "sale_purchase"
+  ],
+  [
+   "purchase_requisition_stock",
+   "purchase_requisition"
+  ],
+  [
+   "purchase_requisition_stock",
+   "purchase_stock"
+  ],
+  [
+   "purchase_stock",
+   "purchase"
+  ],
+  [
+   "purchase_stock",
+   "stock_account"
+  ],
+  [
+   "repair",
+   "sale_management"
+  ],
+  [
+   "repair",
+   "sale_stock"
+  ],
+  [
+   "resource",
+   "web"
+  ],
+  [
+   "resource_mail",
+   "mail"
+  ],
+  [
+   "resource_mail",
+   "resource"
+  ],
+  [
+   "rpc",
+   "base"
+  ],
+  [
+   "sale",
+   "account_payment"
+  ],
+  [
+   "sale",
+   "sales_team"
+  ],
+  [
+   "sale",
+   "utm"
+  ],
+  [
+   "sale_crm",
+   "crm"
+  ],
+  [
+   "sale_crm",
+   "sale"
+  ],
+  [
+   "sale_edi_ubl",
+   "sale"
+  ],
+  [
+   "sale_expense",
+   "hr_expense"
+  ],
+  [
+   "sale_expense",
+   "sale_management"
+  ],
+  [
+   "sale_expense_margin",
+   "sale_expense"
+  ],
+  [
+   "sale_expense_margin",
+   "sale_margin"
+  ],
+  [
+   "sale_gelato",
+   "delivery"
+  ],
+  [
+   "sale_gelato",
+   "sale"
+  ],
+  [
+   "sale_gelato_stock",
+   "sale_gelato"
+  ],
+  [
+   "sale_gelato_stock",
+   "sale_stock"
+  ],
+  [
+   "sale_loyalty",
+   "loyalty"
+  ],
+  [
+   "sale_loyalty",
+   "sale"
+  ],
+  [
+   "sale_loyalty_delivery",
+   "delivery"
+  ],
+  [
+   "sale_loyalty_delivery",
+   "sale_loyalty"
+  ],
+  [
+   "sale_management",
+   "digest"
+  ],
+  [
+   "sale_margin",
+   "sale_management"
+  ],
+  [
+   "sale_mrp",
+   "mrp"
+  ],
+  [
+   "sale_mrp",
+   "sale_stock"
+  ],
+  [
+   "sale_mrp_margin",
+   "sale_mrp"
+  ],
+  [
+   "sale_mrp_margin",
+   "sale_stock_margin"
+  ],
+  [
+   "sale_pdf_quote_builder",
+   "sale_management"
+  ],
+  [
+   "sale_product_matrix",
+   "product_matrix"
+  ],
+  [
+   "sale_product_matrix",
+   "sale"
+  ],
+  [
+   "sale_project",
+   "project_account"
+  ],
+  [
+   "sale_project",
+   "sale_management"
+  ],
+  [
+   "sale_project",
+   "sale_service"
+  ],
+  [
+   "sale_project_stock",
+   "project_stock_account"
+  ],
+  [
+   "sale_project_stock",
+   "sale_project"
+  ],
+  [
+   "sale_project_stock",
+   "sale_stock"
+  ],
+  [
+   "sale_project_stock_account",
+   "project_stock_account"
+  ],
+  [
+   "sale_project_stock_account",
+   "sale_project"
+  ],
+  [
+   "sale_purchase",
+   "purchase"
+  ],
+  [
+   "sale_purchase",
+   "sale"
+  ],
+  [
+   "sale_purchase_project",
+   "project_purchase"
+  ],
+  [
+   "sale_purchase_project",
+   "sale_project"
+  ],
+  [
+   "sale_purchase_project",
+   "sale_purchase"
+  ],
+  [
+   "sale_purchase_stock",
+   "purchase_stock"
+  ],
+  [
+   "sale_purchase_stock",
+   "sale_purchase"
+  ],
+  [
+   "sale_purchase_stock",
+   "sale_stock"
+  ],
+  [
+   "sale_service",
+   "sale_management"
+  ],
+  [
+   "sale_sms",
+   "sale"
+  ],
+  [
+   "sale_sms",
+   "sms"
+  ],
+  [
+   "sale_stock",
+   "stock_account"
+  ],
+  [
+   "sale_stock_margin",
+   "sale_margin"
+  ],
+  [
+   "sale_stock_margin",
+   "sale_stock"
+  ],
+  [
+   "sale_stock_product_expiry",
+   "product_expiry"
+  ],
+  [
+   "sale_stock_product_expiry",
+   "sale_stock"
+  ],
+  [
+   "sale_timesheet",
+   "sale_project"
+  ],
+  [
+   "sale_timesheet_margin",
+   "sale_margin"
+  ],
+  [
+   "sale_timesheet_margin",
+   "sale_timesheet"
+  ],
+  [
+   "sales_team",
+   "base"
+  ],
+  [
+   "sales_team",
+   "mail"
+  ],
+  [
+   "sms",
+   "base"
+  ],
+  [
+   "sms",
+   "iap_mail"
+  ],
+  [
+   "sms",
+   "mail"
+  ],
+  [
+   "snailmail",
+   "iap_mail"
+  ],
+  [
+   "snailmail",
+   "mail"
+  ],
+  [
+   "snailmail_account",
+   "snailmail"
+  ],
+  [
+   "social_media",
+   "base"
+  ],
+  [
+   "spreadsheet",
+   "bus"
+  ],
+  [
+   "spreadsheet",
+   "portal"
+  ],
+  [
+   "spreadsheet",
+   "web"
+  ],
+  [
+   "spreadsheet_account",
+   "account"
+  ],
+  [
+   "spreadsheet_account",
+   "spreadsheet"
+  ],
+  [
+   "spreadsheet_dashboard",
+   "spreadsheet"
+  ],
+  [
+   "spreadsheet_dashboard_account",
+   "account"
+  ],
+  [
+   "spreadsheet_dashboard_account",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_event_sale",
+   "event_sale"
+  ],
+  [
+   "spreadsheet_dashboard_event_sale",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_hr_expense",
+   "sale_expense"
+  ],
+  [
+   "spreadsheet_dashboard_hr_expense",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_hr_timesheet",
+   "hr_timesheet"
+  ],
+  [
+   "spreadsheet_dashboard_hr_timesheet",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_im_livechat",
+   "im_livechat"
+  ],
+  [
+   "spreadsheet_dashboard_im_livechat",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_pos_hr",
+   "pos_hr"
+  ],
+  [
+   "spreadsheet_dashboard_pos_hr",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_pos_restaurant",
+   "pos_hr"
+  ],
+  [
+   "spreadsheet_dashboard_pos_restaurant",
+   "pos_restaurant"
+  ],
+  [
+   "spreadsheet_dashboard_pos_restaurant",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_sale",
+   "sale"
+  ],
+  [
+   "spreadsheet_dashboard_sale",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_sale_timesheet",
+   "sale_timesheet"
+  ],
+  [
+   "spreadsheet_dashboard_sale_timesheet",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_stock_account",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_stock_account",
+   "stock_account"
+  ],
+  [
+   "spreadsheet_dashboard_website_sale",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_website_sale",
+   "website_sale"
+  ],
+  [
+   "spreadsheet_dashboard_website_sale_slides",
+   "spreadsheet_dashboard"
+  ],
+  [
+   "spreadsheet_dashboard_website_sale_slides",
+   "website_sale_slides"
+  ],
+  [
+   "stock",
+   "barcodes_gs1_nomenclature"
+  ],
+  [
+   "stock",
+   "digest"
+  ],
+  [
+   "stock",
+   "product"
+  ],
+  [
+   "stock_account",
+   "stock"
+  ],
+  [
+   "stock_delivery",
+   "delivery"
+  ],
+  [
+   "stock_delivery",
+   "sale_stock"
+  ],
+  [
+   "stock_dropshipping",
+   "sale_purchase_stock"
+  ],
+  [
+   "stock_fleet",
+   "fleet"
+  ],
+  [
+   "stock_fleet",
+   "stock_picking_batch"
+  ],
+  [
+   "stock_landed_costs",
+   "purchase_stock"
+  ],
+  [
+   "stock_landed_costs",
+   "stock_account"
+  ],
+  [
+   "stock_maintenance",
+   "maintenance"
+  ],
+  [
+   "stock_maintenance",
+   "stock"
+  ],
+  [
+   "stock_picking_batch",
+   "stock"
+  ],
+  [
+   "stock_sms",
+   "sms"
+  ],
+  [
+   "stock_sms",
+   "stock"
+  ],
+  [
+   "survey",
+   "auth_signup"
+  ],
+  [
+   "survey",
+   "gamification"
+  ],
+  [
+   "survey",
+   "http_routing"
+  ],
+  [
+   "survey",
+   "mail"
+  ],
+  [
+   "survey",
+   "web_tour"
+  ],
+  [
+   "survey_crm",
+   "crm"
+  ],
+  [
+   "survey_crm",
+   "survey"
+  ],
+  [
+   "theme_default",
+   "website"
+  ],
+  [
+   "transifex",
+   "base"
+  ],
+  [
+   "transifex",
+   "web"
+  ],
+  [
+   "uom",
+   "base"
+  ],
+  [
+   "utm",
+   "base"
+  ],
+  [
+   "utm",
+   "web"
+  ],
+  [
+   "web_hierarchy",
+   "web"
+  ],
+  [
+   "web_tour",
+   "web"
+  ],
+  [
+   "web_unsplash",
+   "base_setup"
+  ],
+  [
+   "website",
+   "auth_signup"
+  ],
+  [
+   "website",
+   "digest"
+  ],
+  [
+   "website",
+   "google_recaptcha"
+  ],
+  [
+   "website",
+   "html_builder"
+  ],
+  [
+   "website",
+   "html_editor"
+  ],
+  [
+   "website",
+   "mail"
+  ],
+  [
+   "website",
+   "social_media"
+  ],
+  [
+   "website",
+   "utm"
+  ],
+  [
+   "website_blog",
+   "html_builder"
+  ],
+  [
+   "website_blog",
+   "website_mail"
+  ],
+  [
+   "website_blog",
+   "website_partner"
+  ],
+  [
+   "website_cf_turnstile",
+   "website"
+  ],
+  [
+   "website_crm",
+   "crm"
+  ],
+  [
+   "website_crm_iap_reveal",
+   "crm_iap_mine"
+  ],
+  [
+   "website_crm_iap_reveal",
+   "iap_crm"
+  ],
+  [
+   "website_crm_iap_reveal",
+   "iap_mail"
+  ],
+  [
+   "website_crm_iap_reveal",
+   "website_crm"
+  ],
+  [
+   "website_crm_livechat",
+   "website_crm"
+  ],
+  [
+   "website_crm_livechat",
+   "website_livechat"
+  ],
+  [
+   "website_crm_partner_assign",
+   "account"
+  ],
+  [
+   "website_crm_partner_assign",
+   "base_geolocalize"
+  ],
+  [
+   "website_crm_partner_assign",
+   "crm"
+  ],
+  [
+   "website_crm_partner_assign",
+   "partnership"
+  ],
+  [
+   "website_crm_sms",
+   "crm"
+  ],
+  [
+   "website_crm_sms",
+   "website_sms"
+  ],
+  [
+   "website_customer",
+   "website_crm_partner_assign"
+  ],
+  [
+   "website_customer",
+   "website_partner"
+  ],
+  [
+   "website_event",
+   "event"
+  ],
+  [
+   "website_event",
+   "html_builder"
+  ],
+  [
+   "website_event",
+   "website_mail"
+  ],
+  [
+   "website_event",
+   "website_partner"
+  ],
+  [
+   "website_event_booth",
+   "event_booth"
+  ],
+  [
+   "website_event_booth_exhibitor",
+   "website_event_booth"
+  ],
+  [
+   "website_event_booth_exhibitor",
+   "website_event_exhibitor"
+  ],
+  [
+   "website_event_booth_sale",
+   "event_booth_sale"
+  ],
+  [
+   "website_event_booth_sale",
+   "website_event_booth"
+  ],
+  [
+   "website_event_booth_sale",
+   "website_sale"
+  ],
+  [
+   "website_event_booth_sale_exhibitor",
+   "website_event_booth_sale"
+  ],
+  [
+   "website_event_booth_sale_exhibitor",
+   "website_event_exhibitor"
+  ],
+  [
+   "website_event_crm",
+   "event_crm"
+  ],
+  [
+   "website_event_crm",
+   "website_event"
+  ],
+  [
+   "website_event_sale",
+   "event_sale"
+  ],
+  [
+   "website_event_track_live_quiz",
+   "website_event_track_quiz"
+  ],
+  [
+   "website_event_track_quiz",
+   "website_profile"
+  ],
+  [
+   "website_forum",
+   "auth_signup"
+  ],
+  [
+   "website_forum",
+   "website_mail"
+  ],
+  [
+   "website_google_map",
+   "base_geolocalize"
+  ],
+  [
+   "website_google_map",
+   "website_partner"
+  ],
+  [
+   "website_hr_recruitment",
+   "hr_recruitment"
+  ],
+  [
+   "website_hr_recruitment",
+   "website_mail"
+  ],
+  [
+   "website_hr_recruitment_livechat",
+   "im_livechat"
+  ],
+  [
+   "website_hr_recruitment_livechat",
+   "website_hr_recruitment"
+  ],
+  [
+   "website_links",
+   "link_tracker"
+  ],
+  [
+   "website_links",
+   "website"
+  ],
+  [
+   "website_livechat",
+   "website"
+  ],
+  [
+   "website_mail",
+   "mail"
+  ],
+  [
+   "website_mail",
+   "website"
+  ],
+  [
+   "website_mail_group",
+   "mail_group"
+  ],
+  [
+   "website_mail_group",
+   "website"
+  ],
+  [
+   "website_mass_mailing",
+   "google_recaptcha"
+  ],
+  [
+   "website_mass_mailing_sms",
+   "mass_mailing_sms"
+  ],
+  [
+   "website_mass_mailing_sms",
+   "website_mass_mailing"
+  ],
+  [
+   "website_partner",
+   "website"
+  ],
+  [
+   "website_payment",
+   "portal"
+  ],
+  [
+   "website_payment",
+   "website"
+  ],
+  [
+   "website_profile",
+   "gamification"
+  ],
+  [
+   "website_profile",
+   "html_editor"
+  ],
+  [
+   "website_profile",
+   "website_partner"
+  ],
+  [
+   "website_project",
+   "project"
+  ],
+  [
+   "website_sale",
+   "delivery"
+  ],
+  [
+   "website_sale",
+   "digest"
+  ],
+  [
+   "website_sale",
+   "html_builder"
+  ],
+  [
+   "website_sale",
+   "portal_rating"
+  ],
+  [
+   "website_sale",
+   "website_mail"
+  ],
+  [
+   "website_sale",
+   "website_payment"
+  ],
+  [
+   "website_sale_autocomplete",
+   "website_sale"
+  ],
+  [
+   "website_sale_collect",
+   "base_geolocalize"
+  ],
+  [
+   "website_sale_collect",
+   "payment_custom"
+  ],
+  [
+   "website_sale_collect",
+   "website_sale_stock"
+  ],
+  [
+   "website_sale_collect_wishlist",
+   "website_sale_collect"
+  ],
+  [
+   "website_sale_collect_wishlist",
+   "website_sale_wishlist"
+  ],
+  [
+   "website_sale_comparison",
+   "website_sale"
+  ],
+  [
+   "website_sale_comparison_wishlist",
+   "website_sale_comparison"
+  ],
+  [
+   "website_sale_comparison_wishlist",
+   "website_sale_wishlist"
+  ],
+  [
+   "website_sale_gelato",
+   "sale_gelato"
+  ],
+  [
+   "website_sale_gelato",
+   "website_sale"
+  ],
+  [
+   "website_sale_loyalty",
+   "sale_loyalty"
+  ],
+  [
+   "website_sale_loyalty",
+   "website_links"
+  ],
+  [
+   "website_sale_mondialrelay",
+   "delivery_mondialrelay"
+  ],
+  [
+   "website_sale_mrp",
+   "sale_mrp"
+  ],
+  [
+   "website_sale_stock",
+   "sale_stock"
+  ],
+  [
+   "website_sale_stock",
+   "stock_delivery"
+  ],
+  [
+   "website_sale_stock_wishlist",
+   "website_sale_stock"
+  ],
+  [
+   "website_sale_stock_wishlist",
+   "website_sale_wishlist"
+  ],
+  [
+   "website_slides",
+   "portal_rating"
+  ],
+  [
+   "website_slides",
+   "website_mail"
+  ],
+  [
+   "website_slides_forum",
+   "website_forum"
+  ],
+  [
+   "website_sms",
+   "sms"
+  ],
+  [
+   "website_sms",
+   "website"
+  ],
+  [
+   "website_timesheet",
+   "hr_timesheet"
+  ],
+  [
+   "website_timesheet",
+   "website"
+  ]
+ ]
+}

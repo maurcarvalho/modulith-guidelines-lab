@@ -1,0 +1,30 @@
+{
+  "repo": "dolibarr/dolibarr",
+  "url": "https://github.com/dolibarr/dolibarr.git",
+  "sha": "07db77f07132a55c943bcee6a162ce7b1b9a1d0f",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "htdocs/core/modules/modXxx.class.php: 95 descriptor classes extending DolibarrModules; 33 declare a non-empty $this->depends (54 raw edges, 48 between mapped modules; data/raw/dolibarr/graph.json 'declared'). No deptrac.yaml, no phparkitect config (screening grep, data/raw/dolibarr/commands.sh step 8)",
+    "boundary_enforcement": "$this->depends is read only at runtime module activation in the admin UI; no job in .github/workflows checks source references against it (pre-commit.yml, phan.yml, phpstan.yml run style and type analysis)",
+    "boundary_ci_blocking": "null: boundary_enforcement = none",
+    "codeowners_per_module": ".github/CODEOWNERS has a single entry (htdocs/takepos); 1 of 79 named modules is not per-module ownership",
+    "lint_budgets_per_module": "phpstan.neon.dist: one global config (level 10) with one global baseline dev/build/phpstan/phpstan-baseline.neon; .phan config is global",
+    "schema_separation": "all table definitions sit in one tree htdocs/install/mysql/tables (749 files), one shared llx_ table prefix, one migration tree htdocs/install/mysql/migration; no per-module schema or migration ownership for core modules",
+    "versioned_contracts": "triggers carry bare string action codes (e.g. ORDER_CLASSIFY_BILLED in htdocs/core/triggers/interface_50_modAgenda_ActionsAuto.class.php) and the live business object, no version field; hook contexts are bare strings; htdocs/api/index.php exposes an external REST API with the version parameter commented out",
+    "compensation_logic": "grep -iE 'saga|outbox|compensat' over htdocs (minus includes, langs) hits only accounting-domain wording (htdocs/accountancy/journal/sellsjournal.php 'compensation rate'); cross-module consistency relies on one shared database transaction ($db->begin/commit)",
+    "ci_scope": ".github/workflows/ci-on-pull_request.yml calls pre-commit.yml, phan.yml, phpstan.yml with no paths filter; pre-commit.yml narrows some hooks to changed PHP files (.github/scripts/get_changed_php.sh), which is file-scoped, not module-scoped",
+    "observability": "grep -ilE 'opentelemetry|prometheus|statsd' over htdocs (minus includes), scripts: no hits; composer.json is disabled (composer.json.disabled); logging goes through dol_syslog"
+  }
+}

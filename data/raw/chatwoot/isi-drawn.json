@@ -1,0 +1,168 @@
+{
+ "seed": 20261118,
+ "n": 20,
+ "frame_sites": 931,
+ "frame_pairs": 53,
+ "drawn": [
+  {
+   "pair": "twilio->core",
+   "file": "app/services/twilio/incoming_message_service.rb",
+   "line": 2,
+   "const": "::FileTypeHelper",
+   "resolved": "FileTypeHelper",
+   "text": "include ::FileTypeHelper"
+  },
+  {
+   "pair": "conversations->core",
+   "file": "app/jobs/conversations/reopen_snoozed_conversations_job.rb",
+   "line": 1,
+   "const": "ApplicationJob",
+   "resolved": "ApplicationJob",
+   "text": "class Conversations::ReopenSnoozedConversationsJob < ApplicationJob"
+  },
+  {
+   "pair": "integrations->core",
+   "file": "app/controllers/api/v1/accounts/integrations/linear_controller.rb",
+   "line": 113,
+   "const": "Current",
+   "resolved": "Current",
+   "text": "Integrations::Linear::ProcessorService.new(account: Current.account)"
+  },
+  {
+   "pair": "core->captain",
+   "file": "enterprise/app/services/enterprise/message_templates/hook_execution_service.rb",
+   "line": 39,
+   "const": "Captain::Conversation::ResponseBuilderJob",
+   "resolved": "Captain::Conversation::ResponseBuilderJob",
+   "text": "Captain::Conversation::ResponseBuilderJob.set(wait: wait_time).perform_later(*job_args)"
+  },
+  {
+   "pair": "integrations->conversations",
+   "file": "lib/integrations/facebook/delivery_status.rb",
+   "line": 18,
+   "const": "::Conversations::UpdateMessageStatusJob",
+   "resolved": "Conversations::UpdateMessageStatusJob",
+   "text": "::Conversations::UpdateMessageStatusJob.perform_later(conversation.id, timestamp, :delivered)"
+  },
+  {
+   "pair": "captain->messages",
+   "file": "enterprise/app/services/captain/open_ai_message_builder_service.rb",
+   "line": 65,
+   "const": "Messages::AudioTranscriptionService",
+   "resolved": "Messages::AudioTranscriptionService",
+   "text": "result = Messages::AudioTranscriptionService.new(attachment).perform"
+  },
+  {
+   "pair": "channel->core",
+   "file": "app/models/channel/facebook_page.rb",
+   "line": 20,
+   "const": "ApplicationRecord",
+   "resolved": "ApplicationRecord",
+   "text": "class Channel::FacebookPage < ApplicationRecord"
+  },
+  {
+   "pair": "captain->core",
+   "file": "app/controllers/api/v1/accounts/captain/tasks_controller.rb",
+   "line": 1,
+   "const": "Api::V1::Accounts::BaseController",
+   "resolved": "Api::V1::Accounts::BaseController",
+   "text": "class Api::V1::Accounts::Captain::TasksController < Api::V1::Accounts::BaseController"
+  },
+  {
+   "pair": "captain->integrations",
+   "file": "enterprise/app/services/captain/llm/conversation_faq_service.rb",
+   "line": 2,
+   "const": "Integrations::LlmInstrumentation",
+   "resolved": "Integrations::LlmInstrumentation",
+   "text": "include Integrations::LlmInstrumentation"
+  },
+  {
+   "pair": "integrations->core",
+   "file": "lib/integrations/llm_instrumentation_helpers.rb",
+   "line": 13,
+   "const": "LlmConstants::PROVIDER_PREFIXES",
+   "resolved": "LlmConstants",
+   "text": "LlmConstants::PROVIDER_PREFIXES.each do |provider, prefixes|"
+  },
+  {
+   "pair": "whatsapp->core",
+   "file": "enterprise/app/services/whatsapp/incoming_call_service.rb",
+   "line": 142,
+   "const": "Call",
+   "resolved": "Call",
+   "text": "call = Call.whatsapp.find_by(provider_call_id: payload[:id])"
+  },
+  {
+   "pair": "captain->integrations",
+   "file": "enterprise/app/services/captain/assistant/instrumentation_attribute_provider.rb",
+   "line": 4,
+   "const": "Integrations::LlmInstrumentationConstants",
+   "resolved": "Integrations::LlmInstrumentationConstants",
+   "text": "include Integrations::LlmInstrumentationConstants"
+  },
+  {
+   "pair": "captain->integrations",
+   "file": "enterprise/app/services/captain/llm/pdf_processing_service.rb",
+   "line": 2,
+   "const": "Integrations::LlmInstrumentation",
+   "resolved": "Integrations::LlmInstrumentation",
+   "text": "include Integrations::LlmInstrumentation"
+  },
+  {
+   "pair": "captain->core",
+   "file": "enterprise/app/controllers/api/v1/accounts/captain/copilot_threads_controller.rb",
+   "line": 33,
+   "const": "Current",
+   "resolved": "Current",
+   "text": "if Current.account.usage_limits[:captain][:responses][:current_available].positive?"
+  },
+  {
+   "pair": "captain->integrations",
+   "file": "enterprise/app/services/captain/llm/contact_attributes_service.rb",
+   "line": 2,
+   "const": "Integrations::LlmInstrumentation",
+   "resolved": "Integrations::LlmInstrumentation",
+   "text": "include Integrations::LlmInstrumentation"
+  },
+  {
+   "pair": "captain->core",
+   "file": "enterprise/app/services/captain/llm/assistant_false_promise_service.rb",
+   "line": 31,
+   "const": "ChatwootExceptionTracker",
+   "resolved": "ChatwootExceptionTracker",
+   "text": "ChatwootExceptionTracker.new(e, account: @conversation.account).capture_exception"
+  },
+  {
+   "pair": "conversations->core",
+   "file": "app/services/conversations/unread_counts/filtered_count_store.rb",
+   "line": 156,
+   "const": "Redis::Alfred",
+   "resolved": "Redis::Alfred",
+   "text": "Redis::Alfred.get(key).to_i"
+  },
+  {
+   "pair": "captain->core",
+   "file": "enterprise/app/controllers/api/v1/accounts/captain/bulk_actions_controller.rb",
+   "line": 65,
+   "const": "Current",
+   "resolved": "Current",
+   "text": "documents = Current.account.captain_documents.where(id: params[:ids])"
+  },
+  {
+   "pair": "notification->core",
+   "file": "app/services/notification/mark_conversation_read_service.rb",
+   "line": 5,
+   "const": "User",
+   "resolved": "User",
+   "text": "return unless user.is_a?(User)"
+  },
+  {
+   "pair": "captain->core",
+   "file": "enterprise/app/controllers/api/v1/accounts/captain/inboxes_controller.rb",
+   "line": 1,
+   "const": "Api::V1::Accounts::BaseController",
+   "resolved": "Api::V1::Accounts::BaseController",
+   "text": "class Api::V1::Accounts::Captain::InboxesController < Api::V1::Accounts::BaseController"
+  }
+ ]
+}

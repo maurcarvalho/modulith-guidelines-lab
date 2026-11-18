@@ -1,0 +1,196 @@
+{
+ "_meta": {
+  "repo": "nopSolutions/nopCommerce",
+  "url": "https://github.com/nopSolutions/nopCommerce.git",
+  "sha": "08720d3f05c16e3636d0bac5b526a18d77b971fb",
+  "clone_date": "2026-11-18",
+  "map_frozen_at": "2026-07-17 (blind screening)",
+  "group": "B",
+  "evaluator": "dotnet-evaluator (held-out replication, full evaluation)",
+  "measurement_date": "2026-11-18"
+ },
+ "repo": "nopSolutions/nopCommerce",
+ "url": "https://github.com/nopSolutions/nopCommerce.git",
+ "sha": "08720d3f05c16e3636d0bac5b526a18d77b971fb",
+ "clone_date": "2026-11-18",
+ "group": "B",
+ "loc_total": 449662,
+ "loc_application": 309158,
+ "loc_by_language": {
+  "C#": 205346,
+  "Razor": 81179,
+  "CSS": 19643,
+  "JavaScript": 2942,
+  "HTML": 48
+ },
+ "mechanism_claimed": "explicit-config (plugin projects: src/Plugins/* + plugin.json manifests; csproj ProjectReference declares the edges)",
+ "ground_truth_found": true,
+ "modules_declared": 32,
+ "modules_detected": 32,
+ "modules_graph_nodes": 33,
+ "module_map_coverage": 0.2504,
+ "module_map_coverage_note": "frozen screening value (1122 of 4480 mapped source files in named modules); the graph scan covers 3458 .cs + 978 .cshtml mapped files",
+ "edges_declared": 32,
+ "edges_actual": 32,
+ "violations": 0,
+ "violation_rate": 0.0,
+ "declared_unused_edges": 0,
+ "cycles": 0,
+ "largest_cycle_size": 0,
+ "median_fan_in": 0,
+ "median_fan_out": 1,
+ "max_fan_in": 32,
+ "max_fan_out": 1,
+ "instability_mean": 0.9697,
+ "newman_q": 0.148,
+ "newman_q_named_modules_only": 0.8938,
+ "file_graph": {
+  "edges": 22767,
+  "cross_module_edges": 3008,
+  "named_only_edges": 1971
+ },
+ "dependency_attraction": 0.9697,
+ "dependency_attraction_top": {
+  "core": 32
+ },
+ "complexity_concentration": 23.4055,
+ "complexity_concentration_named_only": 6.3762,
+ "complexity_concentration_note": "public top-level types per module, residual core included (2620 vs a 33-module mean of 111.9); named-only variant: Payments.PayPalCommerce 214 vs a 32-plugin mean of 33.6",
+ "api_boundary_ratio": 1.0,
+ "api_boundary_ratio_note": "C# public/internal visibility: all 2214 cross-module sites (3012 file-type references) resolve to public core types. Structurally saturated: the core declares 2620 public and 0 internal top-level types, there is no contracts/abstractions project, and the compiler would reject any reference to an internal type (0 InternalsVisibleTo). The value says the surface is never narrowed, not that it is respected. Target layers of the 2214 sites: Nop.Services 738, Nop.Web.Framework 683, Nop.Core 522, Nop.Data 136, Nop.Web (application presentation layer) 135",
+ "contract_stability": 0.9468,
+ "contract_stability_detail": {
+  "tags": [
+   "release-4.90.0",
+   "release-5.00.0"
+  ],
+  "all_map_modules": {
+   "prev": 3518,
+   "retained": 3331,
+   "stability": 0.9468
+  },
+  "named_modules_only": {
+   "prev": 874,
+   "retained": 866,
+   "stability": 0.9908
+  },
+  "residual_core_only": {
+   "prev": 2644,
+   "retained": 2465,
+   "stability": 0.9323
+  },
+  "modules_at_both_tags": 27,
+  "modules_only_prev": [
+   "Payments.Manual"
+  ],
+  "modules_only_curr": [
+   "Misc.Forums",
+   "Misc.News",
+   "Misc.Polls",
+   "Sms.Twilio",
+   "Widgets.Jotform"
+  ],
+  "note": "tags are release-X.YY.Z; 4.90 -> 5.00 are the two latest minor lines and the pair crosses a major boundary; surface = public top-level C# types per frozen-map module"
+ },
+ "isi": {
+  "value": 0.9,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 18,
+   "model": 2,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "wilson_95": [
+   0.699,
+   0.972
+  ],
+  "utility_sites": 8,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "pre_convention": {
+   "value": 0.5,
+   "sample_size": 20
+  },
+  "note": "LLM first pass, unverified, provisional"
+ },
+ "god_modules": [
+  "core"
+ ],
+ "god_modules_note": "33 nodes, median fan-out 1, median fan-in 0: the gate passes on fan-out and the 3x-median rule then flags the only node with any inbound edge; same topology and same reading as the corpus plugin-plus-core repos",
+ "cci": {
+  "n50": 0.1,
+  "n200": 0.115,
+  "months12": 0.1148,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 357,
+   "per_pr_units": 0
+  },
+  "multi_module": {
+   "n50": 5,
+   "n200": 23,
+   "months12": 41
+  },
+  "bot_commits_excluded": 0,
+  "pr_linkage_share_n50": 0.06,
+  "apply_excludes": true
+ },
+ "merge_convention": "merge-commit",
+ "guarded_violations": 0,
+ "guarded_violations_note": "no violation edges exist to guard",
+ "string_reference_channels": {
+  "di_registrations_core_sites": 269,
+  "di_registrations_cross_module_service_type": 6,
+  "di_registrations_plugin_sites": 58,
+  "event_consumer_subscriptions_core": 83,
+  "event_consumer_subscriptions_cross_module_event_type": 114,
+  "event_consumer_subscriptions_plugin": 114,
+  "event_publish_sites_plugin": 0,
+  "inopstartup_implementations_plugin": 19,
+  "internals_visible_to_cross_module": 0,
+  "internals_visible_to_total": 0,
+  "iroute_provider_implementations_plugin": 17,
+  "plugin_json_depends_on_declarations": 0,
+  "plugin_systemname_literals_core_to_plugin": 7,
+  "plugin_systemname_literals_own_module": 25,
+  "plugin_systemname_literals_plugin_to_plugin": 1,
+  "reflection_call_sites_core": 30,
+  "reflection_call_sites_plugin": 0,
+  "service_locator_resolve_sites_plugin": 3,
+  "type_name_string_literals": 3,
+  "type_name_string_literals_cross_module": 0,
+  "view_location_expander_implementations_plugin": 0,
+  "widget_zone_constant_sites_plugin": 76
+ },
+ "string_reference_channels_note": "counted, never merged into edges. Core reaches plugins only through strings: 7 plugin SystemName literals in src/Libraries/Nop.Services/Installation/InstallRequiredData.cs (default active providers) and 1 plugin-to-plugin literal (Payments.PayPalCommerce names Misc.Zettle). 6 plugin DI registrations take a core service type (IThumbService, IWorkflowMessageService, ITaxProvider) and replace or extend the core implementation. All 114 plugin IConsumer<T> subscriptions bind to core-hosted event types",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "declared graph is compiler-exact (csproj). Actual graph: lexed source (comments and strings blanked), top-level type index by namespace, a using counted only when a type or extension method it brings in is used in the file; 20 of 20 sampled sites confirmed as true references in context. 236 plugin using directives on core namespaces stayed unconfirmed (nested types, partially qualified names, unused usings) and are not counted",
+ "adoption_json_path": "data/raw/nopcommerce/adoption.json",
+ "module_map_path": "data/module-maps/nopcommerce.md",
+ "commands_path": "data/raw/nopcommerce/commands.sh",
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 35,
+  "cci": 3,
+  "adoption": 8,
+  "isi": 14,
+  "total": 70
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.10",
+  "python3 3.9.4 stdlib (scripts/nopcommerce_graph.py, scripts/nopcommerce_contract_stability.py, scripts/git_cci.py)",
+  "grep (BSD)"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "The 32 plugins form a clean compiler-enforced star: 32 declared edges, 32 actual, 0 violations, 0 cycles, no plugin-to-plugin compile reference, and change coupling stays low (CCI 0.10 at n50, 0.115 at n200, 0.115 over 12 months). The star hides where the coupling sits: every plugin depends on an unpartitioned core that holds about 75% of mapped files and exposes 2620 public and 0 internal types, so dependency attraction is 0.97, file-level Newman Q is 0.148, and the API boundary ratio of 1.0 is saturated by an unnarrowed surface. Sampled integration is mostly contract-level (ISI 0.90, 18 of 20, unverified first pass), with model coupling where core entities cross the boundary.",
+ "caveats": "Violations are 0 by construction: the declared graph and the compile graph are the same artifact, so the rate measures that the compiler works, not design conformance; namespace-level reach into the application presentation layer (135 sites into Nop.Web) is legal under the declared reference. The residual core is one node; all fan, attraction, instability, and concentration values describe a star around an undesigned remainder (named-only variants are in metrics.json). API boundary ratio is computed from language visibility and is structurally 1.0 (no internal types in the core, no contracts project). Contract stability crosses the 4.90 to 5.00 major boundary; 5 plugins exist only at the newer tag and Payments.Manual only at the older one. Actual graph is a source scan without a build: nested types and partially qualified names are unresolved, and Razor files are scanned without blanking quoted attribute text (216 of 2214 sites are Razor). Runtime channels are counted separately and not merged: DI registrations (58 plugin sites, 6 on core service types), IConsumer<T> event subscriptions (114 in plugins), plugin SystemName string literals (7 core to plugin, 1 plugin to plugin), type-name strings for scheduled tasks (3, own-module), reflection-based plugin loading in the core (30 reflection call sites), widget-zone constants (76 sites); Razor view overrides by path convention and localization resource keys are not countable statically. ISI is an unverified LLM first pass on 20 sites (Wilson 95% 0.699 to 0.972); 8 sites are contract only under the Section 4 utility convention. CCI: merge-commit landing, PR linkage 6%, per-PR variant not computable. clone_date is the measurement clone (2026-11-18); map and screening facts were frozen at the 2026-07-17 clone of the same SHA. No architecture tests exist to run; dotnet SDK absent on the host."
+}

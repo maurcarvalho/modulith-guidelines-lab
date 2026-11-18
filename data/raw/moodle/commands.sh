@@ -122,3 +122,107 @@ EOF
 ls .github/workflows/                                        # push.yml = grunt + jest + phpunit; no boundary job
 git ls-files | grep -iE 'deptrac|phpstan|psalm'              # only vendored composer/pcre PHPStan helpers
 grep -rl --include=version.php 'plugin->dependencies' public/ | grep -v tests/ | grep -v google2-service | wc -l  # 33 plugins declare deps
+
+# =============================================================================
+# Phase: FULL EVALUATION, held-out replication (analysis/EXTENSION-PLAN.md E1)
+# Repo: moodle/moodle   Clone URL: https://github.com/moodle/moodle.git
+# Pinned SHA: 23f47c2e4349231defd8cf56935558e41242ea8e   Clone date: 2026-07-17
+# Evaluation date: 2026-11-18. Execute from the lab root (the screening block
+# above ends inside workdir/moodle: `cd ../..` first when replaying in one go).
+# Tools: git 2.50.1, python3.13 3.13.0 (stdlib only). No PHP toolchain on the
+# measurement host (php, composer, deptrac absent), so the graph is a Python
+# token scan graded scan-verified. Frozen map consumed as is; never revised.
+# =============================================================================
+cd ../..
+git -C workdir/moodle rev-parse HEAD      # 23f47c2e4349231defd8cf56935558e41242ea8e
+
+# --- 9. Actual + declared graph, graph health, sampling, ISI frame -------------
+python3.13 scripts/moodle_graph.py --selftest      # lexer/reference self-check
+python3.13 scripts/moodle_graph.py workdir/moodle data/raw/moodle
+# -> metrics_graph.json, graph.json, sites.json, sampled.json, isi_candidates.json
+# asserts the map's exclude globs reproduce files_app.txt exactly (13,383 files);
+# 8,942 PHP files scanned; 7,469 classes + 3,760 functions indexed (4 + 5
+# ambiguous names dropped, 286 class aliases); 21,646 named->named sites.
+# edges_actual 1884, edges_declared 127 (43 version.php + 84 subplugin-owner),
+# violations 1778 (0.9437; transitive variant identical), declared_unused 21,
+# guarded 15, SCCs 3 (75/3/2), median fan-in 0 / fan-out 3, instability 0.8808,
+# attraction 0.9979 (core_privacy 467/468), newman_q 0.1406, complexity
+# concentration 16.8532 (full map), seed 20261118 for sampling and ISI draw.
+# Spot verification (scan-verified tier): 12 random edges (seed 7), one site
+# each, read against the source line: 12/12 correct; the 20 ISI sites were read
+# in context as well: 20/20 real references to the resolved target.
+python3.13 - <<'PY'
+import json, random
+s = json.load(open('data/raw/moodle/sites.json'))['sites']
+r = random.Random(7)
+for k in r.sample(sorted(s), 12):
+    f, l, kind, sym, t = r.choice(s[k])
+    print(k, f, l, kind, sym, '=>', t, '|', open('workdir/moodle/' + f, errors='replace').read().split('\n')[l - 1].strip()[:150])
+PY
+
+# --- 10. Runtime-coupling channels (counted, never merged into edges) ----------
+python3.13 scripts/moodle_channels.py workdir/moodle data/raw/moodle/channels.json
+
+# --- 11. CCI (Amendment 2: standard bot pattern + AMOS bot service account) ----
+# CCI-stage map derived MECHANICALLY from the frozen map: same 468 modules and
+# globs, ordered longest-prefix-first (git_cci.py is first-match), residual core
+# globs LAST; excludes = map excludes minus the three tests/fixtures globs
+# (module-owned tests count for CCI).
+python3.13 - <<'PY'
+import json
+mm = json.load(open('data/module-maps/moodle.json'))
+mods = dict(sorted(mm['modules'].items(), key=lambda kv: -len(kv[1][0])))
+mods['core'] = ['public/**', 'admin/**', 'scripts/**', 'lib/**', 'index.php', 'config-dist.php']
+excl = [g for g in mm['exclude'] if g not in ('**/tests/**', '**/test/**', '**/fixtures/**')]
+json.dump({"repo": "moodle/moodle", "url": "https://github.com/moodle/moodle.git",
+           "sha": "23f47c2e4349231defd8cf56935558e41242ea8e", "clone_date": "2026-07-17",
+           "derived_from": "data/module-maps/moodle.json (order and residual globs only; no module added, removed, or re-scoped)",
+           "modules": mods, "exclude": excl, "residual": "core"},
+          open('data/raw/moodle/cci_map.json', 'w'), indent=1)
+PY
+python3.13 scripts/git_cci.py --repo workdir/moodle --map data/raw/moodle/cci_map.json \
+  --pin-date 2026-07-17 --apply-excludes \
+  --exclude-authors '\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|amos@moodle\.org|AMOS bot' \
+  > data/raw/moodle/cci.json
+# -> n50 0.36, n200 0.32, months12 0.2574 (1,958 commits); 1,226 bot commits
+#    excluded; PR linkage 0.0 in every window => per_pr n/c no-pr-linkage.
+# Path check for the 12-month window (tree moved under public/ on 2025-07-12,
+# before the window): no pre-restructure module paths appear in the window.
+git -C workdir/moodle log --since=2025-07-17 --no-merges --no-renames --name-only --pretty=format: \
+  | grep -v '^$' | awk -F/ '{print ($1=="public"?"public":$1"/"$2)}' | sort | uniq -c | sort -rn | head -25
+
+# --- 12. Contract stability (two latest minor tags: v5.1.0 vs v5.2.0) ----------
+git -C workdir/moodle tag --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -8
+# patch releases (v5.2.1, v5.1.1-5) skipped per playbook tag rule. Sparse
+# worktrees fetch only the 20 sampled module directories.
+DIRS=$(python3.13 -c "
+import json
+s=json.load(open('data/raw/moodle/sampled.json'))['sampled']; m=json.load(open('data/module-maps/moodle.json'))['modules']
+print(' '.join(m[x][0][:-3] for x in s))")
+for T in v5.1.0 v5.2.0; do
+  git -C workdir/moodle worktree add --no-checkout ../moodle-tag-$T $T
+  git -C workdir/moodle-tag-$T sparse-checkout set --no-cone $(for d in $DIRS; do echo "/$d/"; done)
+  git -C workdir/moodle-tag-$T checkout -q $T
+done
+python3.13 scripts/moodle_contract_stability.py workdir/moodle-tag-v5.1.0 workdir/moodle-tag-v5.2.0 \
+  data/raw/moodle/sampled.json data/raw/moodle/contract_stability.json    # 923/955 = 0.9665
+for T in v5.1.0 v5.2.0; do git -C workdir/moodle worktree remove --force ../moodle-tag-$T; done
+
+# --- 13. Study A adoption evidence (data/raw/moodle/adoption.json) -------------
+ls workdir/moodle/.github workdir/moodle/.github/workflows
+git -C workdir/moodle ls-files | grep -iE 'codeowners' || true                 # none
+git -C workdir/moodle grep -liE 'opentelemetry|prometheus|statsd' -- 'public/*.php' composer.json config-dist.php
+git -C workdir/moodle grep -n -iE 'setAttribute|component' -- public/lib/classes/telemetry.php || true   # none
+git -C workdir/moodle grep -liE '\bsaga\b|outbox|compensat' -- 'public/*.php' | grep -vE '/tests/|/lang/'
+git -C workdir/moodle ls-files 'public/*db/install.xml' | grep -v tests | wc -l   # 83
+git -C workdir/moodle ls-files 'public/*db/upgrade.php' | grep -v tests | wc -l   # 130
+cat workdir/moodle/phpcs.xml.dist
+
+# --- 14. ISI (seed 20261118, two-stage site-weighted; protocol step 9) ---------
+# Candidates: data/raw/moodle/isi_candidates.json (step 9 above). Each site read
+# in context and classified with the rulebook decision tree (Section 2) and the
+# Section 4 utility convention -> data/raw/moodle/isi-sample.md:
+# 14 contract / 5 model / 1 functional / 0 intrusive = ISI 0.70; verified_share 0.0.
+
+# --- 15. Assemble metrics.json ---------------------------------------------------
+python3.13 data/raw/moodle/assemble_metrics.py

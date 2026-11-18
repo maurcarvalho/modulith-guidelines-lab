@@ -1,0 +1,238 @@
+{
+ "repo": "odoo/odoo",
+ "url": "https://github.com/odoo/odoo.git",
+ "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+ "clone_date": "2026-07-17",
+ "group": "A",
+ "evaluation": "held-out replication (analysis/EXTENSION-PLAN.md E1); frozen screening map consumed unchanged; measured 2026-11-18",
+ "loc_total": 12300950,
+ "loc_application": 1332932,
+ "loc_by_language": {
+  "Python": 430092,
+  "XML": 429261,
+  "JavaScript": 413886,
+  "SCSS": 50251,
+  "CSS": 4841,
+  "TypeScript": 2523,
+  "HTML": 857,
+  "Sass": 463,
+  "XSLT": 260,
+  "SQL": 498
+ },
+ "mechanism_claimed": "addons/*/__manifest__.py (depends field), loaded along the declared graph by the module loader",
+ "ground_truth_found": true,
+ "modules_declared": 611,
+ "modules_detected": 611,
+ "module_map_coverage": 0.989,
+ "module_map_coverage_note": "reproduced from git ls-files through the frozen map: 19,595 named / 210 residual files (data/raw/odoo/graph.json mapped_files)",
+ "edges_declared": 1275,
+ "edges_declared_transitive_closure": 12527,
+ "edges_actual": 426,
+ "edges_actual_note": "named->named Python-import edges (762 import sites; grimp plus 3 ast-supplement sites in path-loaded migration scripts); 568 named->residual and 1 residual->named edges recorded separately in graph.json",
+ "violations": 135,
+ "violation_rate": 0.3169,
+ "violations_scope": "full graph (all 426 edges; mechanical, no sampling)",
+ "violations_transitive_variant": {
+  "violations": 11,
+  "violation_rate": 0.0258,
+  "note": "124 of the 135 direct violations import an addon that is a transitive declared dependency; 11 edges are outside the closure (account->base_vat, crm->iap, html_editor->iap, html_editor->mail, l10n_tr_nilvera_edispatch->account_edi_ubl_cii, mass_mailing->base_import, microsoft_outlook->google_gmail, payment->payment_mercado_pago, payment->payment_stripe, rating->portal, website->iap)"
+ },
+ "violations_loader_normalized_variant": 135,
+ "guarded_violations": 61,
+ "guarded_violations_note": "rule fixed before extraction: a violation is guarded when its SOURCE addon is `auto_install` (the ecosystem's optional-integration idiom); 394 of the 611 addons are auto_install, so the flag is broad. Per-edge annotations in metrics_graph.json violations_detail (the frozen map file is not edited in the held-out pass)",
+ "declared_unused_edges": 984,
+ "declared_unused_note": "984 of 1,275 declared edges carry no Python import: declared coupling runs mainly through the registry and XML data channels (string_reference_channels), not through imports",
+ "cycles": 1,
+ "largest_cycle_size": 3,
+ "cycles_detail": {
+  "actual_scc": [
+   "payment",
+   "payment_mercado_pago",
+   "payment_stripe"
+  ],
+  "declared_graph_sccs": 0,
+  "note": "the one import cycle is payment <-> payment_mercado_pago / payment_stripe (addons/payment/models/res_country.py imports two provider addons that depend on payment); the declared graph is acyclic"
+ },
+ "fan_in_max": 144,
+ "fan_in_max_module": "account",
+ "fan_out_max": 6,
+ "fan_out_max_module": "account",
+ "median_fan_in": 0,
+ "median_fan_out": 1,
+ "fan_in_median": 0,
+ "fan_out_median": 1,
+ "instability_mean": 0.8512,
+ "instability_modules_with_edges": 330,
+ "newman_q": 0.1826,
+ "newman_q_note": "file-level undirected deduped import graph (17,038 edges over 5,834 mapped Python modules) under the map partition (611 named + residual community); addon->framework imports depress Q",
+ "dependency_attraction": 0.2357,
+ "dependency_attraction_module": "account (fan-in 144 of 611)",
+ "declared_graph_health_variant": {
+  "edges": 1275,
+  "cycles": 0,
+  "scc_sizes": [],
+  "largest_cycle": [],
+  "fan_in_max": 152,
+  "fan_in_max_module": "account",
+  "fan_out_max": 11,
+  "fan_out_max_module": "website",
+  "fan_in_median": 0,
+  "fan_out_median": 2,
+  "instability_mean": 0.772,
+  "instability_modules_with_edges": 611,
+  "dependency_attraction": 0.2488
+ },
+ "complexity_concentration": 32.0287,
+ "complexity_concentration_scope": "full graph (611 addons; scripted pass). Proxy, adapter delta: no public-surface convention, so surface = top-level non-underscore defined symbols in the addon's mapped .py files; max = base (287) vs mean 8.96 (5,475 symbols / 611). Many localization addons define 0-2 Python symbols, which drives the ratio. Sampled-20 variant: 5.5674",
+ "complexity_concentration_sampled_20": 5.5674,
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "addon __init__.py files import submodules for registration and curate no exports (no __all__); deep imports such as odoo.addons.account.models.chart_template are the norm; the absence is a Study A datum",
+ "contract_stability": {
+  "nc": "no-release-tags"
+ },
+ "contract_stability_note": "git tag lists 0 tags in the clone; Odoo releases are branches, not tags",
+ "isi": {
+  "value": 0.8,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 16,
+   "model": 0,
+   "functional": 4,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "frame": "all 426 named->named import edges (762 sites)",
+  "convention": "analysis/ISI_Classification_Rulebook.md decision tree incl. Section 4 utility convention",
+  "utility_sites": 5,
+  "note": "unverified LLM first pass; 6 of 20 draws are localization addons importing account's chart-template registration decorator; the sample covers Python-import sites only, the registry channels are outside the frame"
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "god_modules_note": "median fan-in = 0 (most addons are never imported), so the 3x-median rule is inert on the fan-in side; 77 addons would be flagged (metrics_graph.json)",
+ "cci": {
+  "n50": 0.12,
+  "n200": 0.12,
+  "months12": 0.2039,
+  "per_pr": 0.1765,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 10015,
+   "per_pr_units": 34
+  },
+  "per_pr_detail": {
+   "repo": "odoo/odoo",
+   "url": "https://github.com/odoo/odoo.git",
+   "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+   "clone_date": "2026-07-17",
+   "linkage": "commit-body trailers `closes odoo/odoo#N` / `Part-of: odoo/odoo#N`",
+   "map": "data/raw/odoo/cci_map.json (--apply-excludes semantics)",
+   "n50": {
+    "commits": 50,
+    "pr_linkage_share": 0.98,
+    "per_pr_units": 34,
+    "multi_module_units": 6,
+    "cci_per_pr": 0.1765
+   },
+   "n200": {
+    "commits": 200,
+    "pr_linkage_share": 0.975,
+    "per_pr_units": 176,
+    "multi_module_units": 24,
+    "cci_per_pr": 0.1364
+   },
+   "months12": {
+    "commits": 10015,
+    "pr_linkage_share": 0.992,
+    "per_pr_units": 8651,
+    "multi_module_units": 1869,
+    "cci_per_pr": 0.216
+   }
+  },
+  "per_pr_note": "PR linkage lives in commit-body trailers (closes odoo/odoo#N, Part-of: odoo/odoo#N; share 0.98 / 0.975 / 0.992 per window), not in subject suffixes, so scripts/git_cci.py reports pr_linkage_share 0; scripts/odoo_cci_per_pr.py groups by the trailer with the same denominator and bot rules",
+  "named_only_variant": {
+   "n50": 0.12,
+   "n200": 0.12,
+   "months12": 0.2004,
+   "months12_commits": 9781
+  },
+  "bot_commits_excluded": 859,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|c3p@odoo\\.com|robodoo@odoo\\.com|26houseRobot",
+  "qualifying_commits": 131474,
+  "all_history": {
+   "commits_counted": 131474,
+   "multi_module": 22939,
+   "cci": 0.1745,
+   "pr_linkage_share": 0.001
+  },
+  "exclusions_note": "CCI map data/raw/odoo/cci_map.json derived mechanically from the frozen map: module-owned tests re-included, i18n/demo/static-lib/docs/test addons/iot addons still excluded, residual odoo-framework-core counted as a unit (named-only variant alongside)"
+ },
+ "merge_convention": "rebase",
+ "adoption_json_path": "data/raw/odoo/adoption.json",
+ "module_map_path": "data/module-maps/odoo.md",
+ "commands_path": "data/raw/odoo/commands.sh",
+ "string_reference_channels": {
+  "env_model_string_refs": 10797,
+  "inherit_extension": 2922,
+  "relational_comodel_strings": 3989,
+  "xml_external_ids": 24890,
+  "super_calls_in_cross_addon_inherit_classes": 4686,
+  "auto_install_glue_addons": 394
+ },
+ "string_reference_by_scope": {
+  "env_model_string_refs": {
+   "cross_declared_transitive": 3989,
+   "same_addon": 4280,
+   "cross_declared_direct": 2508,
+   "cross_undeclared": 14,
+   "owner_unknown": 6
+  },
+  "inherit_extension": {
+   "cross_declared_transitive": 1475,
+   "cross_declared_direct": 1273,
+   "same_addon": 171,
+   "owner_unknown": 3
+  },
+  "relational_comodel_strings": {
+   "cross_declared_transitive": 1299,
+   "same_addon": 1877,
+   "cross_declared_direct": 813
+  },
+  "xml_external_ids": {
+   "same_addon": 6523,
+   "cross_declared_transitive": 13396,
+   "cross_declared_direct": 4964,
+   "cross_undeclared": 7
+  }
+ },
+ "string_reference_note": "wiring sites in mapped non-excluded files of the 611 addons, never merged into edges. Against the declared graph: env['model'] cross-addon 6,511 (14 outside the declared closure), _inherit cross-addon 2,748 (0 outside), comodel strings cross-addon 2,112 (0 outside), XML external IDs cross-addon 18,367 (7 outside). ir.model.access.csv references and JS-side coupling are not counted",
+ "graph_precision": "tool-resolved",
+ "measurement_minutes": {
+  "map": 1,
+  "graph": 5,
+  "cci": 2,
+  "adoption": 2,
+  "isi": 3,
+  "total": 16
+ },
+ "sampled": true,
+ "sampling_criteria": "protocol step 10 (611 modules > 200): 10 most central by unweighted degree (fan-in + fan-out) in the actual named import graph + 10 random, central excluded from the pool, stratified by the frozen map's composition notes (l10n_* prefix; else manifest category Hidden or Hidden/*; else rest), largest-remainder allocation, seed 20261118; allocation l10n 4, hidden_glue 1, rest 5. Central: account, payment, base, portal, mail, web, website, website_sale, iap, account_edi_ubl_cii. Random: web_tour, l10n_us_account, l10n_dk_nemhandel_response, l10n_gn, l10n_bg_ledger, base_automation, account_peppol_advanced_fields, mrp_subcontracting_account, project_hr_expense, pos_mollie. Sample-scoped: the complexity_concentration sampled variant and the per-module channel breakdown (data/raw/odoo/sampled.json). Full-graph (scripted): edges, violations, fans, SCCs, instability, attraction, newman_q, complexity_concentration, channel totals, and the ISI frame",
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10 (screening)",
+  "python3.13 3.13.0",
+  "grimp 3.15",
+  "scripts/odoo_graph.py",
+  "scripts/odoo_metrics.py",
+  "scripts/git_cci.py",
+  "scripts/odoo_cci_per_pr.py"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "All 611 addons declare dependencies (1,275 edges) and the declared graph is acyclic, but only 291 of the 426 observed cross-addon import edges are directly declared (violation rate 0.317; 0.026 against the transitive closure, 11 edges). Import-level health is otherwise good: one 3-addon cycle, dependency attraction 0.236, ISI 0.80 on an unverified 20-site first pass. Most coupling bypasses imports: 6,511 cross-addon env['model'] references and 2,748 cross-addon _inherit extensions, nearly all inside the declared closure, with 12-month CCI at 0.204.",
+ "caveats": "(1) The Python import graph is a minority channel in Odoo: registry and XML channels are counted (string_reference_channels) and never merged into edges, so fans, cycles, attraction, and Q describe imports only. (2) Violations use the literal direct depends; the transitive variant (11) is reported alongside, and the loader does not enforce imports at all. (3) guarded_violations follows the auto_install-source rule, which covers 394 of 611 addons. (4) complexity_concentration uses the defined-symbol proxy and is reported on all 611 addons (32.03); the sampled-20 value is 5.57; near-empty localization addons inflate the full-graph ratio. (5) ISI is an unverified LLM first pass (verified_share 0.0) and samples import sites only. (6) Model ownership for channel scoping is a static _name/_inherit index; 9 references have no owner in the tree. (7) Residual odoo-framework-core is not a designed module; it is a CCI unit in the headline windows (named-only variant: 0.12 / 0.12 / 0.2004). (8) per_pr uses body-trailer linkage, a repo-specific adapter. (9) contract_stability n/c no-release-tags; api_boundary_ratio n/c no-public-surface-convention; god_modules n/c metric-degenerate. (10) Guarded-edge and adapter annotations live in data/raw/odoo/ because the frozen map files are not edited. (11) Invisible channels not counted: super() MRO delegation beyond the 4,686 calls in cross-addon _inherit classes, JS/OWL frontend coupling, ir.model.access.csv references. (12) Not checked: the channel counts come from ast and regex patterns that were not spot-verified site by site (the import graph was: 31 sites read in source); the 14 env and 7 XML references outside the declared closure were listed, not individually confirmed as unguarded.",
+ "measurement_minutes_note": "agent wall-clock on 2026-11-18 (scripted passes run in seconds); total includes protocol reading; screening effort is not included"
+}

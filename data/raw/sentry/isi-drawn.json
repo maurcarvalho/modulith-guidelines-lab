@@ -1,0 +1,209 @@
+{
+ "repo": "getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "seed": 20261118,
+ "frame_sites": 13336,
+ "frame_pairs": 276,
+ "sample": [
+  {
+   "n": 1,
+   "pair_weight": 242,
+   "pair": "uptime->sentry_core",
+   "importer": "src/sentry/uptime/models.py",
+   "imported": "src/sentry/backup/scopes.py",
+   "line": 9,
+   "stmt": "from sentry.backup.scopes import RelocationScope",
+   "nested": false
+  },
+  {
+   "n": 2,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/api/endpoints/organization_coding_agents.py",
+   "imported": "src/sentry/api/base.py",
+   "line": 10,
+   "stmt": "from sentry.api.base import cell_silo_endpoint",
+   "nested": false
+  },
+  {
+   "n": 3,
+   "pair_weight": 88,
+   "pair": "explore->sentry_core",
+   "importer": "src/sentry/explore/endpoints/explore_saved_queries.py",
+   "imported": "src/sentry/features/__init__.py",
+   "line": 11,
+   "stmt": "from sentry import features",
+   "nested": false
+  },
+  {
+   "n": 4,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/github/webhook.py",
+   "imported": "src/sentry/pr_metrics/webhooks.py",
+   "line": 78,
+   "stmt": "from sentry.pr_metrics.webhooks import handle_review as pr_metrics_handle_review",
+   "nested": false
+  },
+  {
+   "n": 5,
+   "pair_weight": 288,
+   "pair": "releases->sentry_core",
+   "importer": "src/sentry/releases/endpoints/project_releases.py",
+   "imported": "src/sentry/apidocs/examples/release_examples.py",
+   "line": 29,
+   "stmt": "from sentry.apidocs.examples.release_examples import ReleaseExamples",
+   "nested": false
+  },
+  {
+   "n": 6,
+   "pair_weight": 168,
+   "pair": "sentry_core->hybridcloud",
+   "importer": "src/sentry/middleware/integrations/parsers/vercel.py",
+   "imported": "src/sentry/hybridcloud/outbox/category.py",
+   "line": 7,
+   "stmt": "from sentry.hybridcloud.outbox.category import WebhookProviderIdentifier",
+   "nested": false
+  },
+  {
+   "n": 7,
+   "pair_weight": 430,
+   "pair": "sentry_apps->sentry_core",
+   "importer": "src/sentry/sentry_apps/api/bases/sentryapps.py",
+   "imported": "src/sentry/api/authentication.py",
+   "line": 13,
+   "stmt": "from sentry.api.authentication import ClientIdSecretAuthentication, JWTClientSecretAuthentication",
+   "nested": false
+  },
+  {
+   "n": 8,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/services/repository/impl.py",
+   "imported": "src/sentry/models/projectcodeowners.py",
+   "line": 22,
+   "stmt": "from sentry.models.projectcodeowners import ProjectCodeOwners",
+   "nested": false
+  },
+  {
+   "n": 9,
+   "pair_weight": 125,
+   "pair": "feedback->sentry_core",
+   "importer": "src/sentry/feedback/endpoints/error_page_embed.py",
+   "imported": "src/sentry/options/__init__.py",
+   "line": 17,
+   "stmt": "from sentry import options as sentry_options",
+   "nested": false
+  },
+  {
+   "n": 10,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/gitlab/webhooks.py",
+   "imported": "src/sentry/api/api_owners.py",
+   "line": 19,
+   "stmt": "from sentry.api.api_owners import ApiOwner",
+   "nested": false
+  },
+  {
+   "n": 11,
+   "pair_weight": 182,
+   "pair": "sentry_core->issues",
+   "importer": "src/sentry/tasks/llm_issue_detection/detection.py",
+   "imported": "src/sentry/issues/grouptype.py",
+   "line": 17,
+   "stmt": "from sentry.issues.grouptype import (",
+   "nested": false
+  },
+  {
+   "n": 12,
+   "pair_weight": 11,
+   "pair": "workflow_engine->notifications",
+   "importer": "src/sentry/workflow_engine/migration_helpers/issue_alert_conditions.py",
+   "imported": "src/sentry/notifications/types.py",
+   "line": 5,
+   "stmt": "from sentry.notifications.types import AssigneeTargetType",
+   "nested": false
+  },
+  {
+   "n": 13,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/api/endpoints/organization_repository_settings.py",
+   "imported": "src/sentry/models/organization.py",
+   "line": 12,
+   "stmt": "from sentry.models.organization import Organization",
+   "nested": false
+  },
+  {
+   "n": 14,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/datadog/integration.py",
+   "imported": "src/sentry/shared_integrations/exceptions/__init__.py",
+   "line": 42,
+   "stmt": "from sentry.shared_integrations.exceptions import IntegrationConfigurationError",
+   "nested": false
+  },
+  {
+   "n": 15,
+   "pair_weight": 23,
+   "pair": "incidents->users",
+   "importer": "src/sentry/incidents/endpoints/serializers/workflow_engine_combined.py",
+   "imported": "src/sentry/users/services/user/__init__.py",
+   "line": 18,
+   "stmt": "from sentry.users.services.user import RpcUser",
+   "nested": false
+  },
+  {
+   "n": 16,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/msteams/actions/form.py",
+   "imported": "src/sentry/utils/forms.py",
+   "line": 11,
+   "stmt": "from sentry.utils.forms import set_field_choices",
+   "nested": false
+  },
+  {
+   "n": 17,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/slack/message_builder/issues.py",
+   "imported": "src/sentry/services/eventstore/models.py",
+   "line": 63,
+   "stmt": "from sentry.services.eventstore.models import Event, GroupEvent",
+   "nested": false
+  },
+  {
+   "n": 18,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/slack/utils/users.py",
+   "imported": "src/sentry/models/organization.py",
+   "line": 17,
+   "stmt": "from sentry.models.organization import Organization",
+   "nested": false
+  },
+  {
+   "n": 19,
+   "pair_weight": 1584,
+   "pair": "integrations->sentry_core",
+   "importer": "src/sentry/integrations/jira_server/client.py",
+   "imported": "src/sentry/identity/services/identity/model.py",
+   "line": 13,
+   "stmt": "from sentry.identity.services.identity.model import RpcIdentity",
+   "nested": false
+  },
+  {
+   "n": 20,
+   "pair_weight": 7,
+   "pair": "snuba->incidents",
+   "importer": "src/sentry/snuba/tasks.py",
+   "imported": "src/sentry/incidents/models/alert_rule.py",
+   "line": 179,
+   "stmt": "from sentry.incidents.models.alert_rule import AlertRule",
+   "nested": true
+  }
+ ]
+}

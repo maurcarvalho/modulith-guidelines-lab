@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "repo": "dnnsoftware/Dnn.Platform",
+  "url": "https://github.com/dnnsoftware/Dnn.Platform.git",
+  "sha": "cd16387d02cbb224fd187f68efa034b352b09c8d",
+  "clone_date": "2026-07-17"
+ },
+ "boundary_decl": "manifest+csproj",
+ "boundary_enforcement": "structural",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "whole-repo",
+ "observability": "none",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "36 first-party .dnn package manifests declare the extension units (data/screening/dnn.json); csproj ProjectReference elements declare the compile graph: 7 module-level edges among the 31 named modules, 30 named modules reference the residual core; one manifest managedPackage dependency names a sibling package (Dnn.PersonaBar.Extensions.dnn -> Dnn.PersonaBar.UI)",
+  "boundary_enforcement": "MSBuild resolves ProjectReference at compile time; no NetArchTest/ArchUnitNET (grep of *.csproj and *.props: no matches), so there is no architecture-test project to run; dotnet SDK not installed on the measurement host and no build was attempted",
+  "boundary_ci_blocking": ".github/workflows/ci.yml 'Build and Validate' runs build.ps1 (Cake) on pull_request and then the unit tests; a compile failure fails the job (screening fact, re-read at HEAD)",
+  "codeowners_per_module": "no CODEOWNERS at the repo root or under .github/",
+  "lint_budgets_per_module": "root .editorconfig, stylecop.json and Directory.Build.props apply repo-wide; the only nested .editorconfig files are for the two test trees and two frontend packages (ResourceManager.Web, Styles.Web), not per-module analyzer budgets",
+  "schema_separation": "module-owned SQL install/upgrade scripts (*.SqlDataProvider) in 9 named modules: HTML 19, PersonaBar.Extensions 11, DnnExportImport 6, AuthServices.Jwt 3, Provider.CKEditor 3, ResourceManager 2, Groups 1, Journal 1, PersonaBar.UI 1; all tables live in the one shared site database (object-qualifier prefix), so this is migration ownership, not schema isolation",
+  "versioned_contracts": "no version fields on cross-module contract types and no schema registry; .dnn manifests carry package versions and CoreVersion minimums (a platform-compatibility declaration, not a contract version)",
+  "compensation_logic": "grep -rliE 'outbox|saga|compensat' over non-test C#: one hit (Library/Entities/Urls/RewriteController.cs, the word in an unrelated sense); no outbox or saga implementation",
+  "ci_scope": "ci.yml builds the whole solution through one Cake target for every pull request; no path filters or affected-only builds (azure-pipelines.yml likewise a single pipeline)",
+  "observability": "no OpenTelemetry, prometheus-net, App.Metrics or statsd package reference in any csproj, props or packages.config; logging through the bundled log4net wrapper (DotNetNuke.Instrumentation)",
+  "observability_module_attributed": "n/a: no metrics instrumentation to attribute"
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "repo": "frappe/erpnext",
+ "url": "https://github.com/frappe/erpnext.git",
+ "sha": "ca5bec2b77b34c92f48eaa89ab258806c952dd3b",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "study": "held-out replication (extension E1); not part of the 30-repository corpus",
+ "loc_total": 1544152,
+ "loc_application": 276665,
+ "loc_by_language": {
+  "Python": 180078,
+  "JavaScript": 69393,
+  "TypeScript": 16334,
+  "HTML": 7744,
+  "SCSS": 1959,
+  "CSS": 1157
+ },
+ "mechanism_claimed": "apps on Frappe (ground truth: modules per doctype; hooks.py)",
+ "ground_truth_found": true,
+ "modules_declared": 21,
+ "modules_detected": 21,
+ "module_map_coverage": 0.7812,
+ "residual_module": "core (erpnext/controllers shared kernel, patches, public, templates, www, top-level erpnext/*.py, banking/); a graph node, not a designed module",
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 92,
+ "edges_actual_named_only": 71,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 14,
+ "cycle_members": [
+  [
+   "accounts",
+   "assets",
+   "buying",
+   "core",
+   "crm",
+   "manufacturing",
+   "projects",
+   "regional",
+   "selling",
+   "setup",
+   "stock",
+   "subcontracting",
+   "support",
+   "utilities"
+  ]
+ ],
+ "fan_in_max": 13,
+ "fan_in_median": 1.5,
+ "fan_out_max": 9,
+ "fan_out_median": 4.0,
+ "median_fan_in": 1.5,
+ "median_fan_out": 4.0,
+ "instability_mean": 0.6085,
+ "newman_q": 0.3852,
+ "newman_q_detail": {
+  "file_nodes": 1959,
+  "file_edges": 1548
+ },
+ "dependency_attraction": 0.5909,
+ "dependency_attraction_note": "max fan-in 13 of 22 partition nodes at core (residual); accounts and stock follow at 12",
+ "named_only_variant": {
+  "note": "residual node and its edges dropped (21 nodes)",
+  "edges": 71,
+  "cycles": 1,
+  "largest_cycle_size": 13,
+  "median_fan_in": 1,
+  "median_fan_out": 3,
+  "instability_mean": 0.6015,
+  "dependency_attraction": 0.5238,
+  "max_fan_in_module": "accounts",
+  "newman_q": 0.4726
+ },
+ "grimp_skipped_supplement": {
+  "note": "files in directories without __init__.py are invisible to grimp; parsed with ast (absolute erpnext.* imports, longest known module prefix); reported only, NOT merged into the canonical graph",
+  "files_skipped_by_grimp": 399,
+  "files_skipped_per_module": {
+   "accounts": 7,
+   "core": 390,
+   "regional": 1,
+   "stock": 1
+  },
+  "module_edges_seen": {
+   "core->accounts": 47,
+   "core->assets": 2,
+   "core->manufacturing": 2,
+   "core->regional": 20,
+   "core->selling": 2,
+   "core->setup": 30,
+   "core->stock": 35,
+   "core->utilities": 4
+  },
+  "module_edges_not_in_canonical": [
+   [
+    "core",
+    "assets"
+   ],
+   [
+    "core",
+    "manufacturing"
+   ],
+   [
+    "core",
+    "regional"
+   ]
+  ]
+ },
+ "complexity_concentration": 6.1624,
+ "complexity_concentration_detail": {
+  "proxy": "path-derived defined-symbol surface (top-level def/class, ast); no public-surface convention, adapter delta: path-derived surface proxies the metric",
+  "largest": "accounts",
+  "surfaces": {
+   "accounts": 1456,
+   "assets": 164,
+   "bulk_transaction": 4,
+   "buying": 168,
+   "communication": 2,
+   "core": 895,
+   "crm": 125,
+   "edi": 19,
+   "erpnext_integrations": 18,
+   "maintenance": 7,
+   "manufacturing": 485,
+   "portal": 7,
+   "projects": 91,
+   "quality_management": 21,
+   "regional": 97,
+   "selling": 220,
+   "setup": 203,
+   "stock": 1049,
+   "subcontracting": 30,
+   "support": 85,
+   "telephony": 9,
+   "utilities": 43
+  },
+  "named_only_variant": 7.1057
+ },
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "@frappe.whitelist marks HTTP-exposed endpoints for the JS client (805 functions), not an inter-module public surface; __init__.py files carry no export convention",
+ "contract_stability": 0.9992,
+ "contract_stability_detail": {
+  "proxy": "path-derived defined-symbol surface (top-level def/class, ast)",
+  "prev_tag": "v16.27.0",
+  "curr_tag": "v16.28.0",
+  "prev_symbols": 4777,
+  "curr_symbols": 4799,
+  "retained": 4773,
+  "note": "two latest repo-global semver minors at the pin (prerelease and assets-* tags skipped); the minors are two days apart (2026-07-13, 2026-07-15) on the version-16 line, so the value reflects a weekly release cadence, not cross-major discipline"
+ },
+ "isi": {
+  "value": 0.55,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 11,
+   "model": 2,
+   "functional": 7,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "utility_sites": 10,
+  "pre_convention_value": 0.05,
+  "note": "unverified LLM first pass; 8 of 20 sites are `import erpnext` package-root helpers (residual core); frame is Python import sites, the string-resolved channel is outside it"
+ },
+ "god_modules": [
+  "accounts",
+  "buying",
+  "core",
+  "selling",
+  "setup",
+  "stock",
+  "subcontracting",
+  "utilities"
+ ],
+ "god_modules_note": "22 nodes, median fan-in 1.5, median fan-out 4.0; rule fan-in > 4.5 or fan-out > 12; all eight qualify on fan-in",
+ "cci": {
+  "n50": 0.28,
+  "n200": 0.19,
+  "months12": 0.148,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 4087,
+   "per_pr_units": 0
+  },
+  "pr_linkage_share": {
+   "n50": 0.3,
+   "n200": 0.21,
+   "months12": 0.1561
+  },
+  "all_history": {
+   "cci": 0.1977,
+   "commits_counted": 32112
+  },
+  "bot_commits_excluded": 1267,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|mergify|MochaMind|Frappe PR Bot|frappe-pr-bot",
+  "total_nonmerge_commits": 41303,
+  "variants": {
+   "named_only": {
+    "n50": 0.18,
+    "n200": 0.125,
+    "months12": 0.0998,
+    "months12_commits": 3669,
+    "file": "data/raw/erpnext/cci_named_only.json"
+   }
+  }
+ },
+ "merge_convention": "merge-commit",
+ "adoption_json_path": "data/raw/erpnext/adoption.json",
+ "module_map_path": "data/module-maps/erpnext.md",
+ "commands_path": "data/raw/erpnext/commands.sh",
+ "string_reference_channels": {
+  "py_get_doc_doctype_strings_cross_module": 366,
+  "py_get_all_doctype_strings_cross_module": 440,
+  "py_db_get_value_doctype_strings_cross_module": 1130,
+  "py_query_builder_doctype_strings_cross_module": 541,
+  "py_raw_sql_tab_refs_cross_module": 294,
+  "hooks_dotted_paths": 130,
+  "hooks_dotted_paths_cross_module": 104,
+  "js_whitelisted_method_strings": 777,
+  "js_whitelisted_method_strings_cross_module": 296,
+  "py_dotted_path_strings_outside_hooks_cross_module": 5,
+  "doctype_json_link_fields": 2493,
+  "doctype_json_link_fields_cross_module": 1098,
+  "doctype_json_dynamic_link_fields": 78,
+  "whitelisted_functions_defined": 805
+ },
+ "string_channels_note": "counts only, never merged into graph edges; cross_module counts treat the residual core as a module (named-to-named subsets and top pairs in data/raw/erpnext/channels.json). The four Python document/query API families sum to 2477 cross-module DocType-name string sites against 744 cross-module import sites",
+ "graph_precision": "tool-resolved",
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 4,
+  "cci": 1,
+  "adoption": 2,
+  "isi": 3,
+  "total": 10,
+  "note": "agent wall-clock, automated run; map frozen at screening; graph includes the channel counts and surface proxy"
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.10 (screening outputs reused)",
+  "python3.13 3.13.0",
+  "grimp 3.15",
+  "scripts/erpnext_graph.py",
+  "scripts/erpnext_channels.py",
+  "scripts/git_cci.py",
+  "scripts/erpnext_isi_sample.py"
+ ],
+ "detail_files": {
+  "graph": "data/raw/erpnext/graph.json",
+  "sites": "data/raw/erpnext/sites.jsonl",
+  "channels": "data/raw/erpnext/channels.json",
+  "cci": [
+   "data/raw/erpnext/cci.json",
+   "data/raw/erpnext/cci_named_only.json",
+   "data/raw/erpnext/cci_map.json",
+   "data/raw/erpnext/cci_map_named.json"
+  ],
+  "contract_stability": "data/raw/erpnext/contract_stability.json",
+  "isi": [
+   "data/raw/erpnext/isi-sample.md",
+   "data/raw/erpnext/isi-drawn.json",
+   "data/raw/erpnext/isi-classified.json"
+  ],
+  "cloc": [
+   "data/raw/erpnext/cloc_total.json",
+   "data/raw/erpnext/cloc_app.json"
+  ]
+ },
+ "verdict": "partially-modular",
+ "rationale": "Module identity is declared and structurally real (530 DocTypes, zero module-field mismatches; newman_q 0.3852 on the file graph; CCI 0.19 at n200 and 0.148 over 12 months), but no dependency direction is declared or enforced: 14 of 22 partition nodes form one strongly connected component and dependency attraction is 0.5909. ISI is 0.55 on 20 import sites (11 contract, 2 model, 7 functional), with 10 of the 11 contract sites being shared-utility calls. The import graph understates coupling: 2477 cross-module DocType-name string sites and 1098 cross-module Link fields sit outside it.",
+ "caveats": "Held-out replication, ISI unverified (verified_share 0.0). No declared graph: violations, violation_rate, declared_unused_edges, guarded_violations are n/c no-declared-graph. Residual core (coverage 0.7812) is a graph node and holds the maximum fan-in; named-only variants are recorded. grimp cannot see directories without __init__.py: 399 files (390 in the residual, mostly erpnext/patches/v*/; 9 in named modules) are outside the canonical graph; an ast supplement shows they would add 3 module edges (core to assets, manufacturing, regional), reported but not merged. Static imports miss this framework's main coupling channel: DocType-name strings in the document/query API, raw-SQL tab references, hooks.py dotted paths, whitelisted method strings called from JS, and DocType JSON Link fields are counted in string_reference_channels and never merged into edges; not counted: Dynamic Link targets resolved at runtime (78 fields), DocType-name strings in JS, workspace/dashboard/report JSON links, frappe.get_attr / enqueue with computed paths, and DocType strings held in variables. Framework DocTypes (not defined in this repository) are excluded from cross-module counts. complexity_concentration and contract_stability use the defined-symbol proxy (api_boundary_ratio n/c no-public-surface-convention); contract_stability compares minors two days apart. CCI n50 (0.28) exceeds n200 and 12 months, so the short window is noisy; per-PR CCI is n/c no-pr-linkage (PR-suffix share 0.16 to 0.30 under a merge-commit convention). CCI map adds the residual as a mapped module and applies a lockfile/generated-dir exclude list; module-owned tests count. No sampling."
+}

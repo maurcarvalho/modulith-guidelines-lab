@@ -1,0 +1,30 @@
+{
+ "repo": "netbox-community/netbox",
+ "url": "https://github.com/netbox-community/netbox.git",
+ "sha": "5d05fcc9832b6e039c174ab8afbaa2a9b1ad3579",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "other",
+ "boundary_enforcement": "none",
+ "boundary_ci_blocking": null,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "path-filtered",
+ "observability": "prometheus",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "as recorded at screening (data/screening/netbox.json): Django INSTALLED_APPS (netbox/netbox/settings.py:472-509) plus per-app AppConfig declare 12 first-party app units; identity only, no inter-app dependency edges",
+  "boundary_enforcement": "as recorded at screening: no import-linter config (no .importlinter, no importlinter section in pyproject.toml; setup.cfg and tox.ini absent), no boundary job in .github/workflows; ruff in ci.yml is style-only",
+  "boundary_ci_blocking": "null because boundary_enforcement = none",
+  "codeowners_per_module": "no CODEOWNERS file (.github/ holds ISSUE_TEMPLATE, PULL_REQUEST_TEMPLATE.md, codeql, workflows only)",
+  "lint_budgets_per_module": "single repo-wide [tool.ruff] in pyproject.toml; [tool.ruff.lint.per-file-ignores] (pyproject.toml:262-265) lists three file-level ignores, not per-app budgets",
+  "schema_separation": "Django-native per-app migration ownership (netbox/<app>/migrations/, present by construction); single shared PostgreSQL database (netbox/netbox/settings.py:104-105, DATABASE_ROUTERS empty by default). Tables are tied across apps: 111 string-form relation fields point at another mapped app (of 274 string-form relation fields; a further 34 point at django.contrib.contenttypes), see data/raw/netbox/channels.json",
+  "versioned_contracts": "no inter-module event or schema version fields or registries; the REST and GraphQL APIs face external clients, which does not count per the field definition",
+  "compensation_logic": "rg -il 'outbox|saga|compensat' over netbox/**/*.py matches only netbox/extras/data/iata.py, netbox/extras/data/un_locode.py (data tables) and netbox/utilities/fields.py (unrelated wording); no saga, compensation, or outbox pattern",
+  "ci_scope": ".github/workflows/ci.yml: a 'changes' job (dorny/paths-filter) gates the lint and test jobs on area filters python ('netbox/**/*.py', requirements*.txt, pyproject.toml), frontend, docs; area-level, not module-graph-driven",
+  "observability": "django-prometheus==2.4.0 (requirements.txt:10), 'django_prometheus' in INSTALLED_APPS (netbox/netbox/settings.py:486), Prometheus before/after middleware (settings.py:538-542), custom metrics in netbox/netbox/metrics.py; sentry-sdk is an optional extra (pyproject.toml:31), error tracking only",
+  "observability_module_attributed": "counters are labeled by model name and by view/method (netbox/core/signals.py:159-161,258: model_inserts.labels(instance._meta.model_name); netbox/netbox/metrics.py:19-35), not by app; no app/module label"
+ }
+}

@@ -1,0 +1,237 @@
+{
+  "repo": "moodle/moodle",
+  "url": "https://github.com/moodle/moodle.git",
+  "sha": "23f47c2e4349231defd8cf56935558e41242ea8e",
+  "clone_date": "2026-07-17",
+  "group": "A",
+  "study_arm": "held-out replication (analysis/EXTENSION-PLAN.md E1)",
+  "loc_total": 1942598,
+  "loc_application": 1047305,
+  "loc_by_language": {
+    "PHP": 860509,
+    "JavaScript": 121747,
+    "CSS": 11755,
+    "Mustache": 33380,
+    "SCSS": 16922,
+    "TypeScript": 1654,
+    "HTML": 1159,
+    "XSLT": 130,
+    "Bourne Shell": 36,
+    "Perl": 13
+  },
+  "mechanism_claimed": "plugin architecture: lib/components.json component registry (45 plugin types, 80 subsystems), per-plugin version.php, db/subplugins.json",
+  "ground_truth_found": true,
+  "modules_declared": 468,
+  "modules_detected": 468,
+  "module_map_coverage": 0.7939,
+  "edges_declared": 127,
+  "edges_declared_by_source": {
+    "version.php": 43,
+    "subplugin-owner": 84
+  },
+  "edges_actual": 1884,
+  "violations": 1778,
+  "violation_rate": 0.9437,
+  "violation_variants": {
+    "transitive_closure": {
+      "violations": 1778,
+      "rate": 0.9437
+    },
+    "plugin_to_plugin_only": {
+      "edges": 143,
+      "violations": 37,
+      "rate": 0.2587
+    },
+    "plugin_to_plugin_from_declaring_plugins": {
+      "declaring_plugins": 33,
+      "edges": 38,
+      "violations": 7,
+      "rate": 0.1842
+    },
+    "edges_touching_a_core_subsystem": 1741
+  },
+  "declared_unused_edges": 21,
+  "guarded_violations": 15,
+  "guarded_violations_rule": "a violation edge is guarded when every one of its sites sits at most 15 lines below a class_exists/function_exists/method_exists/file_exists/get_plugin_directory/get_component_directory/is_plugin_enabled/plugin_manager probe (window heuristic on raw source; edge list in graph.json; the frozen module-map log was not annotated because the map is consumed as frozen)",
+  "cycles": 3,
+  "largest_cycle_size": 75,
+  "scc_sizes": [
+    75,
+    3,
+    2
+  ],
+  "fan_in_max": 467,
+  "fan_in_max_module": "core_privacy",
+  "fan_out_max": 36,
+  "fan_out_max_module": "core_course",
+  "fan_in_median": 0.0,
+  "fan_out_median": 3.0,
+  "median_fan_in": 0.0,
+  "median_fan_out": 3.0,
+  "instability_mean": 0.8808,
+  "newman_q": 0.1406,
+  "newman_q_file_edges": 45143,
+  "dependency_attraction": 0.9979,
+  "dependency_attraction_module": "core_privacy (fan-in 467 of 468)",
+  "complexity_concentration": 16.8532,
+  "complexity_concentration_scope": "full map (468 named modules); proxy = defined-symbol surface (classes/interfaces/traits/enums + top-level functions), adapter delta: no public-surface convention; max mod_quiz (286) vs mean 16.97; sampled-20 variant 4.2488",
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
+  "api_boundary_ratio_note": "no declared public surface: no @internal discipline, no Api/ directories, and the \\component\\local\\ namespace is not private in practice (the most-referenced cross-module API in the tree, core_privacy, lives entirely under \\core_privacy\\local\\). Supplementary proxy only, NOT the metric: share of cross-module sites whose target is a classes/ symbol outside \\local\\ or a function in lib.php/externallib.php",
+  "api_boundary_proxy_supplementary": {
+    "public_sites": 15618,
+    "sites_with_known_target_file": 21645,
+    "ratio": 0.7216
+  },
+  "contract_stability": 0.9665,
+  "contract_stability_detail": {
+    "tags": [
+      "v5.1.0",
+      "v5.2.0"
+    ],
+    "prev_symbols": 955,
+    "kept": 923,
+    "mean_of_module_ratios": 0.9759,
+    "modules_nc": [],
+    "scope": "20 sampled modules (10 central + 10 stratified random, seed 20261118)"
+  },
+  "isi": {
+    "value": 0.7,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 14,
+      "model": 5,
+      "functional": 1,
+      "intrusive": 0
+    },
+    "seed": 20261118,
+    "utility_sites": 1,
+    "convention": "analysis/ISI_Classification_Rulebook.md Section 2 decision tree with the Section 4 utility convention; LLM first pass, unverified"
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
+  "god_modules_note": "median fan-in = 0 (most plugins are never referenced by another named module), so the 3x-median rule is inert on the fan-in side; 29 modules exceed 3x the median fan-out (list in metrics_graph.json)",
+  "cci": {
+    "n50": 0.36,
+    "n200": 0.32,
+    "months12": 0.2574,
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 1958,
+      "per_pr_units": {
+        "nc": "no-pr-linkage"
+      }
+    },
+    "pr_linkage_share": {
+      "n50": 0.0,
+      "n200": 0.0,
+      "months12": 0.0
+    },
+    "bot_commits_excluded": 1226,
+    "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|amos@moodle\\.org|AMOS bot",
+    "note": "residual core counts as one unit (precedent of the other residual-bearing maps); CCI map = frozen map reordered longest-prefix-first plus residual globs last (data/raw/moodle/cci_map.json); module-owned tests count; lang, vendored and generated paths excluded. all_history in cci.json is not meaningful: the tree moved under public/ on 2025-07-12, before the 12-month window, so older commits do not match the current paths"
+  },
+  "merge_convention": "merge-commit",
+  "adoption_json_path": "data/raw/moodle/adoption.json",
+  "module_map_path": "data/module-maps/moodle.md",
+  "commands_path": "data/raw/moodle/commands.sh",
+  "string_reference_channels": {
+    "ajax_external_function_calls_cross_component": 240,
+    "ajax_external_function_calls_cross_to_named_module": 5,
+    "ajax_external_function_calls_total": 395,
+    "amd_js_imports_cross_component": 1770,
+    "amd_js_imports_cross_to_named_module": 234,
+    "amd_js_imports_total": 2489,
+    "capability_string_cross_component": 2757,
+    "capability_string_cross_to_named_module": 85,
+    "capability_string_total": 5804,
+    "db_table_api_access_cross_component": 3205,
+    "db_table_api_access_cross_to_named_module": 240,
+    "db_table_api_access_total": 7520,
+    "db_table_sql_access_cross_component": 3432,
+    "db_table_sql_access_cross_to_named_module": 119,
+    "db_table_sql_access_total": 5790,
+    "event_observer_registrations_cross_component": 80,
+    "event_observer_registrations_cross_to_named_module": 10,
+    "event_observer_registrations_total": 91,
+    "event_trigger_sites": 712,
+    "external_functions_declared": 759,
+    "get_string_cross_component": 10456,
+    "get_string_cross_to_named_module": 4632,
+    "get_string_dynamic_component": 351,
+    "get_string_total": 28923,
+    "hook_callback_registrations_cross_component": 58,
+    "hook_callback_registrations_cross_to_named_module": 48,
+    "hook_callback_registrations_total": 67,
+    "hook_dispatch_sites": 102,
+    "include_path_cross_component": 2647,
+    "include_path_cross_to_named_module": 860,
+    "include_path_total": 4523,
+    "include_path_unresolved": 1029,
+    "legacy_callback_dispatch_sites": 316,
+    "mustache_partial_includes_cross_component": 396,
+    "mustache_partial_includes_cross_to_named_module": 58,
+    "mustache_partial_includes_total": 947
+  },
+  "string_reference_note": "site counts over the application scope, never merged into graph edges; *_cross_component = the named component maps to another module (residual core included), *_cross_to_named_module = the target is a named module",
+  "graph_precision": "scan-verified",
+  "graph_scope": {
+    "php_files_scanned": 8942,
+    "app_scope_files": 13383,
+    "graph_languages": "PHP only (JS AMD and Mustache references are counted as channels)"
+  },
+  "symbol_index": {
+    "classes": 7469,
+    "functions": 3760,
+    "ambiguous_class_names_dropped": 4,
+    "ambiguous_function_names_dropped": 5,
+    "class_aliases_indexed": 286
+  },
+  "sites": {
+    "resolved_total_incl_same_module": 147808,
+    "named_to_named": 21646,
+    "named_to_named_by_kind": {
+      "new": 10786,
+      "static": 5371,
+      "type": 2626,
+      "inherit": 2081,
+      "call": 673,
+      "instanceof": 80,
+      "catch": 12,
+      "trait": 11,
+      "qualified": 6
+    },
+    "named_to_core_residual": 80948,
+    "core_residual_to_named": 1857,
+    "resolved_by_namespace_prefix_only": 11
+  },
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 50,
+    "cci": 5,
+    "adoption": 10,
+    "isi": 20,
+    "total": 100
+  },
+  "sampled": true,
+  "sampling_criteria": "protocol step 10 (468 modules > 200): 10 most central by unweighted degree in the actual named graph (core_privacy, core_admin, core_course, core_external, core_user, core_table, core_question, core_cache, core_block, core_courseformat) + 10 random stratified by map composition with largest-remainder allocation {\"block_\": 1, \"core_\": 1, \"mod_\": 1, \"other\": 6, \"qbank_\": 0, \"qtype_\": 0, \"repository_\": 1}, seed 20261118 (block_feedback, core_files, mod_book, auth_oauth2, assignfeedback_comments, filter_urltolink, quizaccess_seb, profilefield_checkbox, tool_installaddon, repository_recent); sampled scope: contract_stability only; full-graph scope: edges, violations, fans, SCCs, instability, attraction, newman_q, complexity_concentration, CCI; ISI frame = all named->named edges",
+  "tools_used": [
+    "git 2.50.1",
+    "python3.13 3.13.0 (stdlib only)",
+    "cloc 2.10 (screening values reused, same SHA)",
+    "scripts/moodle_graph.py",
+    "scripts/moodle_channels.py",
+    "scripts/moodle_contract_stability.py",
+    "scripts/git_cci.py"
+  ],
+  "verdict": "partially-modular",
+  "rationale": "Plugins behave as leaves: only 143 of 1884 named edges run plugin to plugin and 0.2587 of those are undeclared, while 1741 edges touch a core subsystem that cannot be declared, giving violation_rate 0.9437 against the partial declared graph. The subsystems are tangled: one strongly connected component of 75 modules, newman_q 0.1406, dependency_attraction 0.9979. CCI is 0.36 / 0.32 / 0.2574 (n50 / n200 / 12 months) and the unverified ISI is 0.7 on 20 sites.",
+  "caveats": "Held-out replication; frozen map consumed unchanged. GRAPH: Python token scan (no PHP toolchain on the host), scan-verified by 12/12 random edges plus the 20 ISI sites. It resolves namespaced classes and legacy global classes/functions through a symbol index; it does NOT see $obj->method() dispatch on untyped values, global constants, variable or string class names, or include paths, so edges are undercounted; 9 names defined in more than one module were dropped; 11 sites resolved by namespace prefix only. Graph is PHP only: JS AMD imports and Mustache includes are counted as channels. Residual core (20.6% of files) is outside the named graph: 80,948 named->core sites are not edges, and core counts as one unit in CCI and one community in newman_q. VIOLATIONS: the declared graph is partial by design (43 version.php dependency edges from 33 plugins + 84 subplugin->owner edges); core subsystems cannot declare or be declared, so 1,741 of 1,884 edges are undeclarable and the 0.9437 rate mostly measures that; restricted to plugin->plugin edges the rate is 0.2587 (37/143), and 0.1842 for plugins that declare anything. The transitive variant equals the direct one (1,778). guarded_violations uses a 15-line probe-window heuristic; the frozen map log was not annotated. dependency_attraction is set by core_privacy, whose provider interfaces every plugin implements. complexity_concentration and contract_stability use a defined-symbol proxy (adapter delta); contract_stability is on the 20 sampled modules, v5.1.0 vs v5.2.0, and a symbol moved to another module counts as lost. api_boundary_ratio n/c no-public-surface-convention (supplementary proxy 0.7216 in metrics.json, not the metric). god_modules n/c metric-degenerate (median fan-in 0). per-PR CCI n/c no-pr-linkage (tracker-ID workflow, merge commits). CCI covers post-restructure paths only; the 12-month window is fully post-restructure. ISI is an unverified LLM first pass (verified_share 0.0); 9 of 20 draws hit core_external schema types and 3 sites are flagged borderline in isi-sample.md. Channel counts are regex site counts with comments blanked; 1,029 include paths and 351 get_string component expressions were unresolvable. measurement_minutes are rough estimates (the run was interrupted once)."
+}

@@ -1,0 +1,185 @@
+{
+ "repo": "saleor/saleor",
+ "url": "https://github.com/saleor/saleor.git",
+ "sha": "5656e26e190fd42a022145591e01edec264ae398",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "evaluation_set": "held-out replication (analysis/EXTENSION-PLAN.md E1); evaluated 2026-11-18",
+ "loc_total": 695227,
+ "loc_application": 218015,
+ "loc_by_language": {
+  "Python": 214892,
+  "HTML": 3123
+ },
+ "mechanism_claimed": "Django apps per domain (INSTALLED_APPS), no enforcement claimed",
+ "ground_truth_found": true,
+ "ground_truth_artifact": "Django INSTALLED_APPS (saleor/settings.py:296-340): declares app identity only, no dependency edges",
+ "modules_declared": 27,
+ "modules_detected": 27,
+ "module_map_coverage": 0.9942,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 293,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 26,
+ "median_fan_in": 8.5,
+ "median_fan_out": 8.5,
+ "fan_in_max": 24,
+ "fan_out_max": 24,
+ "instability_mean": 0.49,
+ "newman_q": 0.1477,
+ "dependency_attraction": 0.8571,
+ "complexity_concentration": 10.7895,
+ "complexity_concentration_named_only": 10.4444,
+ "complexity_concentration_no_migrations": 14.2155,
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": 0.961,
+ "isi": {
+  "value": 0.3,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 6,
+   "model": 12,
+   "functional": 2,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "utility_sites": 3,
+  "convention": "shared domain-free utility call passing plain values = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "pre_convention": {
+   "value": 0.15,
+   "sample_size": 20
+  }
+ },
+ "god_modules": [],
+ "god_modules_note": "rule valid (28 nodes, median fan 8.5); threshold 25.5, max fan 24 on both sides: none flagged",
+ "cci": {
+  "n50": 0.34,
+  "n200": 0.5,
+  "months12": 0.4871,
+  "per_pr": 0.34,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 349,
+   "per_pr_units": 50
+  },
+  "per_pr_note": "squash convention, PR linkage 1.0 in n50, zero duplicate (#NNNN) suffixes in any window: one commit = one PR, per-PR aggregation is the identity, reported at the n50 window",
+  "bot_commits_excluded": 626,
+  "qualifying_commits_total": 9480,
+  "total_nonmerge_commits": 18253,
+  "pr_linkage_share": {
+   "n50": 1.0,
+   "n200": 0.98,
+   "months12": 0.9857
+  }
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/saleor/adoption.json",
+ "module_map_path": "data/module-maps/saleor.md",
+ "commands_path": "data/raw/saleor/commands.sh",
+ "guarded_violations": 0,
+ "guarded_violations_note": "violations are n/c (no declared graph); the three except-ImportError sites in non-test code (core/apps.py, core/tasks.py, plugins/apps.py) guard import_string on settings paths, not static cross-module imports",
+ "string_reference_channels": {
+  "string_fk_total": 65,
+  "string_fk_cross_app": 46,
+  "apps_get_model_runtime": 12,
+  "apps_get_model_migrations": 469,
+  "import_string_or_import_module_sites": 14,
+  "django_signal_wiring_sites": 12,
+  "celery_task_defs": 94,
+  "celery_task_defs_migrations": 12,
+  "celery_explicit_task_name_strings": 5,
+  "celery_send_task_by_name_sites": 0,
+  "celery_beat_schedule_task_strings": 20,
+  "webhook_event_names_defined": 166,
+  "webhook_event_name_reference_sites_outside_webhook": 939,
+  "graphql_lazy_type_path_strings": 151,
+  "graphql_dataloader_context_keys": 219,
+  "plugin_manager_string_method_dispatch_sites": 193,
+  "get_plugins_manager_call_sites_outside_plugins": 28,
+  "settings_dotted_string_refs": 57
+ },
+ "graph_precision": "tool-resolved",
+ "graph_profile": {
+  "python_files_kept": 2570,
+  "mapped_files_on_disk": 2575,
+  "cross_module_import_sites": 4148,
+  "modules_outside_the_scc": [
+   "auth",
+   "schedulers"
+  ],
+  "grimp_invisible_files": [
+   "saleor/order/migrations/tasks/saleor3_20.py",
+   "saleor/order/migrations/tasks/saleor3_22.py",
+   "saleor/order/migrations/tasks/saleor3_23.py",
+   "saleor/webhook/circuit_breaker/breaker_board.py",
+   "saleor/webhook/circuit_breaker/storage.py"
+  ],
+  "grimp_invisible_module_edges_absent_from_graph": [],
+  "variant_no_migrations": {
+   "python_files_kept": 1139,
+   "edges_unweighted": 289,
+   "median_fan_in": 8.5,
+   "median_fan_out": 8.5,
+   "instability_mean": 0.4689,
+   "dependency_attraction": 0.8571,
+   "cycles": 1,
+   "largest_cycle_size": 26,
+   "newman_q": 0.1374
+  }
+ },
+ "contract_stability_detail": {
+  "prev_tag": "3.22.0",
+  "curr_tag": "3.23.0",
+  "prev_symbols": 6766,
+  "curr_symbols": 6941,
+  "retained": 6502,
+  "proxy": "path-derived defined-symbol surface (top-level def/class, ast)"
+ },
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 5,
+  "cci": 2,
+  "adoption": 3,
+  "isi": 6,
+  "total": 20
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.10 (screening LOC, reused)",
+  "python3.13 3.13.0 (Homebrew)",
+  "grimp 3.15",
+  "networkx 3.6.1",
+  "python3 3.9.4 (git_cci.py and derive_cci_map.py; stdlib, version-insensitive)"
+ ],
+ "detail_files": {
+  "graph": "data/raw/saleor/graph.json",
+  "sites": "data/raw/saleor/sites.jsonl",
+  "cci": "data/raw/saleor/cci.json",
+  "cci_per_pr": "data/raw/saleor/cci-per-pr.json",
+  "cci_map": "data/raw/saleor/cci-map.json",
+  "channels": "data/raw/saleor/channels.json",
+  "contract_stability": "data/raw/saleor/contract_stability.json",
+  "isi": "data/raw/saleor/isi-sample.md",
+  "isi_drawn": "data/raw/saleor/isi-drawn.json"
+ },
+ "verdict": "coupled-monolith",
+ "rationale": "The declared Django app partition covers 0.9942 of mapped files, but the grimp graph over it is dense: 293 directed edges over 28 nodes, one strongly connected component of 26 nodes (only auth and schedulers stay out), dependency_attraction 0.8571 (core imported by 24 of 28), newman_q 0.1477 on 2,570 files. Coupling quality matches: ISI 0.30 (6 of 20 contract, 12 model, 2 functional; unverified first pass), and change coupling is above the proposed default in every window (CCI n50 0.34, n200 0.50, 12 months 0.4871). No inter-app edges are declared or checked.",
+ "caveats": "No declared dependency graph (INSTALLED_APPS declares identity only): edges_declared, violations, violation_rate, declared_unused_edges are n/c no-declared-graph, as screening recorded. api_boundary_ratio is n/c no-public-surface-convention; complexity_concentration and contract_stability use the path-derived defined-symbol proxy (top-level def/class), tags 3.22.0 to 3.23.0. The frozen map keeps migrations: 1,431 of 2,570 graph files are migrations; the variant without them is in graph_profile (same 26-node component, newman_q 0.1374, attraction unchanged) and complexity_concentration without migrations is 14.2155. The graphql app (697 files, 2,702 of 7,012 surface symbols) is one declared module that mirrors the domain apps internally; it is the importer in 2589 of the 4148 cross-module import sites, drew 12 of the 20 ISI sites, and a feature that touches saleor/<app> and saleor/graphql/<app> counts as a two-module commit, which raises CCI; the sensitivity variant deferred at screening was not computed here. Census: 2,575 files under the frozen globs versus 2,576 in the screening census (saleor/plugins/webhook/conftest.py, which the frozen exclude list drops). grimp does not see 5 mapped files in two directories without __init__.py (saleor/order/migrations/tasks, saleor/webhook/circuit_breaker); their six outbound module edges, resolved by ast, are all already in the graph, so module-level metrics are unaffected and newman_q misses a few file edges. CCI uses a derived map (cci-map.json: test excludes dropped per the map's own note; residual glob saleor/*.py expanded to direct-child files because fnmatch * crosses /). Runtime channels are counted in string_reference_channels and never merged into edges: 46 cross-app string foreign keys, 939 webhook event-name reference sites outside the webhook app, 193 plugin-manager string-method dispatch sites, 151 GraphQL lazy type-path strings, 219 dataloader context keys, 20 beat-schedule task strings; plugin entry points appended to INSTALLED_APPS at runtime are not countable statically. Residual node project (fan 18 in, 6 out; celeryconf and settings) is plumbing, not a designed module. ISI is an unverified LLM first pass (verified_share 0.0); borderline calls are logged in isi-sample.md (published event and error-code vocabularies read as contract: a model reading gives 0.15)."
+}

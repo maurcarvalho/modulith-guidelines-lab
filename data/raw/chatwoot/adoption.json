@@ -1,0 +1,31 @@
+{
+  "repo": "chatwoot/chatwoot",
+  "url": "https://github.com/chatwoot/chatwoot.git",
+  "sha": "a61a8bfbc63bbfee1c981b8e80748a1bae87fde6",
+  "clone_date": "2026-07-17",
+  "group": "C",
+  "boundary_decl": "none",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "screening facts (data/screening/chatwoot.json) followed as recorded: no packwerk.yml/package.yml, no packwerk/packs in Gemfile (grep at Phase 3 confirms), no in-tree engines",
+    "boundary_enforcement": "rubocop/ holds four style-level custom cops only; .github/workflows (16 files) has lint, spec, docker, and release jobs, no boundary job",
+    "boundary_ci_blocking": "null because boundary_enforcement = none",
+    "codeowners_per_module": ".github/CODEOWNERS has one rule: /enterprise/* owned by one reviewer (edition overlay, not a module of the map)",
+    "lint_budgets_per_module": "single repo-wide .rubocop.yml; no .rubocop_todo.yml, no per-directory budgets",
+    "schema_separation": "single db/schema.rb and one db/migrate stream; grep for connects_to/apartment over app, config, lib is empty",
+    "versioned_contracts": "grep 'schema_version|event_version|avro|protobuf' over app, lib, enterprise (*.rb) is empty",
+    "compensation_logic": "grep -i 'saga|outbox|compensat' over app, lib, enterprise (*.rb) is empty",
+    "ci_scope": ".github/workflows/run_foss_spec.yml: whole-repo rubocop, eslint, frontend tests, and rspec on every push/PR; no path filters or affected-only selection in the backend job",
+    "observability": "Gemfile: opentelemetry-sdk + opentelemetry-exporter-otlp (LLM observability), datadog ~> 2.0, elastic-apm, newrelic_rpm, scout_apm, sentry-* (all APM gems require: false, opt-in by environment); config/initializers/datadog.rb, sentry.rb",
+    "observability_module_attributed": "instrumentation is feature-scoped (LLM spans in lib/integrations/llm_instrumentation*.rb, 9 in_span/set_tags sites) and account-tagged in the exception tracker; no per-module tag convention"
+  }
+}

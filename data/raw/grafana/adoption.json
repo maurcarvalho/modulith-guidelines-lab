@@ -1,0 +1,30 @@
+{
+ "repo": "grafana/grafana",
+ "url": "https://github.com/grafana/grafana.git",
+ "sha": "5342253d0a4b144ab825c8ce055c7cff22fb105e",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "dedicated-tool",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": true,
+ "lint_budgets_per_module": false,
+ "schema_separation": false,
+ "versioned_contracts": true,
+ "compensation_logic": false,
+ "ci_scope": "path-filtered",
+ "observability": "otel",
+ "observability_module_attributed": true,
+ "evidence": {
+  "boundary_decl": "screening fact, unchanged: go.work lists per-module go.mod units (21 mapped apps/*, 7 mapped pkg/* libs); 44 plugin.json manifests under public/app/plugins/{datasource,panel}; packages/grafana-* npm workspace manifests",
+  "boundary_enforcement": ".golangci.yml depguard rules (apimachinery, apiserver, apps-playlist, apps-dashboard, apps-secret, coreplugins, storage-unified-apistore, storage-unified-resource); eslint.config.js 'grafana/decoupled-plugins-overrides' import/no-restricted-paths zone at 'error' for 9 datasource plugins. Measured at the pin: the zone has 0 breaches over 2,095 import sites; the depguard rules as written have breaches present in the tree (2 named-module edges, 8 residual-subtree edges; data/raw/grafana/violations.json), which suggests the rule file globs do not fire on those paths in CI (golangci-lint was not executed here)",
+  "boundary_ci_blocking": "screening fact, unchanged: .github/workflows/go-lint.yml (golangci-lint on pull_request, no continue-on-error) and .github/workflows/frontend-lint.yml (yarn run lint)",
+  "codeowners_per_module": ".github/CODEOWNERS: 1,415 lines, 462 of them on module paths (pkg/services/*, apps/*, public/app/features/*, public/app/plugins/*, packages/*); root go.mod also annotates every workspace require with its owning squad",
+  "lint_budgets_per_module": "eslint-suppressions.json tracks grandfathered ESLint violations per FILE (581 files, counts per rule), not per module; no per-module budget",
+  "schema_separation": "legacy SQL migrations are centralized: 93 of 101 non-test files calling AddMigration( sit in pkg/services/sqlstore/migrations; pkg/storage 6, authz 1, registry 1. The newer apps/* own their resource kinds, but the relational schema is not per module",
+  "versioned_contracts": "apps/*/kinds and apps/*/pkg/apis carry versioned resource kinds (45 version directories such as v0alpha1, v1beta1, v2 under apps/); packages/grafana-api-clients exports one versioned client per app API group (./rtkq/<group>/<version>); these are the contracts other modules consume",
+  "compensation_logic": "no saga, compensation, or outbox pattern in non-test Go under pkg/ and apps/ (one unrelated 'outbox' match in pkg/storage/unified/resource/lease/lease.go)",
+  "ci_scope": "36 of 93 workflow files use paths filters or the local .github/actions/change-detection action; filters are by language/area, not derived from the module graph",
+  "observability": "go.mod requires go.opentelemetry.io/otel and prometheus/client_golang; OpenTelemetry tracing plus Prometheus metrics",
+  "observability_module_attributed": "per-package tracer names (e.g. otel.Tracer(\"github.com/grafana/grafana/pkg/services/navtree/navtreeimpl\")), named loggers (231 log.New(\"<service>\") sites in pkg/services and apps, e.g. \"ngalert.remote.alertmanager\"), and 125 Prometheus Subsystem: declarations in pkg/services"
+ }
+}

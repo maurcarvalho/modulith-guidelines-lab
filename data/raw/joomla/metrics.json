@@ -1,0 +1,220 @@
+{
+ "repo": "joomla/joomla-cms",
+ "url": "https://github.com/joomla/joomla-cms.git",
+ "sha": "32122f5d747dcf485e6c4e944a426f18b44e1fc9",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 421397,
+ "loc_application": 340135,
+ "loc_by_language": {
+  "PHP": 236165,
+  "XML": 47957,
+  "JavaScript": 33761,
+  "SCSS": 11816,
+  "SQL": 5990,
+  "Vuejs Component": 3064,
+  "CSS": 1248,
+  "HTML": 134
+ },
+ "loc_note": "cloc rerun at the pinned SHA reproduces the screening numbers exactly (data/raw/joomla/cloc_{total,app,media_source}.json); loc_by_language = in-tree application scope + build/media_source, data/config languages (JSON, YAML, Markdown, SVG, INI, Text, tooling) excluded as logged in the module map",
+ "mechanism_claimed": "extension system (components / modules / plugins / templates, one XML manifest per extension)",
+ "ground_truth_found": true,
+ "modules_declared": 242,
+ "modules_detected": 242,
+ "module_map_coverage": 0.652,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 133,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 2,
+ "scc_sizes": [
+  2
+ ],
+ "median_fan_in": 0.0,
+ "median_fan_out": 0.0,
+ "fan_in_median": 0.0,
+ "fan_out_median": 0.0,
+ "fan_in_max": 24,
+ "fan_in_max_module": "com_fields",
+ "fan_out_max": 3,
+ "fan_out_max_module": "com_categories",
+ "instability_mean": 0.8379,
+ "instability_modules_with_edges": 121,
+ "modules_without_any_named_edge": 121,
+ "newman_q": 0.0025,
+ "newman_q_basis": {
+  "file_edges": 11772,
+  "note": "file-level PHP reference graph (undirected, deduped) under the module partition, the residual framework core as ONE community; the framework hub absorbs most references, which drives Q toward 0",
+  "variant_named_module_files_only": 0.7602
+ },
+ "dependency_attraction": 0.0992,
+ "dependency_attraction_module": "com_fields (fan-in 24 of 242 modules)",
+ "complexity_concentration": 19.8822,
+ "complexity_concentration_basis": {
+  "surface": "defined-symbol proxy (classes/interfaces/traits/enums per module; adapter delta: no public-surface convention)",
+  "largest_module": "com_users",
+  "largest_surface": 99,
+  "mean_all_242": 4.98,
+  "sampled20_variant": 4.7596
+ },
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": 1.0,
+ "contract_stability_basis": {
+  "tags": [
+   "6.0.0",
+   "6.1.0"
+  ],
+  "scope": "20 sampled modules (10 central + 10 stratified random, seed 20261118)",
+  "prev_symbols": 416,
+  "kept": 416,
+  "all_modules_variant": {
+   "prev_symbols": 1225,
+   "kept": 1225,
+   "contract_stability": 1.0,
+   "modules_without_symbols_at_prev_tag": 4
+  },
+  "adapter_delta": "defined-symbol proxy (class names per module); method-level signature changes not captured; release trees from the GitHub tag tarballs"
+ },
+ "isi": {
+  "value": 0.55,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 11,
+   "model": 9,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "frame": {
+   "pairs": 133,
+   "sites": 595,
+   "scope": "full named-to-named graph"
+  },
+  "convention": "decision tree of analysis/ISI_Classification_Rulebook.md Section 2 with the Section 4 utility convention",
+  "utility_sites": 0,
+  "note": "5 model sites are inheritance/trait uses on the model/functional border; they do not affect the contract share"
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "cci": {
+  "n50": 0.24,
+  "n200": 0.12,
+  "months12": 0.1408,
+  "per_pr": 0.24,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 341,
+   "per_pr_units": 50
+  },
+  "pr_linkage_share": {
+   "n50": 0.82,
+   "n200": 0.845,
+   "months12": 0.8387
+  },
+  "per_pr_note": "squash convention, PR linkage 0.82 in the n50 window (>= 0.5); 0 duplicate PR numbers among the last 500 non-merge non-bot subjects, so per-PR grouping is identity (n50 window)",
+  "named_only_variant": {
+   "n50": 0.2,
+   "n200": 0.155,
+   "months12": 0.1635,
+   "months12_commits": 208
+  },
+  "bot_commits_excluded": 156,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|joomla-translation-bot",
+  "qualifying_commits": 37343,
+  "all_history": {
+   "cci": 0.244,
+   "commits_counted": 37343
+  },
+  "exclusions_note": "CCI map data/raw/joomla/cci_map.json = frozen named modules + residual joomla-framework-core as one unit (named-only variant alongside), map excludes applied (tests/, locale dirs, build tooling); tests/ is a top-level tree, not module-owned by path, so it stays unmapped. Other historical service accounts (release+translation-bot@joomla.org 23 commits, last 2022-09-12; jools@joomla.org 4; release+joomla-bot@joomla.org 2) have 0 commits in the 12-month window and cannot enter any window"
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/joomla/adoption.json",
+ "module_map_path": "data/module-maps/joomla.md",
+ "commands_path": "data/raw/joomla/commands.sh",
+ "string_reference_channels": {
+  "plugin_event_dispatch_sites": 274,
+  "plugin_event_subscriptions": 404,
+  "plugin_event_cross_extension_pairs": 471,
+  "bootcomponent_string_boots": 165,
+  "bootcomponent_cross_extension": 125,
+  "bootcomponent_dynamic_argument": 50,
+  "htmlhelper_string_lookups": 1802,
+  "htmlhelper_cross_named_extension": 4,
+  "form_xml_class_refs": 143,
+  "form_xml_class_refs_cross_extension": 46,
+  "table_access_sites": 1426,
+  "table_access_cross_extension": 571,
+  "table_access_cross_named_to_named": 59,
+  "di_service_provider_files": 238
+ },
+ "string_reference_channels_detail_path": "data/raw/joomla/channels.json",
+ "reference_sites": {
+  "resolved_by_class_index": 34664,
+  "resolved_by_namespace_map_only": 5909,
+  "named_to_named": 595,
+  "named_to_named_by_kind": {
+   "static": 236,
+   "import": 227,
+   "type": 43,
+   "new": 41,
+   "inherit": 37,
+   "trait": 10,
+   "catch": 1
+  },
+  "named_to_residual": 22831,
+  "residual_to_named": 119,
+  "residual_to_named_edges": 10
+ },
+ "symbol_index": {
+  "classes": 2193,
+  "ambiguous_class_names_dropped": 0,
+  "namespace_map_prefixes": 239,
+  "multi_namespace_shim_files_not_indexed": [
+   "administrator/components/com_joomlaupdate/finalisation.php"
+  ]
+ },
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "token scan (no PHP toolchain on the host; deptrac not runnable): comments/strings/HTML blanked, use imports + class references resolved through a definition index and the manifest namespace map; 20 seeded random cross-module sites checked against the source line, 20/20 correct after excluding one multi-namespace shim script (com_joomlaupdate/finalisation.php) from the class index",
+ "measurement_minutes": {
+  "map": 2,
+  "graph": 14,
+  "cci": 4,
+  "adoption": 5,
+  "isi": 8,
+  "total": 38
+ },
+ "sampled": true,
+ "sampling_criteria": "protocol step 10 (242 modules > 200): 10 most central by unweighted degree (fan-in + fan-out) in the actual named graph + 10 random, central excluded from the pool, stratified by extension type with largest-remainder allocation (plugins 7, components 1, site modules 1, admin modules 1, templates 0), seed 20261118. Central: com_fields, com_content, com_scheduler, com_privacy, admin/mod_quickicon, com_categories, com_finder, com_users, com_actionlogs, com_menus. Random: admin/mod_toolbar, com_wrapper, plg_finder_categories, plg_schemaorg_article, plg_content_vote, plg_content_contact, plg_authentication_joomla, plg_installer_folderinstaller, plg_system_actionlogs, site/mod_feed. Sample-scoped: contract_stability and the complexity_concentration sampled variant (data/raw/joomla/sampled.json). Full-graph (scripted, cheap): edges, fans, SCCs, instability, attraction, newman_q, complexity_concentration, channel counts, and the ISI frame",
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.06 (counts identical to the screening cloc 2.10 run)",
+  "python3.13 3.13.0 (stdlib only)",
+  "curl (release tag tarballs for contract stability)",
+  "scripts/joomla_graph.py",
+  "scripts/joomla_channels.py",
+  "scripts/joomla_contract_stability.py",
+  "scripts/git_cci.py"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "The extension-to-extension graph is sparse and almost acyclic: 133 edges over 242 manifest extensions, 1 cycle of size 2, dependency attraction 0.0992, median fan-in and fan-out 0. Coupling runs through the shared framework residual instead (22,831 extension-to-framework reference sites against 595 extension-to-extension sites; Newman Q 0.0025 with the residual as one community, 0.7602 on named-module files only) and through string channels. No boundary is declared as a graph or enforced; ISI is 0.55 (11 contract, 9 model of 20) and CCI is 0.24 / 0.12 / 0.1408 (n50 / n200 / 12 months).",
+ "caveats": "Violations family is n/c no-declared-graph: manifests declare units, not edges. The residual joomla-framework-core holds 34.8% of application-scope files (frozen coverage 0.652; recount 0.6597); named-graph metrics exclude it, and metrics that include it (newman_q headline, CCI headline with the residual as one unit) describe the framework remainder, not a designed module. Graph is a PHP token scan, scan-verified (20/20 sampled sites), not tool-resolved; global function calls, variable class names and string class names are not seen; JS/SCSS sources are not in the graph. Invisible channels are counted in string_reference_channels and never merged into edges: string-named plugin events (274 literal dispatch sites, 404 subscriptions, 471 cross-extension dispatcher/plugin/event triples joined by name; typed-event and variable-name dispatches are not seen), bootComponent string boots (165 literal, 50 with a variable argument), HTMLHelper string lookups, form-XML prefix/path class references, DI service providers (238 provider files), and '#__' table access. Table ownership has no declaring artifact (central installer SQL), so ownership follows Table-class constructors: tables whose Table class lives in the framework (for example #__content, #__categories, #__users) count as residual-owned and 382 sites name tables with no Table class, making the named-to-named table count (59) a lower bound. complexity_concentration and contract_stability use the defined-symbol proxy (adapter delta); contract_stability compares class names only between 6.0.0 and 6.1.0 on the 20 sampled modules. api_boundary_ratio is n/c no-public-surface-convention. god_modules is n/c metric-degenerate (median fan 0). ISI is an unverified LLM first pass (verified_share 0.0); 5 of the 9 model sites are inheritance/trait uses on the model/functional border. The 12-month CCI window holds 341 commits. measurement_minutes are rough active wall-clock and exclude one interruption of unknown length.",
+ "module_map_coverage_note": "frozen screening value (2,850 / 4,374 application-scope files, data/module-maps/joomla.md); a recount over git ls-files minus the map excludes gives 3,036 / 4,602 = 0.6597 (the screening count used a narrower file enumeration); the frozen value is reported"
+}

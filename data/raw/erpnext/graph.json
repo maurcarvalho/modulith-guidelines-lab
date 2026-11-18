@@ -1,0 +1,865 @@
+{
+ "repo": "frappe/erpnext",
+ "url": "https://github.com/frappe/erpnext.git",
+ "sha": "ca5bec2b77b34c92f48eaa89ab258806c952dd3b",
+ "clone_date": "2026-07-17",
+ "tool": "grimp 3.15",
+ "python_files_kept": 1959,
+ "files_per_module": {
+  "accounts": 608,
+  "assets": 68,
+  "bulk_transaction": 6,
+  "buying": 85,
+  "communication": 6,
+  "core": 127,
+  "crm": 84,
+  "edi": 7,
+  "erpnext_integrations": 6,
+  "maintenance": 14,
+  "manufacturing": 178,
+  "portal": 7,
+  "projects": 51,
+  "quality_management": 36,
+  "regional": 41,
+  "selling": 111,
+  "setup": 101,
+  "stock": 316,
+  "subcontracting": 34,
+  "support": 38,
+  "telephony": 12,
+  "utilities": 23
+ },
+ "nodes": 22,
+ "node_list": [
+  "accounts",
+  "assets",
+  "bulk_transaction",
+  "buying",
+  "communication",
+  "core",
+  "crm",
+  "edi",
+  "erpnext_integrations",
+  "maintenance",
+  "manufacturing",
+  "portal",
+  "projects",
+  "quality_management",
+  "regional",
+  "selling",
+  "setup",
+  "stock",
+  "subcontracting",
+  "support",
+  "telephony",
+  "utilities"
+ ],
+ "edges_unweighted": 92,
+ "fan_in": {
+  "accounts": 12,
+  "assets": 2,
+  "bulk_transaction": 0,
+  "buying": 7,
+  "communication": 0,
+  "core": 13,
+  "crm": 4,
+  "edi": 0,
+  "erpnext_integrations": 0,
+  "maintenance": 0,
+  "manufacturing": 4,
+  "portal": 0,
+  "projects": 1,
+  "quality_management": 0,
+  "regional": 1,
+  "selling": 8,
+  "setup": 11,
+  "stock": 12,
+  "subcontracting": 5,
+  "support": 1,
+  "telephony": 0,
+  "utilities": 11
+ },
+ "fan_out": {
+  "accounts": 8,
+  "assets": 4,
+  "bulk_transaction": 0,
+  "buying": 8,
+  "communication": 0,
+  "core": 8,
+  "crm": 5,
+  "edi": 0,
+  "erpnext_integrations": 0,
+  "maintenance": 3,
+  "manufacturing": 9,
+  "portal": 0,
+  "projects": 4,
+  "quality_management": 0,
+  "regional": 3,
+  "selling": 8,
+  "setup": 8,
+  "stock": 9,
+  "subcontracting": 6,
+  "support": 3,
+  "telephony": 1,
+  "utilities": 5
+ },
+ "median_fan_in": 1.5,
+ "median_fan_out": 4.0,
+ "max_fan_in": 13,
+ "max_fan_out": 9,
+ "max_fan_in_module": "core",
+ "instability": {
+  "accounts": 0.4,
+  "assets": 0.6667,
+  "buying": 0.5333,
+  "core": 0.381,
+  "crm": 0.5556,
+  "maintenance": 1.0,
+  "manufacturing": 0.6923,
+  "projects": 0.8,
+  "regional": 0.75,
+  "selling": 0.5,
+  "setup": 0.4211,
+  "stock": 0.4286,
+  "subcontracting": 0.5455,
+  "support": 0.75,
+  "telephony": 1.0,
+  "utilities": 0.3125
+ },
+ "instability_mean": 0.6085,
+ "dependency_attraction": 0.5909,
+ "cycles": 1,
+ "largest_cycle_size": 14,
+ "cycle_members": [
+  [
+   "accounts",
+   "assets",
+   "buying",
+   "core",
+   "crm",
+   "manufacturing",
+   "projects",
+   "regional",
+   "selling",
+   "setup",
+   "stock",
+   "subcontracting",
+   "support",
+   "utilities"
+  ]
+ ],
+ "god_modules_raw": [
+  "accounts",
+  "buying",
+  "core",
+  "selling",
+  "setup",
+  "stock",
+  "subcontracting",
+  "utilities"
+ ],
+ "edges_named_only": 71,
+ "edge_list": [
+  [
+   "accounts",
+   "assets",
+   9,
+   9
+  ],
+  [
+   "accounts",
+   "buying",
+   3,
+   3
+  ],
+  [
+   "accounts",
+   "core",
+   69,
+   72
+  ],
+  [
+   "accounts",
+   "projects",
+   1,
+   1
+  ],
+  [
+   "accounts",
+   "selling",
+   10,
+   11
+  ],
+  [
+   "accounts",
+   "setup",
+   18,
+   18
+  ],
+  [
+   "accounts",
+   "stock",
+   23,
+   25
+  ],
+  [
+   "accounts",
+   "utilities",
+   6,
+   6
+  ],
+  [
+   "assets",
+   "accounts",
+   12,
+   13
+  ],
+  [
+   "assets",
+   "core",
+   10,
+   10
+  ],
+  [
+   "assets",
+   "setup",
+   2,
+   2
+  ],
+  [
+   "assets",
+   "stock",
+   5,
+   6
+  ],
+  [
+   "buying",
+   "accounts",
+   16,
+   16
+  ],
+  [
+   "buying",
+   "core",
+   11,
+   11
+  ],
+  [
+   "buying",
+   "manufacturing",
+   1,
+   1
+  ],
+  [
+   "buying",
+   "selling",
+   2,
+   3
+  ],
+  [
+   "buying",
+   "setup",
+   1,
+   1
+  ],
+  [
+   "buying",
+   "stock",
+   6,
+   7
+  ],
+  [
+   "buying",
+   "subcontracting",
+   2,
+   2
+  ],
+  [
+   "buying",
+   "utilities",
+   3,
+   3
+  ],
+  [
+   "core",
+   "accounts",
+   39,
+   71
+  ],
+  [
+   "core",
+   "buying",
+   1,
+   1
+  ],
+  [
+   "core",
+   "crm",
+   2,
+   2
+  ],
+  [
+   "core",
+   "selling",
+   1,
+   2
+  ],
+  [
+   "core",
+   "setup",
+   7,
+   7
+  ],
+  [
+   "core",
+   "stock",
+   41,
+   62
+  ],
+  [
+   "core",
+   "subcontracting",
+   1,
+   1
+  ],
+  [
+   "core",
+   "utilities",
+   5,
+   5
+  ],
+  [
+   "crm",
+   "accounts",
+   1,
+   2
+  ],
+  [
+   "crm",
+   "core",
+   2,
+   2
+  ],
+  [
+   "crm",
+   "selling",
+   1,
+   1
+  ],
+  [
+   "crm",
+   "setup",
+   4,
+   4
+  ],
+  [
+   "crm",
+   "utilities",
+   1,
+   1
+  ],
+  [
+   "maintenance",
+   "setup",
+   1,
+   1
+  ],
+  [
+   "maintenance",
+   "stock",
+   1,
+   1
+  ],
+  [
+   "maintenance",
+   "utilities",
+   2,
+   2
+  ],
+  [
+   "manufacturing",
+   "accounts",
+   1,
+   1
+  ],
+  [
+   "manufacturing",
+   "buying",
+   1,
+   1
+  ],
+  [
+   "manufacturing",
+   "core",
+   5,
+   5
+  ],
+  [
+   "manufacturing",
+   "selling",
+   1,
+   1
+  ],
+  [
+   "manufacturing",
+   "setup",
+   2,
+   2
+  ],
+  [
+   "manufacturing",
+   "stock",
+   28,
+   29
+  ],
+  [
+   "manufacturing",
+   "subcontracting",
+   2,
+   2
+  ],
+  [
+   "manufacturing",
+   "support",
+   1,
+   1
+  ],
+  [
+   "manufacturing",
+   "utilities",
+   4,
+   4
+  ],
+  [
+   "projects",
+   "core",
+   2,
+   3
+  ],
+  [
+   "projects",
+   "setup",
+   2,
+   2
+  ],
+  [
+   "projects",
+   "stock",
+   1,
+   1
+  ],
+  [
+   "projects",
+   "utilities",
+   1,
+   1
+  ],
+  [
+   "regional",
+   "accounts",
+   6,
+   6
+  ],
+  [
+   "regional",
+   "core",
+   8,
+   8
+  ],
+  [
+   "regional",
+   "stock",
+   1,
+   1
+  ],
+  [
+   "selling",
+   "accounts",
+   26,
+   29
+  ],
+  [
+   "selling",
+   "core",
+   11,
+   11
+  ],
+  [
+   "selling",
+   "crm",
+   4,
+   4
+  ],
+  [
+   "selling",
+   "manufacturing",
+   2,
+   2
+  ],
+  [
+   "selling",
+   "setup",
+   3,
+   3
+  ],
+  [
+   "selling",
+   "stock",
+   14,
+   20
+  ],
+  [
+   "selling",
+   "subcontracting",
+   1,
+   1
+  ],
+  [
+   "selling",
+   "utilities",
+   5,
+   5
+  ],
+  [
+   "setup",
+   "accounts",
+   11,
+   12
+  ],
+  [
+   "setup",
+   "buying",
+   2,
+   2
+  ],
+  [
+   "setup",
+   "core",
+   3,
+   3
+  ],
+  [
+   "setup",
+   "crm",
+   1,
+   2
+  ],
+  [
+   "setup",
+   "regional",
+   1,
+   1
+  ],
+  [
+   "setup",
+   "selling",
+   2,
+   2
+  ],
+  [
+   "setup",
+   "stock",
+   5,
+   5
+  ],
+  [
+   "setup",
+   "utilities",
+   3,
+   3
+  ],
+  [
+   "stock",
+   "accounts",
+   33,
+   34
+  ],
+  [
+   "stock",
+   "assets",
+   4,
+   4
+  ],
+  [
+   "stock",
+   "buying",
+   4,
+   4
+  ],
+  [
+   "stock",
+   "core",
+   55,
+   60
+  ],
+  [
+   "stock",
+   "manufacturing",
+   9,
+   14
+  ],
+  [
+   "stock",
+   "selling",
+   8,
+   12
+  ],
+  [
+   "stock",
+   "setup",
+   5,
+   5
+  ],
+  [
+   "stock",
+   "subcontracting",
+   2,
+   2
+  ],
+  [
+   "stock",
+   "utilities",
+   4,
+   4
+  ],
+  [
+   "subcontracting",
+   "accounts",
+   2,
+   2
+  ],
+  [
+   "subcontracting",
+   "buying",
+   2,
+   2
+  ],
+  [
+   "subcontracting",
+   "core",
+   6,
+   7
+  ],
+  [
+   "subcontracting",
+   "manufacturing",
+   1,
+   1
+  ],
+  [
+   "subcontracting",
+   "setup",
+   2,
+   2
+  ],
+  [
+   "subcontracting",
+   "stock",
+   11,
+   12
+  ],
+  [
+   "support",
+   "accounts",
+   1,
+   1
+  ],
+  [
+   "support",
+   "core",
+   1,
+   1
+  ],
+  [
+   "support",
+   "utilities",
+   1,
+   1
+  ],
+  [
+   "telephony",
+   "crm",
+   2,
+   2
+  ],
+  [
+   "utilities",
+   "accounts",
+   5,
+   5
+  ],
+  [
+   "utilities",
+   "buying",
+   2,
+   2
+  ],
+  [
+   "utilities",
+   "core",
+   2,
+   2
+  ],
+  [
+   "utilities",
+   "selling",
+   2,
+   2
+  ],
+  [
+   "utilities",
+   "stock",
+   4,
+   5
+  ]
+ ],
+ "edge_list_columns": [
+  "src",
+  "dst",
+  "file_pair_imports",
+  "import_sites"
+ ],
+ "cross_module_import_sites": 744,
+ "newman_q": 0.3852,
+ "newman_q_file_nodes": 1959,
+ "newman_q_file_edges": 1548,
+ "named_only_variant": {
+  "edges_unweighted": 71,
+  "fan_in": {
+   "accounts": 11,
+   "assets": 2,
+   "bulk_transaction": 0,
+   "buying": 6,
+   "communication": 0,
+   "crm": 3,
+   "edi": 0,
+   "erpnext_integrations": 0,
+   "maintenance": 0,
+   "manufacturing": 4,
+   "portal": 0,
+   "projects": 1,
+   "quality_management": 0,
+   "regional": 1,
+   "selling": 7,
+   "setup": 10,
+   "stock": 11,
+   "subcontracting": 4,
+   "support": 1,
+   "telephony": 0,
+   "utilities": 10
+  },
+  "fan_out": {
+   "accounts": 7,
+   "assets": 3,
+   "bulk_transaction": 0,
+   "buying": 7,
+   "communication": 0,
+   "crm": 4,
+   "edi": 0,
+   "erpnext_integrations": 0,
+   "maintenance": 3,
+   "manufacturing": 8,
+   "portal": 0,
+   "projects": 3,
+   "quality_management": 0,
+   "regional": 2,
+   "selling": 7,
+   "setup": 7,
+   "stock": 8,
+   "subcontracting": 5,
+   "support": 2,
+   "telephony": 1,
+   "utilities": 4
+  },
+  "median_fan_in": 1,
+  "median_fan_out": 3,
+  "max_fan_in": 11,
+  "max_fan_out": 8,
+  "max_fan_in_module": "accounts",
+  "instability": {
+   "accounts": 0.3889,
+   "assets": 0.6,
+   "buying": 0.5385,
+   "crm": 0.5714,
+   "maintenance": 1.0,
+   "manufacturing": 0.6667,
+   "projects": 0.75,
+   "regional": 0.6667,
+   "selling": 0.5,
+   "setup": 0.4118,
+   "stock": 0.4211,
+   "subcontracting": 0.5556,
+   "support": 0.6667,
+   "telephony": 1.0,
+   "utilities": 0.2857
+  },
+  "instability_mean": 0.6015,
+  "dependency_attraction": 0.5238,
+  "cycles": 1,
+  "largest_cycle_size": 13,
+  "cycle_members": [
+   [
+    "accounts",
+    "assets",
+    "buying",
+    "crm",
+    "manufacturing",
+    "projects",
+    "regional",
+    "selling",
+    "setup",
+    "stock",
+    "subcontracting",
+    "support",
+    "utilities"
+   ]
+  ],
+  "god_modules_raw": [
+   "accounts",
+   "buying",
+   "manufacturing",
+   "selling",
+   "setup",
+   "stock",
+   "subcontracting",
+   "utilities"
+  ],
+  "newman_q": 0.4726,
+  "newman_q_file_nodes": 1832,
+  "newman_q_file_edges": 1246
+ },
+ "grimp_skipped_supplement": {
+  "note": "files in directories without __init__.py are invisible to grimp; parsed with ast (absolute erpnext.* imports, longest known module prefix); reported only, NOT merged into the canonical graph",
+  "files_skipped_by_grimp": 399,
+  "files_skipped_per_module": {
+   "accounts": 7,
+   "core": 390,
+   "regional": 1,
+   "stock": 1
+  },
+  "module_edges_seen": {
+   "core->accounts": 47,
+   "core->assets": 2,
+   "core->manufacturing": 2,
+   "core->regional": 20,
+   "core->selling": 2,
+   "core->setup": 30,
+   "core->stock": 35,
+   "core->utilities": 4
+  },
+  "module_edges_not_in_canonical": [
+   [
+    "core",
+    "assets"
+   ],
+   [
+    "core",
+    "manufacturing"
+   ],
+   [
+    "core",
+    "regional"
+   ]
+  ]
+ }
+}

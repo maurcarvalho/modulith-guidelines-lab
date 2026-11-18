@@ -26,6 +26,9 @@ import subprocess
 from collections import defaultdict
 
 
+HEADER_RE = re.compile(r"@[0-9a-f]{40}\|")
+
+
 def match_module(relpath, modules, excludes=(), _cache={}):
     # Perf memoization (2026-07-18, kibana at 1,230 modules): identical
     # semantics, results cached per unique path.
@@ -76,7 +79,9 @@ def main():
     cur = None
     for line in proc.stdout:
         line = line.rstrip("\n")
-        if line.startswith("@"):
+        # header = "@<40-hex sha>|"; a bare "@" test misreads tracked paths that
+        # start with "@" (2026-11-18, calcom: root "@types/" dir in old commits)
+        if HEADER_RE.match(line):
             sha, date, an, ae, subj = line[1:].split("|", 4)
             cur = (sha, date, subj, set(), an + "|" + ae)
             commits.append(cur)

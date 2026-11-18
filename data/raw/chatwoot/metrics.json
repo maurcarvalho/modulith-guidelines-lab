@@ -1,0 +1,197 @@
+{
+ "repo": "chatwoot/chatwoot",
+ "url": "https://github.com/chatwoot/chatwoot.git",
+ "sha": "a61a8bfbc63bbfee1c981b8e80748a1bae87fde6",
+ "clone_date": "2026-07-17",
+ "group": "C",
+ "study_arm": "held-out replication (analysis/EXTENSION-PLAN.md E1); unenforced",
+ "loc_total": 1064749,
+ "loc_application": 235210,
+ "loc_by_language": {
+  "Ruby": 59052,
+  "Vuejs Component": 127193,
+  "JavaScript": 42902,
+  "TypeScript": 47,
+  "SCSS": 2426,
+  "ERB": 2661,
+  "liquid": 929
+ },
+ "mechanism_claimed": "no strong claim (vanilla Rails monolith; group C control)",
+ "ground_truth_found": false,
+ "modules_declared": {
+  "nc": "no-declared-graph"
+ },
+ "modules_detected": 12,
+ "module_map_coverage": 0.3151,
+ "module_map_coverage_note": "358/1136 files under the frozen JSON globs applied literally in module_precedence order; the screening log table reports 361/1136 = 0.318 (captain 129, integrations 40, core 775). Four files containing a /captain/ directory match no captain glob (three under enterprise/lib/enterprise/captain/ fall to core, lib/integrations/captain/processor_service.rb to integrations). The globs are consumed as written; the map is not revised.",
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 53,
+ "edges_actual_named_only": 29,
+ "cross_module_sites": 931,
+ "cross_module_sites_named_only": 90,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 13,
+ "median_fan_in": 3,
+ "median_fan_out": 4,
+ "max_fan_in": 12,
+ "max_fan_out": 12,
+ "fan_in": {
+  "captain": 1,
+  "whatsapp": 4,
+  "integrations": 5,
+  "conversations": 8,
+  "messages": 7,
+  "twilio": 2,
+  "voice": 3,
+  "instagram": 2,
+  "data_import": 1,
+  "channel": 5,
+  "notification": 1,
+  "crm": 2,
+  "core": 12
+ },
+ "fan_out": {
+  "captain": 4,
+  "whatsapp": 4,
+  "integrations": 5,
+  "conversations": 3,
+  "messages": 3,
+  "twilio": 6,
+  "voice": 5,
+  "instagram": 4,
+  "data_import": 1,
+  "channel": 3,
+  "notification": 1,
+  "crm": 2,
+  "core": 12
+ },
+ "instability_mean": 0.5223,
+ "newman_q": 0.2011,
+ "newman_nodes": 1069,
+ "newman_edges": 2408,
+ "dependency_attraction": 0.9231,
+ "complexity_concentration": 4.2032,
+ "complexity_concentration_note": "adapter delta (playbook section 4 proxy split): no public-surface convention, so the defined-constant surface proxies the public surface; computed over the 12 named modules (largest = captain, 131 constants). Including the residual core (812 constants) the ratio is 8.9005; that variant describes the unnamespaced remainder, not a designed module.",
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": 0.9971,
+ "contract_stability_detail": {
+  "proxy": "path-derived defined-symbol surface diff (adapter delta); two latest repo-global semver minor tags created on or before the clone date, patch releases skipped",
+  "tag_prev": "v4.14.0",
+  "tag_new": "v4.15.0",
+  "prev_symbols": 1022,
+  "new_symbols": 1068,
+  "retained": 1019,
+  "contract_stability": 0.9971,
+  "removed_examples": [
+   "Api::V1::Accounts::WorkingHoursController",
+   "Enterprise::Internal::TriggerHourlyScheduledItemsJob",
+   "Whatsapp::TokenValidationService"
+  ]
+ },
+ "isi": {
+  "value": 0.1,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 2,
+   "model": 7,
+   "functional": 11,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "utility_sites": 2,
+  "pre_convention": {
+   "value": 0.0,
+   "sample_size": 20,
+   "levels": {
+    "contract": 0,
+    "model": 7,
+    "functional": 13,
+    "intrusive": 0
+   }
+  },
+  "note": "two-stage pair-weighted design over 931 syntax-tree sites; unverified LLM first pass, provisional by construction (extension E1); two border sites logged in isi-sample.md (range 0.05 to 0.15)"
+ },
+ "god_modules": [
+  "core"
+ ],
+ "god_modules_note": "core is the residual (fan_in 12, fan_out 12 of 12 possible): it describes the unnamespaced remainder, not a designed module; rule threshold 3x median fan_in = 9",
+ "cci": {
+  "n50": 0.24,
+  "n200": 0.25,
+  "months12": 0.2243,
+  "per_pr": 0.24,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 691,
+   "per_pr_units": 50
+  },
+  "bot_commits_excluded": 257,
+  "note": "bot exclusion: standard pattern + chatwoot-bot (screening audit); derived fnmatch map with mirrored spec globs and the frozen excludes minus spec/tests (data/raw/chatwoot/cci-map.json, --apply-excludes); per-PR equals per-commit (squash, PR linkage 1.0 in the window)"
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/chatwoot/adoption.json",
+ "module_map_path": "data/module-maps/chatwoot.md",
+ "commands_path": "data/raw/chatwoot/commands.sh",
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "string_reference_channels": {
+  "ar_class_name": 59,
+  "ar_class_name_cross_module": 20,
+  "polymorphic_associations": 17,
+  "constantize_or_safe_constantize": 10,
+  "constantize_literal_cross_module": 0,
+  "const_get": 0,
+  "activesupport_notifications": 0,
+  "dispatcher_dispatch_sites": 36,
+  "listener_classes": 14,
+  "job_string_names": 0,
+  "enterprise_prepend_overlay": 91
+ },
+ "string_reference_channels_note": "counted on raw source by regex, never merged into edges (the syntax-tree graph does not read string contents). ar_class_name_cross_module and constantize_literal_cross_module resolve the literal through the same constant index. activesupport_notifications = ActiveSupport::Notifications instrument/subscribe sites; dispatcher_dispatch_sites + listener_classes = the in-process event dispatcher channel; job_string_names = jobs named by string in Ruby source (config/ schedules are outside scope); enterprise_prepend_overlay = prepend_mod_with/include_mod_with/extend_mod_with sites.",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "references discovered from a tree-sitter Ruby syntax tree (0 files with parse errors), resolved by the lab's own constant index, not by a Ruby resolver; 35 sites spot-verified (one per thin edge with <= 2 sites, 20 edges, plus 15 random), 35 correct",
+ "resolved_refs": 3483,
+ "unresolved_refs": 4005,
+ "measurement_minutes": {
+  "map": 3,
+  "graph": 25,
+  "cci": 8,
+  "adoption": 8,
+  "isi": 15,
+  "total": 65
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10",
+  "python3.13",
+  "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2 (ruby grammar)",
+  "scripts/chatwoot_graph.py",
+  "scripts/git_cci.py",
+  "scripts/chatwoot_isi_sample.py",
+  "data/raw/chatwoot/derive_cci_map.py",
+  "data/raw/chatwoot/cci_perpr.py",
+  "data/raw/chatwoot/contract_stability.py"
+ ],
+ "verdict": "coupled-monolith",
+ "rationale": "Factual description of measured structure (group C): 53 directed edges among 12 named modules + residual core, all 13 nodes in one strongly connected component; newman_q 0.2011 on 2408 file-level edges; dependency_attraction 0.9231 with the residual core as attractor (fan_in 12); 841 of 931 cross-module sites involve core; CCI 0.24 (N=50) and 0.2243 (12 months), above the paper's 0.2 default; ISI sample 2/20 contract-level (both utility-convention sites), 11/20 functional.",
+ "caveats": "Syntax-tree constant-reference graph with an in-house constant index, not a runtime resolver: superclass/ancestor constant lookup is not modeled, metaprogramming (constantize), the Enterprise prepend overlay, the event dispatcher/listeners, and string class names are invisible to edges and counted in string_reference_channels instead. Files under **/concerns/** are excluded by the frozen map, so references to concern modules stay unresolved and references made inside concerns are not counted. Views (ERB/jbuilder/liquid) and app/javascript are outside graph scope. The frozen JSON globs applied literally give 358 named files (coverage 0.315), three fewer than the screening log table (0.318); the map was not revised. module_map_coverage near 0.32 means metrics involving core describe the unnamespaced remainder, not a designed module; god_modules flags only that residual. complexity_concentration and contract_stability use the defined-symbol surface proxy (adapter delta); api_boundary_ratio n/c no-public-surface-convention, violations family n/c no-declared-graph. contract_stability tags (v4.14.0 -> v4.15.0) sit on the release branch and are selected by creation date, not by ancestry of the pinned development-branch SHA. CCI skips commits touching only frontend, config, db, or concerns paths; spec files count through mirrored globs (a frozen-map-only variant was not computed). ISI is an unverified LLM first pass (verified_share 0.0); 13 of 20 sampled sites target core."
+}

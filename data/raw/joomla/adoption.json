@@ -1,0 +1,30 @@
+{
+  "repo": "joomla/joomla-cms",
+  "url": "https://github.com/joomla/joomla-cms.git",
+  "sha": "32122f5d747dcf485e6c4e944a426f18b44e1fc9",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "per-extension XML manifest (<extension type> + <namespace path=\"src\"> + owned folders), e.g. administrator/components/com_content/content.xml, plugins/content/joomla/joomla.xml; 242 manifests; no cross-extension dependency field",
+    "boundary_enforcement": "none: no deptrac/psalm config in the tree; phpstan.neon runs level 0 with deprecation rules and a 17,888-line phpstan-baseline.neon, no boundary rule; ruleset.xml is PHPCS style",
+    "boundary_ci_blocking": "null by definition (boundary_enforcement = none); .github/workflows/ci.yml jobs: composer, npm, code-style-php, code-style-js-css, phpstan (level 0), tests-unit, tests-integration, tests-system, typos: no boundary job",
+    "codeowners_per_module": ".github/CODEOWNERS (57 lines) assigns owners to extension paths (com_finder + plugins/finder, com_joomlaupdate, com_workflow + plugins/workflow, ...) next to framework and tooling paths; coverage is partial (a minority of the 242 extensions)",
+    "lint_budgets_per_module": "phpstan-baseline.neon is a per-file ignore baseline regenerated as a whole in ci.yml (phpstan --generate-baseline); no per-extension budget",
+    "schema_separation": "schema is central: installation/sql/mysql/{base,extensions,supports}.sql hold 76 CREATE TABLE statements for all core extensions and updates live in administrator/components/com_admin/sql/updates; only 4 components carry their own install SQL (com_finder, com_banners, com_contact, com_newsfeeds); cross-extension table access counted in data/raw/joomla/channels.json (table_access_*)",
+    "versioned_contracts": "no inter-extension event/schema version fields or registries; plugin events are string-named (onContentPrepare, ...) without versions; the web-services API (api/, v1 routes) is the external client API and does not count",
+    "compensation_logic": "grep -rliE 'saga|outbox|compensat' over libraries/src, components, administrator/components, plugins returns only multi-factor-authentication files (word matches), no saga/outbox/compensation pattern",
+    "ci_scope": ".github/workflows/ci.yml triggers on push and pull_request with no paths filter; every job runs on the whole repository",
+    "observability": "composer.json and package.json contain no opentelemetry/prometheus/statsd client (grep count 0); only the framework Log classes and the debug plugin (plugins/system/debug)",
+    "observability_module_attributed": "null by definition (observability = none)"
+  }
+}

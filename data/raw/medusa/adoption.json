@@ -1,0 +1,30 @@
+{
+ "repo": "medusajs/medusa",
+ "url": "https://github.com/medusajs/medusa.git",
+ "sha": "b15b8522126f094eeb435a0c479d25837a63c260",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "structural",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": true,
+ "ci_scope": "whole-repo",
+ "observability": "otel",
+ "observability_module_attributed": true,
+ "evidence": {
+  "boundary_decl": "per-package package.json manifests declare @medusajs/* workspace dependencies (e.g. packages/modules/product/package.json: devDependencies + peerDependencies on @medusajs/framework only); as recorded at screening (data/screening/medusa.json)",
+  "boundary_enforcement": "structural, as recorded at screening: per-package TypeScript builds ordered by the turbo dependency graph (turbo.json build dependsOn ^build); leak: .yarnrc.yml nodeLinker node-modules hoists workspace packages. @medusajs/eslint-plugin adds data-model-channel rules (link-no-cross-module-relationship, no-mikroorm-direct-import, import-from-framework-not-internal) but no general import-graph check",
+  "boundary_ci_blocking": ".github/workflows/action.yml: setup job builds all packages (turbo run build); lint-medusa job runs yarn lint:medusa ('ESLint exits non-zero on errors, so a Medusa rule error fails this check')",
+  "codeowners_per_module": "CODEOWNERS has 9 path rules by area/team (/packages/ -> one team, /packages/design-system/, /www/, /integration-tests/); no per-module owners under packages/modules/",
+  "lint_budgets_per_module": "no per-module violation budgets: one root eslint config (.eslintrc.js, eslint.medusa.cjs), no max-warnings or baseline files per package",
+  "schema_separation": "per-module migration ownership: 25 module packages carry their own packages/modules/<name>/src/migrations directory; cross-module relations live in separate link tables owned by packages/modules/link-modules (36 definition files under src/definitions), and the lint rule link-no-cross-module-relationship forbids direct cross-module ORM relations",
+  "versioned_contracts": "no version field on inter-module events or link definitions (packages/core/types/src/event-bus/common.ts has no version member; event names are plain strings in packages/core/utils/src/core-flows/events.ts); npm package versions are release versioning, not contract versioning",
+  "compensation_logic": "workflow engine with per-step compensation: packages/core/workflows-sdk/src/utils/composer/create-step.ts (compensateFn); 235 files under packages/core/core-flows/src define compensation or pass compensation input",
+  "ci_scope": ".github/workflows/action.yml runs on every pull_request with no path filters; package.json test = 'turbo run test --no-daemon --no-cache --force', integration suites filter by fixed package groups, not by change set",
+  "observability": "OpenTelemetry: packages/medusa/src/instrumentation/index.ts (Tracer, span attributes); @opentelemetry packages re-exported through packages/deps and packages/core/framework ('./opentelemetry/*' exports)",
+  "observability_module_attributed": "packages/medusa/src/instrumentation/index.ts instrumentRemoteQuery: remoteDataFetch spans are named '<module service name>.<method>' and query spans carry the queried entity; workflow spans carry workflow and step ids. Identity is the module service name, not a module-id attribute"
+ }
+}

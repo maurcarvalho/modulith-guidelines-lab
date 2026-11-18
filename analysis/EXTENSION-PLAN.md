@@ -99,6 +99,12 @@ Append-only. Any departure from this plan is logged here with date and reason.
 - 2026-11-18, E3. The per-site labels were assigned by LLM raters and tallied into
   `data/derived/isi_ext_<repo>.json`; only the draws are script-reproducible. The
   tallies are recomputable from the label column of each `isi-sample-ext.md`.
+- 2026-11-18, E1. `scripts/git_cci.py`, a shared script, received a parser fix
+  during the cal.com run: a commit header is now matched as `@<40-hex sha>|`
+  where it was any line starting with `@`. Tracked paths that start with `@`
+  (a root `@types/` directory in old cal.com commits) made the old test raise
+  an unpacking error, so a run either crashed or was unaffected; no corpus run
+  crashed, and no corpus value is recomputed.
 - 2026-11-18, E2. The PHP cross-check added a stricter "code-backed" variant that
   drops module pairs resting on an import used only in a docblock. Reported next
   to the planned comparison, not in place of it.

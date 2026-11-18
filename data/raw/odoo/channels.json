@@ -1,0 +1,70 @@
+{
+ "repo": "odoo/odoo",
+ "url": "https://github.com/odoo/odoo.git",
+ "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+ "clone_date": "2026-07-17",
+ "rule": "counts of wiring sites in mapped, non-excluded files of the 611 named addons; never merged into graph edges. Scope buckets use the loader-normalized declared graph; model owner = addon whose class sets _name without listing it in _inherit; owner_unknown = model not defined in the mapped tree (dynamic name or outside the repo).",
+ "string_reference_channels": {
+  "env_model_string_refs": 10797,
+  "inherit_extension": 2922,
+  "relational_comodel_strings": 3989,
+  "xml_external_ids": 24890,
+  "super_calls_in_cross_addon_inherit_classes": 4686,
+  "auto_install_glue_addons": 394
+ },
+ "by_scope": {
+  "env_model_string_refs": {
+   "cross_declared_transitive": 3989,
+   "same_addon": 4280,
+   "cross_declared_direct": 2508,
+   "cross_undeclared": 14,
+   "owner_unknown": 6
+  },
+  "inherit_extension": {
+   "cross_declared_transitive": 1475,
+   "cross_declared_direct": 1273,
+   "same_addon": 171,
+   "owner_unknown": 3
+  },
+  "relational_comodel_strings": {
+   "cross_declared_transitive": 1299,
+   "same_addon": 1877,
+   "cross_declared_direct": 813
+  },
+  "xml_external_ids": {
+   "same_addon": 6523,
+   "cross_declared_transitive": 13396,
+   "cross_declared_direct": 4964,
+   "cross_undeclared": 7
+  }
+ },
+ "models_indexed": 982,
+ "xml_files_scanned": 3331,
+ "cross_undeclared_examples": {
+  "env_model_string_refs": [
+   "addons/account/models/account_journal.py:348 env['payment.provider']",
+   "addons/account/models/account_journal.py:349 env['payment.provider']",
+   "addons/account/models/product.py:448 env['l10n_ro.cpv.code']",
+   "addons/account/models/product.py:455 env['l10n_hr.kpd.category']",
+   "addons/account/models/res_config_settings.py:295 env['website']",
+   "addons/html_editor/controllers/main.py:667 env['mail.ice.server']",
+   "addons/html_editor/models/ir_ui_view.py:481 env['website']",
+   "addons/l10n_tr_nilvera/models/res_partner.py:144 env['account.edi.xml.ubl.tr']",
+   "addons/partner_autocomplete/models/res_partner.py:48 env['res.city']",
+   "addons/partner_autocomplete/models/res_partner.py:50 env['res.city']",
+   "addons/partner_autocomplete/models/res_partner.py:52 env['res.city']",
+   "addons/payment_custom/models/payment_provider.py:51 env['account.journal']",
+   "addons/payment_custom/models/payment_provider.py:52 env['account.journal']",
+   "odoo/addons/base/models/assetsbundle.py:305 env['bus.bus']"
+  ],
+  "xml_external_ids": [
+   "addons/account/views/account_portal_templates.xml -> sales_team.*",
+   "addons/google_address_autocomplete/views/res_config_settings_views.xml -> base_setup.*",
+   "addons/l10n_tr_nilvera/views/res_partner_views.xml -> account_edi_ubl_cii.*",
+   "addons/mrp_subcontracting_landed_costs/views/stock_landed_cost_views.xml -> mrp_landed_costs.*",
+   "odoo/addons/base/report/ir_model_templates.xml -> web.*",
+   "odoo/addons/base/report/ir_module_report_templates.xml -> web.*",
+   "odoo/addons/base/report/ir_module_report_templates.xml -> web.*"
+  ]
+ }
+}

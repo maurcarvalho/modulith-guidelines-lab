@@ -1,0 +1,258 @@
+{
+ "repo": "getsentry/sentry",
+ "url": "https://github.com/getsentry/sentry",
+ "sha": "cd97a3d139ee7bbd1f8c983824435d574fd0d578",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 3674638,
+ "loc_application": 1350613,
+ "loc_by_language": {
+  "TypeScript": 782962,
+  "Python": 551940,
+  "HTML": 8929,
+  "LESS": 6003,
+  "peg.js": 599,
+  "JavaScript": 180
+ },
+ "loc_note": "reused from screening (same SHA, cloc 2.10, commands in data/raw/sentry/commands.sh); not recomputed",
+ "mechanism_claimed": "historically monolithic Django platform modularizing in-repo via registered Django sub-apps (INSTALLED_APPS); seed expectation of import-linter was false at HEAD",
+ "ground_truth_found": true,
+ "modules_declared": 36,
+ "modules_detected": 36,
+ "module_map_coverage": 0.5724,
+ "residual_module": "sentry_core (1,948 of 4,556 mapped files)",
+ "partition_nodes": 37,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 276,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 36,
+ "fan_in_max": 36,
+ "fan_in_median": 5,
+ "fan_out_max": 34,
+ "fan_out_median": 6,
+ "median_fan_in": 5,
+ "median_fan_out": 6,
+ "instability_mean": 0.5446,
+ "newman_q": 0.2485,
+ "dependency_attraction": 0.973,
+ "complexity_concentration": 17.2631,
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": 0.9863,
+ "contract_stability_detail": {
+  "tags": [
+   "26.6.0",
+   "26.7.0"
+  ],
+  "prev_symbols": 17845,
+  "new_symbols": 18385,
+  "retained": 17601,
+  "named_only": {
+   "prev_symbols": 9245,
+   "retained": 9157,
+   "stability": 0.9905
+  },
+  "proxy": "path-qualified top-level public defined-symbol surface (adapter delta)"
+ },
+ "god_modules": [
+  "issues",
+  "search",
+  "sentry_core",
+  "snuba",
+  "users"
+ ],
+ "god_modules_note": "37-node partition, per-direction medians (fan-in 5, fan-out 6): flagged when fan-in > 15 or fan-out > 18; sentry_core is the residual",
+ "named_only_variants": {
+  "edges_actual": 206,
+  "cycles": 1,
+  "largest_cycle_size": 23,
+  "median_fan_in": 3.5,
+  "median_fan_out": 4.5,
+  "instability_mean": 0.5517,
+  "dependency_attraction": 0.5278,
+  "fan_in_max_module": "users",
+  "newman_q": 0.6131,
+  "complexity_concentration": 6.3311,
+  "contract_stability": 0.9905
+ },
+ "graph_detail": {
+  "file_graph": {
+   "nodes": 4556,
+   "edges": 28666,
+   "intra_module_file_pairs": 15812,
+   "cross_module_file_pairs": 13139
+  },
+  "cross_module_import_sites": 13336,
+  "site_weight_split": {
+   "named_to_named": 2431,
+   "named_to_residual": 8608,
+   "residual_to_named": 2297
+  },
+  "nested_import_sites": 812,
+  "runtime_only_variant_module_edges": 276,
+  "namespace_shim": {
+   "synthetic_init_files_added_in_shadow": 98,
+   "mapped_files_without_shim": 4014,
+   "mapped_files_with_shim": 4556
+  }
+ },
+ "guarded_edges_note": "no declared graph, so no violation edges to annotate; 812 of 13,336 cross-module import sites are nested (function-level or guarded) imports, the repo's idiom for breaking import cycles; dropping TYPE_CHECKING imports removes 182 sites and no module edge",
+ "isi": {
+  "value": 0.45,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 9,
+   "model": 9,
+   "functional": 2,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "utility_sites": 6,
+  "convention": "rulebook decision tree with the Section 4 utility convention",
+  "pre_convention_value": 0.15,
+  "note": "LLM first pass, unverified; 17 of 20 sites involve the residual; 2 of the 9 contract sites are RPC DTOs, 6 are domain-free utilities, 1 is an API-docs example object"
+ },
+ "cci": {
+  "n50": 0.4,
+  "n200": 0.33,
+  "months12": 0.2661,
+  "per_pr": 0.4,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 8741,
+   "per_pr_units": 50
+  },
+  "all_history": {
+   "cci": 0.1673,
+   "commits_counted": 48926
+  },
+  "per_pr_detail": {
+   "n50": {
+    "commits": 50,
+    "pr_units": 50,
+    "multi_module_units": 20,
+    "cci_per_pr": 0.4,
+    "pr_linkage_share": 1.0
+   },
+   "n200": {
+    "commits": 200,
+    "pr_units": 200,
+    "multi_module_units": 66,
+    "cci_per_pr": 0.33,
+    "pr_linkage_share": 0.995
+   },
+   "months12": {
+    "commits": 8741,
+    "pr_units": 8741,
+    "multi_module_units": 2326,
+    "cci_per_pr": 0.2661,
+    "pr_linkage_share": 0.9984
+   }
+  },
+  "bot_commits_excluded": 1820,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|getsentry-bot|bot@sentry\\.io|bot@getsentry\\.com",
+  "variants": {
+   "named_apps_only": {
+    "n50": 0.22,
+    "n200": 0.195,
+    "months12": 0.1838,
+    "months12_commits": 5288,
+    "all_history": 0.1632,
+    "qualifying": 17518,
+    "file": "data/raw/sentry/cci-named.json"
+   }
+  },
+  "map_note": "cci-map.json derived mechanically from the frozen map: mirrored tests/sentry/<app>/** added per module (module-owned tests), residual last, canonical excludes applied except tests/**"
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/sentry/adoption.json",
+ "module_map_path": "data/module-maps/sentry.md",
+ "commands_path": "data/raw/sentry/commands.sh",
+ "string_reference_channels": {
+  "string_fk_sites": 367,
+  "string_fk_cross_module": 91,
+  "string_fk_cross_named_to_named": 8,
+  "string_fk_cross_named_to_residual": 71,
+  "string_fk_cross_residual_to_named": 12,
+  "string_fk_unresolved": 0,
+  "hybrid_cloud_fk_sites": 72,
+  "hybrid_cloud_fk_cross_module": 50,
+  "hybrid_cloud_fk_cross_named_to_named": 17,
+  "apps_get_model_sites": 13,
+  "import_string_or_import_module_sites": 38,
+  "settings_dotted_path_strings": 324,
+  "signal_receiver_decorator_sites": 58,
+  "signal_connect_sites": 163,
+  "signal_send_sites": 91,
+  "task_definitions": 295,
+  "task_name_string_registrations": 290,
+  "taskworker_import_strings": 145,
+  "taskworker_schedule_task_name_strings": 60,
+  "silo_decorator_sites": 1134,
+  "rpc_service_classes": 36,
+  "rpc_method_decorator_sites": 243,
+  "rpc_model_classes": 95,
+  "rpc_create_delegation_sites": 36,
+  "outbox_category_reference_sites": 117,
+  "outbox_receiver_sites": 23,
+  "registry_register_decorator_sites": 310
+ },
+ "string_channels_note": "counted over 4,346 mapped non-migration files, never merged into edges; detail and named/residual split in data/raw/sentry/channels.json. 837 of 13,336 cross-module import sites target RPC service packages (already-visible edges, texture only)",
+ "graph_precision": "tool-resolved",
+ "measurement_minutes": {
+  "map": 1,
+  "graph": 7,
+  "cci": 3,
+  "adoption": 3,
+  "isi": 4,
+  "total": 22
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "python3.13 3.13.0",
+  "grimp 3.15",
+  "networkx 3.6.1",
+  "ripgrep 14.1.1",
+  "scripts/sentry_graph.py",
+  "scripts/git_cci.py",
+  "scripts/sentry_cci_per_pr.py",
+  "scripts/sentry_channels.py",
+  "scripts/sentry_isi_sample.py",
+  "scripts/sentry_contract_stability.py"
+ ],
+ "detail_files": [
+  "data/raw/sentry/graph.json",
+  "data/raw/sentry/graph_sites.json",
+  "data/raw/sentry/channels.json",
+  "data/raw/sentry/cci.json",
+  "data/raw/sentry/cci-named.json",
+  "data/raw/sentry/cci-per-pr.json",
+  "data/raw/sentry/cci-map.json",
+  "data/raw/sentry/cci-named-map.json",
+  "data/raw/sentry/contract-stability.json",
+  "data/raw/sentry/isi-drawn.json",
+  "data/raw/sentry/isi-sample.md"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "36 registered apps hold 57% of backend files, and among them the file graph is cohesive (Newman Q 0.61 named-only, 0.25 with the residual). At module level the partition is one cycle: 36 of 37 nodes are strongly connected (23 of 36 without the residual), dependency attraction is 0.97 on the residual, and 12-month CCI is 0.27 (0.18 named-only). ISI is 0.45 on an unverified first pass, with model coupling to core ORM classes as common as contract-level sites.",
+ "caveats": "Arm caveat: screening recorded this repo as enforced because eslint-plugin-boundaries blocks in CI on the frontend; the measured backend partition has no boundary checker and no declared edges, so the enforced label does not describe the measured graph. Violations family n/c no-declared-graph. Coverage 0.57: canonical module-level metrics are over 36 named apps plus the sentry_core residual, and values involving the residual describe the legacy remainder, not a designed module; named-only variants are recorded. grimp skips implicit namespace subpackages, so the graph was built on a shadow copy with 98 empty __init__.py files added (542 mapped files would otherwise be dropped); synthetic nodes are removed and the node set equals the 4,556 mapped files. Per-app migrations are mapped files per the frozen map and are in the graph and the complexity proxy; the channel scan and contract-stability proxy skip them. Static imports miss runtime channels, counted separately and not merged: string and hybrid-cloud FKs, signals, task-name strings, silo decorators, RPC service dispatch, outbox, settings strings, registries. api_boundary_ratio n/c no-public-surface-convention (the RPC service packages are a de facto surface but not a declared convention). complexity_concentration and contract_stability use the defined-symbol proxy; tags 26.6.0 and 26.7.0 are CalVer monthly releases parsed as semver minors. CCI maps mirrored tests/sentry/<app>/ into each module; tests outside tests/sentry and the frontend are unmapped. Per-PR CCI equals per-commit CCI (squash, one PR per commit). ISI is an LLM first pass with verified_share 0.0. LOC reused from screening. The module-map file was not edited (frozen); guarded-edge notes live in metrics.json instead. measurement_minutes are rough and exclude an interruption."
+}

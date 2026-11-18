@@ -1,0 +1,289 @@
+{
+ "repo": "liferay/liferay-portal",
+ "url": "https://github.com/liferay/liferay-portal.git",
+ "sha": "95cae24eab26962f806ee68250fc9379e76b2a3e",
+ "clone_date": "2026-07-17",
+ "seed": 20261118,
+ "sites": [
+  {
+   "i": 1,
+   "pair": [
+    "portal-impl",
+    "com.liferay.petra.string"
+   ],
+   "pair_weight": 976,
+   "kind": "import",
+   "src_file": "portal-impl/src/com/liferay/portlet/asset/util/AssetVocabularySettingsHelper.java",
+   "ref": "com.liferay.petra.string.StringBundler",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 230| \t}\n 231| \n 232| \tprotected String getClassNameIdAndClassTypePK(\n 233| \t\tlong classNameId, long classTypePK) {\n 234| \n 235| \t\treturn StringBundler.concat(classNameId, StringPool.COLON, classTypePK);\n 236| \t}\n 237| \n 238| \tprotected long[] getClassNameIds(String[] classNameIdsAndClassTypePKs) {\n 239| \t\tlong[] classNameIds = new long[classNameIdsAndClassTypePKs.length];\n 240| \n 241| \t\tfor (int i = 0; i < classNameIdsAndClassTypePKs.length; i++) {\n 242| \t\t\tlong classNameId = getClassNameId(classNameIdsAndClassTypePKs[i]);"
+  },
+  {
+   "i": 2,
+   "pair": [
+    "com.liferay.commerce.product.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 4424,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-service/src/main/java/com/liferay/commerce/product/internal/search/spi/model/permission/CommerceCatalogSearchPermissionFilterContributor.java",
+   "ref": "com.liferay.portal.kernel.search.filter.TermsFilter",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  45| \n  46| \t\t\treturn;\n  47| \t\t}\n  48| \n  49| \t\ttry {\n  50| \t\t\tTermsFilter termsFilter = new TermsFilter(\"accountEntryId\");\n  51| \n  52| \t\t\tList<AccountEntry> accountEntries =\n  53| \t\t\t\t_accountEntryLocalService.getUserAccountEntries(\n  54| \t\t\t\t\tpermissionChecker.getUserId(), 0L, StringPool.BLANK,\n  55| \t\t\t\t\tnew String[] {AccountConstants.ACCOUNT_ENTRY_TYPE_SUPPLIER},\n  56| \t\t\t\t\tQueryUtil.ALL_POS, QueryUtil.ALL_POS);\n  57| "
+  },
+  {
+   "i": 3,
+   "pair": [
+    "com.liferay.asset.display.page.service",
+    "com.liferay.petra.lang"
+   ],
+   "pair_weight": 2,
+   "kind": "import",
+   "src_file": "modules/apps/asset/asset-display-page-service/src/main/java/com/liferay/asset/display/page/internal/upgrade/v3_0_0/UpgradeAssetDisplayPageEntry.java",
+   "ref": "com.liferay.petra.lang.SafeCloseable",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  26| \n  27| \t@Override\n  28| \tprotected void doUpgrade() throws Exception {\n  29| \t\tDB db = DBManagerUtil.getDB();\n  30| \n  31| \t\ttry (SafeCloseable safeCloseable = db.addTemporaryIndex(\n  32| \t\t\t\tconnection, \"AssetDisplayPageEntry\", false, \"classNameId\",\n  33| \t\t\t\t\"type_\")) {\n  34| \n  35| \t\t\tupgradeAssetDisplayPageTypes(\n  36| \t\t\t\t\"BlogsEntry\", \"entryId\", \"com.liferay.blogs.model.BlogsEntry\");\n  37| \n  38| \t\t\tupgradeAssetDisplayPageTypes("
+  },
+  {
+   "i": 4,
+   "pair": [
+    "com.liferay.commerce.qualifier.api",
+    "com.liferay.petra.sql.dsl.api"
+   ],
+   "pair_weight": 12,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-qualifier-api/src/main/java/com/liferay/commerce/qualifier/metadata/CommerceQualifierMetadata.java",
+   "ref": "com.liferay.petra.sql.dsl.Table",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  37| \n  38| \tpublic PersistedModelLocalService getPersistedModelLocalService();\n  39| \n  40| \tpublic Column<?, Long> getPrimaryKeyColumn();\n  41| \n  42| \tpublic Table getTable();\n  43| \n  44| }"
+  },
+  {
+   "i": 5,
+   "pair": [
+    "com.liferay.headless.delivery.impl",
+    "portal-kernel"
+   ],
+   "pair_weight": 1767,
+   "kind": "import",
+   "src_file": "modules/apps/headless/headless-delivery/headless-delivery-impl/src/main/java/com/liferay/headless/delivery/internal/resource/v1_0/BaseWikiPageResourceImpl.java",
+   "ref": "com.liferay.portal.kernel.service.ResourcePermissionLocalService",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "1466| \n1467| \t\tthis.resourceActionLocalService = resourceActionLocalService;\n1468| \t}\n1469| \n1470| \tpublic void setResourcePermissionLocalService(\n1471| \t\tResourcePermissionLocalService resourcePermissionLocalService) {\n1472| \n1473| \t\tthis.resourcePermissionLocalService = resourcePermissionLocalService;\n1474| \t}\n1475| \n1476| \tpublic void setRoleLocalService(RoleLocalService roleLocalService) {\n1477| \t\tthis.roleLocalService = roleLocalService;\n1478| \t}"
+  },
+  {
+   "i": 6,
+   "pair": [
+    "com.liferay.portal.search",
+    "portal-kernel"
+   ],
+   "pair_weight": 1209,
+   "kind": "import",
+   "src_file": "modules/apps/portal-search/portal-search/src/main/java/com/liferay/portal/search/internal/facet/site/SiteFacetSearchContributorImpl.java",
+   "ref": "com.liferay.portal.kernel.util.ArrayUtil",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  66| \n  67| \t\t\tfacet.setAggregationName(_aggregationName);\n  68| \t\t\tfacet.setFacetConfiguration(\n  69| \t\t\t\tbuildFacetConfiguration(facet.getFieldName()));\n  70| \n  71| \t\t\tif (ArrayUtil.isNotEmpty(_selectedGroupIds)) {\n  72| \t\t\t\tfacet.select(_selectedGroupIds);\n  73| \t\t\t}\n  74| \n  75| \t\t\treturn facet;\n  76| \t\t}\n  77| \n  78| \t\t@Override"
+  },
+  {
+   "i": 7,
+   "pair": [
+    "com.liferay.petra.process",
+    "com.liferay.petra.string"
+   ],
+   "pair_weight": 10,
+   "kind": "import",
+   "src_file": "modules/core/petra/petra-process/src/main/java/com/liferay/petra/process/ClassPathUtil.java",
+   "ref": "com.liferay.petra.string.StringUtil",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  23| public class ClassPathUtil {\n  24| \n  25| \tpublic static URL[] getClassPathURLs(String classPath)\n  26| \t\tthrows MalformedURLException {\n  27| \n  28| \t\tList<String> paths = StringUtil.split(\n  29| \t\t\tclassPath, File.pathSeparatorChar);\n  30| \n  31| \t\tSet<URL> urls = new LinkedHashSet<>();\n  32| \n  33| \t\tfor (String path : paths) {\n  34| \t\t\tFile file = new File(path);\n  35| "
+  },
+  {
+   "i": 8,
+   "pair": [
+    "com.liferay.commerce.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 3531,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-service/src/main/java/com/liferay/commerce/service/base/CommerceOrderItemLocalServiceBaseImpl.java",
+   "ref": "com.liferay.portal.kernel.dao.db.DBManagerUtil",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 581| \t * @param sql the sql query\n 582| \t */\n 583| \tprotected void runSQL(String sql) {\n 584| \t\tDataSource dataSource = commerceOrderItemPersistence.getDataSource();\n 585| \n 586| \t\tDB db = DBManagerUtil.getDB();\n 587| \n 588| \t\tConnection currentConnection = CurrentConnectionUtil.getConnection(\n 589| \t\t\tdataSource);\n 590| \n 591| \t\ttry {\n 592| \t\t\tif (currentConnection != null) {\n 593| \t\t\t\tdb.runSQL(currentConnection, new String[] {sql});"
+  },
+  {
+   "i": 9,
+   "pair": [
+    "com.liferay.asset.list.web",
+    "portal-kernel"
+   ],
+   "pair_weight": 392,
+   "kind": "import",
+   "src_file": "modules/apps/asset/asset-list-web/src/main/java/com/liferay/asset/list/web/internal/application/list/AssetListPanelApp.java",
+   "ref": "com.liferay.portal.kernel.security.permission.PermissionChecker",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  38| \tpublic String getPortletId() {\n  39| \t\treturn AssetListPortletKeys.ASSET_LIST;\n  40| \t}\n  41| \n  42| \t@Override\n  43| \tpublic boolean isShow(PermissionChecker permissionChecker, Group group)\n  44| \t\tthrows PortalException {\n  45| \n  46| \t\treturn super.isShow(permissionChecker, group);\n  47| \t}\n  48| \n  49| \t@Reference(\n  50| \t\ttarget = \"(jakarta.portlet.name=\" + AssetListPortletKeys.ASSET_LIST + \")\""
+  },
+  {
+   "i": 10,
+   "pair": [
+    "com.liferay.commerce.product.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 4424,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-service/src/main/java/com/liferay/commerce/product/service/impl/CPAttachmentFileEntryLocalServiceImpl.java",
+   "ref": "com.liferay.portal.kernel.service.ServiceContext",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 118| \t\t\tint displayDateMinute, int expirationDateMonth,\n 119| \t\t\tint expirationDateDay, int expirationDateYear,\n 120| \t\t\tint expirationDateHour, int expirationDateMinute,\n 121| \t\t\tboolean neverExpire, boolean galleryEnabled,\n 122| \t\t\tMap<Locale, String> titleMap, String json, double priority,\n 123| \t\t\tint type, ServiceContext serviceContext)\n 124| \t\tthrows PortalException {\n 125| \n 126| \t\t// Commerce product attachment file entry\n 127| \n 128| \t\tUser user = _userLocalService.getUser(userId);\n 129| \n 130| \t\tFileEntry fileEntry = null;"
+  },
+  {
+   "i": 11,
+   "pair": [
+    "com.liferay.portal.workflow.kaleo.api",
+    "portal-kernel"
+   ],
+   "pair_weight": 985,
+   "kind": "import",
+   "src_file": "modules/apps/portal-workflow/portal-workflow-kaleo-api/src/main/java/com/liferay/portal/workflow/kaleo/service/KaleoNotificationRecipientLocalService.java",
+   "ref": "com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 214| \t@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)\n 215| \tpublic KaleoNotificationRecipient fetchKaleoNotificationRecipient(\n 216| \t\tlong kaleoNotificationRecipientId);\n 217| \n 218| \t@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)\n 219| \tpublic ActionableDynamicQuery getActionableDynamicQuery();\n 220| \n 221| \t@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)\n 222| \tpublic IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();\n 223| \n 224| \t/**\n 225| \t * Returns the kaleo notification recipient with the primary key.\n 226| \t *"
+  },
+  {
+   "i": 12,
+   "pair": [
+    "portal-impl",
+    "portal-kernel"
+   ],
+   "pair_weight": 21623,
+   "kind": "import",
+   "src_file": "portal-impl/src/com/liferay/portlet/asset/service/impl/AssetTagServiceImpl.java",
+   "ref": "com.liferay.asset.kernel.model.AssetTag",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  41|  * @author Juan Fern\u00e1ndez\n  42|  */\n  43| public class AssetTagServiceImpl extends AssetTagServiceBaseImpl {\n  44| \n  45| \t@Override\n  46| \tpublic AssetTag addTag(\n  47| \t\t\tString externalReferenceCode, long groupId, String name,\n  48| \t\t\tServiceContext serviceContext)\n  49| \t\tthrows PortalException {\n  50| \n  51| \t\tAssetTagsPermission.check(\n  52| \t\t\tgetPermissionChecker(), groupId, ActionKeys.MANAGE_TAG);\n  53| "
+  },
+  {
+   "i": 13,
+   "pair": [
+    "com.liferay.commerce.product.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 4424,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-service/src/main/java/com/liferay/commerce/product/model/impl/CPConfigurationEntrySettingModelImpl.java",
+   "ref": "com.liferay.portal.kernel.service.ServiceContext",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 693| \t\t\tgetCompanyId(), CPConfigurationEntrySetting.class.getName(),\n 694| \t\t\tgetPrimaryKey());\n 695| \t}\n 696| \n 697| \t@Override\n 698| \tpublic void setExpandoBridgeAttributes(ServiceContext serviceContext) {\n 699| \t\tExpandoBridge expandoBridge = getExpandoBridge();\n 700| \n 701| \t\texpandoBridge.setAttributes(serviceContext);\n 702| \t}\n 703| \n 704| \t@Override\n 705| \tpublic CPConfigurationEntrySetting toEscapedModel() {"
+  },
+  {
+   "i": 14,
+   "pair": [
+    "com.liferay.commerce.product.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 4424,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-service/src/main/java/com/liferay/commerce/product/service/base/CPConfigurationListRelLocalServiceBaseImpl.java",
+   "ref": "com.liferay.portal.kernel.service.persistence.change.tracking.CTPersistence",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 434| \tpublic String getOSGiServiceIdentifier() {\n 435| \t\treturn CPConfigurationListRelLocalService.class.getName();\n 436| \t}\n 437| \n 438| \t@Override\n 439| \tpublic CTPersistence<CPConfigurationListRel> getCTPersistence() {\n 440| \t\treturn cpConfigurationListRelPersistence;\n 441| \t}\n 442| \n 443| \t@Override\n 444| \tpublic Class<CPConfigurationListRel> getModelClass() {\n 445| \t\treturn CPConfigurationListRel.class;\n 446| \t}"
+  },
+  {
+   "i": 15,
+   "pair": [
+    "com.liferay.change.tracking.web",
+    "portal-kernel"
+   ],
+   "pair_weight": 1328,
+   "kind": "import",
+   "src_file": "modules/apps/change-tracking/change-tracking-web/src/main/java/com/liferay/change/tracking/web/internal/portlet/action/SaveDisplayPreferenceMVCResourceCommand.java",
+   "ref": "com.liferay.portal.kernel.util.GetterUtil",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  45| \t\tString value = ParamUtil.getString(resourceRequest, \"value\");\n  46| \n  47| \t\tif (Objects.equals(key, \"hideContextChangeWarningDuration\")) {\n  48| \t\t\tkey = \"hideContextChangeWarningExpiryTime\";\n  49| \n  50| \t\t\tlong hideContextChangeWarningExpiryTime = GetterUtil.getLong(value);\n  51| \n  52| \t\t\tif (hideContextChangeWarningExpiryTime > 0) {\n  53| \t\t\t\tlong currentTime = System.currentTimeMillis();\n  54| \n  55| \t\t\t\tvalue = String.valueOf(\n  56| \t\t\t\t\tcurrentTime +\n  57| \t\t\t\t\t\tTimeUnit.HOURS.toMillis("
+  },
+  {
+   "i": 16,
+   "pair": [
+    "com.liferay.commerce.product.service",
+    "portal-kernel"
+   ],
+   "pair_weight": 4424,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-service/src/main/java/com/liferay/commerce/product/service/persistence/impl/CPDefinitionLinkPersistenceImpl.java",
+   "ref": "com.liferay.portal.kernel.service.ServiceContextThreadLocal",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "1546| \n1547| \t\t\tcpDefinitionLink.setUuid(uuid);\n1548| \t\t}\n1549| \n1550| \t\tServiceContext serviceContext =\n1551| \t\t\tServiceContextThreadLocal.getServiceContext();\n1552| \n1553| \t\tDate date = new Date();\n1554| \n1555| \t\tif (isNew && (cpDefinitionLink.getCreateDate() == null)) {\n1556| \t\t\tif (serviceContext == null) {\n1557| \t\t\t\tcpDefinitionLink.setCreateDate(date);\n1558| \t\t\t}"
+  },
+  {
+   "i": 17,
+   "pair": [
+    "com.liferay.commerce.product.api",
+    "portal-kernel"
+   ],
+   "pair_weight": 1968,
+   "kind": "import",
+   "src_file": "modules/apps/commerce/commerce-product-api/src/main/java/com/liferay/commerce/product/service/CommerceChannelLocalService.java",
+   "ref": "com.liferay.portal.kernel.model.PersistedModel",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 106| \tpublic CommerceChannel createCommerceChannel(long commerceChannelId);\n 107| \n 108| \t/**\n 109| \t * @throws PortalException\n 110| \t */\n 111| \tpublic PersistedModel createPersistedModel(Serializable primaryKeyObj)\n 112| \t\tthrows PortalException;\n 113| \n 114| \t/**\n 115| \t * Deletes the commerce channel from the database. Also notifies the appropriate model listeners.\n 116| \t *\n 117| \t * <p>\n 118| \t * <strong>Important:</strong> Inspect CommerceChannelLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there."
+  },
+  {
+   "i": 18,
+   "pair": [
+    "portal-impl",
+    "portal-kernel"
+   ],
+   "pair_weight": 21623,
+   "kind": "import",
+   "src_file": "portal-impl/src/com/liferay/portal/service/impl/LayoutServiceImpl.java",
+   "ref": "com.liferay.portal.kernel.security.permission.PermissionChecker",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 142| \t\t\tboolean hidden, boolean system, Map<Locale, String> friendlyURLMap,\n 143| \t\t\tString masterLayoutPageTemplateEntryERC,\n 144| \t\t\tServiceContext serviceContext)\n 145| \t\tthrows PortalException {\n 146| \n 147| \t\tPermissionChecker permissionChecker = getPermissionChecker();\n 148| \n 149| \t\tif (parentLayoutId == LayoutConstants.DEFAULT_PARENT_LAYOUT_ID) {\n 150| \t\t\tGroupPermissionUtil.check(\n 151| \t\t\t\tpermissionChecker, groupId, ActionKeys.ADD_LAYOUT);\n 152| \t\t}\n 153| \t\telse {\n 154| \t\t\tLayoutPermissionUtil.check("
+  },
+  {
+   "i": 19,
+   "pair": [
+    "portal-impl",
+    "portal-kernel"
+   ],
+   "pair_weight": 21623,
+   "kind": "import",
+   "src_file": "portal-impl/src/com/liferay/portal/service/base/CountryLocalServiceBaseImpl.java",
+   "ref": "com.liferay.portal.kernel.model.Country",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": "  86| \t * @param country the country\n  87| \t * @return the country that was added\n  88| \t */\n  89| \t@Indexable(type = IndexableType.REINDEX)\n  90| \t@Override\n  91| \tpublic Country addCountry(Country country) {\n  92| \t\tcountry.setNew(true);\n  93| \n  94| \t\treturn countryPersistence.update(country);\n  95| \t}\n  96| \n  97| \t/**\n  98| \t * Creates a new country with the primary key. Does not add the country to the database."
+  },
+  {
+   "i": 20,
+   "pair": [
+    "com.liferay.site.impl",
+    "portal-kernel"
+   ],
+   "pair_weight": 372,
+   "kind": "import",
+   "src_file": "modules/apps/site/site-impl/src/main/java/com/liferay/site/internal/manager/SitemapManagerImpl.java",
+   "ref": "com.liferay.portal.kernel.util.LocaleUtil",
+   "target_package_exported": true,
+   "edge_declared": true,
+   "snippet": " 221| \t\t\t\tElement alternateURLElement = urlElement.addElement(\n 222| \t\t\t\t\t\"xhtml:link\", \"http://www.w3.org/1999/xhtml\");\n 223| \n 224| \t\t\t\talternateURLElement.addAttribute(\"href\", href);\n 225| \t\t\t\talternateURLElement.addAttribute(\n 226| \t\t\t\t\t\"hreflang\", LocaleUtil.toW3cLanguageId(locale));\n 227| \t\t\t\talternateURLElement.addAttribute(\"rel\", \"alternate\");\n 228| \t\t\t}\n 229| \n 230| \t\t\tElement alternateURLElement = urlElement.addElement(\n 231| \t\t\t\t\"xhtml:link\", \"http://www.w3.org/1999/xhtml\");\n 232| \n 233| \t\t\talternateURLElement.addAttribute(\"href\", canonicalURL);"
+  }
+ ]
+}

@@ -1,0 +1,415 @@
+{
+ "seed": 20261118,
+ "total_sites": 8193,
+ "pairs": 371,
+ "sites": [
+  {
+   "n": 1,
+   "pair": "@calcom/web -> @calcom/ui",
+   "pair_sites": 993,
+   "src": "apps/web/modules/settings/security/password-view.tsx",
+   "line": 15,
+   "spec": "@calcom/ui/components/button",
+   "target": "packages/ui/components/button/index.ts",
+   "type_only": false,
+   "statement": "import { Button } from \"@calcom/ui/components/button\";",
+   "uses": [
+    [
+     166,
+     "<Button"
+    ],
+    [
+     171,
+     "</Button>"
+    ],
+    [
+     213,
+     "<Button"
+    ],
+    [
+     220,
+     "</Button>"
+    ],
+    [
+     267,
+     "<Button"
+    ],
+    [
+     282,
+     "</Button>"
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "pair": "@calcom/features -> @calcom/dayjs",
+   "pair_sites": 71,
+   "src": "packages/features/bookings/lib/bookingSuccessRedirect.ts",
+   "line": 1,
+   "spec": "@calcom/dayjs",
+   "target": "packages/dayjs/index.ts",
+   "type_only": false,
+   "statement": "import dayjs from \"@calcom/dayjs\";",
+   "uses": [
+    [
+     108,
+     "const hostStartTime = dayjs(booking.startTime).tz(booking.user.timeZone).format();"
+    ],
+    [
+     124,
+     "const attendeeStartTime = dayjs(booking.startTime).tz(attendeeTimeZone).format();"
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "pair": "@calcom/api-v2 -> @calcom/platform-types",
+   "pair_sites": 122,
+   "src": "apps/api/v2/src/filters/prisma-exception.filter.ts",
+   "line": 14,
+   "spec": "@calcom/platform-types",
+   "target": "packages/platform/types/index.ts",
+   "type_only": true,
+   "statement": "import type { Response } from \"@calcom/platform-types\";",
+   "uses": [
+    [
+     36,
+     "const response = ctx.getResponse<Response>();"
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "pair": "@calcom/features -> @calcom/lib",
+   "pair_sites": 492,
+   "src": "packages/features/bookings/lib/handleSeats/reschedule/owner/combineTwoSeatedBookings.ts",
+   "line": 7,
+   "spec": "@calcom/lib/http-error",
+   "target": "packages/lib/http-error.ts",
+   "type_only": false,
+   "statement": "import { HttpError } from \"@calcom/lib/http-error\";",
+   "uses": [
+    [
+     56,
+     "throw new HttpError({ statusCode: 409, message: ErrorCode.NotEnoughAvailableSeats });"
+    ],
+    [
+     107,
+     "throw new HttpError({ statusCode: 404, message: \"Updated booking not found\" });"
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "pair": "@calcom/trpc -> @calcom/features",
+   "pair_sites": 237,
+   "src": "packages/trpc/server/routers/viewer/eventTypes/getActiveOnOptions.handler.ts",
+   "line": 1,
+   "spec": "@calcom/features/eventtypes/repositories/eventTypeRepository",
+   "target": "packages/features/eventtypes/repositories/eventTypeRepository.ts",
+   "type_only": false,
+   "statement": "import { EventTypeRepository } from \"@calcom/features/eventtypes/repositories/eventTypeRepository\";",
+   "uses": [
+    [
+     80,
+     "const eventTypeRepo = new EventTypeRepository(ctx.prisma);"
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "pair": "@calcom/web -> @calcom/lib",
+   "pair_sites": 843,
+   "src": "apps/web/components/dialog/RescheduleDialog.tsx",
+   "line": 5,
+   "spec": "@calcom/lib/hooks/useLocale",
+   "target": "packages/lib/hooks/useLocale.ts",
+   "type_only": false,
+   "statement": "import { useLocale } from \"@calcom/lib/hooks/useLocale\";",
+   "uses": [
+    [
+     20,
+     "const { t } = useLocale();"
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "pair": "@calcom/web -> @calcom/features",
+   "pair_sites": 587,
+   "src": "apps/web/app/(use-page-wrapper)/apps/(homepage)/page.tsx",
+   "line": 6,
+   "spec": "@calcom/features/users/repositories/UserRepository",
+   "target": "packages/features/users/repositories/UserRepository.ts",
+   "type_only": false,
+   "statement": "import { UserRepository } from \"@calcom/features/users/repositories/UserRepository\";",
+   "uses": [
+    [
+     29,
+     "const userRepo = new UserRepository(prisma);"
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "pair": "@calcom/features -> @calcom/lib",
+   "pair_sites": 492,
+   "src": "packages/features/calendars/weeklyview/components/DefaultOutOfOfficeSlot.tsx",
+   "line": 3,
+   "spec": "@calcom/lib/hooks/useLocale",
+   "target": "packages/lib/hooks/useLocale.ts",
+   "type_only": false,
+   "statement": "import { useLocale } from \"@calcom/lib/hooks/useLocale\";",
+   "uses": [
+    [
+     7,
+     "const { t } = useLocale();"
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "pair": "@calcom/api-v2 -> @calcom/platform-types",
+   "pair_sites": 122,
+   "src": "apps/api/v2/src/filters/calendar-service-exception.filter.ts",
+   "line": 15,
+   "spec": "@calcom/platform-types",
+   "target": "packages/platform/types/index.ts",
+   "type_only": false,
+   "statement": "import { Response } from \"@calcom/platform-types\";",
+   "uses": [
+    [
+     37,
+     "const response = ctx.getResponse<Response>();"
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "pair": "@calcom/features -> @calcom/dayjs",
+   "pair_sites": 71,
+   "src": "packages/features/calendars/weeklyview/_storybookData.ts",
+   "line": 1,
+   "spec": "@calcom/dayjs",
+   "target": "packages/dayjs/index.ts",
+   "type_only": false,
+   "statement": "import dayjs from \"@calcom/dayjs\";",
+   "uses": [
+    [
+     6,
+     "const startDate = dayjs().set(\"hour\", 11).set(\"minute\", 0);"
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "pair": "@calcom/web -> @calcom/lib",
+   "pair_sites": 843,
+   "src": "apps/web/modules/event-types/components/tabs/webhooks/EventWebhooksTab.tsx",
+   "line": 6,
+   "spec": "@calcom/lib/constants",
+   "target": "packages/lib/constants.ts",
+   "type_only": false,
+   "statement": "import { APP_NAME } from \"@calcom/lib/constants\";",
+   "uses": [
+    [
+     151,
+     "{t(\"add_webhook_description\", { appName: APP_NAME })}"
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "pair": "@calcom/web -> @calcom/ui",
+   "pair_sites": 993,
+   "src": "apps/web/modules/data-table/components/segment/RenameSegmentDialog.tsx",
+   "line": 5,
+   "spec": "@calcom/ui/components/dialog",
+   "target": "packages/ui/components/dialog/index.ts",
+   "type_only": false,
+   "statement": "import { Dialog, DialogContent, DialogFooter, DialogHeader } from \"@calcom/ui/components/dialog\";",
+   "uses": [
+    [
+     53,
+     "<Dialog"
+    ],
+    [
+     60,
+     "<DialogContent>"
+    ],
+    [
+     61,
+     "<DialogHeader title={t(\"rename_segment\")} />"
+    ],
+    [
+     71,
+     "<DialogFooter>"
+    ],
+    [
+     75,
+     "</DialogFooter>"
+    ],
+    [
+     78,
+     "</DialogContent>"
+    ],
+    [
+     79,
+     "</Dialog>"
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "pair": "@calcom/features -> @calcom/dayjs",
+   "pair_sites": 71,
+   "src": "packages/features/bookings/lib/handleNewBooking/checkBookingAndDurationLimits.ts",
+   "line": 1,
+   "spec": "@calcom/dayjs",
+   "target": "packages/dayjs/index.ts",
+   "type_only": false,
+   "statement": "import dayjs from \"@calcom/dayjs\";",
+   "uses": [
+    [
+     34,
+     "const startAsDate = dayjs(reqBodyStart).toDate();"
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "pair": "@calcom/features -> @calcom/feature-auth",
+   "pair_sites": 7,
+   "src": "packages/features/bookings/lib/service/RegularBookingService.ts",
+   "line": 17,
+   "spec": "@calcom/features/auth/lib/verifyCodeUnAuthenticated",
+   "target": "packages/features/auth/lib/verifyCodeUnAuthenticated.ts",
+   "type_only": false,
+   "statement": "import { verifyCodeUnAuthenticated } from \"@calcom/features/auth/lib/verifyCodeUnAuthenticated\";",
+   "uses": [
+    [
+     622,
+     "await verifyCodeUnAuthenticated(bookerEmail, verificationCode);"
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "pair": "@calcom/atoms -> @calcom/lib",
+   "pair_sites": 42,
+   "src": "packages/platform/atoms/event-types/payments/StripePaymentForm.tsx",
+   "line": 2,
+   "spec": "@calcom/lib/constants",
+   "target": "packages/lib/constants.ts",
+   "type_only": false,
+   "statement": "import { WEBAPP_URL } from \"@calcom/lib/constants\";",
+   "uses": [
+    [
+     64,
+     "return_url: `${WEBAPP_URL}/booking/${params.uid}`,"
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "pair": "@calcom/features -> @calcom/i18n",
+   "pair_sites": 17,
+   "src": "packages/features/tasker/tasks/crm/lib/buildCalendarEvent.ts",
+   "line": 5,
+   "spec": "@calcom/i18n/server",
+   "target": "packages/i18n/server.ts",
+   "type_only": false,
+   "statement": "import { getTranslation } from \"@calcom/i18n/server\";",
+   "uses": [
+    [
+     63,
+     "const organizerT = await getTranslation(booking.user?.locale ?? \"en\", \"common\");"
+    ],
+    [
+     68,
+     "getTranslation(attendee.locale ?? \"en\", \"common\").then((tAttendee: Awaited<ReturnType<typeof getTranslation>>) => ({"
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "pair": "@calcom/feature-auth -> @calcom/i18n",
+   "pair_sites": 4,
+   "src": "packages/features/auth/lib/passwordResetRequest.ts",
+   "line": 2,
+   "spec": "@calcom/i18n/server",
+   "target": "packages/i18n/server.ts",
+   "type_only": false,
+   "statement": "import { getTranslation } from \"@calcom/i18n/server\";",
+   "uses": [
+    [
+     51,
+     "const t = await getTranslation(user.locale ?? \"en\", \"common\");"
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "pair": "@calcom/web -> @calcom/ui",
+   "pair_sites": 993,
+   "src": "apps/web/components/dialog/EditLocationDialog.tsx",
+   "line": 25,
+   "spec": "@calcom/ui/components/form",
+   "target": "packages/ui/components/form/index.ts",
+   "type_only": false,
+   "statement": "import { Form, Input } from \"@calcom/ui/components/form\";",
+   "uses": [
+    [
+     63,
+     "<Input {...locationFormMethods.register(eventLocationType.variable)} type=\"text\" {...remainingProps} />"
+    ],
+    [
+     226,
+     "<Form"
+    ],
+    [
+     344,
+     "</Form>"
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "pair": "@calcom/web -> @calcom/trpc",
+   "pair_sites": 309,
+   "src": "apps/web/modules/settings/components/BookerLayoutSelector.tsx",
+   "line": 10,
+   "spec": "@calcom/trpc/react",
+   "target": "packages/trpc/react/index.ts",
+   "type_only": true,
+   "statement": "import type { RouterOutputs } from \"@calcom/trpc/react\";",
+   "uses": [
+    [
+     39,
+     "user?: Partial<Pick<RouterOutputs[\"viewer\"][\"me\"][\"get\"], \"defaultBookerLayouts\">>;"
+    ],
+    [
+     109,
+     "user?: Partial<Pick<RouterOutputs[\"viewer\"][\"me\"][\"get\"], \"defaultBookerLayouts\">>;"
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "pair": "@calcom/web -> @calcom/lib",
+   "pair_sites": 843,
+   "src": "apps/web/modules/availability/[schedule]/schedule-view.tsx",
+   "line": 12,
+   "spec": "@calcom/lib/http-error",
+   "target": "packages/lib/http-error.ts",
+   "type_only": false,
+   "statement": "import { HttpError } from \"@calcom/lib/http-error\";",
+   "uses": [
+    [
+     87,
+     "if (err instanceof HttpError) {"
+    ]
+   ]
+  }
+ ]
+}
