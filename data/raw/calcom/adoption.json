@@ -1,0 +1,30 @@
+{
+ "repo": "calcom/cal.com",
+ "url": "https://github.com/calcom/cal.com.git",
+ "sha": "f00434927386c9ecdcbd7e6c5f82d22044a245bc",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "dedicated-tool",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": false,
+ "versioned_contracts": true,
+ "compensation_logic": false,
+ "ci_scope": "path-filtered",
+ "observability": "other",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "screening fact (data/screening/calcom.json): 107 mapped workspace package.json manifests declare sibling @calcom/* dependencies; root package.json workspaces globs. Re-extracted at the pinned SHA: 254 direct declared edges among the 107 modules (data/raw/calcom/graph.json)",
+  "boundary_enforcement": "screening fact: biome.json carries 7 error-level noRestrictedImports blocks forbidding specific inter-package directions (lib, app-store, features, trpc, testing, atoms, and an apps/api/v2 allowlist). It is a partial directional rule set, not a manifest-graph checker; .yarnrc.yml nodeLinker node-modules hoists workspace packages, so undeclared imports resolve",
+  "boundary_ci_blocking": "screening fact: .github/workflows/pr.yml job lint -> lint.yml -> yarn lint (turbo lint = biome); all-checks.yml required aggregate fails on any failed or skipped job",
+  "codeowners_per_module": ".github/CODEOWNERS exists but holds a single blank line (wc -l = 1, no owner rules)",
+  "lint_budgets_per_module": "one root biome.json (17 path-scoped override blocks adjust rules per area); no per-module violation budgets or baselines; no per-package biome config",
+  "schema_separation": "single packages/prisma/schema.prisma (100 models) and one packages/prisma/migrations directory (596 entries) own the whole database; no per-module schema or migration ownership",
+  "versioned_contracts": "webhook payloads carry an explicit version: packages/features/webhooks/lib/interface/IWebhookRepository.ts defines WebhookVersion (V_2021_10_20, DEFAULT_WEBHOOK_VERSION, VALID_WEBHOOK_VERSIONS) and the payload DTOs in packages/features/webhooks/lib/dto/types.ts carry `version: WebhookVersion`; producers and consumers of these DTOs span features, trpc, and web. The date-versioned external API v2 and its oasdiff check are not counted per the dictionary rule",
+  "compensation_logic": "no saga, outbox, or compensation implementation: no tracked path matches saga|outbox|compensat, and no word-level match in packages/features, packages/lib, packages/trpc, apps/api/v2/src",
+  "ci_scope": ".github/workflows/pr.yml uses dorny/paths-filter: docs/markdown/locale-only changes skip the check set, and apps/api/v2 jobs run only on a fixed path list (has-api-v2-changes). Filters are area path lists, not derived from the module graph; lint, type-check, and unit tests otherwise run repo-wide (yarn lint = turbo lint)",
+  "observability": "'other': Sentry (@sentry/nextjs in apps/web, @sentry/nestjs + @sentry/node + @sentry/profiling-node in apps/api/v2; span wrapper packages/lib/sentryWrapper.ts) and @axiomhq/winston logging; no @opentelemetry/*, prom-client, hot-shots, or dd-trace in any workspace manifest",
+  "observability_module_attributed": "packages/lib/sentryWrapper.ts names spans by callback function name (startSpan({ name: cb.name })); no package or module identity attribute"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "repo": "twentyhq/twenty",
+ "url": "https://github.com/twentyhq/twenty.git",
+ "sha": "dcd6683cac80aa3d0c9ec199372cacc8020b5e64",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "nx-boundaries",
+ "boundary_enforcement": "dedicated-tool",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": false,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "affected-only",
+ "observability": "otel",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "nx.json + per-package project.json tags (scope:backend/frontend/shared/sdk/...); custom oxlint rule twenty/enforce-module-boundaries (packages/twenty-oxlint-rules/rules/enforce-module-boundaries.ts, a port of the Nx rule) configured at severity error in the .oxlintrc.json of twenty-server, twenty-front, twenty-emails, twenty-shared, twenty-ui. The rule reads its own hardcoded package->tag table (11 packages), not project.json; twenty-client-sdk and twenty-front-component-renderer are absent from that table, so imports of them are never checked. The 143 NestJS module directories declare identity (*.module.ts) but no dependency constraints",
+  "boundary_enforcement": "dedicated tool: the boundary rule runs inside the oxlint lint target of each configured package; replicating the rule over all files of the five configured packages finds 0 reported sites (data/raw/twenty/graph.json package_tier.lint_rule)",
+  "boundary_ci_blocking": ".github/workflows/ci-server.yaml job server-lint-typecheck runs tasks lint,typecheck,lingui:extract through .github/actions/nx-affected (npx nx affected --nxBail); the job is in the final status-check needs list (line 531); no continue-on-error. ci-front.yaml runs lint the same way. Branch-protection settings are not verifiable from the clone",
+  "codeowners_per_module": ".github/CODEOWNERS has 6 rules, all for CI/config paths (/.github/, workflows, actions, dependabot.yml, /.yarnrc.yml); no module or package ownership",
+  "lint_budgets_per_module": "per-package .oxlintrc.json files carry rule severities only; no violation budgets or baselines per module",
+  "schema_separation": "one central migration tree for the core schema (packages/twenty-server/src/database/typeorm/core/migrations) plus a ClickHouse tree (src/database/clickHouse/migrations); TypeORM entities live in module directories but migration ownership is central; per-workspace schemas are tenant separation, not module separation",
+  "versioned_contracts": "no inter-module event or message version fields found (grep eventVersion|schemaVersion|version: N over packages/twenty-server/src returns only the secret-encryption envelope format and application-manifest version checks); versioned upgrade commands and the external API are not inter-module contracts",
+  "compensation_logic": "grep -i saga|outbox|compensat over packages/twenty-server/src returns no pattern hit (two false positives: an email-provider domain list and a method name containing 'Against')",
+  "ci_scope": ".github/actions/nx-affected/action.yaml runs `npx nx affected --nxBail -t=<tasks> --exclude='*,!tag:<scope tag>'` (project-graph-driven); workflows are additionally gated by path filters (.github/workflows/changed-files.yaml)",
+  "observability": "OpenTelemetry metrics: @opentelemetry/api, sdk-metrics, exporter-metrics-otlp-http, exporter-prometheus in packages/twenty-server/package.json; packages/twenty-server/src/engine/core-modules/metrics/metrics.service.ts (getMeter, createCounter, createObservableGauge); Sentry for errors (@sentry/nestjs)",
+  "observability_module_attributed": "metrics.service.ts uses one global meter name and caller-supplied metric keys/attributes; no module identity attribute is attached by the instrumentation layer"
+ }
+}

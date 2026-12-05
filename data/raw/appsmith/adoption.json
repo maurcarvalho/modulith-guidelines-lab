@@ -1,0 +1,30 @@
+{
+  "repo": "appsmithorg/appsmith",
+  "url": "https://github.com/appsmithorg/appsmith.git",
+  "sha": "098e53694ee104fa3d7e38f78898d6b69bf0145e",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "other",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": false,
+  "versioned_contracts": false,
+  "compensation_logic": false,
+  "ci_scope": "path-filtered",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "'other' = Maven multi-module reactor (as recorded at screening, data/screening/appsmith.json): app/server/pom.xml <modules> + app/server/appsmith-plugins/pom.xml <modules> declare 29 leaf modules; inter-module <dependency> on the project's own groupIds gives 29 declared edges (scripts/appsmith_graph.py). Plugins are also pf4j runtime plugins (25 plugin.properties). No ArchUnit, no Spring Modulith; maven-enforcer in app/server/pom.xml only bans junit:junit",
+    "boundary_enforcement": "structural: Maven compiles each module against its declared classpath only; plugins get `interfaces` in provided scope from the appsmith-plugins parent pom and are loaded in separate pf4j classloaders",
+    "boundary_ci_blocking": ".github/workflows/quality-checks.yml: dorny/paths-filter routes app/server/** to server-build.yml (mvn build + tests) and server-spotless.yml; the qc-result job needs both and fails on their failure (lines 99-116)",
+    "codeowners_per_module": "CODEOWNERS has one rule: `* @appsmithorg/core-owners` (blanket ownership, no module paths)",
+    "lint_budgets_per_module": "spotless-maven-plugin and maven-enforcer-plugin are configured once in app/server/pom.xml for the whole reactor; no per-module budgets or baselines",
+    "schema_separation": "all 111 migration sources (mongock changelogs, com.appsmith.server.migrations.**) live in app/server/appsmith-server; no other module owns migrations; one MongoDB database",
+    "versioned_contracts": "no inter-module version field or registry: every plugin.properties has plugin.version=1.0-SNAPSHOT and empty plugin.dependencies; schemaVersion in appsmith-server (migrations/JsonSchemaMigration.java) versions the exported application JSON, not a module contract",
+    "compensation_logic": "grep -iE 'saga|outbox|compensat' over app/server/*/src/main/java: one hit, a comment pointing at a client file (solutions/ce/AuthenticationServiceCEImpl.java:670); no saga, outbox, or compensation code in the mapped scope",
+    "ci_scope": "path-filtered: quality-checks.yml filters `server: app/server/**` vs client paths; any server change builds and tests the whole reactor, not the affected modules",
+    "observability": "otel: app/server/appsmith-server/pom.xml declares opentelemetry-bom, micrometer-tracing-bridge-otel, opentelemetry-exporter-otlp, plus micrometer-registry-prometheus; span names are constants under app/server/appsmith-interfaces/src/main/java/com/appsmith/external/constants/spans/",
+    "observability_module_attributed": "spans are named per feature (prefix constant APPSMITH_SPAN_PREFIX + feature.operation) and tagged with operation flags (e.g. .tag(CHECKOUT_REMOTE, ...)); no tag or attribute carries the Maven module or plugin module identity"
+  }
+}

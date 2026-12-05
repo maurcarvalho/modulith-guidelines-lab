@@ -1,0 +1,328 @@
+{
+ "repo": "grafana/grafana",
+ "url": "https://github.com/grafana/grafana.git",
+ "sha": "5342253d0a4b144ab825c8ce055c7cff22fb105e",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "stage": "held-out replication (analysis/EXTENSION-PLAN.md E1), measured 2026-11-18",
+ "loc_total": 3961893,
+ "loc_application": 1127914,
+ "loc_by_language": {
+  "TypeScript": 654038,
+  "Go": 467707,
+  "SCSS": 4661,
+  "JavaScript": 1208,
+  "HTML": 241,
+  "CSS": 59
+ },
+ "mechanism_claimed": "plugin.json manifest per core plugin + go.work per-module go.mod units; depguard deny rules and an ESLint import/no-restricted-paths zone as blocking PR checks",
+ "ground_truth_found": true,
+ "modules_declared": 83,
+ "modules_detected": 214,
+ "module_map_coverage": 0.823,
+ "modules_declared_note": "83 units with an explicit manifest (21 apps go.mod, 7 pkg go.mod, 44 plugin.json, 11 npm workspaces); 131 convention modules (tiers 2a, 2b)",
+ "edges_declared": 55,
+ "edges_declared_by_tier": {
+  "1a": 24,
+  "1b": 3,
+  "root_go_module": 28,
+  "1c": {
+   "nc": "no-declared-graph"
+  },
+  "1d": {
+   "nc": "no-declared-graph"
+  },
+  "2a": {
+   "nc": "no-declared-graph"
+  },
+  "2b": {
+   "nc": "no-declared-graph"
+  }
+ },
+ "edges_declared_note": "direct go.mod require pairs among the 28 mapped workspace units and the root Go module (native granularity: the root module, which holds tiers 2a, the plugin backends, and the Go residual, counts as one unit). plugin.json declares identity only (dependencies.plugins empty or absent in all 44). Tier 1d package.json dependency lists were not used: the frozen map does not name them as a declared-edge source",
+ "edges_actual": 1810,
+ "edges_actual_named_only": 1480,
+ "violations": 2,
+ "violation_rate": 0.0253,
+ "violations_scope": "full graph, source tiers with a declaration: 1a and 1b (go.mod requires + depguard) and the 9 tier 1c plugins under the depguard coreplugins rule and the ESLint zone; 79 checked edges. Tiers 2a, 2b, 1d and the other 35 plugins: n/c no-declared-graph",
+ "violations_checked_edges": 79,
+ "violation_sites": 2,
+ "violation_edges": [
+  {
+   "src": "app-secret",
+   "dst": "lib-apimachinery",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "lib-storage-unified-resource-kv",
+   "dst": "lib-util-sqlite",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  }
+ ],
+ "violations_by_source_tier": {
+  "1a": 1,
+  "1b": 1,
+  "1c": 0,
+  "1d": {
+   "nc": "no-declared-graph"
+  },
+  "2a": {
+   "nc": "no-declared-graph"
+  },
+  "2b": {
+   "nc": "no-declared-graph"
+  }
+ },
+ "violations_residual_sourced": 8,
+ "violations_residual_note": "8 further edges breach depguard rules written for residual subtrees (pkg/storage/unified/apistore, pkg/storage/unified/resource); kept out of the headline because the residual is not a designed module; with them 10 of 250 checked edges = 0.04",
+ "violations_sampled_scope": 0,
+ "violations_sampled_checked_edges": 1,
+ "eslint_zone": {
+  "import_sites_checked": 2095,
+  "breaches": 0
+ },
+ "declared_unused_edges": 0,
+ "guarded_violations": 0,
+ "guarded_annotation": "depguard list-mode lax allow-lists let 4 edges cross a deny prefix (app-dashboard, lib-apiserver, and two residual subtrees into lib-apimachinery / lib-apiserver); every one is also a direct go.mod require, so none is a violation and guarded_violations is 0. Logged here because the module-map log is frozen",
+ "depguard_allowlisted_edges": 4,
+ "cycles": 1,
+ "largest_cycle_size": 190,
+ "cycles_detail": {
+  "largest_scc_tier_composition": {
+   "2b": 56,
+   "2a": 74,
+   "1a": 5,
+   "1c": 44,
+   "1d": 10,
+   "residual": 1
+  },
+  "named_only_scc_sizes": [
+   123,
+   2
+  ]
+ },
+ "fan_in_max": 159,
+ "fan_in_median": 3,
+ "fan_out_max": 171,
+ "fan_out_median": 6,
+ "median_fan_in": 3,
+ "median_fan_out": 6,
+ "instability_mean": 0.5764,
+ "instability_modules_with_edges": 214,
+ "newman_q": 0.4385,
+ "newman_q_named_only": 0.5021,
+ "newman_q_go_only": 0.1715,
+ "newman_q_ts_only": 0.4621,
+ "newman_q_note": "undirected deduped reference graph, 6,868 nodes / 35,880 edges; node = TS file or Go package directory (Go imports address packages, not files); partition = 214 named modules + residual",
+ "dependency_attraction": 0.7395,
+ "dependency_attraction_module": "grafana-core-residual (fan-in 159)",
+ "dependency_attraction_named_only": 0.4907,
+ "dependency_attraction_named_only_module": "fe-grafana-data (fan-in 105)",
+ "complexity_concentration": 20.8554,
+ "complexity_concentration_detail": {
+  "largest": "fe-grafana-api-clients",
+  "largest_surface": 2916,
+  "average_surface": 139.82,
+  "modules_with_surface": 211,
+  "scope": "full graph, 214 named modules; path-derived (file, exported symbol) proxy; the largest module is mostly generated RTK Query API clients"
+ },
+ "api_boundary_ratio": 0.9987,
+ "api_boundary_ratio_detail": {
+  "go_total": 6321,
+  "ts_no_convention": 4529,
+  "ts_pkg_total": 9505,
+  "ts_pkg_declared_entry": 9485,
+  "ts_pkg_leak": 20,
+  "ts_pkg_declared_internal_entry": 334,
+  "numerator": 15806,
+  "denominator": 15826,
+  "ratio": 0.9987,
+  "convention": "Go internal/ directories (compiler-enforced, ratio 1.0 by construction) + package.json exports maps of the 11 tier 1d packages; 4,529 TS references into features, plugins, and the residual have no convention and are outside the denominator"
+ },
+ "contract_stability": 0.9,
+ "contract_stability_detail": {
+  "tags": [
+   "v13.0.0",
+   "v13.1.0"
+  ],
+  "prev_symbols": 10351,
+  "kept": 9316,
+  "modules_nc": [
+   "fe-feature-panel-screenshot"
+  ],
+  "scope": "20 sampled modules",
+  "per_module": {
+   "fe-grafana-data": 0.9683,
+   "fe-grafana-ui": 0.917,
+   "fe-grafana-runtime": 0.9408,
+   "fe-grafana-i18n": 0.9529,
+   "fe-feature-plugins": 0.8469,
+   "fe-feature-dashboard": 0.7145,
+   "lib-apimachinery": 0.991,
+   "svc-accesscontrol": 1.0,
+   "fe-grafana-schema": 0.863,
+   "fe-feature-dashboard-scene": 0.8406,
+   "app-shorturl": 1.0,
+   "plugin-datasource-prometheus": 0.125,
+   "plugin-panel-debug": 1.0,
+   "fe-grafana-alerting": 0.8963,
+   "svc-authapi": 1.0,
+   "svc-apikey": 1.0,
+   "svc-grpcserver": 1.0,
+   "fe-feature-logs": 0.9549,
+   "fe-feature-inspector": 0.9444
+  }
+ },
+ "isi": {
+  "value": 0.85,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 17,
+   "model": 2,
+   "functional": 1,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "analysis/ISI_Classification_Rulebook.md decision tree incl. Section 4 utility convention",
+  "utility_sites": 7,
+  "note": "unverified LLM first pass; all 20 drawn sites are TypeScript (the frame is weighted by sites and the central sample is frontend-heavy)"
+ },
+ "god_modules_rule": "fan_in > 3*3 or fan_out > 3*6",
+ "god_modules_count": 41,
+ "god_modules": [
+  "grafana-core-residual",
+  "fe-grafana-data",
+  "fe-grafana-ui",
+  "fe-grafana-runtime",
+  "fe-grafana-i18n",
+  "fe-feature-plugins",
+  "fe-feature-dashboard",
+  "lib-apimachinery",
+  "svc-accesscontrol",
+  "fe-grafana-schema",
+  "fe-feature-dashboard-scene",
+  "svc-featuremgmt",
+  "svc-pluginsintegration",
+  "svc-user",
+  "fe-feature-alerting",
+  "svc-org",
+  "svc-contexthandler",
+  "fe-feature-explore",
+  "svc-ngalert",
+  "svc-dashboards",
+  "svc-apiserver",
+  "svc-sqlstore",
+  "fe-feature-search",
+  "svc-authn",
+  "svc-folder",
+  "fe-feature-panel",
+  "fe-feature-browse-dashboards",
+  "fe-feature-query",
+  "fe-feature-datasources",
+  "svc-datasources",
+  "plugin-datasource-grafana",
+  "plugin-panel-timeseries",
+  "svc-secrets",
+  "fe-grafana-api-clients",
+  "svc-navtree",
+  "svc-search",
+  "fe-feature-admin",
+  "svc-quota",
+  "fe-feature-apiserver",
+  "lib-plugins",
+  "app-dashboard"
+ ],
+ "cci": {
+  "n50": 0.3,
+  "n200": 0.32,
+  "months12": 0.3659,
+  "per_pr": 0.3657,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 8314,
+   "per_pr_units": 8292
+  },
+  "bot_commits_excluded": 3583,
+  "map": "data/raw/grafana/cci_map.json (frozen named modules + residual last)",
+  "named_only_variant": {
+   "n50": 0.3,
+   "n200": 0.315,
+   "months12": 0.351,
+   "months12_commits": 6347
+  }
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/grafana/adoption.json",
+ "module_map_path": "data/module-maps/grafana.md",
+ "commands_path": "data/raw/grafana/commands.sh",
+ "string_reference_channels": {
+  "wire_build_calls": 95,
+  "wire_newset_calls": 65,
+  "wire_bind_calls": 186,
+  "wire_provider_entries_server": 285,
+  "event_bus_publish": 36,
+  "event_bus_listeners": 25,
+  "backend_core_plugin_id_cases": 10,
+  "frontend_builtin_plugin_id_entries": 37,
+  "frontend_plugin_lookup_by_id": 87,
+  "frontend_app_events": 244,
+  "frontend_event_bus": 47
+ },
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "Go half: go/parser syntax-tree imports with exact module-path resolution; TS half: regex import scan with tsconfig and exports-map resolution, 15/15 seeded sites verified by hand (data/raw/grafana/spotcheck.json). Graded by the weaker half",
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 60,
+  "cci": 10,
+  "adoption": 10,
+  "isi": 15,
+  "total": 110
+ },
+ "sampled": true,
+ "sampling_criteria": "protocol step 10 (214 modules > 200): 10 most central named modules by total unweighted degree + 10 random stratified by map tier, largest remainder (1a 1, 1b 0, 1c 2, 1d 1, 2a 3, 2b 3), seed 20261118. Sampled scope: ISI frame (pairs incident to the 20) and contract_stability. Full-graph scope: edges, violations, fans, SCC, instability, attraction, newman_q, api_boundary_ratio, complexity_concentration",
+ "sampled_modules": [
+  "fe-grafana-data",
+  "fe-grafana-ui",
+  "fe-grafana-runtime",
+  "fe-grafana-i18n",
+  "fe-feature-plugins",
+  "fe-feature-dashboard",
+  "lib-apimachinery",
+  "svc-accesscontrol",
+  "fe-grafana-schema",
+  "fe-feature-dashboard-scene",
+  "app-shorturl",
+  "plugin-datasource-prometheus",
+  "plugin-panel-debug",
+  "fe-grafana-alerting",
+  "svc-authapi",
+  "svc-apikey",
+  "svc-grpcserver",
+  "fe-feature-logs",
+  "fe-feature-inspector",
+  "fe-feature-panel-screenshot"
+ ],
+ "tools_used": [
+  "git 2.50.1",
+  "go 1.23.2 (go/parser, GOTOOLCHAIN=local)",
+  "python3.13 (stdlib only)",
+  "cloc 2.10",
+  "ripgrep 14.1.1",
+  "scripts/grafana_goimports.go",
+  "scripts/grafana_graph.py",
+  "scripts/grafana_surface.py",
+  "scripts/git_cci.py",
+  "scripts/grafana_cci_per_pr.py"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "Where grafana declares edges, the declaration holds: 2 violations on 79 checked edges (0.0253), 0 unused declared requires, 0 breaches of the ESLint plugin zone over 2,095 import sites, API boundary ratio 0.9987, ISI 0.85. The declared perimeter is small, though: 79 of 1,810 actual edges are checkable, one strongly connected component spans 190 of 215 nodes, the residual core attracts 159 modules (0.7395), and CCI is 0.30 to 0.37 in every window.",
+ "caveats": "Violation count covers tiers 1a, 1b and 9 of the 44 tier 1c plugins only; tiers 2a, 2b, 1d and the remaining plugins declare identity without edges (n/c no-declared-graph). Both violations are imports that go.mod allows but a depguard deny rule forbids as written; golangci-lint was not run, so whether CI flags them is unknown. Residual metrics describe the undeclared core remainder, not a designed module: dependency attraction and the SCC are driven by it (named-only attraction 0.4907, largest named-only SCC 123). The Go graph is the union over all build configurations and excludes tests; no cross-language import edges exist (Go and TS meet over HTTP and plugin protocols). Newman Q uses Go package directories as nodes. Complexity concentration and contract stability use a regex exported-symbol proxy (export * not expanded, Go methods skipped); contract stability and ISI are on the sampled scope. API boundary ratio is high by construction on the Go side. CCI uses the frozen map with the residual appended last, so generated files under pkg/ count toward the residual. Invisible channels counted, never merged into edges: Wire DI, pkg/bus events, string plugin-ID registries, frontend app events. ISI is an unverified LLM first pass."
+}

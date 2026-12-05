@@ -1,0 +1,864 @@
+{
+ "repo": "nextcloud/server",
+ "url": "https://github.com/nextcloud/server.git",
+ "sha": "89adeb73423b48d82bca13830b4eca567f75cf3d",
+ "clone_date": "2026-07-17",
+ "extractor": "tree-sitter PHP syntax tree (scripts/nextcloud_graph.py); use declarations + qualified and class-position names; comments and strings never count",
+ "php_files_scanned": 3937,
+ "parse_errors": 0,
+ "files_per_module": {
+  "admin_audit": 20,
+  "appstore": 6,
+  "cloud_federation_api": 13,
+  "comments": 18,
+  "contactsinteraction": 12,
+  "dashboard": 5,
+  "dav": 461,
+  "encryption": 33,
+  "federatedfilesharing": 21,
+  "federation": 18,
+  "files": 95,
+  "files_external": 126,
+  "files_reminders": 20,
+  "files_sharing": 105,
+  "files_trashbin": 46,
+  "files_versions": 46,
+  "lookup_server_connector": 3,
+  "oauth2": 24,
+  "profile": 6,
+  "provisioning_api": 14,
+  "settings": 160,
+  "sharebymail": 7,
+  "systemtags": 18,
+  "theming": 39,
+  "twofactor_backupcodes": 27,
+  "updatenotification": 19,
+  "user_ldap": 94,
+  "user_status": 31,
+  "weather_status": 7,
+  "webhook_listeners": 19,
+  "workflowengine": 35,
+  "core": 2389
+ },
+ "cross_module_sites": 21510,
+ "intra_module_sites": 33286,
+ "cross_sites_by_kind": {
+  "use": 7712,
+  "code": 13798
+ },
+ "cross_sites_without_psr4_file": 6,
+ "modules": 32,
+ "edges_actual": 97,
+ "edges": [
+  {
+   "from": "admin_audit",
+   "to": "core",
+   "sites": 302
+  },
+  {
+   "from": "admin_audit",
+   "to": "files_versions",
+   "sites": 5
+  },
+  {
+   "from": "appstore",
+   "to": "core",
+   "sites": 189
+  },
+  {
+   "from": "cloud_federation_api",
+   "to": "core",
+   "sites": 287
+  },
+  {
+   "from": "comments",
+   "to": "core",
+   "sites": 257
+  },
+  {
+   "from": "comments",
+   "to": "files",
+   "sites": 8
+  },
+  {
+   "from": "contactsinteraction",
+   "to": "core",
+   "sites": 85
+  },
+  {
+   "from": "contactsinteraction",
+   "to": "dav",
+   "sites": 9
+  },
+  {
+   "from": "core",
+   "to": "dav",
+   "sites": 26
+  },
+  {
+   "from": "core",
+   "to": "encryption",
+   "sites": 21
+  },
+  {
+   "from": "core",
+   "to": "federatedfilesharing",
+   "sites": 4
+  },
+  {
+   "from": "core",
+   "to": "federation",
+   "sites": 7
+  },
+  {
+   "from": "core",
+   "to": "files",
+   "sites": 7
+  },
+  {
+   "from": "core",
+   "to": "files_external",
+   "sites": 8
+  },
+  {
+   "from": "core",
+   "to": "files_sharing",
+   "sites": 33
+  },
+  {
+   "from": "core",
+   "to": "files_trashbin",
+   "sites": 7
+  },
+  {
+   "from": "core",
+   "to": "files_versions",
+   "sites": 5
+  },
+  {
+   "from": "core",
+   "to": "oauth2",
+   "sites": 10
+  },
+  {
+   "from": "core",
+   "to": "provisioning_api",
+   "sites": 2
+  },
+  {
+   "from": "core",
+   "to": "settings",
+   "sites": 8
+  },
+  {
+   "from": "core",
+   "to": "sharebymail",
+   "sites": 5
+  },
+  {
+   "from": "core",
+   "to": "theming",
+   "sites": 16
+  },
+  {
+   "from": "core",
+   "to": "twofactor_backupcodes",
+   "sites": 2
+  },
+  {
+   "from": "core",
+   "to": "user_ldap",
+   "sites": 7
+  },
+  {
+   "from": "core",
+   "to": "user_status",
+   "sites": 4
+  },
+  {
+   "from": "core",
+   "to": "workflowengine",
+   "sites": 2
+  },
+  {
+   "from": "dashboard",
+   "to": "core",
+   "sites": 115
+  },
+  {
+   "from": "dav",
+   "to": "core",
+   "sites": 4752
+  },
+  {
+   "from": "dav",
+   "to": "federatedfilesharing",
+   "sites": 4
+  },
+  {
+   "from": "dav",
+   "to": "federation",
+   "sites": 4
+  },
+  {
+   "from": "dav",
+   "to": "files_sharing",
+   "sites": 2
+  },
+  {
+   "from": "dav",
+   "to": "files_versions",
+   "sites": 2
+  },
+  {
+   "from": "dav",
+   "to": "theming",
+   "sites": 13
+  },
+  {
+   "from": "dav",
+   "to": "user_status",
+   "sites": 2
+  },
+  {
+   "from": "encryption",
+   "to": "core",
+   "sites": 473
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "cloud_federation_api",
+   "sites": 2
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "core",
+   "sites": 552
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "dav",
+   "sites": 2
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "federation",
+   "sites": 3
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "files",
+   "sites": 4
+  },
+  {
+   "from": "federatedfilesharing",
+   "to": "files_sharing",
+   "sites": 12
+  },
+  {
+   "from": "federation",
+   "to": "core",
+   "sites": 211
+  },
+  {
+   "from": "federation",
+   "to": "dav",
+   "sites": 10
+  },
+  {
+   "from": "files",
+   "to": "core",
+   "sites": 1551
+  },
+  {
+   "from": "files",
+   "to": "encryption",
+   "sites": 2
+  },
+  {
+   "from": "files",
+   "to": "files_external",
+   "sites": 5
+  },
+  {
+   "from": "files",
+   "to": "files_sharing",
+   "sites": 2
+  },
+  {
+   "from": "files",
+   "to": "files_trashbin",
+   "sites": 2
+  },
+  {
+   "from": "files_external",
+   "to": "core",
+   "sites": 1103
+  },
+  {
+   "from": "files_external",
+   "to": "files",
+   "sites": 12
+  },
+  {
+   "from": "files_reminders",
+   "to": "core",
+   "sites": 207
+  },
+  {
+   "from": "files_reminders",
+   "to": "dav",
+   "sites": 8
+  },
+  {
+   "from": "files_reminders",
+   "to": "files",
+   "sites": 4
+  },
+  {
+   "from": "files_sharing",
+   "to": "core",
+   "sites": 2502
+  },
+  {
+   "from": "files_sharing",
+   "to": "dav",
+   "sites": 3
+  },
+  {
+   "from": "files_sharing",
+   "to": "federatedfilesharing",
+   "sites": 8
+  },
+  {
+   "from": "files_sharing",
+   "to": "federation",
+   "sites": 2
+  },
+  {
+   "from": "files_sharing",
+   "to": "files",
+   "sites": 9
+  },
+  {
+   "from": "files_trashbin",
+   "to": "core",
+   "sites": 651
+  },
+  {
+   "from": "files_trashbin",
+   "to": "dav",
+   "sites": 11
+  },
+  {
+   "from": "files_trashbin",
+   "to": "federatedfilesharing",
+   "sites": 2
+  },
+  {
+   "from": "files_trashbin",
+   "to": "files",
+   "sites": 7
+  },
+  {
+   "from": "files_trashbin",
+   "to": "files_sharing",
+   "sites": 5
+  },
+  {
+   "from": "files_trashbin",
+   "to": "files_versions",
+   "sites": 2
+  },
+  {
+   "from": "files_versions",
+   "to": "core",
+   "sites": 661
+  },
+  {
+   "from": "files_versions",
+   "to": "dav",
+   "sites": 8
+  },
+  {
+   "from": "files_versions",
+   "to": "files",
+   "sites": 8
+  },
+  {
+   "from": "files_versions",
+   "to": "files_sharing",
+   "sites": 2
+  },
+  {
+   "from": "files_versions",
+   "to": "workflowengine",
+   "sites": 3
+  },
+  {
+   "from": "lookup_server_connector",
+   "to": "core",
+   "sites": 51
+  },
+  {
+   "from": "oauth2",
+   "to": "core",
+   "sites": 251
+  },
+  {
+   "from": "profile",
+   "to": "core",
+   "sites": 113
+  },
+  {
+   "from": "provisioning_api",
+   "to": "core",
+   "sites": 810
+  },
+  {
+   "from": "provisioning_api",
+   "to": "federatedfilesharing",
+   "sites": 2
+  },
+  {
+   "from": "provisioning_api",
+   "to": "settings",
+   "sites": 18
+  },
+  {
+   "from": "settings",
+   "to": "core",
+   "sites": 2351
+  },
+  {
+   "from": "settings",
+   "to": "encryption",
+   "sites": 4
+  },
+  {
+   "from": "settings",
+   "to": "federatedfilesharing",
+   "sites": 2
+  },
+  {
+   "from": "settings",
+   "to": "provisioning_api",
+   "sites": 2
+  },
+  {
+   "from": "settings",
+   "to": "twofactor_backupcodes",
+   "sites": 2
+  },
+  {
+   "from": "settings",
+   "to": "user_ldap",
+   "sites": 2
+  },
+  {
+   "from": "sharebymail",
+   "to": "core",
+   "sites": 191
+  },
+  {
+   "from": "systemtags",
+   "to": "core",
+   "sites": 240
+  },
+  {
+   "from": "systemtags",
+   "to": "dav",
+   "sites": 2
+  },
+  {
+   "from": "systemtags",
+   "to": "files",
+   "sites": 4
+  },
+  {
+   "from": "systemtags",
+   "to": "files_sharing",
+   "sites": 4
+  },
+  {
+   "from": "theming",
+   "to": "core",
+   "sites": 540
+  },
+  {
+   "from": "twofactor_backupcodes",
+   "to": "core",
+   "sites": 224
+  },
+  {
+   "from": "updatenotification",
+   "to": "core",
+   "sites": 267
+  },
+  {
+   "from": "user_ldap",
+   "to": "core",
+   "sites": 920
+  },
+  {
+   "from": "user_ldap",
+   "to": "files_external",
+   "sites": 8
+  },
+  {
+   "from": "user_status",
+   "to": "core",
+   "sites": 405
+  },
+  {
+   "from": "user_status",
+   "to": "dav",
+   "sites": 7
+  },
+  {
+   "from": "weather_status",
+   "to": "core",
+   "sites": 70
+  },
+  {
+   "from": "webhook_listeners",
+   "to": "core",
+   "sites": 224
+  },
+  {
+   "from": "workflowengine",
+   "to": "core",
+   "sites": 535
+  },
+  {
+   "from": "workflowengine",
+   "to": "files_sharing",
+   "sites": 2
+  }
+ ],
+ "fan_in": {
+  "admin_audit": 0,
+  "appstore": 0,
+  "cloud_federation_api": 1,
+  "comments": 0,
+  "contactsinteraction": 0,
+  "dashboard": 0,
+  "dav": 10,
+  "encryption": 3,
+  "federatedfilesharing": 6,
+  "federation": 4,
+  "files": 9,
+  "files_external": 3,
+  "files_reminders": 0,
+  "files_sharing": 8,
+  "files_trashbin": 2,
+  "files_versions": 4,
+  "lookup_server_connector": 0,
+  "oauth2": 1,
+  "profile": 0,
+  "provisioning_api": 2,
+  "settings": 2,
+  "sharebymail": 1,
+  "systemtags": 0,
+  "theming": 2,
+  "twofactor_backupcodes": 2,
+  "updatenotification": 0,
+  "user_ldap": 2,
+  "user_status": 2,
+  "weather_status": 0,
+  "webhook_listeners": 0,
+  "workflowengine": 2,
+  "core": 31
+ },
+ "fan_out": {
+  "admin_audit": 2,
+  "appstore": 1,
+  "cloud_federation_api": 1,
+  "comments": 2,
+  "contactsinteraction": 2,
+  "dashboard": 1,
+  "dav": 7,
+  "encryption": 1,
+  "federatedfilesharing": 6,
+  "federation": 2,
+  "files": 5,
+  "files_external": 2,
+  "files_reminders": 3,
+  "files_sharing": 5,
+  "files_trashbin": 6,
+  "files_versions": 5,
+  "lookup_server_connector": 1,
+  "oauth2": 1,
+  "profile": 1,
+  "provisioning_api": 3,
+  "settings": 6,
+  "sharebymail": 1,
+  "systemtags": 4,
+  "theming": 1,
+  "twofactor_backupcodes": 1,
+  "updatenotification": 1,
+  "user_ldap": 2,
+  "user_status": 2,
+  "weather_status": 1,
+  "webhook_listeners": 1,
+  "workflowengine": 2,
+  "core": 18
+ },
+ "median_fan_in": 2.0,
+ "median_fan_out": 2.0,
+ "fan_in_max": 31,
+ "fan_out_max": 18,
+ "instability_mean": 0.6665,
+ "cycles": 1,
+ "largest_cycle_size": 20,
+ "dependency_attraction": 0.9688,
+ "god_modules": [
+  "core",
+  "dav",
+  "files",
+  "files_sharing"
+ ],
+ "file_graph": {
+  "nodes": 3826,
+  "edges": 20332
+ },
+ "newman_q": 0.1406,
+ "named_only": {
+  "edges_actual": 48,
+  "cycles": 2,
+  "largest_cycle_size": 10,
+  "dependency_attraction": 0.2903,
+  "newman_q": 0.7846
+ },
+ "guarded_edge_annotations": [
+  "core -> federatedfilesharing",
+  "core -> files_external",
+  "core -> sharebymail",
+  "core -> theming",
+  "core -> user_ldap",
+  "federatedfilesharing -> federation",
+  "federatedfilesharing -> files_sharing",
+  "files_trashbin -> files_versions",
+  "provisioning_api -> federatedfilesharing",
+  "settings -> encryption",
+  "settings -> federatedfilesharing",
+  "settings -> user_ldap"
+ ],
+ "api_boundary": {
+  "cross_module_sites": 21510,
+  "ocp_sites": 19633,
+  "api_boundary_ratio": 0.9127,
+  "variant_app_to_core_only": 0.9309,
+  "variant_ocp_plus_ncu_public": 0.9132,
+  "sites_app_to_core": 21090,
+  "sites_app_to_app": 246,
+  "sites_core_to_app": 174,
+  "app_to_core_by_namespace": {
+   "OCP": 19633,
+   "OC": 1368,
+   "OC_Hook": 29,
+   "OC_User": 24,
+   "OC_Util": 17,
+   "NCU": 10,
+   "OC_Helper": 5,
+   "OC_App": 2,
+   "OC_Defaults": 2
+  }
+ },
+ "public_surface": {
+  "per_module": {
+   "core": 1066,
+   "admin_audit": 20,
+   "appstore": 5,
+   "cloud_federation_api": 12,
+   "comments": 17,
+   "contactsinteraction": 12,
+   "dashboard": 4,
+   "dav": 447,
+   "encryption": 31,
+   "federatedfilesharing": 18,
+   "federation": 16,
+   "files": 91,
+   "files_external": 124,
+   "files_reminders": 19,
+   "files_sharing": 102,
+   "files_trashbin": 45,
+   "files_versions": 45,
+   "lookup_server_connector": 3,
+   "oauth2": 22,
+   "profile": 4,
+   "provisioning_api": 13,
+   "settings": 141,
+   "sharebymail": 6,
+   "systemtags": 16,
+   "theming": 36,
+   "twofactor_backupcodes": 24,
+   "updatenotification": 16,
+   "user_ldap": 91,
+   "user_status": 31,
+   "weather_status": 6,
+   "webhook_listeners": 19,
+   "workflowengine": 34
+  },
+  "complexity_concentration": 13.4511,
+  "named_only_complexity_concentration": 9.4265,
+  "defined_symbol_variant": {
+   "per_module": {
+    "core": 2323,
+    "admin_audit": 20,
+    "appstore": 5,
+    "cloud_federation_api": 12,
+    "comments": 17,
+    "contactsinteraction": 12,
+    "dashboard": 4,
+    "dav": 447,
+    "encryption": 31,
+    "federatedfilesharing": 18,
+    "federation": 16,
+    "files": 91,
+    "files_external": 124,
+    "files_reminders": 19,
+    "files_sharing": 102,
+    "files_trashbin": 45,
+    "files_versions": 45,
+    "lookup_server_connector": 3,
+    "oauth2": 22,
+    "profile": 4,
+    "provisioning_api": 13,
+    "settings": 141,
+    "sharebymail": 6,
+    "systemtags": 16,
+    "theming": 36,
+    "twofactor_backupcodes": 24,
+    "updatenotification": 16,
+    "user_ldap": 91,
+    "user_status": 31,
+    "weather_status": 6,
+    "webhook_listeners": 19,
+    "workflowengine": 34
+   },
+   "complexity_concentration": 19.5982
+  }
+ },
+ "string_reference_channels": {
+  "app_manager_check": {
+   "total": 86,
+   "arg_string": 86,
+   "names_app_outside_map": 51,
+   "names_app_in_map": 35,
+   "cross_module": 34
+  },
+  "di_lookup_container": {
+   "total": 335,
+   "arg_class": 323,
+   "cross_module": 39,
+   "arg_string": 12
+  },
+  "di_lookup_oc_server": {
+   "total": 13,
+   "arg_none": 4,
+   "arg_dynamic": 9
+  },
+  "di_lookup_server_get": {
+   "total": 1627,
+   "arg_class": 1597,
+   "cross_module": 474,
+   "arg_dynamic": 27,
+   "arg_string": 3
+  },
+  "di_registration": {
+   "total": 210,
+   "arg_class": 189,
+   "cross_module": 3,
+   "arg_string": 13,
+   "arg_dynamic": 8
+  },
+  "event_dispatch_named": {
+   "total": 27,
+   "arg_string": 22,
+   "arg_class": 5
+  },
+  "event_dispatch_typed": {
+   "total": 287,
+   "arg_dynamic": 287
+  },
+  "event_listener_registration": {
+   "total": 363,
+   "arg_class": 354,
+   "cross_module": 226,
+   "arg_dynamic": 8,
+   "arg_string": 1
+  },
+  "frontend_relative_imports": {
+   "total": 1700,
+   "cross_module": 18
+  },
+  "info_xml_class_refs": {
+   "total": 294
+  },
+  "legacy_hook_connect": {
+   "total": 23,
+   "arg_string": 23
+  },
+  "named_signal_emit": {
+   "total": 131,
+   "arg_string": 131
+  },
+  "named_signal_listen": {
+   "total": 93,
+   "arg_string": 93
+  },
+  "php_string_fqcn": {
+   "total": 322,
+   "arg_string": 322,
+   "cross_module": 77
+  }
+ },
+ "channel_cross_module_samples": {
+  "event_listener_registration": [
+   "apps/admin_audit/lib/AppInfo/Application.php:89 OCP\\User\\Events\\UserChangedEvent",
+   "apps/admin_audit/lib/AppInfo/Application.php:98 OCP\\Group\\Events\\GroupDeletedEvent",
+   "apps/admin_audit/lib/AppInfo/Application.php:105 OCP\\User\\Events\\BeforeUserLoggedInEvent",
+   "apps/admin_audit/lib/AppInfo/Application.php:107 OCP\\User\\Events\\UserLoggedInEvent",
+   "apps/admin_audit/lib/AppInfo/Application.php:120 OCP\\App\\Events\\AppEnableEvent"
+  ],
+  "di_lookup_container": [
+   "apps/admin_audit/lib/AppInfo/Application.php:152 OCP\\EventDispatcher\\IEventDispatcher",
+   "apps/dav/lib/AppInfo/Application.php:130 OCP\\Calendar\\IManager",
+   "apps/dav/lib/AppInfo/Application.php:276 OCP\\IURLGenerator",
+   "apps/dav/lib/AppInfo/Application.php:282 OCP\\IURLGenerator",
+   "apps/dav/lib/AppInfo/Application.php:253 OCP\\App\\IAppManager"
+  ],
+  "php_string_fqcn": [
+   "apps/admin_audit/lib/AppInfo/Application.php:216 OCP\\Versions",
+   "apps/admin_audit/lib/AppInfo/Application.php:222 OCA\\Files_Trashbin\\Trashbin",
+   "apps/admin_audit/lib/AppInfo/Application.php:221 OCP\\Trashbin",
+   "apps/cloud_federation_api/lib/Controller/RequestHandlerController.php:418 OCA\\Files_Sharing\\API\\Server2Server",
+   "apps/encryption/lib/Command/FixEncryptedVersion.php:246 OCA\\Files_Sharing\\ISharedStorage"
+  ],
+  "di_lookup_server_get": [
+   "apps/appstore/lib/Controller/ApiController.php:500 OCP\\IGroupManager",
+   "apps/cloud_federation_api/lib/Controller/RequestHandlerController.php:479 OC\\Authentication\\Token\\PublicKeyTokenProvider",
+   "apps/dav/appinfo/v1/caldav.php:46 OC\\Authentication\\TwoFactorAuth\\Manager",
+   "apps/dav/appinfo/v1/caldav.php:45 OCP\\IRequest",
+   "apps/dav/appinfo/v1/caldav.php:52 OCP\\IGroupManager"
+  ],
+  "app_manager_check": [
+   "apps/dav/lib/Connector/Sabre/File.php:573 encryption",
+   "apps/federatedfilesharing/lib/Controller/RequestHandlerController.php:308 files_sharing",
+   "apps/federatedfilesharing/lib/OCM/CloudFederationProviderFiles.php:207 federation",
+   "apps/federatedfilesharing/lib/OCM/CloudFederationProviderFiles.php:668 files_sharing",
+   "apps/files/lib/Controller/ViewController.php:245 files_trashbin"
+  ],
+  "di_registration": [
+   "apps/provisioning_api/lib/AppInfo/Application.php:44 OCA\\Settings\\Mailer\\NewUserMailHelper",
+   "apps/settings/lib/AppInfo/Application.php:153 OC\\Authentication\\Token\\IProvider",
+   "apps/settings/lib/AppInfo/Application.php:156 OCP\\Settings\\IManager"
+  ]
+ },
+ "isi_frame": {
+  "seed": 20261118,
+  "site_frame": 21510,
+  "pair_frame": 97
+ }
+}

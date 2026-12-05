@@ -45,7 +45,7 @@
   "newman_q": 0.0593,
   "dependency_attraction": 0.9259,
   "complexity_concentration": 5.7169,
-  "complexity_concentration_note": "adapter delta (playbook \u00a74 proxy split): no public-surface convention exists, so the path-derived defined-constant surface proxies the public surface; computed over the 26 NAMED modules (largest = admin, 73 defined constants, vs named average 12.77). Including the residual core (823 constants) the ratio is 19.24; that variant describes the unnamespaced remainder, not a designed module.",
+  "complexity_concentration_note": "adapter delta (playbook §4 proxy split): no public-surface convention exists, so the path-derived defined-constant surface proxies the public surface; computed over the 26 NAMED modules (largest = admin, 73 defined constants, vs named average 12.77). Including the residual core (823 constants) the ratio is 19.24; that variant describes the unnamespaced remainder, not a designed module.",
   "api_boundary_ratio": {
     "nc": "no-public-surface-convention"
   },
@@ -54,16 +54,29 @@
   },
   "contract_stability_note": "only 10 date-stamped 'stable.YYYYMMDD.N' tags, newest 2021-11-29; no semver minor tags at the pinned SHA",
   "isi": {
-    "value": 0.0,
+    "value": 0.05,
     "sample_size": 20,
     "verified_share": 0.0,
     "levels": {
-      "contract": 0,
+      "contract": 1,
       "model": 17,
-      "functional": 2,
+      "functional": 1,
       "intrusive": 1
     },
-    "note": "seed 42, two-stage pair-weighted design; sample saturates at model-level (shared flat AR models + Settings::*), a control finding per protocol step 9; researcher verification pending at FINDINGS stage"
+    "seed": null,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 1,
+    "note": "seed 42, two-stage pair-weighted design; sample saturates at model-level (shared flat AR models + Settings::*), a control finding per protocol step 9; researcher verification pending at FINDINGS stage",
+    "pre_convention": {
+      "value": 0.0,
+      "sample_size": 20,
+      "levels": {
+        "contract": 0,
+        "model": 17,
+        "functional": 2,
+        "intrusive": 1
+      }
+    }
   },
   "god_modules": [
     "admin",

@@ -1,0 +1,283 @@
+{
+ "_meta": {
+  "repo": "dnnsoftware/Dnn.Platform",
+  "url": "https://github.com/dnnsoftware/Dnn.Platform.git",
+  "sha": "cd16387d02cbb224fd187f68efa034b352b09c8d",
+  "clone_date": "2026-07-17",
+  "group": "B",
+  "evaluator": "dotnet evaluator (held-out replication, full evaluation, analysis/EXTENSION-PLAN.md E1)",
+  "measurement_date": "2026-11-18"
+ },
+ "repo": "dnnsoftware/Dnn.Platform",
+ "url": "https://github.com/dnnsoftware/Dnn.Platform.git",
+ "sha": "cd16387d02cbb224fd187f68efa034b352b09c8d",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 722764,
+ "loc_application": 555167,
+ "loc_by_language": {
+  "C#": 322378,
+  "JavaScript": 96633,
+  "JSX": 56118,
+  "CSS": 22666,
+  "LESS": 21770,
+  "Visual Basic .NET": 9950,
+  "TypeScript": 8203,
+  "ASP.NET": 7740,
+  "SCSS": 4173,
+  "SQL": 3011,
+  "HTML": 1551,
+  "Razor": 686,
+  "XSLT": 288
+ },
+ "mechanism_claimed": "explicit-config (.dnn XML package manifests, one per extension) with csproj ProjectReference as the compiler-enforced dependency declaration",
+ "ground_truth_found": true,
+ "modules_declared": 31,
+ "modules_detected": 31,
+ "module_map_coverage": 0.495,
+ "modules_declared_note": "36 first-party .dnn manifests collapse to 31 named modules per the frozen map; the residual dnn-core is not counted",
+ "graph_scope": "canonical graph = the 31 named modules (residual dnn-core excluded, the convention of the corpus .NET evaluations); with_residual variant recorded below",
+ "edges_declared": 7,
+ "edges_declared_list": [
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleAnalytics",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "Provider.Folder"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.Extensions"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ],
+  [
+   "ResourceManager",
+   "PersonaBar.UI"
+  ]
+ ],
+ "edges_declared_sources": {
+  "csproj_project_reference_module_edges": 7,
+  "manifest_managed_package_edges": 1,
+  "note": "the single manifest edge (PersonaBar.Extensions -> PersonaBar.UI) duplicates a csproj edge"
+ },
+ "edges_actual": 3,
+ "edges_actual_list": [
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ]
+ ],
+ "violations": 0,
+ "violation_rate": 0.0,
+ "violations_vs_transitive_declared_closure": 0,
+ "declared_unused_edges": 4,
+ "declared_unused_list": [
+  [
+   "Connector.GoogleAnalytics",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "Provider.Folder"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.Extensions"
+  ],
+  [
+   "ResourceManager",
+   "PersonaBar.UI"
+  ]
+ ],
+ "cycles": 0,
+ "largest_cycle_size": 0,
+ "median_fan_in": 0,
+ "median_fan_out": 0,
+ "fan_in_max": 2,
+ "fan_in_median": 0,
+ "fan_out_max": 1,
+ "fan_out_median": 0,
+ "instability_mean": 0.6,
+ "instability_note": "mean over the 5 named modules that have at least one edge; the other 26 have Ca + Ce = 0 and are undefined",
+ "newman_q": 0.6062,
+ "newman_q_note": "file-level reference graph over C# files of the named modules (974 files, 2077 deduped undirected file pairs) under the module partition",
+ "dependency_attraction": 0.0645,
+ "complexity_concentration": 14.3807,
+ "complexity_concentration_note": "top-level public C# types per named module; largest PersonaBar.Extensions 424, mean 29.5",
+ "api_boundary_ratio": 1.0,
+ "api_boundary_ratio_note": "C# public vs internal visibility of the referenced type over the 479 named-to-named reference sites; every site hits a public type. Named-to-any (including the residual core): 0.9969 over 9458 sites, the internal remainder enabled by InternalsVisibleTo grants from the core",
+ "contract_stability": 0.9989,
+ "contract_stability_detail": {
+  "tags": [
+   "v10.2.0",
+   "v10.3.0"
+  ],
+  "public_types_prev": 930,
+  "retained": 929,
+  "mean_per_module": 0.9987
+ },
+ "isi": {
+  "value": 0.9,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 18,
+   "model": 2,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md Section 4)",
+  "utility_sites": 3,
+  "note": "all 20 draws fall in PersonaBar.Extensions -> PersonaBar.UI, which carries 476 of the 479 named-to-named sites; LLM first pass, unverified, provisional"
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "god_modules_note": "median fan-in and fan-out are 0 (26 of 31 named modules have no edge to another named module); the 3x-median rule is inert",
+ "cci": {
+  "n50": 0.28,
+  "n200": 0.255,
+  "months12": 0.2685,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 406,
+   "per_pr_units": 0
+  },
+  "bot_commits_excluded": 598,
+  "pr_linkage_share_n50": 0.0,
+  "pr_linkage_share_months12": 0.032,
+  "with_residual_variant": {
+   "n50": 0.24,
+   "n200": 0.23,
+   "months12": 0.2218,
+   "commits_counted_months12": 717
+  }
+ },
+ "merge_convention": "merge-commit",
+ "with_residual": {
+  "nodes": 32,
+  "edges_declared": 39,
+  "edges_actual": 33,
+  "violations": 0,
+  "violation_rate": 0.0,
+  "declared_unused_edges": 6,
+  "declared_unused_list": [
+   [
+    "Connector.GoogleAnalytics",
+    "Provider.Folder"
+   ],
+   [
+    "Connector.GoogleTagManager",
+    "Provider.Folder"
+   ],
+   [
+    "EditBar",
+    "PersonaBar.Extensions"
+   ],
+   [
+    "ResourceManager",
+    "PersonaBar.UI"
+   ],
+   [
+    "dnn-core",
+    "CoreMessaging"
+   ],
+   [
+    "dnn-core",
+    "DDRMenu"
+   ]
+  ],
+  "cycles": 0,
+  "median_fan_in": 0.0,
+  "median_fan_out": 1.0,
+  "fan_in_max": 30,
+  "instability_mean": 0.9301,
+  "dependency_attraction": 0.9375,
+  "newman_q": 0.1603,
+  "reference_sites": {
+   "all_cross_module": 9458,
+   "named_to_named": 479,
+   "named_to_residual": 8979,
+   "residual_to_named": 0
+  },
+  "note": "describes the platform remainder, not a designed module: 30 of 31 named modules reference dnn-core; 8,979 named-to-core sites versus 479 named-to-named"
+ },
+ "guarded_violations": 0,
+ "guarded_violations_note": "no violation edges exist, so there is nothing to annotate",
+ "string_reference_channels": {
+  "di_registrations_named_modules": 24,
+  "di_registrations_residual_core": 141,
+  "dnn_startup_classes_named_modules": 7,
+  "reflection_type_loading_sites_named_modules": 16,
+  "reflection_type_loading_sites_residual_core": 111,
+  "string_type_names_cs_named_to_named": 2,
+  "string_type_names_cs_named_to_residual": 12,
+  "string_type_names_markup_manifest_config_named_to_named": 0,
+  "string_type_names_markup_manifest_config_named_to_residual": 24,
+  "string_type_names_markup_manifest_config_residual_to_named": 6,
+  "event_manager_and_mef_handler_sites_named_modules": 2,
+  "event_manager_and_mef_handler_sites_residual_core": 59,
+  "event_queue_message_sites_named_modules": 0,
+  "event_queue_message_sites_residual_core": 16,
+  "scheduler_client_classes_named_modules": 2,
+  "service_route_mapper_sites_named_modules": 27,
+  "js_services_framework_calls_named_modules": 29,
+  "internals_visible_to_total": 45,
+  "internals_visible_to_test_assemblies": 25,
+  "internals_visible_to_cross_module": 11,
+  "manifest_managed_package_deps_on_sibling_modules": 1,
+  "mediatr_inprocess_bus_sites": 0
+ },
+ "string_reference_channels_note": "counts only, never merged into edges. The core-to-module direction (Website config provider registrations naming DDRMenu, CKEditor and AspNetCCP types; 11 InternalsVisibleTo grants from the core Library to module assemblies) is where runtime wiring lives; see data/raw/dnn/channels.json",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "declared graph is compiler-exact (csproj). Actual graph is a source scan with comment and string stripping and type-ownership resolution; the 3 named-to-named edges were confirmed by an independent using-directive tally, and the 20 ISI sites were read in context. One defect found during that check (a using-alias resolved to a same-named foreign type) was fixed and the whole graph re-run before any value was recorded",
+ "adoption_json_path": "data/raw/dnn/adoption.json",
+ "module_map_path": "data/module-maps/dnn.md",
+ "commands_path": "data/raw/dnn/commands.sh",
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 6,
+  "cci": 1,
+  "adoption": 1,
+  "isi": 3,
+  "total": 13
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "cloc 2.06 (screening logged 2.10; totals identical)",
+  "python3.13 + networkx 3.6.1 (scripts/dnn_graph.py)",
+  "python3 stdlib (scripts/git_cci.py, scripts/dnn_contract_stability.py, scripts/dnn_channels.py)"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "Among the 31 named extensions the graph is almost empty and fully declared: 3 actual edges against 7 declared, 0 violations, 0 cycles, file-level Newman Q 0.6062, API boundary ratio 1.0, contract stability 0.9989, ISI 0.9 (unverified). The modularity is a star rather than a mesh: 30 of 31 modules depend on the residual core (8,979 reference sites into it versus 479 between named modules; Q falls to 0.1603 and attraction rises to 0.9375 once the core is a node), and CCI sits above the paper default in every window (0.28, 0.255, 0.2685).",
+ "caveats": "(1) Graph metrics are near-degenerate on the named graph: 3 edges make violation_rate (0 of 3), instability (5 modules) and dependency_attraction fragile; read them with the with_residual block. (2) Scan limits: C# only (VB exists only in the residual core; JS/JSX, 153k LOC mostly in PersonaBar.Extensions, is not in the graph); nested types, using static members and extension-method-only imports are not attributed; no build was run (dotnet SDK absent), so nothing is compiler-verified beyond the csproj declarations. (3) api_boundary_ratio rests on language visibility, not on a dedicated contracts project; 1.0 here mostly says the one heavy pair uses public types. (4) 4 of 7 declared edges have no C# reference (2 connectors -> Provider.Folder, EditBar -> PersonaBar.Extensions, ResourceManager -> PersonaBar.UI); they may be build-order or frontend-only references. (5) CCI uses the frozen map's named modules only (406 commits in 12 months); core-only commits are skipped by the denominator rule; per-PR CCI n/c no-pr-linkage (merge-commit convention, 3% suffixed subjects). (6) Contract stability compares v10.2.0 and v10.3.0 by a regex over public type declarations; member-level changes are invisible. (7) ISI is a 20-site unverified LLM first pass drawn from a single module pair. (8) Invisible channels counted but not in the graph: DI registrations, reflection and string type names, provider configuration, MEF/EventManager handlers, scheduler clients, web API route mappers, InternalsVisibleTo. (9) No architecture-test project exists, so the self-test check has nothing to run. (10) scripts/ENVIRONMENT.md was not edited (it has uncommitted changes from other work); tool versions are in tools_used.",
+ "measurement_minutes_note": "automated evaluator wall-clock on 2026-11-18 (scripts written and run in-session); not comparable to human effort"
+}

@@ -1,0 +1,31 @@
+{
+ "repo": "magento2",
+ "seed": 20261118,
+ "n_new": 60,
+ "levels_new": {
+  "contract": 27,
+  "model": 22,
+  "functional": 3,
+  "intrusive": 8
+ },
+ "isi_new": 0.45,
+ "isi_frozen_20": 0.5,
+ "isi_combined_80": 0.4625,
+ "abs_diff_new_vs_frozen": 0.05,
+ "rejected_draws": [
+  {
+   "draw": 16,
+   "pair": "Magento_Theme->Magento_Backend",
+   "file": "app/code/Magento/Theme/Block/Html/Topmenu.php",
+   "imported": "Magento\\Backend\\Model\\Menu",
+   "rejected": "docblock-only mention with a stale type: the arguments are Framework Tree nodes, no code path receives the Backend menu"
+  },
+  {
+   "draw": 19,
+   "pair": "Magento_Catalog->Magento_Backend",
+   "file": "app/code/Magento/Catalog/Block/Adminhtml/Product/Edit/Tabs.php",
+   "imported": "Magento\\Backend\\Block\\Widget\\Accordion",
+   "rejected": "dead import: the symbol is never referenced in the file"
+  }
+ ]
+}

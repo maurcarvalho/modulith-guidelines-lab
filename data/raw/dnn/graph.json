@@ -1,0 +1,904 @@
+{
+ "_meta": {
+  "repo": "dnnsoftware/Dnn.Platform",
+  "url": "https://github.com/dnnsoftware/Dnn.Platform.git",
+  "sha": "cd16387d02cbb224fd187f68efa034b352b09c8d",
+  "clone_date": "2026-07-17",
+  "script": "scripts/dnn_graph.py"
+ },
+ "cs_files_scanned": 3281,
+ "cs_files_by_scope": {
+  "named": 974,
+  "residual": 2307
+ },
+ "namespaces_declared": 549,
+ "types_declared": 3269,
+ "projects_mapped": {
+  "DotNetNuke.Internal.SourceGenerators/DotNetNuke.Internal.SourceGenerators.csproj": "dnn-core",
+  "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Dnn.PersonaBar.Extensions.csproj": "PersonaBar.Extensions",
+  "Dnn.AdminExperience/EditBar/Dnn.EditBar.Library/Dnn.EditBar.Library.csproj": "EditBar",
+  "Dnn.AdminExperience/EditBar/Dnn.EditBar.UI/Dnn.EditBar.UI.csproj": "EditBar",
+  "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Dnn.PersonaBar.Library.csproj": "PersonaBar.UI",
+  "Dnn.AdminExperience/Library/Dnn.PersonaBar.UI/Dnn.PersonaBar.UI.csproj": "PersonaBar.UI",
+  "DNN Platform/DotNetNuke.Web.Mvc/DotNetNuke.Web.Mvc.csproj": "dnn-core",
+  "DNN Platform/Syndication/DotNetNuke.Syndication.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Web.Razor/DotNetNuke.Web.Razor.csproj": "dnn-core",
+  "DNN Platform/Website/DotNetNuke.Website.csproj": "dnn-core",
+  "DNN Platform/Library/DotNetNuke.Library.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.DependencyInjection/DotNetNuke.DependencyInjection.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.ModulePipeline/DotNetNuke.ModulePipeline.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Web.Client/DotNetNuke.Web.Client.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Abstractions/DotNetNuke.Abstractions.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Log4net/DotNetNuke.Log4Net.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Log4net/log4net.vs2010.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Maintenance/DotNetNuke.Maintenance.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Web/DotNetNuke.Web.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.ContentSecurityPolicy/DotNetNuke.ContentSecurityPolicy.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Web.Client.ResourceManager/DotNetNuke.Web.Client.ResourceManager.csproj": "dnn-core",
+  "DNN Platform/DotNetNuke.Instrumentation/DotNetNuke.Instrumentation.csproj": "dnn-core",
+  "DNN Platform/HttpModules/DotNetNuke.HttpModules.csproj": "dnn-core",
+  "DNN Platform/Dnn.AuthServices.Jwt/Dnn.AuthServices.Jwt.csproj": "AuthServices.Jwt",
+  "DNN Platform/Modules/Journal/DotNetNuke.Modules.Journal.csproj": "Journal",
+  "DNN Platform/Modules/TelerikRemoval/Dnn.Modules.TelerikRemoval.csproj": "TelerikRemoval",
+  "DNN Platform/Modules/ResourceManager/Dnn.Modules.ResourceManager.csproj": "ResourceManager",
+  "DNN Platform/Modules/DnnExportImport/DnnExportImport.csproj": "DnnExportImport",
+  "DNN Platform/Modules/DnnExportImportLibrary/DnnExportImportLibrary.csproj": "DnnExportImport",
+  "DNN Platform/Modules/HTML/DotNetNuke.Modules.Html.csproj": "HTML",
+  "DNN Platform/Modules/Groups/DotNetNuke.Modules.Groups.csproj": "Groups",
+  "DNN Platform/Modules/CoreMessaging/DotNetNuke.Modules.CoreMessaging.csproj": "CoreMessaging",
+  "DNN Platform/Modules/HtmlEditorManager/DotNetNuke.Modules.HtmlEditorManager.csproj": "HtmlEditorManager",
+  "DNN Platform/Modules/RazorHost/DotNetNuke.Modules.RazorHost.csproj": "RazorHost",
+  "DNN Platform/Modules/DDRMenu/DotNetNuke.Modules.DDRMenu.csproj": "DDRMenu",
+  "DNN Platform/Modules/MemberDirectory/DotNetNuke.Modules.MemberDirectory.csproj": "MemberDirectory",
+  "DNN Platform/Controls/CountryListBox/CountryListBox.csproj": "dnn-core",
+  "DNN Platform/Skins/Aperture/Dnn.Skins.Aperture.csproj": "Skin.Aperture",
+  "DNN Platform/Providers/FolderProviders/DotNetNuke.Providers.FolderProviders.csproj": "Provider.Folder",
+  "DNN Platform/Providers/AuthenticationProviders/DotNetNuke.Authentication.LiveConnect/DotNetNuke.Authentication.LiveConnect.csproj": "Auth.LiveConnect",
+  "DNN Platform/Providers/AuthenticationProviders/DotNetNuke.Authentication.Twitter/DotNetNuke.Authentication.Twitter.csproj": "Auth.Twitter",
+  "DNN Platform/Providers/AuthenticationProviders/DotNetNuke.Authentication.Google/DotNetNuke.Authentication.Google.csproj": "Auth.Google",
+  "DNN Platform/Providers/AuthenticationProviders/DotNetNuke.Authentication.Facebook/DotNetNuke.Authentication.Facebook.csproj": "Auth.Facebook",
+  "DNN Platform/Providers/ClientCapabilityProviders/Provider.AspNetCCP/DotNetNuke.Providers.AspNetCCP.csproj": "Provider.AspNetCCP",
+  "DNN Platform/Providers/SmtpOAuthProviders/GoogleMailAuthProvider/Dnn.GoogleMailAuthProvider.csproj": "Provider.SmtpOAuth.GoogleMail",
+  "DNN Platform/Providers/SmtpOAuthProviders/ExchangeOnlineAuthProvider/Dnn.ExchangeOnlineAuthProvider.csproj": "Provider.SmtpOAuth.ExchangeOnline",
+  "DNN Platform/Providers/HtmlEditorProviders/DNNConnect.CKE/DNNConnect.CKEditorProvider.csproj": "Provider.CKEditor",
+  "DNN Platform/Providers/CachingProviders/DotNetNuke.Providers.Caching.SimpleWebFarmCachingProvider/DotNetNuke.Providers.Caching.SimpleWebFarmCachingProvider.csproj": "Provider.SimpleWebFarmCaching",
+  "DNN Platform/Connectors/Azure/Dnn.AzureConnector.csproj": "Connector.Azure",
+  "DNN Platform/Connectors/GoogleTagManager/Dnn.GoogleTagManagerConnector.csproj": "Connector.GoogleTagManager",
+  "DNN Platform/Connectors/GoogleAnalytics4/Dnn.GoogleAnalytics4Connector.csproj": "Connector.GoogleAnalytics4",
+  "DNN Platform/Connectors/GoogleAnalytics/Dnn.GoogleAnalyticsConnector.csproj": "Connector.GoogleAnalytics",
+  "DNN Platform/Admin Modules/Dnn.Modules.Console/Dnn.Modules.Console.csproj": "Console",
+  "DNN Platform/DotNetNuke.WebUtility/DotNetNuke.WebUtility.vbproj": "dnn-core",
+  "DNN Platform/Controls/DotNetNuke.WebControls/DotNetNuke.WebControls.vbproj": "dnn-core"
+ },
+ "declared_project_references": 205,
+ "declared_edges_named": [
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleAnalytics",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "Provider.Folder"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.Extensions"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ],
+  [
+   "ResourceManager",
+   "PersonaBar.UI"
+  ]
+ ],
+ "declared_edges_incl_residual": [
+  [
+   "Auth.Facebook",
+   "dnn-core"
+  ],
+  [
+   "Auth.Google",
+   "dnn-core"
+  ],
+  [
+   "Auth.LiveConnect",
+   "dnn-core"
+  ],
+  [
+   "Auth.Twitter",
+   "dnn-core"
+  ],
+  [
+   "AuthServices.Jwt",
+   "dnn-core"
+  ],
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.Azure",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleAnalytics",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleAnalytics",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleAnalytics4",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "dnn-core"
+  ],
+  [
+   "Console",
+   "dnn-core"
+  ],
+  [
+   "CoreMessaging",
+   "dnn-core"
+  ],
+  [
+   "DDRMenu",
+   "dnn-core"
+  ],
+  [
+   "DnnExportImport",
+   "dnn-core"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.Extensions"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "EditBar",
+   "dnn-core"
+  ],
+  [
+   "Groups",
+   "dnn-core"
+  ],
+  [
+   "HTML",
+   "dnn-core"
+  ],
+  [
+   "HtmlEditorManager",
+   "dnn-core"
+  ],
+  [
+   "Journal",
+   "dnn-core"
+  ],
+  [
+   "MemberDirectory",
+   "dnn-core"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "dnn-core"
+  ],
+  [
+   "PersonaBar.UI",
+   "dnn-core"
+  ],
+  [
+   "Provider.AspNetCCP",
+   "dnn-core"
+  ],
+  [
+   "Provider.CKEditor",
+   "dnn-core"
+  ],
+  [
+   "Provider.Folder",
+   "dnn-core"
+  ],
+  [
+   "Provider.SimpleWebFarmCaching",
+   "dnn-core"
+  ],
+  [
+   "Provider.SmtpOAuth.ExchangeOnline",
+   "dnn-core"
+  ],
+  [
+   "Provider.SmtpOAuth.GoogleMail",
+   "dnn-core"
+  ],
+  [
+   "RazorHost",
+   "dnn-core"
+  ],
+  [
+   "ResourceManager",
+   "PersonaBar.UI"
+  ],
+  [
+   "ResourceManager",
+   "dnn-core"
+  ],
+  [
+   "TelerikRemoval",
+   "dnn-core"
+  ],
+  [
+   "dnn-core",
+   "CoreMessaging"
+  ],
+  [
+   "dnn-core",
+   "DDRMenu"
+  ]
+ ],
+ "manifest_managed_package_deps": [
+  [
+   "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Dnn.PersonaBar.Extensions.dnn",
+   "PersonaBar.Extensions",
+   "Dnn.PersonaBar.UI"
+  ]
+ ],
+ "manifest_edges": [
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ]
+ ],
+ "actual_edges_named": [
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ]
+ ],
+ "actual_edges_incl_residual": [
+  [
+   "Auth.Facebook",
+   "dnn-core"
+  ],
+  [
+   "Auth.Google",
+   "dnn-core"
+  ],
+  [
+   "Auth.LiveConnect",
+   "dnn-core"
+  ],
+  [
+   "Auth.Twitter",
+   "dnn-core"
+  ],
+  [
+   "AuthServices.Jwt",
+   "dnn-core"
+  ],
+  [
+   "Connector.Azure",
+   "Provider.Folder"
+  ],
+  [
+   "Connector.Azure",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleAnalytics",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleAnalytics4",
+   "dnn-core"
+  ],
+  [
+   "Connector.GoogleTagManager",
+   "dnn-core"
+  ],
+  [
+   "Console",
+   "dnn-core"
+  ],
+  [
+   "CoreMessaging",
+   "dnn-core"
+  ],
+  [
+   "DDRMenu",
+   "dnn-core"
+  ],
+  [
+   "DnnExportImport",
+   "dnn-core"
+  ],
+  [
+   "EditBar",
+   "PersonaBar.UI"
+  ],
+  [
+   "EditBar",
+   "dnn-core"
+  ],
+  [
+   "Groups",
+   "dnn-core"
+  ],
+  [
+   "HTML",
+   "dnn-core"
+  ],
+  [
+   "HtmlEditorManager",
+   "dnn-core"
+  ],
+  [
+   "Journal",
+   "dnn-core"
+  ],
+  [
+   "MemberDirectory",
+   "dnn-core"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "PersonaBar.UI"
+  ],
+  [
+   "PersonaBar.Extensions",
+   "dnn-core"
+  ],
+  [
+   "PersonaBar.UI",
+   "dnn-core"
+  ],
+  [
+   "Provider.AspNetCCP",
+   "dnn-core"
+  ],
+  [
+   "Provider.CKEditor",
+   "dnn-core"
+  ],
+  [
+   "Provider.Folder",
+   "dnn-core"
+  ],
+  [
+   "Provider.SimpleWebFarmCaching",
+   "dnn-core"
+  ],
+  [
+   "Provider.SmtpOAuth.ExchangeOnline",
+   "dnn-core"
+  ],
+  [
+   "Provider.SmtpOAuth.GoogleMail",
+   "dnn-core"
+  ],
+  [
+   "RazorHost",
+   "dnn-core"
+  ],
+  [
+   "ResourceManager",
+   "dnn-core"
+  ],
+  [
+   "TelerikRemoval",
+   "dnn-core"
+  ]
+ ],
+ "site_counts": {
+  "all_cross_module": 9458,
+  "named_to_named": 479,
+  "named_to_residual": 8979,
+  "residual_to_named": 0
+ },
+ "pair_weights_named": {
+  "Connector.Azure->Provider.Folder": 1,
+  "EditBar->PersonaBar.UI": 2,
+  "PersonaBar.Extensions->PersonaBar.UI": 476
+ },
+ "resolved_by": {
+  "using": 414,
+  "qualified": 65
+ },
+ "ambiguous_simple_names_skipped": 0,
+ "ambiguous_top": [],
+ "named": {
+  "nodes": 31,
+  "edges_declared": 7,
+  "edges_actual": 3,
+  "violations": [],
+  "violation_count": 0,
+  "violation_rate": 0.0,
+  "violations_vs_transitive_closure": 0,
+  "declared_unused": [
+   [
+    "Connector.GoogleAnalytics",
+    "Provider.Folder"
+   ],
+   [
+    "Connector.GoogleTagManager",
+    "Provider.Folder"
+   ],
+   [
+    "EditBar",
+    "PersonaBar.Extensions"
+   ],
+   [
+    "ResourceManager",
+    "PersonaBar.UI"
+   ]
+  ],
+  "sccs": [],
+  "largest_cycle_size": 0,
+  "fan_in": {
+   "CoreMessaging": 0,
+   "DDRMenu": 0,
+   "DnnExportImport": 0,
+   "Groups": 0,
+   "HTML": 0,
+   "HtmlEditorManager": 0,
+   "Journal": 0,
+   "MemberDirectory": 0,
+   "RazorHost": 0,
+   "ResourceManager": 0,
+   "TelerikRemoval": 0,
+   "Console": 0,
+   "Connector.Azure": 0,
+   "Connector.GoogleAnalytics": 0,
+   "Connector.GoogleAnalytics4": 0,
+   "Connector.GoogleTagManager": 0,
+   "AuthServices.Jwt": 0,
+   "Auth.Facebook": 0,
+   "Auth.Google": 0,
+   "Auth.LiveConnect": 0,
+   "Auth.Twitter": 0,
+   "Provider.SimpleWebFarmCaching": 0,
+   "Provider.AspNetCCP": 0,
+   "Provider.Folder": 1,
+   "Provider.CKEditor": 0,
+   "Provider.SmtpOAuth.ExchangeOnline": 0,
+   "Provider.SmtpOAuth.GoogleMail": 0,
+   "Skin.Aperture": 0,
+   "PersonaBar.Extensions": 0,
+   "PersonaBar.UI": 2,
+   "EditBar": 0
+  },
+  "fan_out": {
+   "CoreMessaging": 0,
+   "DDRMenu": 0,
+   "DnnExportImport": 0,
+   "Groups": 0,
+   "HTML": 0,
+   "HtmlEditorManager": 0,
+   "Journal": 0,
+   "MemberDirectory": 0,
+   "RazorHost": 0,
+   "ResourceManager": 0,
+   "TelerikRemoval": 0,
+   "Console": 0,
+   "Connector.Azure": 1,
+   "Connector.GoogleAnalytics": 0,
+   "Connector.GoogleAnalytics4": 0,
+   "Connector.GoogleTagManager": 0,
+   "AuthServices.Jwt": 0,
+   "Auth.Facebook": 0,
+   "Auth.Google": 0,
+   "Auth.LiveConnect": 0,
+   "Auth.Twitter": 0,
+   "Provider.SimpleWebFarmCaching": 0,
+   "Provider.AspNetCCP": 0,
+   "Provider.Folder": 0,
+   "Provider.CKEditor": 0,
+   "Provider.SmtpOAuth.ExchangeOnline": 0,
+   "Provider.SmtpOAuth.GoogleMail": 0,
+   "Skin.Aperture": 0,
+   "PersonaBar.Extensions": 1,
+   "PersonaBar.UI": 0,
+   "EditBar": 1
+  },
+  "median_fan_in": 0,
+  "median_fan_out": 0,
+  "max_fan_in": 2,
+  "max_fan_out": 1,
+  "instability_mean": 0.6,
+  "instability_modules_with_edges": 5,
+  "dependency_attraction": 0.0645
+ },
+ "with_residual": {
+  "nodes": 32,
+  "edges_declared": 39,
+  "edges_actual": 33,
+  "violations": [],
+  "violation_count": 0,
+  "violation_rate": 0.0,
+  "violations_vs_transitive_closure": 0,
+  "declared_unused": [
+   [
+    "Connector.GoogleAnalytics",
+    "Provider.Folder"
+   ],
+   [
+    "Connector.GoogleTagManager",
+    "Provider.Folder"
+   ],
+   [
+    "EditBar",
+    "PersonaBar.Extensions"
+   ],
+   [
+    "ResourceManager",
+    "PersonaBar.UI"
+   ],
+   [
+    "dnn-core",
+    "CoreMessaging"
+   ],
+   [
+    "dnn-core",
+    "DDRMenu"
+   ]
+  ],
+  "sccs": [],
+  "largest_cycle_size": 0,
+  "fan_in": {
+   "CoreMessaging": 0,
+   "DDRMenu": 0,
+   "DnnExportImport": 0,
+   "Groups": 0,
+   "HTML": 0,
+   "HtmlEditorManager": 0,
+   "Journal": 0,
+   "MemberDirectory": 0,
+   "RazorHost": 0,
+   "ResourceManager": 0,
+   "TelerikRemoval": 0,
+   "Console": 0,
+   "Connector.Azure": 0,
+   "Connector.GoogleAnalytics": 0,
+   "Connector.GoogleAnalytics4": 0,
+   "Connector.GoogleTagManager": 0,
+   "AuthServices.Jwt": 0,
+   "Auth.Facebook": 0,
+   "Auth.Google": 0,
+   "Auth.LiveConnect": 0,
+   "Auth.Twitter": 0,
+   "Provider.SimpleWebFarmCaching": 0,
+   "Provider.AspNetCCP": 0,
+   "Provider.Folder": 1,
+   "Provider.CKEditor": 0,
+   "Provider.SmtpOAuth.ExchangeOnline": 0,
+   "Provider.SmtpOAuth.GoogleMail": 0,
+   "Skin.Aperture": 0,
+   "PersonaBar.Extensions": 0,
+   "PersonaBar.UI": 2,
+   "EditBar": 0,
+   "dnn-core": 30
+  },
+  "fan_out": {
+   "CoreMessaging": 1,
+   "DDRMenu": 1,
+   "DnnExportImport": 1,
+   "Groups": 1,
+   "HTML": 1,
+   "HtmlEditorManager": 1,
+   "Journal": 1,
+   "MemberDirectory": 1,
+   "RazorHost": 1,
+   "ResourceManager": 1,
+   "TelerikRemoval": 1,
+   "Console": 1,
+   "Connector.Azure": 2,
+   "Connector.GoogleAnalytics": 1,
+   "Connector.GoogleAnalytics4": 1,
+   "Connector.GoogleTagManager": 1,
+   "AuthServices.Jwt": 1,
+   "Auth.Facebook": 1,
+   "Auth.Google": 1,
+   "Auth.LiveConnect": 1,
+   "Auth.Twitter": 1,
+   "Provider.SimpleWebFarmCaching": 1,
+   "Provider.AspNetCCP": 1,
+   "Provider.Folder": 1,
+   "Provider.CKEditor": 1,
+   "Provider.SmtpOAuth.ExchangeOnline": 1,
+   "Provider.SmtpOAuth.GoogleMail": 1,
+   "Skin.Aperture": 0,
+   "PersonaBar.Extensions": 2,
+   "PersonaBar.UI": 1,
+   "EditBar": 2,
+   "dnn-core": 0
+  },
+  "median_fan_in": 0.0,
+  "median_fan_out": 1.0,
+  "max_fan_in": 30,
+  "max_fan_out": 2,
+  "instability_mean": 0.9301,
+  "instability_modules_with_edges": 31,
+  "dependency_attraction": 0.9375
+ },
+ "newman_q_named": 0.6062,
+ "newman_q_named_graph": [
+  974,
+  2077
+ ],
+ "newman_q_with_residual": 0.1603,
+ "newman_q_with_residual_graph": [
+  3281,
+  17528
+ ],
+ "public_types_per_module": {
+  "CoreMessaging": 14,
+  "DDRMenu": 29,
+  "DnnExportImport": 93,
+  "Groups": 21,
+  "HTML": 17,
+  "HtmlEditorManager": 7,
+  "Journal": 22,
+  "MemberDirectory": 8,
+  "RazorHost": 6,
+  "ResourceManager": 40,
+  "TelerikRemoval": 4,
+  "Console": 4,
+  "Connector.Azure": 4,
+  "Connector.GoogleAnalytics": 1,
+  "Connector.GoogleAnalytics4": 1,
+  "Connector.GoogleTagManager": 3,
+  "AuthServices.Jwt": 11,
+  "Auth.Facebook": 4,
+  "Auth.Google": 4,
+  "Auth.LiveConnect": 4,
+  "Auth.Twitter": 4,
+  "Provider.SimpleWebFarmCaching": 3,
+  "Provider.AspNetCCP": 5,
+  "Provider.Folder": 7,
+  "Provider.CKEditor": 45,
+  "Provider.SmtpOAuth.ExchangeOnline": 5,
+  "Provider.SmtpOAuth.GoogleMail": 5,
+  "Skin.Aperture": 0,
+  "PersonaBar.Extensions": 424,
+  "PersonaBar.UI": 92,
+  "EditBar": 27
+ },
+ "complexity_concentration": 14.3807,
+ "api_boundary_ratio_named": 1.0,
+ "api_boundary_ratio_named_to_any": 0.9969,
+ "internal_visibility_sites_named": [],
+ "isi_seed": 20261118,
+ "isi_draw": [
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Services/SiteSettingsController.cs",
+   "line": 1407,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Constants",
+   "visibility": "public",
+   "resolved_by": "qualified",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Constants.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Pages/Prompt/Commands/Goto.cs",
+   "line": 63,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleErrorResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleErrorResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Extensions/Dto/Editors/PermissionsDto.cs",
+   "line": 19,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Dto.Permissions",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/DTO/Permissions.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Recyclebin/Prompt/Commands/RestoreModule.cs",
+   "line": 45,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Sites/SitesController.cs",
+   "line": 566,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Dto.Tabs.NodeCheckedState",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/DTO/Tabs/NodeCheckedState.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Prompt/Commands/Module/MoveModule.cs",
+   "line": 64,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Controllers.ModulesController",
+   "visibility": "public",
+   "resolved_by": "qualified",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Controllers/ModulesController.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Common/ControllerBase.cs",
+   "line": 18,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ResponseModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ResponseModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Users/RegisterController.cs",
+   "line": 165,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Constants",
+   "visibility": "public",
+   "resolved_by": "qualified",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Constants.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Common/ControllerBase.cs",
+   "line": 42,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ResponseModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ResponseModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Roles/Prompt/Commands/DeleteRole.cs",
+   "line": 48,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/MenuControllers/AdminLogsMenuController.cs",
+   "line": 13,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Controllers.IMenuItemController",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Controllers/IMenuItemController.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Users/Prompt/Commands/ResetPassword.cs",
+   "line": 77,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleErrorResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleErrorResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Prompt/Commands/Client/Clh.cs",
+   "line": 18,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.IConsoleCommand",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/IConsoleCommand.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Prompt/Commands/Portal/GetPortal.cs",
+   "line": 18,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.ConsoleCommandBase",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/ConsoleCommandBase.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/TaskScheduler/Prompt/Commands/GetTask.cs",
+   "line": 40,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Services/SiteSettingsController.cs",
+   "line": 2191,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Constants",
+   "visibility": "public",
+   "resolved_by": "qualified",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Constants.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Prompt/Commands/Host/GetHost.cs",
+   "line": 46,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Users/UserValidator.cs",
+   "line": 77,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Prompt.Models.ConsoleErrorResultModel",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Prompt/Models/ConsoleErrorResultModel.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/MenuControllers/PromptMenuController.cs",
+   "line": 29,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Model.MenuItem",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Model/MenuItem.cs"
+  },
+  {
+   "file": "Dnn.AdminExperience/Dnn.PersonaBar.Extensions/Components/Seo/ExtensionMenuController.cs",
+   "line": 13,
+   "src": "PersonaBar.Extensions",
+   "dst": "PersonaBar.UI",
+   "type": "Dnn.PersonaBar.Library.Controllers.IMenuItemController",
+   "visibility": "public",
+   "resolved_by": "using",
+   "dst_file": "Dnn.AdminExperience/Library/Dnn.PersonaBar.Library/Controllers/IMenuItemController.cs"
+  }
+ ]
+}

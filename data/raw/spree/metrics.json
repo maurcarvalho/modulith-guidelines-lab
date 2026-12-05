@@ -6,7 +6,14 @@
   "group": "B",
   "loc_total": 436388,
   "loc_application": 136998,
-  "loc_by_language": {"Ruby": 62813, "TypeScript": 51620, "ERB": 13422, "JavaScript": 5679, "CSS": 3437, "HTML": 27},
+  "loc_by_language": {
+    "Ruby": 62813,
+    "TypeScript": 51620,
+    "ERB": 13422,
+    "JavaScript": 5679,
+    "CSS": 3437,
+    "HTML": 27
+  },
   "mechanism_claimed": "gems in a monorepo (core, api, admin...)",
   "ground_truth_found": true,
   "modules_declared": 5,
@@ -16,36 +23,88 @@
   "edges_declared_note": "raw gemspec edges: api->spree_core; admin/emails/dashboard->spree(meta); spree(meta)->spree_core+spree_api. Meta-gem expanded per frozen map: api->core, admin->{core,api}, emails->{core,api}, dashboard->{core,api}",
   "edges_actual": 9,
   "violations": 4,
-  "violation_edges": ["core->api", "core->admin", "core->emails", "admin->emails"],
+  "violation_edges": [
+    "core->api",
+    "core->admin",
+    "core->emails",
+    "admin->emails"
+  ],
   "violation_rate": 0.4444,
   "violations_vs_transitive_closure": 4,
   "declared_unused_edges": 2,
-  "declared_unused_edge_list": ["dashboard->api", "emails->api"],
+  "declared_unused_edge_list": [
+    "dashboard->api",
+    "emails->api"
+  ],
   "cycles": 1,
   "largest_cycle_size": 4,
-  "cycle_members": [["core", "api", "admin", "emails"]],
+  "cycle_members": [
+    [
+      "core",
+      "api",
+      "admin",
+      "emails"
+    ]
+  ],
   "median_fan_in": 2,
   "median_fan_out": 1,
   "fan_in_max": 4,
   "fan_out_max": 3,
   "instability_mean": 0.569,
   "newman_q": 0.1964,
-  "newman_graph": {"nodes": 1861, "edges": 2560, "basis": "file-level constant-reference graph, undirected, deduped, module partition"},
+  "newman_graph": {
+    "nodes": 1861,
+    "edges": 2560,
+    "basis": "file-level constant-reference graph, undirected, deduped, module partition"
+  },
   "dependency_attraction": 0.8,
   "complexity_concentration": 3.048,
   "complexity_concentration_basis": "proxy: Zeitwerk path-derived defined-constant surface per module (core 751, api 278, admin 179, dashboard 4, emails 20); adapter delta logged in module map",
-  "api_boundary_ratio": {"nc": "no-public-surface-convention"},
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
   "contract_stability": 0.9836,
   "contract_stability_basis": "proxy: defined-constant surface retained v5.4.0 (2026-04-08) -> v5.5.0 (2026-06-18); 1020/1037; per-module in data/raw/spree/contract_stability.json",
-  "isi": {"value": 0.7, "sample_size": 20, "verified_share": 0.0, "levels": {"contract": 14, "model": 6, "functional": 0, "intrusive": 0}, "wilson95": [0.481, 0.856], "seed": 20260718},
-  "god_modules": {"nc": "metric-degenerate"},
+  "isi": {
+    "value": 0.7,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 14,
+      "model": 6,
+      "functional": 0,
+      "intrusive": 0
+    },
+    "seed": 20260718,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 10,
+    "note": null,
+    "pre_convention": {
+      "value": 0.7,
+      "sample_size": 20,
+      "levels": {
+        "contract": 14,
+        "model": 6,
+        "functional": 0,
+        "intrusive": 0
+      }
+    }
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
   "cci": {
     "n50": 0.54,
     "n200": 0.44,
     "months12": 0.3752,
     "per_pr": 0.3742,
     "per_pr_note": "computed on the months12 window only (pr_linkage_share 0.5578 >= 0.5; n50 0.44 and n200 0.495 below the 0.5 gate); 596 units (333 PR-linked commits grouped, rest singleton)",
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 597, "per_pr_units": 596},
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 597,
+      "per_pr_units": 596
+    },
     "bot_commits_excluded": 270,
     "window_note": "the spree/<gem> monorepo layout dates from 2026-02-22; months12 effectively covers 2026-02-22..2026-07-17 (597 qualifying commits; --no-renames, frozen-map paths)"
   },
@@ -54,7 +113,11 @@
   "module_map_path": "data/module-maps/spree.md",
   "commands_path": "data/raw/spree/commands.sh",
   "guarded_violations": 3,
-  "guarded_violation_edges": ["core->api", "core->admin", "core->emails"],
+  "guarded_violation_edges": [
+    "core->api",
+    "core->admin",
+    "core->emails"
+  ],
   "string_reference_channels": {
     "class_name_string": 355,
     "constantize_const_get": 54,
@@ -65,10 +128,23 @@
     "webhook_emit": 19
   },
   "graph_precision": "scan-verified",
-  "measurement_minutes": {"map": 5, "graph": 40, "cci": 15, "adoption": 20, "isi": 25, "total": 120},
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 40,
+    "cci": 15,
+    "adoption": 20,
+    "isi": 25,
+    "total": 120
+  },
   "sampled": false,
   "sampling_criteria": null,
-  "tools_used": ["git 2.50.1 (Apple Git-155)", "cloc 2.10", "python3.13 3.13.0", "scripts/spree_graph.py", "scripts/git_cci.py"],
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3.13 3.13.0",
+    "scripts/spree_graph.py",
+    "scripts/git_cci.py"
+  ],
   "verdict": "partially-modular",
   "rationale": "The declared engine graph is real and structurally enforced (per-gem CI with isolated Gemfiles, blocking on PRs), and 3 of the 4 undeclared edges are guarded optional back-edges from core (safe_constantize/defined?/rescue idioms) that create the only cycle (4-module SCC). But the system is core-centric: dependency_attraction 0.8 sits exactly at the paper default, admin->core alone carries 2,422 reference sites, newman_q is 0.1964 on the file graph, ISI 0.70 is below the 0.8 default with 6/20 sampled sites coupling directly to core's ActiveRecord models, and CCI is far above the 0.2 default (n50 0.54, n200 0.44, months12 0.375): boundaries exist and are respected in the declared direction, while change behavior and model coupling remain monolithic.",
   "caveats": "Constant-scan graph (scan-verified, not tool-resolved): metaprogramming (const_get/constantize, 54 sites), unqualified relative references inside the shared Spree:: namespace, monkey patches, and Rails string channels (class_name:, registries, event bus; counted in string_reference_channels) are invisible as edges. Qualified string-embedded constants (e.g., class_name: 'Spree::X') ARE resolved as references. Violations vs the transitive declared closure are identical (4). complexity_concentration and contract_stability use the path-derived defined-constant proxy (no packwerk public/ convention; api_boundary_ratio n/c for the same reason, itself a Study A datum). CCI windows are truncated by the 2026-02-22 monorepo restructure (paths did not exist before; renames not followed per frozen-map rule), so n50/n200/months12 all sample the post-restructure regime of a single dominant committer (screening: ~2600/3469 commits by one author). ISI classified by LLM first pass, researcher verification pending (verified_share 0.0); 3 scan-artifact draws rejected and replaced under the seeded procedure (logged in isi-sample.md). loc_application includes packages/dashboard{,-core,-ui} TS frontend served by the deployable while the module graph scopes packages/** out (frozen scope decision)."

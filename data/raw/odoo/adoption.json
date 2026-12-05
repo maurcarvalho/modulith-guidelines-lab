@@ -1,0 +1,31 @@
+{
+ "repo": "odoo/odoo",
+ "url": "https://github.com/odoo/odoo.git",
+ "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+ "clone_date": "2026-07-17",
+ "evaluation": "held-out replication (analysis/EXTENSION-PLAN.md E1), measured 2026-11-18",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "structural",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "whole-repo",
+ "observability": "none",
+ "observability_module_attributed": null,
+ "evidence": {
+  "boundary_decl": "__manifest__.py per addon (654 at the SHA, 611 mapped); `depends` parsed for all 611: 1,275 declared edges, 0 empty depends lists, 0 dependencies on out-of-map addons (data/raw/odoo/metrics_graph.json)",
+  "boundary_enforcement": "structural: odoo/modules/module_graph.py (_update_depends: a module whose depends are not loaded is skipped) and odoo/modules/module.py:437-440 (empty depends normalized to ['base']) load addons strictly along the declared graph; XML external IDs resolve only against loaded modules (odoo/addons/base/models/ir_model.py:2283 'External ID not found in the system'). The loader enforces the registry and data channels, NOT Python imports: all addons share the odoo.addons namespace, so an undeclared import resolves at runtime. odoo/addons/test_lint/tests/test_manifests.py lints manifest keys and types; test_orm_import.py forbids addons importing odoo.orm directly; no lint checks imports against depends",
+  "boundary_ci_blocking": "screening fact carried forward: CI is the external runbot and every landing goes through the mergebot (robodoo), which merges only on green; ruff.toml header: 'automatically generated file by the runbot nightly ruff checks'; no .github/workflows in the repo (.github holds only ISSUE_TEMPLATE and PULL_REQUEST_TEMPLATE.md)",
+  "codeowners_per_module": "no CODEOWNERS file in the tree (git ls-files | grep -i codeowners: 0 hits); manifests carry `author`, not reviewer ownership",
+  "lint_budgets_per_module": "one repo-wide ruff.toml and the repo-wide test_lint suite (odoo/addons/test_lint/tests/*); no per-addon budget or baseline files",
+  "schema_separation": "true via per-addon migration ownership, as for the Django-native precedent in this lab: odoo/modules/migration.py MigrationManager runs each addon's own migrations/<version>/ or upgrades/ scripts keyed to the manifest `version` (49 addons carry such directories at the SHA), and ir.model.data records which addon owns each model, field, and record. NOT table isolation: one shared PostgreSQL schema, and addons add columns to tables owned by other addons through `_inherit` (2,748 cross-addon _inherit sites) and reference them by comodel string (2,112 cross-addon relational fields); counts in data/raw/odoo/channels.json",
+  "versioned_contracts": "false: no inter-addon event or schema version fields; the manifest `version` versions the addon for migrations, and the external RPC API does not count per the dictionary",
+  "compensation_logic": "false: grep for saga|outbox|compensat over non-test Python hits only business vocabulary (hr_attendance, mrp, stock overtime/compensation quantities), no saga, outbox, or compensation pattern; consistency relies on the single database transaction per request",
+  "ci_scope": "whole-repo: runbot installs all addons and runs the full suite per staging batch (screening evidence); no in-repo path filters or affected-module selection",
+  "observability": "none: grep for prometheus|opentelemetry|statsd|sentry_sdk over odoo/ and addons/ (static/lib excluded) hits only an unrelated num2words monkeypatch; telemetry is stdlib logging plus the built-in profiler (odoo/tools/profiler.py)",
+  "observability_module_attributed": "null (observability none). Note: loggers are named per Python module (odoo.addons.<addon>...) and --log-handler MODULE:LEVEL (odoo/tools/config.py:324) sets levels per addon, but that is logging, not metrics or tracing"
+ }
+}

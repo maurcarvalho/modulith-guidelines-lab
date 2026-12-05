@@ -1,0 +1,30 @@
+{
+ "repo": "frappe/erpnext",
+ "url": "https://github.com/frappe/erpnext.git",
+ "sha": "ca5bec2b77b34c92f48eaa89ab258806c952dd3b",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "none",
+ "boundary_ci_blocking": null,
+ "codeowners_per_module": true,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "path-filtered",
+ "observability": "none",
+ "observability_module_attributed": null,
+ "evidence": {
+  "boundary_decl": "as recorded at screening (data/screening/erpnext.json): erpnext/modules.txt registry (21 modules) + per-DocType JSON \"module\" field + erpnext/hooks.py app manifest; identity only, no inter-module dependency declarations. Measurement cross-check: 530 DocType JSONs indexed, 0 module-field vs directory mismatches (data/raw/erpnext/channels.json)",
+  "boundary_enforcement": "as recorded at screening: no import checker (.importlinter absent, no import-linter section in pyproject.toml); .github/workflows/linters.yml runs pre-commit (ruff) and semgrep, semgrep/test-correctness.yml holds test-hygiene rules only",
+  "boundary_ci_blocking": "null: no boundary enforcement to block",
+  "codeowners_per_module": "CODEOWNERS maps owners to 11 of the 21 module directories (accounts, assets, regional, selling, buying, maintenance, manufacturing, quality_management, stock, subcontracting, projects) plus erpnext/controllers/ and erpnext/patches/; 10 modules carry no owner line",
+  "lint_budgets_per_module": "single repo-wide [tool.ruff] / [tool.ruff.lint] in pyproject.toml and one .pre-commit-config.yaml; no per-module configuration or violation ledger",
+  "schema_separation": "true by framework construction, not by a repo-chosen discipline: every DocType (one table each) is owned by exactly one module through its JSON \"module\" field and directory (530 DocTypes, 0 mismatches). One shared database; data-migration patches are a single global list (erpnext/patches.txt, erpnext/patches/** in the residual); 1098 of 2493 Link/Table field options point at a DocType of another module (data/raw/erpnext/channels.json doctype_json_link_fields)",
+  "versioned_contracts": "false: no inter-module event or schema version fields or registries; modules exchange Document objects and DocType-name strings directly. Whitelisted HTTP methods (805 @frappe.whitelist functions) are the client-facing surface and are unversioned",
+  "compensation_logic": "no saga, outbox, or compensation pattern: the only saga|outbox|compensat (case-insensitive) hit in non-test Python under erpnext/ is a leave-type naming-series string in erpnext/patches/v11_0/refactor_autoname_naming.py",
+  "ci_scope": "path-filtered: .github/workflows/server-tests-mariadb.yml, server-tests-postgres.yml, and patch.yml use paths-ignore by file type (**.js, **.css, **.md, **.html, crowdin.yml) with *-faux.yml counterparts; when triggered the full server test suite runs; no module-graph-driven selection",
+  "observability": "none: no opentelemetry, prometheus, statsd, or sentry reference in Python sources, pyproject.toml, or requirement files of this repository (instrumentation, if any, lives in the framework, outside the unit of analysis)",
+  "observability_module_attributed": "null: observability = none"
+ }
+}

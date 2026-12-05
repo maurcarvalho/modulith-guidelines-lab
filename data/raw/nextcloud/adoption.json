@@ -1,0 +1,30 @@
+{
+ "repo": "nextcloud/server",
+ "url": "https://github.com/nextcloud/server.git",
+ "sha": "89adeb73423b48d82bca13830b4eca567f75cf3d",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "manifest",
+ "boundary_enforcement": "none",
+ "boundary_ci_blocking": null,
+ "codeowners_per_module": true,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "path-filtered",
+ "observability": "prometheus",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "apps/<app>/appinfo/info.xml in 32/32 app directories (identity, platform version constraints, registration hooks); no app-to-app dependency element in the schema or at HEAD (screening record data/screening/nextcloud.json)",
+  "boundary_enforcement": "no deptrac or reference checker in .github/workflows; psalm.xml, psalm-ocp.xml, psalm-ncu.xml, psalm-strict.xml run in .github/workflows/static-code-analysis.yml and check types plus annotation discipline on the OCP surface (build/psalm/OcpSinceChecker.php); nothing restricts app->OC-internal or app->app references. Classified none, as frozen at screening",
+  "boundary_ci_blocking": "null because boundary_enforcement = none",
+  "codeowners_per_module": ".github/CODEOWNERS (111 lines): 41 /apps/<app> path rules covering 28 app directories, mapped to teams or named maintainers; fallback owner for everything else",
+  "lint_budgets_per_module": "single repo-global Psalm baselines (build/psalm-baseline.xml with 473 file entries, build/psalm-baseline-ocp.xml, build/psalm-baseline-security.xml) and build/eslint-baseline.json; no per-app budget",
+  "schema_separation": "migration ownership per module: 21 apps carry their own apps/<app>/lib/Migration directory, core owns core/Migrations (94 entries); migrations are versioned per app id. One shared database, no schema isolation between apps",
+  "versioned_contracts": "no inter-module event or schema version fields: grep for schemaVersion|SCHEMA_VERSION|event_version|EventVersion|payloadVersion over lib, core, apps (non-test) returns nothing. The OCP surface carries @since annotations checked in CI, which document introduction versions but are not version fields on events or schemas; OCS route versions (v1/v2) are the external client API and do not count",
+  "compensation_logic": "grep saga|compensat|outbox over lib, core, apps (non-test PHP): only CalDAV scheduling 'outbox' collections (apps/dav/lib/CalDAV/Outbox.php, a protocol resource) and unrelated substrings; no saga, compensation, or transactional outbox",
+  "ci_scope": "34 workflow files use dorny/paths-filter with language/area filters (for example .github/workflows/static-code-analysis.yml filters on **/appinfo/**, **/lib/**, **/templates/**); filters are not derived from the app graph",
+  "observability": "native OpenMetrics (Prometheus exposition format) exporter: core/Controller/OpenMetricsController.php, lib/private/OpenMetrics/ExporterManager.php with 10 core exporters, public API lib/public/OpenMetrics/; no open-telemetry, prometheus client, or statsd package in composer.json",
+  "observability_module_attributed": "apps can register metric families through an <openmetrics> element in info.xml (2 of 31 apps: comments, files_sharing), so some metrics are app-owned, but exported samples carry no app/module label and core exporters are not attributed to modules"
+ }
+}

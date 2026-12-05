@@ -1,0 +1,305 @@
+{
+ "repo": "twentyhq/twenty",
+ "url": "https://github.com/twentyhq/twenty.git",
+ "sha": "dcd6683cac80aa3d0c9ec199372cacc8020b5e64",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "evaluation": "held-out replication (analysis/EXTENSION-PLAN.md E1); module map consumed as frozen at screening",
+ "loc_total": 2223885,
+ "loc_application": 834964,
+ "loc_by_language": {
+  "TypeScript": 826913,
+  "SCSS": 4166,
+  "CSS": 2072,
+  "JavaScript": 1621,
+  "SQL": 116,
+  "HTML": 76
+ },
+ "mechanism_claimed": "modules: Nx workspace packages with scope tags enforced by a boundary lint rule + NestJS module directories",
+ "ground_truth_found": true,
+ "modules_declared": 146,
+ "modules_detected": 146,
+ "module_map_coverage": 0.679,
+ "module_map_coverage_basis": "frozen screening census 4504/6638 non-test .ts files; re-census at evaluation: 4504 named / 6636 matched by a glob + 2 family-root aggregator files (core-engine.module.ts, metadata-engine.module.ts) that the frozen JSON globs do not match and that therefore contribute no node or edge",
+ "residual_module": "server-platform-infra",
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 1736,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "declaration_tier_note": "two-tier declaration: the frozen map's tier (143 NestJS module directories + 3 lib packages) declares module identity without edges, so the declared-versus-actual family is n/c at this tier; the package tier, where edges are declared and lint-enforced, is reported in package_tier and is NOT merged into the headline fields",
+ "package_tier": {
+  "scope": "all 20 workspace packages with a package.json (includes frontend and tooling packages outside the frozen map)",
+  "graph_precision": "scan-verified (regex import-specifier scan; edge set equals the dependency-cruiser edge set for the 4 mapped packages; statement-level site counts over each whole package directory)",
+  "manifest": {
+   "edges_declared": 20,
+   "edges_actual": 21,
+   "violations": 2,
+   "violation_rate": 0.0952,
+   "violation_edges": [
+    {
+     "edge": "create-twenty-app -> twenty-ui",
+     "sites_source": 2,
+     "sites_all_files": 2,
+     "relative_escape_sites": 0
+    },
+    {
+     "edge": "twenty-server -> twenty-sdk",
+     "sites_source": 6,
+     "sites_all_files": 6,
+     "relative_escape_sites": 0
+    }
+   ],
+   "declared_unused_edges": 1,
+   "declared_unused_list": [
+    "twenty-sdk -> twenty-ui"
+   ]
+  },
+  "manifest_violation_note": "both undeclared edges sit entirely inside scaffolding payloads: create-twenty-app -> twenty-ui in src/constants/template/** (the generated app's own files), twenty-server -> twenty-sdk in src/engine/metadata-modules/front-component/constants/seed-project/** (seed app sources, excluded from the server tsconfig). Annotated as template payload, the package-tier analog of a guarded edge",
+  "lint_rule": {
+   "rule_violation_sites_all_files": 0,
+   "configured_packages": [
+    "twenty-emails",
+    "twenty-front",
+    "twenty-server",
+    "twenty-shared",
+    "twenty-ui"
+   ],
+   "workspace_packages_absent_from_rule_table": [
+    "twenty-claude-skills",
+    "twenty-cli",
+    "twenty-client-sdk",
+    "twenty-codex-plugin",
+    "twenty-companion",
+    "twenty-front-component-renderer",
+    "twenty-utils",
+    "twenty-website"
+   ],
+   "edges_from_configured_packages_the_rule_cannot_see": [
+    {
+     "edge": "twenty-front -> twenty-front-component-renderer",
+     "sites_source": 3,
+     "sites_all_files": 3,
+     "relative_escape_sites": 0
+    },
+    {
+     "edge": "twenty-server -> twenty-client-sdk",
+     "sites_source": 2,
+     "sites_all_files": 2,
+     "relative_escape_sites": 0
+    }
+   ],
+   "note": "rule semantics ported from the shipped rule source (hardcoded package->tag table + per-package depConstraints); 0 sites would be reported, consistent with a CI-blocking rule; the rule is blind to targets missing from its table"
+  },
+  "api_boundary_ratio": 1.0,
+  "api_boundary_ratio_basis": "3279 of 3279 mapped-source sites entering twenty-shared/twenty-emails/twenty-client-sdk use a specifier listed in the target package.json exports field; 0 deep subpaths, 0 relative reach-ins"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 130,
+ "fan_in_max": 133,
+ "fan_in_median": 6,
+ "median_fan_in": 6,
+ "fan_out_max": 113,
+ "fan_out_median": 9,
+ "median_fan_out": 9,
+ "instability_mean": 0.5825,
+ "newman_q": 0.3653,
+ "newman_q_basis": "file-level reference graph, 6493 nodes / 30988 undirected deduped edges, frozen partition (147 groups incl. residual); intra-module edge share 0.4875",
+ "dependency_attraction": 0.9048,
+ "dependency_attraction_detail": {
+  "max_inbound": 133,
+  "module_count": 147,
+  "attractor": "server-platform-infra (residual)",
+  "second": "pkg/twenty-shared (132)"
+ },
+ "complexity_concentration": 44.0225,
+ "complexity_concentration_basis": "defined-export proxy (export declarations per module; adapter delta: NestJS module directories have no entry-point convention); largest = residual server-platform-infra 2839 vs mean 64.49 over 147",
+ "named_only_variant": {
+  "nodes": 146,
+  "edges_actual": 1490,
+  "cycles": 1,
+  "largest_cycle_size": 125,
+  "fan_in_max": 131,
+  "fan_in_median": 5.0,
+  "fan_out_max": 45,
+  "fan_out_median": 8.0,
+  "instability_mean": 0.5819,
+  "dependency_attraction": 0.8973,
+  "newman_q": 0.4902,
+  "complexity_concentration": 35.747,
+  "god_modules_count": 31
+ },
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "at the frozen map's tier 12686 of 15965 cross-module sites target NestJS module directories or the residual, which have no entry-point convention (no barrels, no exports field; the NestJS exports array governs DI provider visibility, not imports); the 3 lib packages do have one and their ratio is in package_tier.api_boundary_ratio. Same rule as applied to the corpus control whose dominant target lacked a convention",
+ "contract_stability": 0.9801,
+ "contract_stability_basis": "v2.8.0 vs v2.9.0 (two latest repo-global minors; patch releases and path-scoped sdk/v* tags skipped); (file, exported symbol) pairs, 8058/8222 retained over 138 map modules present in both tags; named-only 0.9805",
+ "isi": {
+  "value": 0.55,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 11,
+   "model": 9,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "decision tree of analysis/ISI_Classification_Rulebook.md incl. Section 4 utility convention",
+  "utility_sites": 5,
+  "note": "two-stage pair-weighted design over 15965 non-test cross-module sites; unverified LLM first pass, provisional by construction; residue sites flagged in isi-sample.md"
+ },
+ "god_modules": [
+  "core-modules/admin-panel",
+  "core-modules/application",
+  "core-modules/auth",
+  "core-modules/domain",
+  "core-modules/exception-handler",
+  "core-modules/feature-flag",
+  "core-modules/file",
+  "core-modules/i18n",
+  "core-modules/message-queue",
+  "core-modules/twenty-config",
+  "core-modules/upgrade",
+  "core-modules/user",
+  "core-modules/user-workspace",
+  "core-modules/workspace",
+  "metadata-modules/ai",
+  "metadata-modules/connected-account",
+  "metadata-modules/field-metadata",
+  "metadata-modules/flat-entity",
+  "metadata-modules/flat-field-metadata",
+  "metadata-modules/object-metadata",
+  "metadata-modules/permissions",
+  "metadata-modules/view",
+  "modules/messaging",
+  "modules/workflow",
+  "modules/workspace-member",
+  "pkg/twenty-shared",
+  "server-platform-infra"
+ ],
+ "god_modules_note": "27 of 147 nodes flagged (rule active: median fan-in 6, fan-out 9); includes the residual, which is the remainder and not a designed module",
+ "cci": {
+  "n50": 0.48,
+  "n200": 0.525,
+  "months12": 0.5434,
+  "per_pr": 0.48,
+  "per_pr_note": "squash convention, 100% (#NNNN) linkage in the n50 and n200 windows and zero duplicate PR suffixes among the latest 200 non-bot commits: one commit = one PR, per-PR grouping is the identity",
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 2683,
+   "per_pr_units": 50
+  },
+  "multi_module": {
+   "n50": 24,
+   "n200": 105,
+   "months12": 1458
+  },
+  "pr_linkage_share": {
+   "n50": 1.0,
+   "n200": 1.0,
+   "months12": 0.9981
+  },
+  "all_history": {
+   "commits_counted": 4406,
+   "multi_module": 2245,
+   "cci": 0.5095,
+   "pr_linkage_share": 0.9887
+  },
+  "bot_commits_excluded": 1704,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot",
+  "map_used": "data/raw/twenty/cci_map.json (mechanical derivation of the frozen map: exclude list reduced to non-test globs, --apply-excludes)"
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/twenty/adoption.json",
+ "module_map_path": "data/module-maps/twenty.md",
+ "commands_path": "data/raw/twenty/commands.sh",
+ "string_reference_channels": {
+  "nestjs_inject_token_sites": 51,
+  "nestjs_inject_repository_sites": 449,
+  "nestjs_forward_ref_sites": 2,
+  "nestjs_module_ref_lookup_sites": 2,
+  "orm_get_repository_call_sites": 284,
+  "orm_get_repository_string_object_name_sites": 146,
+  "orm_inject_object_metadata_repository_sites": 6,
+  "message_queue_names_declared": 17,
+  "message_queue_processor_decorators": 87,
+  "message_queue_process_handlers": 87,
+  "message_queue_inject_sites": 103,
+  "message_queue_job_add_sites": 94,
+  "database_batch_event_listener_decorators": 47,
+  "custom_batch_event_listener_decorators": 12,
+  "batch_event_emit_sites": 14,
+  "graphql_resolver_decorators": 93,
+  "computed_dynamic_import_sites": 1
+ },
+ "string_reference_channels_scope": "packages/twenty-server/src, non-test source; counts only, never merged into edges",
+ "graph_precision": "tool-resolved",
+ "graph_resolution_check": {
+  "deps_total": 38079,
+  "tool_resolved": 28049,
+  "workspace_specifier_resolved_by_package_name": 3284,
+  "external_npm": 6513,
+  "node_builtin": 232,
+  "unresolved_local": 1,
+  "unresolved_local_detail": [
+   [
+    "packages/twenty-server/src/engine/core-modules/logic-function/logic-function-drivers/constants/executor/index.mjs",
+    "./prebuilt-logic-function.mjs"
+   ]
+  ],
+  "unmapped_workspace_targets": {
+   "twenty-sdk": 5
+  },
+  "targets_excluded_or_unmapped": 79
+ },
+ "type_only_share_cross_module": 0.1625,
+ "sites_cross_module": 15965,
+ "adapter_deltas_and_guarded_edges": "logged here instead of the module-map file, which is frozen for the held-out replication: (1) defined-export surface proxy for complexity_concentration and contract_stability; (2) workspace-package specifiers attributed to the target package entry file for the file-level graph; (3) no guarded/optional violation edges at the map tier (no declared graph); package-tier template-payload edges annotated in package_tier.manifest_violation_note",
+ "measurement_minutes": {
+  "map": 2,
+  "graph": 20,
+  "cci": 4,
+  "adoption": 7,
+  "isi": 10,
+  "total": 50
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10",
+  "dependency-cruiser 18.1.0",
+  "typescript 5.6.2",
+  "node 26.9.0",
+  "python 3.9.4 (stdlib)",
+  "grep (BSD)"
+ ],
+ "detail_files": [
+  "data/raw/twenty/graph.json",
+  "data/raw/twenty/graph_sites.jsonl",
+  "data/raw/twenty/graph_metrics.json",
+  "data/raw/twenty/cci.json",
+  "data/raw/twenty/cci_map.json",
+  "data/raw/twenty/contract_stability.json",
+  "data/raw/twenty/cloc_app.json",
+  "data/raw/twenty/isi_sites.json",
+  "data/raw/twenty/isi-sample.md"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "The enforced package tier holds: 0 sites the boundary rule would report, 2 of 21 package edges undeclared in manifests (both scaffolding payloads), and all 3279 sites into the lib packages enter through declared exports. At the frozen map's tier, where modules declare identity without edges, 130 of 147 nodes sit in one dependency cycle, dependency attraction is 0.9048, Newman Q is 0.3653, CCI is 0.48/0.525/0.5434 (n50/n200/12 months), and the provisional ISI is 0.55.",
+ "caveats": "Declared-versus-actual fields are n/c no-declared-graph at the frozen map's tier; the package-tier comparison lives in package_tier and uses a regex scan (scan-verified) over all workspace packages. The residual server-platform-infra (32% of mapped files) is the top attractor and largest surface: metrics involving it describe the remainder, not a designed module; named-only variants are in named_only_variant. Two family-root aggregator modules (core-engine.module.ts, metadata-engine.module.ts) match no glob of the frozen JSON and are outside the graph. Dependency-cruiser ran without a node_modules install: 1 local specifier unresolved (a prebuilt .mjs artifact), workspace-package specifiers resolved by package name, 5 sites into twenty-sdk (outside the map) dropped, 79 sites into excluded or unmapped files dropped. Type-only imports count as edges (16.3% of cross-module sites). Invisible to the graph and counted as channels only: NestJS DI tokens and repository injection, string-named twenty-orm repository lookups, message-queue names and processors, batch-event listeners, GraphQL schema wiring between front and server; computed dynamic imports (1 site) are invisible. api_boundary_ratio is n/c at the map tier (no entry-point convention for NestJS module directories). complexity_concentration and contract_stability use the defined-export proxy; contract_stability compares names per file, so file moves count as breaks and signature changes are invisible. CCI: 4406 qualifying commits only, because history before the packages/ layout does not match the map globs; generated and locale directories excluded through the derived CCI map. ISI is an unverified LLM first pass (verified_share 0.0). The frozen module-map file was not edited; Phase 3 annotations are in this file."
+}

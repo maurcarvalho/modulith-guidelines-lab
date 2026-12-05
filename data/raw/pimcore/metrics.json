@@ -1,0 +1,154 @@
+{
+ "repo": "pimcore/pimcore",
+ "url": "https://github.com/pimcore/pimcore.git",
+ "sha": "8c45ef1975025a63565cd4766ce259d0301581dd",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "loc_total": 170403,
+ "loc_application": 117742,
+ "loc_by_language": {
+  "PHP": 117609,
+  "Twig": 133
+ },
+ "mechanism_claimed": "Symfony bundles (bundles/*)",
+ "ground_truth_found": true,
+ "modules_declared": 7,
+ "modules_detected": 7,
+ "module_map_coverage": 0.2776,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 13,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 5,
+ "fan_in_max": 7,
+ "fan_in_median": 1.0,
+ "fan_out_max": 4,
+ "fan_out_median": 1.0,
+ "median_fan_in": 1.0,
+ "median_fan_out": 1.0,
+ "instability_mean": 0.6704,
+ "newman_q": 0.1125,
+ "dependency_attraction": 0.875,
+ "complexity_concentration": 5.9931,
+ "api_boundary_ratio": 0.8513,
+ "contract_stability": 1.0,
+ "contract_stability_tags": [
+  "v2026.1.0",
+  "v2026.2.0"
+ ],
+ "isi": {
+  "value": 0.45,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 9,
+   "model": 4,
+   "functional": 0,
+   "intrusive": 7
+  },
+  "seed": 20261118,
+  "utility_sites": 4,
+  "convention": "analysis/ISI_Classification_Rulebook.md Section 2 decision tree with the Section 4 utility convention; class-level @internal target = intrusive under Q1",
+  "internal_marker_ignored_variant": {
+   "value": 0.7,
+   "levels": {
+    "contract": 14,
+    "model": 6,
+    "functional": 0,
+    "intrusive": 0
+   }
+  }
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "cci": {
+  "n50": 0.14,
+  "n200": 0.175,
+  "months12": 0.1667,
+  "per_pr": 0.14,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 342,
+   "per_pr_units": 50
+  },
+  "per_pr_windows": {
+   "n50": 0.14,
+   "n200": 0.1735,
+   "months12": 0.1672
+  },
+  "pr_linkage_share_n50": 0.78,
+  "bot_commits_excluded": 2,
+  "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|Pimcore Deployments Bot",
+  "apply_excludes": true,
+  "without_map_excludes_variant": {
+   "n50": 0.16,
+   "n200": 0.18,
+   "months12": 0.1696
+  }
+ },
+ "merge_convention": "mixed",
+ "string_reference_channels": {
+  "service_ids": 72,
+  "event_names": 0,
+  "string_class_names": 378
+ },
+ "string_reference_channels_by_component": {
+  "service_ids": {
+   "php": 40,
+   "yaml": 32
+  },
+  "event_names": {},
+  "string_class_names": {
+   "php": 3,
+   "yaml": 375
+  }
+ },
+ "graph_precision": "scan-verified",
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 25,
+  "cci": 5,
+  "adoption": 8,
+  "isi": 12,
+  "total": 55
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "named_only_variant": {
+  "edges_actual": 5,
+  "cross_module_sites": 17,
+  "edges": [
+   "CoreBundle -> ApplicationLoggerBundle",
+   "CoreBundle -> InstallBundle",
+   "CoreBundle -> SeoBundle",
+   "CustomReportsBundle -> CoreBundle",
+   "SeoBundle -> CoreBundle"
+  ],
+  "cycles": 1,
+  "dependency_attraction": 0.2857,
+  "complexity_concentration": 3.5806,
+  "api_boundary_ratio": 0.7647
+ },
+ "notes": {
+  "graph_scope": "8 graph nodes = 7 named bundles + residual core (lib/ + models/); fan, instability, cycles, attraction (denominator 8), and complexity concentration are computed on all 8; named_only_variant drops residual endpoints and is descriptive only",
+  "declared_graph": "screening recorded no per-bundle composer.json, so no declared edges exist; no lab-authored deptrac config was used",
+  "public_surface": "class-level @internal docblock convention (622 of 1,488 files internal); complexity_concentration and contract_stability count non-@internal class-like declarations",
+  "god_modules": "7 named modules, below the 8-module floor",
+  "files": "1,488 PHP files scanned; screening counted 1,489 before the map's **/public/** exclusion removed bundles/CoreBundle/public/misc/cldr-language-territory-mapping.php"
+ }
+}

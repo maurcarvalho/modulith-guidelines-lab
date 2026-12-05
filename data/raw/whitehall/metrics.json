@@ -1,0 +1,164 @@
+{
+ "repo": "alphagov/whitehall",
+ "url": "https://github.com/alphagov/whitehall.git",
+ "sha": "de262c088dd6114f67b3e62065e07ccb1657235f",
+ "clone_date": "2026-07-17",
+ "group": "C",
+ "loc_total": 143636,
+ "loc_application": 51033,
+ "loc_by_language": {
+  "Ruby": 31561,
+  "ERB": 16468,
+  "JavaScript": 1791,
+  "SCSS": 1213
+ },
+ "mechanism_claimed": "no strong claim (vanilla Rails monolith; group C control)",
+ "ground_truth_found": false,
+ "modules_declared": {
+  "nc": "no-declared-graph"
+ },
+ "modules_detected": 5,
+ "module_map_coverage": 0.2068,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 12,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 5,
+ "cycle_members": [
+  [
+   "asset-manager-integration",
+   "configurable-documents",
+   "publishing-api-integration",
+   "taxonomy",
+   "whitehall-core"
+  ]
+ ],
+ "median_fan_in": 1.5,
+ "median_fan_out": 2.0,
+ "fan_in_median": 1.5,
+ "fan_out_median": 2.0,
+ "fan_in_max": 4,
+ "fan_out_max": 5,
+ "fan_in": {
+  "publishing-api-integration": 3,
+  "asset-manager-integration": 1,
+  "authority": 1,
+  "taxonomy": 1,
+  "configurable-documents": 2,
+  "whitehall-core": 4
+ },
+ "fan_out": {
+  "publishing-api-integration": 2,
+  "asset-manager-integration": 2,
+  "authority": 0,
+  "taxonomy": 1,
+  "configurable-documents": 2,
+  "whitehall-core": 5
+ },
+ "instability_mean": 0.437,
+ "newman_q": 0.2065,
+ "newman_q_note": "file-level undirected deduped reference graph, 626 files, 1801 file pairs, frozen 6-way partition (5 named + residual)",
+ "dependency_attraction": 0.6667,
+ "dependency_attraction_note": "max fan-in 4 (residual whitehall-core) / 6 modules (5 named + residual), same convention as the corpus controls; over named modules only the attractor is publishing-api-integration (fan-in 3)",
+ "complexity_concentration": 2.9167,
+ "complexity_concentration_note": "adapter delta (playbook section 4 proxy split): no public-surface convention, so the syntax-tree defined-constant surface proxies the public surface; computed over the 5 NAMED modules (largest = publishing-api-integration, 105 defined constants, named average 36.0). Including the residual (842 constants) the ratio is 4.9432; that variant describes the unnamespaced remainder.",
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": {
+  "nc": "no-release-tags"
+ },
+ "contract_stability_note": "13,177 tags, all deploy counters (release_NNNN, vNNN, build-NNNN); 0 tags parse as semver",
+ "isi": {
+  "value": 0.2,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 4,
+   "model": 10,
+   "functional": 6,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "utility_sites": 2,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "note": "two-stage pair-weighted draw over 489 cross-module sites; unverified LLM first pass, provisional by construction (analysis/EXTENSION-PLAN.md E1); log in data/raw/whitehall/isi-sample.md"
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "god_modules_note": "6 modules (5 named + residual) is below the 8-module floor of the rule",
+ "cci": {
+  "n50": 0.1,
+  "n200": 0.145,
+  "months12": 0.2177,
+  "per_pr": {
+   "nc": "no-pr-linkage"
+  },
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 1093,
+   "per_pr_units": {
+    "nc": "no-pr-linkage"
+   }
+  },
+  "note": "scripts/git_cci.py over data/raw/whitehall/cci-map.json (frozen map + zero-directory glob forms + test/spec mirrors, derived mechanically, verified to reproduce the frozen 672-file census at HEAD); bot pattern = standard (screening audit found only dependabot[bot]; 2,267 bot commits excluded over full history); PR linkage share 0.0 (merge-commit landing, no (#NNNN) suffixes). Sensitivity with the frozen globs matched literally by fnmatch (no test mirrors, files directly under a namespace directory fall to the residual): n50 0.06, n200 0.075, months12 0.1102 (data/raw/whitehall/cci-frozen-globs.json)."
+ },
+ "merge_convention": "merge-commit",
+ "adoption_json_path": "data/raw/whitehall/adoption.json",
+ "module_map_path": "data/module-maps/whitehall.md",
+ "commands_path": "data/raw/whitehall/commands.sh",
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "string_reference_channels": {
+  "ar_class_name": 121,
+  "polymorphic_true": 13,
+  "polymorphic_as": 20,
+  "constantize_or_safe_constantize": 18,
+  "const_get": 2,
+  "sidekiq_string_class_args": 20,
+  "edition_service_listener_subscriptions": 4
+ },
+ "string_reference_channels_note": "counted by ripgrep over app/ and lib/ *.rb (listener subscriptions also over config/); never merged into edges: the syntax-tree graph cannot see string contents. The 4 subscriptions are the edition-service fanout in config/initializers/edition_services.rb, which wires core edition events to ServiceListeners (publishing-api and asset-manager pushes among them).",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "references discovered from a tree-sitter Ruby syntax tree (0 of 672 files with parse errors) and resolved by the lab's own lexical-scope constant index, not by a Ruby resolver; all 12 edges spot-verified by reading sites (every site of the 4 edges with <= 5 sites, 5 random sites on each other edge), no false edge found",
+ "cross_module_sites": 489,
+ "resolved_refs": 2568,
+ "unresolved_refs": 902,
+ "measurement_minutes": {
+  "map": 2,
+  "graph": 30,
+  "cci": 8,
+  "adoption": 7,
+  "isi": 13,
+  "total": 60
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10",
+  "ripgrep 14.1.1",
+  "python3.13 3.13.0",
+  "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2 (ruby grammar)",
+  "networkx 3.6.1",
+  "scripts/whitehall_graph.py",
+  "scripts/git_cci.py",
+  "data/raw/whitehall/derive_cci_map.py"
+ ],
+ "verdict": "coupled-monolith",
+ "rationale": "Factual description of measured structure (group C, held-out): 12 directed edges among 5 named modules + residual; 5 of the 6 nodes form one strongly connected component (authority is the only module outside it, fan-out 0); newman_q 0.2065 on 1,801 file pairs; dependency_attraction 0.6667 with the residual as attractor; 481 of 489 cross-module sites have the residual at one end. CCI 0.10 (N=50), 0.145 (N=200), 0.2177 (12 months). ISI sample 4/20 contract-level, 10 model, 6 functional.",
+ "caveats": "Held-out replication (analysis/EXTENSION-PLAN.md E1); frozen map consumed unchanged. module_map_coverage 0.2068: the residual holds 533 of 672 files, so every metric touching it describes the unnamespaced remainder, not a designed module. Graph: syntax-tree constant references with the lab's own lexical resolution (not a Ruby resolver); invisible and not merged: string class names, Sidekiq string dispatch, the edition-service listener fanout, ERB views (outside the frozen .rb universe), .rake files, constants reachable only through an ancestor chain; 902 unresolved references are Ruby core, Rails, and gem constants. Four reopened external roots (String, CarrierWave, FriendlyId, Govspeak) are excluded as resolution targets (list in scripts/whitehall_graph.py). Helpers under app/helpers/presenters/publishing_api/ and app/presenters/publishing_api_presenters.rb sit in the residual per the frozen globs, so publishing-api references to them count as named->residual sites. complexity_concentration uses the defined-constant proxy. violations family n/c no-declared-graph, api_boundary_ratio n/c no-public-surface-convention, contract_stability n/c no-release-tags, god_modules n/c metric-degenerate, per-PR CCI n/c no-pr-linkage. CCI test mirrors follow the stem rule in the frozen map log literally, so a few residual-owned tests whose names start with a module stem (e.g. taxonomy_tag_form, publishing_api_presenters) count for the named module; commits touching only the residual have span 1 and cannot register co-change inside it. ISI is an unverified LLM first pass (verified_share 0.0)."
+}

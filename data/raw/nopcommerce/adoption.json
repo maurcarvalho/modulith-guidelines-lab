@@ -1,0 +1,38 @@
+{
+ "_meta": {
+  "repo": "nopSolutions/nopCommerce",
+  "url": "https://github.com/nopSolutions/nopCommerce.git",
+  "sha": "08720d3f05c16e3636d0bac5b526a18d77b971fb",
+  "clone_date": "2026-11-18",
+  "map_frozen_at": "2026-07-17 (blind screening)",
+  "group": "B",
+  "evaluator": "dotnet-evaluator (held-out replication, full evaluation)",
+  "measurement_date": "2026-11-18"
+ },
+ "boundary_decl": "manifest+csproj",
+ "boundary_enforcement": "structural (compiler)",
+ "boundary_ci_blocking": true,
+ "architecture_tests": false,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": true,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "whole-repo",
+ "observability": "none",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "32 src/Plugins/*/plugin.json manifests declare module identity (SystemName, Group, Version, SupportedVersions) and no dependency edges (0 DependsOn keys); edges are declared by csproj ProjectReference: 32 plugin references, 17 to src/Presentation/Nop.Web/Nop.Web.csproj and 15 to src/Presentation/Nop.Web.Framework/Nop.Web.Framework.csproj, all inside the residual core, none plugin-to-plugin (data/raw/nopcommerce/graph.json declared.project_references). Screening recorded all 32 as pointing at Nop.Web; the module-level star is the same",
+  "boundary_enforcement": "MSBuild/Roslyn enforce ProjectReference (a plugin cannot compile against another plugin); no dedicated boundary checker",
+  "boundary_ci_blocking": ".github/workflows/dotnet.yml: dotnet restore, build, test of src on push and pull_request to develop",
+  "architecture_tests": "grep -rliE 'NetArchTest|ArchUnitNET' src: no matches; nothing to execute (dotnet SDK also absent on the measurement host)",
+  "codeowners_per_module": "no CODEOWNERS file anywhere in the tree (.github holds only workflows/dotnet.yml)",
+  "lint_budgets_per_module": "one src/Directory.Build.props for the whole solution; no per-plugin .editorconfig, ruleset, or analyzer budget",
+  "schema_separation": "per-module migration ownership inside one shared database: 19 of 32 plugins ship their own FluentMigrator migrations ([NopMigration] or Migration subclasses) and 13 define their own BaseEntity tables; no per-module schema or database",
+  "versioned_contracts": "no version field on the 45 core event classes and no schema registry; plugin.json SupportedVersions is a coarse platform-version compatibility gate checked at plugin load and upload (src/Libraries/Nop.Services/Plugins/UploadService.cs), not a versioned integration contract; EventVersion fields found only in third-party API DTOs (PayPal, Omnisend)",
+  "compensation_logic": "grep -rliE 'outbox|saga|compensat' over src/Libraries, src/Presentation, src/Plugins (*.cs): no matches",
+  "ci_scope": "single workflow builds and tests the whole solution on every push and PR; no path filters, no affected-only or per-plugin pipelines",
+  "observability": "grep -rliE 'OpenTelemetry|prometheus|App.Metrics|StatsD|ApplicationInsights' over csproj/cs/props in src: no matches; logging goes to the application's own database log (ILogger service)",
+  "observability_module_attributed": "no metrics instrumentation to attribute"
+ }
+}

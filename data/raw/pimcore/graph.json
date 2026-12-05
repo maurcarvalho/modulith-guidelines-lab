@@ -1,0 +1,104 @@
+{
+ "repo": "pimcore/pimcore",
+ "url": "https://github.com/pimcore/pimcore.git",
+ "sha": "8c45ef1975025a63565cd4766ce259d0301581dd",
+ "clone_date": "2026-07-17",
+ "extractor": "tree-sitter PHP syntax tree (scripts/ast_crosscheck_php.py file_refs) + composer PSR-4 file-existence resolution",
+ "files_scanned": 1488,
+ "parse_errors": 0,
+ "files_per_module": {
+  "ApplicationLoggerBundle": 15,
+  "CoreBundle": 235,
+  "CustomReportsBundle": 15,
+  "GenericExecutionEngineBundle": 51,
+  "InstallBundle": 48,
+  "SeoBundle": 39,
+  "UuidBundle": 10,
+  "core": 1075
+ },
+ "module_map_coverage": 0.2776,
+ "cross_module_sites": 1701,
+ "sites_by_kind": {
+  "use": 591,
+  "code": 1110
+ },
+ "module_edge_sites": {
+  "ApplicationLoggerBundle -> core": 68,
+  "CoreBundle -> ApplicationLoggerBundle": 8,
+  "CoreBundle -> InstallBundle": 2,
+  "CoreBundle -> SeoBundle": 3,
+  "CoreBundle -> core": 1197,
+  "CustomReportsBundle -> CoreBundle": 2,
+  "CustomReportsBundle -> core": 58,
+  "GenericExecutionEngineBundle -> core": 48,
+  "InstallBundle -> core": 22,
+  "SeoBundle -> CoreBundle": 2,
+  "SeoBundle -> core": 231,
+  "UuidBundle -> core": 41,
+  "core -> CoreBundle": 19
+ },
+ "edges_actual": 13,
+ "cycles": 1,
+ "largest_cycle_size": 5,
+ "fan_in": {
+  "ApplicationLoggerBundle": 1,
+  "CoreBundle": 3,
+  "CustomReportsBundle": 0,
+  "GenericExecutionEngineBundle": 0,
+  "InstallBundle": 1,
+  "SeoBundle": 1,
+  "UuidBundle": 0,
+  "core": 7
+ },
+ "fan_out": {
+  "ApplicationLoggerBundle": 1,
+  "CoreBundle": 4,
+  "CustomReportsBundle": 2,
+  "GenericExecutionEngineBundle": 1,
+  "InstallBundle": 1,
+  "SeoBundle": 2,
+  "UuidBundle": 1,
+  "core": 1
+ },
+ "fan_in_max": 7,
+ "fan_in_median": 1.0,
+ "fan_out_max": 4,
+ "fan_out_median": 1.0,
+ "instability_mean": 0.6704,
+ "dependency_attraction": 0.875,
+ "file_graph_edges": 5257,
+ "newman_q": 0.1125,
+ "public_surface": {
+  "ApplicationLoggerBundle": 12,
+  "CoreBundle": 111,
+  "CustomReportsBundle": 9,
+  "GenericExecutionEngineBundle": 20,
+  "InstallBundle": 27,
+  "SeoBundle": 32,
+  "UuidBundle": 6,
+  "core": 648
+ },
+ "internal_files": 622,
+ "complexity_concentration": 5.9931,
+ "api_boundary_ratio": 0.8513,
+ "api_boundary_sites": {
+  "public": 1448,
+  "internal": 253
+ },
+ "event_constant_sites_in_graph": 58,
+ "named_only_variant": {
+  "edges_actual": 5,
+  "cross_module_sites": 17,
+  "edges": [
+   "CoreBundle -> ApplicationLoggerBundle",
+   "CoreBundle -> InstallBundle",
+   "CoreBundle -> SeoBundle",
+   "CustomReportsBundle -> CoreBundle",
+   "SeoBundle -> CoreBundle"
+  ],
+  "cycles": 1,
+  "dependency_attraction": 0.2857,
+  "complexity_concentration": 3.5806,
+  "api_boundary_ratio": 0.7647
+ }
+}

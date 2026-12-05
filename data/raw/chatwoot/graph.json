@@ -1,0 +1,757 @@
+{
+ "repo": "chatwoot/chatwoot",
+ "url": "https://github.com/chatwoot/chatwoot.git",
+ "sha": "a61a8bfbc63bbfee1c981b8e80748a1bae87fde6",
+ "clone_date": "2026-07-17",
+ "extractor": "tree-sitter Ruby syntax tree + constant index (scripts/chatwoot_graph.py)",
+ "files_in_scope": 1136,
+ "files_per_module": {
+  "core": 778,
+  "messages": 24,
+  "conversations": 42,
+  "channel": 12,
+  "integrations": 41,
+  "captain": 125,
+  "notification": 11,
+  "crm": 10,
+  "data_import": 13,
+  "whatsapp": 37,
+  "twilio": 22,
+  "instagram": 13,
+  "voice": 8
+ },
+ "parse_error_files": [],
+ "defined_constants": 1186,
+ "defined_constants_per_module": {
+  "core": 812,
+  "messages": 24,
+  "conversations": 42,
+  "channel": 12,
+  "integrations": 41,
+  "captain": 131,
+  "notification": 11,
+  "crm": 11,
+  "data_import": 16,
+  "whatsapp": 38,
+  "twilio": 22,
+  "instagram": 13,
+  "voice": 13
+ },
+ "collisions": [],
+ "modules": [
+  "captain",
+  "whatsapp",
+  "integrations",
+  "conversations",
+  "messages",
+  "twilio",
+  "voice",
+  "instagram",
+  "data_import",
+  "channel",
+  "notification",
+  "crm",
+  "core"
+ ],
+ "edges_actual": [
+  {
+   "from": "captain",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "captain",
+   "to": "core",
+   "sites": 182,
+   "files": 77
+  },
+  {
+   "from": "captain",
+   "to": "integrations",
+   "sites": 19,
+   "files": 19
+  },
+  {
+   "from": "captain",
+   "to": "messages",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "channel",
+   "to": "core",
+   "sites": 19,
+   "files": 12
+  },
+  {
+   "from": "channel",
+   "to": "instagram",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "channel",
+   "to": "whatsapp",
+   "sites": 4,
+   "files": 1
+  },
+  {
+   "from": "conversations",
+   "to": "core",
+   "sites": 119,
+   "files": 33
+  },
+  {
+   "from": "conversations",
+   "to": "integrations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "conversations",
+   "to": "messages",
+   "sites": 4,
+   "files": 2
+  },
+  {
+   "from": "core",
+   "to": "captain",
+   "sites": 27,
+   "files": 15
+  },
+  {
+   "from": "core",
+   "to": "channel",
+   "sites": 61,
+   "files": 32
+  },
+  {
+   "from": "core",
+   "to": "conversations",
+   "sites": 42,
+   "files": 36
+  },
+  {
+   "from": "core",
+   "to": "crm",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "core",
+   "to": "data_import",
+   "sites": 11,
+   "files": 2
+  },
+  {
+   "from": "core",
+   "to": "instagram",
+   "sites": 6,
+   "files": 2
+  },
+  {
+   "from": "core",
+   "to": "integrations",
+   "sites": 16,
+   "files": 9
+  },
+  {
+   "from": "core",
+   "to": "messages",
+   "sites": 28,
+   "files": 13
+  },
+  {
+   "from": "core",
+   "to": "notification",
+   "sites": 8,
+   "files": 5
+  },
+  {
+   "from": "core",
+   "to": "twilio",
+   "sites": 16,
+   "files": 9
+  },
+  {
+   "from": "core",
+   "to": "voice",
+   "sites": 8,
+   "files": 3
+  },
+  {
+   "from": "core",
+   "to": "whatsapp",
+   "sites": 13,
+   "files": 7
+  },
+  {
+   "from": "crm",
+   "to": "core",
+   "sites": 10,
+   "files": 5
+  },
+  {
+   "from": "crm",
+   "to": "integrations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "data_import",
+   "to": "core",
+   "sites": 20,
+   "files": 3
+  },
+  {
+   "from": "instagram",
+   "to": "channel",
+   "sites": 5,
+   "files": 4
+  },
+  {
+   "from": "instagram",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "instagram",
+   "to": "core",
+   "sites": 21,
+   "files": 10
+  },
+  {
+   "from": "instagram",
+   "to": "messages",
+   "sites": 3,
+   "files": 3
+  },
+  {
+   "from": "integrations",
+   "to": "channel",
+   "sites": 4,
+   "files": 3
+  },
+  {
+   "from": "integrations",
+   "to": "conversations",
+   "sites": 2,
+   "files": 1
+  },
+  {
+   "from": "integrations",
+   "to": "core",
+   "sites": 95,
+   "files": 30
+  },
+  {
+   "from": "integrations",
+   "to": "crm",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "integrations",
+   "to": "messages",
+   "sites": 2,
+   "files": 1
+  },
+  {
+   "from": "messages",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "messages",
+   "to": "core",
+   "sites": 36,
+   "files": 14
+  },
+  {
+   "from": "messages",
+   "to": "integrations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "notification",
+   "to": "core",
+   "sites": 33,
+   "files": 10
+  },
+  {
+   "from": "twilio",
+   "to": "channel",
+   "sites": 6,
+   "files": 4
+  },
+  {
+   "from": "twilio",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "twilio",
+   "to": "core",
+   "sites": 18,
+   "files": 12
+  },
+  {
+   "from": "twilio",
+   "to": "messages",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "twilio",
+   "to": "voice",
+   "sites": 4,
+   "files": 1
+  },
+  {
+   "from": "twilio",
+   "to": "whatsapp",
+   "sites": 2,
+   "files": 1
+  },
+  {
+   "from": "voice",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "voice",
+   "to": "core",
+   "sites": 11,
+   "files": 6
+  },
+  {
+   "from": "voice",
+   "to": "messages",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "voice",
+   "to": "twilio",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "voice",
+   "to": "whatsapp",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "whatsapp",
+   "to": "channel",
+   "sites": 6,
+   "files": 5
+  },
+  {
+   "from": "whatsapp",
+   "to": "conversations",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "whatsapp",
+   "to": "core",
+   "sites": 40,
+   "files": 16
+  },
+  {
+   "from": "whatsapp",
+   "to": "voice",
+   "sites": 13,
+   "files": 3
+  }
+ ],
+ "edge_count": 53,
+ "edge_count_named_only": 29,
+ "cross_module_sites": 931,
+ "cross_module_sites_named_only": 90,
+ "fan_in": {
+  "captain": 1,
+  "whatsapp": 4,
+  "integrations": 5,
+  "conversations": 8,
+  "messages": 7,
+  "twilio": 2,
+  "voice": 3,
+  "instagram": 2,
+  "data_import": 1,
+  "channel": 5,
+  "notification": 1,
+  "crm": 2,
+  "core": 12
+ },
+ "fan_out": {
+  "captain": 4,
+  "whatsapp": 4,
+  "integrations": 5,
+  "conversations": 3,
+  "messages": 3,
+  "twilio": 6,
+  "voice": 5,
+  "instagram": 4,
+  "data_import": 1,
+  "channel": 3,
+  "notification": 1,
+  "crm": 2,
+  "core": 12
+ },
+ "median_fan_in": 3,
+ "median_fan_out": 4,
+ "max_fan_in": 12,
+ "max_fan_out": 12,
+ "god_modules": [
+  "core"
+ ],
+ "instability": {
+  "captain": 0.8,
+  "whatsapp": 0.5,
+  "integrations": 0.5,
+  "conversations": 0.2727,
+  "messages": 0.3,
+  "twilio": 0.75,
+  "voice": 0.625,
+  "instagram": 0.6667,
+  "data_import": 0.5,
+  "channel": 0.375,
+  "notification": 0.5,
+  "crm": 0.5,
+  "core": 0.5
+ },
+ "instability_mean": 0.5223,
+ "cycles": 1,
+ "largest_cycle_size": 13,
+ "cycle_members": [
+  [
+   "captain",
+   "channel",
+   "conversations",
+   "core",
+   "crm",
+   "data_import",
+   "instagram",
+   "integrations",
+   "messages",
+   "notification",
+   "twilio",
+   "voice",
+   "whatsapp"
+  ]
+ ],
+ "newman_q": 0.2011,
+ "newman_nodes": 1069,
+ "newman_edges": 2408,
+ "dependency_attraction": 0.9231,
+ "complexity_concentration_named": 4.2032,
+ "complexity_concentration_with_residual": 8.9005,
+ "resolved_refs": 3483,
+ "unresolved_refs": 4005,
+ "top_unresolved": [
+  [
+   "Rails",
+   562
+  ],
+  [
+   "StandardError",
+   264
+  ],
+  [
+   "Time",
+   256
+  ],
+  [
+   "I18n",
+   210
+  ],
+  [
+   "ENV",
+   109
+  ],
+  [
+   "ArgumentError",
+   81
+  ],
+  [
+   "HTTParty",
+   80
+  ],
+  [
+   "ActiveRecord::Base",
+   78
+  ],
+  [
+   "Hash",
+   76
+  ],
+  [
+   "JSON",
+   56
+  ],
+  [
+   "Array",
+   53
+  ],
+  [
+   "SecureRandom",
+   43
+  ],
+  [
+   "File",
+   29
+  ],
+  [
+   "URI",
+   26
+  ],
+  [
+   "String",
+   24
+  ],
+  [
+   "Arel",
+   24
+  ],
+  [
+   "JSON::ParserError",
+   23
+  ],
+  [
+   "NotImplementedError",
+   22
+  ],
+  [
+   "ActiveSupport::Concern",
+   21
+  ],
+  [
+   "Field::DateTime",
+   19
+  ],
+  [
+   "Chatwoot",
+   18
+  ],
+  [
+   "Field::String",
+   18
+  ],
+  [
+   "ActiveModel::Type::Boolean",
+   17
+  ],
+  [
+   "YAML",
+   17
+  ],
+  [
+   "RESULTS_PER_PAGE",
+   17
+  ],
+  [
+   "PROVIDER",
+   17
+  ],
+  [
+   "Regexp",
+   15
+  ],
+  [
+   "Metric",
+   15
+  ],
+  [
+   "ActiveRecord::RecordNotUnique",
+   14
+  ],
+  [
+   "DateTime",
+   14
+  ],
+  [
+   "Channelable",
+   12
+  ],
+  [
+   "CommonMarker",
+   12
+  ],
+  [
+   "JWT",
+   12
+  ],
+  [
+   "BASE_URI",
+   12
+  ],
+  [
+   "Liquid::Template",
+   11
+  ],
+  [
+   "ActionController::API",
+   11
+  ],
+  [
+   "ATTR_LANGFUSE_OBSERVATION_INPUT",
+   11
+  ],
+  [
+   "URI::InvalidURIError",
+   10
+  ],
+  [
+   "ActiveSupport::TimeZone",
+   10
+  ],
+  [
+   "ActiveStorage::Blob",
+   10
+  ]
+ ],
+ "top_cross_module_targets": [
+  [
+   "Current",
+   90
+  ],
+  [
+   "Redis::Alfred",
+   64
+  ],
+  [
+   "ChatwootExceptionTracker",
+   35
+  ],
+  [
+   "GlobalConfigService",
+   33
+  ],
+  [
+   "Conversation",
+   31
+  ],
+  [
+   "ApplicationJob",
+   28
+  ],
+  [
+   "ApplicationRecord",
+   22
+  ],
+  [
+   "Api::V1::Accounts::BaseController",
+   22
+  ],
+  [
+   "ChatwootApp",
+   19
+  ],
+  [
+   "Message",
+   17
+  ],
+  [
+   "Channel::Whatsapp",
+   16
+  ],
+  [
+   "Call",
+   16
+  ],
+  [
+   "Messages::StatusUpdateService",
+   15
+  ],
+  [
+   "Integrations::LlmInstrumentation",
+   15
+  ],
+  [
+   "Conversations::UnreadCounts::FilteredCountInvalidator",
+   14
+  ],
+  [
+   "InstallationConfig",
+   12
+  ],
+  [
+   "Messages::MessageBuilder",
+   10
+  ],
+  [
+   "Channel::Email",
+   9
+  ],
+  [
+   "Llm::BaseAiService",
+   9
+  ],
+  [
+   "Channel::FacebookPage",
+   8
+  ],
+  [
+   "Account",
+   8
+  ],
+  [
+   "Channel::WebWidget",
+   8
+  ],
+  [
+   "Llm::Models",
+   8
+  ],
+  [
+   "User",
+   8
+  ],
+  [
+   "Contact",
+   8
+  ],
+  [
+   "Conversations::PermissionFilterService",
+   7
+  ],
+  [
+   "Notification",
+   7
+  ],
+  [
+   "Channel::Instagram",
+   7
+  ],
+  [
+   "Conversations::ActivityMessageJob",
+   7
+  ],
+  [
+   "Channel::TwilioSms",
+   7
+  ]
+ ],
+ "string_reference_channels": {
+  "ar_class_name": 59,
+  "ar_class_name_cross_module": 20,
+  "polymorphic_associations": 17,
+  "constantize_or_safe_constantize": 10,
+  "constantize_literal_cross_module": 0,
+  "const_get": 0,
+  "activesupport_notifications": 0,
+  "dispatcher_dispatch_sites": 36,
+  "listener_classes": 14,
+  "job_string_names": 0,
+  "enterprise_prepend_overlay": 91
+ }
+}

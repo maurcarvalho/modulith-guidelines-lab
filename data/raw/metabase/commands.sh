@@ -107,3 +107,79 @@ EOF
 #   (owned by declared modules driver / query-processor / util)
 # - backend Clojure source files 1823 + driver source files 35; all map by
 #   namespace segment => module_map_coverage = 1.0, residual = null
+
+# ==========================================================================
+# HELD-OUT REPLICATION, full evaluation (analysis/EXTENSION-PLAN.md E1)
+# metabase/metabase, https://github.com/metabase/metabase.git
+# Pinned SHA: 3df32386973f087c532367ed11ecf37739567020, clone date 2026-07-17
+# Measured 2026-11-18 against the frozen module map (consumed unchanged).
+# Execute from the lab root. Tools: git 2.50.1, python3.13.0 + networkx 3.6.1,
+# python3 3.9.4 (git_cci.py, stdlib only). LOC: screening cloc outputs reused.
+# ==========================================================================
+
+# 10. Verify the clone is at the pinned SHA
+git -C workdir/metabase rev-parse HEAD     # 3df32386973f087c532367ed11ecf37739567020
+
+# 11. CCI (shared script; Amendment 2 pattern + the 5 screening bot accounts).
+# The wrapper only enlarges the stdlib fnmatch compile cache (256 entries by
+# default, this map has 815 globs; the plain invocation thrashes and was
+# stopped after 10 CPU minutes). Output is identical to the plain invocation.
+python3 -c "
+import fnmatch, functools, runpy, sys
+fnmatch._compile_pattern = functools.lru_cache(maxsize=None, typed=True)(fnmatch._compile_pattern.__wrapped__)
+sys.argv = ['scripts/git_cci.py', '--repo', 'workdir/metabase', '--map', 'data/module-maps/metabase.json',
+            '--pin-date', '2026-07-17', '--exclude-authors',
+            r'\[bot\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|github-automation-metabase|metabase-bot|mendral-app|use-tusk']
+runpy.run_path('scripts/git_cci.py', run_name='__main__')
+" > data/raw/metabase/cci.json
+# -> n50 0.44 (50), n200 0.50 (200), months12 0.4717 (2300), bots excluded 602
+# per-PR check: duplicate PR numbers in the last 1500 non-merge subjects
+git -C workdir/metabase log --no-merges -n 1500 --format='%s' | grep -oE '\(#[0-9]+\)$' | sort | uniq -d | wc -l   # 1
+
+# 12. Declared + actual graph, violations, graph health, API boundary ratio,
+# public-surface proxy -> graph.json, file_edges.tsv
+python3.13 scripts/metabase_graph.py --repo workdir/metabase \
+  --map data/module-maps/metabase.json --out data/raw/metabase
+# linter facts used by the script's rules
+sed -n 1,116p workdir/metabase/.clj-kondo/src/hooks/common/modules.clj   # uses / api / friends semantics
+grep -n 'clojure.core/ns ' workdir/metabase/.clj-kondo/config.edn        # hook registered for clojure.core/ns only
+grep -n -A30 ':kondo/all' workdir/metabase/deps.edn                      # modules/drivers/*/src are linted (as module `driver`)
+grep -rn 'clj-kondo/ignore' workdir/metabase/src workdir/metabase/enterprise/backend/src workdir/metabase/modules/drivers \
+  --include='*.clj' --include='*.cljc' --include='*.cljs' | grep -c 'metabase/modules'   # 11 inline markers
+# spot verification (scan-verified): the 2 unguarded violation edges
+sed -n 58,66p workdir/metabase/src/metabase/lib/js.cljs
+
+# 13. Giant sampling (215 modules): 10 central + 10 stratified random, and the
+# two-stage ISI draw, seed 20261118 -> sampled.json, isi_drawn.json
+python3.13 scripts/metabase_metrics.py sample
+# classification of the 20 drawn sites: data/raw/metabase/isi-sample.md
+# (evaluator first pass with analysis/ISI_Classification_Rulebook.md; unverified)
+
+# 14. Invisible channels -> channels.json
+python3.13 scripts/metabase_metrics.py channels
+
+# 15. Contract stability: two latest minor lines (first GA tag of each is vX.Y.1)
+git -C workdir/metabase tag | grep -E '^v0\.(5[5-9]|6[0-9])\.[0-9]+$' | sort -V | tail -8
+for t in v0.62.1 v0.63.1; do
+  git -C workdir/metabase worktree add --no-checkout --detach ../metabase-$t $t
+  git -C workdir/metabase-$t sparse-checkout set --cone src/metabase \
+    enterprise/backend/src/metabase_enterprise .clj-kondo/config/modules modules/drivers
+  git -C workdir/metabase-$t checkout --detach $t
+done
+python3.13 scripts/metabase_metrics.py stability workdir/metabase-v0.62.1 workdir/metabase-v0.63.1
+# -> contract_stability.json: 5490 of 5545 public symbols retained = 0.9901
+for t in v0.62.1 v0.63.1; do git -C workdir/metabase worktree remove --force ../metabase-$t; done
+
+# 16. Study A adoption evidence -> adoption.json (pointers inside the file)
+grep -c ':team' workdir/metabase/.clj-kondo/config/modules/config.edn      # 200
+grep -c . workdir/metabase/.github/CODEOWNERS                              # 42
+sed -n 1,20p workdir/metabase/src/metabase/mq/queue/outbox.clj             # transactional outbox
+grep -n 'driver-decisions' workdir/metabase/.github/workflows/drivers.yml  # module-graph CI selection
+grep -n 'paths-filter' workdir/metabase/.github/workflows/run-tests.yml
+grep -n 'opentelemetry\|iapetos' workdir/metabase/deps.edn
+grep -n ':version' workdir/metabase/src/metabase/events/schema.clj         # payload field only
+ls workdir/metabase/resources/migrations | head -3                         # one repo-global migration tree
+
+# 17. metrics.json assembled from graph.json, cci.json, channels.json,
+# contract_stability.json, sampled.json, cloc_app.json and the ISI labels in
+# isi-sample.md (17 contract, 3 model of 20).

@@ -1,0 +1,323 @@
+{
+ "repo": "dolibarr/dolibarr",
+ "url": "https://github.com/dolibarr/dolibarr.git",
+ "sha": "07db77f07132a55c943bcee6a162ce7b1b9a1d0f",
+ "clone_date": "2026-07-17",
+ "evaluation_date": "2026-11-18",
+ "group": "B",
+ "study": "held-out replication (analysis/EXTENSION-PLAN.md E1)",
+ "loc_total": 1326012,
+ "loc_application": 935055,
+ "loc_by_language": {
+  "PHP": 845072,
+  "JavaScript": 57623,
+  "CSS": 19105,
+  "SCSS": 4758,
+  "LESS": 4738,
+  "TypeScript": 3313,
+  "HTML": 446
+ },
+ "loc_note": "reused from screening (cloc 2.10, data/raw/dolibarr/commands.sh step 5); not recounted",
+ "mechanism_claimed": "in-house module system (htdocs/core/modules/modXxx.class.php descriptors)",
+ "ground_truth_found": true,
+ "modules_declared": 95,
+ "modules_detected": 79,
+ "module_map_coverage": 0.436,
+ "partition_note": "79 named modules + residual Core = 80 partition nodes; graph-health headline values include the residual node, named-only variants in graph_named_only",
+ "edges_declared": 48,
+ "edges_declared_detail": {
+  "descriptors_with_nonempty_depends": 33,
+  "edges_raw_all_descriptors": 54,
+  "edges_declared": 48,
+  "edges_to_or_from_core_resident_modules": 6
+ },
+ "edges_declared_note": "union of every $this->depends entry, including country-conditional ('FR' =>) and if/else branch alternatives (ProductBatch, PaymentByBankTransfer, SupplierProposal); 6 raw edges touch core-resident modules with no source directory and cannot be checked",
+ "edges_actual": 727,
+ "edges_breakdown": {
+  "named_to_named": 586,
+  "named_to_residual": 78,
+  "residual_to_named": 63
+ },
+ "reference_sites": {
+  "total": 28177,
+  "cross_module": 18056,
+  "by_kind": {
+   "include": 8904,
+   "new": 5773,
+   "static": 2909,
+   "instanceof": 196,
+   "inherit": 274
+  },
+  "named_to_named": 6585,
+  "named_to_residual": 8993,
+  "residual_to_named": 2478
+ },
+ "unresolved_references": {
+  "function_ambiguous": 1993,
+  "class_unknown": 531,
+  "include_dynamic": 503,
+  "class_qualified_or_imported_skipped": 2799,
+  "include_unresolved": 156,
+  "dol_include_once_unresolved": 39
+ },
+ "violations": 547,
+ "edges_checked": 586,
+ "violation_rate": 0.9334,
+ "violation_rule": "actual named-to-named edges absent from the direct declared graph, over all named-to-named edges; edges to or from the residual Core are not checkable (Core is not a declared module) and stay out of numerator and denominator. A descriptor with an empty depends array declares no dependency, so every outgoing edge of such a module is a violation",
+ "violation_variants": {
+  "transitive_closure": {
+   "violations": 536,
+   "violation_rate": 0.9147
+  },
+  "declaring_sources_only": {
+   "edges_checked": 279,
+   "violations": 240,
+   "violation_rate": 0.8602,
+   "note": "restricted to source modules whose descriptor carries a non-empty depends"
+  },
+  "plus_global_function_calls": {
+   "cross_module_call_sites": 80829,
+   "edges": 745,
+   "edges_named_to_named": 603,
+   "violations": 564
+  }
+ },
+ "declared_unused_edges": 9,
+ "declared_unused_list": [
+  "EmailCollector->Cron",
+  "Intracommreport->Facture",
+  "Intracommreport->Tax",
+  "MailmanSpip->Adherent",
+  "Margin->Propale",
+  "PaymentByBankTransfer->SupplierInvoice",
+  "SupplierProposal->SupplierOrder",
+  "TakePos->Banque",
+  "Workstation->Mrp"
+ ],
+ "guarded_violations": 40,
+ "guarded_violations_any_site": 174,
+ "guarded_annotation": "site is guarded when isModEnabled( or ->enabled occurs on its line or the 6 lines above; an edge is guarded when every one of its sites is. Per-edge annotation in data/raw/dolibarr/violations.json (logged here because the module-map log is frozen)",
+ "cycles": 1,
+ "largest_cycle_size": 66,
+ "scc_sizes": [
+  66
+ ],
+ "median_fan_in": 4.0,
+ "median_fan_out": 7.0,
+ "fan_in_max": 78,
+ "fan_out_max": 63,
+ "instability_mean": 0.6378,
+ "newman_q": 0.0719,
+ "newman_q_basis": {
+  "file_nodes": 2395,
+  "file_edges": 14745,
+  "note": "file-level canonical reference graph (resolved includes + class references), undirected, deduped, partition = 79 named modules + residual"
+ },
+ "dependency_attraction": 0.975,
+ "dependency_attraction_module": "Core (residual; fan-in 78 of 80 partition nodes)",
+ "graph_named_only": {
+  "nodes": 79,
+  "edges": 586,
+  "cycles": 1,
+  "largest_cycle_size": 51,
+  "scc_sizes": [
+   51
+  ],
+  "median_fan_in": 3,
+  "median_fan_out": 6,
+  "fan_in_max": 54,
+  "fan_out_max": 25,
+  "instability_mean": 0.6632,
+  "dependency_attraction": 0.6835,
+  "dependency_attraction_module": "Societe",
+  "god_modules": [
+   "Accounting",
+   "Adherent",
+   "Agenda",
+   "Api",
+   "Banque",
+   "Categorie",
+   "Commande",
+   "Comptabilite",
+   "Expedition",
+   "Facture",
+   "Fournisseur",
+   "Product",
+   "Projet",
+   "Propale",
+   "Societe",
+   "Stock",
+   "User"
+  ]
+ },
+ "complexity_concentration": 58.452,
+ "complexity_concentration_basis": {
+  "definition": "global classes/interfaces/traits + column-0 global functions defined per module at HEAD",
+  "largest": "Core",
+  "largest_surface": 1652,
+  "mean_all": 28.262,
+  "complexity_concentration": 58.452,
+  "named_only": {
+   "largest": "WebServices",
+   "largest_surface": 41,
+   "mean": 7.709,
+   "complexity_concentration": 5.3186
+  }
+ },
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "api_boundary_ratio_note": "no public/internal marker in the module system: any global class or function of any module is reachable after an include",
+ "contract_stability": 0.9938,
+ "contract_stability_basis": {
+  "tags": [
+   "22.0.0",
+   "23.0.0"
+  ],
+  "exports_prev": 648,
+  "retained": 644,
+  "added": 55,
+  "named_only": {
+   "exports_prev": 317,
+   "retained": 315,
+   "contract_stability": 0.9937
+  },
+  "per_module_mean": 0.9903,
+  "adapter_delta": "feature releases are numbered X.0.0 and the middle number is never incremented, so the two latest X.0.0 tags stand in for the two latest minor releases; surface = *.class.php and *.lib.php file paths per module (one class per file by naming convention); tree listings only (blob-less clone), signature-level changes not captured"
+ },
+ "isi": {
+  "value": 0.35,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 7,
+   "model": 8,
+   "functional": 5,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing plain values = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "utility_sites": 7,
+  "pre_convention": {
+   "value": 0.0,
+   "sample_size": 20,
+   "levels": {
+    "contract": 0,
+    "model": 8,
+    "functional": 12,
+    "intrusive": 0
+   }
+  },
+  "frame": {
+   "sites": 18056,
+   "pairs": 727,
+   "drawn_named_to_named": 11,
+   "drawn_named_to_residual": 7,
+   "drawn_residual_to_named": 2
+  },
+  "note": "unverified LLM first pass; every contract site is a utility-convention site"
+ },
+ "god_modules": [
+  "Accounting",
+  "Adherent",
+  "Agenda",
+  "Api",
+  "Banque",
+  "Categorie",
+  "Commande",
+  "Comptabilite",
+  "Core",
+  "Facture",
+  "Fournisseur",
+  "Product",
+  "Projet",
+  "Societe",
+  "Stock",
+  "User"
+ ],
+ "cci": {
+  "n50": 0.14,
+  "n200": 0.18,
+  "months12": 0.2087,
+  "per_pr": 0.1224,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 6132,
+   "per_pr_units": 49
+  },
+  "per_pr_all_windows": {
+   "n50": 0.1224,
+   "n200": 0.1735,
+   "months12": {
+    "nc": "no-pr-linkage"
+   }
+  },
+  "pr_linkage_share": {
+   "n50": 0.72,
+   "n200": 0.535,
+   "months12": 0.3712
+  },
+  "mean_span": {
+   "n50": 1.2,
+   "n200": 1.465,
+   "months12": 1.5507
+  },
+  "all_history": {
+   "cci": 0.1898,
+   "commits_counted": 99723
+  },
+  "bot_commits_excluded": 128,
+  "total_nonmerge_commits": 119290,
+  "named_only_variant": {
+   "n50": 0.12,
+   "n200": 0.16,
+   "months12": 0.1539,
+   "months12_commits": 3872
+  },
+  "map": "data/raw/dolibarr/cci-map.json (frozen globs reordered for first-match semantics, residual last; --apply-excludes)",
+  "note": "per_pr headline is the n50 window (linkage 0.72); the 12-month window has linkage 0.371 and is n/c no-pr-linkage"
+ },
+ "merge_convention": "mixed",
+ "string_reference_channels": {
+  "hookmanager_executeHooks_sites": 2580,
+  "hookmanager_executeHooks_sites_in_named_modules": 1990,
+  "hookmanager_initHooks_sites": 909,
+  "descriptor_hook_registrations": 15,
+  "trigger_call_sites": 433,
+  "trigger_interface_files": 13,
+  "dol_include_once_sites": 218,
+  "dol_include_once_literal_resolved": 43,
+  "dol_include_once_cross_module_sites": 17,
+  "dol_include_once_cross_module_edges_not_in_canonical": 0,
+  "conf_global_flag_sites": 18405,
+  "isModEnabled_guard_sites": 5178,
+  "dynamic_include_sites": 503,
+  "dynamic_class_instantiation_sites": 449,
+  "runtime_activation_depends_edges": 54
+ },
+ "string_reference_channels_note": "counted, never merged into graph edges. dol_include_once sites are a channel, not canonical edges (merging the 17 resolved cross-module ones adds 0 edges)",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "regex scan over comment-stripped source (scripts/dolibarr_graph.py), 30 random cross-module sites read against source, 30/30 correct; precision is verified, recall is not",
+ "sampled": false,
+ "sampling_criteria": null,
+ "measurement_minutes": {
+  "map": 1,
+  "graph": 12,
+  "cci": 4,
+  "adoption": 4,
+  "isi": 8,
+  "total": 32
+ },
+ "tools_used": [
+  "git 2.50.1 (Apple Git-155)",
+  "python3.13 3.13.0 stdlib (scripts/dolibarr_graph.py, scripts/git_cci.py, data/raw/dolibarr/{build_cci_map,cci_perpr,contract_stability,isi_draw}.py)",
+  "cloc 2.10 (screening LOC, reused)"
+ ],
+ "adoption_json_path": "data/raw/dolibarr/adoption.json",
+ "module_map_path": "data/module-maps/dolibarr.md",
+ "commands_path": "data/raw/dolibarr/commands.sh",
+ "verdict": "coupled-monolith",
+ "rationale": "The descriptor system declares 48 checkable edges while the scan finds 586 edges among the 79 named modules: 547 of them are undeclared (violation rate 0.9334; 0.9147 against the transitive closure), and only 40 of those are fully behind an isModEnabled guard. One strongly connected component holds 66 of 80 partition nodes (51 of 79 named), the residual Core attracts 78 of 80 nodes (0.975), newman_q on the file graph is 0.0719, and ISI is 0.35 with every contract site a shared-utility call. CCI sits at 0.14 to 0.21 across windows, near the paper's 0.2 default.",
+ "caveats": "Held-out replication; ISI is an unverified LLM first pass (verified_share 0.0). module_map_coverage 0.436: the residual Core holds 56% of source files, so dependency attraction, complexity concentration (58.452; named-only 5.3186), the SCC, and 9 of the 20 ISI sites describe a framework remainder, not a designed module; named-only variants are in metrics.json (attraction 0.6835 on Societe, SCC 51). Graph is a regex scan, not a resolver (no PHP runtime; deptrac needs namespaces this code lacks): it resolves literal DOL_DOCUMENT_ROOT and relative includes plus new / static / extends / implements / trait use / instanceof on globally unique class names. Not resolved: 503 dynamic includes, 449 variable-class instantiations, type hints, docblock types, string class names, class names declared in more than one module, 156 include paths that match no in-scope file. Global function calls are a separate variant (80,829 cross-module call sites; adds 18 edges, 17 more violations), kept out of the canonical graph as instructed. Violations: declared graph is partial (33 descriptors with non-empty depends; the screening count of 37 counted grep lines, including 3 if/else duplicates and one empty []); modules with an empty depends are read as declaring no dependency; restricted to declaring sources the rate is 240/279 = 0.8602; the 141 edges to or from Core are unchecked; the transitive variant differs (536). Guard detection is a 7-line window heuristic. Invisible channels, counted not merged: 2,580 executeHooks sites, 433 trigger call sites and 13 trigger interface files, 218 dol_include_once sites, 18,405 $conf->global / getDolGlobal flag reads, 5,178 isModEnabled guards, 54 runtime activation depends edges; shared-database access through raw SQL on other modules' tables is not counted at all. CCI: git_cci.py first-match fnmatch semantics let historical paths under htdocs/ that the frozen map leaves unmapped fall to Core; identical to the frozen rule on all 4,422 files at HEAD. per_pr is the n50 window only. contract_stability is a file-path proxy between 22.0.0 and 23.0.0 (Dolibarr's X.0.0 numbering, adapter logged), blind to signature changes. api_boundary_ratio n/c no-public-surface-convention. LOC reused from screening."
+}

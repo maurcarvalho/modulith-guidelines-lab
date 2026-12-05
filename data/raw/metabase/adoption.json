@@ -1,0 +1,30 @@
+{
+ "repo": "metabase/metabase",
+ "url": "https://github.com/metabase/metabase.git",
+ "sha": "3df32386973f087c532367ed11ecf37739567020",
+ "clone_date": "2026-07-17",
+ "boundary_decl": "other",
+ "boundary_enforcement": "dedicated-tool",
+ "boundary_ci_blocking": true,
+ "codeowners_per_module": true,
+ "lint_budgets_per_module": false,
+ "schema_separation": false,
+ "versioned_contracts": false,
+ "compensation_logic": true,
+ "ci_scope": "affected-only",
+ "observability": "otel",
+ "observability_module_attributed": true,
+ "evidence": {
+  "boundary_decl": "custom clj-kondo linter :metabase/modules (.clj-kondo/config/modules/config.edn: per-module :team, :api, :uses, :friends, :model-exports, :model-imports for 200 backend modules; hook in .clj-kondo/src/hooks/common/modules.clj); dictionary enum 'other'. Frontend additionally declares eslint-plugin-boundaries elements (eslint.config.module-boundaries.mjs, frontend/lint/module-boundaries.mjs), outside the measured backend partition",
+  "boundary_enforcement": "dedicated-tool: the kondo hook checks every ns-form require against the requiring module's :uses set and the target module's :api set (.clj-kondo/src/hooks/clojure/core/ns.clj lint-modules; registered for clojure.core/ns in .clj-kondo/config.edn:569)",
+  "boundary_ci_blocking": "be-linter-clj-kondo job in .github/workflows/backend.yml runs ./bin/mage kondo; linter level :warning (.clj-kondo/config.edn:70), clj-kondo exits nonzero on warnings and mage/src/mage/kondo.clj propagates the exit code (System/exit exit)",
+  "codeowners_per_module": ".clj-kondo/config/modules/config.edn carries a :team entry for 200 of 200 backend modules, required to match .github/team.json (config comment names the test metabase.core.modules-test/all-modules-have-teams-test); .github/CODEOWNERS (42 lines) additionally maps a few module paths (src/metabase/lib, lib_be, query_processor, graph, enterprise dependencies) to teams",
+  "lint_budgets_per_module": "no per-module violation budget or ratchet file; the :any sentinels (4 modules with :uses :any, 1 with :api :any) are documented as temporary placeholders, not counted budgets",
+  "schema_separation": "single application database with one repo-global Liquibase migration tree (resources/migrations/*.yaml); no per-module schema, database, or migration ownership. Model-level ownership IS declared (:model-exports 86 keywords, :model-imports 658 entries in the kondo config) but that is access declaration over a shared schema, so the field is false",
+  "versioned_contracts": "no inter-module contract version fields or registries: src/metabase/events/schema.clj defines Malli payload schemas per topic without a schema version (the one :version key at line 231 is a remote-sync payload attribute); the versioned external REST API does not count per the field definition",
+  "compensation_logic": "transactional outbox: src/metabase/mq/queue/outbox.clj (messages inserted into queue_message_outbox inside the business transaction, published after commit, periodic recovery sweep) and src/metabase/mq/task/outbox.clj",
+  "ci_scope": "affected-only: .github/workflows/drivers.yml delegates every driver-test run decision to ./bin/mage -driver-decisions, which walks the kondo module dependency graph (mage/src/mage/modules.clj: affected-modules, driver-deps-affected?, cli-can-skip-driver-tests); the frontend test plan is computed from the import graph (.github/actions/create-test-plan). Core backend unit tests are gated by dorny/paths-filter in .github/workflows/run-tests.yml (area-level), so module-graph scoping covers the driver matrix and frontend plan, not every backend job",
+  "observability": "OpenTelemetry tracing module (src/metabase/tracing/core.clj on clj-otel; deps.edn io.opentelemetry/opentelemetry-api 1.62.0) plus Prometheus metrics (clj-commons/iapetos, src/metabase/analytics/prometheus.clj); recorded as otel with prometheus co-present",
+  "observability_module_attributed": "partially, recorded true: spans carry a registered group that follows module areas (:qp, :sync, :tasks, :search, :api, :events, :quartz, :transforms in src/metabase/tracing/core.clj) and Prometheus metric names are area-namespaced (:metabase-email/messages, :metabase-csv-upload/failed in analytics/prometheus.clj); the attribution is by area label, not by the 200 declared module identities"
+ }
+}

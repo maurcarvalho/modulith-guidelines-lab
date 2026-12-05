@@ -1,0 +1,3776 @@
+{
+ "repo": "alphagov/whitehall",
+ "url": "https://github.com/alphagov/whitehall.git",
+ "sha": "de262c088dd6114f67b3e62065e07ccb1657235f",
+ "clone_date": "2026-07-17",
+ "reference_discovery": "tree-sitter ruby syntax tree",
+ "files_in_scope": 672,
+ "files_per_module": {
+  "publishing-api-integration": 83,
+  "asset-manager-integration": 13,
+  "authority": 18,
+  "taxonomy": 6,
+  "configurable-documents": 19,
+  "whitehall-core": 533
+ },
+ "files_with_syntax_errors": 0,
+ "defined_constants": 1022,
+ "defined_constants_per_module": {
+  "whitehall-core": 842,
+  "configurable-documents": 24,
+  "publishing-api-integration": 105,
+  "asset-manager-integration": 18,
+  "taxonomy": 11,
+  "authority": 22
+ },
+ "shared_namespaces_not_resolution_targets": [],
+ "external_reopened_not_resolution_targets": [
+  "CarrierWave",
+  "FriendlyId",
+  "Govspeak",
+  "String"
+ ],
+ "modules": [
+  "publishing-api-integration",
+  "asset-manager-integration",
+  "authority",
+  "taxonomy",
+  "configurable-documents",
+  "whitehall-core"
+ ],
+ "edges_actual": [
+  {
+   "from": "asset-manager-integration",
+   "to": "publishing-api-integration",
+   "sites": 2,
+   "files": 2
+  },
+  {
+   "from": "asset-manager-integration",
+   "to": "whitehall-core",
+   "sites": 19,
+   "files": 9
+  },
+  {
+   "from": "configurable-documents",
+   "to": "publishing-api-integration",
+   "sites": 5,
+   "files": 4
+  },
+  {
+   "from": "configurable-documents",
+   "to": "whitehall-core",
+   "sites": 48,
+   "files": 7
+  },
+  {
+   "from": "publishing-api-integration",
+   "to": "configurable-documents",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "publishing-api-integration",
+   "to": "whitehall-core",
+   "sites": 170,
+   "files": 60
+  },
+  {
+   "from": "taxonomy",
+   "to": "whitehall-core",
+   "sites": 1,
+   "files": 1
+  },
+  {
+   "from": "whitehall-core",
+   "to": "asset-manager-integration",
+   "sites": 27,
+   "files": 10
+  },
+  {
+   "from": "whitehall-core",
+   "to": "authority",
+   "sites": 19,
+   "files": 14
+  },
+  {
+   "from": "whitehall-core",
+   "to": "configurable-documents",
+   "sites": 37,
+   "files": 17
+  },
+  {
+   "from": "whitehall-core",
+   "to": "publishing-api-integration",
+   "sites": 152,
+   "files": 66
+  },
+  {
+   "from": "whitehall-core",
+   "to": "taxonomy",
+   "sites": 8,
+   "files": 7
+  }
+ ],
+ "edge_count": 12,
+ "cross_module_sites": 489,
+ "fan_in": {
+  "publishing-api-integration": 3,
+  "asset-manager-integration": 1,
+  "authority": 1,
+  "taxonomy": 1,
+  "configurable-documents": 2,
+  "whitehall-core": 4
+ },
+ "fan_out": {
+  "publishing-api-integration": 2,
+  "asset-manager-integration": 2,
+  "authority": 0,
+  "taxonomy": 1,
+  "configurable-documents": 2,
+  "whitehall-core": 5
+ },
+ "median_fan_in": 1.5,
+ "median_fan_out": 2.0,
+ "max_fan_in": 4,
+ "max_fan_out": 5,
+ "instability": {
+  "publishing-api-integration": 0.4,
+  "asset-manager-integration": 0.6667,
+  "authority": 0.0,
+  "taxonomy": 0.5,
+  "configurable-documents": 0.5,
+  "whitehall-core": 0.5556
+ },
+ "instability_mean": 0.437,
+ "cycles": 1,
+ "largest_cycle_size": 5,
+ "cycle_members": [
+  [
+   "asset-manager-integration",
+   "configurable-documents",
+   "publishing-api-integration",
+   "taxonomy",
+   "whitehall-core"
+  ]
+ ],
+ "dependency_attraction": 0.6667,
+ "complexity_concentration_named": 2.9167,
+ "complexity_concentration_with_residual": 4.9432,
+ "newman_q": 0.2065,
+ "newman_nodes": 626,
+ "newman_edges": 1801,
+ "resolved_refs": 2568,
+ "unresolved_refs": 902,
+ "top_unresolved": [
+  [
+   "I18n",
+   106
+  ],
+  [
+   "ActiveSupport::Concern",
+   66
+  ],
+  [
+   "Time",
+   61
+  ],
+  [
+   "Plek",
+   34
+  ],
+  [
+   "Rails",
+   29
+  ],
+  [
+   "ENV",
+   27
+  ],
+  [
+   "ViewComponent::Base",
+   24
+  ],
+  [
+   "StandardError",
+   21
+  ],
+  [
+   "Array",
+   19
+  ],
+  [
+   "Struct",
+   18
+  ],
+  [
+   "Regexp",
+   18
+  ],
+  [
+   "File",
+   18
+  ],
+  [
+   "ActiveRecord::RecordNotFound",
+   15
+  ],
+  [
+   "Flipflop",
+   14
+  ],
+  [
+   "GdsApi::HTTPNotFound",
+   14
+  ],
+  [
+   "FriendlyId",
+   14
+  ],
+  [
+   "ActiveRecord::Base",
+   13
+  ],
+  [
+   "ActiveModel::Validator",
+   13
+  ],
+  [
+   "JSON",
+   13
+  ],
+  [
+   "Hash",
+   12
+  ],
+  [
+   "ArgumentError",
+   12
+  ],
+  [
+   "YAML",
+   11
+  ],
+  [
+   "SecureRandom",
+   10
+  ],
+  [
+   "Govspeak::Document",
+   10
+  ],
+  [
+   "URI",
+   9
+  ],
+  [
+   "URI::InvalidURIError",
+   9
+  ],
+  [
+   "CarrierWave::IntegrityError",
+   9
+  ],
+  [
+   "Class",
+   8
+  ],
+  [
+   "ERB::Util",
+   8
+  ],
+  [
+   "String",
+   8
+  ],
+  [
+   "ActiveModel::API",
+   8
+  ],
+  [
+   "Date",
+   7
+  ],
+  [
+   "::File",
+   7
+  ],
+  [
+   "Addressable::URI",
+   6
+  ],
+  [
+   "NotImplementedError",
+   6
+  ],
+  [
+   "ActiveRecord::RecordInvalid",
+   5
+  ],
+  [
+   "Enumerable",
+   5
+  ],
+  [
+   "GdsApi::HTTPUnprocessableEntity",
+   5
+  ],
+  [
+   "Sidekiq::Job",
+   5
+  ],
+  [
+   "GdsApi::HTTPConflict",
+   4
+  ]
+ ],
+ "sites": {
+  "whitehall-core->authority": [
+   [
+    "app/components/admin/editions/history_mode_form_controls.rb",
+    4,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "@enforcer = Whitehall::Authority::Enforcer.new(current_user, edition)"
+   ],
+   [
+    "app/components/admin/editions/show/sidebar_actions_component.rb",
+    7,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "@enforcer = Whitehall::Authority::Enforcer.new(current_user, edition)"
+   ],
+   [
+    "app/components/admin/social_media_accounts/index/summary_card_component.rb",
+    9,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "@enforcer = Whitehall::Authority::Enforcer.new(user, @social_media_account)"
+   ],
+   [
+    "app/controllers/admin/attachments_controller.rb",
+    140,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "raise Whitehall::Authority::Errors::PermissionDenied.new(action_name, attachable)"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    18,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "raise Whitehall::Authority::Errors::PermissionDenied.new(action, subject)"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    22,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "rescue_from Whitehall::Authority::Errors::PermissionDenied do |exception|"
+   ],
+   [
+    "app/controllers/admin/base_controller.rb",
+    27,
+    "Whitehall::Authority::Errors::InvalidAction",
+    "Whitehall::Authority::Errors::InvalidAction",
+    "rescue_from Whitehall::Authority::Errors::InvalidAction do |exception|"
+   ],
+   [
+    "app/controllers/admin/edition_images_controller.rb",
+    183,
+    "Whitehall::Authority::Errors::InvalidAction",
+    "Whitehall::Authority::Errors::InvalidAction",
+    "raise Whitehall::Authority::Errors::InvalidAction, action_name"
+   ],
+   [
+    "app/controllers/admin/edition_images_controller.rb",
+    187,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "raise Whitehall::Authority::Errors::PermissionDenied.new(action_name, @edition)"
+   ],
+   [
+    "app/controllers/admin/edition_workflow_controller.rb",
+    48,
+    "Whitehall::Authority::Errors::InvalidAction",
+    "Whitehall::Authority::Errors::InvalidAction",
+    "raise Whitehall::Authority::Errors::InvalidAction, action_name"
+   ],
+   [
+    "app/controllers/admin/edition_world_tags_controller.rb",
+    30,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "raise Whitehall::Authority::Errors::PermissionDenied.new(:update, @edition)"
+   ],
+   [
+    "app/controllers/admin/editions_controller.rb",
+    46,
+    "Whitehall::Authority::Errors::InvalidAction",
+    "Whitehall::Authority::Errors::InvalidAction",
+    "raise Whitehall::Authority::Errors::InvalidAction, action_name"
+   ],
+   [
+    "app/controllers/admin/features_controller.rb",
+    75,
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "Whitehall::Authority::Errors::PermissionDenied",
+    "raise Whitehall::Authority::Errors::PermissionDenied.new(action_name, featurable)"
+   ],
+   [
+    "app/controllers/concerns/permissions_checker_concern.rb",
+    20,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer.new(actor, subject)"
+   ],
+   [
+    "app/models/admin/edition_filter.rb",
+    35,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "yield edition if Whitehall::Authority::Enforcer.new(@current_user, edition).can?(:see)"
+   ],
+   [
+    "app/models/admin/edition_filter.rb",
+    149,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "return requested_editions if Whitehall::Authority::Enforcer.new(@current_user, Edition).can?(:perform_administrative_tasks)"
+   ],
+   [
+    "app/models/admin/edition_filter.rb",
+    152,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer.new(@current_user, edition).can?(:see)"
+   ],
+   [
+    "app/models/concerns/edition/limited_access.rb",
+    53,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "user.present? && Whitehall::Authority::Enforcer.new(user, self).can?(:see)"
+   ],
+   [
+    "app/models/edition.rb",
+    108,
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer",
+    "Whitehall::Authority::Enforcer.new(user, self)"
+   ]
+  ],
+  "whitehall-core->publishing-api-integration": [
+   [
+    "app/controllers/admin/call_for_evidence_responses_controller.rb",
+    16,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/call_for_evidence_responses_controller.rb",
+    27,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/consultation_responses_controller.rb",
+    16,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/consultation_responses_controller.rb",
+    27,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_group_memberships_controller.rb",
+    13,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_group_memberships_controller.rb",
+    29,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_group_memberships_controller.rb",
+    42,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_group_memberships_controller.rb",
+    51,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_groups_controller.rb",
+    23,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_groups_controller.rb",
+    36,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_groups_controller.rb",
+    48,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/document_collection_groups_controller.rb",
+    56,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@collection.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/edition_change_notes_controller.rb",
+    36,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(edition_to_change.document.id, false)"
+   ],
+   [
+    "app/controllers/admin/edition_change_notes_controller.rb",
+    63,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(edition_to_change.document.id, false)"
+   ],
+   [
+    "app/controllers/admin/edition_images_controller.rb",
+    36,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/edition_images_controller.rb",
+    59,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/edition_images_controller.rb",
+    103,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@edition.document_id, false)"
+   ],
+   [
+    "app/controllers/admin/editions_controller.rb",
+    105,
+    "Whitehall::UnpublishableInstanceError",
+    "Whitehall::UnpublishableInstanceError",
+    "rescue Whitehall::UnpublishableInstanceError => e"
+   ],
+   [
+    "app/controllers/admin/features_controller.rb",
+    12,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@feature.document_id, false) if @feature.document_id.present?"
+   ],
+   [
+    "app/controllers/admin/html_attachments_controller.rb",
+    34,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.save_draft(attachment)"
+   ],
+   [
+    "app/controllers/admin/organisation_people_controller.rb",
+    28,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@organisation)"
+   ],
+   [
+    "app/controllers/admin/promotional_features_controller.rb",
+    20,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@organisation)"
+   ],
+   [
+    "app/controllers/admin/promotional_features_controller.rb",
+    38,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@organisation)"
+   ],
+   [
+    "app/controllers/admin/promotional_features_controller.rb",
+    49,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@organisation)"
+   ],
+   [
+    "app/controllers/admin/promotional_features_controller.rb",
+    61,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@organisation)"
+   ],
+   [
+    "app/controllers/admin/republishing_controller.rb",
+    36,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(page_to_republish[:presenter])"
+   ],
+   [
+    "app/controllers/admin/republishing_controller.rb",
+    176,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(@document.id, false)"
+   ],
+   [
+    "app/controllers/admin/standard_edition_translations_controller.rb",
+    52,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.save_draft_translation(@translated_edition, translation_locale.code)"
+   ],
+   [
+    "app/controllers/admin/topical_event_featurings_controller.rb",
+    49,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@topical_event)"
+   ],
+   [
+    "app/controllers/admin/topical_event_organisations_controller.rb",
+    11,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@topical_event)"
+   ],
+   [
+    "app/controllers/admin/topical_event_organisations_controller.rb",
+    23,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(@topical_event)"
+   ],
+   [
+    "app/controllers/admin/worldwide_offices_controller.rb",
+    61,
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob.perform_async(@worldwide_office.content_id, I18n.default_locale.to_s)"
+   ],
+   [
+    "app/controllers/admin/worldwide_offices_controller.rb",
+    62,
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob.perform_async(@worldwide_office.contact.content_id, I18n.default_locale.to_s)"
+   ],
+   [
+    "app/controllers/concerns/translation_controller_concern.rb",
+    42,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.save_draft_translation(translatable_item, translation_locale.code)"
+   ],
+   [
+    "app/models/call_for_evidence.rb",
+    53,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob"
+   ],
+   [
+    "app/models/call_for_evidence.rb",
+    58,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob"
+   ],
+   [
+    "app/models/call_for_evidence.rb",
+    139,
+    "PublishingApi::CallForEvidencePresenter",
+    "PublishingApi::CallForEvidencePresenter",
+    "PublishingApi::CallForEvidencePresenter"
+   ],
+   [
+    "app/models/concerns/featured_link.rb",
+    18,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(linkable)"
+   ],
+   [
+    "app/models/concerns/reshuffle_mode.rb",
+    6,
+    "PatchLinksPublishingApiJob",
+    "PatchLinksPublishingApiJob",
+    "PatchLinksPublishingApiJob.perform_async(\"PublishingApi::MinistersIndexPresenter\")"
+   ],
+   [
+    "app/models/concerns/reshuffle_mode.rb",
+    11,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HowGovernmentWorksEnableReshufflePresenter\")"
+   ],
+   [
+    "app/models/concerns/reshuffle_mode.rb",
+    13,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HowGovernmentWorksPresenter\")"
+   ],
+   [
+    "app/models/consultation.rb",
+    63,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob"
+   ],
+   [
+    "app/models/consultation.rb",
+    68,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob"
+   ],
+   [
+    "app/models/consultation.rb",
+    149,
+    "PublishingApi::ConsultationPresenter",
+    "PublishingApi::ConsultationPresenter",
+    "PublishingApi::ConsultationPresenter"
+   ],
+   [
+    "app/models/contact.rb",
+    3,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/contact.rb",
+    52,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(contactable) if contactable.is_a?(Organisation)"
+   ],
+   [
+    "app/models/contact.rb",
+    95,
+    "PublishingApi::ContactPresenter",
+    "PublishingApi::ContactPresenter",
+    "PublishingApi::ContactPresenter"
+   ],
+   [
+    "app/models/corporate_information_page.rb",
+    28,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(organisation)"
+   ],
+   [
+    "app/models/corporate_information_page.rb",
+    39,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async_in_queue("
+   ],
+   [
+    "app/models/corporate_information_page.rb",
+    113,
+    "PublishingApi::CorporateInformationPagePresenter",
+    "PublishingApi::CorporateInformationPagePresenter",
+    "PublishingApi::CorporateInformationPagePresenter"
+   ],
+   [
+    "app/models/detailed_guide.rb",
+    112,
+    "PublishingApi::DetailedGuidePresenter",
+    "PublishingApi::DetailedGuidePresenter",
+    "PublishingApi::DetailedGuidePresenter"
+   ],
+   [
+    "app/models/document_collection.rb",
+    42,
+    "PublishingApi::DocumentCollectionPresenter",
+    "PublishingApi::DocumentCollectionPresenter",
+    "PublishingApi::DocumentCollectionPresenter"
+   ],
+   [
+    "app/models/edition.rb",
+    465,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(topical_event_featuring.topical_event)"
+   ],
+   [
+    "app/models/fatality_notice.rb",
+    41,
+    "PublishingApi::FatalityNoticePresenter",
+    "PublishingApi::FatalityNoticePresenter",
+    "PublishingApi::FatalityNoticePresenter"
+   ],
+   [
+    "app/models/feature.rb",
+    58,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_document_async(document)"
+   ],
+   [
+    "app/models/feature_list.rb",
+    54,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(featurable)"
+   ],
+   [
+    "app/models/feature_list.rb",
+    56,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_document_async(featurable.document)"
+   ],
+   [
+    "app/models/featured_image_data.rb",
+    40,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_document_async(featured_imageable.document) if featured_imageable.is_a?(Edition)"
+   ],
+   [
+    "app/models/government.rb",
+    3,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/government.rb",
+    37,
+    "PublishingApi::GovernmentPresenter",
+    "PublishingApi::GovernmentPresenter",
+    "PublishingApi::GovernmentPresenter"
+   ],
+   [
+    "app/models/historical_account.rb",
+    2,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/historical_account.rb",
+    46,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HistoricalAccountsIndexPresenter\") unless role.slug != \"prime-minister\""
+   ],
+   [
+    "app/models/historical_account.rb",
+    66,
+    "PublishingApi::HistoricalAccountPresenter",
+    "PublishingApi::HistoricalAccountPresenter",
+    "PublishingApi::HistoricalAccountPresenter"
+   ],
+   [
+    "app/models/html_attachment.rb",
+    102,
+    "PublishingApi::HtmlAttachmentPresenter",
+    "PublishingApi::HtmlAttachmentPresenter",
+    "PublishingApi::HtmlAttachmentPresenter"
+   ],
+   [
+    "app/models/offsite_link.rb",
+    135,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_document_async(parent.document)"
+   ],
+   [
+    "app/models/offsite_link.rb",
+    137,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(parent)"
+   ],
+   [
+    "app/models/operational_field.rb",
+    2,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/operational_field.rb",
+    14,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::OperationalFieldsIndexPresenter\")"
+   ],
+   [
+    "app/models/operational_field.rb",
+    38,
+    "PublishingApi::OperationalFieldPresenter",
+    "PublishingApi::OperationalFieldPresenter",
+    "PublishingApi::OperationalFieldPresenter"
+   ],
+   [
+    "app/models/organisation.rb",
+    3,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/organisation.rb",
+    199,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob"
+   ],
+   [
+    "app/models/organisation.rb",
+    207,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "documents.find_each { |d| Whitehall::PublishingApi.republish_document_async(d, bulk: true) }"
+   ],
+   [
+    "app/models/organisation.rb",
+    212,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::OrganisationsIndexPresenter\")"
+   ],
+   [
+    "app/models/organisation.rb",
+    234,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "documents.each { |d| Whitehall::PublishingApi.republish_document_async(d) }"
+   ],
+   [
+    "app/models/organisation.rb",
+    454,
+    "PublishingApi::OrganisationPresenter",
+    "PublishingApi::OrganisationPresenter",
+    "PublishingApi::OrganisationPresenter"
+   ],
+   [
+    "app/models/person.rb",
+    2,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/person.rb",
+    121,
+    "PublishingApi::PersonPresenter",
+    "PublishingApi::PersonPresenter",
+    "PublishingApi::PersonPresenter"
+   ],
+   [
+    "app/models/person.rb",
+    125,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "speeches.uniq { |speech| speech.document.id }.map { |speech| Whitehall::PublishingApi.republish_document_async(speech.document) }"
+   ],
+   [
+    "app/models/person.rb",
+    156,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HistoricalAccountsIndexPresenter\")"
+   ],
+   [
+    "app/models/plan_for_change_landing_page.rb",
+    17,
+    "PublishingApi::PlanForChangeLandingPagePresenter",
+    "PublishingApi::PlanForChangeLandingPagePresenter",
+    "PublishingApi::PlanForChangeLandingPagePresenter"
+   ],
+   [
+    "app/models/policy_group.rb",
+    3,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/policy_group.rb",
+    101,
+    "PublishingApi::PolicyGroupPresenter",
+    "PublishingApi::PolicyGroupPresenter",
+    "PublishingApi::PolicyGroupPresenter"
+   ],
+   [
+    "app/models/publication.rb",
+    148,
+    "PublishingApi::PublicationPresenter",
+    "PublishingApi::PublicationPresenter",
+    "PublishingApi::PublicationPresenter"
+   ],
+   [
+    "app/models/role.rb",
+    3,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/role.rb",
+    75,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(edition_role.edition.document_id, false)"
+   ],
+   [
+    "app/models/role.rb",
+    86,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(organisation)"
+   ],
+   [
+    "app/models/role.rb",
+    190,
+    "PublishingApi::RolePresenter",
+    "PublishingApi::RolePresenter",
+    "PublishingApi::RolePresenter"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    4,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    78,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(edition_role.edition.document_id, false)"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    84,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(organisation)"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    89,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HistoricalAccountsIndexPresenter\") unless current? || role.slug != \"prime-minister\" || has_historical_account?"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    93,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(role)"
+   ],
+   [
+    "app/models/role_appointment.rb",
+    169,
+    "PublishingApi::RoleAppointmentPresenter",
+    "PublishingApi::RoleAppointmentPresenter",
+    "PublishingApi::RoleAppointmentPresenter"
+   ],
+   [
+    "app/models/sitewide_setting.rb",
+    20,
+    "PublishingApi::MinistersIndexPresenter",
+    "PublishingApi::MinistersIndexPresenter",
+    "ministers_index = PublishingApi::MinistersIndexPresenter.new"
+   ],
+   [
+    "app/models/sitewide_setting.rb",
+    26,
+    "PublishingApi::MinistersIndexEnableReshufflePresenter",
+    "PublishingApi::MinistersIndexEnableReshufflePresenter",
+    "PublishingApi::MinistersIndexEnableReshufflePresenter.new.content,"
+   ],
+   [
+    "app/models/sitewide_setting.rb",
+    39,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HowGovernmentWorksEnableReshufflePresenter\")"
+   ],
+   [
+    "app/models/sitewide_setting.rb",
+    46,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::HowGovernmentWorksPresenter\")"
+   ],
+   [
+    "app/models/social_media_account.rb",
+    17,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(socialable)"
+   ],
+   [
+    "app/models/social_media_account_translation.rb",
+    9,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(social_media_account.socialable)"
+   ],
+   [
+    "app/models/speech.rb",
+    52,
+    "PublishingApi::SpeechPresenter",
+    "PublishingApi::SpeechPresenter",
+    "PublishingApi::SpeechPresenter"
+   ],
+   [
+    "app/models/statistical_data_set.rb",
+    31,
+    "PublishingApi::StatisticalDataSetPresenter",
+    "PublishingApi::StatisticalDataSetPresenter",
+    "PublishingApi::StatisticalDataSetPresenter"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    14,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    93,
+    "PublishingApiUnscheduleJob",
+    "PublishingApiUnscheduleJob",
+    "PublishingApiUnscheduleJob.perform_async(base_path)"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    95,
+    "PublishingApiScheduleJob",
+    "PublishingApiScheduleJob",
+    "PublishingApiScheduleJob.perform_async(base_path, statistics_announcement_dates.last.release_date.to_s)"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    192,
+    "PublishingApi::StatisticsAnnouncementPresenter",
+    "PublishingApi::StatisticsAnnouncementPresenter",
+    "PublishingApi::StatisticsAnnouncementPresenter"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    237,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.publish_redirect_async(content_id, publication_url)"
+   ],
+   [
+    "app/models/statistics_announcement.rb",
+    241,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.publish_redirect_async(content_id, redirect_path)"
+   ],
+   [
+    "app/models/topical_event.rb",
+    4,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/topical_event.rb",
+    145,
+    "PublishingApi::TopicalEventPresenter",
+    "PublishingApi::TopicalEventPresenter",
+    "PublishingApi::TopicalEventPresenter"
+   ],
+   [
+    "app/models/topical_event_about_page.rb",
+    2,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/topical_event_about_page.rb",
+    29,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(topical_event)"
+   ],
+   [
+    "app/models/topical_event_about_page.rb",
+    33,
+    "PublishingApi::TopicalEventAboutPagePresenter",
+    "PublishingApi::TopicalEventAboutPagePresenter",
+    "PublishingApi::TopicalEventAboutPagePresenter"
+   ],
+   [
+    "app/models/topical_event_featuring.rb",
+    66,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(topical_event)"
+   ],
+   [
+    "app/models/world_location.rb",
+    5,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/world_location.rb",
+    103,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(document_id, false)"
+   ],
+   [
+    "app/models/world_location.rb",
+    108,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::EmbassiesIndexPresenter\")"
+   ],
+   [
+    "app/models/world_location.rb",
+    109,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::WorldIndexPresenter\") if I18n.locale == :en"
+   ],
+   [
+    "app/models/world_location.rb",
+    113,
+    "PublishingApi::WorldLocationPresenter",
+    "PublishingApi::WorldLocationPresenter",
+    "PublishingApi::WorldLocationPresenter"
+   ],
+   [
+    "app/models/world_location_news.rb",
+    4,
+    "PublishesToPublishingApi",
+    "PublishesToPublishingApi",
+    "include PublishesToPublishingApi"
+   ],
+   [
+    "app/models/world_location_news.rb",
+    73,
+    "PublishingApi::WorldLocationNewsPresenter",
+    "PublishingApi::WorldLocationNewsPresenter",
+    "PublishingApi::WorldLocationNewsPresenter"
+   ],
+   [
+    "app/models/worldwide_office.rb",
+    74,
+    "PublishingApi::WorldwideOfficePresenter",
+    "PublishingApi::WorldwideOfficePresenter",
+    "PublishingApi::WorldwideOfficePresenter"
+   ],
+   [
+    "app/models/worldwide_organisation.rb",
+    152,
+    "PublishingApi::WorldwideOrganisationPresenter",
+    "PublishingApi::WorldwideOrganisationPresenter",
+    "PublishingApi::WorldwideOrganisationPresenter"
+   ],
+   [
+    "app/models/worldwide_organisation.rb",
+    205,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "documents.each { |d| Whitehall::PublishingApi.republish_document_async(d) }"
+   ],
+   [
+    "app/models/worldwide_organisation.rb",
+    210,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(\"PublishingApi::EmbassiesIndexPresenter\")"
+   ],
+   [
+    "app/models/worldwide_organisation_page.rb",
+    49,
+    "PublishingApi::WorldwideOrganisationPagePresenter",
+    "PublishingApi::WorldwideOrganisationPagePresenter",
+    "PublishingApi::WorldwideOrganisationPagePresenter"
+   ],
+   [
+    "app/models/worldwide_organisation_page.rb",
+    71,
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob.perform_async(content_id, I18n.default_locale.to_s)"
+   ],
+   [
+    "app/services/bulk_republisher.rb",
+    48,
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob",
+    "PresentPageToPublishingApiJob.perform_async(page[:presenter])"
+   ],
+   [
+    "app/services/bulk_republisher.rb",
+    85,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async(id, true)"
+   ],
+   [
+    "app/services/edition_service.rb",
+    55,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.discard_translation_async(edition, locale: edition.primary_locale_before_last_save)"
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    39,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.save_draft("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    67,
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    74,
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    90,
+    "PublishingApiWithdrawalJob",
+    "PublishingApiWithdrawalJob",
+    "PublishingApiWithdrawalJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    99,
+    "PublishingApiWithdrawalJob",
+    "PublishingApiWithdrawalJob",
+    "PublishingApiWithdrawalJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    128,
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob.perform_async("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    134,
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob",
+    "PublishingApiDiscardDraftJob.perform_async("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    144,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.patch_links(associated_document, bulk_publishing: false)"
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    182,
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    188,
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    201,
+    "PublishingApiJob",
+    "PublishingApiJob",
+    "PublishingApiJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_associated_documents.rb",
+    209,
+    "PublishingApiJob",
+    "PublishingApiJob",
+    "PublishingApiJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_pusher.rb",
+    57,
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob",
+    "PublishingApiGoneJob.new.perform("
+   ],
+   [
+    "app/services/service_listeners/publishing_api_pusher.rb",
+    68,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi"
+   ],
+   [
+    "lib/data_hygiene/bulk_organisation_updater.rb",
+    160,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.save_draft("
+   ],
+   [
+    "lib/data_hygiene/bulk_organisation_updater.rb",
+    166,
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob",
+    "PublishingApiDocumentRepublishingJob.perform_async("
+   ],
+   [
+    "lib/data_hygiene/publishing_api_document_republisher.rb",
+    24,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_document_async(document, bulk: true)"
+   ],
+   [
+    "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+    55,
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob",
+    "PublishingApiRedirectJob.new.perform("
+   ],
+   [
+    "lib/data_hygiene/topical_event_reslugger.rb",
+    25,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.republish_async(topical_event)"
+   ],
+   [
+    "lib/data_hygiene/topical_event_reslugger.rb",
+    33,
+    "Whitehall::PublishingApi::Redirect",
+    "Whitehall::PublishingApi::Redirect",
+    "redirect = Whitehall::PublishingApi::Redirect.new(old_atom_feed_path, redirects)"
+   ],
+   [
+    "lib/dependable.rb",
+    18,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "documents.each { |e| Whitehall::PublishingApi.republish_document_async(e) }"
+   ],
+   [
+    "lib/dependable.rb",
+    22,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "dependent_policy_groups.each { |policy_group| Whitehall::PublishingApi.republish_async(policy_group) }"
+   ],
+   [
+    "lib/translatable_model.rb",
+    22,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.discard_translation_async(self, locale:)"
+   ]
+  ],
+  "whitehall-core->taxonomy": [
+   [
+    "app/controllers/admin/edition_tags_controller.rb",
+    7,
+    "Taxonomy::TopicTaxonomy",
+    "Taxonomy::TopicTaxonomy",
+    "@topic_taxonomy = Taxonomy::TopicTaxonomy.new"
+   ],
+   [
+    "app/controllers/admin/edition_world_tags_controller.rb",
+    7,
+    "Taxonomy::WorldTaxonomy",
+    "Taxonomy::WorldTaxonomy",
+    "@world_taxonomy = Taxonomy::WorldTaxonomy.new"
+   ],
+   [
+    "app/controllers/admin/statistics_announcement_tags_controller.rb",
+    6,
+    "Taxonomy::TopicTaxonomy",
+    "Taxonomy::TopicTaxonomy",
+    "@topic_taxonomy = Taxonomy::TopicTaxonomy.new"
+   ],
+   [
+    "app/models/taxonomy_tag_form.rb",
+    34,
+    "Taxonomy::TopicTaxonomy",
+    "Taxonomy::TopicTaxonomy",
+    "@topic_taxonomy ||= Taxonomy::TopicTaxonomy.new"
+   ],
+   [
+    "app/services/edition_taxon_link_patcher.rb",
+    30,
+    "Taxonomy::TopicTaxonomy",
+    "Taxonomy::TopicTaxonomy",
+    "Taxonomy::TopicTaxonomy.new.all_taxons"
+   ],
+   [
+    "app/services/edition_taxons_fetcher.rb",
+    23,
+    "Taxonomy::Taxon",
+    "Taxonomy::Taxon",
+    "@taxons ||= taxon_links.map { |taxon_link| Taxonomy::Taxon.from_taxon_hash(taxon_link) }"
+   ],
+   [
+    "app/services/edition_taxons_fetcher.rb",
+    50,
+    "Taxonomy::WorldTaxonomy",
+    "Taxonomy::WorldTaxonomy",
+    "Taxonomy::WorldTaxonomy.new.all_world_taxons.flat_map(&:taxon_list)"
+   ],
+   [
+    "app/services/edition_world_taxon_link_patcher.rb",
+    30,
+    "Taxonomy::WorldTaxonomy",
+    "Taxonomy::WorldTaxonomy",
+    "Taxonomy::WorldTaxonomy.new.all_world_taxons.flat_map(&:taxon_list)"
+   ]
+  ],
+  "whitehall-core->configurable-documents": [
+   [
+    "app/controllers/admin/edition_translations_controller.rb",
+    9,
+    "StandardEdition",
+    "StandardEdition",
+    "if @edition.is_a?(StandardEdition)"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    29,
+    "StandardEdition",
+    "StandardEdition",
+    "\"klass\" => StandardEdition,"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    55,
+    "StandardEdition",
+    "StandardEdition",
+    "\"klass\" => StandardEdition,"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    86,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "if can?(current_user, ConfigurableDocumentType.find(\"topical_event\"))"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    88,
+    "StandardEdition",
+    "StandardEdition",
+    "\"klass\" => StandardEdition,"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    89,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "\"hint_text\" => ConfigurableDocumentType.find(\"topical_event\").description,"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    90,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "\"label\" => ConfigurableDocumentType.find(\"topical_event\").label,"
+   ],
+   [
+    "app/controllers/admin/new_document_controller.rb",
+    97,
+    "StandardEdition",
+    "StandardEdition",
+    "\"klass\" => StandardEdition,"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    3,
+    "ConfigurableDocumentType::NotFoundError",
+    "ConfigurableDocumentType::NotFoundError",
+    "rescue_from ConfigurableDocumentType::NotFoundError, with: :render_not_found"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    8,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "@permitted_configurable_document_types = ConfigurableDocumentType.where_group(params[:group])"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    17,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "@available_types = ConfigurableDocumentType.convertible_from(@edition.configurable_document_type)"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    25,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "@old_type = ConfigurableDocumentType.find(@edition.configurable_document_type)"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    26,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "@new_type = ConfigurableDocumentType.find(new_type_id)"
+   ],
+   [
+    "app/controllers/admin/standard_editions_controller.rb",
+    104,
+    "StandardEdition",
+    "StandardEdition",
+    "StandardEdition"
+   ],
+   [
+    "app/helpers/admin/edition_actions_helper.rb",
+    36,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType.where_group(\"news_article\").map do |sub_type|"
+   ],
+   [
+    "app/helpers/admin/edition_actions_helper.rb",
+    71,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "types_with_no_groups = ConfigurableDocumentType"
+   ],
+   [
+    "app/helpers/admin/editions_helper.rb",
+    3,
+    "StandardEdition",
+    "StandardEdition",
+    "type = if edition.is_a?(StandardEdition)"
+   ],
+   [
+    "app/helpers/admin/republishing_helper.rb",
+    168,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType.all.map { |type| type.key.camelize }"
+   ],
+   [
+    "app/helpers/admin/tabbed_nav_helper.rb",
+    26,
+    "StandardEdition",
+    "StandardEdition",
+    "nav_items << features_nav_items(edition, current_path) if edition.persisted? && edition.is_a?(StandardEdition) && edition.allows_features?"
+   ],
+   [
+    "app/helpers/admin/tabbed_nav_helper.rb",
+    31,
+    "StandardEdition",
+    "StandardEdition",
+    "return legacy_document_nav_items(edition, current_path) unless edition.is_a?(StandardEdition)"
+   ],
+   [
+    "app/models/admin/edition_filter.rb",
+    186,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "if ConfigurableDocumentType.all_keys.include?(type)"
+   ],
+   [
+    "app/models/admin/edition_filter.rb",
+    192,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "matching_types = ConfigurableDocumentType.all.select { |cdt| cdt.settings[\"configurable_document_group\"] == type }"
+   ],
+   [
+    "app/models/concerns/edition/identifiable.rb",
+    107,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "configurable_types = ConfigurableDocumentType.find_by_base_path_prefix(edition.type_instance.settings[\"base_path_prefix\"])"
+   ],
+   [
+    "app/models/concerns/standard_edition/has_block_content.rb",
+    11,
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent",
+    "normalised = StandardEdition::BlockContent.new(type_instance.schema)"
+   ],
+   [
+    "app/models/concerns/standard_edition/has_block_content.rb",
+    22,
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent",
+    "@block_content ||= StandardEdition::BlockContent.new(type_instance.schema)"
+   ],
+   [
+    "app/models/concerns/standard_edition/has_block_content.rb",
+    46,
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent.new(schema).tap do |block_content|"
+   ],
+   [
+    "app/models/concerns/standard_edition/tab_form.rb",
+    52,
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent",
+    "StandardEdition::BlockContent.new(schema).tap do |bc|"
+   ],
+   [
+    "app/models/edition.rb",
+    56,
+    "StandardEdition",
+    "StandardEdition",
+    "validates_with SafeHtmlValidator, unless: ->(record) { record.is_a?(StandardEdition) }"
+   ],
+   [
+    "app/models/edition.rb",
+    57,
+    "StandardEdition",
+    "StandardEdition",
+    "validates_with NoFootnotesInGovspeakValidator, attribute: :body, unless: ->(record) { record.is_a?(StandardEdition) }"
+   ],
+   [
+    "app/models/edition.rb",
+    60,
+    "StandardEdition",
+    "StandardEdition",
+    "validates_with GovspeakContactEmbedValidator, attribute: :body, on: :publish, unless: ->(record) { record.is_a?(StandardEdition) }"
+   ],
+   [
+    "app/models/edition.rb",
+    65,
+    "StandardEdition",
+    "StandardEdition",
+    "validates :body, presence: true, if: :body_required?, length: { maximum: 16_777_215 }, unless: ->(record) { record.is_a?(StandardEdition) }"
+   ],
+   [
+    "app/models/organisation.rb",
+    226,
+    "StandardEdition",
+    "StandardEdition",
+    "documents = StandardEdition"
+   ],
+   [
+    "app/models/worldwide_organisation.rb",
+    196,
+    "StandardEdition",
+    "StandardEdition",
+    "documents = StandardEdition"
+   ],
+   [
+    "app/presenters/document_list_export_presenter.rb",
+    74,
+    "StandardEdition",
+    "StandardEdition",
+    "if edition.is_a?(StandardEdition)"
+   ],
+   [
+    "app/presenters/document_list_export_presenter.rb",
+    83,
+    "StandardEdition",
+    "StandardEdition",
+    "when StandardEdition, Publication, Speech, CorporateInformationPage"
+   ],
+   [
+    "app/services/bulk_republisher.rb",
+    113,
+    "ConfigurableDocumentType",
+    "ConfigurableDocumentType",
+    "configurable_document_types_for_schema = ConfigurableDocumentType.all"
+   ],
+   [
+    "lib/political_content_identifier.rb",
+    54,
+    "StandardEdition",
+    "StandardEdition",
+    "edition.is_a?(StandardEdition) && edition.can_be_marked_political?"
+   ]
+  ],
+  "whitehall-core->asset-manager-integration": [
+   [
+    "app/models/attachment_data.rb",
+    155,
+    "AssetManagerAccessLimitation",
+    "AssetManagerAccessLimitation",
+    "AssetManagerAccessLimitation.for(access_limited_object, :organisations) || []"
+   ],
+   [
+    "app/models/attachment_data.rb",
+    161,
+    "AssetManagerAccessLimitation",
+    "AssetManagerAccessLimitation",
+    "AssetManagerAccessLimitation.for(access_limited_object, :users) || []"
+   ],
+   [
+    "app/models/policy_group.rb",
+    35,
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob.perform_async(attachment.attachment_data.id)"
+   ],
+   [
+    "app/models/policy_group.rb",
+    49,
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob.perform_async(attachment.attachment_data.id)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    30,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"AttachmentData\", attachment_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    38,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"ImageData\", image_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    50,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"ConsultationResponseFormData\", response_form_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    57,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"AttachmentData\", attachment_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    65,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"AttachmentData\", attachment_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    78,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"CallForEvidenceResponseFormData\", response_form_data_id, new_attributes)"
+   ],
+   [
+    "app/services/edition_auth_bypass_updater.rb",
+    85,
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob",
+    "AssetManagerUpdateAssetJob.perform_async_in_queue(\"asset_manager_updater\", \"AttachmentData\", attachment_data_id, new_attributes)"
+   ],
+   [
+    "app/services/service_listeners/attachment_asset_publisher.rb",
+    7,
+    "PublishAttachmentAssetJob",
+    "PublishAttachmentAssetJob",
+    "PublishAttachmentAssetJob.perform_async(attachment.attachment_data.id)"
+   ],
+   [
+    "app/services/service_listeners/attachment_redirect_url_updater.rb",
+    7,
+    "AssetManagerAttachmentRedirectUrlUpdateJob",
+    "AssetManagerAttachmentRedirectUrlUpdateJob",
+    "AssetManagerAttachmentRedirectUrlUpdateJob.perform_async(attachment.attachment_data.id)"
+   ],
+   [
+    "app/services/service_listeners/attachment_updater.rb",
+    17,
+    "AssetManagerAttachmentMetadataJob",
+    "AssetManagerAttachmentMetadataJob",
+    "AssetManagerAttachmentMetadataJob.perform_async(attachment_data.id)"
+   ],
+   [
+    "app/services/service_listeners/draft_attachment_asset_discarder.rb",
+    7,
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob",
+    "DeleteAttachmentAssetJob.perform_async(attachment_data.id) if attachment_data&.needs_discarding?"
+   ],
+   [
+    "app/uploaders/storage/attachment_storage.rb",
+    4,
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "temporary_location = Whitehall::AssetManagerStorage::TempStorage.store!(original_file)"
+   ],
+   [
+    "app/uploaders/storage/attachment_storage.rb",
+    8,
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob.perform_async(temporary_location, uploader.asset_params, true, uploader.model.attachable.class.to_s, uploader.model.attachable.id, uploader.model.auth_bypass_ids || [])"
+   ],
+   [
+    "app/uploaders/storage/attachment_storage.rb",
+    10,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(uploader.store_path(::File.basename(original_file)), uploader.model, uploader.version_name)"
+   ],
+   [
+    "app/uploaders/storage/attachment_storage.rb",
+    15,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(asset_path, uploader.model, uploader.version_name)"
+   ],
+   [
+    "app/uploaders/storage/default_storage.rb",
+    4,
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "temporary_location = Whitehall::AssetManagerStorage::TempStorage.store!(original_file)"
+   ],
+   [
+    "app/uploaders/storage/default_storage.rb",
+    8,
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob.perform_async(temporary_location, uploader.asset_params)"
+   ],
+   [
+    "app/uploaders/storage/default_storage.rb",
+    10,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(uploader.store_path(::File.basename(original_file)), uploader.model, uploader.version_name)"
+   ],
+   [
+    "app/uploaders/storage/default_storage.rb",
+    15,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(asset_path, uploader.model, uploader.version_name)"
+   ],
+   [
+    "app/uploaders/storage/previewable_storage.rb",
+    4,
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "Whitehall::AssetManagerStorage::TempStorage",
+    "temporary_location = Whitehall::AssetManagerStorage::TempStorage.store!(original_file)"
+   ],
+   [
+    "app/uploaders/storage/previewable_storage.rb",
+    8,
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob",
+    "AssetManagerCreateAssetJob.perform_async(temporary_location, uploader.asset_params, false, nil, nil, uploader.model.auth_bypass_ids)"
+   ],
+   [
+    "app/uploaders/storage/previewable_storage.rb",
+    10,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(uploader.store_path(::File.basename(original_file)), uploader.model, uploader.version_name)"
+   ],
+   [
+    "app/uploaders/storage/previewable_storage.rb",
+    15,
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File",
+    "Whitehall::AssetManagerStorage::File.new(asset_path, uploader.model, uploader.version_name)"
+   ]
+  ],
+  "configurable-documents->whitehall-core": [
+   [
+    "app/models/configurable_content_blocks/ordered_select_with_search_tagging.rb",
+    3,
+    "Admin::TaggableContentHelper",
+    "Admin::TaggableContentHelper",
+    "include Admin::TaggableContentHelper"
+   ],
+   [
+    "app/models/configurable_content_blocks/select_with_search_tagging.rb",
+    3,
+    "Admin::TaggableContentHelper",
+    "Admin::TaggableContentHelper",
+    "include Admin::TaggableContentHelper"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    1,
+    "Edition",
+    "Edition",
+    "class StandardEdition < Edition"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    2,
+    "Edition::Identifiable",
+    "Edition::Identifiable",
+    "include Edition::Identifiable"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    3,
+    "Edition::Images",
+    "Edition::Images",
+    "include Edition::Images"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    4,
+    "::Attachable",
+    "Attachable",
+    "include ::Attachable"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    5,
+    "Edition::Featurable",
+    "Edition::Featurable",
+    "include Edition::Featurable"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    6,
+    "Edition::AlternativeFormatProvider",
+    "Edition::AlternativeFormatProvider",
+    "include Edition::AlternativeFormatProvider"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    7,
+    "Edition::RoleAppointments",
+    "Edition::RoleAppointments",
+    "include Edition::RoleAppointments"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    8,
+    "Edition::TopicalEvents",
+    "Edition::TopicalEvents",
+    "include Edition::TopicalEvents"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    9,
+    "Edition::WorldLocations",
+    "Edition::WorldLocations",
+    "include Edition::WorldLocations"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    10,
+    "Edition::Organisations",
+    "Edition::Organisations",
+    "include Edition::Organisations"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    11,
+    "Edition::WorldwideOrganisations",
+    "Edition::WorldwideOrganisations",
+    "include Edition::WorldwideOrganisations"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    12,
+    "HasBlockContent",
+    "StandardEdition::HasBlockContent",
+    "include HasBlockContent"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    13,
+    "StandardEdition::LeadImage",
+    "StandardEdition::LeadImage",
+    "include StandardEdition::LeadImage"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    14,
+    "StandardEdition::Taxon",
+    "StandardEdition::Taxon",
+    "include StandardEdition::Taxon"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    155,
+    "Whitehall",
+    "Whitehall",
+    "kinds = config[\"kinds\"].map { |kind_name| Whitehall.image_kinds[kind_name] }"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    156,
+    "ImageUsage",
+    "ImageUsage",
+    "result << ImageUsage.new(key: usage_key, kinds:, **config.except(\"kinds\"))"
+   ],
+   [
+    "app/models/standard_edition.rb",
+    184,
+    "StandardEdition::TabForm",
+    "StandardEdition::TabForm",
+    "tab_form = StandardEdition::TabForm.new(self, tab_key)"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    4,
+    "DateValidation",
+    "DateValidation",
+    "include DateValidation"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    9,
+    "GovspeakContactEmbedValidator",
+    "GovspeakContactEmbedValidator",
+    "\"embedded_contacts_exist\" => GovspeakContactEmbedValidator,"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    11,
+    "NoFootnotesInGovspeakValidator",
+    "NoFootnotesInGovspeakValidator",
+    "\"no_footnotes_allowed\" => NoFootnotesInGovspeakValidator,"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    13,
+    "SafeHtmlValidator",
+    "SafeHtmlValidator",
+    "\"safe_html\" => SafeHtmlValidator,"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    14,
+    "InternalPathLinksValidator",
+    "InternalPathLinksValidator",
+    "\"valid_internal_path_links\" => InternalPathLinksValidator,"
+   ],
+   [
+    "app/models/standard_edition/block_content.rb",
+    15,
+    "SocialMediaLinksValidator",
+    "SocialMediaLinksValidator",
+    "\"social_media_links\" => SocialMediaLinksValidator,"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    27,
+    "Edition",
+    "Edition",
+    "if legacy_record.is_a?(Edition)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    32,
+    "Document",
+    "Document",
+    "if legacy_record.is_a?(Document)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    58,
+    "Document",
+    "Document",
+    "raise \"Cannot pass a Document to create_new_document\" if legacy_record.is_a?(Document)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    61,
+    "User",
+    "User",
+    "robot_user = User.find_by(name: \"Scheduled Publishing Robot\")"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    62,
+    "AuditTrail",
+    "AuditTrail",
+    "AuditTrail.acting_as(robot_user) do"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    70,
+    "EditorialRemark",
+    "EditorialRemark",
+    "EditorialRemark.create!("
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    84,
+    "Document",
+    "Document",
+    "raise \"Cannot pass a non-Document to migrate_existing_document\" unless document.is_a?(Document)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    86,
+    "Edition",
+    "Edition",
+    "editions_to_update = Edition.unscoped.where(document: document)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    90,
+    "User",
+    "User",
+    "robot_user = User.find_by(name: \"Scheduled Publishing Robot\")"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    92,
+    "AuditTrail",
+    "AuditTrail",
+    "AuditTrail.acting_as(robot_user) do"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    130,
+    "EditorialRemark",
+    "EditorialRemark",
+    "EditorialRemark.create!("
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    237,
+    "Document",
+    "Document",
+    "standard_edition.document = Document.new(document_type: \"StandardEdition\", content_id: legacy_edition.content_id)"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    2,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    14,
+    "WhitehallError",
+    "WhitehallError",
+    "raise WhitehallError, \"Topical Events with About pages are not currently supported by the migrator\" if record.topical_event_about_page"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    17,
+    "User",
+    "User",
+    "creator: User.find_by(name: \"Scheduled Publishing Robot\"),"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    51,
+    "EditionLink",
+    "EditionLink",
+    "EditionLink.create!("
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    149,
+    "FeatureList",
+    "FeatureList",
+    "feature_list = FeatureList.new(locale: \"en\")"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    151,
+    "FeaturedImageData",
+    "FeaturedImageData",
+    "featured_image = FeaturedImageData.new("
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    170,
+    "Feature",
+    "Feature",
+    "Feature.new(attrs)"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    186,
+    "WhitehallError",
+    "WhitehallError",
+    "raise WhitehallError, \"Topical Event logo cannot be migrated because the legacy s960 logo asset is incomplete\""
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    189,
+    "ImageData",
+    "ImageData",
+    "image_data = ImageData.new("
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    227,
+    "Image",
+    "Image",
+    "image = Image.create!("
+   ],
+   [
+    "app/sidekiq/standard_edition_migrator_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class StandardEditionMigratorJob < JobBase"
+   ]
+  ],
+  "configurable-documents->publishing-api-integration": [
+   [
+    "app/models/standard_edition.rb",
+    33,
+    "PublishingApi::StandardEditionPresenter",
+    "PublishingApi::StandardEditionPresenter",
+    "PublishingApi::StandardEditionPresenter"
+   ],
+   [
+    "app/services/standard_edition/hygiene_enforcer.rb",
+    78,
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi",
+    "Whitehall::PublishingApi.patch_links(edition)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    167,
+    "PublishingApi::StandardEditionPresenter",
+    "PublishingApi::StandardEditionPresenter",
+    "new_presenter = PublishingApi::StandardEditionPresenter.new(standard_edition)"
+   ],
+   [
+    "app/services/standard_edition_migrator.rb",
+    208,
+    "PublishingApi::StandardEditionPresenter",
+    "PublishingApi::StandardEditionPresenter",
+    "new_presenter = PublishingApi::StandardEditionPresenter.new(standard_edition)"
+   ],
+   [
+    "app/services/standard_edition_migrator/topical_event_recipe.rb",
+    10,
+    "PublishingApi::TopicalEventPresenter",
+    "PublishingApi::TopicalEventPresenter",
+    "PublishingApi::TopicalEventPresenter"
+   ]
+  ],
+  "publishing-api-integration->whitehall-core": [
+   [
+    "app/presenters/publishing_api/base_item_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/base_item_presenter.rb",
+    18,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+   ],
+   [
+    "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+    28,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+    93,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/consultation_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/consultation_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/consultation_presenter.rb",
+    28,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/consultation_presenter.rb",
+    94,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/consultation_presenter.rb",
+    128,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/contact_presenter.rb",
+    30,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+   ],
+   [
+    "app/presenters/publishing_api/contact_presenter.rb",
+    42,
+    "::Edition",
+    "Edition",
+    "if contact.contactable.is_a?(::Edition)"
+   ],
+   [
+    "app/presenters/publishing_api/corporate_information_page_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/detailed_guide_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/detailed_guide_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/document_collection_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/document_collection_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/embassies_index_presenter.rb",
+    22,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/embassies_index_presenter.rb",
+    73,
+    "WorldLocation",
+    "WorldLocation",
+    "WorldLocation.geographical.order(:slug)"
+   ],
+   [
+    "app/presenters/publishing_api/embassies_index_presenter.rb",
+    92,
+    "Embassy",
+    "Embassy",
+    "Embassy.new(location)"
+   ],
+   [
+    "app/presenters/publishing_api/fatality_notice_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/fatality_notice_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/government_presenter.rb",
+    22,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/historical_account_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/historical_account_presenter.rb",
+    36,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/historical_account_presenter.rb",
+    52,
+    "Role",
+    "Role",
+    "role = Role.friendly.find(\"prime-minister\")"
+   ],
+   [
+    "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+    29,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+    37,
+    "Role",
+    "Role",
+    "role = Role.friendly.find(\"prime-minister\")"
+   ],
+   [
+    "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+    38,
+    "HistoricalAccount",
+    "HistoricalAccount",
+    "people_to_present = (role.role_appointments.historic.map(&:person) - HistoricalAccount.all.map(&:person)).uniq"
+   ],
+   [
+    "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+    52,
+    "HistoricalAccount",
+    "HistoricalAccount",
+    "historical_accounts: HistoricalAccount.all.map(&:content_id),"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    3,
+    "ReshuffleMode",
+    "ReshuffleMode",
+    "include ReshuffleMode"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    26,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    44,
+    "MinisterialRole",
+    "MinisterialRole",
+    "current_prime_minister: [MinisterialRole.find_by(slug: \"prime-minister\")&.current_person&.content_id],"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    58,
+    "Organisation",
+    "Organisation",
+    "ministerial_departments: Organisation.listable.ministerial_departments.count,"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    59,
+    "Organisation",
+    "Organisation",
+    "non_ministerial_departments: Organisation.listable.non_ministerial_departments.count,"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    60,
+    "Organisation",
+    "Organisation",
+    "agencies_and_public_bodies: Organisation.listable.select { |o| o.type.agency_or_public_body? }.count,"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    80,
+    "MinisterialRole",
+    "MinisterialRole",
+    "MinisterialRole.cabinet.occupied.where(cabinet_member: true).map(&:current_role_appointment).map(&:person).uniq.count"
+   ],
+   [
+    "app/presenters/publishing_api/how_government_works_presenter.rb",
+    84,
+    "MinisterialRole",
+    "MinisterialRole",
+    "MinisterialRole.occupied.map(&:current_role_appointment).map(&:person).uniq.count"
+   ],
+   [
+    "app/presenters/publishing_api/html_attachment_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/html_attachment_presenter.rb",
+    86,
+    "Edition",
+    "Edition",
+    "item&.attachable.is_a?(Edition) ? item&.attachable&.political : false"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_enable_reshuffle_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_enable_reshuffle_presenter.rb",
+    22,
+    "SitewideSetting",
+    "SitewideSetting",
+    "reshuffle: { message: govspeak_to_html(SitewideSetting.find_by(key: :minister_reshuffle_mode).govspeak) },"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    25,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    37,
+    "Whitehall::WhipOrganisation::WhipsHouseOfCommons",
+    "Whitehall::WhipOrganisation::WhipsHouseOfCommons",
+    "ordered_house_of_commons_whips: ordered_whips_content_ids(Whitehall::WhipOrganisation::WhipsHouseOfCommons),"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    38,
+    "Whitehall::WhipOrganisation::JuniorLordsoftheTreasury",
+    "Whitehall::WhipOrganisation::JuniorLordsoftheTreasury",
+    "ordered_junior_lords_of_the_treasury_whips: ordered_whips_content_ids(Whitehall::WhipOrganisation::JuniorLordsoftheTreasury),"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    39,
+    "Whitehall::WhipOrganisation::AssistantWhips",
+    "Whitehall::WhipOrganisation::AssistantWhips",
+    "ordered_assistant_whips: ordered_whips_content_ids(Whitehall::WhipOrganisation::AssistantWhips),"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    40,
+    "Whitehall::WhipOrganisation::WhipsHouseofLords",
+    "Whitehall::WhipOrganisation::WhipsHouseofLords",
+    "ordered_house_lords_whips: ordered_whips_content_ids(Whitehall::WhipOrganisation::WhipsHouseofLords),"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    41,
+    "Whitehall::WhipOrganisation::BaronessAndLordsInWaiting",
+    "Whitehall::WhipOrganisation::BaronessAndLordsInWaiting",
+    "ordered_baronesses_and_lords_in_waiting_whips: ordered_whips_content_ids(Whitehall::WhipOrganisation::BaronessAndLordsInWaiting),"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    62,
+    "Person",
+    "Person",
+    "Person.joins(role_appointments: :role)"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    71,
+    "Person",
+    "Person",
+    "Person.joins(role_appointments: :role)"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    81,
+    "Organisation",
+    "Organisation",
+    "Organisation.ministerial_departments"
+   ],
+   [
+    "app/presenters/publishing_api/ministers_index_presenter.rb",
+    90,
+    "Person",
+    "Person",
+    "Person.joins(role_appointments: :role)"
+   ],
+   [
+    "app/presenters/publishing_api/operational_field_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/operational_field_presenter.rb",
+    23,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+   ],
+   [
+    "app/presenters/publishing_api/operational_field_presenter.rb",
+    24,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/operational_fields_index_presenter.rb",
+    21,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/operational_fields_index_presenter.rb",
+    29,
+    "OperationalField",
+    "OperationalField",
+    "{ fields_of_operation: OperationalField.all.map(&:content_id) }"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    4,
+    "ApplicationHelper",
+    "ApplicationHelper",
+    "include ApplicationHelper"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    6,
+    "OrganisationHelper",
+    "OrganisationHelper",
+    "include OrganisationHelper"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    7,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    10,
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "include Presenters::PublishingApi::FeaturedDocumentsHelper"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    11,
+    "Presenters::PublishingApi::DefaultNewsImageHelper",
+    "Presenters::PublishingApi::DefaultNewsImageHelper",
+    "include Presenters::PublishingApi::DefaultNewsImageHelper"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    33,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/organisation_presenter.rb",
+    264,
+    "UseSlugAsParam",
+    "UseSlugAsParam",
+    "page.extend(UseSlugAsParam)"
+   ],
+   [
+    "app/presenters/publishing_api/organisations_index_presenter.rb",
+    20,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/organisations_index_presenter.rb",
+    144,
+    "Organisation",
+    "Organisation",
+    "@presented_organisations ||= Organisation.excluding_courts_and_tribunals.listable.ordered_by_name_ignoring_prefix"
+   ],
+   [
+    "app/presenters/publishing_api/payload_builder/access_limitation.rb",
+    15,
+    "User",
+    "User",
+    "User.find_by(email:)&.uid"
+   ],
+   [
+    "app/presenters/publishing_api/payload_builder/block_content.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/payload_builder/corporate_information_page.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/payload_builder/features.rb",
+    4,
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "include Presenters::PublishingApi::FeaturedDocumentsHelper"
+   ],
+   [
+    "app/presenters/publishing_api/payload_builder/headings.rb",
+    4,
+    "Presenters::PublishingApi::PayloadHeadingsHelper",
+    "Presenters::PublishingApi::PayloadHeadingsHelper",
+    "include Presenters::PublishingApi::PayloadHeadingsHelper"
+   ],
+   [
+    "app/presenters/publishing_api/person_presenter.rb",
+    24,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/plan_for_change_landing_page_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/policy_group_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/policy_group_presenter.rb",
+    26,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/publication_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/publication_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/publish_intent_presenter.rb",
+    3,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "def initialize(base_path, publish_timestamp, publishing_app = Whitehall::PublishingApp::WHITEHALL)"
+   ],
+   [
+    "app/presenters/publishing_api/publish_intent_presenter.rb",
+    13,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/role_appointment_presenter.rb",
+    17,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+   ],
+   [
+    "app/presenters/publishing_api/role_presenter.rb",
+    24,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/role_presenter.rb",
+    44,
+    "MinisterialRole",
+    "MinisterialRole",
+    "if item.is_a?(MinisterialRole)"
+   ],
+   [
+    "app/presenters/publishing_api/role_presenter.rb",
+    57,
+    "Whitehall::WhipOrganisation",
+    "Whitehall::WhipOrganisation",
+    "whip_organisation = Whitehall::WhipOrganisation.find_by_id(item.whip_organisation_id)"
+   ],
+   [
+    "app/presenters/publishing_api/role_presenter.rb",
+    76,
+    "MinisterialRole",
+    "MinisterialRole",
+    "return {} unless item.is_a?(MinisterialRole)"
+   ],
+   [
+    "app/presenters/publishing_api/speech_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/speech_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/speech_presenter.rb",
+    27,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/speech_presenter.rb",
+    71,
+    "SpeechType",
+    "SpeechType",
+    "if SpeechType.non_statements.include?(item.speech_type)"
+   ],
+   [
+    "app/presenters/publishing_api/speech_presenter.rb",
+    127,
+    "Feature",
+    "Feature",
+    "@feature ||= Feature.where(document_id: item.document_id).last"
+   ],
+   [
+    "app/presenters/publishing_api/standard_edition_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/standard_edition_presenter.rb",
+    4,
+    "Presenters::PublishingApi::PayloadHeadingsHelper",
+    "Presenters::PublishingApi::PayloadHeadingsHelper",
+    "include Presenters::PublishingApi::PayloadHeadingsHelper"
+   ],
+   [
+    "app/presenters/publishing_api/statistical_data_set_presenter.rb",
+    3,
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "Presenters::PublishingApi::UpdateTypeHelper",
+    "include Presenters::PublishingApi::UpdateTypeHelper"
+   ],
+   [
+    "app/presenters/publishing_api/statistical_data_set_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/statistics_announcement_presenter.rb",
+    23,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/topical_event_about_page_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/topical_event_about_page_presenter.rb",
+    26,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/topical_event_presenter.rb",
+    4,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/topical_event_presenter.rb",
+    26,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/topical_event_presenter.rb",
+    68,
+    "TopicalEvent::MAX_FEATURED_DOCUMENTS",
+    "TopicalEvent::MAX_FEATURED_DOCUMENTS",
+    ".limit(TopicalEvent::MAX_FEATURED_DOCUMENTS)"
+   ],
+   [
+    "app/presenters/publishing_api/world_index_presenter.rb",
+    21,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/world_index_presenter.rb",
+    30,
+    "WorldLocation",
+    "WorldLocation",
+    "world_locations: format_locations(WorldLocation.world_location),"
+   ],
+   [
+    "app/presenters/publishing_api/world_index_presenter.rb",
+    31,
+    "WorldLocation",
+    "WorldLocation",
+    "international_delegations: format_locations(WorldLocation.international_delegation),"
+   ],
+   [
+    "app/presenters/publishing_api/world_location_news_presenter.rb",
+    3,
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "Presenters::PublishingApi::FeaturedDocumentsHelper",
+    "include Presenters::PublishingApi::FeaturedDocumentsHelper"
+   ],
+   [
+    "app/presenters/publishing_api/world_location_news_presenter.rb",
+    33,
+    "WorldLocationNews::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+    "WorldLocationNews::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+    "ordered_featured_documents: featured_documents(world_location_news, WorldLocationNews::FEATURED_DOCUMENTS_DISPLAY_LIMIT),"
+   ],
+   [
+    "app/presenters/publishing_api/world_location_news_presenter.rb",
+    38,
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "Whitehall::RenderingApp::COLLECTIONS_FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::COLLECTIONS_FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/world_location_news_presenter.rb",
+    57,
+    "FeaturedLink::DEFAULT_SET_SIZE",
+    "FeaturedLink::DEFAULT_SET_SIZE",
+    "world_location_news.featured_links.limit(FeaturedLink::DEFAULT_SET_SIZE).map do |link|"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_office_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_office_presenter.rb",
+    29,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_page_presenter.rb",
+    3,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_page_presenter.rb",
+    31,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    5,
+    "ApplicationHelper",
+    "ApplicationHelper",
+    "include ApplicationHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    6,
+    "OrganisationHelper",
+    "OrganisationHelper",
+    "include OrganisationHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    7,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    8,
+    "Presenters::PublishingApi::DefaultNewsImageHelper",
+    "Presenters::PublishingApi::DefaultNewsImageHelper",
+    "include Presenters::PublishingApi::DefaultNewsImageHelper"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    32,
+    "Whitehall::RenderingApp::FRONTEND",
+    "Whitehall::RenderingApp::FRONTEND",
+    "rendering_app: Whitehall::RenderingApp::FRONTEND,"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    203,
+    "CorporateInformationPageType::PublicationScheme",
+    "CorporateInformationPageType::PublicationScheme",
+    "publication_scheme = item.pages.find_by(corporate_information_page_type_id: CorporateInformationPageType::PublicationScheme.id)"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    211,
+    "CorporateInformationPageType::WelshLanguageScheme",
+    "CorporateInformationPageType::WelshLanguageScheme",
+    "welsh_language_scheme = item.pages.find_by(corporate_information_page_type_id: CorporateInformationPageType::WelshLanguageScheme.id)"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    219,
+    "CorporateInformationPageType::PersonalInformationCharter",
+    "CorporateInformationPageType::PersonalInformationCharter",
+    "personal_information_charter = item.pages.find_by(corporate_information_page_type_id: CorporateInformationPageType::PersonalInformationCharter.id)"
+   ],
+   [
+    "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+    232,
+    "UseSlugAsParam",
+    "UseSlugAsParam",
+    "page.extend(UseSlugAsParam)"
+   ],
+   [
+    "app/sidekiq/patch_links_publishing_api_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PatchLinksPublishingApiJob < JobBase"
+   ],
+   [
+    "app/sidekiq/present_page_to_publishing_api_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PresentPageToPublishingApiJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_discard_draft_job.rb",
+    3,
+    "Services",
+    "Services",
+    "Services.publishing_api.discard_draft(content_id, locale:)"
+   ],
+   [
+    "app/sidekiq/publishing_api_document_republishing_job.rb",
+    16,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiDocumentRepublishingJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_document_republishing_job.rb",
+    25,
+    "Document",
+    "Document",
+    "@document = Document.find(document_id)"
+   ],
+   [
+    "app/sidekiq/publishing_api_document_republishing_job.rb",
+    30,
+    "Document",
+    "Document",
+    "Document.transaction do"
+   ],
+   [
+    "app/sidekiq/publishing_api_document_republishing_job.rb",
+    73,
+    "ServiceListeners::PublishingApiAssociatedDocuments",
+    "ServiceListeners::PublishingApiAssociatedDocuments",
+    "ServiceListeners::PublishingApiAssociatedDocuments.process(edition, \"republish\")"
+   ],
+   [
+    "app/sidekiq/publishing_api_draft_update_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiDraftUpdateJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_draft_update_job.rb",
+    5,
+    "Whitehall",
+    "Whitehall",
+    "draft_updater = Whitehall.edition_services.draft_updater(attachable)"
+   ],
+   [
+    "app/sidekiq/publishing_api_gone_job.rb",
+    2,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/sidekiq/publishing_api_gone_job.rb",
+    13,
+    "Services",
+    "Services",
+    "Services.publishing_api.unpublish("
+   ],
+   [
+    "app/sidekiq/publishing_api_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_job.rb",
+    12,
+    "PublishingApiPresenters",
+    "PublishingApiPresenters",
+    "presenter = PublishingApiPresenters.presenter_for(model, update_type:)"
+   ],
+   [
+    "app/sidekiq/publishing_api_job.rb",
+    35,
+    "Services",
+    "Services",
+    "Services.publishing_api.patch_links("
+   ],
+   [
+    "app/sidekiq/publishing_api_job.rb",
+    40,
+    "Services",
+    "Services",
+    "Services.publishing_api.publish(payload.content_id, nil, locale:)"
+   ],
+   [
+    "app/sidekiq/publishing_api_job.rb",
+    48,
+    "Services",
+    "Services",
+    "Services.publishing_api.put_content(payload.content_id, content)"
+   ],
+   [
+    "app/sidekiq/publishing_api_links_job.rb",
+    2,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiLinksJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_links_job.rb",
+    6,
+    "Edition",
+    "Edition",
+    "item = Edition.find(edition_id)"
+   ],
+   [
+    "app/sidekiq/publishing_api_links_job.rb",
+    9,
+    "PublishingApiPresenters",
+    "PublishingApiPresenters",
+    "links = PublishingApiPresenters.presenter_for(item).links"
+   ],
+   [
+    "app/sidekiq/publishing_api_links_job.rb",
+    12,
+    "Services",
+    "Services",
+    "Services.publishing_api.patch_links("
+   ],
+   [
+    "app/sidekiq/publishing_api_redirect_job.rb",
+    6,
+    "Services",
+    "Services",
+    "Services.publishing_api.unpublish("
+   ],
+   [
+    "app/sidekiq/publishing_api_schedule_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiScheduleJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_schedule_job.rb",
+    8,
+    "Whitehall",
+    "Whitehall",
+    "Whitehall.publishing_api_client.put_intent(base_path, publish_intent.as_json)"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiUnpublishingJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    5,
+    "Unpublishing",
+    "Unpublishing",
+    "unpublishing = Unpublishing.includes(:edition).find(unpublishing_id)"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    8,
+    "Document",
+    "Document",
+    "content_id = Document.where(id: edition.document_id).pick(:content_id)"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    12,
+    "UnpublishingReason::PUBLISHED_IN_ERROR_ID",
+    "UnpublishingReason::PUBLISHED_IN_ERROR_ID",
+    "when UnpublishingReason::PUBLISHED_IN_ERROR_ID"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    29,
+    "UnpublishingReason::CONSOLIDATED_ID",
+    "UnpublishingReason::CONSOLIDATED_ID",
+    "when UnpublishingReason::CONSOLIDATED_ID"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    36,
+    "UnpublishingReason::WITHDRAWN_ID",
+    "UnpublishingReason::WITHDRAWN_ID",
+    "when UnpublishingReason::WITHDRAWN_ID"
+   ],
+   [
+    "app/sidekiq/publishing_api_unpublishing_job.rb",
+    44,
+    "UnpublishingReason::ARCHIVED_ID",
+    "UnpublishingReason::ARCHIVED_ID",
+    "when UnpublishingReason::ARCHIVED_ID"
+   ],
+   [
+    "app/sidekiq/publishing_api_unschedule_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishingApiUnscheduleJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publishing_api_unschedule_job.rb",
+    5,
+    "Whitehall",
+    "Whitehall",
+    "Whitehall.publishing_api_client.destroy_intent(base_path)"
+   ],
+   [
+    "app/sidekiq/publishing_api_withdrawal_job.rb",
+    2,
+    "GovspeakHelper",
+    "GovspeakHelper",
+    "include GovspeakHelper"
+   ],
+   [
+    "app/sidekiq/publishing_api_withdrawal_job.rb",
+    8,
+    "Services",
+    "Services",
+    "Services.publishing_api.unpublish("
+   ],
+   [
+    "lib/present_page_to_publishing_api.rb",
+    4,
+    "Services",
+    "Services",
+    "Services.publishing_api.put_content(payload.content_id, payload.content)"
+   ],
+   [
+    "lib/present_page_to_publishing_api.rb",
+    5,
+    "Services",
+    "Services",
+    "Services.publishing_api.patch_links(payload.content_id, links: payload.links)"
+   ],
+   [
+    "lib/present_page_to_publishing_api.rb",
+    6,
+    "Services",
+    "Services",
+    "Services.publishing_api.publish(payload.content_id, nil, locale: payload.content[:locale])"
+   ],
+   [
+    "lib/present_page_to_publishing_api.rb",
+    11,
+    "Services",
+    "Services",
+    "Services.publishing_api.patch_links(payload.content_id, links: payload.links)"
+   ],
+   [
+    "lib/publishes_to_publishing_api.rb",
+    3,
+    "HasContentId",
+    "HasContentId",
+    "include HasContentId"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    31,
+    "PublishingApiPresenters",
+    "PublishingApiPresenters",
+    "presenter = PublishingApiPresenters.presenter_for(model_instance)"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    35,
+    "Services",
+    "Services",
+    "Services.publishing_api.publish("
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    62,
+    "PublishingApiPresenters",
+    "PublishingApiPresenters",
+    "presenter = PublishingApiPresenters.presenter_for("
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    74,
+    "Services",
+    "Services",
+    "Services.publishing_api.put_content(presenter.content_id, content)"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    85,
+    "PublishingApiPresenters",
+    "PublishingApiPresenters",
+    "presenter = PublishingApiPresenters.presenter_for(model_instance)"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    90,
+    "Services",
+    "Services",
+    "Services.publishing_api.patch_links("
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    98,
+    "Edition",
+    "Edition",
+    "if model_instance.class < Edition"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    106,
+    "Edition",
+    "Edition",
+    "if model_instance.class < Edition"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    179,
+    "Edition",
+    "Edition",
+    "if instance.is_a?(Edition) && !instance.publicly_visible?"
+   ],
+   [
+    "lib/whitehall/publishing_api.rb",
+    185,
+    "Services",
+    "Services",
+    "existing_content_id = Services.publishing_api.lookup_content_id(base_path:)"
+   ],
+   [
+    "lib/whitehall/publishing_api/redirect.rb",
+    18,
+    "Whitehall::PublishingApp::WHITEHALL",
+    "Whitehall::PublishingApp::WHITEHALL",
+    "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+   ]
+  ],
+  "publishing-api-integration->configurable-documents": [
+   [
+    "app/presenters/publishing_api/payload_builder/features.rb",
+    17,
+    "StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+    "StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+    "{ ordered_featured_documents: featured_documents(item, StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT).map do |doc|"
+   ]
+  ],
+  "asset-manager-integration->whitehall-core": [
+   [
+    "app/services/asset_manager/service_helper.rb",
+    11,
+    "Services",
+    "Services",
+    "Services.asset_manager"
+   ],
+   [
+    "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class AssetManagerAttachmentMetadataJob < JobBase"
+   ],
+   [
+    "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+    5,
+    "AttachmentData",
+    "AttachmentData",
+    "attachment_data = AttachmentData.find(attachment_data_id)"
+   ],
+   [
+    "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+    13,
+    "AttachmentData",
+    "AttachmentData",
+    "AttachmentData.where(replaced_by: attachment_data).find_each do |replaced_attachment_data|"
+   ],
+   [
+    "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class AssetManagerAttachmentRedirectUrlUpdateJob < JobBase"
+   ],
+   [
+    "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+    5,
+    "AttachmentData",
+    "AttachmentData",
+    "attachment_data = AttachmentData.find_by(id: attachment_data_id)"
+   ],
+   [
+    "app/sidekiq/asset_manager_create_asset_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class AssetManagerCreateAssetJob < JobBase"
+   ],
+   [
+    "app/sidekiq/asset_manager_create_asset_job.rb",
+    47,
+    "Edition",
+    "Edition",
+    "if attachable_model_class.constantize.ancestors.include?(Edition)"
+   ],
+   [
+    "app/sidekiq/asset_manager_create_asset_job.rb",
+    79,
+    "Asset",
+    "Asset",
+    "asset = Asset.where(assetable_id:, assetable_type:, variant:).first_or_initialize"
+   ],
+   [
+    "app/sidekiq/asset_manager_delete_asset_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class AssetManagerDeleteAssetJob < JobBase"
+   ],
+   [
+    "app/sidekiq/asset_manager_delete_asset_job.rb",
+    10,
+    "Asset",
+    "Asset",
+    "Asset.where(asset_manager_id:).delete_all"
+   ],
+   [
+    "app/sidekiq/asset_manager_update_asset_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class AssetManagerUpdateAssetJob < JobBase"
+   ],
+   [
+    "app/sidekiq/delete_attachment_asset_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class DeleteAttachmentAssetJob < JobBase"
+   ],
+   [
+    "app/sidekiq/delete_attachment_asset_job.rb",
+    5,
+    "AttachmentData",
+    "AttachmentData",
+    "attachment_data = AttachmentData.find(attachment_data_id)"
+   ],
+   [
+    "app/sidekiq/publish_attachment_asset_job.rb",
+    1,
+    "JobBase",
+    "JobBase",
+    "class PublishAttachmentAssetJob < JobBase"
+   ],
+   [
+    "app/sidekiq/publish_attachment_asset_job.rb",
+    5,
+    "AttachmentData",
+    "AttachmentData",
+    "attachment_data = AttachmentData.find(attachment_data_id)"
+   ],
+   [
+    "lib/whitehall/asset_manager_storage.rb",
+    5,
+    "Whitehall",
+    "Whitehall",
+    "Whitehall.asset_manager_tmp_dir,"
+   ],
+   [
+    "lib/whitehall/asset_manager_storage.rb",
+    58,
+    "Asset",
+    "Asset",
+    "asset_variant = @version ? Asset.variants[@version] : Asset.variants[:original]"
+   ],
+   [
+    "lib/whitehall/asset_manager_storage.rb",
+    58,
+    "Asset",
+    "Asset",
+    "asset_variant = @version ? Asset.variants[@version] : Asset.variants[:original]"
+   ]
+  ],
+  "asset-manager-integration->publishing-api-integration": [
+   [
+    "app/sidekiq/asset_manager_create_asset_job.rb",
+    48,
+    "PublishingApiDraftUpdateJob",
+    "PublishingApiDraftUpdateJob",
+    "PublishingApiDraftUpdateJob.perform_async(attachable_model_class, attachable_model_id)"
+   ],
+   [
+    "lib/asset_manager_access_limitation.rb",
+    3,
+    "PublishingApi::PayloadBuilder::AccessLimitation",
+    "PublishingApi::PayloadBuilder::AccessLimitation",
+    "access_limitation = PublishingApi::PayloadBuilder::AccessLimitation.for(item)"
+   ]
+  ],
+  "taxonomy->whitehall-core": [
+   [
+    "lib/taxonomy/publishing_api_adapter.rb",
+    33,
+    "Services",
+    "Services",
+    "Services.publishing_api_with_huge_timeout.get_expanded_links(content_id, with_drafts: false).to_h"
+   ]
+  ]
+ }
+}

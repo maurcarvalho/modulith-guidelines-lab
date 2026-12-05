@@ -7,26 +7,60 @@
   "loc_total": 863997,
   "loc_application": 568872,
   "loc_by_language": {
-    "Java": 239785, "XML": 191569, "Freemarker": 54226, "Groovy": 40079,
-    "CSS": 16068, "XSD": 12659, "JavaScript": 9555, "LESS": 3112,
-    "SQL": 1381, "JSP": 438
+    "Java": 239785,
+    "XML": 191569,
+    "Freemarker": 54226,
+    "Groovy": 40079,
+    "CSS": 16068,
+    "XSD": 12659,
+    "JavaScript": 9555,
+    "LESS": 3112,
+    "SQL": 1381,
+    "JSP": 438
   },
   "mechanism_claimed": "component architecture",
   "ground_truth_found": true,
   "modules_declared": 32,
   "modules_detected": 32,
   "module_map_coverage": 0.987,
-  "edges_declared": {"nc": "no-declared-graph"},
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
   "edges_actual": 159,
-  "violations": {"nc": "no-declared-graph"},
-  "violation_rate": {"nc": "no-declared-graph"},
-  "declared_unused_edges": {"nc": "no-declared-graph"},
-  "guarded_violations": {"nc": "no-declared-graph"},
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
+  "guarded_violations": {
+    "nc": "no-declared-graph"
+  },
   "cycles": 2,
   "largest_cycle_size": 10,
   "cycle_members": [
-    ["base", "common", "entity", "entityext", "minilang", "root", "security", "service", "webapp", "widget"],
-    ["accounting", "marketing", "order", "party", "product"]
+    [
+      "base",
+      "common",
+      "entity",
+      "entityext",
+      "minilang",
+      "root",
+      "security",
+      "service",
+      "webapp",
+      "widget"
+    ],
+    [
+      "accounting",
+      "marketing",
+      "order",
+      "party",
+      "product"
+    ]
   ],
   "median_fan_in": 2.5,
   "median_fan_out": 6.0,
@@ -38,26 +72,75 @@
   "dependency_attraction_variant_all32_denominator": 0.7813,
   "graph_vertex_set_note": "graph metrics computed over the 26 modules participating in the JVM import channel (25 named + residual root); 7 named modules (6 themes + datamodel) have no Java/Groovy source and are invisible to this channel. dependency_attraction headline = max fan-in 25 (base) / 26 vertices = 0.9615; under the all-32-named-modules denominator it is 25/32 = 0.7813, straddling the paper's 0.8 threshold: both recorded.",
   "complexity_concentration": 4.0974,
-  "api_boundary_ratio": {"nc": "no-public-surface-convention"},
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
   "contract_stability": 0.9627,
   "contract_stability_detail": {
-    "prev_tag": "release18.12.19", "cur_tag": "release24.09.07",
-    "prev_exports": 1607, "cur_exports": 1613, "retained": 1547,
+    "prev_tag": "release18.12.19",
+    "cur_tag": "release24.09.07",
+    "prev_exports": 1607,
+    "cur_exports": 1613,
+    "retained": 1547,
     "surface_definition": "public top-level Java types (class/interface/enum/record/@interface) outside test trees",
     "note": "the two latest minor release trains are 18.12 and 24.09 (no 22.01 tags exist in the repo); the interval spans ~6 years"
   },
-  "isi": {"value": 0.30, "sample_size": 20, "verified_share": 0.0},
-  "god_modules": ["base", "entity", "service"],
-  "god_modules_basis": {"median_fan": 5.5, "threshold": 16.5, "fan_in": {"base": 25, "entity": 23, "service": 19}},
+  "isi": {
+    "value": 0.5,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 10,
+      "model": 9,
+      "functional": 0,
+      "intrusive": 1
+    },
+    "seed": null,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 4,
+    "note": null,
+    "pre_convention": {
+      "value": 0.3,
+      "sample_size": 20
+    }
+  },
+  "god_modules": [
+    "base",
+    "entity",
+    "service"
+  ],
+  "god_modules_basis": {
+    "median_fan": 5.5,
+    "threshold": 16.5,
+    "fan_in": {
+      "base": 25,
+      "entity": 23,
+      "service": 19
+    }
+  },
   "cci": {
     "n50": 0.24,
     "n200": 0.24,
     "months12": 0.2366,
-    "per_pr": {"nc": "no-pr-linkage"},
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 465, "per_pr_units": 0},
-    "pr_linkage_share": {"n50": 0.32, "n200": 0.33, "months12": 0.2667},
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 465,
+      "per_pr_units": 0
+    },
+    "pr_linkage_share": {
+      "n50": 0.32,
+      "n200": 0.33,
+      "months12": 0.2667
+    },
     "bot_commits_excluded": 166,
-    "all_history_reference": {"cci": 0.1781, "commits": 29518}
+    "all_history_reference": {
+      "cci": 0.1781,
+      "commits": 29518
+    }
   },
   "merge_convention": "mixed",
   "adoption_json_path": "data/raw/ofbiz-framework/adoption.json",
@@ -73,11 +156,17 @@
     "controller_request_maps": 3244
   },
   "string_reference_channels_detail": {
-    "registries": {"services_defined": 3472, "entities_defined": 1116},
+    "registries": {
+      "services_defined": 3472,
+      "entities_defined": 1116
+    },
     "cross_component_sites_by_channel": {
-      "component_url": 1059, "controller_service_event": 201,
-      "entity_ref_code": 1943, "entity_ref_xml": 4868,
-      "service_dispatch_code": 428, "service_ref_xml": 694
+      "component_url": 1059,
+      "controller_service_event": 201,
+      "entity_ref_code": 1943,
+      "entity_ref_xml": 4868,
+      "service_dispatch_code": 428,
+      "service_ref_xml": 694
     },
     "cross_component_resolved_edge_union": 171,
     "note": "9,193 resolved cross-component string-channel sites vs 7,197 cross-component import sites: the string channels dominate, as predicted at screening; channel edges are reported here and NEVER merged into edges_actual"
@@ -91,10 +180,25 @@
     "detail_path": "data/raw/ofbiz-framework/load-order-variant.json"
   },
   "graph_precision": "scan-verified",
-  "measurement_minutes": {"map": 5, "graph": 45, "cci": 10, "adoption": 15, "isi": 35, "total": 125},
+  "measurement_minutes": {
+    "map": 5,
+    "graph": 45,
+    "cci": 10,
+    "adoption": 15,
+    "isi": 35,
+    "total": 125
+  },
   "sampled": false,
   "sampling_criteria": null,
-  "tools_used": ["git 2.x", "python3 3.13.0 (stdlib)", "scripts/ofbiz_graph.py", "scripts/ofbiz_channels.py", "scripts/ofbiz_isi_sample.py", "scripts/git_cci.py", "cloc 2.10 (screening, reused)"],
+  "tools_used": [
+    "git 2.x",
+    "python3 3.13.0 (stdlib)",
+    "scripts/ofbiz_graph.py",
+    "scripts/ofbiz_channels.py",
+    "scripts/ofbiz_isi_sample.py",
+    "scripts/git_cci.py",
+    "cloc 2.10 (screening, reused)"
+  ],
   "verdict": "coupled-monolith",
   "rationale": "The 32-component manifest system declares identity but zero dependencies and nothing enforces boundaries (one merged Gradle sourceSet). The measured graph is hub-and-cycle shaped: 15 of the 25 import-visible named components sit inside two SCCs (a 10-member framework cycle and the accounting-marketing-order-party-product domain cycle), Newman Q is 0.119, and 'base' is imported by 25/26 modules (attraction 0.96; 0.78 under the all-32 denominator). CCI is 0.24 (n50/n200) against the paper's 0.2 gate, ISI 0.30 against 0.8, and the dominant coupling channel is the shared data model: 4,868 cross-component entity references in XML plus 1,943 in code, mostly into the centralized datamodel component.",
   "caveats": "No declared dependency graph exists, so violations/violation_rate/declared_unused_edges are n/c (no-declared-graph); the component-load.xml order is recorded only as a permissive variant (24 of 159 edges invert it). The import graph misses OFBiz's string-based runtime channels by construction; they are counted (9,193 resolved cross-component sites) but not merged into edges_actual, so edges_actual understates real coupling. Graph is a regex import scan (scan-verified via the 20 ISI snippets); reflection, minilang simple-method calls, FTL macro includes, and SECA event wiring beyond the counted patterns remain invisible. datamodel and the 6 themes have no JVM source, so import-graph metrics describe 26 of 33 mapped modules (see graph_vertex_set_note; attraction straddles the 0.8 threshold under the two denominators). contract_stability compares minor trains 6 years apart (no 22.01 tags). api_boundary_ratio is n/c: everything compiles on one classpath with no internal/exported convention. Residual root (81 files, incl. framework/start) participates in the 10-member framework SCC; it describes the remainder, not a designed module. ISI classifications are LLM-first-pass, verified_share 0.0."

@@ -1,0 +1,514 @@
+{
+ "repo": "grafana/grafana",
+ "url": "https://github.com/grafana/grafana.git",
+ "sha": "5342253d0a4b144ab825c8ce055c7cff22fb105e",
+ "clone_date": "2026-07-17",
+ "source": "direct (non-indirect) go.mod require lines among the 28 mapped workspace units + the root Go module",
+ "units": {
+  "apps/advisor": "app-advisor",
+  "apps/alerting/alertenrichment": "app-alerting-alertenrichment",
+  "apps/alerting/notifications": "app-alerting-notifications",
+  "apps/alerting/rules": "app-alerting-rules",
+  "apps/annotation": "app-annotation",
+  "apps/collections": "app-collections",
+  "apps/correlations": "app-correlations",
+  "apps/dashboard": "app-dashboard",
+  "apps/dashvalidator": "app-dashvalidator",
+  "apps/folder": "app-folder",
+  "apps/iam": "app-iam",
+  "apps/live": "app-live",
+  "apps/logsdrilldown": "app-logsdrilldown",
+  "apps/playlist": "app-playlist",
+  "apps/plugins": "app-plugins",
+  "apps/preferences": "app-preferences",
+  "apps/provisioning": "app-provisioning",
+  "apps/quotas": "app-quotas",
+  "apps/scope": "app-scope",
+  "apps/secret": "app-secret",
+  "apps/shorturl": "app-shorturl",
+  "pkg/apimachinery": "lib-apimachinery",
+  "pkg/apiserver": "lib-apiserver",
+  "pkg/infra/features": "lib-infra-features",
+  "pkg/plugins": "lib-plugins",
+  "pkg/storage/unified/resource/kv": "lib-storage-unified-resource-kv",
+  "pkg/storage/unified/resourcepb": "lib-storage-unified-resourcepb",
+  "pkg/util/sqlite": "lib-util-sqlite",
+  ".": "(root go module)"
+ },
+ "direct_requires": {
+  ".": [
+   "apps/advisor",
+   "apps/alerting/alertenrichment",
+   "apps/alerting/notifications",
+   "apps/alerting/rules",
+   "apps/annotation",
+   "apps/collections",
+   "apps/correlations",
+   "apps/dashboard",
+   "apps/dashvalidator",
+   "apps/folder",
+   "apps/iam",
+   "apps/live",
+   "apps/logsdrilldown",
+   "apps/playlist",
+   "apps/plugins",
+   "apps/preferences",
+   "apps/provisioning",
+   "apps/quotas",
+   "apps/scope",
+   "apps/secret",
+   "apps/shorturl",
+   "pkg/apimachinery",
+   "pkg/apiserver",
+   "pkg/infra/features",
+   "pkg/plugins",
+   "pkg/storage/unified/resource/kv",
+   "pkg/storage/unified/resourcepb",
+   "pkg/util/sqlite"
+  ],
+  "apps/advisor": [
+   ".",
+   "pkg/apimachinery",
+   "pkg/plugins"
+  ],
+  "apps/alerting/alertenrichment": [
+   "pkg/apimachinery"
+  ],
+  "apps/alerting/notifications": [],
+  "apps/alerting/rules": [],
+  "apps/annotation": [],
+  "apps/collections": [
+   "pkg/apimachinery"
+  ],
+  "apps/correlations": [],
+  "apps/dashboard": [
+   "pkg/apimachinery"
+  ],
+  "apps/dashvalidator": [
+   ".",
+   "pkg/apimachinery"
+  ],
+  "apps/folder": [
+   "pkg/apimachinery"
+  ],
+  "apps/iam": [
+   ".",
+   "pkg/apimachinery"
+  ],
+  "apps/live": [],
+  "apps/logsdrilldown": [],
+  "apps/playlist": [],
+  "apps/plugins": [
+   ".",
+   "pkg/apimachinery",
+   "pkg/apiserver",
+   "pkg/plugins"
+  ],
+  "apps/preferences": [
+   "pkg/apimachinery"
+  ],
+  "apps/provisioning": [
+   "apps/dashboard",
+   "apps/secret",
+   "pkg/apimachinery"
+  ],
+  "apps/quotas": [
+   ".",
+   "pkg/storage/unified/resourcepb"
+  ],
+  "apps/scope": [
+   "pkg/apimachinery"
+  ],
+  "apps/secret": [
+   "pkg/apimachinery"
+  ],
+  "apps/shorturl": [
+   "pkg/apimachinery"
+  ],
+  "pkg/apimachinery": [],
+  "pkg/apiserver": [
+   "pkg/apimachinery"
+  ],
+  "pkg/infra/features": [],
+  "pkg/plugins": [
+   "pkg/apimachinery"
+  ],
+  "pkg/storage/unified/resource/kv": [
+   "pkg/util/sqlite"
+  ],
+  "pkg/storage/unified/resourcepb": [],
+  "pkg/util/sqlite": []
+ },
+ "declared_pairs": [
+  [
+   ".",
+   "apps/advisor"
+  ],
+  [
+   ".",
+   "apps/alerting/alertenrichment"
+  ],
+  [
+   ".",
+   "apps/alerting/notifications"
+  ],
+  [
+   ".",
+   "apps/alerting/rules"
+  ],
+  [
+   ".",
+   "apps/annotation"
+  ],
+  [
+   ".",
+   "apps/collections"
+  ],
+  [
+   ".",
+   "apps/correlations"
+  ],
+  [
+   ".",
+   "apps/dashboard"
+  ],
+  [
+   ".",
+   "apps/dashvalidator"
+  ],
+  [
+   ".",
+   "apps/folder"
+  ],
+  [
+   ".",
+   "apps/iam"
+  ],
+  [
+   ".",
+   "apps/live"
+  ],
+  [
+   ".",
+   "apps/logsdrilldown"
+  ],
+  [
+   ".",
+   "apps/playlist"
+  ],
+  [
+   ".",
+   "apps/plugins"
+  ],
+  [
+   ".",
+   "apps/preferences"
+  ],
+  [
+   ".",
+   "apps/provisioning"
+  ],
+  [
+   ".",
+   "apps/quotas"
+  ],
+  [
+   ".",
+   "apps/scope"
+  ],
+  [
+   ".",
+   "apps/secret"
+  ],
+  [
+   ".",
+   "apps/shorturl"
+  ],
+  [
+   ".",
+   "pkg/apimachinery"
+  ],
+  [
+   ".",
+   "pkg/apiserver"
+  ],
+  [
+   ".",
+   "pkg/infra/features"
+  ],
+  [
+   ".",
+   "pkg/plugins"
+  ],
+  [
+   ".",
+   "pkg/storage/unified/resource/kv"
+  ],
+  [
+   ".",
+   "pkg/storage/unified/resourcepb"
+  ],
+  [
+   ".",
+   "pkg/util/sqlite"
+  ],
+  [
+   "apps/advisor",
+   "."
+  ],
+  [
+   "apps/advisor",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/advisor",
+   "pkg/plugins"
+  ],
+  [
+   "apps/alerting/alertenrichment",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/collections",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/dashboard",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/dashvalidator",
+   "."
+  ],
+  [
+   "apps/dashvalidator",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/folder",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/iam",
+   "."
+  ],
+  [
+   "apps/iam",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/plugins",
+   "."
+  ],
+  [
+   "apps/plugins",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/plugins",
+   "pkg/apiserver"
+  ],
+  [
+   "apps/plugins",
+   "pkg/plugins"
+  ],
+  [
+   "apps/preferences",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/provisioning",
+   "apps/dashboard"
+  ],
+  [
+   "apps/provisioning",
+   "apps/secret"
+  ],
+  [
+   "apps/provisioning",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/quotas",
+   "."
+  ],
+  [
+   "apps/quotas",
+   "pkg/storage/unified/resourcepb"
+  ],
+  [
+   "apps/scope",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/secret",
+   "pkg/apimachinery"
+  ],
+  [
+   "apps/shorturl",
+   "pkg/apimachinery"
+  ],
+  [
+   "pkg/apiserver",
+   "pkg/apimachinery"
+  ],
+  [
+   "pkg/plugins",
+   "pkg/apimachinery"
+  ],
+  [
+   "pkg/storage/unified/resource/kv",
+   "pkg/util/sqlite"
+  ]
+ ],
+ "declared_unused": [],
+ "declared_unused_even_counting_test_files": [],
+ "plugin_json": "44 manifests declare identity only (dependencies.plugins is [] or absent in all): no plugin-tier edges",
+ "constraints": {
+  "depguard": {
+   "apimachinery": {
+    "files": [
+     "pkg/apimachinery/"
+    ],
+    "mode": "lax",
+    "allow": [
+     "pkg/apimachinery"
+    ],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "apiserver": {
+    "files": [
+     "pkg/apiserver/"
+    ],
+    "mode": "lax",
+    "allow": [
+     "pkg/apimachinery",
+     "pkg/apiserver"
+    ],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "apps-playlist": {
+    "files": [
+     "apps/playlist/"
+    ],
+    "mode": "lax",
+    "allow": [],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "apps-dashboard": {
+    "files": [
+     "apps/dashboard/"
+    ],
+    "mode": "lax",
+    "allow": [
+     "pkg/apimachinery"
+    ],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "apps-secret": {
+    "files": [
+     "apps/secret/"
+    ],
+    "mode": "lax",
+    "allow": [],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "coreplugins": {
+    "files": [
+     "pkg/tsdb/grafana-postgresql-datasource/",
+     "pkg/tsdb/grafana-testdata-datasource/",
+     "pkg/tsdb/azuremonitor/",
+     "pkg/tsdb/graphite/",
+     "pkg/tsdb/mysql/",
+     "pkg/tsdb/cloudwatch/",
+     "pkg/tsdb/loki/",
+     "pkg/tsdb/jaeger/",
+     "pkg/tsdb/influxdb/"
+    ],
+    "mode": "original",
+    "allow": [],
+    "deny": [
+     "pkg/api",
+     "pkg/cmd",
+     "pkg/cuectx",
+     "pkg/extensions",
+     "pkg/kinds",
+     "pkg/middleware",
+     "pkg/modules",
+     "pkg/registry",
+     "pkg/services",
+     "pkg/build",
+     "pkg/codegen",
+     "pkg/events",
+     "pkg/ifaces",
+     "pkg/kindsysreport",
+     "pkg/mocks",
+     "pkg/plugins",
+     "pkg/setting",
+     "pkg/util",
+     "pkg/bus",
+     "pkg/components",
+     "pkg/expr",
+     "pkg/infra",
+     "pkg/login",
+     "pkg/models",
+     "pkg/server",
+     "pkg/tests",
+     "pkg/web",
+     "pkg/tsdb/intervalv2"
+    ]
+   },
+   "storage-unified-apistore": {
+    "files": [
+     "pkg/storage/unified/apistore/"
+    ],
+    "mode": "lax",
+    "allow": [
+     "pkg/apimachinery",
+     "pkg/apiserver",
+     "pkg/unified/resource"
+    ],
+    "deny": [
+     "pkg"
+    ]
+   },
+   "storage-unified-resource": {
+    "files": [
+     "pkg/storage/unified/resource/"
+    ],
+    "mode": "lax",
+    "allow": [
+     "pkg/apimachinery"
+    ],
+    "deny": [
+     "pkg"
+    ]
+   }
+  },
+  "eslint_zone": {
+   "target_plugins": [
+    "azuremonitor",
+    "cloudwatch",
+    "grafana-postgresql-datasource",
+    "grafana-testdata-datasource",
+    "graphite",
+    "influxdb",
+    "jaeger",
+    "loki",
+    "mysql"
+   ],
+   "from": "public/",
+   "except": "public/app/plugins/"
+  }
+ }
+}

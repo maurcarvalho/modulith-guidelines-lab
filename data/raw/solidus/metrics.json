@@ -30,7 +30,12 @@
   "violation_rate": 0.5789,
   "violations_transitive_variant_differs": false,
   "declared_unused_edges": 1,
-  "declared_unused_edges_list": [["backend", "api"]],
+  "declared_unused_edges_list": [
+    [
+      "backend",
+      "api"
+    ]
+  ],
   "declared_unused_note": "solidus_backend.gemspec declares solidus_api but zero constant references observed; the dependency is exercised via jbuilder views and route mounting, invisible to the constant scan",
   "guarded_violations": 10,
   "guarded_violations_note": "10 of 11 violation edges are guarded/optional integrations (defined?/const_defined? guards, SolidusSupport.admin_available?/backend_available?, begin-require-rescue-LoadError, string-only registry keys, require-on-demand migration compat); the single unguarded violation is backend->legacy_promotions (2 sites, 1 view partial referencing Spree::Promotion). Per-edge annotation in data/module-maps/solidus.md",
@@ -43,27 +48,72 @@
   "fan_out_median": 3,
   "instability_mean": 0.581,
   "newman_q": 0.3574,
-  "newman_q_graph": {"nodes": 1507, "edges": 2581, "method": "constant-resolution file graph (src file -> defining file of referenced constant), undirected, deduped, module partition"},
+  "newman_q_graph": {
+    "nodes": 1507,
+    "edges": 2581,
+    "method": "constant-resolution file graph (src file -> defining file of referenced constant), undirected, deduped, module partition"
+  },
   "dependency_attraction": 0.8571,
   "dependency_attraction_note": "core fan-in 6 of 7 modules; identical when guarded edges are dropped (all six siblings declare core)",
   "complexity_concentration": 3.0783,
   "complexity_concentration_note": "path-derived defined-constant surface proxy (adapter delta, no packwerk public/): core 427 vs mean 138.7 (api 46, backend 71, admin 201, promotions 136, legacy_promotions 87, sample 3)",
-  "api_boundary_ratio": {"nc": "no-public-surface-convention"},
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
   "api_boundary_ratio_note": "no packwerk public/ or equivalent; engines expose their entire app/+lib/ surface to the host app; the absence is itself a Study A enforcement-gap datum",
   "contract_stability": 0.9989,
   "contract_stability_note": "v4.6.0 -> v4.7.0 (two latest repo-global semver minors; patches/prereleases skipped) on the path-derived constant surface: 938/939 retained; only promotions changed (110/111 retained, 23 added)",
-  "isi": {"value": 0.1, "sample_size": 20, "verified_share": 0.0},
+  "isi": {
+    "value": 0.1,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 2,
+      "model": 18,
+      "functional": 0,
+      "intrusive": 0
+    },
+    "seed": null,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 0,
+    "note": null,
+    "pre_convention": {
+      "value": 0.1,
+      "sample_size": 20
+    }
+  },
   "isi_note": "seed 20260717, two-stage PPS-by-site-weight then uniform site; 18/20 model-level (direct use of core's ActiveRecord domain classes), 2/20 contract-level (Spree::Config preference interface); saturation at model level is the Rails-engine integration-style finding; log in data/raw/solidus/isi-sample.md",
-  "god_modules": {"nc": "metric-degenerate"},
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
   "god_modules_note": "module count 7 < 8 reporting threshold",
   "cci": {
     "n50": 0.1,
     "n200": 0.13,
     "months12": 0.1104,
-    "per_pr": {"nc": "no-pr-linkage"},
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
     "per_pr_linkage_share_n50": 0.0,
-    "per_pr_merge_diff_variant": {"cci": 0.18, "prs_counted": 50, "mean_span": 1.48, "span_histogram": {"1": 41, "2": 5, "4": 1, "5": 1, "7": 2}, "method": "first-parent diffs of the last 50 'Merge pull request' merges touching mapped files (merge-commit repo sensitivity variant, not the canonical per_pr)"},
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 308, "per_pr_units": 0},
+    "per_pr_merge_diff_variant": {
+      "cci": 0.18,
+      "prs_counted": 50,
+      "mean_span": 1.48,
+      "span_histogram": {
+        "1": 41,
+        "2": 5,
+        "4": 1,
+        "5": 1,
+        "7": 2
+      },
+      "method": "first-parent diffs of the last 50 'Merge pull request' merges touching mapped files (merge-commit repo sensitivity variant, not the canonical per_pr)"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 308,
+      "per_pr_units": 0
+    },
     "bot_commits_excluded": 22,
     "interpretation": "all windows pass the paper's 0.2 default (0.10/0.13/0.11); the merge-diff per-PR variant rises to 0.18 because whole-PR spans aggregate multi-gem release and refactor PRs"
   },
@@ -81,10 +131,22 @@
   },
   "string_reference_channels_note": "merging rule (logged in module map): string-embedded qualified constants (subset of cross_module_string_constant_sites) are resolved into graph edges and also counted here; all other channels counted only. class_name_string_associations and class_name_attribute_di_points are mostly intra-core wiring but are lazy string references invisible to load-order analysis; Omnes bus (Spree::Bus) is the inter-module event channel",
   "graph_precision": "scan-verified",
-  "measurement_minutes": {"map": 2, "graph": 14, "cci": 4, "adoption": 10, "isi": 12, "total": 55},
+  "measurement_minutes": {
+    "map": 2,
+    "graph": 14,
+    "cci": 4,
+    "adoption": 10,
+    "isi": 12,
+    "total": 55
+  },
   "sampled": false,
   "sampling_criteria": null,
-  "tools_used": ["git 2.50.1 (Apple Git-155)", "cloc 2.10", "python3.13 3.13.0", "ripgrep 14.1.1"],
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3.13 3.13.0",
+    "ripgrep 14.1.1"
+  ],
   "adoption_json_path": "data/raw/solidus/adoption.json",
   "module_map_path": "data/module-maps/solidus.md",
   "commands_path": "data/raw/solidus/commands.sh",

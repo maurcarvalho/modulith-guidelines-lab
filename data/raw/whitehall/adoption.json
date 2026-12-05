@@ -1,0 +1,31 @@
+{
+ "repo": "alphagov/whitehall",
+ "url": "https://github.com/alphagov/whitehall.git",
+ "sha": "de262c088dd6114f67b3e62065e07ccb1657235f",
+ "clone_date": "2026-07-17",
+ "group": "C",
+ "boundary_decl": "none",
+ "boundary_enforcement": "none",
+ "boundary_ci_blocking": null,
+ "codeowners_per_module": false,
+ "lint_budgets_per_module": false,
+ "schema_separation": false,
+ "versioned_contracts": false,
+ "compensation_logic": false,
+ "ci_scope": "whole-repo",
+ "observability": "prometheus",
+ "observability_module_attributed": false,
+ "evidence": {
+  "boundary_decl": "data/screening/whitehall.json (followed as recorded): no packwerk.yml/package.yml, no gemspecs, no packwerk in Gemfile",
+  "boundary_enforcement": ".github/workflows/ci.yml jobs are codeql, dependency-review, security-analysis, lint (scss, javascript, prettier, ruby via the shared rubocop workflow, erb), tests (javascript, minitest, cucumber); no boundary checker",
+  "boundary_ci_blocking": "null because boundary_enforcement = none",
+  "codeowners_per_module": "no CODEOWNERS file at the root, in .github/, or in docs/",
+  "lint_budgets_per_module": "single .rubocop.yml, no .rubocop_todo.yml, no per-directory budgets",
+  "schema_separation": "config/database.yml declares one database per environment (whitehall_development/test/production); no connects_to in app/ or lib/; single db/migrate stream",
+  "versioned_contracts": "rg 'schema_version|event_version|avro|protobuf' over app/ lib/ *.rb is empty; schema_name fields in app/presenters/publishing_api/ describe the external Publishing API, not inter-module contracts",
+  "compensation_logic": "rg -il 'saga|outbox|compensat' over app/ lib/ matches only app/assets/stylesheets/components/_secondary-navigation.scss (unrelated)",
+  "ci_scope": ".github/workflows/ci.yml runs on every pull_request with no path filter (paths-ignore '.git**' applies to pushes on main only); every lint and test job runs repo-wide",
+  "observability": "Gemfile: govuk_app_config (Gemfile.lock: prometheus_exporter 2.3.1, statsd-ruby 1.5.0); config/initializers/prometheus.rb registers Collectors::ScheduledPublishingCollector (lib/collectors/scheduled_publishing_collector.rb); two GovukStatsd.time call sites (app/sidekiq/revalidate_old_link_check_reports_job.rb, app/controllers/admin/link_checker_api_controller.rb)",
+  "observability_module_attributed": "gauge names are application-prefixed (whitehall_scheduled_publishing_overdue, whitehall_unenqueued_scheduled_publications) and statsd keys are feature strings; no module tag"
+ }
+}

@@ -1,0 +1,400 @@
+{
+ "_meta": {
+  "repo": "nopSolutions/nopCommerce",
+  "url": "https://github.com/nopSolutions/nopCommerce.git",
+  "sha": "08720d3f05c16e3636d0bac5b526a18d77b971fb",
+  "clone_date": "2026-07-17",
+  "script": "scripts/nopcommerce_graph.py",
+  "paths_relative_to": "cloned repository root"
+ },
+ "seed": 20261118,
+ "design": "two-stage: module pair drawn with probability proportional to its site count (random.Random(seed).choices), then one uniform site within the pair (without replacement)",
+ "frame_sites": 2214,
+ "frame_pairs": 32,
+ "drawn": [
+  {
+   "src": "Tax.FixedOrByCountryStateZip",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Tax.FixedOrByCountryStateZip/Domain/TaxRate.cs",
+   "ext": ".cs",
+   "line": 1,
+   "kind": "using",
+   "namespace": "Nop.Core",
+   "types": [
+    "BaseEntity"
+   ],
+   "first_use_line": 8,
+   "internal_types": [],
+   "pair_weight": 53,
+   "snippet": [
+    "1: using Nop.Core;",
+    "8: public class TaxRate : BaseEntity"
+   ]
+  },
+  {
+   "src": "Misc.Omnisend",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Omnisend/Components/CustomViewComponent.cs",
+   "ext": ".cs",
+   "line": 10,
+   "kind": "using",
+   "namespace": "Nop.Services.Helpers",
+   "types": [
+    "IWebHelper"
+   ],
+   "first_use_line": 28,
+   "internal_types": [],
+   "pair_weight": 100,
+   "snippet": [
+    "10: using Nop.Services.Helpers;",
+    "28: private readonly IWebHelper _webHelper;",
+    "40: IWebHelper webHelper,"
+   ]
+  },
+  {
+   "src": "Shipping.UPS",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Shipping.UPS/Services/HttpClientExtensions.cs",
+   "ext": ".cs",
+   "line": 3,
+   "kind": "using",
+   "namespace": "Nop.Core.Infrastructure",
+   "types": [
+    "EngineContext"
+   ],
+   "first_use_line": 34,
+   "internal_types": [],
+   "pair_weight": 41,
+   "snippet": [
+    "3: using Nop.Core.Infrastructure;",
+    "34: var logger = EngineContext.Current.Resolve<ILogger>();",
+    "48: var logger = EngineContext.Current.Resolve<ILogger>();"
+   ]
+  },
+  {
+   "src": "Misc.Polls",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Polls/Infrastructure/RouteProvider.cs",
+   "ext": ".cs",
+   "line": 5,
+   "kind": "using",
+   "namespace": "Nop.Web.Infrastructure",
+   "types": [
+    "BaseRouteProvider"
+   ],
+   "first_use_line": 12,
+   "internal_types": [],
+   "pair_weight": 103,
+   "snippet": [
+    "5: using Nop.Web.Infrastructure;",
+    "12: public class RouteProvider : BaseRouteProvider, IRouteProvider"
+   ]
+  },
+  {
+   "src": "Pickup.PickupInStore",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Pickup.PickupInStore/Views/_CreateOrUpdate.cshtml",
+   "ext": ".cshtml",
+   "line": 144,
+   "kind": "inherited-viewimports",
+   "namespace": "Nop.Web.Framework.Extensions",
+   "types": [
+    "CommonExtensions"
+   ],
+   "first_use_line": 144,
+   "internal_types": [],
+   "pair_weight": 46,
+   "snippet": [
+    "144: <div class=\"form-group row\" @(Model.AvailableStores.SelectionIsNotPossible() ? Html.Raw(\"style=\\\"display:none\\\"\") : null)>"
+   ]
+  },
+  {
+   "src": "Misc.Forums",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Forums/Services/Caching/ForumGroupCacheEventConsumer.cs",
+   "ext": ".cs",
+   "line": 1,
+   "kind": "using",
+   "namespace": "Nop.Core.Caching",
+   "types": [
+    "NopEntityCacheDefaults"
+   ],
+   "first_use_line": 21,
+   "internal_types": [],
+   "pair_weight": 219,
+   "snippet": [
+    "1: using Nop.Core.Caching;",
+    "21: await RemoveByPrefixAsync(NopEntityCacheDefaults<Forum>.Prefix);"
+   ]
+  },
+  {
+   "src": "Tax.Avalara",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Tax.Avalara/Controllers/AvalaraController.cs",
+   "ext": ".cs",
+   "line": 9,
+   "kind": "using",
+   "namespace": "Nop.Services",
+   "types": [
+    "Extensions"
+   ],
+   "first_use_line": 109,
+   "internal_types": [],
+   "pair_weight": 243,
+   "snippet": [
+    "9: using Nop.Services;"
+   ]
+  },
+  {
+   "src": "Widgets.Swiper",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Widgets.Swiper/Components/WidgetSwiperViewComponent.cs",
+   "ext": ".cs",
+   "line": 9,
+   "kind": "using",
+   "namespace": "Nop.Services.Helpers",
+   "types": [
+    "IWebHelper"
+   ],
+   "first_use_line": 23,
+   "internal_types": [],
+   "pair_weight": 45,
+   "snippet": [
+    "9: using Nop.Services.Helpers;",
+    "23: protected readonly IWebHelper _webHelper;",
+    "33: IWebHelper webHelper)"
+   ]
+  },
+  {
+   "src": "Misc.Polls",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Polls/Admin/Models/PollAnswerSearchModel.cs",
+   "ext": ".cs",
+   "line": 1,
+   "kind": "using",
+   "namespace": "Nop.Web.Framework.Models",
+   "types": [
+    "BaseSearchModel"
+   ],
+   "first_use_line": 8,
+   "internal_types": [],
+   "pair_weight": 103,
+   "snippet": [
+    "1: using Nop.Web.Framework.Models;",
+    "8: public record PollAnswerSearchModel : BaseSearchModel"
+   ]
+  },
+  {
+   "src": "Misc.News",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.News/Services/NewsInstallService.cs",
+   "ext": ".cs",
+   "line": 13,
+   "kind": "using",
+   "namespace": "Nop.Services.Messages",
+   "types": [
+    "IEmailAccountService",
+    "IMessageTemplateService"
+   ],
+   "first_use_line": 27,
+   "internal_types": [],
+   "pair_weight": 203,
+   "snippet": [
+    "13: using Nop.Services.Messages;",
+    "27: private readonly IEmailAccountService _emailAccountService;",
+    "29: private readonly IMessageTemplateService _messageTemplateService;",
+    "44: IEmailAccountService emailAccountService,",
+    "46: IMessageTemplateService messageTemplateService,"
+   ]
+  },
+  {
+   "src": "Misc.CloudflareImages",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.CloudflareImages/Views/_ViewImports.cshtml",
+   "ext": ".cshtml",
+   "line": 17,
+   "kind": "using",
+   "namespace": "Nop.Services.Common",
+   "types": [
+    "IGenericAttributeService"
+   ],
+   "first_use_line": 6,
+   "internal_types": [],
+   "pair_weight": 30,
+   "snippet": [
+    "6: @inject IGenericAttributeService genericAttributeService",
+    "17: @using Nop.Services.Common"
+   ]
+  },
+  {
+   "src": "Misc.WebApi.Frontend",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.WebApi.Frontend/Views/_ViewImports.cshtml",
+   "ext": ".cshtml",
+   "line": 1,
+   "kind": "qualified",
+   "namespace": "Nop.Web.Framework.Mvc.Razor",
+   "types": [
+    "NopRazorPage"
+   ],
+   "first_use_line": 1,
+   "internal_types": [],
+   "pair_weight": 11,
+   "snippet": [
+    "1: @inherits Nop.Web.Framework.Mvc.Razor.NopRazorPage<TModel>"
+   ]
+  },
+  {
+   "src": "Misc.Forums",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Forums/Public/Views/Forum.cshtml",
+   "ext": ".cshtml",
+   "line": 166,
+   "kind": "inherited-viewimports",
+   "namespace": "Nop.Core.Http",
+   "types": [
+    "NopRouteNames"
+   ],
+   "first_use_line": 166,
+   "internal_types": [],
+   "pair_weight": 219,
+   "snippet": [
+    "166: @Html.RouteLink(topic.CustomerName, NopRouteNames.Standard.CUSTOMER_PROFILE, new { Id = topic.CustomerId })"
+   ]
+  },
+  {
+   "src": "Misc.News",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.News/Public/Models/NewsItemListModel.cs",
+   "ext": ".cs",
+   "line": 1,
+   "kind": "using",
+   "namespace": "Nop.Web.Framework.Models",
+   "types": [
+    "BaseNopModel"
+   ],
+   "first_use_line": 8,
+   "internal_types": [],
+   "pair_weight": 203,
+   "snippet": [
+    "1: using Nop.Web.Framework.Models;",
+    "8: public record NewsItemListModel : BaseNopModel"
+   ]
+  },
+  {
+   "src": "Misc.RFQ",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.RFQ/Controllers/RfqAdminController.cs",
+   "ext": ".cs",
+   "line": 12,
+   "kind": "using",
+   "namespace": "Nop.Services.Configuration",
+   "types": [
+    "ISettingService"
+   ],
+   "first_use_line": 43,
+   "internal_types": [],
+   "pair_weight": 232,
+   "snippet": [
+    "12: using Nop.Services.Configuration;",
+    "43: private readonly ISettingService _settingService;",
+    "62: ISettingService settingService,"
+   ]
+  },
+  {
+   "src": "Tax.Avalara",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Tax.Avalara/Controllers/TaxTransactionLogController.cs",
+   "ext": ".cs",
+   "line": 10,
+   "kind": "using",
+   "namespace": "Nop.Web.Areas.Admin.Controllers",
+   "types": [
+    "BaseAdminController"
+   ],
+   "first_use_line": 16,
+   "internal_types": [],
+   "pair_weight": 243,
+   "snippet": [
+    "10: using Nop.Web.Areas.Admin.Controllers;",
+    "16: public class TaxTransactionLogController : BaseAdminController"
+   ]
+  },
+  {
+   "src": "Misc.Forums",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Misc.Forums/Services/ForumService.cs",
+   "ext": ".cs",
+   "line": 8,
+   "kind": "using",
+   "namespace": "Nop.Services.Common",
+   "types": [
+    "IGenericAttributeService"
+   ],
+   "first_use_line": 28,
+   "internal_types": [],
+   "pair_weight": 219,
+   "snippet": [
+    "8: using Nop.Services.Common;",
+    "28: private readonly IGenericAttributeService _genericAttributeService;",
+    "54: IGenericAttributeService genericAttributeService,"
+   ]
+  },
+  {
+   "src": "Widgets.GoogleAnalytics",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Widgets.GoogleAnalytics/Events.cs",
+   "ext": ".cs",
+   "line": 4,
+   "kind": "using",
+   "namespace": "Nop.Core.Domain.Logging",
+   "types": [
+    "LogLevel"
+   ],
+   "first_use_line": 164,
+   "internal_types": [],
+   "pair_weight": 53,
+   "snippet": [
+    "4: using Nop.Core.Domain.Logging;",
+    "164: await _logger.InsertLogAsync(LogLevel.Error, \"Google Analytics. Error canceling transaction from server side\", ex.ToString());"
+   ]
+  },
+  {
+   "src": "Widgets.FacebookPixel",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Widgets.FacebookPixel/Controllers/FacebookPixelController.cs",
+   "ext": ".cs",
+   "line": 24,
+   "kind": "using",
+   "namespace": "Nop.Web.Framework.Validators",
+   "types": [
+    "ValidateAttribute"
+   ],
+   "first_use_line": 273,
+   "internal_types": [],
+   "pair_weight": 90,
+   "snippet": [
+    "24: using Nop.Web.Framework.Validators;"
+   ]
+  },
+  {
+   "src": "Tax.Avalara",
+   "dst": "core",
+   "file": "src/Plugins/Nop.Plugin.Tax.Avalara/Services/TaxTransactionLogService.cs",
+   "ext": ".cs",
+   "line": 1,
+   "kind": "using",
+   "namespace": "Nop.Core",
+   "types": [
+    "IPagedList"
+   ],
+   "first_use_line": 41,
+   "internal_types": [],
+   "pair_weight": 243,
+   "snippet": [
+    "1: using Nop.Core;",
+    "41: public async Task<IPagedList<TaxTransactionLog>> GetTaxTransactionLogAsync(int? customerId = null,"
+   ]
+  }
+ ]
+}

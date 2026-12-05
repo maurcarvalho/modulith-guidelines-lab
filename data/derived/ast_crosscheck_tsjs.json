@@ -1,0 +1,664 @@
+{
+ "backstage": {
+  "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+  "parser": "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+  "files_parsed": 5435,
+  "files_with_syntax_errors": 5,
+  "tree_sites_by_kind": {
+   "dynamic": 67,
+   "export": 31,
+   "import": 5759,
+   "require": 242
+  },
+  "cross_module_sites": {
+   "scan": 6097,
+   "tree": 6099,
+   "only_scan": 0,
+   "only_tree": 2
+  },
+  "edges": {
+   "scan": 1624,
+   "tree": 1626,
+   "both": 1624,
+   "only_scan": 0,
+   "only_tree": 2,
+   "jaccard": 0.9988
+  },
+  "only_scan": [],
+  "only_tree": [
+   {
+    "from": "@backstage/cli-node",
+    "to": "@backstage/cli",
+    "sites": 1,
+    "examples": [
+     [
+      "packages/cli-node/.eslintrc.js",
+      17,
+      "@backstage/cli/config/eslint-factory"
+     ]
+    ]
+   },
+   {
+    "from": "@backstage/ui",
+    "to": "@backstage/cli",
+    "sites": 1,
+    "examples": [
+     [
+      "packages/ui/.eslintrc.js",
+      2,
+      "@backstage/cli/config/eslint-factory"
+     ]
+    ]
+   }
+  ],
+  "site_only_scan": [],
+  "site_only_tree": [
+   [
+    "packages/cli-node/.eslintrc.js",
+    "@backstage/cli/config/eslint-factory",
+    1
+   ],
+   [
+    "packages/ui/.eslintrc.js",
+    "@backstage/cli/config/eslint-factory",
+    1
+   ]
+  ],
+  "metrics": {
+   "frozen": {
+    "violations": 100,
+    "cycles": 2,
+    "largest_cycle_size": 74,
+    "dependency_attraction": 0.9825
+   },
+   "tree": {
+    "violations": 100,
+    "cycles": 2,
+    "largest_cycle_size": 74,
+    "dependency_attraction": 0.9913
+   }
+  },
+  "metrics_changed": [
+   "dependency_attraction"
+  ]
+ },
+ "ghost": {
+  "sha": "6e15b9d5bcceffcfef78e488f30692ce370ba928",
+  "parser": "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+  "files_parsed": 3930,
+  "files_with_syntax_errors": 12,
+  "tree_sites_by_kind": {
+   "dynamic": 11,
+   "export": 3,
+   "import": 1566,
+   "require": 17,
+   "require_resolve": 3
+  },
+  "cross_module_sites": {
+   "scan": 1602,
+   "tree": 1600,
+   "only_scan": 2,
+   "only_tree": 0
+  },
+  "edges": {
+   "scan": 53,
+   "tree": 53,
+   "both": 53,
+   "only_scan": 0,
+   "only_tree": 0,
+   "jaccard": 1.0
+  },
+  "only_scan": [],
+  "only_tree": [],
+  "site_only_scan": [
+   [
+    "ghost/core/core/server/services/custom-redirects/validation.js",
+    "@tryghost/adapter-base-redirects",
+    1
+   ],
+   [
+    "ghost/core/core/server/services/route-settings/dynamic-routing-service.js",
+    "@tryghost/adapter-base-route-settings",
+    1
+   ]
+  ],
+  "site_only_tree": [],
+  "metrics": {
+   "frozen": {
+    "violations": 0,
+    "cycles": 0,
+    "largest_cycle_size": 0,
+    "dependency_attraction": 0.1765
+   },
+   "tree": {
+    "violations": 0,
+    "cycles": 0,
+    "largest_cycle_size": 0,
+    "dependency_attraction": 0.1765
+   }
+  },
+  "metrics_changed": []
+ },
+ "kibana": {
+  "sha": "e637780dd067ba174b6223065da80671b96c6367",
+  "parser": "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+  "files_parsed": 63264,
+  "files_with_syntax_errors": 508,
+  "tree_sites_by_kind": {
+   "dynamic": 108,
+   "export": 752,
+   "import": 84743,
+   "require": 222
+  },
+  "cross_module_sites": {
+   "scan": 85859,
+   "tree": 85825,
+   "only_scan": 43,
+   "only_tree": 9
+  },
+  "edges": {
+   "scan": 11827,
+   "tree": 11816,
+   "both": 11812,
+   "only_scan": 15,
+   "only_tree": 4,
+   "jaccard": 0.9984
+  },
+  "only_scan": [
+   {
+    "from": "@kbn/esql-scripts",
+    "to": "@kbn/i18n",
+    "sites": 6,
+    "examples": [
+     [
+      "src/platform/packages/private/kbn-esql-scripts/definitions/generate_function_definitions.ts",
+      371,
+      "@kbn/i18n"
+     ],
+     [
+      "src/platform/packages/private/kbn-esql-scripts/definitions/generate_function_definitions.ts",
+      444,
+      "@kbn/i18n"
+     ],
+     [
+      "src/platform/packages/private/kbn-esql-scripts/definitions/generate_function_definitions.ts",
+      510,
+      "@kbn/i18n"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core-chrome-app-menu",
+    "to": "@kbn/core",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/packages/chrome/app-menu/core-chrome-app-menu/src/app_menu.tsx",
+      33,
+      "@kbn/core/public"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core-chrome-browser",
+    "to": "@kbn/core",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/packages/chrome/browser/src/contracts.ts",
+      133,
+      "@kbn/core/public"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core-chrome-browser",
+    "to": "@kbn/shared-ux-utility",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/packages/chrome/browser/src/contracts.ts",
+      162,
+      "@kbn/shared-ux-utility"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core-deprecations-server",
+    "to": "@kbn/i18n",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/packages/deprecations/server/src/contracts.ts",
+      32,
+      "@kbn/i18n"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core-plugins-server",
+    "to": "@kbn/core",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/packages/plugins/server/src/types.ts",
+      77,
+      "@kbn/core/server"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/dependency-usage",
+    "to": "@kbn/projects-solutions-groups",
+    "sites": 1,
+    "examples": [
+     [
+      "packages/kbn-dependency-usage/src/dependency_graph/common/constants.ts",
+      11,
+      "@kbn/projects-solutions-groups"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/eslint-plugin-imports",
+    "to": "@kbn/code-editor",
+    "sites": 1,
+    "examples": [
+     [
+      "packages/kbn-eslint-plugin-imports/src/rules/no_direct_monaco_import.ts",
+      31,
+      "@kbn/code-editor"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/esql-utils",
+    "to": "@kbn/fleet-plugin",
+    "sites": 1,
+    "examples": [
+     [
+      "src/platform/packages/shared/kbn-esql-utils/src/utils/callbacks/sources.ts",
+      73,
+      "@kbn/fleet-plugin/common"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/object-versioning-utils",
+    "to": "@kbn/object-versioning",
+    "sites": 1,
+    "examples": [
+     [
+      "src/platform/packages/shared/kbn-object-versioning-utils/lib/validate_version.ts",
+      10,
+      "@kbn/object-versioning"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/observability-shared-plugin",
+    "to": "@kbn/react-kibana-mount",
+    "sites": 1,
+    "examples": [
+     [
+      "x-pack/solutions/observability/plugins/observability_shared/public/components/header_menu/header_menu_portal.tsx",
+      10,
+      "@kbn/react-kibana-mount"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/react-kibana-context-root",
+    "to": "@kbn/core-chrome-layout-constants",
+    "sites": 1,
+    "examples": [
+     [
+      "src/platform/packages/shared/react/kibana_context/root/eui_provider.tsx",
+      18,
+      "@kbn/core-chrome-layout-constants"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/security-solution-plugin",
+    "to": "@kbn/security-solution-serverless",
+    "sites": 1,
+    "examples": [
+     [
+      "x-pack/solutions/security/plugins/security_solution/scripts/telemetry/build_ebt_data_view.ts",
+      15,
+      "@kbn/security-solution-serverless/server/telemetry/event_based_telemetry"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/securitysolution-autocomplete",
+    "to": "@kbn/core",
+    "sites": 1,
+    "examples": [
+     [
+      "x-pack/solutions/security/packages/kbn-securitysolution-autocomplete/src/field_value_lists/index.tsx",
+      21,
+      "@kbn/core/public"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/securitysolution-list-api",
+    "to": "@kbn/core",
+    "sites": 1,
+    "examples": [
+     [
+      "x-pack/solutions/security/packages/kbn-securitysolution-list-api/src/types.ts",
+      18,
+      "@kbn/core/public"
+     ]
+    ]
+   }
+  ],
+  "only_tree": [
+   {
+    "from": "@kbn/alerts-ui-shared",
+    "to": "@kbn/response-ops-form-generator",
+    "sites": 1,
+    "examples": [
+     [
+      "src/platform/packages/shared/kbn-alerts-ui-shared/src/common/utils/action_type_model_utils.ts",
+      126,
+      "@kbn/response-ops-form-generator"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/content-management-storybook",
+    "to": "@kbn/content-list-mock-data",
+    "sites": 1,
+    "examples": [
+     [
+      "src/platform/packages/shared/content-management/kbn-content-management-storybook/index.ts",
+      58,
+      "@kbn/content-list-mock-data"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core",
+    "to": "@kbn/core-analytics-browser",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/public/index.ts",
+      144,
+      "@kbn/core-analytics-browser"
+     ]
+    ]
+   },
+   {
+    "from": "@kbn/core",
+    "to": "@kbn/core-analytics-server",
+    "sites": 1,
+    "examples": [
+     [
+      "src/core/server/index.ts",
+      542,
+      "@kbn/core-analytics-server"
+     ]
+    ]
+   }
+  ],
+  "site_only_scan": [
+   [
+    "packages/kbn-dependency-usage/src/dependency_graph/common/constants.ts",
+    "@kbn/projects-solutions-groups",
+    1
+   ],
+   [
+    "packages/kbn-eslint-plugin-imports/src/rules/no_direct_monaco_import.ts",
+    "@kbn/code-editor",
+    1
+   ],
+   [
+    "src/core/packages/chrome/app-menu/core-chrome-app-menu/src/app_menu.tsx",
+    "@kbn/core-chrome-app-menu-components",
+    1
+   ],
+   [
+    "src/core/packages/chrome/app-menu/core-chrome-app-menu/src/app_menu.tsx",
+    "@kbn/core/public",
+    1
+   ],
+   [
+    "src/core/packages/chrome/browser/src/contracts.ts",
+    "@kbn/core-chrome-app-menu-components",
+    1
+   ],
+   [
+    "src/core/packages/chrome/browser/src/contracts.ts",
+    "@kbn/core/public",
+    1
+   ],
+   [
+    "src/core/packages/chrome/browser/src/contracts.ts",
+    "@kbn/shared-ux-utility",
+    1
+   ],
+   [
+    "src/core/packages/deprecations/server/src/contracts.ts",
+    "@kbn/i18n",
+    1
+   ],
+   [
+    "src/core/packages/http/server/src/http_contract.ts",
+    "@kbn/config-schema",
+    4
+   ],
+   [
+    "src/core/packages/http/server/src/router/route.ts",
+    "@kbn/config-schema",
+    1
+   ],
+   [
+    "src/core/packages/plugins/server/src/types.ts",
+    "@kbn/config-schema",
+    1
+   ],
+   [
+    "src/core/packages/plugins/server/src/types.ts",
+    "@kbn/core/server",
+    1
+   ],
+   [
+    "src/platform/packages/private/kbn-esql-scripts/definitions/generate_function_definitions.ts",
+    "@kbn/i18n",
+    5
+   ],
+   [
+    "src/platform/packages/private/kbn-esql-scripts/documentation/generate_esql_command_docs.ts",
+    "@kbn/i18n",
+    1
+   ],
+   [
+    "src/platform/packages/private/kbn-repo-packages/modern/package.js",
+    "@kbn/projects-solutions-groups",
+    7
+   ],
+   [
+    "src/platform/packages/shared/kbn-esql-utils/src/utils/callbacks/sources.ts",
+    "@kbn/fleet-plugin/common",
+    1
+   ],
+   [
+    "src/platform/packages/shared/kbn-object-versioning-utils/lib/validate_version.ts",
+    "@kbn/object-versioning",
+    1
+   ],
+   [
+    "src/platform/packages/shared/kbn-user-profile-components/src/services.tsx",
+    "@kbn/react-kibana-mount",
+    1
+   ],
+   [
+    "src/platform/packages/shared/kbn-workflows/scripts/generate_es_connectors/generate_es_connectors.ts",
+    "@kbn/zod/v4",
+    1
+   ],
+   [
+    "src/platform/packages/shared/kbn-workflows/scripts/generate_kibana_connectors/generate_kibana_connectors.ts",
+    "@kbn/zod/v4",
+    1
+   ],
+   [
+    "src/platform/packages/shared/react/kibana_context/root/eui_provider.tsx",
+    "@kbn/core-chrome-layout-constants",
+    1
+   ],
+   [
+    "src/platform/plugins/private/event_annotation/server/fetch_event_annotations/index.ts",
+    "@kbn/core/server",
+    1
+   ],
+   [
+    "x-pack/platform/plugins/shared/event_log/scripts/create_schemas.js",
+    "@kbn/config-schema",
+    2
+   ],
+   [
+    "x-pack/solutions/observability/plugins/observability_shared/public/components/header_menu/header_menu_portal.tsx",
+    "@kbn/react-kibana-mount",
+    1
+   ],
+   [
+    "x-pack/solutions/security/packages/kbn-securitysolution-autocomplete/src/field_value_lists/index.tsx",
+    "@kbn/core/public",
+    1
+   ],
+   [
+    "x-pack/solutions/security/packages/kbn-securitysolution-autocomplete/src/hooks/use_field_value_autocomplete/index.ts",
+    "@kbn/kql/public",
+    1
+   ],
+   [
+    "x-pack/solutions/security/packages/kbn-securitysolution-list-api/src/types.ts",
+    "@kbn/core/public",
+    1
+   ],
+   [
+    "x-pack/solutions/security/plugins/security_solution/scripts/extract_tactics_techniques_mitre.js",
+    "@kbn/i18n",
+    1
+   ],
+   [
+    "x-pack/solutions/security/plugins/security_solution/scripts/telemetry/build_ebt_data_view.ts",
+    "@kbn/security-solution-serverless/server/telemetry/event_based_telemetry",
+    1
+   ]
+  ],
+  "site_only_tree": [
+   [
+    "src/core/public/index.ts",
+    "@kbn/core-analytics-browser",
+    1
+   ],
+   [
+    "src/core/server/index.ts",
+    "@kbn/core-analytics-server",
+    1
+   ],
+   [
+    "src/platform/packages/shared/content-management/kbn-content-management-storybook/index.ts",
+    "@kbn/content-list-mock-data",
+    1
+   ],
+   [
+    "src/platform/packages/shared/kbn-alerts-ui-shared/src/common/utils/action_type_model_utils.ts",
+    "@kbn/response-ops-form-generator",
+    1
+   ],
+   [
+    "src/platform/packages/shared/shared-ux/code_editor/impl/index.tsx",
+    "@kbn/monaco",
+    2
+   ],
+   [
+    "src/platform/plugins/shared/dashboard/public/dashboard_api/layout_manager/types.ts",
+    "@kbn/controls-schemas",
+    1
+   ],
+   [
+    "x-pack/platform/packages/shared/file-upload/file_upload_manager/file_manager.ts",
+    "@kbn/core/public",
+    1
+   ],
+   [
+    "x-pack/platform/plugins/shared/osquery/public/shared_imports.ts",
+    "@kbn/kibana-react-plugin/public",
+    1
+   ]
+  ],
+  "metrics": {
+   "frozen": {
+    "violations": 1,
+    "violations_full_graph": 103,
+    "cycles": 3,
+    "largest_cycle_size": 368,
+    "dependency_attraction": 0.3585
+   },
+   "tree": {
+    "violations": 0,
+    "violations_full_graph": 90,
+    "cycles": 1,
+    "largest_cycle_size": 47,
+    "dependency_attraction": 0.3569
+   }
+  },
+  "metrics_changed": [
+   "cycles",
+   "dependency_attraction",
+   "largest_cycle_size",
+   "violations",
+   "violations_full_graph"
+  ]
+ },
+ "outline": {
+  "sha": "452961ee6b48e42a79c88307683276e74169dbfe",
+  "parser": "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+  "files_parsed": 1006,
+  "files_with_syntax_errors": 21,
+  "tree_sites_by_kind": {
+   "import": 524
+  },
+  "cross_module_sites": {
+   "scan": 524,
+   "tree": 524,
+   "only_scan": 0,
+   "only_tree": 0
+  },
+  "edges": {
+   "scan": 25,
+   "tree": 25,
+   "both": 25,
+   "only_scan": 0,
+   "only_tree": 0,
+   "jaccard": 1.0
+  },
+  "only_scan": [],
+  "only_tree": [],
+  "site_only_scan": [],
+  "site_only_tree": [],
+  "metrics": {
+   "frozen": {
+    "violations": null,
+    "cycles": 1,
+    "largest_cycle_size": 5,
+    "dependency_attraction": 0.875
+   },
+   "tree": {
+    "violations": null,
+    "cycles": 1,
+    "largest_cycle_size": 5,
+    "dependency_attraction": 0.875
+   }
+  },
+  "metrics_changed": []
+ }
+}

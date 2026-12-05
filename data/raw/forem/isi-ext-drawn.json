@@ -1,0 +1,483 @@
+{
+ "seed": 20261118,
+ "drawn": [
+  {
+   "pair": "organizations->core",
+   "file": "app/workers/organizations/verify_custom_domain_worker.rb",
+   "tsv_line": 10,
+   "const": "Organization",
+   "text": "organization = Organization.find_by(id: organization_id)"
+  },
+  {
+   "pair": "admin->settings",
+   "file": "app/controllers/admin/org_features_controller.rb",
+   "tsv_line": 73,
+   "const": "Settings::General",
+   "text": "::Settings::General.org_features_cta_url = params[:cta_url]"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/controllers/incoming_webhooks/mailchimp_unsubscribes_controller.rb",
+   "tsv_line": 31,
+   "const": "Settings::General",
+   "text": "key = LIST_MAPPINGS.keys.detect { |k| Settings::General.public_send(k) == list_id }"
+  },
+  {
+   "pair": "admin->settings",
+   "file": "app/views/admin/settings/forms/_user_experience.html.erb",
+   "tsv_line": 1,
+   "const": "Settings::UserExperience",
+   "text": "<%= form_for(Settings::UserExperience.new,"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/controllers/video_states_controller.rb",
+   "tsv_line": 31,
+   "const": "Settings::General",
+   "text": "params[:key] == Settings::General.video_encoder_key"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/queries/admin/users_query.rb",
+   "tsv_line": 76,
+   "const": "Constants::Role::ALL_ROLES_LABELS_TO_WHERE_CLAUSE",
+   "text": "def self.filter_roles(relation:, roles:, role_map: Constants::Role::ALL_ROLES_LABELS_TO_WHERE_CLAUSE)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/queries/admin/users_query.rb",
+   "tsv_line": 90,
+   "const": "Role",
+   "text": "condition += \" AND #{Role.table_name}.resource_type IS NULL\""
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/user_queries_controller.rb",
+   "tsv_line": 65,
+   "const": "UserQueryExecutor",
+   "text": "executor = UserQueryExecutor.new(@user_query, limit: limit)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/services/slack/messengers/article_published.rb",
+   "tsv_line": 20,
+   "const": "Settings::General",
+   "text": "\"channel\" => Settings::General.article_published_slack_channel,"
+  },
+  {
+   "pair": "spam->core",
+   "file": "app/services/spam/handler.rb",
+   "tsv_line": 162,
+   "const": "Comment",
+   "text": "other_comments = Comment.where(\"created_at > ?\", 48.hours.ago)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/pages_controller.rb",
+   "tsv_line": 23,
+   "const": "PageTemplate",
+   "text": "@page_template = PageTemplate.find_by(id: page_template_id)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/badge_automations_controller.rb",
+   "tsv_line": 11,
+   "const": "ScheduledAutomation",
+   "text": "@automations = ScheduledAutomation"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/community_bots_controller.rb",
+   "tsv_line": 38,
+   "const": "User",
+   "text": "@bot = User.new(bot_params)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/services/admin/charts_data.rb",
+   "tsv_line": 12,
+   "const": "Comment",
+   "text": "grouped_comments = Comment.where(created_at: period).group(\"DATE(created_at)\").size"
+  },
+  {
+   "pair": "organizations->core",
+   "file": "app/workers/organizations/recompile_pages_worker.rb",
+   "tsv_line": 10,
+   "const": "FeatureFlag",
+   "text": "return unless FeatureFlag.enabled?(:org_readme, FeatureFlag::Actor[organization])"
+  },
+  {
+   "pair": "users->core",
+   "file": "app/services/users/delete_comments.rb",
+   "tsv_line": 14,
+   "const": "EdgeCache::BustUser",
+   "text": "EdgeCache::BustUser.call(user)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/settings/forms/_emails.html.erb",
+   "tsv_line": 12,
+   "const": "Constants::Settings::General",
+   "text": "placeholder: Constants::Settings::General.details[:contact_email][:placeholder] %>"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/organization_memberships_controller.rb",
+   "tsv_line": 80,
+   "const": "OrganizationMembership",
+   "text": "organization_membership = OrganizationMembership.find(params[:id])"
+  },
+  {
+   "pair": "organizations->core",
+   "file": "app/workers/organizations/delete_worker.rb",
+   "tsv_line": 8,
+   "const": "Organization",
+   "text": "org = Organization.find_by(id: organization_id)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/views/community/index.html.erb",
+   "tsv_line": 11,
+   "const": "Settings::General",
+   "text": "<%= Settings::General.social_media_handles[\"twitter\"] %>"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/controllers/subforems_controller.rb",
+   "tsv_line": 331,
+   "const": "Settings::UserExperience",
+   "text": "Settings::UserExperience.set_feed_style(params[:feed_style], subforem_id: @subforem.id)"
+  },
+  {
+   "pair": "articles->core",
+   "file": "app/workers/articles/detect_code_block_languages_worker.rb",
+   "tsv_line": 16,
+   "const": "EdgeCache::BustArticle",
+   "text": "EdgeCache::BustArticle.call(article)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/views/layouts/application.html.erb",
+   "tsv_line": 37,
+   "const": "Settings::General",
+   "text": "<%= optimized_image_url(Settings::General.logo_png, width: 128, fetch_format: \"png\") %>"
+  },
+  {
+   "pair": "feeds->core",
+   "file": "app/models/feeds/import_log.rb",
+   "tsv_line": 2,
+   "const": "ApplicationRecord",
+   "text": "class ImportLog < ApplicationRecord"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/services/tag_moderators/add_trusted_role.rb",
+   "tsv_line": 15,
+   "const": "Settings::General",
+   "text": "Settings::General.mailchimp_api_key.present? &&"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/community_bots_controller.rb",
+   "tsv_line": 84,
+   "const": "User",
+   "text": "User"
+  },
+  {
+   "pair": "broadcasts->core",
+   "file": "app/services/broadcasts/welcome_notification/generator.rb",
+   "tsv_line": 175,
+   "const": "Broadcast",
+   "text": "Broadcast.active.find_by!(title: I18n.t(\"services.broadcasts.welcome_notification.generator.welcome\","
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/pages_controller.rb",
+   "tsv_line": 47,
+   "const": "PageTemplate",
+   "text": "@page_templates = PageTemplate.order(:name)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/concepts/show.html.erb",
+   "tsv_line": 43,
+   "const": "Comment",
+   "text": "<% elsif membership.record_type == \"Comment\" %>"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/views/community/index.html.erb",
+   "tsv_line": 31,
+   "const": "Settings::Community",
+   "text": "<% if Settings::Community.community_description.present? %>"
+  },
+  {
+   "pair": "broadcasts->core",
+   "file": "app/services/broadcasts/welcome_notification/generator.rb",
+   "tsv_line": 135,
+   "const": "Broadcast",
+   "text": "@customize_feed_broadcast ||= Broadcast.active.find_by!(title: I18n.t("
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/services/admin/charts_data.rb",
+   "tsv_line": 13,
+   "const": "Reaction",
+   "text": "grouped_reactions = Reaction.where(created_at: period).group(\"DATE(created_at)\").size"
+  },
+  {
+   "pair": "tags->core",
+   "file": "app/queries/tags/suggested_for_onboarding.rb",
+   "tsv_line": 23,
+   "const": "Tag",
+   "text": "@suggested_tags ||= Tag.suggested_for_onboarding.order(\"hotness_score DESC\")"
+  },
+  {
+   "pair": "core->articles",
+   "file": "app/models/article.rb",
+   "tsv_line": 965,
+   "const": "Articles::GenerateSummaryWorker",
+   "text": "Articles::GenerateSummaryWorker.perform_async(id)"
+  },
+  {
+   "pair": "admin->settings",
+   "file": "app/views/admin/settings/forms/_api_tokens.html.erb",
+   "tsv_line": 1,
+   "const": "Settings::General",
+   "text": "<%= form_for(Settings::General.new,"
+  },
+  {
+   "pair": "broadcasts->settings",
+   "file": "app/workers/broadcasts/send_welcome_notifications_worker.rb",
+   "tsv_line": 19,
+   "const": "Settings::General",
+   "text": "[Settings::General.welcome_notifications_live_at, 8.days.ago].max"
+  },
+  {
+   "pair": "admin->users",
+   "file": "app/controllers/admin/users_controller.rb",
+   "tsv_line": 234,
+   "const": "Users::RemoveRole",
+   "text": "response = ::Users::RemoveRole.call("
+  },
+  {
+   "pair": "users->core",
+   "file": "app/workers/users/bust_profile_details_cache_worker.rb",
+   "tsv_line": 7,
+   "const": "EdgeCache::PurgeByKey",
+   "text": "EdgeCache::PurgeByKey.call(user.profile_details_record_key, fallback_paths: user.profile_cache_bust_paths)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/profile_fields/_profile_field_form.html.erb",
+   "tsv_line": 18,
+   "const": "ProfileField",
+   "text": "<%= form.select :display_area, options_for_select(ProfileField.display_areas.keys, form.object.display_area), {}, { class: \"crayons-select\" } %>"
+  },
+  {
+   "pair": "articles->settings",
+   "file": "app/queries/articles/api_search_query.rb",
+   "tsv_line": 49,
+   "const": "Settings::UserExperience",
+   "text": ".where(\"score >= ?\", Settings::UserExperience.index_minimum_score)"
+  },
+  {
+   "pair": "mentions->core",
+   "file": "app/workers/mentions/create_all_worker.rb",
+   "tsv_line": 7,
+   "const": "Comment",
+   "text": "return if [\"Comment\"].none?(notifiable_type)"
+  },
+  {
+   "pair": "spam->core",
+   "file": "app/workers/spam/reaction_ring_detection_worker.rb",
+   "tsv_line": 11,
+   "const": "User",
+   "text": "user = User.find_by(id: user_id)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/settings/forms/_smtp.html.erb",
+   "tsv_line": 16,
+   "const": "ForemInstance",
+   "text": "<%= ForemInstance.email %>"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/views/mailers/organization_membership_notification_mailer/member_added_email.html.erb",
+   "tsv_line": 10,
+   "const": "Settings::Community",
+   "text": "<%= t(\"mailers.organization_membership_notification_mailer.what_is_organization\", community: Settings::Community.community_name) %>"
+  },
+  {
+   "pair": "moderator->core",
+   "file": "app/workers/moderator/banish_user_worker.rb",
+   "tsv_line": 9,
+   "const": "User",
+   "text": "admin = User.find(admin_id)"
+  },
+  {
+   "pair": "notifications->core",
+   "file": "app/services/notifications/subforem_change_notification/send.rb",
+   "tsv_line": 40,
+   "const": "Subforem",
+   "text": "old_subforem = Subforem.find_by(id: old_subforem_id)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/views/onboardings/_task_card.html.erb",
+   "tsv_line": 2,
+   "const": "Settings::General",
+   "text": "<%= Settings::General.logo_png %>"
+  },
+  {
+   "pair": "podcasts->core",
+   "file": "app/services/podcasts/get_episode.rb",
+   "tsv_line": 32,
+   "const": "PodcastEpisodes::UpdateMediaUrlWorker",
+   "text": "PodcastEpisodes::UpdateMediaUrlWorker.perform_async(episode.id, item_data.enclosure_url) if need_url_update"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/pages_controller.rb",
+   "tsv_line": 14,
+   "const": "Page::TERMS_SLUG",
+   "text": "@terms = Page.find_by(slug: Page::TERMS_SLUG)"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/controllers/admin/users_controller.rb",
+   "tsv_line": 307,
+   "const": "User",
+   "text": "user = User.find(params[:id])"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/services/mailchimp/bot.rb",
+   "tsv_line": 139,
+   "const": "Settings::General",
+   "text": "permanent_delete_from_mailchimp(Settings::General.mailchimp_newsletter_id)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/helpers/authentication_helper.rb",
+   "tsv_line": 79,
+   "const": "Settings::Authentication",
+   "text": "state == \"new-user\" && !Settings::Authentication.allow_email_password_registration && !display_social_login?(:forem)"
+  },
+  {
+   "pair": "admin->articles",
+   "file": "app/controllers/admin/tools_controller.rb",
+   "tsv_line": 30,
+   "const": "Articles::Feeds::VariantAssembler",
+   "text": "config = Articles::Feeds::VariantAssembler"
+  },
+  {
+   "pair": "organizations->core",
+   "file": "app/workers/organizations/delete_worker.rb",
+   "tsv_line": 18,
+   "const": "EdgeCache::BustUser",
+   "text": "EdgeCache::BustUser.call(user)"
+  },
+  {
+   "pair": "core->settings",
+   "file": "app/controllers/page_views_controller.rb",
+   "tsv_line": 51,
+   "const": "Settings::General",
+   "text": "Settings::General.algolia_api_key.present?"
+  },
+  {
+   "pair": "organizations->core",
+   "file": "app/workers/organizations/verify_custom_domain_worker.rb",
+   "tsv_line": 32,
+   "const": "Organization",
+   "text": "organization.update_columns(tls_status: Organization.tls_statuses[:failed])"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/settings/forms/_monetization.html.erb",
+   "tsv_line": 5,
+   "const": "Constants::Settings::General",
+   "text": "<%= admin_config_description Constants::Settings::General.details[:stripe_api_key][:description] %>"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/overview/index.html.erb",
+   "tsv_line": 4,
+   "const": "ForemInstance",
+   "text": "<%= ForemInstance.deployed_at %>"
+  },
+  {
+   "pair": "admin->settings",
+   "file": "app/views/admin/settings/forms/_user_experience.html.erb",
+   "tsv_line": 32,
+   "const": "Settings::UserExperience::COVER_IMAGE_FITS",
+   "text": "options_for_select(Settings::UserExperience::COVER_IMAGE_FITS, Settings::UserExperience.cover_image_fit),"
+  },
+  {
+   "pair": "users->core",
+   "file": "app/services/users/update.rb",
+   "tsv_line": 64,
+   "const": "Profile",
+   "text": "Profile.transaction do"
+  }
+ ],
+ "rejected": [
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/settings/forms/_authentication.html.erb",
+   "tsv_line": 22,
+   "const": "Email",
+   "text": "<%= crayons_icon_tag(:checkmark, class: \"admin-config-checkmark\", title: \"Email enabled\") %>",
+   "reason": "constant matched inside a UI title string"
+  },
+  {
+   "pair": "notifications->core",
+   "file": "app/services/notifications/welcome_notification/send.rb",
+   "tsv_line": 2,
+   "const": "WelcomeNotification",
+   "text": "module WelcomeNotification",
+   "reason": "namespace declaration matched as a reference to an unrelated constant"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/response_templates/_form.html.erb",
+   "tsv_line": 3,
+   "const": "Email",
+   "text": "<% type_of_options = [[\"Trusted User Comment\", \"mod_comment\"], [\"Personal Comment\", \"personal_comment\"], %w[Email email_reply], [\"Abuse Report Email\", \"abuse_report_email_reply\"]] %>",
+   "reason": "constant matched inside a UI option label"
+  },
+  {
+   "pair": "notifications->core",
+   "file": "app/workers/notifications/mention_worker.rb",
+   "tsv_line": 1,
+   "const": "Notifications",
+   "text": "module Notifications",
+   "reason": "namespace declaration, not a reference"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/privileged_reactions/index.html.erb",
+   "tsv_line": 2,
+   "const": "User",
+   "text": "<%= f.search_field :user_username_cont, aria: { label: \"Search\" }, placeholder: \"User\", class: \"crayons-textfield\" %>",
+   "reason": "constant matched inside a UI placeholder string"
+  },
+  {
+   "pair": "spam->core",
+   "file": "app/services/spam/reaction_ring_detector.rb",
+   "tsv_line": 178,
+   "const": "User",
+   "text": "content: \"User detected as part of reaction ring. Reputation modifier halved to #{new_modifier}.\"",
+   "reason": "constant matched inside a prose string"
+  },
+  {
+   "pair": "admin->core",
+   "file": "app/views/admin/welcome/index.html.erb",
+   "tsv_line": 2,
+   "const": "Welcome",
+   "text": "<%= link_to \"Create A New Welcome Thread\", admin_welcome_index_path, method: :post, class: \"crayons-btn ml-auto\" %>",
+   "reason": "constant matched inside a link label"
+  }
+ ]
+}

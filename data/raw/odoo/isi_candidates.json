@@ -1,0 +1,212 @@
+{
+ "repo": "odoo/odoo",
+ "url": "https://github.com/odoo/odoo.git",
+ "sha": "76573511fd58dac5bc0bcb0944c8ae809e82ea3c",
+ "clone_date": "2026-07-17",
+ "seed": 20261118,
+ "design": "two-stage: pair drawn without replacement proportional to import-site weight over all named->named edges, then one uniform site within the pair; sites are non-test by construction (tests excluded from the graph)",
+ "frame_pairs": 426,
+ "frame_sites": 762,
+ "sites": [
+  {
+   "src": "website_livechat",
+   "dst": "mail",
+   "pair_sites": 6,
+   "declared_direct": false,
+   "file": "addons/website_livechat/controllers/webclient.py",
+   "imported": "odoo.addons.mail.controllers.webclient",
+   "line_number": 3,
+   "line_contents": "from odoo.addons.mail.controllers.webclient import WebclientController"
+  },
+  {
+   "src": "l10n_gq",
+   "dst": "account",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/l10n_gq/models/template_gq.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 2,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  },
+  {
+   "src": "pos_online_payment",
+   "dst": "payment",
+   "pair_sites": 1,
+   "declared_direct": false,
+   "file": "addons/pos_online_payment/controllers/payment_portal.py",
+   "imported": "odoo.addons.payment.controllers.portal",
+   "line_number": 9,
+   "line_contents": "from odoo.addons.payment.controllers import portal as payment_portal"
+  },
+  {
+   "src": "l10n_it_edi",
+   "dst": "account_edi_proxy_client",
+   "pair_sites": 1,
+   "declared_direct": true,
+   "file": "addons/l10n_it_edi/models/account_move.py",
+   "imported": "odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user",
+   "line_number": 20,
+   "line_contents": "from odoo.addons.account_edi_proxy_client.models.account_edi_proxy_user import AccountEdiProxyError"
+  },
+  {
+   "src": "payment_stripe",
+   "dst": "payment",
+   "pair_sites": 9,
+   "declared_direct": true,
+   "file": "addons/payment_stripe/controllers/main.py",
+   "imported": "odoo.addons.payment.utils",
+   "line_number": 15,
+   "line_contents": "from odoo.addons.payment import utils as payment_utils"
+  },
+  {
+   "src": "l10n_ar",
+   "dst": "account",
+   "pair_sites": 4,
+   "declared_direct": true,
+   "file": "addons/l10n_ar/models/account_chart_template.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 5,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  },
+  {
+   "src": "l10n_bf",
+   "dst": "account",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/l10n_bf/models/template_bf.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 2,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  },
+  {
+   "src": "l10n_in",
+   "dst": "iap",
+   "pair_sites": 1,
+   "declared_direct": true,
+   "file": "addons/l10n_in/models/iap_account.py",
+   "imported": "odoo.addons.iap",
+   "line_number": 2,
+   "line_contents": "from odoo.addons.iap import jsonrpc"
+  },
+  {
+   "src": "l10n_de",
+   "dst": "account",
+   "pair_sites": 3,
+   "declared_direct": true,
+   "file": "addons/l10n_de/models/template_de_skr04.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 3,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  },
+  {
+   "src": "crm",
+   "dst": "base",
+   "pair_sites": 1,
+   "declared_direct": false,
+   "file": "addons/crm/models/ir_config_parameter.py",
+   "imported": "odoo.addons.base.models.ir_model",
+   "line_number": 5,
+   "line_contents": "from odoo.addons.base.models.ir_model import MODULE_UNINSTALL_FLAG"
+  },
+  {
+   "src": "l10n_km",
+   "dst": "account",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/l10n_km/models/template_km.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 2,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  },
+  {
+   "src": "payment_aps",
+   "dst": "payment",
+   "pair_sites": 5,
+   "declared_direct": true,
+   "file": "addons/payment_aps/__init__.py",
+   "imported": "odoo.addons.payment",
+   "line_number": 6,
+   "line_contents": "from odoo.addons.payment import setup_provider, reset_payment_provider"
+  },
+  {
+   "src": "l10n_tr_nilvera_edispatch",
+   "dst": "account_edi_ubl_cii",
+   "pair_sites": 1,
+   "declared_direct": false,
+   "file": "addons/l10n_tr_nilvera_edispatch/models/stock_picking.py",
+   "imported": "odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20",
+   "line_number": 11,
+   "line_contents": "from odoo.addons.account_edi_ubl_cii.models.account_edi_xml_ubl_20 import UBL_NAMESPACES"
+  },
+  {
+   "src": "auth_oauth",
+   "dst": "auth_signup",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/auth_oauth/models/res_users.py",
+   "imported": "odoo.addons.auth_signup.models.res_users",
+   "line_number": 16,
+   "line_contents": "from odoo.addons.auth_signup.models.res_users import SignupError"
+  },
+  {
+   "src": "im_livechat",
+   "dst": "mail",
+   "pair_sites": 25,
+   "declared_direct": true,
+   "file": "addons/im_livechat/models/chatbot_script.py",
+   "imported": "odoo.addons.mail.tools.discuss",
+   "line_number": 7,
+   "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+  },
+  {
+   "src": "l10n_dk_nemhandel",
+   "dst": "account_edi_ubl_cii",
+   "pair_sites": 1,
+   "declared_direct": true,
+   "file": "addons/l10n_dk_nemhandel/models/account_edi_xml_oioubl_21.py",
+   "imported": "odoo.addons.account_edi_ubl_cii.models.account_edi_common",
+   "line_number": 5,
+   "line_contents": "from odoo.addons.account_edi_ubl_cii.models.account_edi_common import FloatFmt"
+  },
+  {
+   "src": "website",
+   "dst": "http_routing",
+   "pair_sites": 1,
+   "declared_direct": true,
+   "file": "addons/website/models/ir_http.py",
+   "imported": "odoo.addons.http_routing.models.ir_http",
+   "line_number": 19,
+   "line_contents": "from odoo.addons.http_routing.models import ir_http"
+  },
+  {
+   "src": "rating",
+   "dst": "mail",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/rating/models/rating.py",
+   "imported": "odoo.addons.mail.tools.discuss",
+   "line_number": 7,
+   "line_contents": "from odoo.addons.mail.tools.discuss import Store"
+  },
+  {
+   "src": "auth_passkey",
+   "dst": "base",
+   "pair_sites": 2,
+   "declared_direct": false,
+   "file": "addons/auth_passkey/models/res_users.py",
+   "imported": "odoo.addons.base.models.res_users",
+   "line_number": 7,
+   "line_contents": "from odoo.addons.base.models.res_users import check_identity"
+  },
+  {
+   "src": "l10n_in",
+   "dst": "account",
+   "pair_sites": 2,
+   "declared_direct": true,
+   "file": "addons/l10n_in/models/template_in.py",
+   "imported": "odoo.addons.account.models.chart_template",
+   "line_number": 2,
+   "line_contents": "from odoo.addons.account.models.chart_template import template"
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+[
+ {
+  "i": 1,
+  "pair": [
+   "postgresPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/postgresPlugin/src/main/java/com/external/plugins/PostgresPlugin.java",
+  "ref": "com.appsmith.external.models.DatasourceStructure",
+  "snippet": " 788|         }\n 789| \n 790|         @Override\n 791|         public Mono<DatasourceStructure> getStructure(\n 792|                 ConnectionContext<HikariDataSource> connectionContext,\n 793|                 DatasourceConfiguration datasourceConfiguration) {\n 794| "
+ },
+ {
+  "i": 2,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/controllers/ce/DatasourceControllerCE.java",
+  "ref": "com.appsmith.external.models.DatasourceTestResult",
+  "snippet": " 111| \n 112|     @JsonView(Views.Public.class)\n 113|     @PostMapping(\"/test\")\n 114|     public Mono<ResponseDTO<DatasourceTestResult>> testDatasource(\n 115|             @RequestBody DatasourceStorageDTO datasourceStorageDTO,\n 116|             @RequestHeader(name = FieldName.HEADER_ENVIRONMENT_ID, required = false) String activeEnvironmentId) {\n 117| "
+ },
+ {
+  "i": 3,
+  "pair": [
+   "mongoPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/mongoPlugin/src/main/java/com/external/plugins/commands/Delete.java",
+  "ref": "com.appsmith.external.helpers.PluginUtils.setDataValueSafelyInFormData",
+  "snippet": "  90| \n  91|         Map<String, Object> configMap = new HashMap<>();\n  92| \n  93|         setDataValueSafelyInFormData(configMap, SMART_SUBSTITUTION, Boolean.TRUE);\n  94|         setDataValueSafelyInFormData(configMap, COMMAND, \"DELETE\");\n  95|         setDataValueSafelyInFormData(configMap, COLLECTION, collectionName);\n  96|         setDataValueSafelyInFormData(configMap, DELETE_QUERY, \"{ \\\"_id\\\": ObjectId(\\\"id_of_document_to_delete\\\") }\");"
+ },
+ {
+  "i": 4,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/solutions/ce/AuthenticationServiceCEImpl.java",
+  "ref": "com.appsmith.external.models.PluginType",
+  "snippet": " 735|         return pluginService\n 736|                 .findById(datasourceStorage.getPluginId())\n 737|                 .filter(plugin ->\n 738|                         PluginType.SAAS.equals(plugin.getType()) || PluginType.REMOTE.equals(plugin.getType()))\n 739|                 .zipWith(configService.getInstanceId())\n 740|                 .flatMap(tuple -> {\n 741|                     Plugin plugin = tuple.getT1();"
+ },
+ {
+  "i": 5,
+  "pair": [
+   "googleSheetsPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/googleSheetsPlugin/src/main/java/com/external/plugins/GoogleSheetsPlugin.java",
+  "ref": "com.appsmith.external.models.ActionConfiguration",
+  "snippet": "  96|                 Void connection,\n  97|                 ExecuteActionDTO executeActionDTO,\n  98|                 DatasourceConfiguration datasourceConfiguration,\n  99|                 ActionConfiguration actionConfiguration) {\n 100| \n 101|             log.debug(Thread.currentThread().getName() + \": executeParameterized() called for GoogleSheets plugin.\");\n 102|             boolean smartJsonSubstitution;"
+ },
+ {
+  "i": 6,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/actioncollections/base/ActionCollectionServiceCEImpl.java",
+  "ref": "com.appsmith.external.constants.spans.ce.ActionCollectionSpanCE.GET_ACTION_COLLECTIONS_BY_IDS",
+  "snippet": " 374|     public Flux<ActionCollection> findAllByIds(List<String> ids, AclPermission aclPermission) {\n 375|         return repository\n 376|                 .findAllByIds(ids, aclPermission)\n 377|                 .name(GET_ACTION_COLLECTIONS_BY_IDS)\n 378|                 .tap(Micrometer.observation(observationRegistry));\n 379|     }\n 380| "
+ },
+ {
+  "i": 7,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/controllers/ce/PluginControllerCE.java",
+  "ref": "com.appsmith.external.models.TriggerRequestDTO",
+  "snippet": "  68|     @PostMapping(\"/{pluginId}/trigger\")\n  69|     public Mono<ResponseDTO<TriggerResultDTO>> trigger(\n  70|             @PathVariable String pluginId,\n  71|             @RequestBody TriggerRequestDTO triggerRequestDTO,\n  72|             @RequestHeader(name = FieldName.HEADER_ENVIRONMENT_ID, required = false) String environmentId,\n  73|             ServerWebExchange serverWebExchange) {\n  74|         log.debug(\"Trigger received for Plugin {}\", pluginId);"
+ },
+ {
+  "i": 8,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "inline-fqn",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/git/fs/GitFSServiceCEImpl.java",
+  "ref": "com.appsmith.external.dtos.GitLogDTO",
+  "snippet": " 997|     }\n 998| \n 999|     @Override\n1000|     public Mono<List<com.appsmith.external.dtos.GitLogDTO>> getCommitHistory(Artifact branchedArtifact) {\n1001|         GitArtifactMetadata gitData = branchedArtifact.getGitArtifactMetadata();\n1002|         if (gitData == null || !StringUtils.hasText(gitData.getRefName())) {\n1003|             return Mono.error(new AppsmithException(AppsmithError.INVALID_GIT_CONFIGURATION, GIT_CONFIG_ERROR));"
+ },
+ {
+  "i": 9,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/domains/EmailVerificationToken.java",
+  "ref": "com.appsmith.external.models.BaseDomain",
+  "snippet": "  14| @ToString\n  15| @NoArgsConstructor\n  16| @Document\n  17| public class EmailVerificationToken extends BaseDomain {\n  18|     String tokenHash;\n  19|     String email;\n  20|     Instant tokenGeneratedAt;"
+ },
+ {
+  "i": 10,
+  "pair": [
+   "appsmithAiPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/appsmithAiPlugin/src/main/java/com/external/plugins/services/features/TextGenerationServiceImpl.java",
+  "ref": "com.appsmith.external.helpers.PluginUtils",
+  "snippet": "  25|             ExecuteActionDTO executeActionDTO) {\n  26|         Map<String, Object> formData = actionConfiguration.getFormData();\n  27|         validateTextInput(formData, TEXT_GENERATION);\n  28|         String input = PluginUtils.getDataValueSafelyFromFormData(formData, TEXT_GENERATION_INPUT, STRING_TYPE);\n  29|         Query query = new Query();\n  30|         query.setInput(input);\n  31|         query.setFileIds(getCommonFileIds(actionConfiguration, datasourceConfiguration));"
+ },
+ {
+  "i": 11,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/dtos/ce/ActionCollectionCE_DTO.java",
+  "ref": "com.appsmith.external.models.PluginType",
+  "snippet": "  69|     List<ErrorDTO> errorReports;\n  70| \n  71|     @JsonView({Views.Public.class, Git.class})\n  72|     PluginType pluginType;\n  73| \n  74|     @JsonFormat(pattern = \"yyyy-MM-dd'T'HH:mm:ss'Z'\", timezone = \"UTC\")\n  75|     @JsonView(Views.Public.class)"
+ },
+ {
+  "i": 12,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/helpers/WidgetSuggestionHelper.java",
+  "ref": "com.appsmith.external.models.WidgetType",
+  "snippet": " 128|             }\n 129|             return getWidgetsForTypeArray(fields, numericFields);\n 130|         }\n 131|         return List.of(getWidget(WidgetType.TABLE_WIDGET_V2));\n 132|     }\n 133| \n 134|     /*"
+ },
+ {
+  "i": 13,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/services/ce/ConsolidatedAPIServiceCEImpl.java",
+  "ref": "com.appsmith.external.constants.spans.ConsolidatedApiSpanNames.ACTIONS_SPAN",
+  "snippet": " 352|                         .as(this::toResponseDTO)\n 353|                         .doOnError(e -> log.error(\"Error fetching actions for view mode\", e))\n 354|                         .doOnSuccess(consolidatedAPIResponseDTO::setPublishedActions)\n 355|                         .name(getQualifiedSpanName(ACTIONS_SPAN, mode))\n 356|                         .tap(Micrometer.observation(observationRegistry)));\n 357|             }\n 358| "
+ },
+ {
+  "i": 14,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/services/ce/OrganizationServiceCEImpl.java",
+  "ref": "com.appsmith.external.constants.spans.OrganizationSpan.FETCH_DEFAULT_ORGANIZATION_SPAN",
+  "snippet": " 253|         // Fetching Organization from redis cache\n 254|         return organizationIdMono\n 255|                 .flatMap(organizationId -> cacheableRepositoryHelper.getOrganizationById(organizationId))\n 256|                 .name(FETCH_DEFAULT_ORGANIZATION_SPAN)\n 257|                 .tap(Micrometer.observation(observationRegistry))\n 258|                 .flatMap(organization -> {\n 259|                     log.info("
+ },
+ {
+  "i": 15,
+  "pair": [
+   "appsmith-server",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-server/src/main/java/com/appsmith/server/imports/internal/ImportServiceImpl.java",
+  "ref": "com.appsmith.external.models.Datasource",
+  "snippet": "  27|             TransactionalOperator transactionalOperator,\n  28|             AnalyticsService analyticsService,\n  29|             ImportableService<Plugin> pluginImportableService,\n  30|             ImportableService<Datasource> datasourceImportableService,\n  31|             GsonBuilder gsonBuilder,\n  32|             ArtifactExchangeJsonAdapter artifactExchangeJsonAdapter,\n  33|             JsonSchemaMigration jsonSchemaMigration) {"
+ },
+ {
+  "i": 16,
+  "pair": [
+   "postgresPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/postgresPlugin/src/main/java/com/external/plugins/PostgresPlugin.java",
+  "ref": "com.appsmith.external.dtos.ExecuteActionDTO",
+  "snippet": " 248|         @Override\n 249|         public Mono<ActionExecutionResult> executeParameterized(\n 250|                 ConnectionContext<HikariDataSource> connectionContext,\n 251|                 ExecuteActionDTO executeActionDTO,\n 252|                 DatasourceConfiguration datasourceConfiguration,\n 253|                 ActionConfiguration actionConfiguration) {\n 254| "
+ },
+ {
+  "i": 17,
+  "pair": [
+   "mysqlPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/mysqlPlugin/src/main/java/com/external/plugins/datatypes/MySQLSpecificDataTypes.java",
+  "ref": "com.appsmith.external.datatypes.ClientDataType",
+  "snippet": "  16| import java.util.Map;\n  17| \n  18| public class MySQLSpecificDataTypes {\n  19|     public static final Map<ClientDataType, List<AppsmithType>> pluginSpecificTypes;\n  20| \n  21|     static {\n  22|         pluginSpecificTypes = new HashMap<>();"
+ },
+ {
+  "i": 18,
+  "pair": [
+   "mongoPlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/mongoPlugin/src/main/java/com/external/plugins/commands/UpdateMany.java",
+  "ref": "com.appsmith.external.models.DatasourceStructure",
+  "snippet": " 101|     }\n 102| \n 103|     @Override\n 104|     public List<DatasourceStructure.Template> generateTemplate(Map<String, Object> templateConfiguration) {\n 105|         String collectionName = (String) templateConfiguration.get(\"collectionName\");\n 106|         String filterFieldName = (String) templateConfiguration.get(\"filterFieldName\");\n 107| "
+ },
+ {
+  "i": 19,
+  "pair": [
+   "appsmith-git",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-git/src/main/java/com/appsmith/git/handler/ce/FSGitHandlerCEImpl.java",
+  "ref": "com.appsmith.external.git.constants.GitConstants.GitMetricConstants.CHECKOUT_REMOTE",
+  "snippet": " 608|                                     return StringUtils.equalsIgnoreCase(checkedOutBranch, \"refs/heads/\" + branchName);\n 609|                                 })\n 610|                                 .timeout(Duration.ofMillis(Constraint.TIMEOUT_MILLIS))\n 611|                                 .tag(CHECKOUT_REMOTE, FALSE.toString())\n 612|                                 .name(GitSpan.FS_CHECKOUT_BRANCH)\n 613|                                 .tap(Micrometer.observation(observationRegistry)),\n 614|                         Git::close)"
+ },
+ {
+  "i": 20,
+  "pair": [
+   "oraclePlugin",
+   "appsmith-interfaces"
+  ],
+  "kind": "import",
+  "src_file": "app/server/appsmith-plugins/oraclePlugin/src/main/java/com/external/plugins/utils/OracleDatasourceUtils.java",
+  "ref": "com.appsmith.external.exceptions.pluginExceptions.BasePluginErrorMessages.CONNECTION_POOL_NULL_ERROR_MSG",
+  "snippet": " 479|             System.out.println(printMessage);\n 480| \n 481|             if (connectionPool == null) {\n 482|                 throw new StaleConnectionException(CONNECTION_POOL_NULL_ERROR_MSG);\n 483|             } else if (connectionPool.isClosed()) {\n 484|                 throw new StaleConnectionException(CONNECTION_POOL_CLOSED_ERROR_MSG);\n 485|             } else if (!connectionPool.isRunning()) {"
+ }
+]

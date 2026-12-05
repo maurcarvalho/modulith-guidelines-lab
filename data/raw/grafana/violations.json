@@ -1,0 +1,1420 @@
+{
+ "repo": "grafana/grafana",
+ "url": "https://github.com/grafana/grafana.git",
+ "sha": "5342253d0a4b144ab825c8ce055c7cff22fb105e",
+ "clone_date": "2026-07-17",
+ "checked_source_modules": [
+  "app-advisor",
+  "app-alerting-alertenrichment",
+  "app-alerting-notifications",
+  "app-alerting-rules",
+  "app-annotation",
+  "app-collections",
+  "app-correlations",
+  "app-dashboard",
+  "app-dashvalidator",
+  "app-folder",
+  "app-iam",
+  "app-live",
+  "app-logsdrilldown",
+  "app-playlist",
+  "app-plugins",
+  "app-preferences",
+  "app-provisioning",
+  "app-quotas",
+  "app-scope",
+  "app-secret",
+  "app-shorturl",
+  "lib-apimachinery",
+  "lib-apiserver",
+  "lib-infra-features",
+  "lib-plugins",
+  "lib-storage-unified-resource-kv",
+  "lib-storage-unified-resourcepb",
+  "lib-util-sqlite",
+  "plugin-datasource-azuremonitor",
+  "plugin-datasource-cloudwatch",
+  "plugin-datasource-grafana-postgresql-datasource",
+  "plugin-datasource-grafana-testdata-datasource",
+  "plugin-datasource-graphite",
+  "plugin-datasource-influxdb",
+  "plugin-datasource-jaeger",
+  "plugin-datasource-loki",
+  "plugin-datasource-mysql"
+ ],
+ "checked_edges": 79,
+ "violation_edges": [
+  {
+   "src": "app-secret",
+   "dst": "lib-apimachinery",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "lib-storage-unified-resource-kv",
+   "dst": "lib-util-sqlite",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  }
+ ],
+ "violation_edges_residual_sourced": [
+  {
+   "src": "grafana-core-residual",
+   "dst": "lib-storage-unified-resource-kv",
+   "sites": 14,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "lib-storage-unified-resourcepb",
+   "sites": 32,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "lib-util-sqlite",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "svc-authn",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "svc-featuremgmt",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "svc-folder",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "svc-gcom",
+   "sites": 1,
+   "reasons": [
+    "depguard-deny"
+   ]
+  },
+  {
+   "src": "grafana-core-residual",
+   "dst": "svc-grpcserver",
+   "sites": 2,
+   "reasons": [
+    "depguard-deny"
+   ]
+  }
+ ],
+ "breach_sites": [
+  {
+   "f": "pkg/storage/unified/apistore/managed.go",
+   "line": 23,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/permissions.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/prepare.go",
+   "line": 30,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/prepare.go",
+   "line": 31,
+   "s": "grafana-core-residual",
+   "t": "svc-folder",
+   "spec": "github.com/grafana/grafana/pkg/services/folder",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/prepare.go",
+   "line": 32,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/restoptions.go",
+   "line": 20,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/restoptions.go",
+   "line": 21,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/restoptions.go",
+   "line": 22,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/secure.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/store.go",
+   "line": 41,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/store.go",
+   "line": 42,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/store.go",
+   "line": 43,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/store.go",
+   "line": 44,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/rvmanager",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/stream.go",
+   "line": 18,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/apistore/util.go",
+   "line": 18,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-apistore"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/access.go",
+   "line": 17,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/bulk.go",
+   "line": 22,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/cdk_blob.go",
+   "line": 17,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 30,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 31,
+   "s": "grafana-core-residual",
+   "t": "svc-authn",
+   "spec": "github.com/grafana/grafana/pkg/services/authn/grpcutils",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 32,
+   "s": "grafana-core-residual",
+   "t": "svc-featuremgmt",
+   "spec": "github.com/grafana/grafana/pkg/services/featuremgmt",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 33,
+   "s": "grafana-core-residual",
+   "t": "svc-grpcserver",
+   "spec": "github.com/grafana/grafana/pkg/services/grpcserver/interceptors",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 34,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/setting",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 35,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/grpc",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client.go",
+   "line": 36,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/client_mock.go",
+   "line": 12,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 20,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 21,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/db",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 22,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/dbutil",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 23,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/rvmanager",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 24,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/sqltemplate",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/datastore.go",
+   "line": 29,
+   "s": "grafana-core-residual",
+   "t": "lib-util-sqlite",
+   "spec": "github.com/grafana/grafana/pkg/util/sqlite",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/document.go",
+   "line": 15,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/document.go",
+   "line": 16,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/errors.go",
+   "line": 17,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/errors.go",
+   "line": 18,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/util/scheduler",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/event.go",
+   "line": 8,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/eventstore.go",
+   "line": 18,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/fieldSelector.go",
+   "line": 6,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/grpc/authenticator.go",
+   "line": 16,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/grpc_interceptor.go",
+   "line": 11,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/keys.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/kv/sqlkv.go",
+   "line": 21,
+   "s": "lib-storage-unified-resource-kv",
+   "t": "lib-util-sqlite",
+   "spec": "github.com/grafana/grafana/pkg/util/sqlite",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/kv/test/kv.go",
+   "line": 18,
+   "s": "lib-storage-unified-resource-kv",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/kv.go",
+   "line": 4,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/last_import_time_store.go",
+   "line": 9,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/lease/gc.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/lease/lease.go",
+   "line": 22,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/list_with_field_selectors.go",
+   "line": 9,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/migrations.go",
+   "line": 8,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/noop.go",
+   "line": 6,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier.go",
+   "line": 14,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier_nats.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier_nats.go",
+   "line": 11,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier_nats.go",
+   "line": 12,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier_nats.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcewatch",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/notifier_shadow.go",
+   "line": 11,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/pending_delete_store.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/quotas.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 33,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 34,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/metrics/metricutil",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 35,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/tracing",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 36,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 37,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/search/embed/embedder",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 38,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/search/vector",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search.go",
+   "line": 39,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/util/debouncer",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_client.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_client.go",
+   "line": 14,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/legacysql/dualwrite",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_client.go",
+   "line": 15,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_field.go",
+   "line": 16,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_field.go",
+   "line": 17,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_field_manifest.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_server_distributor.go",
+   "line": 23,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_server_distributor.go",
+   "line": 24,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/modules",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_server_distributor.go",
+   "line": 25,
+   "s": "grafana-core-residual",
+   "t": "svc-grpcserver",
+   "spec": "github.com/grafana/grafana/pkg/services/grpcserver",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_server_distributor.go",
+   "line": 26,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/setting",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/search_server_distributor.go",
+   "line": 27,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/secure.go",
+   "line": 11,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/secure.go",
+   "line": 12,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 35,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 36,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/registry/apis/secret/contracts",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 37,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/usagestats",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 38,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 39,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/search/embed/embedder",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 40,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/search/vector",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/server.go",
+   "line": 41,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/util/scheduler",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 32,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 33,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 34,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/lease",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 35,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 36,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/db",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 37,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/db/dbimpl",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 38,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/sql/rvmanager",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/storage_backend.go",
+   "line": 39,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/util/debouncer",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/table.go",
+   "line": 22,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_deleter.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_deleter.go",
+   "line": 14,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/tracing",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_deleter.go",
+   "line": 15,
+   "s": "grafana-core-residual",
+   "t": "svc-gcom",
+   "spec": "github.com/grafana/grafana/pkg/services/gcom",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_deleter.go",
+   "line": 16,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/setting",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_watcher.go",
+   "line": 31,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_watcher.go",
+   "line": 32,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/setting",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_watcher.go",
+   "line": 33,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/tenant_watcher.go",
+   "line": 34,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/unimplemented.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/declaration.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/ingester.go",
+   "line": 12,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/infra/log",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/ingester.go",
+   "line": 13,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/lease",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/ingester.go",
+   "line": 14,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/keys.go",
+   "line": 8,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/usagestats/store.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/watch_publisher.go",
+   "line": 9,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resource-kv",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resource/kv",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/watch_publisher.go",
+   "line": 10,
+   "s": "grafana-core-residual",
+   "t": "lib-storage-unified-resourcepb",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcepb",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "pkg/storage/unified/resource/watch_publisher.go",
+   "line": 11,
+   "s": "grafana-core-residual",
+   "t": "grafana-core-residual",
+   "spec": "github.com/grafana/grafana/pkg/storage/unified/resourcewatch",
+   "reasons": [
+    "depguard-deny:storage-unified-resource"
+   ],
+   "nolint": false
+  },
+  {
+   "f": "apps/secret/pkg/apis/secret/v1beta1/register.go",
+   "line": 14,
+   "s": "app-secret",
+   "t": "lib-apimachinery",
+   "spec": "github.com/grafana/grafana/pkg/apimachinery/utils",
+   "reasons": [
+    "depguard-deny:apps-secret"
+   ],
+   "nolint": false
+  }
+ ],
+ "depguard_allowlisted_edges": [
+  [
+   "app-dashboard",
+   "lib-apimachinery",
+   17
+  ],
+  [
+   "grafana-core-residual",
+   "lib-apimachinery",
+   28
+  ],
+  [
+   "grafana-core-residual",
+   "lib-apiserver",
+   1
+  ],
+  [
+   "lib-apiserver",
+   "lib-apimachinery",
+   6
+  ]
+ ],
+ "depguard_allowlisted_sites": 58,
+ "rule_site_counts": {
+  "apimachinery": 3,
+  "apiserver": 9,
+  "storage-unified-apistore": 28,
+  "storage-unified-resource": 137,
+  "coreplugins": 159,
+  "apps-dashboard": 110,
+  "apps-playlist": 7,
+  "apps-secret": 3,
+  "eslint-zone": 2095
+ }
+}

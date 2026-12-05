@@ -1,0 +1,211 @@
+{
+ "repo": "calcom/cal.com",
+ "url": "https://github.com/calcom/cal.com.git",
+ "sha": "f00434927386c9ecdcbd7e6c5f82d22044a245bc",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "set": "held-out replication (analysis/EXTENSION-PLAN.md E1)",
+ "loc_total": 725985,
+ "loc_application": 333479,
+ "loc_by_language": {
+  "TypeScript": 306596,
+  "CSS": 13866,
+  "SQL": 6067,
+  "HTML": 3714,
+  "Prisma Schema": 2257,
+  "JavaScript": 979
+ },
+ "mechanism_claimed": "package monorepo + app store (Yarn workspaces: packages/*, apps/*)",
+ "ground_truth_found": true,
+ "modules_declared": 118,
+ "modules_detected": 107,
+ "module_map_coverage": 0.9971,
+ "edges_declared": 254,
+ "edges_actual": 371,
+ "violations": 249,
+ "violation_rate": 0.6712,
+ "violations_transitive_variant": 235,
+ "violations_specifier_package_variant": {
+  "sites_with_named_package": 7925,
+  "undeclared_sites": 2329,
+  "undeclared_site_share": 0.2939,
+  "undeclared_package_edges": 177,
+  "named_package_edges": 300
+ },
+ "variant_excluded_targets_kept": {
+  "note": "module edges when references to excluded target files (mostly the hand-written packages/types/*.d.ts) are kept; canonical values drop them",
+  "extra_sites": 531,
+  "edges_actual": 459,
+  "violations": 256,
+  "violation_rate": 0.5577,
+  "declared_unused_edges": 51,
+  "dependency_attraction": 0.8224,
+  "median_fan_in": 0,
+  "types_fan_in": 88
+ },
+ "biome_rule_hits": {
+  "lib!->app-store|features|trpc": {
+   "module_edges": 1,
+   "sites": 2,
+   "type_only_sites": 0
+  },
+  "app-store!->features|trpc": {
+   "module_edges": 22,
+   "sites": 70,
+   "type_only_sites": 5
+  },
+  "features!->trpc|web": {
+   "module_edges": 1,
+   "sites": 9,
+   "type_only_sites": 5
+  },
+  "trpc!->web": {
+   "module_edges": 0,
+   "sites": 0,
+   "type_only_sites": 0
+  },
+  "atoms!->trpc": {
+   "module_edges": 1,
+   "sites": 3,
+   "type_only_sites": 2
+  },
+  "api-v2 allowlist": {
+   "module_edges": 1,
+   "sites": 2,
+   "type_only_sites": 2
+  }
+ },
+ "declared_unused_edges": 132,
+ "cycles": 2,
+ "largest_cycle_size": 27,
+ "median_fan_in": 0,
+ "median_fan_out": 3,
+ "fan_in_max": 87,
+ "fan_out_max": 23,
+ "instability_mean": 0.8143,
+ "newman_q": 0.3918,
+ "dependency_attraction": 0.8131,
+ "complexity_concentration": 37.3732,
+ "api_boundary_ratio": 0.3453,
+ "api_boundary_ratio_targets_with_entrypoint_only": 0.4775,
+ "contract_stability": 0.9663,
+ "contract_stability_tags": [
+  "v6.1.0",
+  "v6.2.0"
+ ],
+ "isi": {
+  "value": 0.85,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 17,
+   "model": 3,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing primitives = contract (analysis/ISI_Classification_Rulebook.md section 4)",
+  "utility_sites": 11,
+  "pre_convention": {
+   "value": 0.3,
+   "sample_size": 20
+  }
+ },
+ "god_modules": {
+  "nc": "metric-degenerate"
+ },
+ "god_modules_by_side": {
+  "fan_in": null,
+  "fan_out": [
+   "@calcom/app-store",
+   "@calcom/atoms",
+   "@calcom/features",
+   "@calcom/platform-libraries",
+   "@calcom/trpc",
+   "@calcom/web"
+  ]
+ },
+ "cci": {
+  "n50": 0.22,
+  "n200": 0.315,
+  "months12": 0.3992,
+  "per_pr": 0.22,
+  "per_pr_n200": 0.315,
+  "per_pr_months12": 0.3975,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 2430,
+   "per_pr_units": 50
+  },
+  "bot_commits_excluded": 784,
+  "pr_linkage_share_n50": 1.0
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/calcom/adoption.json",
+ "module_map_path": "data/module-maps/calcom.md",
+ "commands_path": "data/raw/calcom/commands.sh",
+ "guarded_violations": 6,
+ "guarded_violation_edges": [
+  "@calcom/app-store->@calcom/alby",
+  "@calcom/app-store->@calcom/btcpayserver",
+  "@calcom/app-store->@calcom/hitpay",
+  "@calcom/app-store->@calcom/make",
+  "@calcom/features->@calcom/alby",
+  "@calcom/trpc->@calcom/paypal"
+ ],
+ "string_reference_channels": {
+  "trpc_router_definitions": 33,
+  "trpc_procedure_definitions": 168,
+  "trpc_client_key_path_sites": 376,
+  "app_store_slug_lookup_sites": 24,
+  "nest_injectable_providers": 193,
+  "nest_module_declarations": 53,
+  "nest_controllers": 38,
+  "ioc_container_token_definitions": 96,
+  "ioc_container_bind_sites": 36,
+  "ioc_container_get_sites": 30,
+  "webhook_trigger_event_refs": 236,
+  "tasker_string_task_sites": 14,
+  "app_store_generated_registry_files": 12,
+  "app_store_generated_registry_entries": 425,
+  "shared_prisma_schema_models": 100,
+  "nextjs_route_convention_files": 127,
+  "computed_dynamic_import_sites": 2
+ },
+ "graph_precision": "scan-verified",
+ "graph_resolution": {
+  "specifiers": 21466,
+  "external": 4916,
+  "resolved_package": 8554,
+  "cross_module": 8193,
+  "resolved_relative": 4799,
+  "intra_module": 7736,
+  "resolved_alias": 2862,
+  "resolved_package-level": 321,
+  "target_excluded": 593,
+  "target_unmapped": 14,
+  "unresolved_relative": 14
+ },
+ "type_only_share_cross_module": 0.135,
+ "cross_module_sites": 8193,
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 6,
+  "cci": 2,
+  "adoption": 2,
+  "isi": 3,
+  "total": 15
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10 (screening values reused, same SHA)",
+  "python3.13 + tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2 + networkx 3.6.1 (scripts/calcom_graph.py, scripts/calcom_channels.py)",
+  "python3 stdlib (scripts/git_cci.py, scripts/calcom_cci_per_pr.py, scripts/calcom_isi_sample.py, scripts/twenty_contract_stability.py)"
+ ],
+ "verdict": "partially-modular",
+ "rationale": "Module identity is declared for all 107 modules and a directional lint rule set blocks CI, but the manifest graph itself is not what is enforced: 249 of 371 actual module edges (67.1%) have no direct manifest declaration, and 132 declared edges are never used. 27 modules form one strongly connected component (web, features, lib, trpc, prisma, ui, app-store, and several apps). CCI is 0.22 at N=50, 0.315 at N=200, and 0.40 over 12 months against the 0.2 default; dependency attraction is 0.81 (app-store, fan-in 87) against 0.8. ISI is 0.85 on an unverified first pass, with 11 of 20 sites decided by the utility convention.",
+ "caveats": "Held-out replication; frozen map consumed unchanged (no addendum written to the map log, so guarded-edge annotations live in graph.json). Declared graph = workspace manifests over all 107 modules (dependencies + devDependencies; peer/optional added nothing new); the CI-blocking enforcement recorded at screening is a narrower 7-block biome directional rule set, so violations here are measured against a declaration that CI does not check. Hits against the biome directions at module-edge level are in biome_rule_hits (not evaluated with biome's own path exemptions). Violation variants: transitive closure 235; by the package NAMED in the specifier 177 of 300 package edges undeclared (29.4% of named sites). The gap between variants comes from the frozen map's nested workspaces: an import of @calcom/app-store/<app>/... or @calcom/features/auth/... lands in the nested module, which the importer's manifest rarely lists (13 violation edges have a declared parent package). Exclusion effect: the map excludes *.d.ts, and @calcom/types is almost entirely hand-written .d.ts files, so 531 references to excluded target files are dropped; keeping them gives 459 edges, 256 violations (rate 0.5577), 51 unused declared edges, attraction 0.8224. Most of the canonical declared_unused_edges are X->@calcom/types for this reason. Graph: syntax-tree discovery with a custom resolver (relative, tsconfig paths, workspace manifests), 12 random sites checked by hand, hence scan-verified rather than tool-resolved. 21466 specifiers; 0 unresolved workspace/alias specifiers; 14 unresolved relative (CSS ?inline and git-ignored Prisma codegen); 321 resolved at package level only (mostly @calcom/prisma/client and enums codegen, mapped by directory); 10 source files had tree-sitter error nodes. Type-only share of cross-module sites 13.5% (lower bound: inline `type` specifiers not detected). median_fan_in is 0 (81 leaf apps), so god_modules is metric-degenerate; the fan-out side is listed in god_modules_by_side. complexity_concentration uses the externally referenced file count as surface proxy. api_boundary_ratio counts a site as public when the specifier names the target module's own package and matches its exports/main entry (102 of 107 modules declare one); restricted to those targets it is 0.4775. contract_stability uses the per-file exported-symbol proxy between v6.1.0 and v6.2.0, both older than the pin. CCI used a mechanically derived map (most-specific glob first; non-test excludes applied) and the screening bot list; scripts/git_cci.py received a commit-header fix for paths starting with '@' (regression-checked byte-identical on documenso). LOC reused from screening at the same SHA. Invisible channels, counted and not merged: the generated app-store registry (425 import entries in 12 excluded generated files) carries the app-store -> app wiring, so app modules look like pure leaves; tRPC key paths, NestJS and ioctopus DI, webhook event names, the shared Prisma schema, and Next.js route conventions. Channel counts are text-pattern counts and approximate. ISI is an unverified LLM first pass. measurement_minutes are rough."
+}

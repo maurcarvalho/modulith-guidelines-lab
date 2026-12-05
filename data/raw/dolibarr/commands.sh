@@ -57,3 +57,65 @@ ls .github/workflows/
 grep -riIl 'deptrac\|phparkitect\|arkitect' . --include='*.yml' --include='*.yaml' \
   --include='*.neon*' --include='*.json*' | grep -v includes   # no hits
 head -40 phpstan.neon.dist   # PHPStan level 10 = type analysis, not boundaries
+
+# =====================================================================
+# Phase: HELD-OUT REPLICATION, full evaluation (analysis/EXTENSION-PLAN.md E1)
+# Repo: dolibarr/dolibarr, https://github.com/dolibarr/dolibarr.git
+# Pinned SHA: 07db77f07132a55c943bcee6a162ce7b1b9a1d0f, clone date 2026-07-17
+# Evaluation date: 2026-11-18. Run from the lab root. Frozen map consumed as is.
+# Tools: git 2.50.1, python3.13 3.13.0 (stdlib only). LOC reused from screening
+# (step 5 above); no PHP runtime, no deptrac (no autoload map to feed it).
+# =====================================================================
+cd ../..   # back to the lab root (the screening block above ends inside workdir/dolibarr)
+
+# 9. Pin check
+git -C workdir/dolibarr rev-parse HEAD   # 07db77f07132a55c943bcee6a162ce7b1b9a1d0f
+
+# 10. Reference graph, declared graph ($this->depends), violations, graph health,
+# newman_q, surface proxy, channel counts
+# => data/raw/dolibarr/graph.json, sites.json, violations.json
+python3.13 scripts/dolibarr_graph.py workdir/dolibarr data/module-maps/dolibarr.json data/raw/dolibarr
+# Spot verification (30 random cross-module sites read against source, 30/30
+# correct => graph_precision scan-verified):
+python3.13 - <<'PY'
+import json, random
+d = json.load(open('data/raw/dolibarr/sites.json'))['sites']
+random.seed(7)
+for s in random.sample(d, 30):
+    l = open('workdir/dolibarr/' + s[0], errors='replace').read().split('\n')[s[1] - 1].strip()[:150]
+    print(f"{s[5]}->{s[6]} [{s[2]} {s[3]} => {s[4]}] {s[0]}:{s[1]}\n    {l}")
+PY
+
+# 11. CCI (Amendment 2 standard pattern covers both screening bots:
+# github-actions[bot], dependabot[bot]). git_cci.py is first-glob-wins, the frozen
+# map is longest-glob-wins: reorder only (no glob changed, equivalence asserted).
+python3.13 data/raw/dolibarr/build_cci_map.py          # => cci-map.json
+python3.13 scripts/git_cci.py --repo workdir/dolibarr --map data/raw/dolibarr/cci-map.json \
+  --pin-date 2026-07-17 --apply-excludes > data/raw/dolibarr/cci.json
+# per-PR aggregation + span histograms (n50 linkage 0.72, n200 0.535, 12mo 0.371)
+python3.13 data/raw/dolibarr/cci_perpr.py > data/raw/dolibarr/cci-perpr.json
+# named-only sensitivity variant (residual dropped from the map)
+python3.13 - <<'PY'
+import json
+m = json.load(open('data/raw/dolibarr/cci-map.json')); m['modules'].pop('Core'); m['residual'] = None
+json.dump(m, open('data/raw/dolibarr/cci-map-named.json', 'w'), indent=1)
+PY
+python3.13 scripts/git_cci.py --repo workdir/dolibarr --map data/raw/dolibarr/cci-map-named.json \
+  --pin-date 2026-07-17 --apply-excludes > data/raw/dolibarr/cci-named.json
+
+# 12. Contract stability proxy (tags 22.0.0 vs 23.0.0, tree listings only)
+python3.13 data/raw/dolibarr/contract_stability.py > data/raw/dolibarr/contract_stability.json
+
+# 13. ISI: two-stage weighted draw, seed 20261118 => isi-drawn.json; snippets and
+# classifications in data/raw/dolibarr/isi-sample.md
+python3.13 data/raw/dolibarr/isi_draw.py
+
+# 14. Study A adoption evidence => data/raw/dolibarr/adoption.json
+cat workdir/dolibarr/.github/CODEOWNERS
+ls workdir/dolibarr/.github/workflows/
+grep -n "paths\|uses:" workdir/dolibarr/.github/workflows/ci-on-pull_request.yml
+grep -n "level\|baseline" workdir/dolibarr/phpstan.neon.dist
+ls workdir/dolibarr/htdocs/install/mysql/tables | wc -l      # 749
+ls workdir/dolibarr/htdocs/core/triggers
+(cd workdir/dolibarr && grep -rilE 'opentelemetry|prometheus|statsd' --include='*.php' htdocs scripts | grep -v '^htdocs/includes')   # no hits
+(cd workdir/dolibarr && grep -rliE '\bsaga\b|outbox|compensat' --include='*.php' htdocs | grep -v 'htdocs/includes\|langs')

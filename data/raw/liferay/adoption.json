@@ -1,0 +1,31 @@
+{
+  "repo": "liferay/liferay-portal",
+  "url": "https://github.com/liferay/liferay-portal.git",
+  "sha": "95cae24eab26962f806ee68250fc9379e76b2a3e",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_decl_detail": "OSGi bundle descriptor bnd.bnd per bundle (Bundle-SymbolicName + Export-Package; 577 of 1,696 bundles export packages) plus a per-bundle build.gradle dependency list (16,178 declared inter-bundle edges); Import-Package is computed by bnd at build time and listed explicitly only for exclusions/optional resolution",
+  "boundary_enforcement": "structural",
+  "boundary_ci_blocking": true,
+  "codeowners_per_module": true,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "affected-only",
+  "observability": "other",
+  "observability_module_attributed": true,
+  "evidence": {
+    "boundary_decl": "modules/apps/blogs/blogs-api/bnd.bnd (Export-Package list); modules/apps/blogs/blogs-service/build.gradle (compileOnly project(\":apps:...\") lines); census in data/raw/liferay/graph.json (modules_with_export_package 577, edges_declared 16178)",
+    "boundary_enforcement": "modules/sdk/gradle-plugins-defaults/src/main/java/com/liferay/gradle/plugins/defaults/LiferayOSGiDefaultsPlugin.java lines 2205-2215: the api and compileClasspath configurations are set NON-transitive for :apps:, :core:, :dxp:apps:, :dxp:core: projects, so a bundle compiles only against its own direct dependency list; the OSGi runtime additionally refuses to wire imports of non-exported packages",
+    "boundary_ci_blocking": "test.properties lines 874-879: relevant.rule.names includes modules-compile-rule and modules-semantic-versioning-rule (compile + bnd baseline batches triggered on changed modules); CI runner is the project's Jenkins, whose job config is not in-tree (screening judgment retained); .github/workflows holds only cloud/workspace publishing jobs",
+    "codeowners_per_module": ".github/CODEOWNERS: 543 lines, 477 team-assigned entries keyed by app-suite directory (e.g. 'modules/apps/account/ @liferay-commerce'); the file itself is checked by source-formatter (CodeownersFileLocationCheck, CodeownersOrderCheck)",
+    "lint_budgets_per_module": "source-formatter runs with repo-global configuration (modules/source-formatter.properties); no per-bundle violation budgets found",
+    "schema_separation": "ServiceBuilder: 146 per-bundle service.xml files own their tables; 123 bnd.bnd files carry Liferay-Require-SchemaVersion (per-bundle schema version, e.g. modules/apps/blogs/blogs-service/bnd.bnd '3.1.1'); 224 per-bundle *UpgradeStepRegistrator classes own their migrations; one shared database, per-module table and migration ownership",
+    "versioned_contracts": "2,975 tracked packageinfo files give every exported package an OSGi semantic version (e.g. modules/apps/blogs/blogs-api/src/main/resources/com/liferay/blogs/model/packageinfo 'version 7.1.0'); com.liferay.baseline plugin (modules/build-portal.gradle lines 1-10, modules/build.gradle line 527) runs bnd baseline against the last released artifact; between tags 2026.q1.0 and 2026.q2.0, 164 of 2,552 exported packages took a declared major bump (data/raw/liferay/contract_stability.json)",
+    "compensation_logic": "grep -rlE 'class \\w*(Saga|Outbox|Compensat)\\w*' over modules/apps, modules/dxp, portal-kernel/src, portal-impl/src: no hits; cross-bundle consistency relies on shared-database transactions (@Transactional service layer)",
+    "ci_scope": "test.properties line 872 'relevant.engine.enabled=true' with relevant.rule.names (lines 874-880) and test.relevant.changes[relevant]=true (line 919): test batches are selected from the modules changed by a pull request; 1,628 .lfrbuild-portal markers scope the build per bundle",
+    "observability": "in-house monitoring framework: portal-kernel/src/com/liferay/portal/kernel/monitoring (DataSample, DataSampleProcessor, MonitoringControl), surfaced through JMX and modules/apps/monitoring; OpenTelemetry appears only as embedded client libraries of modules/apps/portal-store/portal-store-gcs/build.gradle (lines 7-12), not as platform instrumentation",
+    "observability_module_attributed": "portal-kernel/src/com/liferay/portal/kernel/monitoring/DataSample.java lines 30 and 50 (getNamespace/setNamespace): samples carry a namespace (portlet / service identity) per measured component"
+  }
+}

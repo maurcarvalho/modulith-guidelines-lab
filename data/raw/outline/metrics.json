@@ -6,21 +6,40 @@
   "group": "C",
   "loc_total": 307825,
   "loc_application": 180887,
-  "loc_by_language": {"TypeScript": 180224, "JavaScript": 663},
+  "loc_by_language": {
+    "TypeScript": 180224,
+    "JavaScript": 663
+  },
   "mechanism_claimed": "no modularity claim (group C control); plugin.json manifests declare the identity of the 23-plugin integration periphery only",
   "ground_truth_found": true,
   "modules_declared": 20,
   "modules_detected": 23,
   "module_map_coverage": 0.169,
   "residual_module": "core (server/ + shared/, 834 of 1003 mapped non-test TS files)",
-  "edges_declared": {"nc": "no-declared-graph"},
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
   "edges_actual": 25,
-  "violations": {"nc": "no-declared-graph"},
-  "violation_rate": {"nc": "no-declared-graph"},
-  "declared_unused_edges": {"nc": "no-declared-graph"},
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
   "cycles": 1,
   "largest_cycle_size": 5,
-  "cycle_members": [["core", "azure", "google", "oidc", "notion"]],
+  "cycle_members": [
+    [
+      "core",
+      "azure",
+      "google",
+      "oidc",
+      "notion"
+    ]
+  ],
   "median_fan_in": 0.0,
   "median_fan_out": 1.0,
   "max_fan_in": 21,
@@ -29,7 +48,11 @@
   "instability_note": "mean over the 22 modules with degree > 0 (zapier and enterprise have no server-side cross-module edges); 21 plugins sit at 1.0 (pure consumers), core at 0.16",
   "newman_q": 0.0773,
   "dependency_attraction": 0.875,
-  "dependency_attraction_detail": {"max_inbound": 21, "module_count": 24, "attractor": "core (residual)"},
+  "dependency_attraction_detail": {
+    "max_inbound": 21,
+    "module_count": 24,
+    "attractor": "core (residual)"
+  },
   "complexity_concentration": 21.778,
   "complexity_concentration_detail": {
     "proxy": "path-derived exported-symbol surface per module (no public-surface convention in core; adapter delta logged in module map)",
@@ -38,25 +61,72 @@
     "named_only_variant": 3.335,
     "named_only_note": "webhooks 29 / named-mean 8.70; the canonical 21.78 is dominated by the residual, which is the control's point"
   },
-  "api_boundary_ratio": {"nc": "no-public-surface-convention"},
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
   "api_boundary_ratio_note": "core (target of 520/524 cross-module sites) has no entrypoint/@internal/exports convention; the plugin side does have an entrypoint convention (plugins/*/server/index loaded by PluginManager), and 0 of the 4 core->plugin imports go through it (all deep imports)",
   "contract_stability": 0.9967,
   "contract_stability_detail": {
     "proxy": "path-derived (filepath, exported-symbol) set diff over server/+shared/+plugins/ (adapter delta); tags v1.8.0 -> v1.9.0 (two latest repo-global minors; v1.9.1 patch and v1.9.2-0 prerelease skipped)",
-    "prev_symbols": 2134, "new_symbols": 2186, "retained": 2127
+    "prev_symbols": 2134,
+    "new_symbols": 2186,
+    "retained": 2127
   },
-  "isi": {"value": 0.0, "sample_size": 20, "verified_share": 1.0,
-          "levels": {"contract": 0, "model": 6, "functional": 14, "intrusive": 0},
-          "seed": 20260718,
-          "note": "saturates at model/functional coupling into the residual core; zero contract-level sites is the control finding, not a sampling problem; no private surface exists so intrusive is undefinable (isi-sample.md header)"},
-  "god_modules": ["core"],
+  "isi": {
+    "value": 0.2,
+    "sample_size": 20,
+    "verified_share": 1.0,
+    "levels": {
+      "contract": 4,
+      "model": 6,
+      "functional": 10,
+      "intrusive": 0
+    },
+    "seed": 20260718,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 4,
+    "note": "saturates at model/functional coupling into the residual core; zero contract-level sites is the control finding, not a sampling problem; no private surface exists so intrusive is undefinable (isi-sample.md header)",
+    "pre_convention": {
+      "value": 0.0,
+      "sample_size": 20,
+      "levels": {
+        "contract": 0,
+        "model": 6,
+        "functional": 14,
+        "intrusive": 0
+      }
+    }
+  },
+  "god_modules": [
+    "core"
+  ],
   "god_modules_note": "24-node partition, combined median fan 1 (rule active); the flagged module is the residual (fan-in 21 = 21x median, fan-out 4): the unpartitioned remainder is the sole attractor",
   "cci": {
-    "n50": 0.14, "n200": 0.08, "months12": 0.084, "per_pr": 0.14,
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 964, "per_pr_units": 50},
-    "multi_module": {"n50": 7, "n200": 16, "months12": 81},
-    "per_pr_all_windows": {"n50": 0.14, "n200": 0.08, "months12": 0.0832},
-    "pr_linkage_share": {"n50": 0.98, "n200": 0.985, "months12": 0.9741},
+    "n50": 0.14,
+    "n200": 0.08,
+    "months12": 0.084,
+    "per_pr": 0.14,
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 964,
+      "per_pr_units": 50
+    },
+    "multi_module": {
+      "n50": 7,
+      "n200": 16,
+      "months12": 81
+    },
+    "per_pr_all_windows": {
+      "n50": 0.14,
+      "n200": 0.08,
+      "months12": 0.0832
+    },
+    "pr_linkage_share": {
+      "n50": 0.98,
+      "n200": 0.985,
+      "months12": 0.9741
+    },
     "qualifying_commits_total": 4536,
     "total_nonmerge_commits": 8148,
     "bot_commits_excluded": 1271,
@@ -66,7 +136,9 @@
   "adoption_json_path": "data/raw/outline/adoption.json",
   "module_map_path": "data/module-maps/outline.md",
   "commands_path": "data/raw/outline/commands.sh",
-  "guarded_violations": {"nc": "no-declared-graph"},
+  "guarded_violations": {
+    "nc": "no-declared-graph"
+  },
   "guarded_edges_note": "12 of the 17 hook-registering plugin server indexes wrap PluginManager.add in an env-credential guard (if (enabled)); annotated in the module map, no declared graph to count violations against",
   "string_reference_channels": {
     "hooks_registry_registrations": 39,
@@ -78,16 +150,40 @@
   },
   "string_channels_note": "counted, never merged into graph edges: the PluginManager Hook registry (39 registrations across 17 plugin server indexes, discovered by 1 glob site in server/utils/PluginManager.ts) is the core->plugin runtime channel invisible to the import graph; Sequelize .scope(\"name\") string sites and the 84-name string event bus (server/types.ts union, 26 processor applicableEvents declarations) are intra-core coupling channels",
   "graph_precision": "scan-verified",
-  "measurement_minutes": {"map": 3, "graph": 30, "cci": 10, "adoption": 20, "isi": 25, "total": 88},
+  "measurement_minutes": {
+    "map": 3,
+    "graph": 30,
+    "cci": 10,
+    "adoption": 20,
+    "isi": 25,
+    "total": 88
+  },
   "sampled": false,
   "sampling_criteria": null,
-  "tools_used": ["git 2.50.1 (Apple Git-155)", "cloc 2.10", "python3.13 3.13.0", "scripts/outline_graph.py", "scripts/git_cci.py", "scripts/outline_contract_stability.py"],
+  "tools_used": [
+    "git 2.50.1 (Apple Git-155)",
+    "cloc 2.10",
+    "python3.13 3.13.0",
+    "scripts/outline_graph.py",
+    "scripts/git_cci.py",
+    "scripts/outline_contract_stability.py"
+  ],
   "detail_files": {
     "graph": "data/raw/outline/graph.json",
     "sites": "data/raw/outline/sites.jsonl",
-    "cci": ["data/raw/outline/cci.json", "data/raw/outline/cci-perpr.json"],
-    "cloc": ["data/raw/outline/cloc_total.json", "data/raw/outline/cloc_app.json"],
-    "isi": ["data/raw/outline/isi-sample.md", "data/raw/outline/isi-drawn.json", "data/raw/outline/isi_draw.py"],
+    "cci": [
+      "data/raw/outline/cci.json",
+      "data/raw/outline/cci-perpr.json"
+    ],
+    "cloc": [
+      "data/raw/outline/cloc_total.json",
+      "data/raw/outline/cloc_app.json"
+    ],
+    "isi": [
+      "data/raw/outline/isi-sample.md",
+      "data/raw/outline/isi-drawn.json",
+      "data/raw/outline/isi_draw.py"
+    ],
     "contract_stability": "data/raw/outline/contract-stability.json"
   },
   "verdict": "coupled-monolith",

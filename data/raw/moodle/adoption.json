@@ -1,0 +1,30 @@
+{
+  "repo": "moodle/moodle",
+  "url": "https://github.com/moodle/moodle.git",
+  "sha": "23f47c2e4349231defd8cf56935558e41242ea8e",
+  "clone_date": "2026-07-17",
+  "boundary_decl": "manifest",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": true,
+  "compensation_logic": false,
+  "ci_scope": "whole-repo",
+  "observability": "otel",
+  "observability_module_attributed": false,
+  "evidence": {
+    "boundary_decl": "lib/components.json (45 plugin types, 80 subsystems) + per-plugin version.php ($plugin->component; 33 plugins set $plugin->dependencies, 43 edges) + db/subplugins.json (84 subplugin -> owner edges) + lib/plugins.json; frozen at screening (data/screening/moodle.json)",
+    "boundary_enforcement": "no deptrac/phpstan/psalm boundary config in the tree (git ls-files | grep -iE 'deptrac|phpstan|psalm' returns only vendored helpers); phpcs.xml.dist applies the 'moodle' coding standard only; the plugin manager checks version.php dependencies at install/upgrade, not at the reference level",
+    "boundary_ci_blocking": ".github/workflows/push.yml (Core: grunt freshness, Jest, PHPUnit matrix), composed.yml, onebyone.yml, windows.yml, web-installer-test.yml: no boundary job; null because enforcement = none",
+    "codeowners_per_module": "git ls-files | grep -i codeowners: no match; .github/ holds FUNDING.yml, PULL_REQUEST_TEMPLATE.txt, SECURITY.md, workflows/ only",
+    "lint_budgets_per_module": "phpcs.xml.dist is one repo-wide ruleset (<rule ref=\"moodle\"/>); no per-component violation budget or baseline file",
+    "schema_separation": "83 per-component db/install.xml files and 130 db/upgrade.php files (per-plugin schema and migration ownership by construction); cross-module table access is the datum: 3,205 of 7,520 $DB table-API sites and 3,432 of 5,790 {table} SQL sites name a table owned by another module (data/raw/moodle/channels.json)",
+    "versioned_contracts": "every plugin carries $plugin->version and $plugin->requires in version.php; inter-plugin edges are version-pinned (e.g. public/blocks/search_forums/version.php: $plugin->dependencies = ['mod_forum' => 2026041000]) and checked by the plugin manager at install/upgrade; counted as inter-module versioning on the same reading applied to per-module package versions elsewhere in the corpus; external web-service functions carry no version field",
+    "compensation_logic": "git grep -liE '\\bsaga\\b|outbox|compensat' over public/*.php (tests, lang, vendored excluded) matches only unrelated vocabulary (public/lib/ddl/mysql_sql_generator.php, public/lib/moodlelib.php, vendored tcpdf); delegated DB transactions exist but no saga/outbox/compensation pattern",
+    "ci_scope": ".github/workflows/push.yml triggers on every push to non-release branches with no paths filter and runs the full PHPUnit matrix; no module-graph-driven or path-filtered selection",
+    "observability": "public/lib/classes/telemetry.php (core\\telemetry: OpenTelemetry API Globals, LocalRootSpan, TraceContextPropagator; active only when the optional OpenTelemetry packages are installed, not required by composer.json); MDL_PERF counters in config-dist.php are a separate built-in profiler",
+    "observability_module_attributed": "public/lib/classes/telemetry.php sets no component/plugin attribute on spans (git grep -iE 'setAttribute|component' on the file: no match)"
+  }
+}

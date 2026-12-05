@@ -6,7 +6,12 @@
   "group": "B",
   "loc_total": 483488,
   "loc_application": 114535,
-  "loc_by_language": {"PHP": 99529, "Twig": 12251, "SCSS": 1755, "JavaScript": 1000},
+  "loc_by_language": {
+    "PHP": 99529,
+    "Twig": 12251,
+    "SCSS": 1755,
+    "JavaScript": 1000
+  },
   "modules_declared": 41,
   "modules_detected": 41,
   "module_map_coverage": 0.996,
@@ -27,7 +32,16 @@
   ],
   "cycles": 2,
   "largest_cycle_size": 2,
-  "cycle_members": [["Bundle/PromotionBundle", "Component/Promotion"], ["Bundle/CoreBundle", "Bundle/PayumBundle"]],
+  "cycle_members": [
+    [
+      "Bundle/PromotionBundle",
+      "Component/Promotion"
+    ],
+    [
+      "Bundle/CoreBundle",
+      "Bundle/PayumBundle"
+    ]
+  ],
   "fan_in_max": 8,
   "fan_in_median": 4,
   "fan_out_max": 35,
@@ -38,15 +52,56 @@
   "complexity_concentration": 9.2732,
   "api_boundary_ratio": 0.7709,
   "contract_stability": 1.0,
-  "contract_stability_tags": ["v2.1.0", "v2.2.0"],
-  "isi": {"value": 0.35, "sample_size": 20, "verified_share": 0.0,
-          "levels": {"contract": 7, "model": 8, "functional": 5, "intrusive": 0}},
-  "god_modules": ["Bundle/AdminBundle", "Bundle/ApiBundle", "Bundle/CoreBundle",
-                  "Bundle/PayumBundle", "Bundle/ShopBundle", "Component/Core"],
+  "contract_stability_tags": [
+    "v2.1.0",
+    "v2.2.0"
+  ],
+  "isi": {
+    "value": 0.4,
+    "sample_size": 20,
+    "verified_share": 0.0,
+    "levels": {
+      "contract": 8,
+      "model": 8,
+      "functional": 4,
+      "intrusive": 0
+    },
+    "seed": null,
+    "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+    "utility_sites": 1,
+    "note": null,
+    "pre_convention": {
+      "value": 0.35,
+      "sample_size": 20,
+      "levels": {
+        "contract": 7,
+        "model": 8,
+        "functional": 5,
+        "intrusive": 0
+      }
+    }
+  },
+  "god_modules": [
+    "Bundle/AdminBundle",
+    "Bundle/ApiBundle",
+    "Bundle/CoreBundle",
+    "Bundle/PayumBundle",
+    "Bundle/ShopBundle",
+    "Component/Core"
+  ],
   "cci": {
-    "n50": 0.6, "n200": 0.4, "months12": 0.2542,
-    "per_pr": {"nc": "no-pr-linkage"},
-    "commits_counted": {"n50": 50, "n200": 200, "months12": 598, "per_pr_units": 0},
+    "n50": 0.6,
+    "n200": 0.4,
+    "months12": 0.2542,
+    "per_pr": {
+      "nc": "no-pr-linkage"
+    },
+    "commits_counted": {
+      "n50": 50,
+      "n200": 200,
+      "months12": 598,
+      "per_pr_units": 0
+    },
     "bot_commits_excluded": 585,
     "exclude_authors_pattern": "\\[bot\\]|dependabot|renovate|github-actions|greenkeeper|snyk-bot|bot@sylius\\."
   },

@@ -1,0 +1,285 @@
+{
+ "repo": "nextcloud/server",
+ "url": "https://github.com/nextcloud/server.git",
+ "sha": "89adeb73423b48d82bca13830b4eca567f75cf3d",
+ "clone_date": "2026-07-17",
+ "seed": 20261118,
+ "design": "two-stage: pair weighted by site count, then one uniform site within the pair, deduplicated",
+ "sites": [
+  {
+   "n": 1,
+   "pair": "user_ldap -> core",
+   "file": "apps/user_ldap/lib/User_LDAP.php",
+   "line": 23,
+   "kind": "use",
+   "target": "OCP\\User\\Backend\\ILimitAwareCountUsersBackend",
+   "pair_sites": 920,
+   "snippet": "20: use OCP\\LDAP\\Exceptions\\MultipleUsersReturnedException;\n21: use OCP\\Notification\\IManager as INotificationManager;\n22: use OCP\\User\\Backend\\ICountMappedUsersBackend;\n23: use OCP\\User\\Backend\\ILimitAwareCountUsersBackend;\n24: use OCP\\User\\Backend\\IPropertyPermissionBackend;\n25: use OCP\\User\\Backend\\IProvideEnabledStateBackend;\n26: use OCP\\UserInterface;\n27: use Override;",
+   "other_uses_in_file": [
+    "30: class User_LDAP extends BackendUtility implements IUserBackend, UserInterface, IUserLDAP, ILimitAwareCountUsersBackend, ICountMappedUsersBackend, IProvideEnabledStateBackend, IPropertyPermissionBackend {"
+   ]
+  },
+  {
+   "n": 2,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/BackgroundJob/UploadCleanup.php",
+   "line": 49,
+   "kind": "code",
+   "target": "OCP\\User\\Exceptions\\UserNotFoundException",
+   "pair_sites": 4752,
+   "snippet": "46: \t\t\t/** @var Folder $uploads */\n47: \t\t\t$uploads = $userRoot->get('uploads');\n48: \t\t\t$uploadFolder = $uploads->get($folder);\n49: \t\t} catch (NotFoundException|UserNotFoundException $e) {\n50: \t\t\t$this->jobList->remove(self::class, $argument);\n51: \t\t\treturn;\n52: \t\t}\n53: ",
+   "other_uses_in_file": [
+    "21: use OCP\\User\\Exceptions\\UserNotFoundException;"
+   ]
+  },
+  {
+   "n": 3,
+   "pair": "comments -> core",
+   "file": "apps/comments/lib/Activity/Listener.php",
+   "line": 14,
+   "kind": "use",
+   "target": "OCP\\Files\\Config\\IMountProviderCollection",
+   "pair_sites": 257,
+   "snippet": "11: use OCP\\Activity\\IManager;\n12: use OCP\\App\\IAppManager;\n13: use OCP\\Comments\\CommentsEvent;\n14: use OCP\\Files\\Config\\IMountProviderCollection;\n15: use OCP\\Files\\IRootFolder;\n16: use OCP\\IUser;\n17: use OCP\\IUserSession;\n18: use OCP\\Share\\IShareHelper;",
+   "other_uses_in_file": [
+    "25: protected IMountProviderCollection $mountCollection,"
+   ]
+  },
+  {
+   "n": 4,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/Connector/Sabre/ServerFactory.php",
+   "line": 57,
+   "kind": "code",
+   "target": "OCP\\ITagManager",
+   "pair_sites": 4752,
+   "snippet": "54: \t\tprivate IDBConnection $databaseConnection,\n55: \t\tprivate IUserSession $userSession,\n56: \t\tprivate IMountManager $mountManager,\n57: \t\tprivate ITagManager $tagManager,\n58: \t\tprivate IRequest $request,\n59: \t\tprivate IPreview $previewManager,\n60: \t\tprivate IEventDispatcher $eventDispatcher,\n61: \t\tprivate IL10N $l10n,",
+   "other_uses_in_file": [
+    "38: use OCP\\ITagManager;",
+    "197: \\OCP\\Server::get(ITagManager::class),"
+   ]
+  },
+  {
+   "n": 5,
+   "pair": "files_sharing -> core",
+   "file": "apps/files_sharing/lib/Listener/ShareInteractionListener.php",
+   "line": 63,
+   "kind": "code",
+   "target": "OCP\\Share\\IShare",
+   "pair_sites": 2502,
+   "snippet": "60: \t\t\t\t\t$interactionEvent->setFederatedCloudId($sharedWith->getCloudId());\n61: \t\t\t\t}\n62: \t\t\t\tbreak;\n63: \t\t\tcase IShare::TYPE_EMAIL:\n64: \t\t\t\t$interactionEvent->setEmail($share->getSharedWith());\n65: \t\t\t\tbreak;\n66: \t\t\tcase IShare::TYPE_REMOTE:\n67: \t\t\t\t$interactionEvent->setFederatedCloudId($share->getSharedWith());",
+   "other_uses_in_file": [
+    "18: use OCP\\Share\\IShare;",
+    "25: IShare::TYPE_USER,",
+    "26: IShare::TYPE_EMAIL,",
+    "27: IShare::TYPE_REMOTE,",
+    "57: case IShare::TYPE_USER:",
+    "66: case IShare::TYPE_REMOTE:"
+   ]
+  },
+  {
+   "n": 6,
+   "pair": "provisioning_api -> core",
+   "file": "apps/provisioning_api/lib/Controller/AppsController.php",
+   "line": 124,
+   "kind": "code",
+   "target": "OCP\\App\\AppPathNotFoundException",
+   "pair_sites": 810,
+   "snippet": "121: \t\t\t$this->appManager->enableApp($app);\n122: \t\t} catch (\\InvalidArgumentException $e) {\n123: \t\t\tthrow new OCSException($e->getMessage(), OCSController::RESPOND_UNAUTHORISED);\n124: \t\t} catch (AppPathNotFoundException|AppNotFoundException $e) {\n125: \t\t\tthrow new OCSException('The request app was not found', OCSController::RESPOND_NOT_FOUND);\n126: \t\t}\n127: \t\treturn new DataResponse();\n128: \t}",
+   "other_uses_in_file": [
+    "14: use OCP\\App\\AppPathNotFoundException;"
+   ]
+  },
+  {
+   "n": 7,
+   "pair": "profile -> core",
+   "file": "apps/profile/lib/AppInfo/Application.php",
+   "line": 14,
+   "kind": "use",
+   "target": "OCP\\AppFramework\\App",
+   "pair_sites": 113,
+   "snippet": "11: \n12: use OCA\\Profile\\Listener\\ProfilePickerReferenceListener;\n13: use OCA\\Profile\\Reference\\ProfilePickerReferenceProvider;\n14: use OCP\\AppFramework\\App;\n15: use OCP\\AppFramework\\Bootstrap\\IBootContext;\n16: use OCP\\AppFramework\\Bootstrap\\IBootstrap;\n17: use OCP\\AppFramework\\Bootstrap\\IRegistrationContext;\n18: use OCP\\Collaboration\\Reference\\RenderReferenceEvent;",
+   "other_uses_in_file": [
+    "25: class Application extends App implements IBootstrap {"
+   ]
+  },
+  {
+   "n": 8,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/SystemTag/SystemTagMappingNode.php",
+   "line": 11,
+   "kind": "use",
+   "target": "OCP\\IUser",
+   "pair_sites": 4752,
+   "snippet": "8: \n9: namespace OCA\\DAV\\SystemTag;\n10: \n11: use OCP\\IUser;\n12: use OCP\\SystemTag\\ISystemTag;\n13: use OCP\\SystemTag\\ISystemTagManager;\n14: use OCP\\SystemTag\\ISystemTagObjectMapper;\n15: use OCP\\SystemTag\\TagNotFoundException;",
+   "other_uses_in_file": [
+    "28: private IUser $user,"
+   ]
+  },
+  {
+   "n": 9,
+   "pair": "core -> dav",
+   "file": "lib/private/Calendar/Manager.php",
+   "line": 14,
+   "kind": "use",
+   "target": "OCA\\DAV\\CalDAV\\Auth\\CustomPrincipalPlugin",
+   "pair_sites": 26,
+   "snippet": "11: \n12: use DateTimeInterface;\n13: use OC\\AppFramework\\Bootstrap\\Coordinator;\n14: use OCA\\DAV\\CalDAV\\Auth\\CustomPrincipalPlugin;\n15: use OCA\\DAV\\Db\\PropertyMapper;\n16: use OCA\\DAV\\ServerFactory;\n17: use OCP\\AppFramework\\Utility\\ITimeFactory;\n18: use OCP\\Calendar\\Exceptions\\CalendarException;",
+   "other_uses_in_file": [
+    "464: /** @var CustomPrincipalPlugin $plugin */"
+   ]
+  },
+  {
+   "n": 10,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/DAV/GroupPrincipalBackend.php",
+   "line": 190,
+   "kind": "code",
+   "target": "OCP\\Constants",
+   "pair_sites": 4752,
+   "snippet": "187: \t\t\t$restrictGroups = $this->groupManager->getUserGroupIds($user);\n188: \t\t}\n189: \n190: \t\t$searchLimit = $this->config->getSystemValueInt('sharing.maxAutocompleteResults', Constants::SHARING_MAX_AUTOCOMPLETE_RESULTS_DEFAULT);\n191: \t\tif ($searchLimit <= 0) {\n192: \t\t\t$searchLimit = null;\n193: \t\t}\n194: \t\tforeach ($searchProperties as $prop => $value) {",
+   "other_uses_in_file": [
+    "11: use OCP\\Constants;"
+   ]
+  },
+  {
+   "n": 11,
+   "pair": "settings -> core",
+   "file": "apps/settings/lib/WellKnown/SecurityTxtHandler.php",
+   "line": 18,
+   "kind": "code",
+   "target": "OCP\\Http\\WellKnown\\IHandler",
+   "pair_sites": 2351,
+   "snippet": "15: use OCP\\Http\\WellKnown\\IRequestContext;\n16: use OCP\\Http\\WellKnown\\IResponse;\n17: \n18: class SecurityTxtHandler implements IHandler {\n19: \t#[\\Override]\n20: \tpublic function handle(string $service, IRequestContext $context, ?IResponse $previousResponse): ?IResponse {\n21: \t\tif ($service !== 'security.txt') {\n22: \t\t\treturn $previousResponse;",
+   "other_uses_in_file": [
+    "14: use OCP\\Http\\WellKnown\\IHandler;"
+   ]
+  },
+  {
+   "n": 12,
+   "pair": "user_status -> core",
+   "file": "apps/user_status/lib/Listener/OutOfOfficeStatusListener.php",
+   "line": 50,
+   "kind": "code",
+   "target": "OCP\\User\\Events\\OutOfOfficeScheduledEvent",
+   "pair_sites": 405,
+   "snippet": "47: \t\t\treturn;\n48: \t\t}\n49: \n50: \t\tif ($event instanceof OutOfOfficeScheduledEvent\n51: \t\t\t|| $event instanceof OutOfOfficeChangedEvent\n52: \t\t\t|| $event instanceof OutOfOfficeStartedEvent\n53: \t\t\t|| $event instanceof OutOfOfficeEndedEvent\n54: \t\t) {",
+   "other_uses_in_file": [
+    "20: use OCP\\User\\Events\\OutOfOfficeScheduledEvent;",
+    "28: * @template-implements IEventListener<OutOfOfficeScheduledEvent|OutOfOfficeChangedEvent|OutOfOfficeClearedEvent|OutOfOfficeStartedEvent|OutOfOfficeEndedEvent>"
+   ]
+  },
+  {
+   "n": 13,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/CalDAV/Federation/FederationSharingService.php",
+   "line": 17,
+   "kind": "use",
+   "target": "OCP\\Federation\\ICloudFederationFactory",
+   "pair_sites": 4752,
+   "snippet": "14: use OCA\\DAV\\DAV\\Sharing\\IShareable;\n15: use OCA\\DAV\\DAV\\Sharing\\SharingMapper;\n16: use OCP\\AppFramework\\Http;\n17: use OCP\\Federation\\ICloudFederationFactory;\n18: use OCP\\Federation\\ICloudFederationProviderManager;\n19: use OCP\\IURLGenerator;\n20: use OCP\\IUserManager;\n21: use OCP\\OCM\\Exceptions\\OCMProviderException;",
+   "other_uses_in_file": [
+    "31: private readonly ICloudFederationFactory $federationFactory,"
+   ]
+  },
+  {
+   "n": 14,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/Command/ExportCalendar.php",
+   "line": 69,
+   "kind": "code",
+   "target": "OCP\\Calendar\\ICalendarExport",
+   "pair_sites": 4752,
+   "snippet": "66: \t\t\tthrow new InvalidArgumentException(\"Calendar <$calendarId> not found.\");\n67: \t\t}\n68: \t\t$calendar = $calendars[0];\n69: \t\tif (!$calendar instanceof ICalendarExport) {\n70: \t\t\tthrow new InvalidArgumentException(\"Calendar <$calendarId> does not support exporting\");\n71: \t\t}\n72: \t\t// construct options object\n73: \t\t$options = new CalendarExportOptions();",
+   "other_uses_in_file": [
+    "14: use OCP\\Calendar\\ICalendarExport;"
+   ]
+  },
+  {
+   "n": 15,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/Migration/DeleteSchedulingObjects.php",
+   "line": 15,
+   "kind": "use",
+   "target": "OCP\\BackgroundJob\\IJobList",
+   "pair_sites": 4752,
+   "snippet": "12: use OCA\\DAV\\BackgroundJob\\DeleteOutdatedSchedulingObjects;\n13: use OCA\\DAV\\CalDAV\\CalDavBackend;\n14: use OCP\\AppFramework\\Utility\\ITimeFactory;\n15: use OCP\\BackgroundJob\\IJobList;\n16: use OCP\\Migration\\IOutput;\n17: use OCP\\Migration\\IRepairStepExpensive;\n18: \n19: class DeleteSchedulingObjects implements IRepairStepExpensive {",
+   "other_uses_in_file": [
+    "21: private IJobList $jobList,"
+   ]
+  },
+  {
+   "n": 16,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/Migration/Version1029Date20231004091403.php",
+   "line": 29,
+   "kind": "code",
+   "target": "OCP\\DB\\Types",
+   "pair_sites": 4752,
+   "snippet": "26: \n27: \t\tif (!$schema->hasTable('dav_absence')) {\n28: \t\t\t$table = $schema->createTable('dav_absence');\n29: \t\t\t$table->addColumn('id', Types::INTEGER, [\n30: \t\t\t\t'autoincrement' => true,\n31: \t\t\t\t'notnull' => true,\n32: \t\t\t\t'length' => 4,\n33: \t\t\t]);",
+   "other_uses_in_file": [
+    "14: use OCP\\DB\\Types;",
+    "34: $table->addColumn('user_id', Types::STRING, [",
+    "38: $table->addColumn('first_day', Types::STRING, [",
+    "42: $table->addColumn('last_day', Types::STRING, [",
+    "46: $table->addColumn('status', Types::STRING, [",
+    "50: $table->addColumn('message', Types::TEXT, ["
+   ]
+  },
+  {
+   "n": 17,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/Upload/ChunkingV2Plugin.php",
+   "line": 21,
+   "kind": "use",
+   "target": "OCP\\AppFramework\\Http",
+   "pair_sites": 4752,
+   "snippet": "18: use OC_Hook;\n19: use OCA\\DAV\\Connector\\Sabre\\Directory;\n20: use OCA\\DAV\\Connector\\Sabre\\File;\n21: use OCP\\AppFramework\\Http;\n22: use OCP\\Files\\IMimeTypeDetector;\n23: use OCP\\Files\\IRootFolder;\n24: use OCP\\Files\\ObjectStore\\IObjectStoreMultiPartUpload;\n25: use OCP\\Files\\Storage\\IChunkedFileWrite;",
+   "other_uses_in_file": [
+    "151: $response->setStatus(Http::STATUS_CREATED);",
+    "261: $response->setStatus($destinationExists ? Http::STATUS_NO_CONTENT : Http::STATUS_CREATED);"
+   ]
+  },
+  {
+   "n": 18,
+   "pair": "dav -> core",
+   "file": "apps/dav/lib/CalDAV/Reminder/Backend.php",
+   "line": 29,
+   "kind": "code",
+   "target": "OCP\\IDBConnection",
+   "pair_sites": 4752,
+   "snippet": "26: \t * @param ITimeFactory $timeFactory\n27: \t */\n28: \tpublic function __construct(\n29: \t\tprotected IDBConnection $db,\n30: \t\tprotected ITimeFactory $timeFactory,\n31: \t) {\n32: \t}\n33: ",
+   "other_uses_in_file": [
+    "13: use OCP\\IDBConnection;",
+    "25: * @param IDBConnection $db"
+   ]
+  },
+  {
+   "n": 19,
+   "pair": "sharebymail -> core",
+   "file": "apps/sharebymail/lib/ShareByMailProvider.php",
+   "line": 70,
+   "kind": "code",
+   "target": "OCP\\Activity\\IManager",
+   "pair_sites": 191,
+   "snippet": "67: \t\tprivate LoggerInterface $logger,\n68: \t\tprivate IMailer $mailer,\n69: \t\tprivate IURLGenerator $urlGenerator,\n70: \t\tprivate IManager $activityManager,\n71: \t\tprivate SettingsManager $settingsManager,\n72: \t\tprivate Defaults $defaults,\n73: \t\tprivate IHasher $hasher,\n74: \t\tprivate IEventDispatcher $eventDispatcher,",
+   "other_uses_in_file": [
+    "14: use OCP\\Activity\\IManager;",
+    "37: use OCP\\Share\\IManager as IShareManager;"
+   ]
+  },
+  {
+   "n": 20,
+   "pair": "settings -> core",
+   "file": "apps/settings/lib/SetupChecks/AppDirsWithDifferentOwner.php",
+   "line": 13,
+   "kind": "use",
+   "target": "OCP\\SetupCheck\\ISetupCheck",
+   "pair_sites": 2351,
+   "snippet": "10: namespace OCA\\Settings\\SetupChecks;\n11: \n12: use OCP\\IL10N;\n13: use OCP\\SetupCheck\\ISetupCheck;\n14: use OCP\\SetupCheck\\SetupResult;\n15: \n16: class AppDirsWithDifferentOwner implements ISetupCheck {\n17: \tpublic function __construct(",
+   "other_uses_in_file": [
+    "16: class AppDirsWithDifferentOwner implements ISetupCheck {"
+   ]
+  }
+ ]
+}

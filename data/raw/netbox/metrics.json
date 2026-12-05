@@ -1,0 +1,201 @@
+{
+ "repo": "netbox-community/netbox",
+ "url": "https://github.com/netbox-community/netbox.git",
+ "sha": "5d05fcc9832b6e039c174ab8afbaa2a9b1ad3579",
+ "clone_date": "2026-07-17",
+ "role": "held-out replication subject (analysis/EXTENSION-PLAN.md E1); repos.csv exclusion_reason not-selected-stratification; frozen module map consumed unrevised",
+ "group": "B",
+ "loc_total": 813124,
+ "loc_application": 236623,
+ "loc_by_language": {
+  "Python": 222141,
+  "HTML": 10780,
+  "TypeScript": 2459,
+  "SCSS": 912,
+  "JavaScript": 232,
+  "Jinja": 99
+ },
+ "mechanism_claimed": "Django apps + plugin framework",
+ "ground_truth_found": true,
+ "ground_truth_artifact": "Django INSTALLED_APPS (netbox/netbox/settings.py:472-509): declares app identity only, no dependency edges",
+ "modules_declared": 12,
+ "modules_detected": 12,
+ "module_map_coverage": 0.856,
+ "edges_declared": {
+  "nc": "no-declared-graph"
+ },
+ "edges_actual": 100,
+ "edges_actual_named_only": 76,
+ "violations": {
+  "nc": "no-declared-graph"
+ },
+ "violation_rate": {
+  "nc": "no-declared-graph"
+ },
+ "declared_unused_edges": {
+  "nc": "no-declared-graph"
+ },
+ "cycles": 1,
+ "largest_cycle_size": 13,
+ "median_fan_in": 8,
+ "median_fan_out": 8,
+ "fan_in_median": 8,
+ "fan_out_median": 8,
+ "fan_in_max": 12,
+ "fan_out_max": 12,
+ "instability_mean": 0.5209,
+ "newman_q": 0.2924,
+ "dependency_attraction": 0.9231,
+ "complexity_concentration": 3.8362,
+ "complexity_concentration_named_only": 3.8936,
+ "api_boundary_ratio": {
+  "nc": "no-public-surface-convention"
+ },
+ "contract_stability": 0.9972,
+ "isi": {
+  "value": 0.7,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 14,
+   "model": 4,
+   "functional": 2,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "shared domain-free utility call passing primitives = contract (Khononov pp. 134, 143); adopted 2026-10-03, see analysis/ISI_Classification_Rulebook.md section 4",
+  "utility_sites": 3,
+  "note": "unverified LLM first pass, provisional. 12 of 20 sites target the residual kernel (11 contract, 7 via the documented plugin API); among the 8 sites targeting a named app 3 are contract. Reading the five undocumented-surface contract calls (sites 6, 7, 8, 9, 20) as functional gives 9/20 = 0.45."
+ },
+ "god_modules": [],
+ "god_modules_note": "rule valid (13 nodes, median fan 8); nothing exceeds 3x the median (24) because the graph is near-complete: max fan 12 of 12 possible",
+ "cci": {
+  "n50": 0.2,
+  "n200": 0.295,
+  "months12": 0.3107,
+  "per_pr": 0.2,
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 943,
+   "per_pr_units": 50
+  },
+  "per_pr_note": "computed because PR linkage is >= 50% in every window; reported at the n50 window. No two commits in the n50 or n200 windows share a (#NNNN) suffix, so aggregation is the identity there (months12: 941 units from 943 commits, 0.3114). Unlinked commits (38% of n50) count as their own unit; those landed through merge-commit PRs are not regrouped.",
+  "per_pr_windows": {
+   "n50": 0.2,
+   "n200": 0.295,
+   "months12": 0.3114
+  },
+  "bot_commits_excluded": 331,
+  "qualifying_commits_total": 10417,
+  "total_nonmerge_commits": 13119,
+  "pr_linkage_share": {
+   "n50": 0.62,
+   "n200": 0.51,
+   "months12": 0.5005
+  }
+ },
+ "merge_convention": "mixed",
+ "adoption_json_path": "data/raw/netbox/adoption.json",
+ "module_map_path": "data/module-maps/netbox.md",
+ "commands_path": "data/raw/netbox/commands.sh",
+ "guarded_violations": {
+  "nc": "no-declared-graph"
+ },
+ "string_reference_channels": {
+  "string_fk_total": 274,
+  "string_fk_cross_app": 145,
+  "string_m2m_through_total": 1,
+  "string_m2m_through_cross_app": 1,
+  "signal_receiver_decorators": 39,
+  "signal_connect_calls": 9,
+  "signal_definitions": 7,
+  "signal_send_calls": 17,
+  "registry_subscript_sites": 82,
+  "register_decorator_or_call_sites": 1448,
+  "contenttype_lookup_sites": 414,
+  "generic_foreign_key_fields": 24,
+  "apps_get_model_sites": 26,
+  "import_string_or_module_sites": 33,
+  "app_label_dotted_string_literals": 225,
+  "rq_job_wiring_sites": 17,
+  "string_fk_cross_app_to_django_contenttypes": 34,
+  "string_fk_cross_app_between_mapped_modules": 111
+ },
+ "graph_precision": "tool-resolved",
+ "graph_profile": {
+  "python_files_kept": 748,
+  "cross_module_import_sites": 1824,
+  "fan_in": {
+   "account": 1,
+   "circuits": 4,
+   "core": 10,
+   "dcim": 9,
+   "extras": 11,
+   "ipam": 10,
+   "netbox_project": 12,
+   "tenancy": 8,
+   "users": 7,
+   "utilities": 12,
+   "virtualization": 7,
+   "vpn": 5,
+   "wireless": 4
+  },
+  "fan_out": {
+   "account": 5,
+   "circuits": 7,
+   "core": 4,
+   "dcim": 11,
+   "extras": 8,
+   "ipam": 10,
+   "netbox_project": 12,
+   "tenancy": 10,
+   "users": 5,
+   "utilities": 7,
+   "virtualization": 8,
+   "vpn": 8,
+   "wireless": 5
+  },
+  "newman_q_file_edges": 2993
+ },
+ "contract_stability_detail": {
+  "prev_tag": "v4.5.0",
+  "curr_tag": "v4.6.0",
+  "prev_symbols": 3951,
+  "curr_symbols": 4209,
+  "retained": 3940,
+  "proxy": "path-derived defined-symbol surface (top-level def/class, ast)"
+ },
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 4,
+  "cci": 2,
+  "adoption": 2,
+  "isi": 5,
+  "total": 15
+ },
+ "measurement_minutes_note": "agent wall clock for an automated run (frozen map and screening LOC reused; 'total' includes surface proxy, channels, and write-up); not comparable to human effort",
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "cloc 2.10 (screening LOC, reused)",
+  "python3.13 3.13.0",
+  "grimp 3.15",
+  "ripgrep (adoption evidence only)"
+ ],
+ "detail_files": {
+  "graph": "data/raw/netbox/graph.json",
+  "sites": "data/raw/netbox/sites.jsonl",
+  "cci": "data/raw/netbox/cci.json",
+  "cci_map": "data/raw/netbox/cci_map.json",
+  "cci_per_pr": "data/raw/netbox/cci_per_pr.json",
+  "channels": "data/raw/netbox/channels.json",
+  "contract_stability": "data/raw/netbox/contract_stability.json",
+  "isi": "data/raw/netbox/isi-sample.md",
+  "isi_drawn": "data/raw/netbox/isi-drawn.json"
+ },
+ "verdict": "coupled-monolith",
+ "rationale": "The 12 declared Django apps plus the residual kernel form a near-complete import graph: 100 directed edges over 13 nodes (76 of 132 possible among the 12 named apps), one SCC containing all 13 nodes, dependency_attraction 0.9231 (utilities and the kernel are each imported by all 12 others), newman_q 0.2924 on 748 files. Change coupling is above the proposed default outside the shortest window: CCI n50 0.20, n200 0.295, 12 months 0.3107 (943 commits). The sampled ISI is 0.70 (14/20), but 12 of the 20 sites point at the kernel and 7 are contract through the documented plugin base classes; among sites targeting a named app, 3 of 8 are contract. Nothing declares or checks inter-app edges, and 111 string-form relation fields cross mapped-app boundaries on top of the import graph.",
+ "caveats": "Held-out replication subject; ISI is an unverified LLM first pass (verified_share 0.0). No declared dependency graph (INSTALLED_APPS declares identity only): edges_declared, violations, violation_rate, declared_unused_edges, guarded_violations are n/c no-declared-graph, as screening recorded. api_boundary_ratio n/c no-public-surface-convention (Django apps; many netbox modules do define __all__, but no convention separates an app's public surface from its internals). complexity_concentration and contract_stability use the path-derived defined-symbol proxy (top-level def/class); contract_stability 0.9972 compares v4.5.0 to v4.6.0 and measures symbol retention, not API discipline. Graph scope: 748 Python files in the 13 top-level packages (screening counted 750 including netbox/manage.py and netbox/generate_secret_key.py, which belong to no package; the one app import among them, generate_secret_key.py -> utilities.secret_key, falls on the already-present netbox_project -> utilities edge, so no module edge is missed); migrations/ and tests/ excluded; utilities/testing/ (shipped test-support helpers) is in scope per the frozen map; imports inside functions and under TYPE_CHECKING count as edges (grimp default); templates are mapped for CCI but not parsed for references. Metrics involving netbox_project describe the residual kernel, not a designed module; dependency_attraction's maximum is tied between the residual and the named app utilities, so it does not depend on the residual. Static imports miss runtime channels, counted separately in string_reference_channels and never merged into edges: string-form relation fields (274, 145 cross-app of which 34 target django.contrib.contenttypes and 111 a mapped app), signals (39 receiver decorators, 9 connect calls, 7 definitions, 17 send calls), registries (82 registry[...] sites, 1448 register_* sites of which the large majority are register_model_view decorators), ContentType/ObjectType lookups (414 lines) and 24 GenericForeignKey fields, 26 get_model, 33 import_string/import_module, 225 app-label dotted string literals, 17 RQ job wiring sites. Channel counts are regex line counts, spot-checked, not parsed references; they include definitions as well as uses (17 of the register_* lines are def statements). Plugins loaded at runtime are outside the repository and unmeasured. CCI uses a derived map (cci_map.json: the '**/tests/**' exclude dropped per the test-co-change rule, all else as frozen); commits touching only excluded or unmapped paths (translations, docs, frontend) are skipped; the residual counts as a module, so an app-plus-kernel commit is multi-module."
+}

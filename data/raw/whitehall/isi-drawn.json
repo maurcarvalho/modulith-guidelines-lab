@@ -1,0 +1,166 @@
+{
+ "seed": 20261118,
+ "design": "two-stage: pair ~ site weight, then uniform site",
+ "drawn": [
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "app/models/edition.rb",
+   "line": 465,
+   "const": "Whitehall::PublishingApi",
+   "resolved": "Whitehall::PublishingApi",
+   "text": "Whitehall::PublishingApi.republish_async(topical_event_featuring.topical_event)"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/contact_presenter.rb",
+   "line": 30,
+   "const": "Whitehall::PublishingApp::WHITEHALL",
+   "resolved": "Whitehall::PublishingApp::WHITEHALL",
+   "text": "publishing_app: Whitehall::PublishingApp::WHITEHALL,"
+  },
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "app/models/featured_image_data.rb",
+   "line": 40,
+   "const": "Whitehall::PublishingApi",
+   "resolved": "Whitehall::PublishingApi",
+   "text": "Whitehall::PublishingApi.republish_document_async(featured_imageable.document) if featured_imageable.is_a?(Edition)"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/sidekiq/publishing_api_document_republishing_job.rb",
+   "line": 73,
+   "const": "ServiceListeners::PublishingApiAssociatedDocuments",
+   "resolved": "ServiceListeners::PublishingApiAssociatedDocuments",
+   "text": "ServiceListeners::PublishingApiAssociatedDocuments.process(edition, \"republish\")"
+  },
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "app/models/consultation.rb",
+   "line": 68,
+   "const": "PublishingApiDocumentRepublishingJob",
+   "resolved": "PublishingApiDocumentRepublishingJob",
+   "text": "PublishingApiDocumentRepublishingJob"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/base_item_presenter.rb",
+   "line": 3,
+   "const": "Presenters::PublishingApi::UpdateTypeHelper",
+   "resolved": "Presenters::PublishingApi::UpdateTypeHelper",
+   "text": "include Presenters::PublishingApi::UpdateTypeHelper"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/sidekiq/publishing_api_links_job.rb",
+   "line": 12,
+   "const": "Services",
+   "resolved": "Services",
+   "text": "Services.publishing_api.patch_links("
+  },
+  {
+   "pair": "configurable-documents->whitehall-core",
+   "file": "app/models/configurable_content_blocks/ordered_select_with_search_tagging.rb",
+   "line": 3,
+   "const": "Admin::TaggableContentHelper",
+   "resolved": "Admin::TaggableContentHelper",
+   "text": "include Admin::TaggableContentHelper"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/standard_edition_presenter.rb",
+   "line": 4,
+   "const": "Presenters::PublishingApi::PayloadHeadingsHelper",
+   "resolved": "Presenters::PublishingApi::PayloadHeadingsHelper",
+   "text": "include Presenters::PublishingApi::PayloadHeadingsHelper"
+  },
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "lib/data_hygiene/publishing_api_document_republisher.rb",
+   "line": 24,
+   "const": "Whitehall::PublishingApi",
+   "resolved": "Whitehall::PublishingApi",
+   "text": "Whitehall::PublishingApi.republish_document_async(document, bulk: true)"
+  },
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "app/services/service_listeners/publishing_api_associated_documents.rb",
+   "line": 90,
+   "const": "PublishingApiWithdrawalJob",
+   "resolved": "PublishingApiWithdrawalJob",
+   "text": "PublishingApiWithdrawalJob.new.perform("
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/how_government_works_presenter.rb",
+   "line": 60,
+   "const": "Organisation",
+   "resolved": "Organisation",
+   "text": "agencies_and_public_bodies: Organisation.listable.select { |o| o.type.agency_or_public_body? }.count,"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/organisation_presenter.rb",
+   "line": 6,
+   "const": "OrganisationHelper",
+   "resolved": "OrganisationHelper",
+   "text": "include OrganisationHelper"
+  },
+  {
+   "pair": "configurable-documents->whitehall-core",
+   "file": "app/services/standard_edition_migrator.rb",
+   "line": 58,
+   "const": "Document",
+   "resolved": "Document",
+   "text": "raise \"Cannot pass a Document to create_new_document\" if legacy_record.is_a?(Document)"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+   "line": 232,
+   "const": "UseSlugAsParam",
+   "resolved": "UseSlugAsParam",
+   "text": "page.extend(UseSlugAsParam)"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "app/sidekiq/publishing_api_unpublishing_job.rb",
+   "line": 1,
+   "const": "JobBase",
+   "resolved": "JobBase",
+   "text": "class PublishingApiUnpublishingJob < JobBase"
+  },
+  {
+   "pair": "publishing-api-integration->whitehall-core",
+   "file": "lib/whitehall/publishing_api.rb",
+   "line": 31,
+   "const": "PublishingApiPresenters",
+   "resolved": "PublishingApiPresenters",
+   "text": "presenter = PublishingApiPresenters.presenter_for(model_instance)"
+  },
+  {
+   "pair": "publishing-api-integration->configurable-documents",
+   "file": "app/presenters/publishing_api/payload_builder/features.rb",
+   "line": 17,
+   "const": "StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+   "resolved": "StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT",
+   "text": "{ ordered_featured_documents: featured_documents(item, StandardEdition::FEATURED_DOCUMENTS_DISPLAY_LIMIT).map do |doc|"
+  },
+  {
+   "pair": "whitehall-core->publishing-api-integration",
+   "file": "app/models/role_appointment.rb",
+   "line": 93,
+   "const": "Whitehall::PublishingApi",
+   "resolved": "Whitehall::PublishingApi",
+   "text": "Whitehall::PublishingApi.republish_async(role)"
+  },
+  {
+   "pair": "configurable-documents->whitehall-core",
+   "file": "app/services/standard_edition_migrator/topical_event_recipe.rb",
+   "line": 227,
+   "const": "Image",
+   "resolved": "Image",
+   "text": "image = Image.create!("
+  }
+ ]
+}

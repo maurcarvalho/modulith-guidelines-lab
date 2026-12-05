@@ -1,0 +1,249 @@
+{
+ "repo": "medusajs/medusa",
+ "url": "https://github.com/medusajs/medusa.git",
+ "sha": "b15b8522126f094eeb435a0c479d25837a63c260",
+ "clone_date": "2026-07-17",
+ "group": "B",
+ "study": "held-out replication (analysis/EXTENSION-PLAN.md E1)",
+ "loc_total": 4279168,
+ "loc_application": 430584,
+ "loc_by_language": {
+  "TypeScript": 429228,
+  "JavaScript": 1356
+ },
+ "loc_note": "screening cloc 2.10 values at the same SHA (data/raw/medusa/commands.sh step 5); loc_total includes about 3M lines of JSON/YAML reference data under www/",
+ "mechanism_claimed": "workspace module packages (packages/modules/*, packages/modules/providers/*) with per-package manifests",
+ "ground_truth_found": true,
+ "modules_declared": 48,
+ "modules_detected": 48,
+ "graph_nodes": 49,
+ "graph_node_basis": "48 named modules + residual framework-core; every graph metric below is computed on the 49 nodes, named_only_variant drops the residual",
+ "module_map_coverage": 0.127,
+ "module_map_coverage_note": "frozen screening value (886 / 6995 files); the graph scope after the canonical exclusion list is 886 / 6567 = 0.1349",
+ "edges_declared": 96,
+ "edges_actual": 96,
+ "violations": 0,
+ "violation_rate": 0.0,
+ "violation_detail": {
+  "declared_basis": "dependencies + devDependencies + peerDependencies + optionalDependencies between workspace packages, collapsed to the frozen map; runtime-only variant (no devDependencies) gives the same 96 edges",
+  "transitive_variant": 0,
+  "package_level_undeclared_sites": 19,
+  "package_level_undeclared_pairs": 14,
+  "package_level_note": "19 sites in 14 module packages import @medusajs/types (15), @medusajs/utils (3) or @medusajs/deps (2 migration files) directly while their manifest declares only @medusajs/framework. All four packages are in the residual, so these sites sit on declared module edges and are not violations at the frozen map's granularity; they resolve only through hoisting"
+ },
+ "declared_unused_edges": 0,
+ "guarded_violations": 0,
+ "cycles": 1,
+ "largest_cycle_size": 49,
+ "cycle_note": "one SCC of all 49 nodes: every named module imports framework-core (framework, types, utils) and framework-core (packages/medusa/src/modules/<name>.ts, one registration file per module) imports every named module. No cycle exists among the 48 named modules (named_only_variant: 0 edges)",
+ "fan_in_max": 48,
+ "fan_in_median": 1,
+ "fan_out_max": 48,
+ "fan_out_median": 1,
+ "median_fan_in": 1,
+ "median_fan_out": 1,
+ "instability_mean": 0.5,
+ "newman_q": 0.0889,
+ "newman_q_basis": "file-level reference graph, 6453 nodes / 19521 undirected deduped edges, frozen-map partition; the residual holds 87% of files, so Q mostly describes the remainder (named-only file graph: Q 0.932 on 633 nodes)",
+ "dependency_attraction": 0.9796,
+ "complexity_concentration": 44.8713,
+ "complexity_concentration_basis": "export-declaration proxy per module (same regex family as the other workspace monorepos, plus `export *`); largest surface is the residual framework-core (14270 of 15583 declarations); among named modules only the ratio is 7.2749 (largest: order)",
+ "api_boundary_ratio": 1.0,
+ "api_boundary_ratio_basis": "1045 cross-module sites, all through a bare package name or an exports-declared subpath (929 into @medusajs/framework subpaths, 96 into module package entrypoints); no relative reach-in and no deep subpath",
+ "type_only_share": 0.0077,
+ "contract_stability": 0.9973,
+ "contract_stability_basis": "v2.16.0 vs v2.17.0 (two latest repo-global minors; patch tags skipped); (file, exported symbol) pairs, 12239/12272 retained over 49 units; named modules only 0.9982 (1113/1115); least stable auth 0.96",
+ "isi": {
+  "value": 0.9,
+  "sample_size": 20,
+  "verified_share": 0.0,
+  "levels": {
+   "contract": 18,
+   "model": 2,
+   "functional": 0,
+   "intrusive": 0
+  },
+  "seed": 20261118,
+  "convention": "analysis/ISI_Classification_Rulebook.md decision tree with the Section 4 utility convention (domain-free helper passing plain values = contract)",
+  "utility_sites": 2,
+  "pre_convention": {
+   "value": 0.8,
+   "levels": {
+    "contract": 16,
+    "model": 2,
+    "functional": 2,
+    "intrusive": 0
+   }
+  },
+  "note": "two-stage pair-weighted draw over all 96 module pairs; every pair has the residual on one side (14 module -> framework-core, 6 framework-core -> module). LLM first pass, unverified, provisional"
+ },
+ "god_modules": [
+  "framework-core"
+ ],
+ "god_modules_note": "49 nodes, median fan 1: only the residual hub is flagged (fan-in 48, fan-out 48)",
+ "cci": {
+  "n50": 0.18,
+  "n200": 0.18,
+  "months12": 0.1992,
+  "per_pr": 0.18,
+  "per_pr_note": "squash convention with 100% (#NNNN) linkage in the n50 window: one commit = one PR, grouping is the identity",
+  "commits_counted": {
+   "n50": 50,
+   "n200": 200,
+   "months12": 984,
+   "per_pr_units": 50
+  },
+  "bot_commits_excluded": 628,
+  "map": "data/raw/medusa/cci_map.json (frozen map; test globs re-admitted so module-owned tests count; www, plugins, generated, test-utils, dist stay excluded); the residual counts as one module",
+  "named_only_variant": {
+   "n50": 0.3,
+   "n200": 0.24,
+   "months12": 0.2686,
+   "commits_counted_months12": 309,
+   "note": "residual dropped: only commits touching a named module qualify, span counted over the 48 named modules"
+  }
+ },
+ "merge_convention": "squash",
+ "adoption_json_path": "data/raw/medusa/adoption.json",
+ "module_map_path": "data/module-maps/medusa.md",
+ "commands_path": "data/raw/medusa/commands.sh",
+ "string_reference_channels": {
+  "container_resolve_sites": 786,
+  "container_register_sites": 68,
+  "container_registration_key_refs": 489,
+  "module_key_refs": 1425,
+  "inject_decorator_sites": 585,
+  "module_link_definition_files": 36,
+  "module_link_servicename_refs": 216,
+  "define_link_sites": 5,
+  "link_runtime_op_sites": 47,
+  "workflow_create_step_sites": 479,
+  "workflow_create_workflow_sites": 348,
+  "workflow_run_as_step_sites": 193,
+  "workflow_hook_sites": 87,
+  "event_emit_step_sites": 112,
+  "eventbus_emit_sites": 7,
+  "event_name_constant_refs": 461,
+  "event_key_declarations": 50,
+  "query_graph_sites": 132,
+  "use_query_graph_step_sites": 128,
+  "use_remote_query_step_sites": 213,
+  "remote_query_call_sites": 184,
+  "remote_query_object_from_string_sites": 175,
+  "module_package_require_resolve_sites": 53
+ },
+ "string_reference_channels_note": "counted with git grep over packages/ at the pinned tree, tests and excluded packages removed (commands.sh step 15); never merged into edges",
+ "graph_precision": "scan-verified",
+ "graph_precision_note": "tree-sitter syntax-tree discovery, own resolver (relative paths, per-package tsconfig paths aliases, 78 workspace package names): 23647 specifiers, 6 unresolved (0.000254), 2 files with a recoverable parse error; edge set reproduced by an independent grep of @medusajs/* specifiers",
+ "resolution": {
+  "specifiers": 23647,
+  "external": 3680,
+  "resolved_relative": 13032,
+  "resolved_package": 6471,
+  "unresolved": 6,
+  "relative_out_of_scope": 100,
+  "resolved_alias": 358,
+  "files_scanned": 6567,
+  "files_with_parse_errors": 2,
+  "unresolved_share": 0.000254
+ },
+ "named_only_variant": {
+  "nodes": 48,
+  "edges_actual": 0,
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "cycle_members": [],
+  "fan_in_max": 0,
+  "fan_in_median": 0.0,
+  "fan_out_max": 0,
+  "fan_out_median": 0.0,
+  "instability_mean": null,
+  "instability_n_connected": 0,
+  "dependency_attraction": 0.0,
+  "top_fan_in": [
+   [
+    "analytics",
+    0
+   ],
+   [
+    "api-key",
+    0
+   ],
+   [
+    "auth",
+    0
+   ],
+   [
+    "cache-inmemory",
+    0
+   ],
+   [
+    "cache-redis",
+    0
+   ],
+   [
+    "caching",
+    0
+   ]
+  ],
+  "top_fan_out": [
+   [
+    "analytics",
+    0
+   ],
+   [
+    "api-key",
+    0
+   ],
+   [
+    "auth",
+    0
+   ],
+   [
+    "cache-inmemory",
+    0
+   ],
+   [
+    "cache-redis",
+    0
+   ],
+   [
+    "caching",
+    0
+   ]
+  ],
+  "god_modules": {
+   "nc": "metric-degenerate"
+  },
+  "edges_declared": 0,
+  "violations": 0,
+  "newman_q": 0.932,
+  "file_graph_nodes": 633,
+  "file_graph_edges": 923,
+  "cross_module_sites": 0,
+  "api_boundary_public_sites": 0,
+  "complexity_concentration": 7.2749,
+  "largest_surface": "order"
+ },
+ "measurement_minutes": {
+  "map": 0,
+  "graph": 8,
+  "cci": 1,
+  "adoption": 3,
+  "isi": 4,
+  "total": 22
+ },
+ "sampled": false,
+ "sampling_criteria": null,
+ "tools_used": [
+  "git 2.50.1",
+  "python 3.13.0",
+  "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+  "networkx 3.6.1",
+  "python3 3.9.4 (git_cci.py, contract stability, stdlib)",
+  "cloc 2.10 (screening values reused)"
+ ],
+ "verdict": "modular",
+ "rationale": "The 48 module packages have no direct import of one another: all 96 module edges run to or from the residual framework-core, all 96 are declared in the manifests (0 violations), every one of the 1045 cross-module sites enters through a package entrypoint or declared export (API boundary ratio 1.0), and the ISI first pass is 0.90 on 20 sites. CCI is 0.18 at N=50 and N=200 and 0.199 over 12 months. The residual hub dominates the hub-sensitive metrics (dependency attraction 0.98, one 49-node SCC, Newman Q 0.089, complexity concentration 44.9) and the cross-module behavior runs through counted runtime channels (36 link definitions, 786 container.resolve sites, 348 workflows).",
+ "caveats": "Residual-dominated graph: framework-core holds 87% of files and is one end of every edge, so dependency_attraction, cycles, newman_q, complexity_concentration and god_modules describe the hub, not a designed module; named-only variants are in metrics.json (0 edges among named modules, file-graph Q 0.932, concentration 7.27, CCI 12 months 0.269). The star shape is the measured structure, not a resolution failure (6 unresolved of 23647 specifiers, all dist or node_modules targets). Package-level strictness is hidden by the residual: 19 sites import @medusajs/types, utils or deps without a manifest entry and would be violations if the residual were split by package. Invisible channels (counted, not merged): module links, DI container keys, workflow steps and hooks, event names, remote query entity strings; computed import() and require() specifiers and require.resolve package strings are not edges. Type-only imports are 0.8% of sites by the `import type` statement form only (inline type specifiers not detected). Graph is scan-verified, not built by a compiler resolver. modules_detected counts the 48 named modules; graph metrics use 49 nodes. module_map_coverage is the frozen screening value. Complexity concentration and contract stability use a regex export-declaration proxy. ISI is an unverified LLM first pass on a sample where all pairs involve the residual. Guarded-edge annotation: none (0 violations); the frozen module-map log was not edited."
+}
