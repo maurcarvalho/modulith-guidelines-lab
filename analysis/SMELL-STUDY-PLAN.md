@@ -1,9 +1,9 @@
 # Smell Study Plan (pre-registered before any smell measurement)
 
-Written on 2026-12-05 and revised the same day, before any detector below produced
-a number. The first version (commit `7a8b06e`) derived eight smells from frozen
-values as proxies. This revision replaces those proxies with the detection each
-smell is defined by; the change is logged under Deviations.
+Third version, written on 2026-12-05 before any detector below produced a number.
+Earlier versions are commits `7a8b06e` and `3467f1e`. This version follows two
+independent adversarial reviews of the second one; the changes and their reasons
+are logged under Deviations.
 
 The 30-repo corpus at tag `data-freeze-v2` is not changed by anything in this plan:
 its tables, figures, and verdicts stay as frozen. Every smell result lands in
@@ -14,210 +14,281 @@ separate files and is reported separately.
 A companion literature review proposes a catalog of seventeen architectural smells
 for modular monoliths in four families (boundary and encapsulation BE1-BE4,
 structure and coupling SC1-SC5, data and communication DC1-DC5, evolution EV1-EV3),
-each paired with a build-time detection. That review names prevalence measurement on
-open-source systems as its first open direction. This study implements every
-detection and measures it on the frozen corpus.
+each paired with a build-time detection, and claims that these smells erode
+modularity while staying latent. This study asks how intense each smell is where
+it can be measured, where it cannot be measured, whether the seventeen are
+distinct, and whether a smell observed today predicts coupling a year later.
 
 Questions:
 
-- **SQ1.** For each smell, in how many repositories does it occur, and at what
-  intensity?
-- **SQ2.** For each smell and ecosystem, is the detection computable, and at what
-  cost?
-- **SQ3.** For each detector, what are its precision and its recall?
-- **SQ4.** Do the prevalence results replicate on the 21 held-out repositories?
+- **SQ1 (computability).** For each smell and repository, can the detection be
+  computed on a defensible denominator? The missingness matrix is a primary
+  result.
+- **SQ2 (intensity).** On the eligible stratum, what is the rate of each smell?
+- **SQ3 (distinctness).** Which detections are redundant with each other or with
+  the frozen Study B metrics?
+- **SQ4 (consequence).** Do module pairs that carry a smell at one point in time
+  co-change more in the following 12 months than comparable pairs that do not?
+- **SQ5 (instrument quality).** How often is a flagged item confirmed, and how
+  often is an unflagged item a miss?
 
-No compliance ranking, no causal claim, no inferential statistics. Population
-statement: the repositories measured, nothing broader.
+No compliance ranking and no causal claim. Inferential statistics are used in one
+place only: the single confirmatory test of SQ4. Everything else is descriptive.
+Population statement: the repositories measured, nothing broader.
 
-## What is already known (stated for honesty)
+## What is not new (stated for honesty)
 
-Frozen values exist for cycles, god modules, violations, and CCI, and were known to
-the authors when this plan was written. They touch SC1, SC4, BE1, and SC2. For those
-four smells the frozen value is reported next to the new detector's value, and the
-pre-registration claim covers only the new detector.
+SC1, SC4, BE1, and SC2 are built on values frozen in Study B (cycles, god modules,
+violations and API boundary ratio, CCI) and known to the authors when this plan
+was written. They are restated here as rates so the catalog is complete, and they
+are not presented as new findings. The new evidence is the data family, the wiring
+and evolution smells, the clone analysis, and SQ3 to SQ5.
 
 ## Rules that hold throughout
 
 - Module maps are consumed as frozen (`data/module-maps/`) and never revised.
 - Checkouts are the SHAs pinned in `data/repos.csv`.
 - A detection that cannot be computed is `n/c` with a closed reason code. Two new
-  codes are proposed: `no-table-ownership-map` and `no-composition-root`. They are
-  added to `data/DICTIONARY.md` and `data/datapackage.json` in the commit that first
-  uses them.
+  codes are proposed: `no-table-ownership-map` and `no-composition-root`.
+  `metric-degenerate` is reused for a map that covers too little of the code.
+  New codes are added to `data/DICTIONARY.md` and `data/datapackage.json` in the
+  commit that first uses them.
 - Every smell value is produced by a deterministic script. An LLM never produces a
-  value. It assigns semantic labels to logged items under a written rulebook, as
-  described under Semantic labels.
+  value. It labels logged items under a written rulebook.
+- The residual module is never a smell subject. Its size is reported as the core
+  share already documented in the findings, and it is excluded from numerators
+  and denominators unless a row below says otherwise.
 - Every executed command is appended to `data/raw/<repo>/commands.sh`.
 - Seed for every draw: 20261205.
 
-## Sets
+## Eligibility gate (computed and committed before any intensity value)
 
-- **Corpus:** the 30 repositories. Primary results.
-- **Held-out:** the 21 repositories of extension E1, same detectors, reported
-  separately first, then pooled over 51 as a secondary view.
-- **Calibration:** the group D references, plus mutated copies (see Recall).
+A repository enters the denominator of a smell only if it passes that smell's
+gate. The gate table, `data/derived/smells_eligibility.csv`, is computed first and
+committed before any detector output is inspected, in the same way inclusion was
+decided blind at screening.
+
+| Gate | Applies to | Passes if | Otherwise |
+|---|---|---|---|
+| Map coverage | every smell | named-module coverage above 0.17, the floor below which the findings already treat CCI as vacuous | `metric-degenerate` |
+| Public surface | BE1, SC2, EV2, EV3 | a public-surface convention exists (the 15 repositories where API boundary ratio is computable) | `no-public-surface-convention` |
+| Table ownership | DC1, DC3, DC4, DC5, EV1 | a relational schema exists and at least half of its tables have a model in a named module | `no-table-ownership-map` |
+| Call resolution | SC3, DC2 | on a seeded sample of 100 cross-module call sites in entry-point handlers, at least 70 resolve to a module | `tooling-failed` |
+| Application shell | BE4 | a composition root exists apart from the framework | `no-composition-root` |
+
+The enforced-versus-unenforced contrast is reported within ecosystem wherever the
+eligible stratum is dominated by one or two ecosystems.
 
 ## Instruments
-
-Each instrument is built once per ecosystem and serves several smells.
 
 | ID | Instrument | What it extracts |
 |---|---|---|
 | I1 | Module graph | the frozen module-level edges (exists) |
-| I2 | Symbol graph | syntax-tree extraction of every exported symbol per module and every cross-module reference to a symbol, at the pinned SHA and at each release tag in the series |
-| I3 | Wiring graph | cross-module links created by framework mechanisms and resolved to module pairs: dependency-injection registrations and injections, component scanning, autoloaded constants, signals, service containers, event publish and subscribe sites |
-| I4 | Entry-point call graph | entry points (routes, controllers, jobs, commands, message consumers) and the static interprocedural call graph reachable from each, with every node attributed to a module and every edge typed direct or asynchronous |
-| I5 | Data ownership | table ownership map, foreign keys, query and write targets including raw SQL table literals, transaction scopes, and the column set of each model |
-| I6 | Clone index | token-based and syntax-tree clone detection over application code; tests, generated, and vendored code excluded |
-| I7 | History | commit-level module spans and the release-tag series (minor releases, up to the 12 most recent) |
+| I2 | Symbol graph | syntax-tree extraction of exported symbols per module and cross-module references to symbols. On the four repositories sampled in the frozen graph, the same sampling frame applies |
+| I3 | Wiring links | cross-module links made by explicit framework mechanisms: dependency-injection bindings and injections, service-container registrations, signal and event subscriptions. Autoloading and component scanning are excluded: they load the program and would flag every repository of some ecosystems by idiom |
+| I4 | One-hop entry points | entry points (routes, controller actions, jobs, commands, message consumers) and the modules their handler unit references directly, each reference typed direct call or publish. No interprocedural call graph is built |
+| I5 | Data ownership | table ownership map, database foreign keys, ORM association declarations, query and write targets including raw SQL table literals, transaction scopes, model columns |
+| I6 | Clone index | token-based clone detection over named-module application code; tests, generated, and vendored code excluded; on sampled repositories, the frozen sampling frame |
+| I7 | History | the frozen commit qualification rules, the release-tag series (up to the 12 most recent minor releases), and the checkout 12 months before the pinned SHA |
 
-**Table ownership map (I5).** A table belongs to the module that contains its model
-or entity class under the frozen module map. Tables whose model sits in the
-residual module are unowned; they are excluded and their share is reported.
+**Table ownership map (I5).** A table belongs to the named module that contains
+its model or entity class. The owned-table share is the gate value above.
 
 ## Detections
 
-Every smell is measured by the detection the catalog defines for it.
+Intensity is a rate with a stated denominator. A binary "occurs" view is reported
+only as a secondary column and never as the claim.
 
 ### Boundary and encapsulation
 
-| Smell | Detection | Occurs if | Intensity |
-|---|---|---|---|
-| BE1 Encapsulation Leakage | I2: cross-module references to symbols outside the target module's public surface. The surface is the declared one where a convention exists; elsewhere `n/c` (`no-public-surface-convention`) | at least one such reference | share of cross-module references that bypass the surface; frozen violation rate alongside |
-| BE2 Implicit Wiring | I3 minus I1: module pairs linked through a framework mechanism with no declared or import-level edge | at least one such pair | count of wiring-only pairs and their share of all module pairs linked |
-| BE3 Shared Utility Creep | I2 on each shared module (the residual module or a module named shared, common, core, lib, utils, or support): every exported symbol labeled domain-neutral or domain-specific; fan-in rank from I1 | at least one domain-specific symbol referenced by two or more modules | share of the shared surface that is domain-specific; fan-in rank |
-| BE4 App Logic Leakage | I2 and I4 on the application shell where one exists apart from the framework: imports of module internals, and branching units in the shell labeled domain logic or assembly | at least one domain-logic unit | count; else `no-composition-root` |
+| Smell | Detection | Intensity |
+|---|---|---|
+| BE1 Encapsulation Leakage | I2: cross-module references to symbols outside the target module's public surface | bypassing references over all cross-module references |
+| BE2 Implicit Wiring | I3 minus I1: module pairs linked by an explicit framework mechanism with no declared or import-level edge | wiring-only pairs over all linked pairs |
+| BE3 Shared Utility Creep | I2 on shared modules that are named modules (shared, common, core, lib, utils, support): exported symbols labeled domain-neutral or domain-specific | domain-specific symbols referenced by two or more modules over the shared surface; `metric-degenerate` where the only shared layer is the residual |
+| BE4 App Logic Leakage | I2 on the application shell: branching units labeled domain logic or assembly | labeled domain-logic units over shell units; expected to be `n/c` for most repositories and reported as a case list |
 
 ### Structure and coupling
 
-| Smell | Detection | Occurs if | Intensity |
-|---|---|---|---|
-| SC1 Cyclic Module Dependency | cycle check over I1, recomputed over I1 plus I3 | at least one cycle | cycle count and largest cycle, with and without wiring edges |
-| SC2 Modular Monolith in Name Only | boundary references from BE1 and change coupling from I7 across declared modules | BE1 occurs and CCI (12 months) > 0.2 | the pair; `no-declared-graph` in group C |
-| SC3 Over-Fragmentation | I4: number of modules reached per entry point | median modules per entry point >= 4 | distribution of modules per entry point; module size distribution |
-| SC4 God Module | I1 fan-in, module size, and I7 change breadth (share of commits touching the module) | the frozen `god_modules` rule holds, or one module is touched by more than half of the commits | per-module fan-in, size share, change breadth |
-| SC5 Duplicated Domain Rule | I6: clone pairs whose two sides sit in different named modules, each pair labeled domain rule or boilerplate | at least one pair labeled domain rule | domain-rule pairs per KLOC; all cross-module pairs per KLOC |
-
-The SC2 cut uses the 0.2 default that predates the corpus. The SC3 cut of four
-modules is fixed here, before any entry-point distribution has been computed.
+| Smell | Detection | Intensity |
+|---|---|---|
+| SC1 Cyclic Module Dependency | cycle check over I1, and over I1 plus I3 | share of named modules inside a strongly connected component, with and without wiring links |
+| SC2 Modular Monolith in Name Only | BE1 rate and CCI (12 months) across declared modules | the pair, reported without a cut; excluded from SQ4 because it is defined by co-change |
+| SC3 Over-Fragmentation | I4: distinct modules referenced per entry point | the distribution, with module size distribution alongside |
+| SC4 God Module | the frozen `god_modules` rule on named modules | share of named modules flagged; per-module fan-in and size share |
+| SC5 Duplicated Domain Rule | I6: clone pairs with sides in different named modules; a seeded sample of up to 100 pairs per repository labeled domain rule or boilerplate | cross-module pairs per mapped KLOC, and the labeled domain-rule share |
 
 ### Data and communication
 
-| Smell | Detection | Occurs if | Intensity |
-|---|---|---|---|
-| DC1 Cross-Module Schema Access | I5: query targets owned by another module, through the ORM or a raw SQL literal | at least one | count; share of cross-module edges that target persistence |
-| DC2 Synchronous Call Chain | I4: per entry point, the longest chain of direct cross-module calls and the ratio of direct to asynchronous cross-module edges | an entry point with a direct chain through three or more modules | chain-length distribution; direct-call share per entry point |
-| DC3 Cross-Module Transaction Entanglement | I5 transaction scopes followed through I4: tables written inside one transactional scope, with owners | a scope writing tables of two or more owners | count of such scopes; share of all transactional scopes; presence of a compensation handler |
-| DC4 Cross-Boundary Referential Constraint | I5: foreign keys whose two tables have different owners | at least one | count; share of all foreign keys |
-| DC5 Multi-Owner Table | I5 write sites followed through I4: tables, and columns where resolvable, written from two or more modules | at least one | count; share of owned tables |
+| Smell | Detection | Intensity |
+|---|---|---|
+| DC1 Cross-Module Schema Access | I5: query targets owned by another module, through the ORM or a raw SQL literal | module pairs with such access over linked pairs |
+| DC2 Synchronous Call Chain | I4: per entry point, direct cross-module references versus publish sites | direct share per entry point, as a distribution |
+| DC3 Cross-Module Transaction Entanglement | I5: transactional scopes whose body, and the units it calls one hop away, write tables of two or more owners | such scopes over all transactional scopes; under-approximation stated |
+| DC4 Cross-Boundary Referential Constraint | I5: links between tables of different owners, counted separately at two levels: database foreign keys, and ORM association declarations with no constraint | cross-owner links over all links between owned tables, per level |
+| DC5 Multi-Owner Table | I5: owned tables with write sites in two or more modules (lexical, plus one hop) | such tables over owned tables; over-approximation stated |
 
 ### Evolution
 
-| Smell | Detection | Occurs if | Intensity |
-|---|---|---|---|
-| EV1 Leaky Public Contract | I5 and I2: for every declared serializer, DTO, or event payload, fields that match a column of the owning model by name and type | more than half of a contract's fields match | matched-field share per contract and per repository |
-| EV2 Public Surface Bloat | I2 over the I7 release series: exported-symbol count per release | the count never decreases across the series and grows overall | growth per release; removed-symbol share |
-| EV3 Dead Public Surface | I2: exported symbols with zero inbound cross-module references | at least one | share of the public surface; external consumers are invisible and that is stated |
+| Smell | Detection | Intensity |
+|---|---|---|
+| EV1 Leaky Public Contract | I5 and I2: for each declared serializer, DTO, or event payload, fields that match a column of the owning model by name and type. Identifiers, timestamps, and status or type discriminators are excluded by a list fixed in the rulebook before any run | matched-field share per contract, as a distribution |
+| EV2 Public Surface Bloat | I2 over the I7 release series | net surface growth per release and removed-symbol share |
+| EV3 Dead Public Surface | I2: exported symbols with no inbound cross-module reference, excluding symbols reachable through an I3 registration | share of the public surface; an upper bound, since external consumers are invisible. Repositories that publish a plugin API are marked |
 
-## Semantic labels
+No cut is fixed for SC3, DC2, or EV1. Where a cut is useful for reading a
+distribution, a sweep is reported, as in the frozen sensitivity analysis.
 
-Four detections need a label a script cannot assign: BE3 (domain-neutral or
-domain-specific), BE4 (domain logic or assembly), SC5 (domain rule or boilerplate),
-and the compensation-handler judgment in DC3.
+## Analyses
 
-- A written rulebook per label, committed before labeling, in the style of
-  `analysis/ISI_Classification_Rulebook.md`.
-- The full population is labeled where it has at most 500 items per repository;
-  above that, a seeded sample of 500.
-- Two independent LLM raters label every item from the logged snippet. Agreement is
-  reported (raw and Cohen's kappa). Disagreements are adjudicated by a third pass
-  that sees both rationales, and both original labels stay in the log.
-- An author verifies a seeded sample of 60 items per label, stratified by
-  ecosystem. `verified_share` is recorded, and unverified labels are provisional.
+**A1. Computability and intensity (SQ1, SQ2).** The eligibility matrix (smell by
+repository, with reason codes) and the intensity distributions on the eligible
+stratum, by ecosystem.
+
+**A2. Redundancy (SQ3).** Spearman correlation among smell intensities and
+against the frozen Study B metrics, with the number of repositories behind each
+pair stated. Pairs at |rho| >= 0.7 are reported as candidates to merge in the
+catalog. Same stance as the metric-agreement analysis in the findings.
+
+**A3. Prospective test (SQ4), the one confirmatory hypothesis.**
+
+- *Time points.* T0 is the checkout 12 months before the pinned SHA. The frozen
+  map is applied to the T0 tree. A repository is excluded if its named-module
+  coverage at T0 differs from the pinned value by more than 10 points.
+- *Unit.* An unordered pair of named modules with at least one dependency edge at
+  T0 (a linked pair).
+- *Exposure.* The pair carries at T0 at least one pair-level smell among BE1,
+  BE2, SC1 (both modules in one cycle), SC5 (unlabeled cross-module clone), DC1,
+  and DC4, each only where the repository passes that smell's gate.
+- *Outcome.* Co-change of the pair in the 12 months after T0: commits touching
+  both modules over commits touching either, under the frozen commit
+  qualification rules.
+- *Controls.* Co-change of the same pair in the 12 months before T0, the sizes of
+  the two modules, and the repository's merge convention. Comparison is within
+  repository.
+- *Model.* A mixed-effects regression of future co-change on exposure and the
+  controls, with a random intercept per repository.
+- *Hypothesis H1.* Exposed linked pairs have higher future co-change than
+  unexposed linked pairs, after the controls. One two-sided test at 0.05.
+- *Inclusion.* Repositories with at least 10 exposed and 10 unexposed linked
+  pairs and 24 months of qualifying history. The number included is stated.
+- *Secondary, descriptive.* The same contrast per smell, as Cliff's delta per
+  repository, without tests.
+
+A null or reversed result is reported with the same prominence as a positive one.
+The test shows prediction, not cause.
+
+**A4. Trajectories (descriptive).** The pair-level detectors of A3 are run at
+each release in the I7 series. Reported per smell: rate per release, and for
+smelly pairs, whether the smell is still present at later releases. Map drift per
+release is reported and a release that fails the A3 coverage rule is dropped.
+
+**A5. Module-map sensitivity.** The pair-level detectors are rerun under one
+alternative decomposition that needs no judgment: the top-level directory
+partition of the application code. Reported: rank agreement of each smell's
+intensity across repositories between the two maps, and which smells change most.
+
+**A6. Comparison with checkers already in place.** For repositories whose CI
+runs a dedicated boundary checker (from the frozen adoption table), the checker's
+own output at the pinned SHA is compared with the BE1 and SC1 flags. One
+established architectural-smell detector is also run on the JVM and .NET subset;
+it is chosen after a literature check and named in an amendment before it runs.
+Only overlap is claimed, since those tools implement other catalogs.
+
+## Labels and the oracle (SQ5)
+
+Semantic labels are needed for BE3, BE4, SC5, and the compensation-handler
+judgment in DC3.
+
+- A written rulebook per label, committed before labeling.
+- Two independent LLM raters label every item from its logged snippet. Raw
+  agreement and Cohen's kappa are reported as rater consistency, not as validity.
+- **Oracle.** For each detector and label, three seeded strata: items the raters
+  disagree on, items both flag, and candidate items neither flags. An author
+  adjudicates the disagreements first, then samples of the other two strata. The
+  total author budget is 300 items for the whole study, spent in this order: data
+  family, BE2, SC5, BE3, the rest. The adjudicated set is published with the
+  artifact as a labeled benchmark.
+- Confirmed share (precision) comes from the flagged strata. Miss rate comes from
+  the unflagged stratum and is reported as a bound, with cell sizes.
+- `verified_share` is recorded; unverified labels are provisional.
 
 ## Calibration (precondition for the corpus run)
 
-1. Every detector runs first on the group D references. Each reported occurrence
-   is individually explained in `analysis/CALIBRATION.md`.
-2. An instrument change after seeing calibration output is a numbered amendment in
-   `analysis/CALIBRATION.md` and re-runs the whole group D set. The instrument is
-   fixed, never the data.
-3. Each detector is piloted on two corpus repositories per ecosystem before the
-   full run. Pilot output is discarded and recomputed in the full run.
+1. Every detector runs first on the group D references covered by the calibration
+   contract. Each reported occurrence is individually explained in
+   `analysis/CALIBRATION.md`.
+2. A scripted mutator injects known violations into copies of those references.
+   Each detector must flag them. This is an instrument check, not a recall
+   estimate, and it exists only for the ecosystems that have a reference.
+3. An instrument change after seeing calibration output is a numbered amendment
+   and re-runs the whole group D set. The instrument is fixed, never the data.
+4. Each detector is piloted on two corpus repositories per ecosystem. Pilot
+   output is discarded and recomputed in the full run.
 
-## Precision (SQ3)
+**Runtime case study (optional).** On at most two repositories whose test suite
+runs in under one hour, the suite is executed with SQL statements and call stacks
+recorded, and observed cross-module table access is compared with DC1 and DC5. It
+is reported as a case study. It does not estimate recall for the corpus.
 
-For each detector, a seeded sample of 60 flagged occurrences across the corpus,
-stratified by ecosystem, is checked against the source. Two LLM raters check all
-60; an author checks all 60 for the data-family detectors and 30 for the others.
-Reported: confirmed share per detector and rater agreement.
+## Held-out set
 
-## Recall (SQ3)
-
-Two independent estimates.
-
-**Seeded mutations.** For each smell and ecosystem, 10 violations are injected into
-copies of the group D references by a scripted mutator (for example, a foreign key
-across two modules, a write to another module's table, a deep import, a copied
-validation). The mutator's design is committed before the detector is run on its
-output. Reported: share of injected violations flagged.
-
-**Runtime validation.** On one repository per ecosystem, chosen as the first in
-seeded order whose test suite runs inside a 6-hour budget, the suite is executed
-with SQL statements, transaction boundaries, and call stacks recorded. Each
-statement is attributed to the calling module. Observed cross-module table access,
-multi-owner writes, and multi-module transactions are compared with what the static
-detectors of DC1, DC3, DC5, and BE2 reported. Reported per detector: observed at
-runtime and found statically, observed only at runtime, found only statically. A
-repository whose suite cannot be run is `tooling-failed` and the next in order is
-tried. This is a validation of the detectors, not a second prevalence estimate:
-test suites exercise only part of the system.
-
-## Cross-checks
-
-- The symbol graph (I2) is compared with the frozen graph on module-level edges,
-  as extension E2 did.
-- For SC1, SC4, BE1, and SC2, the new value is reported next to the frozen value.
-- The first version's proxies (string-reference counts for BE2, commit span for
-  SC3) are reported next to the literal detection as convergent evidence.
+The 21 held-out repositories are not a random sample and are not used to
+replicate prevalence. Where an instrument exists for the ecosystem and the
+repository passes the gates, they are used for two things: the direction of H1,
+and the within-ecosystem contrasts. The number that remains is stated.
 
 ## Predictions stated in advance
 
 | Contrast | Prediction |
 |---|---|
-| DC1 and DC4 intensity, repositories with `schema_separation` true versus false in the frozen adoption table (15 versus 15) | lower where schema separation is recorded |
-| BE2 wiring-only pairs, enforced versus unenforced arm | no prediction; reported |
-| DC1, DC3, DC4, DC5 intensity, enforced versus unenforced arm | no prediction; reported |
-| SC5 domain-rule pairs per KLOC, enforced versus unenforced arm | no prediction; reported |
-| Direction of each corpus contrast on the held-out set | same sign |
-
-A prediction that fails is reported with the same prominence as one that holds.
+| H1: future co-change, exposed versus unexposed linked pairs | higher for exposed pairs |
+| DC1 and DC4 intensity where `schema_separation` is recorded, within the Rails stratum and within the Django stratum | lower where recorded; small strata, reported descriptively |
+| Every smell, enforced versus unenforced arm, within ecosystem | no prediction; reported |
+| Direction of H1 on the held-out set | same sign |
 
 ## Order of execution
 
-I5 and DC4, then DC1, DC5, DC3; I2 and BE1, EV3, EV2, BE3, BE4, EV1; I6 and SC5; I3
-and BE2, SC1 with wiring; I4 and SC3, DC2, with DC3 and DC5 re-run through the call
-graph; SC4 and SC2; recall estimates; held-out set. A detector that is not executed
-is reported as not attempted, not as absent.
+Eligibility gate, committed. Then I5 and DC4, DC1, DC5, DC3; I2 and BE1, EV3, EV2,
+BE3, EV1, BE4; I6 and SC5; I3 and BE2, SC1 with wiring; I4 and SC3, DC2; SC4 and
+SC2. Then A3 at T0, A4, A5, A6, the oracle, and the held-out set. A detector that
+is not executed is reported as not attempted, not as absent.
 
 ## Reporting
 
-- Per repository and smell: `data/derived/smells_long.csv` (occurs, intensity,
-  computable, reason code, instrument). Its schema is added to
-  `data/datapackage.json` and `data/DICTIONARY.md` in the commit that creates it.
+- `data/derived/smells_eligibility.csv` and `data/derived/smells_long.csv`
+  (repository, smell, intensity, denominator, eligible, reason code, instrument).
+  Schemas are added to `data/datapackage.json` and `data/DICTIONARY.md` in the
+  commit that creates each file.
+- Pair-level table for A3 and A4: `data/derived/smells_pairs.csv`.
 - Raw detector output: `data/raw/<repo>/smells/`.
-- Write-up: `analysis/SMELL-FINDINGS.md`, with a prevalence matrix (smell by
-  repository), a computability and cost matrix (smell by ecosystem), precision and
-  recall per detector, label agreement, and the held-out replication.
+- Write-up: `analysis/SMELL-FINDINGS.md`.
 
 ## Deviations
 
 Append-only. Any departure from this plan is logged here with date and reason.
 
 - 2026-12-05, before any measurement. The first version (commit `7a8b06e`) read
-  four smells from frozen values and derived four more from frozen raw files as
-  proxies. This revision implements the catalog's own detection for all seventeen,
-  adds recall estimates (seeded mutations and runtime validation), full-population
-  double-rated labels, and the held-out set. Reason: the proxies were chosen to
-  limit effort, not for validity.
+  four smells from frozen values and derived four more as proxies. The second
+  (commit `3467f1e`) implemented the catalog's own detection for all seventeen.
+  Reason: the proxies were chosen to limit effort, not for validity.
+- 2026-12-05, before any measurement. Two independent adversarial reviews of the
+  second version, by two different model families, were read. A third did not
+  run. Changes made for the reasons they gave:
+  1. The claim changed from binary occurrence to rates on an eligible stratum,
+     behind a gate committed first. Binary occurrence would saturate or be `n/c`.
+  2. The residual module is excluded as a smell subject, and table ownership
+     needs half of the tables in named modules. On low-coverage maps the data
+     family would have described a small part of the system.
+  3. The whole-program call graph was replaced by one-hop entry points, and
+     autoloading was removed from wiring.
+  4. Mutations are an instrument check, not recall. Recall is bounded from the
+     unflagged oracle stratum. Runtime validation is an optional case study.
+  5. The schema-separation prediction is restated within Rails and within Django.
+     The earlier 15-versus-15 contrast mixed in repositories with no SQL schema.
+  6. Added: the prospective test (A3) with one confirmatory hypothesis, which
+     lifts the rule against inferential statistics for that test only; redundancy
+     analysis (A2); trajectories (A4); map sensitivity (A5); comparison with
+     checkers in place (A6); a published oracle with a fixed author budget.
+  7. The held-out set no longer claims to replicate prevalence.
+  8. Fixed cuts for SC3, DC2, and EV1 and the extra SC4 commit rule were removed.
