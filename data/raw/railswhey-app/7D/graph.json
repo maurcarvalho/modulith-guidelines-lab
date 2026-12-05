@@ -1,0 +1,1320 @@
+{
+ "stage": "7D-shared-kernel",
+ "stage_code": "7D",
+ "named_modules": 7,
+ "qualifies": true,
+ "mapped_files": 111,
+ "module_map_coverage": 0.9189,
+ "files_per_module": {
+  "abstract": 2,
+  "account": 9,
+  "api": 24,
+  "application": 11,
+  "unnamespaced": 9,
+  "user": 7,
+  "web": 36,
+  "workspace": 13
+ },
+ "schema_files": [
+  "account_schema.rb",
+  "schema.rb",
+  "workspace_schema.rb"
+ ],
+ "schema_foreign_keys": 15,
+ "acronyms": [
+  "API",
+  "UUID"
+ ],
+ "nodes": [
+  "abstract",
+  "account",
+  "api",
+  "application",
+  "unnamespaced",
+  "user",
+  "web",
+  "workspace"
+ ],
+ "named": [
+  "abstract",
+  "account",
+  "api",
+  "application",
+  "user",
+  "web",
+  "workspace"
+ ],
+ "edges_actual": [
+  [
+   "account",
+   "abstract"
+  ],
+  [
+   "account",
+   "unnamespaced"
+  ],
+  [
+   "api",
+   "account"
+  ],
+  [
+   "api",
+   "application"
+  ],
+  [
+   "api",
+   "user"
+  ],
+  [
+   "api",
+   "workspace"
+  ],
+  [
+   "application",
+   "account"
+  ],
+  [
+   "application",
+   "unnamespaced"
+  ],
+  [
+   "application",
+   "user"
+  ],
+  [
+   "application",
+   "workspace"
+  ],
+  [
+   "user",
+   "unnamespaced"
+  ],
+  [
+   "web",
+   "account"
+  ],
+  [
+   "web",
+   "application"
+  ],
+  [
+   "web",
+   "unnamespaced"
+  ],
+  [
+   "web",
+   "user"
+  ],
+  [
+   "web",
+   "workspace"
+  ],
+  [
+   "workspace",
+   "abstract"
+  ],
+  [
+   "workspace",
+   "unnamespaced"
+  ]
+ ],
+ "edge_site_counts": {
+  "account->abstract": 4,
+  "account->unnamespaced": 6,
+  "api->account": 3,
+  "api->application": 8,
+  "api->user": 3,
+  "api->workspace": 1,
+  "application->account": 10,
+  "application->unnamespaced": 12,
+  "application->user": 13,
+  "application->workspace": 11,
+  "user->unnamespaced": 8,
+  "web->account": 8,
+  "web->application": 8,
+  "web->unnamespaced": 1,
+  "web->user": 17,
+  "web->workspace": 16,
+  "workspace->abstract": 6,
+  "workspace->unnamespaced": 6
+ },
+ "edges_actual_count": 18,
+ "edges_among_named": 13,
+ "edges_involving_residual": 5,
+ "declared": true,
+ "forbidden_pairs": [
+  [
+   "abstract",
+   "api"
+  ],
+  [
+   "abstract",
+   "web"
+  ],
+  [
+   "account",
+   "api"
+  ],
+  [
+   "account",
+   "user"
+  ],
+  [
+   "account",
+   "web"
+  ],
+  [
+   "account",
+   "workspace"
+  ],
+  [
+   "api",
+   "web"
+  ],
+  [
+   "application",
+   "api"
+  ],
+  [
+   "application",
+   "web"
+  ],
+  [
+   "user",
+   "account"
+  ],
+  [
+   "user",
+   "api"
+  ],
+  [
+   "user",
+   "web"
+  ],
+  [
+   "user",
+   "workspace"
+  ],
+  [
+   "web",
+   "api"
+  ],
+  [
+   "workspace",
+   "account"
+  ],
+  [
+   "workspace",
+   "api"
+  ],
+  [
+   "workspace",
+   "user"
+  ],
+  [
+   "workspace",
+   "web"
+  ]
+ ],
+ "edges_declared": 24,
+ "violation_edges": [],
+ "violations": 0,
+ "violation_rate": 0.0,
+ "declared_unused_edges": 11,
+ "guarded_sites": [],
+ "cycles": 0,
+ "cycle_members": [],
+ "largest_cycle_size": 0,
+ "fan_in": {
+  "abstract": 2,
+  "account": 3,
+  "api": 0,
+  "application": 2,
+  "unnamespaced": 5,
+  "user": 3,
+  "web": 0,
+  "workspace": 3
+ },
+ "fan_out": {
+  "abstract": 0,
+  "account": 2,
+  "api": 4,
+  "application": 4,
+  "unnamespaced": 0,
+  "user": 1,
+  "web": 5,
+  "workspace": 2
+ },
+ "fan_in_max": 5,
+ "fan_out_max": 5,
+ "median_fan_in": 2.5,
+ "median_fan_out": 2.0,
+ "instability": {
+  "abstract": 0.0,
+  "account": 0.4,
+  "api": 1.0,
+  "application": 0.6667,
+  "unnamespaced": 0.0,
+  "user": 0.25,
+  "web": 1.0,
+  "workspace": 0.4
+ },
+ "instability_mean": 0.4646,
+ "dependency_attraction": 0.625,
+ "newman_q": 0.2845,
+ "newman_q_named_only": 0.3307,
+ "file_graph": {
+  "nodes": 106,
+  "edges": 187
+ },
+ "public_surface_proxy": {
+  "abstract": 2,
+  "account": 9,
+  "api": 24,
+  "application": 11,
+  "user": 7,
+  "web": 36,
+  "workspace": 13
+ },
+ "complexity_concentration": 2.4706,
+ "reference_sites_total": 241,
+ "cross_module_sites": 141,
+ "cross_module_site_share": 0.5851,
+ "domain_cross_edges": [],
+ "domain_cross_edge_count": 0,
+ "domain_cross_sites": 0,
+ "string_reference_channels": {
+  "class_name_assoc_total": 15,
+  "class_name_assoc_cross_module": 0,
+  "constantize_const_get_sites": 0,
+  "cross_module_concern_includes": 0,
+  "activesupport_notifications_sites": 0,
+  "schema_foreign_keys": 15
+ },
+ "unresolved_known_prefix": {},
+ "sites": {
+  "account->abstract": [
+   {
+    "file": "app/models/account.rb",
+    "line": 3,
+    "ref": "Abstract::Account",
+    "target_file": "app/models/abstract/account.rb",
+    "text": "class Account < Abstract::Account"
+   },
+   {
+    "file": "app/models/account/invitation.rb",
+    "line": 3,
+    "ref": "Abstract::Account",
+    "target_file": "app/models/abstract/account.rb",
+    "text": "class Account::Invitation < Abstract::Account"
+   },
+   {
+    "file": "app/models/account/membership.rb",
+    "line": 3,
+    "ref": "Abstract::Account",
+    "target_file": "app/models/abstract/account.rb",
+    "text": "class Account::Membership < Abstract::Account"
+   },
+   {
+    "file": "app/models/account/person.rb",
+    "line": 3,
+    "ref": "Abstract::Account",
+    "target_file": "app/models/abstract/account.rb",
+    "text": "class Account::Person < Abstract::Account"
+   }
+  ],
+  "account->unnamespaced": [
+   {
+    "file": "app/mailers/account/invitation_mailer.rb",
+    "line": 3,
+    "ref": "ApplicationMailer",
+    "target_file": "app/mailers/application_mailer.rb",
+    "text": "class Account::InvitationMailer < ApplicationMailer"
+   },
+   {
+    "file": "app/models/account.rb",
+    "line": 12,
+    "ref": "UUID::REGEXP",
+    "target_file": "lib/uuid.rb",
+    "text": "validates :uuid, presence: true, format: { with: UUID::REGEXP }"
+   },
+   {
+    "file": "app/models/account/person.rb",
+    "line": 9,
+    "ref": "UUID::REGEXP",
+    "target_file": "lib/uuid.rb",
+    "text": "validates :uuid,     presence: true, format: { with: UUID::REGEXP }, uniqueness: true"
+   },
+   {
+    "file": "app/models/account/person.rb",
+    "line": 10,
+    "ref": "Persona::USERNAME",
+    "target_file": "lib/persona.rb",
+    "text": "validates :username, presence: true, format: { with: Persona::USERNAME }"
+   },
+   {
+    "file": "app/models/account/person.rb",
+    "line": 11,
+    "ref": "Persona::EMAIL",
+    "target_file": "lib/persona.rb",
+    "text": "validates :email,    presence: true, format: { with: Persona::EMAIL }"
+   },
+   {
+    "file": "app/models/account/person.rb",
+    "line": 13,
+    "ref": "Persona",
+    "target_file": "lib/persona.rb",
+    "text": "def initials = Persona.initials(email: email, username: username)"
+   }
+  ],
+  "api->account": [
+   {
+    "file": "engines/api/app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+    "line": 44,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "@invitation = ::Account::Invitation.find_by!(token: params[:token])"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/account/transfers/responses_controller.rb",
+    "line": 38,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "@to_account   = ::Account.find_by(uuid: @transfer.to_workspace.uuid)"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/account/transfers/responses_controller.rb",
+    "line": 39,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "@from_account = ::Account.find_by(uuid: @transfer.from_workspace.uuid)"
+   }
+  ],
+  "api->application": [
+   {
+    "file": "engines/api/app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+    "line": 33,
+    "ref": "Account::AcceptInvitationProcess",
+    "target_file": "app/jobs/account/accept_invitation_process.rb",
+    "text": "case ::Account::AcceptInvitationProcess.perform_now(invitation: @invitation, user: current.user)"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/account/invitations_controller.rb",
+    "line": 17,
+    "ref": "Account::DispatchInvitationProcess",
+    "target_file": "app/jobs/account/dispatch_invitation_process.rb",
+    "text": "case ::Account::DispatchInvitationProcess.perform_now("
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/account/transfers/responses_controller.rb",
+    "line": 23,
+    "ref": "User::RespondToTransferProcess",
+    "target_file": "app/jobs/user/respond_to_transfer_process.rb",
+    "text": "case ::User::RespondToTransferProcess.perform_now("
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/task/list/transfers_controller.rb",
+    "line": 8,
+    "ref": "User::RequestListTransferProcess",
+    "target_file": "app/jobs/user/request_list_transfer_process.rb",
+    "text": "case ::User::RequestListTransferProcess.perform_now("
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/user/registrations_controller.rb",
+    "line": 7,
+    "ref": "User::SignUpProcess",
+    "target_file": "app/jobs/user/sign_up_process.rb",
+    "text": "case ::User::SignUpProcess.perform_now(user_registration_params)"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/user/registrations_controller.rb",
+    "line": 18,
+    "ref": "Account::CloseProcess",
+    "target_file": "app/jobs/account/close_process.rb",
+    "text": "case ::Account::CloseProcess.perform_now(current.user)"
+   },
+   {
+    "file": "engines/api/app/models/api/current.rb",
+    "line": 18,
+    "ref": "Current::Resolver",
+    "target_file": "app/models/current/resolver.rb",
+    "text": "self.context = ::Current::Resolver.call(user_token:, account_id: nil)"
+   },
+   {
+    "file": "engines/api/app/models/api/current.rb",
+    "line": 19,
+    "ref": "Current::Scope",
+    "target_file": "app/models/current/scope.rb",
+    "text": "self.scope   = ::Current::Scope.new(workspace: context.workspace, task_list_id:)"
+   }
+  ],
+  "api->user": [
+   {
+    "file": "engines/api/app/controllers/api/v1/user/passwords_controller.rb",
+    "line": 7,
+    "ref": "User::PasswordReset",
+    "target_file": "app/models/user/password_reset.rb",
+    "text": "::User::PasswordReset.request(email: params.require(:user).require(:email))"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/user/passwords_controller.rb",
+    "line": 26,
+    "ref": "User::PasswordReset",
+    "target_file": "app/models/user/password_reset.rb",
+    "text": "@user = ::User::PasswordReset.find_by(token: params[:token])"
+   },
+   {
+    "file": "engines/api/app/controllers/api/v1/user/sessions_controller.rb",
+    "line": 5,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.authenticate_by(user_session_params)"
+   }
+  ],
+  "api->workspace": [
+   {
+    "file": "engines/api/app/controllers/api/v1/account/transfers/responses_controller.rb",
+    "line": 37,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "@transfer     = ::Workspace::List::Transfer.find_by!(token: params[:token])"
+   }
+  ],
+  "application->account": [
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 28,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "Account.transaction do"
+   },
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 31,
+    "ref": "Account::Person::Add",
+    "target_file": "app/models/account/person/add.rb",
+    "text": "self.person = Account::Person::Add.new(account:).call(uuid:, email:, username:)"
+   },
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 50,
+    "ref": "Account::Person::Remove",
+    "target_file": "app/models/account/person/remove.rb",
+    "text": "undo(person) { Account::Person::Remove.call(uuid: person.uuid, account: invitation.account) }"
+   },
+   {
+    "file": "app/jobs/account/close_process.rb",
+    "line": 9,
+    "ref": "Account::Teardown",
+    "target_file": "app/models/account/teardown.rb",
+    "text": "Account::Teardown.call(uuid:)"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 28,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "Account.transaction do"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 40,
+    "ref": "Account::InvitationMailer",
+    "target_file": "app/mailers/account/invitation_mailer.rb",
+    "text": "Account::InvitationMailer.invite(invitation).deliver_later"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 28,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "Account.joins(memberships: :person).find_by(account_people: { uuid: to_user.uuid })"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 30,
+    "ref": "Account::Setup",
+    "target_file": "app/models/account/setup.rb",
+    "text": "self.account = Account::Setup.call(uuid:, email:, username:)"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 46,
+    "ref": "Account::Teardown",
+    "target_file": "app/models/account/teardown.rb",
+    "text": "undo(account)   { Account::Teardown.call(uuid: user.uuid) }"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 34,
+    "ref": "Account::Person",
+    "target_file": "app/models/account/person.rb",
+    "text": "person = Account::Person.find_by(uuid: user.uuid)"
+   }
+  ],
+  "application->unnamespaced": [
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class Account::AcceptInvitationProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 4,
+    "ref": "Orchestrator",
+    "target_file": "lib/orchestrator.rb",
+    "text": "Manager = Orchestrator.new(:person, :member, :notification) do"
+   },
+   {
+    "file": "app/jobs/account/close_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class Account::CloseProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class Account::DispatchInvitationProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 4,
+    "ref": "Orchestrator",
+    "target_file": "lib/orchestrator.rb",
+    "text": "Manager = Orchestrator.new(:invitation, :notification) do"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class User::RequestListTransferProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 4,
+    "ref": "Orchestrator",
+    "target_file": "lib/orchestrator.rb",
+    "text": "Manager = Orchestrator.new(:to_user, :account, :transfer, :notification) do"
+   },
+   {
+    "file": "app/jobs/user/respond_to_transfer_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class User::RespondToTransferProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/user/respond_to_transfer_process.rb",
+    "line": 7,
+    "ref": "Orchestrator",
+    "target_file": "lib/orchestrator.rb",
+    "text": "Manager = Orchestrator.new(:notification) do"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 3,
+    "ref": "ApplicationJob",
+    "target_file": "app/jobs/application_job.rb",
+    "text": "class User::SignUpProcess < ApplicationJob"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 4,
+    "ref": "Orchestrator",
+    "target_file": "lib/orchestrator.rb",
+    "text": "Manager = Orchestrator.new(:user, :account, :workspace) do"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 40,
+    "ref": "UserMailer",
+    "target_file": "app/mailers/user_mailer.rb",
+    "text": "UserMailer.with(user:, token: user.generate_token_for(:email_confirmation))"
+   }
+  ],
+  "application->user": [
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 42,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "inviter = User.find_by!(uuid: invitation.invited_by.uuid)"
+   },
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 44,
+    "ref": "User::Notification::Delivery",
+    "target_file": "app/models/user/notification/delivery.rb",
+    "text": "self.notification = User::Notification::Delivery.new(invitation).invitation_accepted(to: inviter)"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 34,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "User.find_by(email:)&.then do |user|"
+   },
+   {
+    "file": "app/jobs/account/dispatch_invitation_process.rb",
+    "line": 35,
+    "ref": "User::Notification::Delivery",
+    "target_file": "app/models/user/notification/delivery.rb",
+    "text": "self.notification = User::Notification::Delivery.new(invitation).invitation_received(to: user)"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 6,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "self.to_user = User.find_by(email: to_email)"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 38,
+    "ref": "User::Notification::Delivery",
+    "target_file": "app/models/user/notification/delivery.rb",
+    "text": "self.notification = User::Notification::Delivery.new(transfer).transfer_requested(to: to_user)"
+   },
+   {
+    "file": "app/jobs/user/respond_to_transfer_process.rb",
+    "line": 31,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "initiator = User.find_by!(uuid: transfer.initiated_by.uuid)"
+   },
+   {
+    "file": "app/jobs/user/respond_to_transfer_process.rb",
+    "line": 32,
+    "ref": "User::Notification::Delivery",
+    "target_file": "app/models/user/notification/delivery.rb",
+    "text": "delivery = User::Notification::Delivery.new(transfer)"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 24,
+    "ref": "User::Registration",
+    "target_file": "app/models/user/registration.rb",
+    "text": "self.user = User::Registration.call(params)"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 20,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "return User.find_by(id: id) if id"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 24,
+    "ref": "User::Token::Secret",
+    "target_file": "app/models/user/token/secret.rb",
+    "text": "short, long = User::Token::Secret.parse(token)"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 26,
+    "ref": "User::Token::Secret",
+    "target_file": "app/models/user/token/secret.rb",
+    "text": "checksum = User::Token::Secret.checksum(short:, long:)"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 28,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "User.joins(:token).find_by(user_tokens: { short:, checksum: })"
+   }
+  ],
+  "application->workspace": [
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 38,
+    "ref": "Workspace::Member::Add",
+    "target_file": "app/models/workspace/member/add.rb",
+    "text": "self.member = Workspace::Member::Add.new(workspace_uuid:).call(uuid:, email:, username:)"
+   },
+   {
+    "file": "app/jobs/account/accept_invitation_process.rb",
+    "line": 48,
+    "ref": "Workspace::Member::Remove",
+    "target_file": "app/models/workspace/member/remove.rb",
+    "text": "undo(member) { Workspace::Member::Remove.call(uuid: member.uuid) }"
+   },
+   {
+    "file": "app/jobs/account/close_process.rb",
+    "line": 7,
+    "ref": "Workspace",
+    "target_file": "app/models/workspace.rb",
+    "text": "Workspace.find_by!(uuid:).destroy!"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 32,
+    "ref": "Workspace",
+    "target_file": "app/models/workspace.rb",
+    "text": "to_workspace = ::Workspace.find_by(uuid: account.uuid)"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 34,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "self.transfer = Workspace::List::Transfer.create!(list:, initiated_by:, from_workspace:, to_workspace:)"
+   },
+   {
+    "file": "app/jobs/user/request_list_transfer_process.rb",
+    "line": 42,
+    "ref": "Workspace::ListTransferMailer",
+    "target_file": "app/mailers/workspace/list_transfer_mailer.rb",
+    "text": "Workspace::ListTransferMailer.with(recipient_email: account.owner.email, to_account_name: account.name)"
+   },
+   {
+    "file": "app/jobs/user/sign_up_process.rb",
+    "line": 36,
+    "ref": "Workspace::Setup",
+    "target_file": "app/models/workspace/setup.rb",
+    "text": "self.workspace = Workspace::Setup.call(uuid:, email:, username:)"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 13,
+    "ref": "Workspace::Member",
+    "target_file": "app/models/workspace/member.rb",
+    "text": "member    = ::Workspace::Member.find_by(uuid: user.uuid)"
+   },
+   {
+    "file": "app/models/current/resolver.rb",
+    "line": 14,
+    "ref": "Workspace",
+    "target_file": "app/models/workspace.rb",
+    "text": "workspace = account && ::Workspace.find_by(uuid: account.uuid)"
+   },
+   {
+    "file": "app/models/current/scope.rb",
+    "line": 17,
+    "ref": "Workspace::Task",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "def tasks = task_list&.tasks || ::Workspace::Task.none"
+   },
+   {
+    "file": "app/models/current/workspace.rb",
+    "line": 15,
+    "ref": "Workspace::List",
+    "target_file": "app/models/workspace/list.rb",
+    "text": "def lists = record&.lists || ::Workspace::List.none"
+   }
+  ],
+  "user->unnamespaced": [
+   {
+    "file": "app/models/user.rb",
+    "line": 3,
+    "ref": "ApplicationRecord",
+    "target_file": "app/models/application_record.rb",
+    "text": "class User < ApplicationRecord"
+   },
+   {
+    "file": "app/models/user.rb",
+    "line": 11,
+    "ref": "Persona::EMAIL",
+    "target_file": "lib/persona.rb",
+    "text": "validates :email, format: { with: Persona::EMAIL }, uniqueness: true"
+   },
+   {
+    "file": "app/models/user.rb",
+    "line": 15,
+    "ref": "Persona::USERNAME",
+    "target_file": "lib/persona.rb",
+    "text": "format: { with: Persona::USERNAME, message: \"only allows letters, numbers, and underscores\" }"
+   },
+   {
+    "file": "app/models/user.rb",
+    "line": 20,
+    "ref": "UUID::REGEXP",
+    "target_file": "lib/uuid.rb",
+    "text": "validates :uuid, presence: true, format: { with: UUID::REGEXP }, uniqueness: true"
+   },
+   {
+    "file": "app/models/user.rb",
+    "line": 28,
+    "ref": "Persona",
+    "target_file": "lib/persona.rb",
+    "text": "def initials = Persona.initials(email: email, username: username)"
+   },
+   {
+    "file": "app/models/user/notification.rb",
+    "line": 3,
+    "ref": "ApplicationRecord",
+    "target_file": "app/models/application_record.rb",
+    "text": "class User::Notification < ApplicationRecord"
+   },
+   {
+    "file": "app/models/user/password_reset.rb",
+    "line": 9,
+    "ref": "UserMailer",
+    "target_file": "app/mailers/user_mailer.rb",
+    "text": "UserMailer.with(user: user, token: user.generate_token_for(:reset_password)).reset_password.deliver_later"
+   },
+   {
+    "file": "app/models/user/token.rb",
+    "line": 3,
+    "ref": "ApplicationRecord",
+    "target_file": "app/models/application_record.rb",
+    "text": "class User::Token < ApplicationRecord"
+   }
+  ],
+  "web->account": [
+   {
+    "file": "engines/web/app/controllers/web/account/invitations/acceptances_controller.rb",
+    "line": 42,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "@invitation = ::Account::Invitation.find_by!(token: params[:token])"
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/invitations_controller.rb",
+    "line": 13,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "@invitation = ::Account::Invitation.new"
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/managements_controller.rb",
+    "line": 25,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "@transfer_accounts  = ::Account.where(uuid: @incoming_transfers.map { it.from_workspace.uuid }).index_by(&:uuid)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/transfers/responses_controller.rb",
+    "line": 44,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "@from_account = ::Account.find_by(uuid: @transfer.from_workspace.uuid)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/transfers/responses_controller.rb",
+    "line": 45,
+    "ref": "Account",
+    "target_file": "app/models/account.rb",
+    "text": "@to_account   = ::Account.find_by(uuid: @transfer.to_workspace.uuid)"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 38,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 40,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "in [ ::User::Notification::INVITATION_ACCEPTED, ::Account::Invitation => invitation ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 51,
+    "ref": "Account::Invitation",
+    "target_file": "app/models/account/invitation.rb",
+    "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]"
+   }
+  ],
+  "web->application": [
+   {
+    "file": "engines/web/app/controllers/web/account/invitations/acceptances_controller.rb",
+    "line": 30,
+    "ref": "Account::AcceptInvitationProcess",
+    "target_file": "app/jobs/account/accept_invitation_process.rb",
+    "text": "case ::Account::AcceptInvitationProcess.perform_now(invitation: @invitation, user: current.user)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/invitations_controller.rb",
+    "line": 19,
+    "ref": "Account::DispatchInvitationProcess",
+    "target_file": "app/jobs/account/dispatch_invitation_process.rb",
+    "text": "case ::Account::DispatchInvitationProcess.perform_now("
+   },
+   {
+    "file": "engines/web/app/controllers/web/account/transfers/responses_controller.rb",
+    "line": 27,
+    "ref": "User::RespondToTransferProcess",
+    "target_file": "app/jobs/user/respond_to_transfer_process.rb",
+    "text": "case ::User::RespondToTransferProcess.perform_now("
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/list/transfers_controller.rb",
+    "line": 14,
+    "ref": "User::RequestListTransferProcess",
+    "target_file": "app/jobs/user/request_list_transfer_process.rb",
+    "text": "case ::User::RequestListTransferProcess.perform_now("
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/registrations_controller.rb",
+    "line": 14,
+    "ref": "User::SignUpProcess",
+    "target_file": "app/jobs/user/sign_up_process.rb",
+    "text": "case ::User::SignUpProcess.perform_now(user_registration_params)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/registrations_controller.rb",
+    "line": 27,
+    "ref": "Account::CloseProcess",
+    "target_file": "app/jobs/account/close_process.rb",
+    "text": "case ::Account::CloseProcess.perform_now(current.user)"
+   },
+   {
+    "file": "engines/web/app/models/web/current.rb",
+    "line": 18,
+    "ref": "Current::Resolver",
+    "target_file": "app/models/current/resolver.rb",
+    "text": "self.context = ::Current::Resolver.call(user_id:, account_id:)"
+   },
+   {
+    "file": "engines/web/app/models/web/current.rb",
+    "line": 19,
+    "ref": "Current::Scope",
+    "target_file": "app/models/current/scope.rb",
+    "text": "self.scope   = ::Current::Scope.new(workspace: context.workspace, task_list_id:)"
+   }
+  ],
+  "web->unnamespaced": [
+   {
+    "file": "engines/web/lib/web/engine.rb",
+    "line": 9,
+    "ref": "ApplicationMailer",
+    "target_file": "app/mailers/application_mailer.rb",
+    "text": "ApplicationMailer.inject_url_helpers(Web::Engine.routes.url_helpers)"
+   }
+  ],
+  "web->user": [
+   {
+    "file": "engines/web/app/controllers/web/user/passwords_controller.rb",
+    "line": 8,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.new"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/passwords_controller.rb",
+    "line": 14,
+    "ref": "User::PasswordReset",
+    "target_file": "app/models/user/password_reset.rb",
+    "text": "::User::PasswordReset.request(email: params.require(:user).require(:email))"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/passwords_controller.rb",
+    "line": 39,
+    "ref": "User::PasswordReset",
+    "target_file": "app/models/user/password_reset.rb",
+    "text": "@user = ::User::PasswordReset.find_by(token: params[:token])"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/registrations_controller.rb",
+    "line": 8,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.new"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/sessions_controller.rb",
+    "line": 8,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.new"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/sessions_controller.rb",
+    "line": 14,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.authenticate_by(user_session_params)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/user/sessions_controller.rb",
+    "line": 23,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = ::User.new(email: user_session_params[:email])"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 6,
+    "ref": "User::Notification::UNREAD",
+    "target_file": "app/models/user/notification.rb",
+    "text": "unread = ::User::Notification::UNREAD"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 7,
+    "ref": "User::Notification::INVITES",
+    "target_file": "app/models/user/notification.rb",
+    "text": "invites = ::User::Notification::INVITES"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 8,
+    "ref": "User::Notification::TRANSFERS",
+    "target_file": "app/models/user/notification.rb",
+    "text": "transfers = ::User::Notification::TRANSFERS"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 32,
+    "ref": "User::Notification::TRANSFER_REQUESTED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 34,
+    "ref": "User::Notification::TRANSFER_ACCEPTED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::TRANSFER_ACCEPTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 36,
+    "ref": "User::Notification::TRANSFER_REJECTED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REJECTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 38,
+    "ref": "User::Notification::INVITATION_RECEIVED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 40,
+    "ref": "User::Notification::INVITATION_ACCEPTED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::INVITATION_ACCEPTED, ::Account::Invitation => invitation ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 49,
+    "ref": "User::Notification::TRANSFER_REQUESTED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 51,
+    "ref": "User::Notification::INVITATION_RECEIVED",
+    "target_file": "app/models/user/notification.rb",
+    "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]"
+   }
+  ],
+  "web->workspace": [
+   {
+    "file": "engines/web/app/controllers/web/account/transfers/responses_controller.rb",
+    "line": 43,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "@transfer     = ::Workspace::List::Transfer.find_by!(token: params[:token])"
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/item/base_controller.rb",
+    "line": 26,
+    "ref": "Workspace::Task::COMPLETED",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::COMPLETED  then task_items_url(filter: ::Workspace::Task::COMPLETED)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/item/base_controller.rb",
+    "line": 26,
+    "ref": "Workspace::Task::COMPLETED",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::COMPLETED  then task_items_url(filter: ::Workspace::Task::COMPLETED)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/item/base_controller.rb",
+    "line": 27,
+    "ref": "Workspace::Task::INCOMPLETE",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::INCOMPLETE then task_items_url(filter: ::Workspace::Task::INCOMPLETE)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/item/base_controller.rb",
+    "line": 27,
+    "ref": "Workspace::Task::INCOMPLETE",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::INCOMPLETE then task_items_url(filter: ::Workspace::Task::INCOMPLETE)"
+   },
+   {
+    "file": "engines/web/app/controllers/web/task/list/transfers_controller.rb",
+    "line": 8,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "@transfer = ::Workspace::List::Transfer.new"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 9,
+    "ref": "Workspace::Task::COMPLETED",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "completed = { title: \"Completed\", path: task_list_items_path(current.task_list_id, filter: ::Workspace::Task::COMPLETED), style: }"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 10,
+    "ref": "Workspace::Task::INCOMPLETE",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "incomplete = { title: \"Incomplete\", path: task_list_items_path(current.task_list_id, filter: ::Workspace::Task::INCOMPLETE), style: }"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 17,
+    "ref": "Workspace::Task::INCOMPLETE",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::INCOMPLETE then filter_as[incomplete]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 18,
+    "ref": "Workspace::Task::COMPLETED",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "when ::Workspace::Task::COMPLETED  then filter_as[completed]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 33,
+    "ref": "Workspace::Task::COMPLETED",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "::Workspace::Task::COMPLETED => { icon: \"\ud83c\udfc1\", title: \"No completed tasks\", message: \"You don't have any completed tasks yet. Keep up the good work!\" },"
+   },
+   {
+    "file": "engines/web/app/helpers/web/task_items_helper.rb",
+    "line": 34,
+    "ref": "Workspace::Task::INCOMPLETE",
+    "target_file": "app/models/workspace/task.rb",
+    "text": "::Workspace::Task::INCOMPLETE => { icon: \"\ud83c\udf89\", title: \"All done!\", message: \"You don't have any incomplete tasks. Great job!\" }"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 32,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 34,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "in [ ::User::Notification::TRANSFER_ACCEPTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 36,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REJECTED, ::Workspace::List::Transfer => transfer ]"
+   },
+   {
+    "file": "engines/web/app/helpers/web/users_helper.rb",
+    "line": 49,
+    "ref": "Workspace::List::Transfer",
+    "target_file": "app/models/workspace/list/transfer.rb",
+    "text": "in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]"
+   }
+  ],
+  "workspace->abstract": [
+   {
+    "file": "app/models/workspace.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace < Abstract::Workspace"
+   },
+   {
+    "file": "app/models/workspace/comment.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace::Comment < Abstract::Workspace"
+   },
+   {
+    "file": "app/models/workspace/list.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace::List < Abstract::Workspace"
+   },
+   {
+    "file": "app/models/workspace/list/transfer.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace::List::Transfer < Abstract::Workspace"
+   },
+   {
+    "file": "app/models/workspace/member.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace::Member < Abstract::Workspace"
+   },
+   {
+    "file": "app/models/workspace/task.rb",
+    "line": 3,
+    "ref": "Abstract::Workspace",
+    "target_file": "app/models/abstract/workspace.rb",
+    "text": "class Workspace::Task < Abstract::Workspace"
+   }
+  ],
+  "workspace->unnamespaced": [
+   {
+    "file": "app/mailers/workspace/list_transfer_mailer.rb",
+    "line": 3,
+    "ref": "ApplicationMailer",
+    "target_file": "app/mailers/application_mailer.rb",
+    "text": "class Workspace::ListTransferMailer < ApplicationMailer"
+   },
+   {
+    "file": "app/models/workspace.rb",
+    "line": 12,
+    "ref": "UUID::REGEXP",
+    "target_file": "lib/uuid.rb",
+    "text": "validates :uuid, presence: true, format: { with: UUID::REGEXP }, uniqueness: true"
+   },
+   {
+    "file": "app/models/workspace/member.rb",
+    "line": 16,
+    "ref": "UUID::REGEXP",
+    "target_file": "lib/uuid.rb",
+    "text": "validates :uuid,     presence: true, format: { with: UUID::REGEXP }, uniqueness: true"
+   },
+   {
+    "file": "app/models/workspace/member.rb",
+    "line": 17,
+    "ref": "Persona::USERNAME",
+    "target_file": "lib/persona.rb",
+    "text": "validates :username, presence: true, format: { with: Persona::USERNAME }"
+   },
+   {
+    "file": "app/models/workspace/member.rb",
+    "line": 18,
+    "ref": "Persona::EMAIL",
+    "target_file": "lib/persona.rb",
+    "text": "validates :email,    presence: true, format: { with: Persona::EMAIL }"
+   },
+   {
+    "file": "app/models/workspace/member.rb",
+    "line": 20,
+    "ref": "Persona",
+    "target_file": "lib/persona.rb",
+    "text": "def initials = Persona.initials(email: email, username: username)"
+   }
+  ]
+ }
+}

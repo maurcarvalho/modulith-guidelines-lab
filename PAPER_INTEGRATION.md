@@ -132,6 +132,16 @@ artifact. Recommended placements:
 - **Introduction**: at most one sentence noting the corpus spans widely deployed systems; do not enumerate there.
 - **Do not** imply endorsement by or collaboration with any named project, and do not rank named projects against each other outside the measured values; verdict labels stay vignette-internal per the standing rule.
 
+## G2. Supplementary staged reference (railswhey/app, added 2026-12-05)
+
+A ninth group D reference: one Rails application at 28 staged branches, measured after the verdict and the freeze (`analysis/CALIBRATION.md` supplementary section; `data/raw/railswhey-app/monotonicity.md`). It is NOT a corpus subject and changes no corpus number; the paper still says 30. How the paper session may use it:
+
+- **Calibration sentence (optional, one clause)**: "the instrument was additionally exercised on a 28-stage reference in a second ecosystem, where it located the stage that introduces the boundary rule (cross-domain edges 4 to 0)". Cite as supplementary; never fold it into the registered calibration claim.
+- **Threats / construct validity**: O5 (graph metrics are not comparable across maps of different coverage) is a clean, citable caveat for any longitudinal or within-repo trend claim.
+- **ISI reframing (supports the existing "aspirational target" reading)**: a designed reference with zero boundary violations scores ISI 0.10 because its design has no contract layer. Pairs with the abp observation (O2).
+- **Enforcement Gap texture**: even the most structured stage declares and isolates (engines, per-context databases) but verifies nothing in CI.
+- **Do not**: call it part of the corpus, quote its ISI as verified (first pass only, 40 sites, no researcher verification, not in the second-rating set), or present the cycles gate as passed without the coverage qualification.
+
 ## H. Cover-letter bullets, now with numbers
 
 - Predicted objection C1 answered by design: 59 screened, 30 measured, thresholds tested against practice, and the manuscript enacts the two revisions the data demands.

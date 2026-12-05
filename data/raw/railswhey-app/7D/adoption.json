@@ -1,0 +1,34 @@
+{
+  "url": "https://github.com/railswhey/app",
+  "sha": "8729e33504c722ffb4dd73cb40bcbb66faf87356",
+  "clone_date": "2026-12-05",
+  "stage": "7D-shared-kernel (representative stage of the 28-stage series; identical to branch main)",
+  "boundary_decl": "gemspec",
+  "boundary_enforcement": "none",
+  "boundary_ci_blocking": null,
+  "codeowners_per_module": false,
+  "lint_budgets_per_module": false,
+  "schema_separation": true,
+  "versioned_contracts": false,
+  "compensation_logic": true,
+  "ci_scope": "whole-repo",
+  "observability": "none",
+  "observability_module_attributed": null,
+  "evidence": {
+    "boundary_decl": "engines/web/web.gemspec and engines/api/api.gemspec, loaded as path gems (Gemfile lines 34-35) with isolate_namespace (engines/*/lib/*/engine.rb); the bounded-context rule itself is documentary only (docs/branches/7A-domain-boundaries.md on branch MAP: 'no model references another domain's classes'). No packwerk, no package.yml, no boundary cop in .rubocop.yml",
+    "boundary_enforcement": "no boundary checker runs and no build step fails on a prohibited reference: config/ci.rb runs setup, RuboCop (omakase style only), Brakeman, bundler-audit, Rubycritic and the Rails tests with both engines booted, so a kernel-to-engine or cross-context constant reference would load. The BOOT_WEB/BOOT_API toggles in the Gemfile make a headless boot possible but no CI step exercises it. Per-context databases (below) do structurally prevent cross-context joins and foreign keys, which is data-layer isolation, not a reference check",
+    "boundary_ci_blocking": "null because boundary_enforcement is none; additionally the tree has no hosted pipeline definition (.github/ absent), only the local runner bin/ci",
+    "codeowners_per_module": "no CODEOWNERS file",
+    "lint_budgets_per_module": "no per-module lint or violation budget; Rubycritic is reported per kernel/web/api in the branch notes but not gated",
+    "schema_separation": "config/database.yml defines primary, account and workspace databases with separate migrations_paths (db/migrate, db/account_migrate, db/workspace_migrate) and three schema files (db/schema.rb, db/account_schema.rb, db/workspace_schema.rb); introduced at stage 7C",
+    "versioned_contracts": "no inter-module event or schema version fields; cross-context correlation is by UUID value. The /api/v1 path versions the external client API only, which does not count",
+    "compensation_logic": "lib/orchestrator.rb (Orchestrator::Revertible#undo) used by the process managers under app/jobs/**/*_process.rb to revert earlier steps on failure across the per-context databases; process managers introduced at stage 7B, the revertible orchestrator at 7C",
+    "ci_scope": "config/ci.rb runs every step over the whole repository; all tests live in the host test/ directory",
+    "observability": "no OpenTelemetry, Prometheus, StatsD, Yabeda or tracing gem in the Gemfile"
+  },
+  "series_note": {
+    "boundary_decl_by_stage": "none for 1A-6G (namespaces only, nothing declared); documentary prohibition rule from 7A; gemspec engines at 7D",
+    "schema_separation_by_stage": "false for 1A-7B (one schema file); true from 7C",
+    "compensation_logic_by_stage": "false for 1A-7A; process managers from 7B; revertible orchestrator from 7C"
+  }
+}

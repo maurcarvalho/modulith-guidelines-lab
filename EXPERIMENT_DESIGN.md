@@ -34,6 +34,8 @@ If calibration fails after honest amendment attempts, the instrument is wrong: f
 
 *Post-calibration note (2026-07-17): the check ran; violation_rate and cycles passed, newman_q was falsified as a boundary-quality signal and demoted to a descriptive companion metric by Amendment 1 in analysis/CALIBRATION.md. Amendment 2 (bot-author exclusion from CCI) was also adopted. Both amendments were approved by the researcher on 2026-07-17; calibration PASSED and Phase 2 was authorized. The registered text above is unchanged; the amendment log is the record of what the calibration taught.*
 
+*Post-freeze note (2026-12-05): one more designed reference, `railswhey/app` (one Rails application at 28 staged branches), was measured after the calibration verdict and the data freeze and recorded as a supplementary group D staged reference. It is reported under the same gates for information in analysis/CALIBRATION.md; it is outside the registered contract above, does not change the verdict or the frozen group D medians, and is not a corpus subject (it fails inclusion criteria 2 to 5). The corpus remains 30 repositories.*
+
 **Control expectation:** if any group C repo outscores the A/B median, that is a headline finding, not an error.
 
 **Annex tier X:** roster entries that are not single-deployable applications (Linux, Chromium, Kubernetes, IntelliJ, NetBeans, Eclipse Platform, LibreOffice, VS Code) leave the corpus at screening but may be analyzed later as a separately reported annex; their declared-boundary tooling (checkdeps, OSGi manifests) is excellent ground truth even though they are out of population.

@@ -49,7 +49,7 @@ covers [Grafana](https://github.com/grafana/grafana), [Odoo](https://github.com/
 | Check one repository's evidence | [Corpus table](#the-corpus-30-repositories) below: card, map, and raw data per repo |
 | Reproduce a published number | [`docs/HOWTO-REPLICATE.md`](docs/HOWTO-REPLICATE.md), then `data/raw/<repo>/commands.sh` |
 | Understand the protocol | [`EXPERIMENT_DESIGN.md`](EXPERIMENT_DESIGN.md) → [`MEASUREMENT_PLAYBOOK.md`](MEASUREMENT_PLAYBOOK.md) → [`ANALYSIS_PLAN.md`](ANALYSIS_PLAN.md) |
-| Audit the instrument | [`analysis/CALIBRATION.md`](analysis/CALIBRATION.md) (8 reference systems, amendment log) |
+| Audit the instrument | [`analysis/CALIBRATION.md`](analysis/CALIBRATION.md) (8 reference systems, amendment log, plus 1 supplementary staged reference) |
 | Audit the sampling | [`analysis/SELECTION.md`](analysis/SELECTION.md) + [`data/repos.csv`](data/repos.csv) (all 59 candidates, every exclusion coded) |
 | Query the data | [`data/derived/`](data/derived/) CSVs, schema in [`data/datapackage.json`](data/datapackage.json), meanings in [`data/DICTIONARY.md`](data/DICTIONARY.md) |
 | Check standards compliance | [`docs/STANDARDS-CHECKLIST.md`](docs/STANDARDS-CHECKLIST.md) (SIGSOFT Empirical Standards self-assessment) |
@@ -179,6 +179,15 @@ Instrument calibration ran first on 8 designed reference implementations (group 
 outside the corpus): [`analysis/CALIBRATION.md`](analysis/CALIBRATION.md). One
 pre-registered gate metric (Newman Q) failed its own calibration and was demoted to a
 descriptive companion by a numbered amendment; that audit trail is the point.
+
+A ninth designed reference was added after the verdict as a supplementary staged
+case: [railswhey/app](https://github.com/railswhey/app), one Rails application
+published as 28 branches of increasing structure
+([report](data/raw/railswhey-app/monotonicity.md) ·
+[map](data/module-maps/railswhey-app.md) · [raw](data/raw/railswhey-app/)). The
+instrument locates the reference's boundary rule at the stage that introduces it
+(cross-domain edges 4 to 0, then 0 violations through the final stage). It is outside
+the corpus and does not change the calibration verdict or any corpus number.
 
 ---
 

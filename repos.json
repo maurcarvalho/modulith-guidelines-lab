@@ -1,7 +1,7 @@
 {
   "meta": {
     "generated": "2026-07-17",
-    "updated": "2026-07-17 (merged REPO_CANDIDATES.md seeds; added group X; EXPERIMENT_DESIGN.md is the canonical protocol)",
+    "updated": "2026-07-17 (merged REPO_CANDIDATES.md seeds; added group X; EXPERIMENT_DESIGN.md is the canonical protocol); 2026-12-05 added railswhey/app as a supplementary group D staged reference",
     "purpose": "Machine-readable sampling frame for the lab. Groups A/B/C feed the 30-repo corpus; D calibrates the instrument; X is the optional stress-test annex; TOOL entries are instruments.",
     "groups": {
       "A": "GitLab-scale claimants, explicit modularity claim (corpus subjects, time-boxed)",
@@ -804,6 +804,16 @@
       "ground_truth": "-",
       "claim_source": "https://github.com/spring-projects/spring-modulith",
       "notes": "Instrument for the Java/Spring subjects."
+    },
+    {
+      "repo": "railswhey/app",
+      "group": "D",
+      "language": "Ruby (Rails)",
+      "loc_tier": "~2k",
+      "mechanism": "same Rails application at 28 increasing-structure stages (branches 1A-7D): namespaces, bounded contexts, per-context databases, mountable engines",
+      "ground_truth": "branch notes docs/branches/7A-domain-boundaries.md and 7D-shared-kernel.md (prohibition rules); engines/*/ gemspecs at 7D",
+      "claim_source": "https://github.com/railswhey/app",
+      "notes": "Supplementary staged reference added 2026-12-05, after the calibration verdict and the data freeze: reported under the monotonicity gates for information, does not alter the frozen group D medians or the calibration verdict. One commit per branch; stages 1A-2B have no module map. Pins per stage in data/module-maps/railswhey-app.md."
     }
   ],
   "private_writeups_context": [

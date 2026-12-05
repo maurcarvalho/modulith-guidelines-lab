@@ -20,7 +20,7 @@ Phase 5: F6 is now the sensitivity-sweep figure and F7 the metric-agreement matr
 |---|---|---|---|
 | T1 | table | Corpus: 30 repos, group, ecosystem, LOC, history, modules, map method | paper + artifact |
 | F1 | figure | Selection flow: roster -> screened -> excluded (by reason) -> included | paper + artifact |
-| T2 | table | Calibration results (group D + staged-reference monotonicity) | artifact (paper cites verdict) |
+| T2 | table | Calibration results (group D + staged-reference monotonicity, incl. the supplementary 28-stage reference) | artifact (paper cites verdict) |
 | T3 | table | Study A prevalence with enforcement split | paper + artifact |
 | F2 | figure | CCI distributions, three windows, default marked | paper + artifact |
 | F3 | figure | Remaining threshold metrics: strip plots with defaults marked | paper + artifact |
@@ -79,6 +79,26 @@ interpretation below: O1, CCI presumes active multi-stream development; O2, surf
 metrics under-read ecosystems whose convention publishes everything; O3, the
 god-module rule fires on designed composition roots, so module-map role labels
 separate designed from accidental hubs.
+
+**Supplementary staged reference (added 2026-12-05, after the verdict and the data
+freeze).** A ninth designed reference, `railswhey/app`, was measured as a second
+staged case: one Rails application published as 28 branches of increasing structure
+(`analysis/CALIBRATION.md`, `data/raw/railswhey-app/monotonicity.md`). It is outside
+the corpus, outside the registered calibration contract, and changes no number in
+this document. Three readings are worth carrying. First, the instrument locates the
+reference's boundary rule at the stage that introduces it: edges among domain
+namespaces go from 4 to 0, cross-module association strings from 15 to 0, and
+violations of the documented prohibitions are 0 at every later stage. Second, the
+cycle count rises mid-series only because map coverage grows from 0.44 to 0.92 as
+the reference namespaces its layers; graph metrics over maps of different coverage
+are not comparable (observation O5), which is why coverage is reported with every
+graph metric here. Third, two calibration lessons repeat on a second ecosystem:
+Newman Q falls at the exact stage that removes cross-domain coupling (Amendment 1),
+and ISI contract share is 0.10 on a reference with zero violations because its
+design has no integration-contract layer (O2). At its most structured stage the
+reference declares boundaries and separates databases per context, yet nothing
+checks the boundary in CI: one more instance of the declared-but-unenforced pattern
+Section 3 reports for the corpus.
 
 ## 3. RQ1: Guideline adoption prevalence (Study A)
 
@@ -494,7 +514,9 @@ pre-registered ordering of group D calibration references against group C contro
 higher, pass; descriptive after Amendment 1), cycles per module D 0.0 vs C 0.0435
 (expected D lower, pass), mean instability D 0.510 vs C 0.533 (expected D lower,
 pass, and narrow: the margin is 0.023, so this reading is directional rather than
-emphatic).
+emphatic). Including the supplementary staged reference added after the
+freeze (n=9) moves the D medians to 0.514, 0.0, and 0.500; all three orderings
+hold. The frozen n=8 values remain the registered result.
 
 **ISI second rating: executed, kappa 0.847 on the verified subset.** Every ISI
 sample in the corpus was independently re-classified against

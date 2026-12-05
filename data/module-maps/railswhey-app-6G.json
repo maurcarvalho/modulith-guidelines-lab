@@ -1,0 +1,52 @@
+{
+  "stage": "6G-named-orchestrations",
+  "modules": {
+    "account": [
+      "app/models/account/**",
+      "app/models/account.rb",
+      "app/mailers/account/**"
+    ],
+    "task": [
+      "app/models/task/**",
+      "app/models/task.rb",
+      "app/mailers/task/**"
+    ],
+    "user": [
+      "app/models/user/**",
+      "app/models/user.rb"
+    ],
+    "api": [
+      "app/controllers/api/**"
+    ],
+    "web": [
+      "app/controllers/web/**"
+    ]
+  },
+  "exclude": [
+    "test/**",
+    "db/**",
+    "config/**",
+    "bin/**",
+    "e2e/**",
+    "docs/**",
+    "engines/*/config/**",
+    "app/views/**",
+    "engines/*/app/views/**",
+    "app/assets/**",
+    "engines/*/app/assets/**",
+    "app/javascript/**",
+    "engines/*/app/javascript/**",
+    "vendor/**",
+    "public/**",
+    "script/**"
+  ],
+  "residual": "unnamespaced",
+  "scope": [
+    "app/**/*.rb",
+    "engines/*/app/**/*.rb",
+    "engines/*/lib/**/*.rb",
+    "lib/**/*.rb"
+  ],
+  "named_modules": 5,
+  "qualifies": true
+}

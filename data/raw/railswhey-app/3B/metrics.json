@@ -1,0 +1,124 @@
+{
+  "repo": "railswhey/app#3B",
+  "url": "https://github.com/railswhey/app",
+  "sha": "2e97ead6980a21fdff8a3ec4ca7fbe8bba77db61",
+  "clone_date": "2026-12-05",
+  "group": "D",
+  "stage_branch": "3B-nested-namespaces",
+  "loc_total": 15719,
+  "loc_application": 3400,
+  "loc_by_language": {
+    "ERB": 1713,
+    "Ruby": 1637,
+    "JavaScript": 50
+  },
+  "mechanism_claimed": "same Rails application at 28 stages of increasing structure, using framework-native tools only: namespaces (3A+), entry-point families (4A+), namespaced models (5C+), bounded contexts with a prohibition rule (7A+), per-context databases (7C+), mountable engines over a shared kernel (7D)",
+  "ground_truth_found": false,
+  "modules_declared": {
+    "nc": "no-declared-graph"
+  },
+  "modules_detected": 3,
+  "module_map_coverage": 0.44,
+  "edges_declared": {
+    "nc": "no-declared-graph"
+  },
+  "edges_actual": 3,
+  "violations": {
+    "nc": "no-declared-graph"
+  },
+  "violation_rate": {
+    "nc": "no-declared-graph"
+  },
+  "violation_edges": [],
+  "declared_unused_edges": {
+    "nc": "no-declared-graph"
+  },
+  "cycles": 0,
+  "largest_cycle_size": 0,
+  "median_fan_in": 0.0,
+  "median_fan_out": 1.0,
+  "fan_in_max": 3,
+  "fan_out_max": 1,
+  "instability_mean": 0.75,
+  "newman_q": -0.1265,
+  "newman_q_named_only": {
+    "nc": "metric-degenerate"
+  },
+  "dependency_attraction": 0.75,
+  "complexity_concentration": 1.2273,
+  "api_boundary_ratio": {
+    "nc": "no-public-surface-convention"
+  },
+  "contract_stability": {
+    "nc": "no-release-tags"
+  },
+  "isi": {
+    "nc": "timeboxed-out"
+  },
+  "god_modules": {
+    "nc": "metric-degenerate"
+  },
+  "cci": {
+    "n50": {
+      "nc": "insufficient-history"
+    },
+    "n200": {
+      "nc": "insufficient-history"
+    },
+    "months12": {
+      "nc": "insufficient-history"
+    },
+    "per_pr": {
+      "nc": "insufficient-history"
+    },
+    "commits_counted": {
+      "n50": 0,
+      "n200": 0,
+      "months12": 0,
+      "per_pr_units": 0
+    }
+  },
+  "merge_convention": null,
+  "adoption_json_path": null,
+  "module_map_path": "data/module-maps/railswhey-app.md",
+  "module_map_json_path": "data/module-maps/railswhey-app-3B.json",
+  "commands_path": "data/raw/railswhey-app/commands.sh",
+  "guarded_violations": 0,
+  "string_reference_channels": {
+    "class_name_assoc_total": 14,
+    "class_name_assoc_cross_module": 0,
+    "constantize_const_get_sites": 0,
+    "cross_module_concern_includes": 4,
+    "activesupport_notifications_sites": 0,
+    "schema_foreign_keys": 14,
+    "config_guarded_engine_refs": 0
+  },
+  "domain_cross_edges": 0,
+  "domain_cross_sites": 0,
+  "cross_module_site_share": 0.619,
+  "graph_precision": "scan-verified",
+  "measurement_minutes": {
+    "map": 0,
+    "graph": 0,
+    "cci": 0,
+    "adoption": 0,
+    "isi": 0,
+    "total": 0
+  },
+  "sampled": false,
+  "sampling_criteria": null,
+  "tools_used": [
+    "python3.13 (3.13.18)",
+    "networkx 3.6.1",
+    "cloc 2.12",
+    "ripgrep 14.1.0",
+    "git 2.43.0",
+    "scripts/railswhey_map.py",
+    "scripts/railswhey_graph.py",
+    "scripts/railswhey_isi.py",
+    "scripts/railswhey_metrics.py"
+  ],
+  "verdict": "partially-modular",
+  "rationale": "3 named modules by namespace, coverage 0.44, 3 module edges, 0 cycle(s), 0 edges among domain namespaces (0 sites); no boundary is declared at this stage.",
+  "caveats": "Group D supplementary staged reference: one application at 28 designed stages, one commit per branch, so CCI is n/c insufficient-history; no tags, so contract stability is n/c; no public-surface convention, so API boundary ratio is n/c. Graph is a constant-reference scan with Zeitwerk path resolution and line-level lexical nesting (scan-verified by spot checks and an independent grep at 7D), not an autoloader run; metaprogramming, superclass-chain constant lookup, and template references are invisible. Templates are outside the map. The declaration is documentary and prohibition-style: edges_declared is the permitted-pair envelope. violation_rate uses all actual edges as denominator; edges involving the unnamespaced residual cannot violate (nothing is declared about it). god_modules is metric-degenerate below 8 modules. ISI was classified at stages 6G and 7D only (timeboxed-out elsewhere). Series effort minutes are recorded once, on stage 7D."
+}
