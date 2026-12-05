@@ -19,6 +19,7 @@
   - Inheritance from an intended-for-subclassing base class is FUNCTIONAL (same rule as the other Rails references in this study).
   - A cross-module call made inside a transaction block that must commit or roll back together with the caller's own steps is FUNCTIONAL, transactional (rulebook Q2).
   - A public call passing primitive values only, or construction of an application-layer bridge object that wraps rather than mirrors the domain record, is CONTRACT (rulebook Q4, Q4a).
+  - Utility-function convention (rulebook section 4, adopted 2026-10-03) checked: no sampled site is a call into a domain-free helper. The reference's helpers (UUID, Persona, Orchestrator) sit in the unnamespaced residual, which is outside the sampling pool, so the convention changes no label here.
 
 Result: contract 2, model 15, functional 3, intrusive 0; ISI = 0.1.
 

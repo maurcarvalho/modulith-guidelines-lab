@@ -115,12 +115,26 @@ model-coupled, the same pattern as calibration observation O2. What the referenc
 changes between 6G and 7D is where coupling may exist (no domain-to-domain sites),
 which ISI contract share does not capture and the violation and domain-edge counts
 do. Classifications are a first pass with every snippet read; they have no researcher
-verification yet and were not part of the independent second rating.
+verification yet and were not part of the independent second rating. The
+utility-function convention adopted on 2026-10-03 changes no label: no sampled site
+calls a domain-free helper.
 
 **Stages 1A to 2B.** No namespace directory, zero named modules, no module map. The
 instrument does not apply below the point where a partition exists; recorded as
 n/c, the staged analog of the screening exclusion for repositories without a
 defensible module map.
+
+## Syntax-tree cross-check
+
+The stage graphs come from a regex scan, so the cross-check introduced by the
+extension plan (E2) was applied here too, outside its pre-registered scope:
+`scripts/railswhey_ast_crosscheck.py` runs the frozen extractor unmodified and
+replaces only reference discovery with a tree-sitter parse (constant-reference nodes
+kept, comments, strings, symbols, and hash keys blanked). For all 24 stages that have
+a map, the control run reproduces the stored edge set, and the syntax-tree run gives
+an identical edge set, identical per-edge site counts, and identical violations,
+cycles, attraction, instability, Newman Q, and domain-edge counts; no file had a
+parse error. Record: `ast-crosscheck.json`. Stored values are unchanged.
 
 ## Exempt or non-computable metrics
 
@@ -142,6 +156,6 @@ own quality score (Rubycritic) was not reproduced and plays no role here.
 
 `stages.txt` (branch, SHA, commit date), `commands.sh`, `annotations.json`
 (hand-recorded constants), `isi-classified.json` (classifications and judgment
-rules), `series.json` and `series-table.md` (generated), and per stage `<stage>/`:
+rules), `ast-crosscheck.json`, `series.json` and `series-table.md` (generated), and per stage `<stage>/`:
 `cloc-full.json`, `cloc-app.json`, `graph.json`, `metrics.json`, plus
 `isi-drawn.json` and `isi-sample.md` at 6G and 7D and `adoption.json` at 7D.

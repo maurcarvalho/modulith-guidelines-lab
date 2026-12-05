@@ -175,7 +175,8 @@ Sensitivity of the D-versus-C ordering check to including it (frozen values stan
 | instability_mean | 0.510 | 0.500 | 0.533 | D < C either way |
 
 Limits: constant-reference scan with path-based resolution and line-level lexical
-nesting, not an autoloader run; templates outside the map; the declaration is
+nesting, not an autoloader run (a syntax-tree cross-check of all 24 mapped stages
+returns identical edges, site counts, and metrics: `data/raw/railswhey-app/ast-crosscheck.json`); templates outside the map; the declaration is
 documentary and prohibition-style; CCI, contract stability, and ABR are not
 computable; ISI classified at two stages (40 sites), first pass only, not yet
 researcher-verified and not part of the independent second rating.

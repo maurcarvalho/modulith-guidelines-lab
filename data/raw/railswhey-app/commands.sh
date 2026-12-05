@@ -91,4 +91,10 @@ git -C workdir/railswhey-app tag | wc -l                       # 0
 python3.13 scripts/railswhey_metrics.py
 # -> <stage>/metrics.json (28), 6G/isi-sample.md, 7D/isi-sample.md, series.json, series-table.md
 
-## 11. Monotonicity report -> data/raw/railswhey-app/monotonicity.md (prose over series-table.md)
+## 11. Syntax-tree cross-check of the stage graphs (same method as extension E2,
+##     outside its pre-registered scope): tree-sitter 0.26.1, tree-sitter-language-pack 1.25.2
+python3.13 scripts/railswhey_ast_crosscheck.py
+# -> ast-crosscheck.json ; 24 of 24 stages: control reproduces the stored edges,
+#    edge sets, site counts and all compared metrics identical; 0 parse errors in 1,775 file reads
+
+## 12. Monotonicity report -> data/raw/railswhey-app/monotonicity.md (prose over series-table.md)

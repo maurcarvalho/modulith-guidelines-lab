@@ -5,50 +5,171 @@
   "Calls that hand a persisted record of one module to a service object of another are MODEL (stamp-coupling signature).",
   "Inheritance from an intended-for-subclassing base class is FUNCTIONAL (same rule as the other Rails references in this study).",
   "A cross-module call made inside a transaction block that must commit or roll back together with the caller's own steps is FUNCTIONAL, transactional (rulebook Q2).",
-  "A public call passing primitive values only, or construction of an application-layer bridge object that wraps rather than mirrors the domain record, is CONTRACT (rulebook Q4, Q4a)."
+  "A public call passing primitive values only, or construction of an application-layer bridge object that wraps rather than mirrors the domain record, is CONTRACT (rulebook Q4, Q4a).",
+  "Utility-function convention (rulebook section 4, adopted 2026-10-03) checked: no sampled site is a call into a domain-free helper. The reference's helpers (UUID, Persona, Orchestrator) sit in the unnamespaced residual, which is outside the sampling pool, so the convention changes no label here."
  ],
  "7D": {
-  "1": ["model", "controller instantiates the User record directly for the form"],
-  "2": ["model", "helper reads the notification vocabulary constant of the user context"],
-  "3": ["functional", "process manager calls Account::Person::Add inside Account.transaction together with invitation.accept!; steps commit or roll back as one unit"],
-  "4": ["model", "pattern match on the user context's action constant and on persisted types"],
-  "5": ["model", "type pattern on the persisted Account::Invitation, then field access"],
-  "6": ["functional", "Account inherits the per-database abstract record class (intended extension point)"],
-  "7": ["model", "application bridge queries Account::Person through ActiveRecord"],
-  "8": ["model", "controller invokes the process manager and hands it persisted records (list, workspace, member)"],
-  "9": ["model", "pattern match on the user context's action constant and on persisted types"],
-  "10": ["model", "controller instantiates the persisted Account::Invitation"],
-  "11": ["model", "process manager creates the persisted transfer record directly"],
-  "12": ["model", "controller queries the persisted transfer record"],
-  "13": ["model", "controller instantiates the User record directly for the form"],
-  "14": ["model", "helper reads the notification vocabulary constant of the user context"],
-  "15": ["model", "process manager hands the invitation record to the user context's delivery object"],
-  "16": ["functional", "Workspace::List inherits the per-database abstract record class (intended extension point)"],
-  "17": ["contract", "engine calls the request bridge with primitive values only (token, id)"],
-  "18": ["contract", "engine builds the application-layer scope object, a bridge model that wraps the workspace rather than exposing the record"],
-  "19": ["model", "process manager hands the transfer record to the user context's delivery object"],
-  "20": ["model", "type pattern on the persisted transfer record, then association traversal"]
+  "1": [
+   "model",
+   "controller instantiates the User record directly for the form"
+  ],
+  "2": [
+   "model",
+   "helper reads the notification vocabulary constant of the user context"
+  ],
+  "3": [
+   "functional",
+   "process manager calls Account::Person::Add inside Account.transaction together with invitation.accept!; steps commit or roll back as one unit"
+  ],
+  "4": [
+   "model",
+   "pattern match on the user context's action constant and on persisted types"
+  ],
+  "5": [
+   "model",
+   "type pattern on the persisted Account::Invitation, then field access"
+  ],
+  "6": [
+   "functional",
+   "Account inherits the per-database abstract record class (intended extension point)"
+  ],
+  "7": [
+   "model",
+   "application bridge queries Account::Person through ActiveRecord"
+  ],
+  "8": [
+   "model",
+   "controller invokes the process manager and hands it persisted records (list, workspace, member)"
+  ],
+  "9": [
+   "model",
+   "pattern match on the user context's action constant and on persisted types"
+  ],
+  "10": [
+   "model",
+   "controller instantiates the persisted Account::Invitation"
+  ],
+  "11": [
+   "model",
+   "process manager creates the persisted transfer record directly"
+  ],
+  "12": [
+   "model",
+   "controller queries the persisted transfer record"
+  ],
+  "13": [
+   "model",
+   "controller instantiates the User record directly for the form"
+  ],
+  "14": [
+   "model",
+   "helper reads the notification vocabulary constant of the user context"
+  ],
+  "15": [
+   "model",
+   "process manager hands the invitation record to the user context's delivery object"
+  ],
+  "16": [
+   "functional",
+   "Workspace::List inherits the per-database abstract record class (intended extension point)"
+  ],
+  "17": [
+   "contract",
+   "engine calls the request bridge with primitive values only (token, id)"
+  ],
+  "18": [
+   "contract",
+   "engine builds the application-layer scope object, a bridge model that wraps the workspace rather than exposing the record"
+  ],
+  "19": [
+   "model",
+   "process manager hands the transfer record to the user context's delivery object"
+  ],
+  "20": [
+   "model",
+   "type pattern on the persisted transfer record, then association traversal"
+  ]
  },
  "6G": {
-  "1": ["model", "controller queries the persisted transfer record"],
-  "2": ["model", "controller branches on the task status vocabulary constant"],
-  "3": ["model", "account authorization builds raw SQL joins over the users and task_lists tables; table-level knowledge of another namespace's persisted model"],
-  "4": ["model", "account search composes scopes and eager loads on the persisted Task::Comment"],
-  "5": ["contract", "public call passing a primitive value only (email)"],
-  "6": ["functional", "user registration calls Account::Workspace.for! inside user.transaction; steps commit or roll back as one unit"],
-  "7": ["model", "account member returns the persisted Task::Item relation"],
-  "8": ["model", "controller queries the persisted invitation record"],
-  "9": ["model", "controller instantiates the persisted invitation record"],
-  "10": ["model", "controller instantiates the persisted transfer record"],
-  "11": ["model", "controller hands the persisted user record to the registration object"],
-  "12": ["model", "controller queries the persisted invitation record"],
-  "13": ["model", "controller branches on the task status vocabulary constant"],
-  "14": ["model", "controller branches on the task status vocabulary constant"],
-  "15": ["model", "controller queries the persisted invitation record"],
-  "16": ["model", "controller instantiates the User record directly for the form"],
-  "17": ["model", "account search returns empty relations of three persisted task classes"],
-  "18": ["model", "invitation lifecycle hands the invitation record to the user namespace's delivery object"],
-  "19": ["model", "task transfer queries the persisted User record and traverses its account association"],
-  "20": ["model", "controller queries the persisted transfer record"]
+  "1": [
+   "model",
+   "controller queries the persisted transfer record"
+  ],
+  "2": [
+   "model",
+   "controller branches on the task status vocabulary constant"
+  ],
+  "3": [
+   "model",
+   "account authorization builds raw SQL joins over the users and task_lists tables; table-level knowledge of another namespace's persisted model"
+  ],
+  "4": [
+   "model",
+   "account search composes scopes and eager loads on the persisted Task::Comment"
+  ],
+  "5": [
+   "contract",
+   "public call passing a primitive value only (email)"
+  ],
+  "6": [
+   "functional",
+   "user registration calls Account::Workspace.for! inside user.transaction; steps commit or roll back as one unit"
+  ],
+  "7": [
+   "model",
+   "account member returns the persisted Task::Item relation"
+  ],
+  "8": [
+   "model",
+   "controller queries the persisted invitation record"
+  ],
+  "9": [
+   "model",
+   "controller instantiates the persisted invitation record"
+  ],
+  "10": [
+   "model",
+   "controller instantiates the persisted transfer record"
+  ],
+  "11": [
+   "model",
+   "controller hands the persisted user record to the registration object"
+  ],
+  "12": [
+   "model",
+   "controller queries the persisted invitation record"
+  ],
+  "13": [
+   "model",
+   "controller branches on the task status vocabulary constant"
+  ],
+  "14": [
+   "model",
+   "controller branches on the task status vocabulary constant"
+  ],
+  "15": [
+   "model",
+   "controller queries the persisted invitation record"
+  ],
+  "16": [
+   "model",
+   "controller instantiates the User record directly for the form"
+  ],
+  "17": [
+   "model",
+   "account search returns empty relations of three persisted task classes"
+  ],
+  "18": [
+   "model",
+   "invitation lifecycle hands the invitation record to the user namespace's delivery object"
+  ],
+  "19": [
+   "model",
+   "task transfer queries the persisted User record and traverses its account association"
+  ],
+  "20": [
+   "model",
+   "controller queries the persisted transfer record"
+  ]
  }
 }
