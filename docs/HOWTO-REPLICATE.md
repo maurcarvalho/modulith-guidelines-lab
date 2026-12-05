@@ -32,6 +32,14 @@ instrument amendments land in `analysis/CALIBRATION.md`. If calibration fails, t
 instrument must be fixed and the whole D set re-run; subject data collected against a
 failing instrument is invalid.
 
+A supplementary staged reference (`railswhey/app`, 28 branches of one Rails
+application) was added after the verdict. It reproduces on its own from
+`data/raw/railswhey-app/commands.sh`: clone, extract each pinned stage, generate the
+maps (`scripts/railswhey_map.py`), build the graphs (`scripts/railswhey_graph.py`),
+draw the ISI samples (`scripts/railswhey_isi.py`), and assemble the per-stage metrics
+and series table (`scripts/railswhey_metrics.py`). It needs only python3.13,
+networkx, cloc, and git, and runs in under a minute.
+
 ## Stage 2: Screening
 
 ```bash

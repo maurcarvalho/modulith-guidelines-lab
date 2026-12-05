@@ -1,0 +1,200 @@
+{
+ "stage": "6G-named-orchestrations",
+ "seed": 42,
+ "pool_sites": 49,
+ "pool_pairs": {
+  "account->task": 6,
+  "account->user": 6,
+  "api->account": 2,
+  "api->task": 4,
+  "api->user": 5,
+  "task->user": 4,
+  "user->account": 1,
+  "web->account": 3,
+  "web->task": 9,
+  "web->user": 9
+ },
+ "census": false,
+ "drawn": [
+  {
+   "file": "app/controllers/web/account/transfers/responses_controller.rb",
+   "line": 6,
+   "ref": "Task::List::Transfer",
+   "target_file": "app/models/task/list/transfer.rb",
+   "text": "@transfer = Task::List::Transfer.find_by!(token: params[:token])",
+   "pair": "web->task",
+   "context": "3: class Web::Account::Transfers::ResponsesController < Web::BaseController\n4:   def show\n5:     current_member!\n6:     @transfer = Task::List::Transfer.find_by!(token: params[:token])\n7: \n8:     render :show\n9:   rescue ActiveRecord::RecordNotFound"
+  },
+  {
+   "file": "app/controllers/web/task/item/base_controller.rb",
+   "line": 27,
+   "ref": "Task::INCOMPLETE",
+   "target_file": "app/models/task.rb",
+   "text": "when Task::INCOMPLETE then task_items_url(filter: Task::INCOMPLETE)",
+   "pair": "web->task",
+   "context": "24:     return task_item_assignments_url if params[:return_to] == \"task_item_assignments\"\n25:     case params[:filter]\n26:     when Task::COMPLETED  then task_items_url(filter: Task::COMPLETED)\n27:     when Task::INCOMPLETE then task_items_url(filter: Task::INCOMPLETE)\n28:     when \"show\" then task_item_url(@task_item)\n29:     else task_items_url\n30:     end"
+  },
+  {
+   "file": "app/models/account/member/authorization.rb",
+   "line": 44,
+   "ref": "User",
+   "target_file": "app/models/user.rb",
+   "text": "User",
+   "pair": "account->user",
+   "context": "41:     membership_assignment = sanitize_sql_for_assignment([ \"account_id = ?\", member.account_id ]) if member.account_id\n42:     memberships_condition = \"AND account_memberships.#{membership_assignment}\" if membership_assignment\n43: \n44:     User\n45:       .joins(\"LEFT JOIN account_memberships ON users.id = account_memberships.user_id #{memberships_condition}\")\n46:       .joins(\"LEFT JOIN task_lists ON task_lists.account_id = account_memberships.account_id AND #{task_lists_condition}\")\n47:   end"
+  },
+  {
+   "file": "app/models/account/search.rb",
+   "line": 24,
+   "ref": "Task::Comment",
+   "target_file": "app/models/task/comment.rb",
+   "text": "comments:   Task::Comment.for_account(account).search(query).includes(:user, :commentable).order(created_at: :desc).limit(10)",
+   "pair": "account->task",
+   "context": "21:     Results.new(\n22:       task_lists: account.task_lists.search(query).limit(10),\n23:       task_items: account.task_items.search(query).includes(:list).order(created_at: :desc).limit(20),\n24:       comments:   Task::Comment.for_account(account).search(query).includes(:user, :commentable).order(created_at: :desc).limit(10)\n25:     )\n26:   end\n27: end"
+  },
+  {
+   "file": "app/controllers/web/user/passwords_controller.rb",
+   "line": 14,
+   "ref": "User::PasswordReset",
+   "target_file": "app/models/user/password_reset.rb",
+   "text": "User::PasswordReset.request(email: params.require(:user).require(:email))",
+   "pair": "web->user",
+   "context": "11:   end\n12: \n13:   def create\n14:     User::PasswordReset.request(email: params.require(:user).require(:email))\n15: \n16:     redirect_to new_user_session_path, notice: \"Check your email to reset your password.\"\n17:   end"
+  },
+  {
+   "file": "app/models/user/registration.rb",
+   "line": 19,
+   "ref": "Account::Workspace",
+   "target_file": "app/models/account/workspace.rb",
+   "text": ".then { Account::Workspace.for!(it) }",
+   "pair": "user->account",
+   "context": "16:       user\n17:         .tap(&:save!)\n18:         .tap(&:create_token!)\n19:         .then { Account::Workspace.for!(it) }\n20:     end\n21: \n22:     UserMailer.with(user:, token: user.generate_token_for(:email_confirmation))"
+  },
+  {
+   "file": "app/models/account/member.rb",
+   "line": 61,
+   "ref": "Task::Item",
+   "target_file": "app/models/task/item.rb",
+   "text": "task_list&.items || Task::Item.none",
+   "pair": "account->task",
+   "context": "58:   end\n59: \n60:   def task_items\n61:     task_list&.items || Task::Item.none\n62:   end\n63: \n64:   def owner_or_admin?"
+  },
+  {
+   "file": "app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+   "line": 10,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "@invitation = Account::Invitation.find_by!(token: params[:token])",
+   "pair": "api->account",
+   "context": "7: \n8:   def show\n9:     current_member!\n10:     @invitation = Account::Invitation.find_by!(token: params[:token])\n11: \n12:     if @invitation.accepted?\n13:       render_json_with_failure(status: :unprocessable_entity, message: \"This invitation has already been accepted.\")"
+  },
+  {
+   "file": "app/controllers/web/account/invitations_controller.rb",
+   "line": 15,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "@invitation = Account::Invitation.new",
+   "pair": "web->account",
+   "context": "12:   def new\n13:     guard_owner_or_admin! or return\n14:     @account = Current.account\n15:     @invitation = Account::Invitation.new\n16: \n17:     render :new\n18:   end"
+  },
+  {
+   "file": "app/controllers/web/task/list/transfers_controller.rb",
+   "line": 9,
+   "ref": "Task::List::Transfer",
+   "target_file": "app/models/task/list/transfer.rb",
+   "text": "@transfer = Task::List::Transfer.new",
+   "pair": "web->task",
+   "context": "6:   def new\n7:     set_transfer_task_list! or return\n8:     guard_transfer_owner_or_admin! or return\n9:     @transfer = Task::List::Transfer.new\n10: \n11:     render :new\n12:   end"
+  },
+  {
+   "file": "app/controllers/api/v1/user/registrations_controller.rb",
+   "line": 17,
+   "ref": "User::Registration",
+   "target_file": "app/models/user/registration.rb",
+   "text": "User::Registration.new(Current.user).destroy",
+   "pair": "api->user",
+   "context": "14:   end\n15: \n16:   def destroy\n17:     User::Registration.new(Current.user).destroy\n18: \n19:     head :no_content\n20:   end"
+  },
+  {
+   "file": "app/controllers/web/account/invitations/acceptances_controller.rb",
+   "line": 6,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "@invitation = Account::Invitation.find_by!(token: params[:token])",
+   "pair": "web->account",
+   "context": "3: class Web::Account::Invitations::AcceptancesController < Web::BaseController\n4:   def show\n5:     current_member!\n6:     @invitation = Account::Invitation.find_by!(token: params[:token])\n7: \n8:     if @invitation.accepted?\n9:       redirect_to new_user_session_path, notice: \"This invitation has already been accepted.\""
+  },
+  {
+   "file": "app/controllers/web/task/item/base_controller.rb",
+   "line": 26,
+   "ref": "Task::COMPLETED",
+   "target_file": "app/models/task.rb",
+   "text": "when Task::COMPLETED  then task_items_url(filter: Task::COMPLETED)",
+   "pair": "web->task",
+   "context": "23:   def next_location\n24:     return task_item_assignments_url if params[:return_to] == \"task_item_assignments\"\n25:     case params[:filter]\n26:     when Task::COMPLETED  then task_items_url(filter: Task::COMPLETED)\n27:     when Task::INCOMPLETE then task_items_url(filter: Task::INCOMPLETE)\n28:     when \"show\" then task_item_url(@task_item)\n29:     else task_items_url"
+  },
+  {
+   "file": "app/controllers/web/task/item/base_controller.rb",
+   "line": 27,
+   "ref": "Task::INCOMPLETE",
+   "target_file": "app/models/task.rb",
+   "text": "when Task::INCOMPLETE then task_items_url(filter: Task::INCOMPLETE)",
+   "pair": "web->task",
+   "context": "24:     return task_item_assignments_url if params[:return_to] == \"task_item_assignments\"\n25:     case params[:filter]\n26:     when Task::COMPLETED  then task_items_url(filter: Task::COMPLETED)\n27:     when Task::INCOMPLETE then task_items_url(filter: Task::INCOMPLETE)\n28:     when \"show\" then task_item_url(@task_item)\n29:     else task_items_url\n30:     end"
+  },
+  {
+   "file": "app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+   "line": 27,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "@invitation = Account::Invitation.find_by!(token: params[:token])",
+   "pair": "api->account",
+   "context": "24: \n25:   def update\n26:     current_member!\n27:     @invitation = Account::Invitation.find_by!(token: params[:token])\n28: \n29:     if @invitation.accepted?\n30:       render_json_with_failure(status: :unprocessable_entity, message: \"Already accepted.\")"
+  },
+  {
+   "file": "app/controllers/web/user/sessions_controller.rb",
+   "line": 8,
+   "ref": "User",
+   "target_file": "app/models/user.rb",
+   "text": "@user = User.new",
+   "pair": "web->user",
+   "context": "5:   before_action :authenticate_user!, only: %i[destroy]\n6: \n7:   def new\n8:     @user = User.new\n9: \n10:     render :new\n11:   end"
+  },
+  {
+   "file": "app/models/account/search.rb",
+   "line": 13,
+   "ref": "Task::Comment",
+   "target_file": "app/models/task/comment.rb",
+   "text": "Results.new(task_lists: Task::List.none, task_items: Task::Item.none, comments: Task::Comment.none)",
+   "pair": "account->task",
+   "context": "10:   end\n11: \n12:   def empty\n13:     Results.new(task_lists: Task::List.none, task_items: Task::Item.none, comments: Task::Comment.none)\n14:   end\n15: \n16:   def by(query)"
+  },
+  {
+   "file": "app/models/account/invitation/lifecycle.rb",
+   "line": 30,
+   "ref": "User::Notification::Delivery",
+   "target_file": "app/models/user/notification/delivery.rb",
+   "text": "User::Notification::Delivery.new(invitation).invitation_accepted",
+   "pair": "account->user",
+   "context": "27: \n28:       invitation.update_column(:accepted_at, Time.current)\n29: \n30:       User::Notification::Delivery.new(invitation).invitation_accepted\n31:     end\n32: \n33:     true"
+  },
+  {
+   "file": "app/models/task/list/transfer.rb",
+   "line": 16,
+   "ref": "User",
+   "target_file": "app/models/user.rb",
+   "text": "user = User.find_by(email:)",
+   "pair": "task->user",
+   "context": "13:   def self.resolve_recipient(email)\n14:     email = email.to_s.strip.downcase\n15: \n16:     user = User.find_by(email:)\n17: \n18:     return [ nil, \"No user found with that email.\" ] unless user\n19:     return [ nil, \"Target user has no account.\" ] unless user.account"
+  },
+  {
+   "file": "app/controllers/web/account/transfers/responses_controller.rb",
+   "line": 15,
+   "ref": "Task::List::Transfer",
+   "target_file": "app/models/task/list/transfer.rb",
+   "text": "@transfer = Task::List::Transfer.find_by!(token: params[:token])",
+   "pair": "web->task",
+   "context": "12: \n13:   def update\n14:     current_member!\n15:     @transfer = Task::List::Transfer.find_by!(token: params[:token])\n16: \n17:     unless Current.user\n18:       redirect_to new_user_session_path(return_to: account_transfers_response_path(token: @transfer.token)),"
+  }
+ ]
+}

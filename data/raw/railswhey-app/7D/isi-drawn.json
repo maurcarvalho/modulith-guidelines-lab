@@ -1,0 +1,203 @@
+{
+ "stage": "7D-shared-kernel",
+ "seed": 42,
+ "pool_sites": 108,
+ "pool_pairs": {
+  "account->abstract": 4,
+  "api->account": 3,
+  "api->application": 8,
+  "api->user": 3,
+  "api->workspace": 1,
+  "application->account": 10,
+  "application->user": 13,
+  "application->workspace": 11,
+  "web->account": 8,
+  "web->application": 8,
+  "web->user": 17,
+  "web->workspace": 16,
+  "workspace->abstract": 6
+ },
+ "census": false,
+ "drawn": [
+  {
+   "file": "engines/web/app/controllers/web/user/passwords_controller.rb",
+   "line": 8,
+   "ref": "User",
+   "target_file": "app/models/user.rb",
+   "text": "@user = ::User.new",
+   "pair": "web->user",
+   "context": "5:   before_action :set_user_by_token, only: %i[edit update]\n6: \n7:   def new\n8:     @user = ::User.new\n9: \n10:     render :new\n11:   end"
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 7,
+   "ref": "User::Notification::INVITES",
+   "target_file": "app/models/user/notification.rb",
+   "text": "invites = ::User::Notification::INVITES",
+   "pair": "web->user",
+   "context": "4:   module UsersHelper\n5:     def notification_filter_links(unread_count:, filter:)\n6:       unread = ::User::Notification::UNREAD\n7:       invites = ::User::Notification::INVITES\n8:       transfers = ::User::Notification::TRANSFERS\n9: \n10:       safe_join(["
+  },
+  {
+   "file": "app/jobs/account/accept_invitation_process.rb",
+   "line": 31,
+   "ref": "Account::Person::Add",
+   "target_file": "app/models/account/person/add.rb",
+   "text": "self.person = Account::Person::Add.new(account:).call(uuid:, email:, username:)",
+   "pair": "application->account",
+   "context": "28:       Account.transaction do\n29:         invitation.accept!\n30: \n31:         self.person = Account::Person::Add.new(account:).call(uuid:, email:, username:)\n32:       end\n33:     end\n34: "
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 51,
+   "ref": "User::Notification::INVITATION_RECEIVED",
+   "target_file": "app/models/user/notification.rb",
+   "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]",
+   "pair": "web->user",
+   "context": "48:       case [ notification.action, notification.notifiable ]\n49:       in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]\n50:         account_transfers_response_path(token: transfer.token)\n51:       in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]\n52:         account_invitations_acceptance_path(token: invitation.token)\n53:       else\n54:         nil"
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 40,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "in [ ::User::Notification::INVITATION_ACCEPTED, ::Account::Invitation => invitation ]",
+   "pair": "web->account",
+   "context": "37:         \"Your transfer of \\\"#{transfer.list.name}\\\" was rejected\"\n38:       in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]\n39:         \"You've been invited to join #{invitation.account.name}\"\n40:       in [ ::User::Notification::INVITATION_ACCEPTED, ::Account::Invitation => invitation ]\n41:         \"#{invitation.email} accepted your invitation\"\n42:       else\n43:         notification.action.humanize"
+  },
+  {
+   "file": "app/models/account.rb",
+   "line": 3,
+   "ref": "Abstract::Account",
+   "target_file": "app/models/abstract/account.rb",
+   "text": "class Account < Abstract::Account",
+   "pair": "account->abstract",
+   "context": "1: # frozen_string_literal: true\n2: \n3: class Account < Abstract::Account\n4:   has_many :memberships,  dependent: :destroy\n5:   has_many :people,       through: :memberships, source: :person\n6:   has_many :invitations,  dependent: :destroy"
+  },
+  {
+   "file": "app/models/current/resolver.rb",
+   "line": 34,
+   "ref": "Account::Person",
+   "target_file": "app/models/account/person.rb",
+   "text": "person = Account::Person.find_by(uuid: user.uuid)",
+   "pair": "application->account",
+   "context": "31:   private\n32: \n33:   def person_and_account(id:, user:)\n34:     person = Account::Person.find_by(uuid: user.uuid)\n35: \n36:     return unless person\n37: "
+  },
+  {
+   "file": "engines/web/app/controllers/web/task/list/transfers_controller.rb",
+   "line": 14,
+   "ref": "User::RequestListTransferProcess",
+   "target_file": "app/jobs/user/request_list_transfer_process.rb",
+   "text": "case ::User::RequestListTransferProcess.perform_now(",
+   "pair": "web->application",
+   "context": "11:   end\n12: \n13:   def create\n14:     case ::User::RequestListTransferProcess.perform_now(\n15:       list: @transfer_task_list,\n16:       from_workspace: current.workspace.record,\n17:       initiated_by: current.workspace.member,"
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 38,
+   "ref": "User::Notification::INVITATION_RECEIVED",
+   "target_file": "app/models/user/notification.rb",
+   "text": "in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]",
+   "pair": "web->user",
+   "context": "35:         \"Your transfer of \\\"#{transfer.list.name}\\\" was accepted\"\n36:       in [ ::User::Notification::TRANSFER_REJECTED, ::Workspace::List::Transfer => transfer ]\n37:         \"Your transfer of \\\"#{transfer.list.name}\\\" was rejected\"\n38:       in [ ::User::Notification::INVITATION_RECEIVED, ::Account::Invitation => invitation ]\n39:         \"You've been invited to join #{invitation.account.name}\"\n40:       in [ ::User::Notification::INVITATION_ACCEPTED, ::Account::Invitation => invitation ]\n41:         \"#{invitation.email} accepted your invitation\""
+  },
+  {
+   "file": "engines/web/app/controllers/web/account/invitations_controller.rb",
+   "line": 13,
+   "ref": "Account::Invitation",
+   "target_file": "app/models/account/invitation.rb",
+   "text": "@invitation = ::Account::Invitation.new",
+   "pair": "web->account",
+   "context": "10:   end\n11: \n12:   def new\n13:     @invitation = ::Account::Invitation.new\n14: \n15:     render :new\n16:   end"
+  },
+  {
+   "file": "app/jobs/user/request_list_transfer_process.rb",
+   "line": 34,
+   "ref": "Workspace::List::Transfer",
+   "target_file": "app/models/workspace/list/transfer.rb",
+   "text": "self.transfer = Workspace::List::Transfer.create!(list:, initiated_by:, from_workspace:, to_workspace:)",
+   "pair": "application->workspace",
+   "context": "31:     def create_transfer(list:, from_workspace:, initiated_by:)\n32:       to_workspace = ::Workspace.find_by(uuid: account.uuid)\n33: \n34:       self.transfer = Workspace::List::Transfer.create!(list:, initiated_by:, from_workspace:, to_workspace:)\n35:     end\n36: \n37:     def notify_recipient"
+  },
+  {
+   "file": "engines/web/app/controllers/web/account/transfers/responses_controller.rb",
+   "line": 43,
+   "ref": "Workspace::List::Transfer",
+   "target_file": "app/models/workspace/list/transfer.rb",
+   "text": "@transfer     = ::Workspace::List::Transfer.find_by!(token: params[:token])",
+   "pair": "web->workspace",
+   "context": "40:   private\n41: \n42:   def load_transfer!\n43:     @transfer     = ::Workspace::List::Transfer.find_by!(token: params[:token])\n44:     @from_account = ::Account.find_by(uuid: @transfer.from_workspace.uuid)\n45:     @to_account   = ::Account.find_by(uuid: @transfer.to_workspace.uuid)\n46:   end"
+  },
+  {
+   "file": "engines/web/app/controllers/web/user/registrations_controller.rb",
+   "line": 8,
+   "ref": "User",
+   "target_file": "app/models/user.rb",
+   "text": "@user = ::User.new",
+   "pair": "web->user",
+   "context": "5:   before_action :authenticate_user!, only: %i[destroy]\n6: \n7:   def new\n8:     @user = ::User.new\n9: \n10:     render :new\n11:   end"
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 6,
+   "ref": "User::Notification::UNREAD",
+   "target_file": "app/models/user/notification.rb",
+   "text": "unread = ::User::Notification::UNREAD",
+   "pair": "web->user",
+   "context": "3: module Web\n4:   module UsersHelper\n5:     def notification_filter_links(unread_count:, filter:)\n6:       unread = ::User::Notification::UNREAD\n7:       invites = ::User::Notification::INVITES\n8:       transfers = ::User::Notification::TRANSFERS\n9: "
+  },
+  {
+   "file": "app/jobs/account/dispatch_invitation_process.rb",
+   "line": 35,
+   "ref": "User::Notification::Delivery",
+   "target_file": "app/models/user/notification/delivery.rb",
+   "text": "self.notification = User::Notification::Delivery.new(invitation).invitation_received(to: user)",
+   "pair": "application->user",
+   "context": "32: \n33:     def notify_invitee(email:)\n34:       User.find_by(email:)&.then do |user|\n35:         self.notification = User::Notification::Delivery.new(invitation).invitation_received(to: user)\n36:       end\n37:     end\n38: "
+  },
+  {
+   "file": "app/models/workspace/list.rb",
+   "line": 3,
+   "ref": "Abstract::Workspace",
+   "target_file": "app/models/abstract/workspace.rb",
+   "text": "class Workspace::List < Abstract::Workspace",
+   "pair": "workspace->abstract",
+   "context": "1: # frozen_string_literal: true\n2: \n3: class Workspace::List < Abstract::Workspace\n4:   belongs_to :workspace\n5: \n6:   has_many :tasks, foreign_key: :workspace_list_id, dependent: :destroy, class_name: \"Workspace::Task\""
+  },
+  {
+   "file": "engines/api/app/models/api/current.rb",
+   "line": 18,
+   "ref": "Current::Resolver",
+   "target_file": "app/models/current/resolver.rb",
+   "text": "self.context = ::Current::Resolver.call(user_token:, account_id: nil)",
+   "pair": "api->application",
+   "context": "15:   def authorize!(user_token: nil, task_list_id: nil)\n16:     reset\n17: \n18:     self.context = ::Current::Resolver.call(user_token:, account_id: nil)\n19:     self.scope   = ::Current::Scope.new(workspace: context.workspace, task_list_id:)\n20:   end\n21: end"
+  },
+  {
+   "file": "engines/api/app/models/api/current.rb",
+   "line": 19,
+   "ref": "Current::Scope",
+   "target_file": "app/models/current/scope.rb",
+   "text": "self.scope   = ::Current::Scope.new(workspace: context.workspace, task_list_id:)",
+   "pair": "api->application",
+   "context": "16:     reset\n17: \n18:     self.context = ::Current::Resolver.call(user_token:, account_id: nil)\n19:     self.scope   = ::Current::Scope.new(workspace: context.workspace, task_list_id:)\n20:   end\n21: end"
+  },
+  {
+   "file": "app/jobs/user/request_list_transfer_process.rb",
+   "line": 38,
+   "ref": "User::Notification::Delivery",
+   "target_file": "app/models/user/notification/delivery.rb",
+   "text": "self.notification = User::Notification::Delivery.new(transfer).transfer_requested(to: to_user)",
+   "pair": "application->user",
+   "context": "35:     end\n36: \n37:     def notify_recipient\n38:       self.notification = User::Notification::Delivery.new(transfer).transfer_requested(to: to_user)\n39:     end\n40: \n41:     def send_transfer_email"
+  },
+  {
+   "file": "engines/web/app/helpers/web/users_helper.rb",
+   "line": 32,
+   "ref": "Workspace::List::Transfer",
+   "target_file": "app/models/workspace/list/transfer.rb",
+   "text": "in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]",
+   "pair": "web->workspace",
+   "context": "29: \n30:     def notification_message(notification)\n31:       case [ notification.action, notification.notifiable ]\n32:       in [ ::User::Notification::TRANSFER_REQUESTED, ::Workspace::List::Transfer => transfer ]\n33:         \"#{transfer.initiated_by.username} wants to transfer list \\\"#{transfer.list.name}\\\" to you\"\n34:       in [ ::User::Notification::TRANSFER_ACCEPTED, ::Workspace::List::Transfer => transfer ]\n35:         \"Your transfer of \\\"#{transfer.list.name}\\\" was accepted\""
+  }
+ ]
+}

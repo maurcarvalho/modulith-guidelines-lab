@@ -95,3 +95,93 @@ pass; newman_q falsified and demoted by Amendment 1.** Amendments 1 and 2 approv
 by the researcher on 2026-07-17; Amendment 2 executed (abp recomputed). **CALIBRATION
 PASSED; Phase 2 screening authorized.** Instrument state: the lab commit at which
 this approval lands.
+
+## Supplementary staged reference: railswhey/app (added 2026-12-05, after the verdict)
+
+**Status of this section.** Everything above is the calibration record as approved on
+2026-07-17 and is unchanged. This section adds one more designed reference, measured
+after the verdict and after the data freeze. It is reported under the same gates for
+information. It is not an instrument amendment (no computation or gating rule
+changed, so the D set did not re-run), it does not enter the frozen D medians, and it
+cannot alter the verdict. Record: `data/raw/railswhey-app/monotonicity.md`; maps and
+placement rationale: `data/module-maps/railswhey-app.md` (frozen and committed before
+any metric was computed).
+
+The reference is one Rails application published as 28 branches of increasing
+structure, about 3.3k to 4.1k application LOC per stage (Ruby, templates, JavaScript),
+one commit per branch. It fails corpus criteria 2 to 5 and matches the group D
+staged-reference definition. It is the second staged reference, the first on Ruby,
+and the only one whose stages start below the point where a module map exists.
+
+| Stages | Named modules | Coverage | Violations/edges | Cycles | Domain edges | ISI | Q |
+|---|---|---|---|---|---|---|---|
+| 1A to 2B (4 stages) | 0 | n/a | n/c (no module map) | n/c | n/c | n/c | n/c |
+| 3A to 3G (7) | 3 | 0.44-0.52 | n/c (nothing declared) | 0 | 0 | not sampled | -0.13 to -0.10 |
+| 4A to 5B (4) | 4 | 0.69-0.70 | n/c (nothing declared) | 0, 0, 0, 1 | 0 | not sampled | 0.14 to 0.21 |
+| 5C to 6G (9) | 5 | 0.84-0.86 | n/c (nothing declared) | 1 | 4 (13-22 sites) | 0.05 at 6G | 0.16 to 0.22 |
+| 7A to 7C (3) | 6, 6, 7 | 0.87 | 0/21, 0/21, 0/23 | 1 (via residual) | 0 | not sampled | 0.17 to 0.18 |
+| 7D (representative) | 7 | 0.92 | 0/18 | 0 | 0 | 0.10 | 0.285 |
+
+Row in the format of the group D table above (7D stands for the reference):
+
+| Repo | Violations/edges | Cycles | ISI | ABR | Attraction | Q | CCI n50 | Precision |
+|---|---|---|---|---|---|---|---|---|
+| railswhey-app (stage 7D) | 0/18 | 0 | 0.10 | n/c | 0.63 | 0.285 | n/c | scan-verified |
+
+Gates, applied for information:
+
+- **violation_rate: PASS** (0.0 at every declared stage, 7A to 7D; undefined before
+  7A because nothing is declared).
+- **cycles: FAIL on the whole series, PASS in the comparable window.** The count goes
+  0 to 1 at 5B and back to 0 at 7D. The rise is a coverage artifact: map coverage
+  grows from 0.44 to 0.92 as the reference namespaces one layer per family, so
+  coupling that was inside the residual becomes visible. From 5C on, where coverage
+  is stable, the series is non-increasing.
+- **newman_q: FAIL** (descriptive since Amendment 1). Q drops at the exact stage that
+  removes all cross-domain coupling (6G to 7A, 0.222 to 0.171).
+
+What it adds to the record:
+
+- **Boundary plane, ninth reference, read as designed.** The reference locates its
+  boundary rule at stage 7A. The instrument finds the transition at that stage and
+  at no other: edges among domain namespaces 4 to 0, cross-module association
+  strings 15 to 0, the domain cycle gone, 0 violations thereafter, confirmed by an
+  independent grep.
+- **O5 (coverage dependence of staged comparisons).** Graph metrics over maps of
+  different coverage are not comparable; a rising cycle count can mean rising
+  visibility. `module_map_coverage` must be read with every graph metric, and
+  within-repository trend claims need stable coverage.
+- **Amendment 1 corroborated on a second ecosystem.** A fourth observation of Q
+  moving against boundary quality, this time on Ruby: same mechanism (edge-mass
+  balance), no new amendment needed.
+- **O2 corroborated (convention dependence of ISI).** ISI contract share is 0.10 on
+  a reference with zero boundary violations, because its design deliberately has
+  no integration-contract layer and consumes persisted classes directly: 15 of 20
+  sites are model-level and none is intrusive. As with abp, this is an instrument
+  convention finding, not evidence against the reference, and it supports reading
+  the ISI default as an aspirational target.
+- **Study A datum.** At its most structured stage the reference declares boundaries
+  (engine gemspecs, a documented prohibition) and separates databases per context,
+  but nothing checks the boundary: no boundary tool, no CI step that would fail on
+  a prohibited reference. Declared, isolated at the data layer, unenforced at the
+  reference layer.
+
+Sensitivity of the D-versus-C ordering check to including it (frozen values stand):
+
+| Metric | D median, frozen (n=8) | D median with railswhey 7D (n=9) | C median | Ordering |
+|---|---|---|---|---|
+| newman_q | 0.545 | 0.514 | 0.126 | D > C either way |
+| cycles per module | 0.0 | 0.0 | 0.0435 | D < C either way |
+| instability_mean | 0.510 | 0.500 | 0.533 | D < C either way |
+
+Limits: constant-reference scan with path-based resolution and line-level lexical
+nesting, not an autoloader run; templates outside the map; the declaration is
+documentary and prohibition-style; CCI, contract stability, and ABR are not
+computable; ISI classified at two stages (40 sites), first pass only, not yet
+researcher-verified and not part of the independent second rating.
+
+## Post-verdict additions log (append-only; not instrument amendments)
+
+| Date | What | Effect on the calibration record |
+|---|---|---|
+| 2026-12-05 | railswhey/app added as a supplementary group D staged reference (28 stages, per-stage pins) | None on the verdict, the amendment log, or the frozen medians; adds observation O5 and corroborates Amendment 1 and O2 |

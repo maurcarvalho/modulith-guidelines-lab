@@ -1,0 +1,943 @@
+{
+ "stage": "3A-namespaced-controllers",
+ "stage_code": "3A",
+ "named_modules": 3,
+ "qualifies": true,
+ "mapped_files": 50,
+ "module_map_coverage": 0.44,
+ "files_per_module": {
+  "account": 4,
+  "task": 9,
+  "unnamespaced": 28,
+  "user": 9
+ },
+ "schema_files": [
+  "schema.rb"
+ ],
+ "schema_foreign_keys": 14,
+ "acronyms": [
+  "API"
+ ],
+ "nodes": [
+  "account",
+  "task",
+  "unnamespaced",
+  "user"
+ ],
+ "named": [
+  "account",
+  "task",
+  "user"
+ ],
+ "edges_actual": [
+  [
+   "account",
+   "unnamespaced"
+  ],
+  [
+   "task",
+   "unnamespaced"
+  ],
+  [
+   "user",
+   "unnamespaced"
+  ]
+ ],
+ "edge_site_counts": {
+  "account->unnamespaced": 30,
+  "task->unnamespaced": 55,
+  "user->unnamespaced": 32
+ },
+ "edges_actual_count": 3,
+ "edges_among_named": 0,
+ "edges_involving_residual": 3,
+ "declared": false,
+ "forbidden_pairs": [],
+ "edges_declared": null,
+ "violation_edges": null,
+ "violations": null,
+ "violation_rate": null,
+ "declared_unused_edges": null,
+ "guarded_sites": [],
+ "cycles": 0,
+ "cycle_members": [],
+ "largest_cycle_size": 0,
+ "fan_in": {
+  "account": 0,
+  "task": 0,
+  "unnamespaced": 3,
+  "user": 0
+ },
+ "fan_out": {
+  "account": 1,
+  "task": 1,
+  "unnamespaced": 0,
+  "user": 1
+ },
+ "fan_in_max": 3,
+ "fan_out_max": 1,
+ "median_fan_in": 0.0,
+ "median_fan_out": 1.0,
+ "instability": {
+  "account": 1.0,
+  "task": 1.0,
+  "unnamespaced": 0.0,
+  "user": 1.0
+ },
+ "instability_mean": 0.75,
+ "dependency_attraction": 0.75,
+ "newman_q": -0.1265,
+ "newman_q_named_only": null,
+ "file_graph": {
+  "nodes": 45,
+  "edges": 92
+ },
+ "public_surface_proxy": {
+  "account": 4,
+  "task": 9,
+  "user": 9
+ },
+ "complexity_concentration": 1.2273,
+ "reference_sites_total": 189,
+ "cross_module_sites": 117,
+ "cross_module_site_share": 0.619,
+ "domain_cross_edges": [],
+ "domain_cross_edge_count": 0,
+ "domain_cross_sites": 0,
+ "string_reference_channels": {
+  "class_name_assoc_total": 13,
+  "class_name_assoc_cross_module": 0,
+  "constantize_const_get_sites": 0,
+  "cross_module_concern_includes": 4,
+  "activesupport_notifications_sites": 0,
+  "schema_foreign_keys": 14
+ },
+ "unresolved_known_prefix": {},
+ "sites": {
+  "account->unnamespaced": [
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Account::InvitationsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 14,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 25,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 26,
+    "ref": "Invitation",
+    "target_file": "app/models/invitation.rb",
+    "text": "@invitation = Invitation.new"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 33,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 34,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@invitation = @account.invitations.new(invitation_params.merge(invited_by: Current.user))"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 36,
+    "ref": "InvitationMailer",
+    "target_file": "app/mailers/invitation_mailer.rb",
+    "text": "InvitationMailer.invite(@invitation).deliver_later"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 38,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "if (invitee = User.find_by(email: @invitation.email))"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 56,
+    "ref": "Invitation",
+    "target_file": "app/models/invitation.rb",
+    "text": "@invitation = Invitation.find_by!(token: params[:token])"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 65,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "if Current.user && @invitation.account.memberships.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 65,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "if Current.user && @invitation.account.memberships.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 78,
+    "ref": "Invitation",
+    "target_file": "app/models/invitation.rb",
+    "text": "@invitation = Invitation.find_by!(token: params[:token])"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 87,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "unless Current.user"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 97,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "if @invitation.accept!(Current.user)"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 112,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 124,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if Current.account.memberships.owner_or_admin.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/account/invitations_controller.rb",
+    "line": 124,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if Current.account.memberships.owner_or_admin.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/account/management_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Account::ManagementController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/account/management_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account     = Current.account"
+   },
+   {
+    "file": "app/controllers/account/management_controller.rb",
+    "line": 14,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/memberships_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Account::MembershipsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/account/memberships_controller.rb",
+    "line": 13,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/memberships_controller.rb",
+    "line": 23,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@account = Current.account"
+   },
+   {
+    "file": "app/controllers/account/memberships_controller.rb",
+    "line": 26,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "unless @account.memberships.owner_or_admin.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/account/memberships_controller.rb",
+    "line": 41,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "if @membership.user == Current.user"
+   },
+   {
+    "file": "app/controllers/account/switches_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Account::SwitchesController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/account/switches_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "account = Current.user.accounts.find(params[:account_id])"
+   },
+   {
+    "file": "app/controllers/account/switches_controller.rb",
+    "line": 12,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "Current.member!(user_id: Current.user.id, account_id: account.id, task_list_id: nil)"
+   },
+   {
+    "file": "app/controllers/account/switches_controller.rb",
+    "line": 12,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "Current.member!(user_id: Current.user.id, account_id: account.id, task_list_id: nil)"
+   },
+   {
+    "file": "app/controllers/account/switches_controller.rb",
+    "line": 13,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "self.current_task_list_id = Current.task_list_id"
+   }
+  ],
+  "task->unnamespaced": [
+   {
+    "file": "app/controllers/task/complete_items_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::CompleteItemsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/complete_items_controller.rb",
+    "line": 4,
+    "ref": "TaskItemsConcern",
+    "target_file": "app/controllers/concerns/task_items_concern.rb",
+    "text": "include TaskItemsConcern"
+   },
+   {
+    "file": "app/controllers/task/incomplete_items_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::IncompleteItemsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/incomplete_items_controller.rb",
+    "line": 4,
+    "ref": "TaskItemsConcern",
+    "target_file": "app/controllers/concerns/task_items_concern.rb",
+    "text": "include TaskItemsConcern"
+   },
+   {
+    "file": "app/controllers/task/item_assigned_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ItemAssignedController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/item_assigned_controller.rb",
+    "line": 8,
+    "ref": "TaskItem",
+    "target_file": "app/models/task_item.rb",
+    "text": "items = TaskItem"
+   },
+   {
+    "file": "app/controllers/task/item_assigned_controller.rb",
+    "line": 10,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": ".where(task_lists: { account_id: Current.account_id })"
+   },
+   {
+    "file": "app/controllers/task/item_assigned_controller.rb",
+    "line": 11,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": ".where(assigned_user_id: Current.user.id)"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ItemCommentsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.account.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 10,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@comment.user = Current.user"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 20,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.account.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 29,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.account.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 42,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.account.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/item_comments_controller.rb",
+    "line": 54,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if @comment.user_id == Current.user.id"
+   },
+   {
+    "file": "app/controllers/task/item_moves_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ItemMovesController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/item_moves_controller.rb",
+    "line": 4,
+    "ref": "TaskItemsConcern",
+    "target_file": "app/controllers/concerns/task_items_concern.rb",
+    "text": "include TaskItemsConcern"
+   },
+   {
+    "file": "app/controllers/task/item_moves_controller.rb",
+    "line": 11,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "target_list = Current.account.task_lists.find_by(id: params[:target_list_id])"
+   },
+   {
+    "file": "app/controllers/task/item_moves_controller.rb",
+    "line": 40,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_item = Current.task_items.find(params[:task_item_id])"
+   },
+   {
+    "file": "app/controllers/task/item_moves_controller.rb",
+    "line": 41,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_list"
+   },
+   {
+    "file": "app/controllers/task/items_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ItemsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/items_controller.rb",
+    "line": 4,
+    "ref": "TaskItemsConcern",
+    "target_file": "app/controllers/concerns/task_items_concern.rb",
+    "text": "include TaskItemsConcern"
+   },
+   {
+    "file": "app/controllers/task/items_controller.rb",
+    "line": 11,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "task_items = Current.task_items"
+   },
+   {
+    "file": "app/controllers/task/items_controller.rb",
+    "line": 25,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_item = Current.task_items.new"
+   },
+   {
+    "file": "app/controllers/task/items_controller.rb",
+    "line": 32,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_item = Current.task_items.new(task_item_params)"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ListCommentsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 9,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@comment.user = Current.user"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 19,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 27,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 39,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/list_comments_controller.rb",
+    "line": 50,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if @comment.user_id == Current.user.id"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ListTransfersController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 9,
+    "ref": "TaskListTransfer",
+    "target_file": "app/models/task_list_transfer.rb",
+    "text": "@transfer = TaskListTransfer.new"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 19,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "to_user  = User.find_by(email: to_email)"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 39,
+    "ref": "TaskListTransfer",
+    "target_file": "app/models/task_list_transfer.rb",
+    "text": "@transfer = TaskListTransfer.new("
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 41,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "from_account:   Current.account,"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 43,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "transferred_by: Current.user"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 47,
+    "ref": "Notification",
+    "target_file": "app/models/notification.rb",
+    "text": "Notification.create!(user: to_user, notifiable: @transfer, action: \"transfer_requested\")"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 48,
+    "ref": "TransferMailer",
+    "target_file": "app/mailers/transfer_mailer.rb",
+    "text": "TransferMailer.transfer_requested(@transfer).deliver_later"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 64,
+    "ref": "TaskListTransfer",
+    "target_file": "app/models/task_list_transfer.rb",
+    "text": "@transfer = TaskListTransfer.find_by!(token: params[:token])"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 77,
+    "ref": "TaskListTransfer",
+    "target_file": "app/models/task_list_transfer.rb",
+    "text": "@transfer = TaskListTransfer.find_by!(token: params[:token])"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 79,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "unless Current.user"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 91,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "when \"accept\" then @transfer.accept!(Current.user)"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 92,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "when \"reject\" then @transfer.reject!(Current.user)"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 119,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "raise ActiveRecord::RecordNotFound unless Current.account"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 120,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@transfer_task_list = Current.account.task_lists.find(params[:list_id])"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 133,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if Current.account.memberships.owner_or_admin.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/task/list_transfers_controller.rb",
+    "line": 133,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "return true if Current.account.memberships.owner_or_admin.exists?(user: Current.user)"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class Task::ListsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 21,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_lists = Current.task_lists"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 35,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.new"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 42,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.new(task_list_params)"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 72,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "inbox = Current.account.task_lists.inbox.first"
+   },
+   {
+    "file": "app/controllers/task/lists_controller.rb",
+    "line": 84,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@task_list = Current.task_lists.find(params[:id])"
+   }
+  ],
+  "user->unnamespaced": [
+   {
+    "file": "app/controllers/user/account_deletions_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::AccountDeletionsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/account_deletions_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "Current.user.destroy!"
+   },
+   {
+    "file": "app/controllers/user/notification_reads_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::NotificationReadsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/notification_reads_controller.rb",
+    "line": 7,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "Current.user.notifications.unread.update_all(read_at: Time.current)"
+   },
+   {
+    "file": "app/controllers/user/notifications_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::NotificationsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/notifications_controller.rb",
+    "line": 8,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@unread_count = Current.user.notifications.unread.count"
+   },
+   {
+    "file": "app/controllers/user/notifications_controller.rb",
+    "line": 10,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "base = Current.user.notifications.chronological.includes(:notifiable)"
+   },
+   {
+    "file": "app/controllers/user/notifications_controller.rb",
+    "line": 20,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@notification = Current.user.notifications.find(params[:id])"
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::PasswordsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 8,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.new"
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 14,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "user = User.find_by(email: params.require(:user).require(:email))"
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 17,
+    "ref": "UserMailer",
+    "target_file": "app/mailers/user_mailer.rb",
+    "text": "UserMailer.with("
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 53,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.find_by_token_for(:reset_password, params[:id]) || User.find_by(id: params[:id])"
+   },
+   {
+    "file": "app/controllers/user/passwords_controller.rb",
+    "line": 53,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.find_by_token_for(:reset_password, params[:id]) || User.find_by(id: params[:id])"
+   },
+   {
+    "file": "app/controllers/user/profiles_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::ProfilesController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/profiles_controller.rb",
+    "line": 14,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "if Current.user.update(user_profile_params)"
+   },
+   {
+    "file": "app/controllers/user/profiles_controller.rb",
+    "line": 20,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "message = Current.user.errors.full_messages.join(\", \")"
+   },
+   {
+    "file": "app/controllers/user/profiles_controller.rb",
+    "line": 23,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "details = Current.user.errors.to_hash"
+   },
+   {
+    "file": "app/controllers/user/registrations_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::RegistrationsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/registrations_controller.rb",
+    "line": 7,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.new"
+   },
+   {
+    "file": "app/controllers/user/registrations_controller.rb",
+    "line": 13,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.new(user_registration_params)"
+   },
+   {
+    "file": "app/controllers/user/registrations_controller.rb",
+    "line": 20,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "redirect_to(params[:return_to].presence || task_list_items_path(Current.task_list_id), notice: \"You have successfully registered!\")"
+   },
+   {
+    "file": "app/controllers/user/sessions_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::SessionsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/sessions_controller.rb",
+    "line": 8,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.new"
+   },
+   {
+    "file": "app/controllers/user/sessions_controller.rb",
+    "line": 14,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.authenticate_by(user_session_params)"
+   },
+   {
+    "file": "app/controllers/user/sessions_controller.rb",
+    "line": 21,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "redirect_to(params[:return_to].presence || task_list_items_path(Current.task_list_id), notice: \"You have successfully signed in!\")"
+   },
+   {
+    "file": "app/controllers/user/sessions_controller.rb",
+    "line": 28,
+    "ref": "User",
+    "target_file": "app/models/user.rb",
+    "text": "@user = User.new(email: user_session_params[:email])"
+   },
+   {
+    "file": "app/controllers/user/settings_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::SettingsController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/tokens_controller.rb",
+    "line": 3,
+    "ref": "ApplicationController",
+    "target_file": "app/controllers/application_controller.rb",
+    "text": "class User::TokensController < ApplicationController"
+   },
+   {
+    "file": "app/controllers/user/tokens_controller.rb",
+    "line": 11,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "Current.user.user_token.refresh!"
+   },
+   {
+    "file": "app/controllers/user/tokens_controller.rb",
+    "line": 15,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "cookies.encrypted[:user_token] = { value: Current.user.user_token.value, expires: 30.seconds.from_now }"
+   },
+   {
+    "file": "app/controllers/user/tokens_controller.rb",
+    "line": 20,
+    "ref": "Current",
+    "target_file": "app/models/current.rb",
+    "text": "@user = Current.user"
+   }
+  ]
+ }
+}
