@@ -174,3 +174,14 @@ grep -l -E '"(prom-client|@opentelemetry/[a-z-]+|hot-shots|node-statsd|dd-trace)
 find workdir/strapi/packages -type d -name content-types -not -path '*node_modules*' -not -path '*dist*'
 find workdir/strapi/packages -type d -name migrations -not -path '*node_modules*' -not -path '*dist*'
 # saga/compensat/outbox grep over non-test package sources: 0 hits
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md.
+# Read-only on the clone; files are read from the pinned tree with git show / git grep.
+git -C workdir/strapi rev-parse HEAD   # equals the sha of data/repos.csv
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py strapi   # writes data/raw/strapi/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history strapi
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

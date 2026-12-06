@@ -1,0 +1,350 @@
+{
+ "repo": "backstage/backstage",
+ "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "migrations-replayed: knex migration sets, one per plugin or service directory",
+  "evidence": [
+   "packages/backend-defaults/migrations/auth",
+   "packages/backend-defaults/migrations/scheduler",
+   "plugins/app-backend/migrations",
+   "plugins/auth-backend/migrations",
+   "plugins/catalog-backend-module-incremental-ingestion/migrations",
+   "plugins/catalog-backend/migrations",
+   "plugins/events-backend/migrations",
+   "plugins/notifications-backend-module-slack/migrations",
+   "plugins/notifications-backend/migrations",
+   "plugins/scaffolder-backend/migrations",
+   "plugins/search-backend-module-pg/migrations",
+   "plugins/user-settings-backend/migrations"
+  ],
+  "tables_total": 32,
+  "owned_named": 0,
+  "residual": 0,
+  "no_model": 32,
+  "unmapped": 0,
+  "owned_share": 0.0,
+  "owning_modules": 0,
+  "excluded_bookkeeping": [
+   "knex_migrations (implicit, created by the migration library)",
+   "knex_migrations_lock (implicit, created by the migration library)",
+   "sessions (plugins/auth-backend/migrations: session store table of the third-party connect-session-knex library)"
+  ],
+  "tables": [
+   {
+    "table": "backstage_backend_public_keys__keys",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "packages/backend-defaults/migrations/auth",
+    "declared_in": "packages/backend-defaults/migrations/auth/20240327104803_public_keys.js",
+    "declared_in_module": "@backstage/backend-defaults"
+   },
+   {
+    "table": "backstage_backend_tasks__tasks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "packages/backend-defaults/migrations/scheduler",
+    "declared_in": "packages/backend-defaults/migrations/scheduler/20210928160613_init.js",
+    "declared_in_module": "@backstage/backend-defaults"
+   },
+   {
+    "table": "static_assets_cache",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/app-backend/migrations",
+    "declared_in": "plugins/app-backend/migrations/20211229105307_init.js",
+    "declared_in_module": "@backstage/plugin-app-backend"
+   },
+   {
+    "table": "oauth_authorization_sessions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "offline_sessions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20251020000000_offline_sessions.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "oidc_authorization_codes",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "oidc_clients",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "signing_keys",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20200619125845_init.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "user_info",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/auth-backend/migrations",
+    "declared_in": "plugins/auth-backend/migrations/20240510120825_user_info.js",
+    "declared_in_module": "@backstage/plugin-auth-backend"
+   },
+   {
+    "table": "ingestion_mark_entities",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
+    "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
+   },
+   {
+    "table": "ingestion_marks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
+    "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
+   },
+   {
+    "table": "ingestions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
+    "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
+   },
+   {
+    "table": "final_entities",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "location_update_log",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20200805163904_location_update_log_duplication_fix.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "locations",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20200511113813_init.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "refresh_keys",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20220616202842_refresh_keys.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "refresh_state",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "refresh_state_references",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "relations",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "search",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "stitch_queue",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/catalog-backend/migrations",
+    "declared_in": "plugins/catalog-backend/migrations/20260215000000_move_stitch_queue.js",
+    "declared_in_module": "@backstage/plugin-catalog-backend"
+   },
+   {
+    "table": "event_bus_events",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/events-backend/migrations",
+    "declared_in": "plugins/events-backend/migrations/20240523100528_init.js",
+    "declared_in_module": "@backstage/plugin-events-backend"
+   },
+   {
+    "table": "event_bus_subscriptions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/events-backend/migrations",
+    "declared_in": "plugins/events-backend/migrations/20240523100528_init.js",
+    "declared_in_module": "@backstage/plugin-events-backend"
+   },
+   {
+    "table": "slack_message_timestamps",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/notifications-backend-module-slack/migrations",
+    "declared_in": "plugins/notifications-backend-module-slack/migrations/20260327000000_create_slack_message_timestamps.js",
+    "declared_in_module": "@backstage/plugin-notifications-backend-module-slack"
+   },
+   {
+    "table": "broadcast",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/notifications-backend/migrations",
+    "declared_in": "plugins/notifications-backend/migrations/20240313_broadcast.js",
+    "declared_in_module": "@backstage/plugin-notifications-backend"
+   },
+   {
+    "table": "broadcast_user_status",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/notifications-backend/migrations",
+    "declared_in": "plugins/notifications-backend/migrations/20240313_broadcast.js",
+    "declared_in_module": "@backstage/plugin-notifications-backend"
+   },
+   {
+    "table": "notification",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/notifications-backend/migrations",
+    "declared_in": "plugins/notifications-backend/migrations/20231215_init.js",
+    "declared_in_module": "@backstage/plugin-notifications-backend"
+   },
+   {
+    "table": "user_settings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/notifications-backend/migrations",
+    "declared_in": "plugins/notifications-backend/migrations/20240808_settings.js",
+    "declared_in_module": "@backstage/plugin-notifications-backend"
+   },
+   {
+    "table": "task_events",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/scaffolder-backend/migrations",
+    "declared_in": "plugins/scaffolder-backend/migrations/20210120143715_init.js",
+    "declared_in_module": "@backstage/plugin-scaffolder-backend"
+   },
+   {
+    "table": "tasks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/scaffolder-backend/migrations",
+    "declared_in": "plugins/scaffolder-backend/migrations/20210120143715_init.js",
+    "declared_in_module": "@backstage/plugin-scaffolder-backend"
+   },
+   {
+    "table": "documents",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/search-backend-module-pg/migrations",
+    "declared_in": "plugins/search-backend-module-pg/migrations/20210311110000_init.js",
+    "declared_in_module": "@backstage/plugin-search-backend-module-pg"
+   },
+   {
+    "table": "user_settings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model",
+    "schema_scope": "plugins/user-settings-backend/migrations",
+    "declared_in": "plugins/user-settings-backend/migrations/20220824183000_init.js",
+    "declared_in_module": "@backstage/plugin-user-settings-backend"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "packages/backend/src/index.ts",
+   "packages/app/src/index.tsx",
+   "packages/app/src/App.tsx",
+   "packages/app-legacy/src/index.tsx",
+   "packages/app-legacy/src/App.tsx"
+  ],
+  "code_files": 5,
+  "loc": 392,
+  "note": "Candidates at the Node and TypeScript shell locations: packages/backend/src/index.ts (index file of the backend package); packages/app/src/index.tsx (entry file of the frontend deployable); packages/app/src/App.tsx (root application module); packages/app-legacy/src/index.tsx (entry file of the legacy frontend deployable); packages/app-legacy/src/App.tsx (root application module). Shell files inside a named module (counted): packages/backend/src/index.ts ('example-backend'); packages/app/src/index.tsx ('example-app'); packages/app/src/App.tsx ('example-app'); packages/app-legacy/src/index.tsx ('example-app-legacy'); packages/app-legacy/src/App.tsx ('example-app-legacy')."
+ },
+ "script": "scripts/smells_gate_tsjs_a.py",
+ "caveats": [
+  "No object-relational mapping is used: tables are created by knex migrations and read through query-builder calls. No model, entity or schema class exists for any table, so every table is 'no-model' under the rulebook. The migration file that last created each table is kept in 'declared_in' and its module in 'declared_in_module'; these keys do not change the status.",
+  "Some plugins keep TypeScript row types (for example a tables.ts file with Db...Row types). A row type is not a model, entity or schema class under the most literal reading and was not used as the owner.",
+  "Each migration directory is a separate set (one database per plugin, or a separate history table), so the same table name can occur in two sets. Each occurrence is one table; the 'schema_scope' key gives the set.",
+  "Replay reads the 'up' function of each migration in file-name order and applies create, rename and drop statements in textual order. Both branches of a database-engine conditional are applied; they name the same tables.",
+  "Views are not tables and are not listed. Temporary tables created outside migrations at run time are not listed.",
+  "plugins/search-backend-module-pg/migrations declares a 'documents' table that serves as a search index, and plugins/app-backend declares 'static_assets_cache'. Both are relational tables declared by migrations and are kept; the rulebook excludes search and cache stores, not relational tables used for those purposes.",
+  "The scheduler table of packages/backend-defaults is first-party framework code of this repository, not a third-party job library, and is kept.",
+  "Shell: the repository ships example deployables (packages/backend, packages/app, packages/app-legacy). The frozen map names each of them as a module and has no residual, so their entry files are inside named modules; they are shell by location (Amendment 2).",
+  "The only file with a shell-like name that no module glob matches is .storybook/main.ts, a component-catalog build configuration; it does not assemble the application and is not at a designated location."
+ ]
+}

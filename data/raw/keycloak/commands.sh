@@ -155,3 +155,28 @@ rg -c '^@Entity|^\s*@Entity\b' --type java model/jpa services authz | awk -F: '{
 rg -c '@ProtoTypeId' --type java model/infinispan | awk -F: '{s+=$2} END{print s}'                          # 79
 cd ../..
 # META-INF/services counts come from graph.json spi_channel (219 files, 832 lines, 25 edges)
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md Part 1); clone read only
+git -C workdir/keycloak rev-parse HEAD   # 33695405ea86a5741dbe07f406b10a02aacb5a4b = data/repos.csv
+python3.13 scripts/smells_gate_jvm.py --selftest
+python3.13 scripts/smells_gate_jvm.py keycloak   # writes data/raw/keycloak/smells/gate.json
+# name-level cross-check of the table list against the Liquibase changelogs (not an input of the gate)
+python3.13 - <<'PY'
+import glob, json, re
+cr, dr, rn = set(), set(), {}
+for f in sorted(glob.glob('workdir/keycloak/model/jpa/src/main/resources/META-INF/jpa-changelog-*.xml')):
+    if '-db2' in f: continue
+    s = re.sub(r'<!--.*?-->', '', open(f).read(), flags=re.S)
+    cr |= set(re.findall(r'<createTable[^>]*tableName="(\w+)"', s))
+    dr |= set(re.findall(r'<dropTable[^>]*tableName="(\w+)"', s))
+    rn.update(re.findall(r'<renameTable[^>]*oldTableName="(\w+)"[^>]*newTableName="(\w+)"', s))
+    rn.update((a, b) for b, a in re.findall(r'<renameTable[^>]*newTableName="(\w+)"[^>]*oldTableName="(\w+)"', s))
+gate = {t['table'] for t in json.load(open('data/raw/keycloak/smells/gate.json'))['table_ownership']['tables']}
+live = (cr | set(rn.values())) - dr - set(rn)
+print(sorted(gate - (cr | set(rn.values()))), sorted(live - gate))   # [] ['JGROUPS_PING'] (names only; a name freed by one rename and reused by another stays in the first set)
+PY
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history keycloak
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

@@ -195,3 +195,14 @@ grep -rn "Canvas::Plugin\.register" gems/plugins --include="*.rb" | grep -v spec
 # class_name cross-module (2), defined? guards (4), monkey-patch reopens (80):
 # from graph.json fields classname_string_sites / guarded_sites / monkey_patch_defs
 cd ../..
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/canvas-lms rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py canvas-lms   # writes data/raw/canvas-lms/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history canvas-lms
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

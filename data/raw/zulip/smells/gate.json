@@ -1,0 +1,714 @@
+{
+ "repo": "zulip/zulip",
+ "sha": "7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations: Django models",
+  "evidence": [
+   "analytics/models.py",
+   "confirmation/models.py",
+   "corporate/models/customers.py",
+   "corporate/models/licenses.py",
+   "corporate/models/plans.py",
+   "corporate/models/sponsorships.py",
+   "corporate/models/stripe_state.py",
+   "zerver/models/alert_words.py",
+   "zerver/models/bots.py",
+   "zerver/models/channel_folders.py",
+   "zerver/models/clients.py",
+   "zerver/models/custom_profile_fields.py",
+   "zerver/models/devices.py",
+   "zerver/models/drafts.py",
+   "zerver/models/groups.py",
+   "zerver/models/linkifiers.py",
+   "zerver/models/messages.py",
+   "zerver/models/muted_users.py",
+   "zerver/models/navigation_views.py",
+   "zerver/models/onboarding_steps.py",
+   "zerver/models/prereg_users.py",
+   "zerver/models/presence.py",
+   "zerver/models/push_notifications.py",
+   "zerver/models/realm_audit_logs.py",
+   "zerver/models/realm_emoji.py",
+   "zerver/models/realm_playgrounds.py",
+   "zerver/models/realms.py",
+   "zerver/models/recipients.py",
+   "zerver/models/saved_snippets.py",
+   "zerver/models/scheduled_jobs.py",
+   "zerver/models/streams.py",
+   "zerver/models/user_activity.py",
+   "zerver/models/user_topics.py",
+   "zerver/models/users.py",
+   "zilencer/models.py"
+  ],
+  "tables_total": 104,
+  "owned_named": 27,
+  "residual": 66,
+  "no_model": 11,
+  "unmapped": 0,
+  "owned_share": 0.2596,
+  "owning_modules": 4,
+  "excluded_bookkeeping": [
+   "django_migrations (Django migration history)",
+   "third-party app: django.contrib.auth",
+   "third-party app: django.contrib.contenttypes",
+   "third-party app: django.contrib.sessions",
+   "third-party app: django.contrib.staticfiles",
+   "third-party app: social_django",
+   "third-party app: django_scim",
+   "third-party app: django_otp",
+   "third-party app: django_otp.plugins.otp_static",
+   "third-party app: django_otp.plugins.otp_totp",
+   "third-party app: two_factor",
+   "third-party app: two_factor.plugins.phonenumber"
+  ],
+  "tables": [
+   {
+    "table": "analytics_fillstate",
+    "model_file": "analytics/models.py",
+    "module": "analytics",
+    "status": "named"
+   },
+   {
+    "table": "analytics_installationcount",
+    "model_file": "analytics/models.py",
+    "module": "analytics",
+    "status": "named"
+   },
+   {
+    "table": "analytics_realmcount",
+    "model_file": "analytics/models.py",
+    "module": "analytics",
+    "status": "named"
+   },
+   {
+    "table": "analytics_streamcount",
+    "model_file": "analytics/models.py",
+    "module": "analytics",
+    "status": "named"
+   },
+   {
+    "table": "analytics_usercount",
+    "model_file": "analytics/models.py",
+    "module": "analytics",
+    "status": "named"
+   },
+   {
+    "table": "confirmation_confirmation",
+    "model_file": "confirmation/models.py",
+    "module": "confirmation",
+    "status": "named"
+   },
+   {
+    "table": "corporate_customer",
+    "model_file": "corporate/models/customers.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_customerplan",
+    "model_file": "corporate/models/plans.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_customerplanoffer",
+    "model_file": "corporate/models/plans.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_event",
+    "model_file": "corporate/models/stripe_state.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_invoice",
+    "model_file": "corporate/models/stripe_state.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_licenseledger",
+    "model_file": "corporate/models/licenses.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_paymentintent",
+    "model_file": "corporate/models/stripe_state.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_session",
+    "model_file": "corporate/models/stripe_state.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "corporate_zulipsponsorshiprequest",
+    "model_file": "corporate/models/sponsorships.py",
+    "module": "corporate",
+    "status": "named"
+   },
+   {
+    "table": "zerver_alertword",
+    "model_file": "zerver/models/alert_words.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivedattachment",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivedattachment_messages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_archivedmessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivedreaction",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivedsubmessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivedusermessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_archivetransaction",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_attachment",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_attachment_messages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_attachment_scheduled_messages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_botconfigdata",
+    "model_file": "zerver/models/bots.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_botstoragedata",
+    "model_file": "zerver/models/bots.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_channelemailaddress",
+    "model_file": "zerver/models/streams.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_channelfolder",
+    "model_file": "zerver/models/channel_folders.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_client",
+    "model_file": "zerver/models/clients.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_customprofilefield",
+    "model_file": "zerver/models/custom_profile_fields.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_customprofilefieldvalue",
+    "model_file": "zerver/models/custom_profile_fields.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_defaultstream",
+    "model_file": "zerver/models/streams.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_defaultstreamgroup",
+    "model_file": "zerver/models/streams.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_defaultstreamgroup_streams",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_device",
+    "model_file": "zerver/models/devices.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_draft",
+    "model_file": "zerver/models/drafts.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_emailchangestatus",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_externalauthid",
+    "model_file": "zerver/models/users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_groupgroupmembership",
+    "model_file": "zerver/models/groups.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_huddle",
+    "model_file": "zerver/models/recipients.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_imageattachment",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_message",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_missedmessageemailaddress",
+    "model_file": "zerver/models/scheduled_jobs.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_multiuseinvite",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_multiuseinvite_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_multiuseinvite_streams",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_muteduser",
+    "model_file": "zerver/models/muted_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_namedusergroup",
+    "model_file": "zerver/models/groups.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_navigationview",
+    "model_file": "zerver/models/navigation_views.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_onboardingstep",
+    "model_file": "zerver/models/onboarding_steps.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_onboardingusermessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_preregistrationrealm",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_preregistrationuser",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_preregistrationuser_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_preregistrationuser_streams",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_presencesequence",
+    "model_file": "zerver/models/presence.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_pushdevicetoken",
+    "model_file": "zerver/models/push_notifications.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_reaction",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realm",
+    "model_file": "zerver/models/realms.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmauditlog",
+    "model_file": "zerver/models/realm_audit_logs.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmauthenticationmethod",
+    "model_file": "zerver/models/realms.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmcreationstatus",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmdomain",
+    "model_file": "zerver/models/realms.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmemoji",
+    "model_file": "zerver/models/realm_emoji.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmexport",
+    "model_file": "zerver/models/realms.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmfilter",
+    "model_file": "zerver/models/linkifiers.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmplayground",
+    "model_file": "zerver/models/realm_playgrounds.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmreactivationstatus",
+    "model_file": "zerver/models/prereg_users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_realmuserdefault",
+    "model_file": "zerver/models/users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_recipient",
+    "model_file": "zerver/models/recipients.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_savedsnippet",
+    "model_file": "zerver/models/saved_snippets.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_scheduledemail",
+    "model_file": "zerver/models/scheduled_jobs.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_scheduledemail_users",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_scheduledmessage",
+    "model_file": "zerver/models/scheduled_jobs.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_scheduledmessagenotificationemail",
+    "model_file": "zerver/models/scheduled_jobs.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_service",
+    "model_file": "zerver/models/bots.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_stream",
+    "model_file": "zerver/models/streams.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_submessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_subscription",
+    "model_file": "zerver/models/streams.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_useractivity",
+    "model_file": "zerver/models/user_activity.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_useractivityinterval",
+    "model_file": "zerver/models/user_activity.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_usergroup",
+    "model_file": "zerver/models/groups.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_usergroupmembership",
+    "model_file": "zerver/models/groups.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_usermessage",
+    "model_file": "zerver/models/messages.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_userpresence",
+    "model_file": "zerver/models/presence.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_userprofile",
+    "model_file": "zerver/models/users.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_userprofile_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_userprofile_user_permissions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zerver_userstatus",
+    "model_file": "zerver/models/presence.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zerver_usertopic",
+    "model_file": "zerver/models/user_topics.py",
+    "module": "zerver-core",
+    "status": "residual"
+   },
+   {
+    "table": "zilencer_preregistrationremoterealmbillinguser",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_preregistrationremoteserverbillinguser",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoteinstallationcount",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remotepushdevice",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remotepushdevicetoken",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoterealm",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoterealmauditlog",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoterealmbillinguser",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoterealmcount",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remoteserverbillinguser",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remotezulipserver",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   },
+   {
+    "table": "zilencer_remotezulipserverauditlog",
+    "model_file": "zilencer/models.py",
+    "module": "zilencer",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "manage.py",
+   "zproject/settings.py",
+   "zproject/urls.py",
+   "zproject/wsgi.py"
+  ],
+  "code_files": 4,
+  "loc": 1002,
+  "note": "zproject/settings.py star-imports (not counted): zproject/computed_settings.py (855 loc), zproject/configured_settings.py (15 loc), zproject/default_settings.py (332 loc), zproject/dev_settings.py (149 loc), zproject/prod_settings_template.py (79 loc)."
+ },
+ "script": "scripts/smells_gate_python.py",
+ "caveats": [
+  "Shell: the settings module is read literally as zproject/settings.py, a short facade that star-imports sibling modules. The star-import closure is reported in app_shell.note and is not counted in code_files or loc; this is a rule ambiguity (module versus the files it is assembled from).",
+  "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the values would be owned_named=27, residual=66, unmapped=0, owned_share=0.2596, owning_modules=4 (identical).",
+  "Model discovery is static (ast): top-level classes only; 15 abstract, 0 proxy, and 0 unmanaged model classes declare no table; 0 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
+  "excluded_bookkeeping lists third-party apps from INSTALLED_APPS, not their table names: those tables are declared in packages outside the repository.",
+  "The module map keeps the residual module outside `modules`; its residual_globs are matched after every named module.",
+  "Shell loc counts non-blank lines that do not start with a comment marker; docstrings count as code."
+ ]
+}

@@ -146,3 +146,14 @@ grep -rn "Module.register(" workdir/shopware/src/Administration/Resources/app/ad
 # files): inline python3 walk over src/**/*.xml (excluding test dirs), regex
 # (?:class|id)="(Shopware\\...)", XML file module vs referenced class module via
 # data/module-maps/shopware.json (same resolver as scripts/shopware_graph.py)
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Run from the lab root; the clone is read only.
+git -C workdir/shopware rev-parse HEAD                 # equals the sha in data/repos.csv
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py shopware   # -> data/raw/shopware/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history shopware
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

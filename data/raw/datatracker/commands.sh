@@ -140,3 +140,15 @@ python3 data/raw/datatracker/isi_draw.py     # -> isi-drawn.json (20 sites)
 # 17. Cleanup: drop the tag worktrees (clone retained)
 git -C workdir/datatracker worktree remove ../dt-12.68.0
 git -C workdir/datatracker worktree remove ../dt-12.69.0
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Structure only; the clone is read, never changed. python3.13, stdlib only.
+git -C workdir/datatracker rev-parse HEAD   # -> a828b395dd0c275ae2b1e9ab6ac4e0343f7708d0 (equals the sha in data/repos.csv)
+git -C workdir/datatracker status --porcelain --untracked-files=no   # -> empty
+python3.13 scripts/smells_gate_python.py --selftest
+python3.13 scripts/smells_gate_python.py datatracker   # -> data/raw/datatracker/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history datatracker
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

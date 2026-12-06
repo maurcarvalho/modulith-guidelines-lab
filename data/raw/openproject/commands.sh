@@ -149,3 +149,14 @@ grep -n "resource" workdir/openproject/config/initializers/opentelemetry.rb     
 # 23 deterministic draws; draws 12, 14, 15 audited invalid (scan artifacts,
 # documented in data/raw/openproject/isi-sample.md); first 20 valid kept.
 # Reproduce: rerun the sampler block in isi-sample.md header with seed 20260717.
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/openproject rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py openproject   # writes data/raw/openproject/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history openproject
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

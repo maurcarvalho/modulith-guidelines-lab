@@ -136,6 +136,10 @@ def validate_cross_field_rules(tables: dict) -> None:
             err("study_b_long", row["__line__"], "computable=false requires an nc_reason")
         if row.get("computable") is False and row.get("value") is not None:
             err("study_b_long", row["__line__"], "computable=false must have empty value")
+    for row in tables.get("smells_eligibility", []):
+        if (row.get("status") == "not-eligible") != (row.get("nc_reason") is not None):
+            err("smells_eligibility", row["__line__"],
+                "nc_reason is required when status=not-eligible and empty otherwise")
 
 
 def main() -> int:

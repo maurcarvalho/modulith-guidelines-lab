@@ -160,3 +160,14 @@ head -40 workdir/outline/server/logging/Metrics.ts                          # St
 grep -rhoE 'Metrics\.(increment|gauge(PerInstance)?)\("[^"]+"' \
   workdir/outline/server workdir/outline/plugins --include="*.ts" | sort -u # technical keys only
 grep -rn "version" workdir/outline/plugins/webhooks/server/presenters/webhook.ts | wc -l  # 0
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md.
+# Read-only on the clone; files are read from the pinned tree with git show / git grep.
+git -C workdir/outline rev-parse HEAD   # equals the sha of data/repos.csv
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py outline   # writes data/raw/outline/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history outline
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

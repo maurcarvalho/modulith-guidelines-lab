@@ -224,3 +224,14 @@ python3 scripts/gitlabhq_cci_api.py --repo workdir/gitlabhq-upstream-history \
 
 # --- 18. Guarded-edge idiom count (violations n/c -> recorded as a channel) ----
 cd workdir/gitlabhq && grep -rE "defined\?\(" app lib --include='*.rb' | grep -vE "^\s*#" | wc -l && cd ../..   # 164 (EE/optional guards)
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/gitlabhq rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py gitlabhq   # writes data/raw/gitlabhq/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history gitlabhq
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

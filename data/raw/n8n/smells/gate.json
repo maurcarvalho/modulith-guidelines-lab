@@ -1,0 +1,732 @@
+{
+ "repo": "n8n-io/n8n",
+ "sha": "26caaa876f2b787cd665631ce9cf656fd4abca01",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "schema-dump (generated schema documentation); owners from TypeORM entities",
+  "evidence": [
+   "docs/generated/postgres-schema/README.md",
+   "packages/@n8n/db/scripts/schema-docs.mjs",
+   "packages/@n8n/db/src/entities",
+   "packages/cli/src/modules"
+  ],
+  "tables_total": 114,
+  "owned_named": 107,
+  "residual": 0,
+  "no_model": 7,
+  "unmapped": 0,
+  "owned_share": 0.9386,
+  "owning_modules": 2,
+  "excluded_bookkeeping": [
+   "migrations (TypeORM migration history table; packages/@n8n/db/src/connection/db-connection-options.ts)"
+  ],
+  "tables": [
+   {
+    "table": "agent_chat_subscriptions",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-chat-subscription.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_checkpoints",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-checkpoint.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_execution",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-execution.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_execution_threads",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-execution-thread.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_files",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-file.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_history",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-history.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_task_definition",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-task.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_task_run_lock",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-task-run-lock.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agent_task_snapshot",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-task-snapshot.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents",
+    "model_file": "packages/cli/src/modules/agents/entities/agent.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_memory_entries",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-memory-entry.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_memory_entry_cursors",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-memory-entry-cursor.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_memory_entry_locks",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-memory-entry-lock.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_memory_entry_sources",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-memory-entry-source.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_messages",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-message.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_observation_cursors",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-observation-cursor.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_observation_locks",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-observation-lock.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_observations",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-observation.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_resources",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-resource.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "agents_threads",
+    "model_file": "packages/cli/src/modules/agents/entities/agent-thread.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "ai_builder_temporary_workflow",
+    "model_file": "packages/@n8n/db/src/entities/ai-builder-temporary-workflow.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "annotation_tag_entity",
+    "model_file": "packages/@n8n/db/src/entities/annotation-tag-entity.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "auth_identity",
+    "model_file": "packages/@n8n/db/src/entities/auth-identity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "auth_provider_sync_history",
+    "model_file": "packages/@n8n/db/src/entities/auth-provider-sync-history.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "binary_data",
+    "model_file": "packages/@n8n/db/src/entities/binary-data-file.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "chat_hub_agent_tools",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "chat_hub_agents",
+    "model_file": "packages/cli/src/modules/chat-hub/chat-hub-agent.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "chat_hub_messages",
+    "model_file": "packages/cli/src/modules/chat-hub/chat-hub-message.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "chat_hub_session_tools",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "chat_hub_sessions",
+    "model_file": "packages/cli/src/modules/chat-hub/chat-hub-session.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "chat_hub_tools",
+    "model_file": "packages/cli/src/modules/chat-hub/chat-hub-tool.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "credential_dependency",
+    "model_file": "packages/@n8n/db/src/entities/credential-dependency-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "credentials_entity",
+    "model_file": "packages/@n8n/db/src/entities/credentials-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "data_table",
+    "model_file": "packages/cli/src/modules/data-table/data-table.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "data_table_column",
+    "model_file": "packages/cli/src/modules/data-table/data-table-column.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "deployment_key",
+    "model_file": "packages/@n8n/db/src/entities/deployment-key.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "dynamic_credential_entry",
+    "model_file": "packages/cli/src/modules/dynamic-credentials.ee/database/entities/dynamic-credential-entry.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "dynamic_credential_resolver",
+    "model_file": "packages/cli/src/modules/dynamic-credentials.ee/database/entities/credential-resolver.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "dynamic_credential_user_entry",
+    "model_file": "packages/cli/src/modules/dynamic-credentials.ee/database/entities/dynamic-credential-user-entry.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "evaluation_collection",
+    "model_file": "packages/@n8n/db/src/entities/evaluation-collection.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "evaluation_config",
+    "model_file": "packages/@n8n/db/src/entities/evaluation-config.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "event_destinations",
+    "model_file": "packages/cli/src/modules/log-streaming.ee/database/entities/event-destination.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "execution_annotation_tags",
+    "model_file": "packages/@n8n/db/src/entities/annotation-tag-mapping.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "execution_annotations",
+    "model_file": "packages/@n8n/db/src/entities/execution-annotation.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "execution_data",
+    "model_file": "packages/@n8n/db/src/entities/execution-data.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "execution_entity",
+    "model_file": "packages/@n8n/db/src/entities/execution-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "execution_metadata",
+    "model_file": "packages/@n8n/db/src/entities/execution-metadata.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "folder",
+    "model_file": "packages/@n8n/db/src/entities/folder.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "folder_tag",
+    "model_file": "packages/@n8n/db/src/entities/folder-tag-mapping.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "insights_by_period",
+    "model_file": "packages/cli/src/modules/insights/database/entities/insights-by-period.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "insights_metadata",
+    "model_file": "packages/cli/src/modules/insights/database/entities/insights-metadata.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "insights_raw",
+    "model_file": "packages/cli/src/modules/insights/database/entities/insights-raw.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "installed_nodes",
+    "model_file": "packages/cli/src/modules/community-packages/installed-nodes.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "installed_packages",
+    "model_file": "packages/cli/src/modules/community-packages/installed-packages.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_checkpoints",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-checkpoint.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_events",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-event-log-entry.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_iteration_logs",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-iteration-log.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_mcp_registry_connections",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-mcp-registry-connection.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_messages",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-message.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_observation_cursors",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-observation-cursor.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_observation_locks",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-observation-lock.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_observational_memory",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "instance_ai_observations",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-observation.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_pending_confirmations",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-pending-confirmation.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_resources",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-resource.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_run_snapshots",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-run-snapshot.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_thread_grants",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-thread-grant.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_threads",
+    "model_file": "packages/cli/src/modules/instance-ai/entities/instance-ai-thread.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "instance_ai_workflow_snapshots",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "instance_version_history",
+    "model_file": "packages/cli/src/modules/instance-version-history/database/entities/instance-version-history.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "invalid_auth_token",
+    "model_file": "packages/@n8n/db/src/entities/invalid-auth-token.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "mcp_registry_server",
+    "model_file": "packages/cli/src/modules/mcp-registry/registry/mcp-registry-server.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "oauth_access_tokens",
+    "model_file": "packages/cli/src/modules/oauth-server/database/entities/oauth-access-token.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "oauth_authorization_codes",
+    "model_file": "packages/cli/src/modules/oauth-server/database/entities/oauth-authorization-code.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "oauth_clients",
+    "model_file": "packages/cli/src/modules/oauth-server/database/entities/oauth-client.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "oauth_refresh_tokens",
+    "model_file": "packages/cli/src/modules/oauth-server/database/entities/oauth-refresh-token.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "oauth_user_consents",
+    "model_file": "packages/cli/src/modules/oauth-server/database/entities/oauth-user-consent.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "processed_data",
+    "model_file": "packages/@n8n/db/src/entities/processed-data.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "project",
+    "model_file": "packages/@n8n/db/src/entities/project.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "project_relation",
+    "model_file": "packages/@n8n/db/src/entities/project-relation.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "project_secrets_provider_access",
+    "model_file": "packages/@n8n/db/src/entities/project-secrets-provider-access.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "role",
+    "model_file": "packages/@n8n/db/src/entities/role.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "role_mapping_rule",
+    "model_file": "packages/@n8n/db/src/entities/role-mapping-rule.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "role_mapping_rule_project",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "role_scope",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "scheduled_job",
+    "model_file": "packages/@n8n/db/src/entities/scheduled-job.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "scheduled_task",
+    "model_file": "packages/@n8n/db/src/entities/scheduled-task.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "scope",
+    "model_file": "packages/@n8n/db/src/entities/scope.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "secrets_provider_connection",
+    "model_file": "packages/@n8n/db/src/entities/secrets-provider-connection.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "settings",
+    "model_file": "packages/@n8n/db/src/entities/settings.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "shared_credentials",
+    "model_file": "packages/@n8n/db/src/entities/shared-credentials.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "shared_workflow",
+    "model_file": "packages/@n8n/db/src/entities/shared-workflow.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "tag_entity",
+    "model_file": "packages/@n8n/db/src/entities/tag-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "test_case_execution",
+    "model_file": "packages/@n8n/db/src/entities/test-case-execution.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "test_run",
+    "model_file": "packages/@n8n/db/src/entities/test-run.ee.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "token_exchange_jti",
+    "model_file": "packages/cli/src/modules/token-exchange/database/entities/token-exchange-jti.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "trusted_key",
+    "model_file": "packages/cli/src/modules/token-exchange/database/entities/trusted-key.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "trusted_key_source",
+    "model_file": "packages/cli/src/modules/token-exchange/database/entities/trusted-key-source.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "user",
+    "model_file": "packages/@n8n/db/src/entities/user.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "user_api_keys",
+    "model_file": "packages/@n8n/db/src/entities/api-key.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "user_favorites",
+    "model_file": "packages/cli/src/modules/favorites/database/entities/user-favorite.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "variables",
+    "model_file": "packages/@n8n/db/src/entities/variables.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "webhook_entity",
+    "model_file": "packages/@n8n/db/src/entities/webhook-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_builder_session",
+    "model_file": "packages/cli/src/modules/workflow-builder/workflow-builder-session.entity.ts",
+    "module": "n8n",
+    "status": "named"
+   },
+   {
+    "table": "workflow_dependency",
+    "model_file": "packages/@n8n/db/src/entities/workflow-dependency-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_entity",
+    "model_file": "packages/@n8n/db/src/entities/workflow-entity.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_history",
+    "model_file": "packages/@n8n/db/src/entities/workflow-history.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_publication_outbox",
+    "model_file": "packages/@n8n/db/src/entities/workflow-publication-outbox.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_publication_trigger_status",
+    "model_file": "packages/@n8n/db/src/entities/workflow-publication-trigger-status.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_publish_history",
+    "model_file": "packages/@n8n/db/src/entities/workflow-publish-history.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_published_version",
+    "model_file": "packages/@n8n/db/src/entities/workflow-published-version.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_statistics",
+    "model_file": "packages/@n8n/db/src/entities/workflow-statistics.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   },
+   {
+    "table": "workflow_statistics_delta",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "workflows_tags",
+    "model_file": "packages/@n8n/db/src/entities/workflow-tag-mapping.ts",
+    "module": "@n8n/db",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "packages/cli/bin/n8n",
+   "packages/cli/src/commands/start.ts",
+   "packages/cli/src/server.ts",
+   "packages/cli/src/abstract-server.ts",
+   "packages/cli/src/index.ts"
+  ],
+  "code_files": 5,
+  "loc": 1082,
+  "note": "Candidates at the Node and TypeScript shell locations: packages/cli/bin/n8n (server entry file (executable)); packages/cli/src/commands/start.ts (server entry file (start command)); packages/cli/src/server.ts (root application module (server.ts)); packages/cli/src/abstract-server.ts (root application module (base server)); packages/cli/src/index.ts (index.ts of the backend package). Shell files inside a named module (counted): packages/cli/bin/n8n ('n8n'); packages/cli/src/commands/start.ts ('n8n'); packages/cli/src/server.ts ('n8n'); packages/cli/src/abstract-server.ts ('n8n'); packages/cli/src/index.ts ('n8n')."
+ },
+ "script": "scripts/smells_gate_tsjs_b.py",
+ "caveats": [
+  "Schema source is the generated schema documentation under docs/generated/postgres-schema (one page per table, rendered from a database brought to the fully migrated state). It was read as the schema dump of the rulebook because it is the repository's own record of the migrated table set; it is Markdown, not SQL. The SQLite index under docs/generated/sqlite-schema was not used.",
+  "Owners come from TypeORM @Entity declarations. The frozen map has two modules that hold entities: '@n8n/db' (packages/@n8n/db) and 'n8n' (packages/cli, which contains the feature directories under packages/cli/src/modules). The feature directories are not modules of the frozen map, so owning_modules counts packages, not features.",
+  "The data-table feature creates one table per user-defined data table at run time. Those tables are not in the dump and are not listed.",
+  "Shell: the frozen map has no residual and every shell file is inside the named module 'n8n' (packages/cli); shell by location (Amendment 2).",
+  "Entity classes whose table is not in the schema dump and is not counted: license_metrics (packages/@n8n/db/src/repositories/license-metrics.repository.ts)."
+ ]
+}

@@ -317,3 +317,14 @@ PYEOF
 # done   # -> 165, 18, 2, 19, 10, 17, 5
 # grep -rlE 'gql`' $P --include='*.ts' | grep -v '\.spec\.' | wc -l   # -> 7
 # grep -n "DEFAULT_APP_PATH" packages/admin-ui-plugin/src/constants.ts  # -> 1 site
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md.
+# Read-only on the clone; files are read from the pinned tree with git show / git grep.
+git -C workdir/vendure rev-parse HEAD   # equals the sha of data/repos.csv
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py vendure   # writes data/raw/vendure/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history vendure
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

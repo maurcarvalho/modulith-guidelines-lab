@@ -1,0 +1,598 @@
+{
+ "repo": "vendure-ecommerce/vendure",
+ "sha": "461da1a56a5cf701649fd74d324cec530cad4efb",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "orm-entities (TypeORM @Entity classes and @JoinTable declarations)",
+  "evidence": [
+   "packages/core/src/entity",
+   "packages/core/src/plugin"
+  ],
+  "tables_total": 92,
+  "owned_named": 65,
+  "residual": 0,
+  "no_model": 27,
+  "unmapped": 0,
+  "owned_share": 0.7065,
+  "owning_modules": 1,
+  "excluded_bookkeeping": [
+   "migrations (TypeORM migration history table (library default name); packages/core/src/migrate.ts)"
+  ],
+  "tables": [
+   {
+    "table": "address",
+    "model_file": "packages/core/src/entity/address/address.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "administrator",
+    "model_file": "packages/core/src/entity/administrator/administrator.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "api_key",
+    "model_file": "packages/core/src/entity/api-key/api-key.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "api_key_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "api_key_translation",
+    "model_file": "packages/core/src/entity/api-key/api-key-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "asset",
+    "model_file": "packages/core/src/entity/asset/asset.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "asset_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "asset_tags_tag",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "asset_translation",
+    "model_file": "packages/core/src/entity/asset/asset-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "authentication_method",
+    "model_file": "packages/core/src/entity/authentication-method/authentication-method.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "cache_item",
+    "model_file": "packages/core/src/plugin/default-cache-plugin/cache-item.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "cache_tag",
+    "model_file": "packages/core/src/plugin/default-cache-plugin/cache-tag.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "channel",
+    "model_file": "packages/core/src/entity/channel/channel.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "collection",
+    "model_file": "packages/core/src/entity/collection/collection.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "collection_asset",
+    "model_file": "packages/core/src/entity/collection/collection-asset.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "collection_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "collection_product_variants_product_variant",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "collection_translation",
+    "model_file": "packages/core/src/entity/collection/collection-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "customer",
+    "model_file": "packages/core/src/entity/customer/customer.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "customer_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "customer_group",
+    "model_file": "packages/core/src/entity/customer-group/customer-group.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "customer_groups_customer_group",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "facet",
+    "model_file": "packages/core/src/entity/facet/facet.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "facet_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "facet_translation",
+    "model_file": "packages/core/src/entity/facet/facet-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "facet_value",
+    "model_file": "packages/core/src/entity/facet-value/facet-value.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "facet_value_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "facet_value_translation",
+    "model_file": "packages/core/src/entity/facet-value/facet-value-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "fulfillment",
+    "model_file": "packages/core/src/entity/fulfillment/fulfillment.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "global_settings",
+    "model_file": "packages/core/src/entity/global-settings/global-settings.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "history_entry",
+    "model_file": "packages/core/src/entity/history-entry/history-entry.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "job_record",
+    "model_file": "packages/core/src/plugin/default-job-queue-plugin/job-record.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "job_record_buffer",
+    "model_file": "packages/core/src/plugin/default-job-queue-plugin/job-record-buffer.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "order",
+    "model_file": "packages/core/src/entity/order/order.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "order_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "order_fulfillments_fulfillment",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "order_line",
+    "model_file": "packages/core/src/entity/order-line/order-line.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "order_line_reference",
+    "model_file": "packages/core/src/entity/order-line-reference/order-line-reference.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "order_modification",
+    "model_file": "packages/core/src/entity/order-modification/order-modification.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "order_promotions_promotion",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payment",
+    "model_file": "packages/core/src/entity/payment/payment.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "payment_method",
+    "model_file": "packages/core/src/entity/payment-method/payment-method.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "payment_method_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payment_method_translation",
+    "model_file": "packages/core/src/entity/payment-method/payment-method-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product",
+    "model_file": "packages/core/src/entity/product/product.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_asset",
+    "model_file": "packages/core/src/entity/product/product-asset.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_facet_values_facet_value",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_option",
+    "model_file": "packages/core/src/entity/product-option/product-option.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_option_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_option_group",
+    "model_file": "packages/core/src/entity/product-option-group/product-option-group.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_option_group_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_option_group_translation",
+    "model_file": "packages/core/src/entity/product-option-group/product-option-group-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_option_groups_product_option_group",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_option_translation",
+    "model_file": "packages/core/src/entity/product-option/product-option-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_translation",
+    "model_file": "packages/core/src/entity/product/product-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_variant",
+    "model_file": "packages/core/src/entity/product-variant/product-variant.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_variant_asset",
+    "model_file": "packages/core/src/entity/product-variant/product-variant-asset.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_variant_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_variant_facet_values_facet_value",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_variant_options_product_option",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "product_variant_price",
+    "model_file": "packages/core/src/entity/product-variant/product-variant-price.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "product_variant_translation",
+    "model_file": "packages/core/src/entity/product-variant/product-variant-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "promotion",
+    "model_file": "packages/core/src/entity/promotion/promotion.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "promotion_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "promotion_translation",
+    "model_file": "packages/core/src/entity/promotion/promotion-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "refund",
+    "model_file": "packages/core/src/entity/refund/refund.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "region",
+    "model_file": "packages/core/src/entity/region/region.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "region_translation",
+    "model_file": "packages/core/src/entity/region/region-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "role",
+    "model_file": "packages/core/src/entity/role/role.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "role_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "scheduled_task_record",
+    "model_file": "packages/core/src/plugin/default-scheduler-plugin/scheduled-task-record.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "search_index_item",
+    "model_file": "packages/core/src/plugin/default-search-plugin/entities/search-index-item.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "seller",
+    "model_file": "packages/core/src/entity/seller/seller.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "session",
+    "model_file": "packages/core/src/entity/session/session.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "settings_store_entry",
+    "model_file": "packages/core/src/entity/settings-store-entry/settings-store-entry.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "shipping_line",
+    "model_file": "packages/core/src/entity/shipping-line/shipping-line.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "shipping_method",
+    "model_file": "packages/core/src/entity/shipping-method/shipping-method.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "shipping_method_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "shipping_method_translation",
+    "model_file": "packages/core/src/entity/shipping-method/shipping-method-translation.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "stock_level",
+    "model_file": "packages/core/src/entity/stock-level/stock-level.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "stock_location",
+    "model_file": "packages/core/src/entity/stock-location/stock-location.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "stock_location_channels_channel",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "stock_movement",
+    "model_file": "packages/core/src/entity/stock-movement/stock-movement.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "surcharge",
+    "model_file": "packages/core/src/entity/surcharge/surcharge.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "tag",
+    "model_file": "packages/core/src/entity/tag/tag.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "tax_category",
+    "model_file": "packages/core/src/entity/tax-category/tax-category.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "tax_rate",
+    "model_file": "packages/core/src/entity/tax-rate/tax-rate.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "user",
+    "model_file": "packages/core/src/entity/user/user.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "user_roles_role",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "zone",
+    "model_file": "packages/core/src/entity/zone/zone.entity.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "zone_members_region",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "packages/core/src/bootstrap.ts",
+   "packages/core/src/app.module.ts",
+   "packages/core/src/index.ts"
+  ],
+  "code_files": 3,
+  "loc": 409,
+  "note": "Candidates at the Node and TypeScript shell locations: packages/core/src/bootstrap.ts (server entry (bootstrap function)); packages/core/src/app.module.ts (root application module); packages/core/src/index.ts (index.ts of the backend package); packages/dev-server/index.ts (server entry file of the development host); packages/dev-server/index-worker.ts (worker entry file of the development host); packages/dev-server/dev-config.ts (configuration of the development host). Not shell: packages/dev-server/index.ts (server entry file of the development host; excluded by the module map, 13 lines of code); packages/dev-server/index-worker.ts (worker entry file of the development host; excluded by the module map, 8 lines of code); packages/dev-server/dev-config.ts (configuration of the development host; excluded by the module map, 193 lines of code). Shell files inside a named module (counted): packages/core/src/bootstrap.ts ('core'); packages/core/src/app.module.ts ('core'); packages/core/src/index.ts ('core')."
+ },
+ "script": "scripts/smells_gate_tsjs_b.py",
+ "caveats": [
+  "Every entity is declared under packages/core (named module 'core'), including the entities of the bundled default plugins under packages/core/src/plugin. owning_modules is 1.",
+  "Entity declarations under packages/dev-server (example and test plugins of the development host), packages/cli (code templates) and end-to-end test directories are excluded by the frozen map and were not searched.",
+  "Classes marked @ChildEntity share the table of their parent (single-table inheritance) and create no table.",
+  "Join tables come from @JoinTable decorators on many-to-many relations (the decorator on the one-to-many 'lines' property of Refund creates no table in TypeORM and is skipped). None is named; the name is derived with the default TypeORM rule snake_case(<owner table>_<property>_<target table>). Only the table name was derived; the modules a join table connects were not read.",
+  "Join tables that Vendure creates at start-up for custom fields of type relation depend on the adopter's configuration and are not listed.",
+  "search_index_item, cache_item, cache_tag, job_record, job_record_buffer and scheduled_task_record are relational tables of first-party default plugins and are kept; the rulebook excludes search and cache stores and third-party job libraries, not relational tables of first-party code. The session table is a first-party entity and is kept.",
+  "Shell: Vendure is distributed as packages; the adopter writes the host project. bootstrap.ts and app.module.ts, which assemble the modules, ship inside the named module 'core' and are shell by location (Amendment 2). packages/dev-server is a private development host that the frozen map excludes; it is not counted."
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "repo": "elastic/kibana",
+ "sha": "e637780dd067ba174b6223065da80671b96c6367",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": false,
+  "schema_source": "none",
+  "evidence": [
+   "package.json",
+   "src/core/packages/saved-objects/server/src/saved_objects_type.ts",
+   "src/core/packages/saved-objects/migration-server-internal/src/kibana_migrator.ts"
+  ],
+  "tables_total": 0,
+  "owned_named": 0,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 0.0,
+  "owning_modules": 0,
+  "excluded_bookkeeping": [],
+  "tables": []
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/cli/kibana/dist.js",
+   "src/cli/kibana/dev.js",
+   "src/cli/kibana/cli.js",
+   "src/cli/serve/serve.js",
+   "src/core/packages/root/server-internal/src/bootstrap.ts",
+   "src/core/packages/root/server-internal/src/root/index.ts",
+   "src/core/packages/root/server-internal/src/server.ts"
+  ],
+  "code_files": 7,
+  "loc": 1355,
+  "note": "Candidates at the Node and TypeScript shell locations: src/cli/kibana/dist.js (server entry file (distribution)); src/cli/kibana/dev.js (server entry file (development)); src/cli/kibana/cli.js (server entry file (command line program)); src/cli/serve/serve.js (server entry file (serve command, calls the core bootstrap)); src/core/packages/root/server-internal/src/bootstrap.ts (root application module (bootstrap)); src/core/packages/root/server-internal/src/root/index.ts (root application module (Root)); src/core/packages/root/server-internal/src/server.ts (root application module (Server)). Shell files inside a named module (counted): src/core/packages/root/server-internal/src/bootstrap.ts ('@kbn/core'); src/core/packages/root/server-internal/src/root/index.ts ('@kbn/core'); src/core/packages/root/server-internal/src/server.ts ('@kbn/core')."
+ },
+ "script": "scripts/smells_gate_tsjs_a.py",
+ "caveats": [
+  "No relational schema: persistent state is Elasticsearch saved objects and indices. The script found no relational driver or mapping library in any package.json and no .sql or .prisma file outside the excluded paths. Table fields are zero and the list is empty.",
+  "Shell: the frozen map names its residual 'kibana-tooling-residual' but gives it no glob; files that no module glob matches are that residual. The src/cli entry files are in it and are at a designated location (server entry file), so they are shell. The root application classes (bootstrap, Root, Server) are inside the named module '@kbn/core'; they are shell by location (Amendment 2).",
+  "Only the main Kibana server deployable was examined. Entry files of auxiliary command line tools under src/cli (keystore, plugin, setup, health gateway and others) were not counted."
+ ]
+}

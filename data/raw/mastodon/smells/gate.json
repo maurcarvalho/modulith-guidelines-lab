@@ -1,0 +1,792 @@
+{
+ "repo": "mastodon/mastodon",
+ "sha": "9edbe4706a94daa2ad63ee3ec6f1241cc4dd0456",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "db/schema.rb",
+  "evidence": [
+   "db/schema.rb"
+  ],
+  "tables_total": 114,
+  "owned_named": 8,
+  "residual": 100,
+  "no_model": 6,
+  "unmapped": 0,
+  "owned_share": 0.0702,
+  "owning_modules": 4,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "account_aliases",
+    "model_file": "app/models/account_alias.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_conversations",
+    "model_file": "app/models/account_conversation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_deletion_requests",
+    "model_file": "app/models/account_deletion_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_domain_blocks",
+    "model_file": "app/models/account_domain_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_migrations",
+    "model_file": "app/models/account_migration.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_moderation_notes",
+    "model_file": "app/models/account_moderation_note.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_notes",
+    "model_file": "app/models/account_note.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_pins",
+    "model_file": "app/models/account_pin.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_relationship_severance_events",
+    "model_file": "app/models/account_relationship_severance_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_stats",
+    "model_file": "app/models/account_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_statuses_cleanup_policies",
+    "model_file": "app/models/account_statuses_cleanup_policy.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_warning_presets",
+    "model_file": "app/models/account_warning_preset.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "account_warnings",
+    "model_file": "app/models/account_warning.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "accounts",
+    "model_file": "app/models/account.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "accounts_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "admin_action_logs",
+    "model_file": "app/models/admin/action_log.rb",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "announcement_mutes",
+    "model_file": "app/models/announcement_mute.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "announcement_reactions",
+    "model_file": "app/models/announcement_reaction.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "announcements",
+    "model_file": "app/models/announcement.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "annual_report_statuses_per_account_counts",
+    "model_file": "app/models/annual_report/statuses_per_account_count.rb",
+    "module": "annual_report",
+    "status": "named"
+   },
+   {
+    "table": "appeals",
+    "model_file": "app/models/appeal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "backups",
+    "model_file": "app/models/backup.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "blocks",
+    "model_file": "app/models/block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "bookmarks",
+    "model_file": "app/models/bookmark.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "bulk_import_rows",
+    "model_file": "app/models/bulk_import_row.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "bulk_imports",
+    "model_file": "app/models/bulk_import.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "canonical_email_blocks",
+    "model_file": "app/models/canonical_email_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "collection_items",
+    "model_file": "app/models/collection_item.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "collection_reports",
+    "model_file": "app/models/collection_report.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "collections",
+    "model_file": "app/models/collection.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "conversation_mutes",
+    "model_file": "app/models/conversation_mute.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "conversations",
+    "model_file": "app/models/conversation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_emoji_categories",
+    "model_file": "app/models/custom_emoji_category.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_emojis",
+    "model_file": "app/models/custom_emoji.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_filter_keywords",
+    "model_file": "app/models/custom_filter_keyword.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_filter_statuses",
+    "model_file": "app/models/custom_filter_status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_filters",
+    "model_file": "app/models/custom_filter.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "domain_allows",
+    "model_file": "app/models/domain_allow.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "domain_blocks",
+    "model_file": "app/models/domain_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_domain_blocks",
+    "model_file": "app/models/email_domain_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_subscriptions",
+    "model_file": "app/models/email_subscription.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "fasp_backfill_requests",
+    "model_file": "app/models/fasp/backfill_request.rb",
+    "module": "fasp",
+    "status": "named"
+   },
+   {
+    "table": "fasp_debug_callbacks",
+    "model_file": "app/models/fasp/debug_callback.rb",
+    "module": "fasp",
+    "status": "named"
+   },
+   {
+    "table": "fasp_follow_recommendations",
+    "model_file": "app/models/fasp/follow_recommendation.rb",
+    "module": "fasp",
+    "status": "named"
+   },
+   {
+    "table": "fasp_providers",
+    "model_file": "app/models/fasp/provider.rb",
+    "module": "fasp",
+    "status": "named"
+   },
+   {
+    "table": "fasp_subscriptions",
+    "model_file": "app/models/fasp/subscription.rb",
+    "module": "fasp",
+    "status": "named"
+   },
+   {
+    "table": "favourites",
+    "model_file": "app/models/favourite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "featured_tags",
+    "model_file": "app/models/featured_tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "follow_recommendation_mutes",
+    "model_file": "app/models/follow_recommendation_mute.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "follow_recommendation_suppressions",
+    "model_file": "app/models/follow_recommendation_suppression.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "follow_requests",
+    "model_file": "app/models/follow_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "follows",
+    "model_file": "app/models/follow.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "generated_annual_reports",
+    "model_file": "app/models/generated_annual_report.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "identities",
+    "model_file": "app/models/identity.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "instance_moderation_notes",
+    "model_file": "app/models/instance_moderation_note.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "invites",
+    "model_file": "app/models/invite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ip_blocks",
+    "model_file": "app/models/ip_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "keypairs",
+    "model_file": "app/models/keypair.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "list_accounts",
+    "model_file": "app/models/list_account.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "lists",
+    "model_file": "app/models/list.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "login_activities",
+    "model_file": "app/models/login_activity.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "markers",
+    "model_file": "app/models/marker.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "media_attachments",
+    "model_file": "app/models/media_attachment.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "mentions",
+    "model_file": "app/models/mention.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "mutes",
+    "model_file": "app/models/mute.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notification_permissions",
+    "model_file": "app/models/notification_permission.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notification_policies",
+    "model_file": "app/models/notification_policy.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notification_requests",
+    "model_file": "app/models/notification_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notifications",
+    "model_file": "app/models/notification.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "oauth_access_grants",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "oauth_access_tokens",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "oauth_applications",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "pghero_space_stats",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "poll_votes",
+    "model_file": "app/models/poll_vote.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "polls",
+    "model_file": "app/models/poll.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "preview_card_providers",
+    "model_file": "app/models/preview_card_provider.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "preview_card_trends",
+    "model_file": "app/models/preview_card_trend.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "preview_cards",
+    "model_file": "app/models/preview_card.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "preview_cards_statuses",
+    "model_file": "app/models/preview_cards_status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "quotes",
+    "model_file": "app/models/quote.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "relationship_severance_events",
+    "model_file": "app/models/relationship_severance_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "relays",
+    "model_file": "app/models/relay.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "report_notes",
+    "model_file": "app/models/report_note.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reports",
+    "model_file": "app/models/report.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "rule_translations",
+    "model_file": "app/models/rule_translation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "rules",
+    "model_file": "app/models/rule.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "scheduled_statuses",
+    "model_file": "app/models/scheduled_status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "session_activations",
+    "model_file": "app/models/session_activation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "settings",
+    "model_file": "app/models/setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "severed_relationships",
+    "model_file": "app/models/severed_relationship.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "site_uploads",
+    "model_file": "app/models/site_upload.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "software_deprecations",
+    "model_file": "app/models/software_deprecation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "software_updates",
+    "model_file": "app/models/software_update.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "status_edits",
+    "model_file": "app/models/status_edit.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "status_pins",
+    "model_file": "app/models/status_pin.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "status_stats",
+    "model_file": "app/models/status_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "status_trends",
+    "model_file": "app/models/status_trend.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "statuses",
+    "model_file": "app/models/status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "statuses_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "tag_follows",
+    "model_file": "app/models/tag_follow.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_trends",
+    "model_file": "app/models/tag_trend.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tagged_objects",
+    "model_file": "app/models/tagged_object.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tags",
+    "model_file": "app/models/tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "terms_of_services",
+    "model_file": "app/models/terms_of_service.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tombstones",
+    "model_file": "app/models/tombstone.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "unavailable_domains",
+    "model_file": "app/models/unavailable_domain.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_invite_requests",
+    "model_file": "app/models/user_invite_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_roles",
+    "model_file": "app/models/user_role.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "username_blocks",
+    "model_file": "app/models/username_block.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "users",
+    "model_file": "app/models/user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_push_subscriptions",
+    "model_file": "app/models/web/push_subscription.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_settings",
+    "model_file": "app/models/web/setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "webauthn_credentials",
+    "model_file": "app/models/webauthn_credential.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "webhooks",
+    "model_file": "app/models/webhook.rb",
+    "module": "webhooks",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "config/application.rb",
+   "config/environments/development.rb",
+   "config/environments/production.rb",
+   "config/environments/test.rb",
+   "config/initializers/0_post_deployment_migrations.rb",
+   "config/initializers/1_hosts.rb",
+   "config/initializers/3_omniauth.rb",
+   "config/initializers/active_model_serializers.rb",
+   "config/initializers/active_record_encryption.rb",
+   "config/initializers/allowed_private_addresses.rb",
+   "config/initializers/application_controller_renderer.rb",
+   "config/initializers/backtrace_silencers.rb",
+   "config/initializers/cache_logging.rb",
+   "config/initializers/chewy.rb",
+   "config/initializers/content_security_policy.rb",
+   "config/initializers/cookies_serializer.rb",
+   "config/initializers/cors.rb",
+   "config/initializers/deprecations.rb",
+   "config/initializers/devise.rb",
+   "config/initializers/doorkeeper.rb",
+   "config/initializers/email_domains_lists.rb",
+   "config/initializers/email_subscriptions.rb",
+   "config/initializers/fast_blank.rb",
+   "config/initializers/ffmpeg.rb",
+   "config/initializers/filter_parameter_logging.rb",
+   "config/initializers/fog_connection_cache.rb",
+   "config/initializers/http_client_proxy.rb",
+   "config/initializers/httplog.rb",
+   "config/initializers/i18n.rb",
+   "config/initializers/inflections.rb",
+   "config/initializers/json_ld_cid.rb",
+   "config/initializers/json_ld_identity.rb",
+   "config/initializers/json_ld_security.rb",
+   "config/initializers/json_ld_webfinger.rb",
+   "config/initializers/kaminari_config.rb",
+   "config/initializers/linzer.rb",
+   "config/initializers/mail_delivery_job.rb",
+   "config/initializers/mime_types.rb",
+   "config/initializers/open_redirects.rb",
+   "config/initializers/open_uri_redirection.rb",
+   "config/initializers/opentelemetry.rb",
+   "config/initializers/paperclip.rb",
+   "config/initializers/permissions_policy.rb",
+   "config/initializers/pghero.rb",
+   "config/initializers/preload_link_headers.rb",
+   "config/initializers/premailer_rails.rb",
+   "config/initializers/prometheus_exporter.rb",
+   "config/initializers/propshaft.rb",
+   "config/initializers/rack_attack.rb",
+   "config/initializers/rack_attack_logging.rb",
+   "config/initializers/session_activations.rb",
+   "config/initializers/session_store.rb",
+   "config/initializers/settings_digests.rb",
+   "config/initializers/sidekiq.rb",
+   "config/initializers/simple_form.rb",
+   "config/initializers/single_user_mode.rb",
+   "config/initializers/statistics.rb",
+   "config/initializers/stoplight.rb",
+   "config/initializers/strong_migrations.rb",
+   "config/initializers/suppress_csrf_warnings.rb",
+   "config/initializers/trusted_proxies.rb",
+   "config/initializers/twitter_regex.rb",
+   "config/initializers/vips.rb",
+   "config/initializers/webauthn.rb",
+   "config/initializers/wrap_parameters.rb",
+   "config/routes.rb",
+   "config/routes/admin.rb",
+   "config/routes/api.rb",
+   "config/routes/fasp.rb",
+   "config/routes/settings.rb",
+   "config/routes/web_app.rb"
+  ],
+  "code_files": 71,
+  "loc": 2583,
+  "note": "Shell locations of G-4 searched under every directory that holds config/application.rb outside test and vendor directories: .."
+ },
+ "script": "scripts/smells_gate_rails.py",
+ "caveats": [
+  "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
+  "39 tables have base-class declarations in more than one file; the owner is chosen by a fixed order: under app/models/, then conventional over explicit table name, then shortest path.",
+  "6 model-derived table names are absent from the table list (tableless or view-backed classes, classes over tables of another database, or naming the conventions do not capture): account_identity_proofs, account_summaries, global_follow_recommendations, information_schema.role_table_grants, instances, user_ips",
+  "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."
+ ]
+}

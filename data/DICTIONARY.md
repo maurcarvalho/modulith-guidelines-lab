@@ -123,6 +123,54 @@ Long format: `name,group,ecosystem,enforced,metric,window,value,computable,nc_re
 | tooling-failed | extractor errored on this codebase (details in commands.sh) |
 | timeboxed-out | effort budget exhausted before the metric completed |
 | sampled-out | outside the sampling frame on a giant repo (sampling criteria in metrics.json) |
-| metric-degenerate | the metric's rule is structurally inert or meaningless at this repo's scale (e.g., god_modules below 8 modules or median fan < 1) |
+| metric-degenerate | the metric's rule is structurally inert or meaningless at this repo's scale (e.g., god_modules below 8 modules or median fan < 1); in the smell study also a module map at or below 0.17 coverage, and a schema with fewer than two owning modules |
+| no-table-ownership-map | smell study only: the repository declares no relational schema, or fewer than half of its tables have a model in a named module |
+| no-composition-root | smell study only: the repository ships modules or a library and contains no application shell of its own |
 
 Adding a code requires editing this file in the same commit that first uses it.
+
+## Smell study eligibility gate
+
+Procedure: `analysis/SMELL-RULEBOOKS.md`, Part 1. The frozen Study A and Study B
+tables are not changed by these files.
+
+### data/raw/<repo>/smells/gate.json (gates G-3 and G-4)
+
+| Field | Definition |
+|---|---|
+| table_ownership.relational_schema | the repository declares at least one relational table for application state |
+| table_ownership.schema_source / evidence | where the table list was read, with file pointers |
+| table_ownership.tables_total | tables at the pinned SHA after removing framework bookkeeping tables (listed in `excluded_bookkeeping`) |
+| table_ownership.owned_named / residual / no_model / unmapped | tables by owner status; they sum to `tables_total` |
+| table_ownership.owned_share | owned_named / tables_total |
+| table_ownership.owning_modules | distinct named modules that own at least one table |
+| table_ownership.tables | one record per table: table, model_file, module, status; `declared_in` and `declared_in_module` are informative only and never decide ownership |
+| app_shell.exists / paths / code_files / loc | application-shell files at the designated assembly locations, wherever they sit in the module map |
+| caveats | every rule ambiguity met on this repository |
+
+### data/raw/<repo>/smells/a3_preconditions.json (gate G-6)
+
+| Field | Definition |
+|---|---|
+| t0_sha | last first-parent commit dated at least 12 months before the pinned commit |
+| history_24mo | first-parent history reaches back 24 months |
+| coverage_pin / coverage_t0 | files in named modules over files in any module, recomputed the same way on both trees; a stability check, not the frozen `module_map_coverage` |
+| coverage_basis | `map-globs`, or `extension-scope` where the map names a residual without globs |
+| coverage_stable | absolute difference of the two coverages at most 0.10 |
+| linked_named_pairs | unordered pairs of named modules joined by an edge of the frozen graph |
+| clone_shallow | the local clone has no history; the history fields are then null (unknown) |
+
+### data/derived/smells_gate_values.csv
+
+One row per repository: the gate values above, plus `map_coverage` (frozen) and
+`public_surface` (api_boundary_ratio computable in `study_b_long.csv`).
+`a3_structural` is true when the repository passes G-1 and all of G-6. Exposure
+counts are not part of it.
+
+### data/derived/smells_eligibility.csv
+
+Long format: `name,group,ecosystem,smell,status,nc_reason`. `status` is
+`eligible`, `not-eligible`, or `pending` (SC3 and DC2 until gate G-5 is
+computed). `nc_reason` is required when `status` is `not-eligible` and uses the
+closed vocabulary above. When several gates fail, map coverage is reported first.
+

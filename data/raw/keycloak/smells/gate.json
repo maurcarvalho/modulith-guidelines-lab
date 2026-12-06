@@ -1,0 +1,635 @@
+{
+ "repo": "keycloak/keycloak",
+ "sha": "33695405ea86a5741dbe07f406b10a02aacb5a4b",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (JPA @Entity classes)",
+  "evidence": [
+   "model/jpa/src/main/java/org/keycloak/authentication/jpa",
+   "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities",
+   "model/jpa/src/main/java/org/keycloak/cluster/jpa",
+   "model/jpa/src/main/java/org/keycloak/events/jpa",
+   "model/jpa/src/main/java/org/keycloak/loginfailures/jpa",
+   "model/jpa/src/main/java/org/keycloak/models/jpa/entities",
+   "model/jpa/src/main/java/org/keycloak/models/jpa/session",
+   "model/jpa/src/main/java/org/keycloak/models/workflow",
+   "model/jpa/src/main/java/org/keycloak/singleobject/jpa",
+   "model/jpa/src/main/java/org/keycloak/storage/configuration/jpa/entity",
+   "model/jpa/src/main/java/org/keycloak/storage/jpa/entity"
+  ],
+  "tables_total": 97,
+  "owned_named": 74,
+  "residual": 0,
+  "no_model": 23,
+  "unmapped": 0,
+  "owned_share": 0.7629,
+  "owning_modules": 1,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "ADMIN_EVENT_ENTITY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/events/jpa/AdminEventEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ASSOCIATED_POLICY",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "AUTHENTICATION_EXECUTION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/AuthenticationExecutionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "AUTHENTICATION_FLOW",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/AuthenticationFlowEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "AUTHENTICATOR_CONFIG",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/AuthenticatorConfigEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "AUTHENTICATOR_CONFIG_ENTRY",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "AUTH_SESSION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authentication/jpa/AuthenticationSessionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "BROKER_LINK",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/BrokerLinkEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_ATTRIBUTES",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_AUTH_FLOW_BINDINGS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "CLIENT_INITIAL_ACCESS",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientInitialAccessEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_NODE_REGISTRATIONS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "CLIENT_SCOPE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_SCOPE_ATTRIBUTES",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_SCOPE_CLIENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeClientMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLIENT_SCOPE_ROLE_MAPPING",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientScopeRoleMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CLUSTER_EVENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/cluster/jpa/ClusterEventEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "COMPONENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ComponentEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "COMPONENT_CONFIG",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ComponentConfigEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "COMPOSITE_ROLE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/CompositeRoleEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/CredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "DEFAULT_CLIENT_SCOPE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/DefaultClientScopeRealmMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "EVENT_ENTITY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/events/jpa/EventEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FEDERATED_IDENTITY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/FederatedIdentityEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FEDERATED_USER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUser.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_ISSUED_VER_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserIssuedVerifiableCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_CONSENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserConsentEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_CONSENT_CL_SCOPE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserConsentClientScopeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_GROUP_MEMBERSHIP",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserGroupMembershipEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_REQUIRED_ACTION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserRequiredActionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_ROLE_MAPPING",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserRoleMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "FED_USER_VER_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/jpa/entity/FederatedUserVerifiableCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "GROUP_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "GROUP_ROLE_MAPPING",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupRoleMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "IDENTITY_PROVIDER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/IdentityProviderEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "IDENTITY_PROVIDER_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "IDENTITY_PROVIDER_MAPPER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/IdentityProviderMapperEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "IDP_MAPPER_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ISSUED_VER_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/IssuedVerifiableCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "KEYCLOAK_GROUP",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/GroupEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "KEYCLOAK_ROLE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RoleEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "LOGIN_FAILURE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "MIGRATION_MODEL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/MigrationModelEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "OFFLINE_CLIENT_SESSION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentClientSessionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "OFFLINE_USER_SESSION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/session/PersistentUserSessionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ORG",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ORG_DOMAIN",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationDomainEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ORG_INVITATION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OrganizationInvitationEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "OUTBOX_ENTRY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/OutboxEntryEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "POLICY_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "PROTOCOL_MAPPER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/ProtocolMapperEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "PROTOCOL_MAPPER_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REALM",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "REALM_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "REALM_DEFAULT_GROUPS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REALM_ENABLED_EVENT_TYPES",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REALM_EVENTS_LISTENERS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REALM_LOCALIZATIONS",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmLocalizationTextsEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "REALM_REQUIRED_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RequiredCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "REALM_SMTP_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REALM_SUPPORTED_LOCALES",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REDIRECT_URIS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REQUIRED_ACTION_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REQUIRED_ACTION_PROVIDER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RequiredActionProviderEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_POLICY",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "RESOURCE_SCOPE",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "RESOURCE_SERVER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceServerEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_SERVER_PERM_TICKET",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PermissionTicketEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_SERVER_POLICY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PolicyEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_SERVER_RESOURCE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_SERVER_SCOPE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ScopeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "RESOURCE_URIS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "REVOKED_TOKEN",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RevokedTokenEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ROLE_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RoleAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "ROOT_AUTH_SESSION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/authentication/jpa/RootAuthenticationSessionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "SCOPE_MAPPING",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "SCOPE_POLICY",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "SERVER_CONFIG",
+    "model_file": "model/jpa/src/main/java/org/keycloak/storage/configuration/jpa/entity/ServerConfigEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "SINGLE_USE_OBJECT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/singleobject/jpa/SingleUseObjectEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_ATTRIBUTE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserAttributeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_CONSENT",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserConsentEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_CONSENT_CLIENT_SCOPE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserConsentClientScopeEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_ENTITY",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_FEDERATION_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "USER_FEDERATION_MAPPER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserFederationMapperEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_FEDERATION_MAPPER_CONFIG",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "USER_FEDERATION_PROVIDER",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserFederationProviderEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_GROUP_MEMBERSHIP",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserGroupMembershipEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_REQUIRED_ACTION",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserRequiredActionEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_ROLE_MAPPING",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserRoleMappingEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "USER_VER_CREDENTIAL",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserVerifiableCredentialEntity.java",
+    "module": "model",
+    "status": "named"
+   },
+   {
+    "table": "WEB_ORIGINS",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "WORKFLOW_STATE",
+    "model_file": "model/jpa/src/main/java/org/keycloak/models/workflow/WorkflowStateEntity.java",
+    "module": "model",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/KeycloakMain.java",
+   "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/integration/jaxrs/QuarkusKeycloakApplication.java",
+   "services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java"
+  ],
+  "code_files": 3,
+  "loc": 387,
+  "note": "Designated by quarkus/dist/src/main/content/bin/kc.sh. Shell files inside named modules (counted): ['quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/KeycloakMain.java [quarkus]', 'quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/integration/jaxrs/QuarkusKeycloakApplication.java [quarkus]', 'services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java [services]']. Non-test files with a main method by location: {'named': 7, 'residual': 0, 'excluded': 3, 'unmapped': 0}; outside named modules and not excluded: none."
+ },
+ "script": "scripts/smells_gate_jvm.py",
+ "caveats": [
+  "G-3: 74 @Entity files read; @Table(name) gives the table name. Tables named only by @JoinTable, @CollectionTable, or @SecondaryTable have no entity class and are no-model: {\"ASSOCIATED_POLICY\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PolicyEntity.java\", \"AUTHENTICATOR_CONFIG_ENTRY\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/AuthenticatorConfigEntity.java\", \"CLIENT_AUTH_FLOW_BINDINGS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java\", \"CLIENT_NODE_REGISTRATIONS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java\", \"IDENTITY_PROVIDER_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/IdentityProviderEntity.java\", \"IDP_MAPPER_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/IdentityProviderMapperEntity.java\", \"POLICY_CONFIG\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PolicyEntity.java\", \"PROTOCOL_MAPPER_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ProtocolMapperEntity.java\", \"REALM_DEFAULT_GROUPS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java\", \"REALM_ENABLED_EVENT_TYPES\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java\", \"REALM_EVENTS_LISTENERS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java\", \"REALM_SMTP_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java\", \"REALM_SUPPORTED_LOCALES\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmEntity.java\", \"REDIRECT_URIS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java\", \"REQUIRED_ACTION_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/RequiredActionProviderEntity.java\", \"RESOURCE_POLICY\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PolicyEntity.java\", \"RESOURCE_SCOPE\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceEntity.java\", \"RESOURCE_URIS\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/ResourceEntity.java\", \"SCOPE_MAPPING\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java\", \"SCOPE_POLICY\": \"model/jpa/src/main/java/org/keycloak/authorization/jpa/entities/PolicyEntity.java\", \"USER_FEDERATION_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserFederationProviderEntity.java\", \"USER_FEDERATION_MAPPER_CONFIG\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/UserFederationMapperEntity.java\", \"WEB_ORIGINS\": \"model/jpa/src/main/java/org/keycloak/models/jpa/entities/ClientEntity.java\"} (value = the entity file whose annotation names the table).",
+  "G-3: @Entity files in test locations skipped as fixtures: [\"quarkus/tests/integration/src/test-providers/java/com/acme/provider/legacy/jpa/entity/Realm.java\", \"quarkus/tests/integration/src/test-providers/java/org/keycloak/it/jpa/migration/MigrationTestEntity.java\", \"testsuite/integration-arquillian/servers/auth-server/services/testsuite-providers/src/main/java/org/keycloak/testsuite/domainextension/jpa/Company.java\"]",
+  "G-3: single-table inheritance children (no table): []",
+  "G-3: schema source ambiguity. The repository keeps Liquibase changelogs (model/jpa/src/main/resources/META-INF/jpa-changelog-*.xml), but they are incremental per-release files, not a schema dump, so the mapping declarations come first in the rulebook order and were used. The changelogs are not replayed by this script. A separate name-level cross-check (createTable, renameTable, dropTable names over the non-db2 changelogs; recorded in commands.sh) gives the same 97 tables plus JGROUPS_PING, a table that no entity maps and that would be no-model under a changelog reading (98 tables, owned_share 0.7551, same result).",
+  "G-3: Liquibase bookkeeping tables (DATABASECHANGELOG, DATABASECHANGELOGLOCK) are not mapped by any entity, so they never enter the list and nothing had to be excluded.",
+  "G-3: every entity class is in model/jpa, which the map assigns to the single named module model. Gate result: owning_modules below 2, fails with metric-degenerate.",
+  "G-4: the entry point (KeycloakMain) and the root application classes are inside the named modules quarkus and services; the map has no residual module. They are shell by location (Amendment 2)."
+ ]
+}

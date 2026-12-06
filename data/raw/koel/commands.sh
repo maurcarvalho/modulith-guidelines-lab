@@ -136,3 +136,14 @@ grep -rEn "(hasMany|belongsTo|hasOne|morphTo|belongsToMany)\('(App|\\\\App)" wor
 # 7. ISI two-stage sample (seed 20260718), snippets read from source
 python3 data/raw/koel/isi_draw.py     # -> isi-drawn.json + site list
 # classifications logged in data/raw/koel/isi-sample.md (ISI = 6/20 = 0.30)
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Run from the lab root; the clone is read only.
+git -C workdir/koel rev-parse HEAD                 # equals the sha in data/repos.csv
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py koel   # -> data/raw/koel/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history koel
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

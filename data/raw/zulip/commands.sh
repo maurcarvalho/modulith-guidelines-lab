@@ -135,3 +135,15 @@ rg -n '"(zerver|zproject|zilencer|corporate|analytics|confirmation)\.[A-Za-z_.]+
 # guarded-edge audit of core->optional-app import sites (script inline, results in module map):
 # zerver-core->corporate 25 guarded + 5 lazy-unguarded of 30; zerver-core->zilencer 6/6 guarded;
 # zerver-core->analytics 16 top-level + 1 lazy, unguarded; zerver-core->confirmation 26 top-level + 1 lazy, unguarded
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Structure only; the clone is read, never changed. python3.13, stdlib only.
+git -C workdir/zulip rev-parse HEAD   # -> 7b3d58146f52c752c5d8cde3bd4e9ed0cd6daed0 (equals the sha in data/repos.csv)
+git -C workdir/zulip status --porcelain --untracked-files=no   # -> empty
+python3.13 scripts/smells_gate_python.py --selftest
+python3.13 scripts/smells_gate_python.py zulip   # -> data/raw/zulip/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history zulip
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

@@ -292,3 +292,48 @@ Append-only. Any departure from this plan is logged here with date and reason.
      checkers in place (A6); a published oracle with a fixed author budget.
   7. The held-out set no longer claims to replicate prevalence.
   8. Fixed cuts for SC3, DC2, and EV1 and the extra SC4 commit rule were removed.
+- 2026-12-05, before any measurement. Gate procedure and label rulebooks written
+  (`analysis/SMELL-RULEBOOKS.md`), and the structural gates computed. Changes to
+  the gate as first worded, made while writing the procedure and before any
+  value was seen:
+  9. Table ownership also needs at least two owning modules. A schema owned by
+     one module cannot show a cross-owner link (`metric-degenerate`).
+  10. The call-resolution gate is computed after the entry-point instrument (I4)
+      passes calibration, and before any SC3 or DC2 value is inspected. Running
+      an uncalibrated instrument on the corpus for the gate would break the
+      calibrate-first rule. Its sample is call sites whose callee is defined in
+      another file: a site cannot be known to be cross-module before it is
+      resolved. SC3 and DC2 are `pending` in the eligibility table until then.
+  11. The coverage comparison of A3 uses one computation at both time points
+      (procedure G-6), not the frozen coverage value, so the two are like for
+      like. A structural precondition is added: at least 20 linked named-module
+      pairs, the minimum that can hold 10 exposed and 10 unexposed pairs.
+- 2026-12-05, before any measurement. Literature check for A3 and A6.
+  12. Position of H1. File-level studies of Java systems already report that
+      file pairs affected by architectural smells co-change more than clean
+      pairs (Sas et al., SN Computer Science, 2020, 14 systems; Bochicchio et
+      al., Information and Software Technology, 2025). The first also reports
+      that most co-changes are observed before the smell appears. H1 is
+      therefore not claimed as a new association. What this study adds is the
+      module-pair unit, ecosystems beyond Java, a catalog specific to modular
+      monoliths, and a forward window with prior co-change as a control. Given
+      the ordering result above, the prior co-change control is the central
+      term of the model and its coefficient is reported next to the exposure
+      coefficient.
+  13. Candidate external detector for A6: Arcan 2, the tool behind both studies
+      above, reported to analyze Java and C#. It is not yet confirmed: its
+      license terms and whether it runs on the four JVM and .NET repositories
+      are checked first, and the choice is fixed by a further entry here before
+      it runs. If it cannot be used, the comparison is limited to the checkers
+      the repositories already run.
+  14. Gate rules amended after the first gate values and before any detector
+      output (Amendments 1 to 4 of `analysis/SMELL-RULEBOOKS.md`): module
+      assignment uses the matcher each frozen map was measured with; a file at
+      a designated assembly location is shell wherever it sits; a resource
+      class counts as a table's declaring class; four contestable passes
+      (magento2, spree, orchardcore, plausible) are flagged. The gate was
+      recomputed on all 30 repositories. Eligible repositories after the
+      change: 27 for BE2, BE3, SC1, SC4, SC5; 15 for BE1, SC2, EV2, EV3; 13 for
+      DC1, DC3, DC4, DC5, EV1 (before: 11); 24 for BE4 (before: 16). Results on
+      the data-coupling smells are reported with and without the four flagged
+      repositories.

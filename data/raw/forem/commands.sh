@@ -171,3 +171,14 @@ rg -c 'polymorphic:\s*true' workdir/forem/app/models --glob '*.rb' | awk -F: '{s
 python3 scripts/forem_isi_sample.py --sites data/raw/forem/ref-sites.tsv \
   --n 20 --seed 42 --repo workdir/forem
 # -> data/raw/forem/isi-sample.md: contract 0 / model 17 / functional 2 / intrusive 1
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/forem rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py forem   # writes data/raw/forem/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history forem
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

@@ -1,0 +1,1393 @@
+{
+ "repo": "opf/openproject",
+ "sha": "deefa5d02dcc079dd9f184e1560be3d8cee92788",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "migrations replayed by name",
+  "evidence": [
+   "db/migrate",
+   "modules/auth_saml/db/migrate",
+   "modules/backlogs/db/migrate",
+   "modules/bim/db/migrate",
+   "modules/budgets/db/migrate",
+   "modules/calendar/db/migrate",
+   "modules/costs/db/migrate",
+   "modules/documents/db/migrate",
+   "modules/gantt/db/migrate",
+   "modules/github_integration/db/migrate",
+   "modules/gitlab_integration/db/migrate",
+   "modules/grids/db/migrate",
+   "modules/job_status/db/migrate",
+   "modules/ldap_departments/db/migrate",
+   "modules/ldap_groups/db/migrate",
+   "modules/meeting/db/migrate",
+   "modules/my_page/db/migrate",
+   "modules/openid_connect/db/migrate",
+   "modules/overviews/db/migrate",
+   "modules/recaptcha/db/migrate",
+   "modules/reporting/db/migrate",
+   "modules/resource_management/db/migrate",
+   "modules/storages/db/migrate",
+   "modules/two_factor_authentication/db/migrate",
+   "modules/webhooks/db/migrate",
+   "modules/wikis/db/migrate"
+  ],
+  "tables_total": 204,
+  "owned_named": 69,
+  "residual": 114,
+  "no_model": 21,
+  "unmapped": 0,
+  "owned_share": 0.3382,
+  "owning_modules": 21,
+  "excluded_bookkeeping": [
+   "good_job_batches",
+   "good_job_executions",
+   "good_job_processes",
+   "good_job_settings",
+   "good_jobs",
+   "sessions"
+  ],
+  "tables": [
+   {
+    "table": "announcements",
+    "model_file": "app/models/announcement.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "attachable_journals",
+    "model_file": "app/models/journal/attachable_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "attachment_journals",
+    "model_file": "app/models/journal/attachment_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "attachments",
+    "model_file": "app/models/attachment.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "attribute_help_texts",
+    "model_file": "app/models/attribute_help_text.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "auth_providers",
+    "model_file": "app/models/auth_provider.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "autologin_session_links",
+    "model_file": "app/models/sessions/autologin_session_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "backlog_buckets",
+    "model_file": "modules/backlogs/app/models/backlog_bucket.rb",
+    "module": "backlogs",
+    "status": "named"
+   },
+   {
+    "table": "backlog_excluded_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "bcf_comments",
+    "model_file": "modules/bim/app/models/bim/bcf/comment.rb",
+    "module": "bim",
+    "status": "named"
+   },
+   {
+    "table": "bcf_issues",
+    "model_file": "modules/bim/app/models/bim/bcf/issue.rb",
+    "module": "bim",
+    "status": "named"
+   },
+   {
+    "table": "bcf_viewpoints",
+    "model_file": "modules/bim/app/models/bim/bcf/viewpoint.rb",
+    "module": "bim",
+    "status": "named"
+   },
+   {
+    "table": "budget_journals",
+    "model_file": "modules/budgets/app/models/journal/budget_journal.rb",
+    "module": "budgets",
+    "status": "named"
+   },
+   {
+    "table": "budgets",
+    "model_file": "modules/budgets/app/models/budget.rb",
+    "module": "budgets",
+    "status": "named"
+   },
+   {
+    "table": "calculated_value_errors",
+    "model_file": "app/models/calculated_value_error.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "categories",
+    "model_file": "app/models/category.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "changes",
+    "model_file": "app/models/change.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "changeset_journals",
+    "model_file": "app/models/journal/changeset_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "changesets",
+    "model_file": "app/models/changeset.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "changesets_work_packages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "colors",
+    "model_file": "app/models/color.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "comments",
+    "model_file": "app/models/comment.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "cost_entries",
+    "model_file": "modules/costs/app/models/cost_entry.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "cost_queries",
+    "model_file": "modules/reporting/app/models/cost_query.rb",
+    "module": "reporting",
+    "status": "named"
+   },
+   {
+    "table": "cost_types",
+    "model_file": "modules/costs/app/models/cost_type.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "cost_types_projects",
+    "model_file": "modules/costs/app/models/cost_types_project.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "custom_actions",
+    "model_file": "app/models/custom_action.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_actions_projects",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "custom_actions_roles",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "custom_actions_statuses",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "custom_actions_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "custom_comment_journals",
+    "model_file": "app/models/journal/custom_comment_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_comments",
+    "model_file": "app/models/custom_comment.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_field_sections",
+    "model_file": "app/models/custom_field_section.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_fields",
+    "model_file": "app/models/custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_fields_projects",
+    "model_file": "app/models/custom_fields_project.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_fields_roles",
+    "model_file": "app/models/custom_fields_role.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_fields_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "custom_options",
+    "model_file": "app/models/custom_option.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_styles",
+    "model_file": "app/models/custom_style.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "custom_values",
+    "model_file": "app/models/custom_value.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "customizable_journals",
+    "model_file": "app/models/journal/customizable_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "deploy_status_checks",
+    "model_file": "modules/github_integration/app/models/deploy_status_check.rb",
+    "module": "github_integration",
+    "status": "named"
+   },
+   {
+    "table": "deploy_targets",
+    "model_file": "modules/github_integration/app/models/deploy_target.rb",
+    "module": "github_integration",
+    "status": "named"
+   },
+   {
+    "table": "design_colors",
+    "model_file": "app/models/design_color.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "document_journals",
+    "model_file": "modules/documents/app/models/journal/document_journal.rb",
+    "module": "documents",
+    "status": "named"
+   },
+   {
+    "table": "document_types",
+    "model_file": "modules/documents/app/models/document_type.rb",
+    "module": "documents",
+    "status": "named"
+   },
+   {
+    "table": "documents",
+    "model_file": "modules/documents/app/models/document.rb",
+    "module": "documents",
+    "status": "named"
+   },
+   {
+    "table": "done_statuses_for_project",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "emoji_reactions",
+    "model_file": "app/models/emoji_reaction.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "enabled_modules",
+    "model_file": "app/models/enabled_module.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "enterprise_tokens",
+    "model_file": "app/models/enterprise_token.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "enumerations",
+    "model_file": "app/models/enumeration.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "export_settings",
+    "model_file": "app/models/export_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "exports",
+    "model_file": "app/models/export.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "favorites",
+    "model_file": "app/models/favorite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "file_links",
+    "model_file": "modules/storages/app/models/storages/file_link.rb",
+    "module": "storages",
+    "status": "named"
+   },
+   {
+    "table": "forums",
+    "model_file": "app/models/forum.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "friendly_id_slugs",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "github_check_runs",
+    "model_file": "modules/github_integration/app/models/github_check_run.rb",
+    "module": "github_integration",
+    "status": "named"
+   },
+   {
+    "table": "github_pull_requests",
+    "model_file": "modules/github_integration/app/models/github_pull_request.rb",
+    "module": "github_integration",
+    "status": "named"
+   },
+   {
+    "table": "github_pull_requests_work_packages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "github_users",
+    "model_file": "modules/github_integration/app/models/github_user.rb",
+    "module": "github_integration",
+    "status": "named"
+   },
+   {
+    "table": "gitlab_issues",
+    "model_file": "modules/gitlab_integration/app/models/gitlab_issue.rb",
+    "module": "gitlab_integration",
+    "status": "named"
+   },
+   {
+    "table": "gitlab_issues_work_packages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "gitlab_merge_requests",
+    "model_file": "modules/gitlab_integration/app/models/gitlab_merge_request.rb",
+    "module": "gitlab_integration",
+    "status": "named"
+   },
+   {
+    "table": "gitlab_merge_requests_work_packages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "gitlab_pipelines",
+    "model_file": "modules/gitlab_integration/app/models/gitlab_pipeline.rb",
+    "module": "gitlab_integration",
+    "status": "named"
+   },
+   {
+    "table": "gitlab_users",
+    "model_file": "modules/gitlab_integration/app/models/gitlab_user.rb",
+    "module": "gitlab_integration",
+    "status": "named"
+   },
+   {
+    "table": "grid_widgets",
+    "model_file": "modules/grids/app/models/grids/widget.rb",
+    "module": "grids",
+    "status": "named"
+   },
+   {
+    "table": "grids",
+    "model_file": "modules/grids/app/models/grids/grid.rb",
+    "module": "grids",
+    "status": "named"
+   },
+   {
+    "table": "group_details",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_users",
+    "model_file": "app/models/group_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "health_reports",
+    "model_file": "app/models/health_report.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "hierarchical_item_hierarchies",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "hierarchical_items",
+    "model_file": "app/models/custom_field/hierarchy/item.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ical_token_query_assignments",
+    "model_file": "modules/calendar/app/models/ical_token_query_assignment.rb",
+    "module": "calendar",
+    "status": "named"
+   },
+   {
+    "table": "ifc_models",
+    "model_file": "modules/bim/app/models/bim/ifc_models/ifc_model.rb",
+    "module": "bim",
+    "status": "named"
+   },
+   {
+    "table": "jira_fields",
+    "model_file": "app/models/import/jira_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_import_transitions",
+    "model_file": "app/models/import/jira_import_transition.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_imports",
+    "model_file": "app/models/import/jira_import.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_issue_types",
+    "model_file": "app/models/import/jira_issue_type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_issues",
+    "model_file": "app/models/import/jira_issue.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_open_project_references",
+    "model_file": "app/models/import/jira_open_project_reference.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_priorities",
+    "model_file": "app/models/import/jira_priority.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_project_types",
+    "model_file": "app/models/import/jira_project_type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_projects",
+    "model_file": "app/models/import/jira_project.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_status_categories",
+    "model_file": "app/models/import/jira_status_category.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_statuses",
+    "model_file": "app/models/import/jira_status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jira_users",
+    "model_file": "app/models/import/jira_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "jiras",
+    "model_file": "app/models/import/jira.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "job_statuses",
+    "model_file": "modules/job_status/app/models/job_status/status.rb",
+    "module": "job_status",
+    "status": "named"
+   },
+   {
+    "table": "journals",
+    "model_file": "app/models/journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "labor_budget_items",
+    "model_file": "modules/budgets/app/models/labor_budget_item.rb",
+    "module": "budgets",
+    "status": "named"
+   },
+   {
+    "table": "last_project_folders",
+    "model_file": "modules/storages/app/models/storages/last_project_folder.rb",
+    "module": "storages",
+    "status": "named"
+   },
+   {
+    "table": "ldap_auth_sources",
+    "model_file": "app/models/ldap_auth_source.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ldap_departments_memberships",
+    "model_file": "modules/ldap_departments/app/models/ldap_departments/membership.rb",
+    "module": "ldap_departments",
+    "status": "named"
+   },
+   {
+    "table": "ldap_departments_synchronized_departments",
+    "model_file": "modules/ldap_departments/app/models/ldap_departments/synchronized_department.rb",
+    "module": "ldap_departments",
+    "status": "named"
+   },
+   {
+    "table": "ldap_departments_synchronized_trees",
+    "model_file": "modules/ldap_departments/app/models/ldap_departments/synchronized_tree.rb",
+    "module": "ldap_departments",
+    "status": "named"
+   },
+   {
+    "table": "ldap_groups_memberships",
+    "model_file": "modules/ldap_groups/app/models/ldap_groups/membership.rb",
+    "module": "ldap_groups",
+    "status": "named"
+   },
+   {
+    "table": "ldap_groups_synchronized_filters",
+    "model_file": "modules/ldap_groups/app/models/ldap_groups/synchronized_filter.rb",
+    "module": "ldap_groups",
+    "status": "named"
+   },
+   {
+    "table": "ldap_groups_synchronized_groups",
+    "model_file": "modules/ldap_groups/app/models/ldap_groups/synchronized_group.rb",
+    "module": "ldap_groups",
+    "status": "named"
+   },
+   {
+    "table": "material_budget_items",
+    "model_file": "modules/budgets/app/models/material_budget_item.rb",
+    "module": "budgets",
+    "status": "named"
+   },
+   {
+    "table": "mcp_configurations",
+    "model_file": "app/models/mcp_configuration.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "meeting_agenda_item_journals",
+    "model_file": "modules/meeting/app/models/journal/meeting_agenda_item_journal.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_agenda_items",
+    "model_file": "modules/meeting/app/models/meeting_agenda_item.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_content_journals",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_contents",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_journals",
+    "model_file": "modules/meeting/app/models/journal/meeting_journal.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_outcomes",
+    "model_file": "modules/meeting/app/models/meeting_outcome.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_participant_journals",
+    "model_file": "modules/meeting/app/models/journal/meeting_participant_journal.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_participants",
+    "model_file": "modules/meeting/app/models/meeting_participant.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_sections",
+    "model_file": "modules/meeting/app/models/meeting_section.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meetings",
+    "model_file": "modules/meeting/app/models/meeting.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "member_roles",
+    "model_file": "app/models/member_role.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "members",
+    "model_file": "app/models/member.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "menu_items",
+    "model_file": "app/models/menu_item.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "message_journals",
+    "model_file": "app/models/journal/message_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "messages",
+    "model_file": "app/models/message.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "news",
+    "model_file": "app/models/news.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "news_journals",
+    "model_file": "app/models/journal/news_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "non_working_days",
+    "model_file": "app/models/non_working_day.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notification_settings",
+    "model_file": "app/models/notification_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notifications",
+    "model_file": "app/models/notification.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "oauth_access_grants",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "oauth_access_tokens",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "oauth_applications",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "oauth_client_tokens",
+    "model_file": "app/models/oauth_client_token.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "oauth_clients",
+    "model_file": "app/models/oauth_client.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "oidc_group_links",
+    "model_file": "modules/openid_connect/app/models/openid_connect/group_link.rb",
+    "module": "openid_connect",
+    "status": "named"
+   },
+   {
+    "table": "oidc_group_memberships",
+    "model_file": "modules/openid_connect/app/models/openid_connect/group_membership.rb",
+    "module": "openid_connect",
+    "status": "named"
+   },
+   {
+    "table": "oidc_user_session_links",
+    "model_file": "modules/openid_connect/app/models/openid_connect/user_session_link.rb",
+    "module": "openid_connect",
+    "status": "named"
+   },
+   {
+    "table": "oidc_user_tokens",
+    "model_file": "modules/openid_connect/app/models/openid_connect/user_token.rb",
+    "module": "openid_connect",
+    "status": "named"
+   },
+   {
+    "table": "ordered_persisted_query_entities",
+    "model_file": "app/models/ordered_persisted_query_entity.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ordered_work_packages",
+    "model_file": "app/models/ordered_work_package.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "paper_trail_audits",
+    "model_file": "app/models/paper_trail_audit.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "persisted_queries",
+    "model_file": "app/models/persisted_query.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "persisted_views",
+    "model_file": "app/models/persisted_view.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_custom_field_project_mappings",
+    "model_file": "app/models/project_custom_field_project_mapping.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_custom_field_type_mappings",
+    "model_file": "app/models/project_custom_field_type_mapping.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_journals",
+    "model_file": "app/models/journal/project_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_phase_definitions",
+    "model_file": "app/models/project/phase_definition.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_phase_journals",
+    "model_file": "app/models/journal/project_phase_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_phases",
+    "model_file": "app/models/project/phase.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_queries",
+    "model_file": "app/models/project_query.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "project_storages",
+    "model_file": "modules/storages/app/models/storages/project_storage.rb",
+    "module": "storages",
+    "status": "named"
+   },
+   {
+    "table": "projects",
+    "model_file": "app/models/project.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "projects_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "queries",
+    "model_file": "app/models/query.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "rates",
+    "model_file": "modules/costs/app/models/rate.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "recaptcha_entries",
+    "model_file": "modules/recaptcha/app/models/recaptcha/entry.rb",
+    "module": "recaptcha",
+    "status": "named"
+   },
+   {
+    "table": "recurring_meeting_interim_responses",
+    "model_file": "modules/meeting/app/models/recurring_meeting_interim_response.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "recurring_meetings",
+    "model_file": "modules/meeting/app/models/recurring_meeting.rb",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "relations",
+    "model_file": "app/models/relation.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reminder_notifications",
+    "model_file": "app/models/reminder_notification.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reminders",
+    "model_file": "app/models/reminder.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "remote_identities",
+    "model_file": "app/models/remote_identity.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "repositories",
+    "model_file": "app/models/repository.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "resource_allocation_journals",
+    "model_file": "modules/resource_management/app/models/journal/resource_allocation_journal.rb",
+    "module": "resource_management",
+    "status": "named"
+   },
+   {
+    "table": "resource_allocations",
+    "model_file": "modules/resource_management/app/models/resource_allocation.rb",
+    "module": "resource_management",
+    "status": "named"
+   },
+   {
+    "table": "role_permissions",
+    "model_file": "app/models/role_permission.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "roles",
+    "model_file": "app/models/role.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "scim_clients",
+    "model_file": "app/models/scim_client.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "service_account_associations",
+    "model_file": "app/models/service_account_association.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "settings",
+    "model_file": "app/models/setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "sprint_goals",
+    "model_file": "modules/backlogs/app/models/sprint_goal.rb",
+    "module": "backlogs",
+    "status": "named"
+   },
+   {
+    "table": "sprints",
+    "model_file": "modules/backlogs/app/models/sprint.rb",
+    "module": "backlogs",
+    "status": "named"
+   },
+   {
+    "table": "statuses",
+    "model_file": "app/models/status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "storages",
+    "model_file": "modules/storages/app/models/storages/storage.rb",
+    "module": "storages",
+    "status": "named"
+   },
+   {
+    "table": "storages_file_links_journals",
+    "model_file": "app/models/journal/storable_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "subproject_template_assignments",
+    "model_file": "app/models/subproject_template_assignment.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "time_entries",
+    "model_file": "modules/costs/app/models/time_entry.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "time_entry_activities_projects",
+    "model_file": "modules/costs/app/models/time_entry_activities_project.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "time_entry_journals",
+    "model_file": "modules/costs/app/models/journal/time_entry_journal.rb",
+    "module": "costs",
+    "status": "named"
+   },
+   {
+    "table": "tokens",
+    "model_file": "app/models/token/base.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "two_factor_authentication_devices",
+    "model_file": "modules/two_factor_authentication/app/models/two_factor_authentication/device.rb",
+    "module": "two_factor_authentication",
+    "status": "named"
+   },
+   {
+    "table": "type_configuration_links",
+    "model_file": "app/models/type/configuration_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "types",
+    "model_file": "app/models/type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_auth_provider_links",
+    "model_file": "app/models/user_auth_provider_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_non_working_times",
+    "model_file": "app/models/user_non_working_time.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_passwords",
+    "model_file": "app/models/user_password.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_preferences",
+    "model_file": "app/models/user_preference.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_working_hours",
+    "model_file": "app/models/user_working_hours.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "users",
+    "model_file": "app/models/principal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "versions",
+    "model_file": "app/models/version.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "views",
+    "model_file": "app/models/view.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "watchers",
+    "model_file": "app/models/watcher.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "webhooks_events",
+    "model_file": "modules/webhooks/app/models/webhooks/event.rb",
+    "module": "webhooks",
+    "status": "named"
+   },
+   {
+    "table": "webhooks_logs",
+    "model_file": "modules/webhooks/app/models/webhooks/log.rb",
+    "module": "webhooks",
+    "status": "named"
+   },
+   {
+    "table": "webhooks_projects",
+    "model_file": "modules/webhooks/app/models/webhooks/project.rb",
+    "module": "webhooks",
+    "status": "named"
+   },
+   {
+    "table": "webhooks_webhooks",
+    "model_file": "modules/webhooks/app/models/webhooks/webhook.rb",
+    "module": "webhooks",
+    "status": "named"
+   },
+   {
+    "table": "wiki_page_journals",
+    "model_file": "app/models/journal/wiki_page_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "wiki_page_links",
+    "model_file": "modules/wikis/app/models/wikis/page_link.rb",
+    "module": "wikis",
+    "status": "named"
+   },
+   {
+    "table": "wiki_pages",
+    "model_file": "app/models/wiki_page.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "wiki_providers",
+    "model_file": "modules/wikis/app/models/wikis/provider.rb",
+    "module": "wikis",
+    "status": "named"
+   },
+   {
+    "table": "wiki_redirects",
+    "model_file": "app/models/wiki_redirect.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "wikis",
+    "model_file": "app/models/wiki.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "work_package_hierarchies",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "work_package_journals",
+    "model_file": "app/models/journal/work_package_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "work_package_semantic_aliases",
+    "model_file": "app/models/work_package_semantic_alias.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "work_package_version_journals",
+    "model_file": "app/models/journal/work_package_version_journal.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "work_package_versions",
+    "model_file": "app/models/work_package_version.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "work_packages",
+    "model_file": "app/models/work_package.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "workflows",
+    "model_file": "app/models/workflow.rb",
+    "module": "core",
+    "status": "residual"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "config/application.rb",
+   "config/environments/demo.rb",
+   "config/environments/development.rb",
+   "config/environments/production.rb",
+   "config/environments/test.rb",
+   "config/environments/test_pgsql.rb",
+   "config/initializers/00-load_plugins.rb",
+   "config/initializers/02-secret_key_base_check.rb",
+   "config/initializers/03-db_check.rb",
+   "config/initializers/04-null_db_fallback.rb",
+   "config/initializers/05-check_db_encoding.rb",
+   "config/initializers/06-pending_migrations_check.rb",
+   "config/initializers/10-load_patches.rb",
+   "config/initializers/30-open_project_loading.rb",
+   "config/initializers/activity.rb",
+   "config/initializers/acts_as_favoritable.rb",
+   "config/initializers/acts_as_watchable.rb",
+   "config/initializers/airbrake.rb",
+   "config/initializers/application_controller_renderer.rb",
+   "config/initializers/appsignal.rb",
+   "config/initializers/assets.rb",
+   "config/initializers/authentication_stages.rb",
+   "config/initializers/backtrace_silencers.rb",
+   "config/initializers/bcrypt.rb",
+   "config/initializers/bullet.rb",
+   "config/initializers/carrierwave.rb",
+   "config/initializers/content_security_policy.rb",
+   "config/initializers/cookies_serializer.rb",
+   "config/initializers/cronjobs.rb",
+   "config/initializers/custom_deprecators.rb",
+   "config/initializers/custom_field_format.rb",
+   "config/initializers/database_pool_size.rb",
+   "config/initializers/doorkeeper.rb",
+   "config/initializers/ee_token.rb",
+   "config/initializers/enforce_isolation_level.rb",
+   "config/initializers/export_formats.rb",
+   "config/initializers/feature_decisions.rb",
+   "config/initializers/filter_parameter_logging.rb",
+   "config/initializers/friendly_id.rb",
+   "config/initializers/good_job_dashboard.rb",
+   "config/initializers/grape.rb",
+   "config/initializers/grape_logging.rb",
+   "config/initializers/health_checks.rb",
+   "config/initializers/homescreen.rb",
+   "config/initializers/i18n-js.rb",
+   "config/initializers/i18n.rb",
+   "config/initializers/inflections.rb",
+   "config/initializers/inplace_edit_fields.rb",
+   "config/initializers/instrumentation.rb",
+   "config/initializers/jwt.rb",
+   "config/initializers/log_slow_sql_queries.rb",
+   "config/initializers/lograge.rb",
+   "config/initializers/lookbook.rb",
+   "config/initializers/mcp.rb",
+   "config/initializers/menus.rb",
+   "config/initializers/meta_tags.rb",
+   "config/initializers/mime_types.rb",
+   "config/initializers/mini_magick.rb",
+   "config/initializers/module_handler.rb",
+   "config/initializers/new_framework_defaults_7_0.rb",
+   "config/initializers/new_framework_defaults_7_1.rb",
+   "config/initializers/new_framework_defaults_7_2.rb",
+   "config/initializers/new_framework_defaults_8_0.rb",
+   "config/initializers/new_framework_defaults_8_1.rb",
+   "config/initializers/omniauth.rb",
+   "config/initializers/opentelemetry.rb",
+   "config/initializers/pagy.rb",
+   "config/initializers/paper_trail.rb",
+   "config/initializers/permissions.rb",
+   "config/initializers/permissions_policy.rb",
+   "config/initializers/plaintext.rb",
+   "config/initializers/postgresql_timestamp.rb",
+   "config/initializers/primer_forms.rb",
+   "config/initializers/rack-attack.rb",
+   "config/initializers/rack-cors.rb",
+   "config/initializers/rack_profiler.rb",
+   "config/initializers/rack_timeout.rb",
+   "config/initializers/rails_footnotes.rb",
+   "config/initializers/register_mail_interceptors.rb",
+   "config/initializers/register_renderer.rb",
+   "config/initializers/register_views.rb",
+   "config/initializers/replace_references_service.rb",
+   "config/initializers/retry_failed_jobs_with_name_error.rb",
+   "config/initializers/scimitar.rb",
+   "config/initializers/search.rb",
+   "config/initializers/session_store.rb",
+   "config/initializers/statesman.rb",
+   "config/initializers/sti_eager_load.rb",
+   "config/initializers/store_attribute.rb",
+   "config/initializers/subscribe_listeners.rb",
+   "config/initializers/suppress_routing_error_logs.rb",
+   "config/initializers/text_formatting.rb",
+   "config/initializers/turbo_stream_actions.rb",
+   "config/initializers/user_invitation.rb",
+   "config/initializers/view_component.rb",
+   "config/initializers/warden.rb",
+   "config/initializers/wrap_parameters.rb",
+   "config/initializers/zeitwerk.rb",
+   "config/routes.rb"
+  ],
+  "code_files": 99,
+  "loc": 3902,
+  "note": "Shell locations of G-4 searched under every directory that holds config/application.rb outside test and vendor directories: .."
+ },
+ "script": "scripts/smells_gate_rails.py",
+ "caveats": [
+  "No schema dump is kept in the repository. Table list = 230 migration files replayed in file-name order (create_table, create_join_table, rename_table, drop_table; `down` bodies skipped). G-3 step 2 lists mapping declarations before migrations; an ActiveRecord class declares no table (columns are read from the database at run time), so that source was treated as absent on Rails. Under the other reading (table list = tables of the model classes) no_model would be 0 by construction and tables_total would be 190 before bookkeeping exclusions.",
+  "Squashed migrations create tables through Tables::<Name> classes; each reference in a migration file is replayed as a create of the underscored class name.",
+  "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
+  "6 model-derived table names are absent from the table list (tableless or view-backed classes, classes over tables of another database, or naming the conventions do not capture): actions, capabilities, days, enterprise_trials, form_models, scheduled_meetings",
+  "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."
+ ]
+}

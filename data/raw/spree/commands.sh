@@ -219,3 +219,14 @@ print(res["contract_stability"])   # 0.9836
 PYEOF
 git -C workdir/spree worktree remove /tmp/spree-v540 --force
 git -C workdir/spree worktree remove /tmp/spree-v550 --force
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/spree rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py spree   # writes data/raw/spree/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history spree
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

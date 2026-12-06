@@ -1,0 +1,290 @@
+{
+ "repo": "strapi/strapi",
+ "sha": "878314aff3a80bfd0671ab10875193bf4def82ca",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "schema-declarations (Strapi content-type schemas and database models; link tables derived from relation attributes)",
+  "evidence": [
+   "packages/core/core/src/utils/transform-content-types-to-models.ts",
+   "packages/core/database/src/metadata/relations.ts",
+   "packages/core/core/src/loaders/plugins/index.ts"
+  ],
+  "tables_total": 40,
+  "owned_named": 24,
+  "residual": 0,
+  "no_model": 16,
+  "unmapped": 0,
+  "owned_share": 0.6,
+  "owning_modules": 8,
+  "excluded_bookkeeping": [
+   "strapi_migrations (migration history of user migrations; packages/core/database/src/migrations/users.ts)",
+   "strapi_migrations_internal (migration history of internal migrations; packages/core/database/src/migrations/internal.ts)",
+   "strapi_database_schema (schema snapshot used by the schema synchronizer; packages/core/database/src/schema/storage.ts)"
+  ],
+  "tables": [
+   {
+    "table": "admin_permissions",
+    "model_file": "packages/core/admin/server/src/content-types/Permission.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "admin_permissions_api_token_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "admin_permissions_role_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "admin_roles",
+    "model_file": "packages/core/admin/server/src/content-types/Role.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "admin_users",
+    "model_file": "packages/core/admin/server/src/content-types/User.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "admin_users_roles_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "files",
+    "model_file": "packages/core/upload/server/src/content-types/file.ts",
+    "module": "upload",
+    "status": "named"
+   },
+   {
+    "table": "files_folder_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "files_related_mph",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "i18n_locale",
+    "model_file": "packages/plugins/i18n/server/src/content-types/locale/schema.json",
+    "module": "plugin-i18n",
+    "status": "named"
+   },
+   {
+    "table": "strapi_ai_localization_jobs",
+    "model_file": "packages/plugins/i18n/server/src/models/ai-localization-job.ts",
+    "module": "plugin-i18n",
+    "status": "named"
+   },
+   {
+    "table": "strapi_ai_metadata_jobs",
+    "model_file": "packages/core/upload/server/src/models/ai-metadata-job.ts",
+    "module": "upload",
+    "status": "named"
+   },
+   {
+    "table": "strapi_api_token_permissions",
+    "model_file": "packages/core/admin/server/src/content-types/api-token-permission.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_api_token_permissions_token_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_api_tokens",
+    "model_file": "packages/core/admin/server/src/content-types/api-token.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_api_tokens_admin_user_owner_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_audit_logs",
+    "model_file": "packages/core/admin/ee/server/src/audit-logs/content-types/audit-log.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_audit_logs_user_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_core_store_settings",
+    "model_file": "packages/core/core/src/services/core-store.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "strapi_history_versions",
+    "model_file": "packages/core/content-manager/server/src/history/models/history-version.ts",
+    "module": "content-manager",
+    "status": "named"
+   },
+   {
+    "table": "strapi_release_actions",
+    "model_file": "packages/core/content-releases/server/src/content-types/release-action/schema.ts",
+    "module": "content-releases",
+    "status": "named"
+   },
+   {
+    "table": "strapi_release_actions_release_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_releases",
+    "model_file": "packages/core/content-releases/server/src/content-types/release/schema.ts",
+    "module": "content-releases",
+    "status": "named"
+   },
+   {
+    "table": "strapi_sessions",
+    "model_file": "packages/core/admin/server/src/content-types/session.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_transfer_token_permissions",
+    "model_file": "packages/core/admin/server/src/content-types/transfer-token-permission.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_transfer_token_permissions_token_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_transfer_tokens",
+    "model_file": "packages/core/admin/server/src/content-types/transfer-token.ts",
+    "module": "admin",
+    "status": "named"
+   },
+   {
+    "table": "strapi_webhooks",
+    "model_file": "packages/core/core/src/services/webhook-store.ts",
+    "module": "core",
+    "status": "named"
+   },
+   {
+    "table": "strapi_workflows",
+    "model_file": "packages/core/review-workflows/server/src/content-types/workflow/index.ts",
+    "module": "review-workflows",
+    "status": "named"
+   },
+   {
+    "table": "strapi_workflows_stage_required_to_publish_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_workflows_stages",
+    "model_file": "packages/core/review-workflows/server/src/content-types/workflow-stage/index.ts",
+    "module": "review-workflows",
+    "status": "named"
+   },
+   {
+    "table": "strapi_workflows_stages_permissions_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "strapi_workflows_stages_workflow_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "up_permissions",
+    "model_file": "packages/plugins/users-permissions/server/content-types/permission/index.js",
+    "module": "plugin-users-permissions",
+    "status": "named"
+   },
+   {
+    "table": "up_permissions_role_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "up_roles",
+    "model_file": "packages/plugins/users-permissions/server/content-types/role/index.js",
+    "module": "plugin-users-permissions",
+    "status": "named"
+   },
+   {
+    "table": "up_users",
+    "model_file": "packages/plugins/users-permissions/server/content-types/user/index.js",
+    "module": "plugin-users-permissions",
+    "status": "named"
+   },
+   {
+    "table": "up_users_role_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "upload_folders",
+    "model_file": "packages/core/upload/server/src/content-types/folder.ts",
+    "module": "upload",
+    "status": "named"
+   },
+   {
+    "table": "upload_folders_parent_lnk",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "packages/core/strapi/bin/strapi.js",
+   "packages/core/strapi/src/index.ts",
+   "packages/core/core/src/Strapi.ts",
+   "packages/core/core/src/index.ts"
+  ],
+  "code_files": 4,
+  "loc": 494,
+  "note": "Candidates at the Node and TypeScript shell locations: packages/core/strapi/bin/strapi.js (server entry file (executable)); packages/core/strapi/src/index.ts (index.ts of the backend package); packages/core/core/src/Strapi.ts (root application module (Strapi class)); packages/core/core/src/index.ts (index.ts of the core package); examples/getstarted/src/index.js (entry file of an example host application); examples/kitchensink-ts/src/index.ts (entry file of an example host application); examples/complex/src/index.ts (entry file of an example host application); examples/empty/src/index.ts (entry file of an example host application). Not shell: examples/getstarted/src/index.js (entry file of an example host application; excluded by the module map, 18 lines of code); examples/kitchensink-ts/src/index.ts (entry file of an example host application; excluded by the module map, 5 lines of code); examples/complex/src/index.ts (entry file of an example host application; excluded by the module map, 4 lines of code); examples/empty/src/index.ts (entry file of an example host application; excluded by the module map, 4 lines of code). Shell files inside a named module (counted): packages/core/strapi/bin/strapi.js ('strapi'); packages/core/strapi/src/index.ts ('strapi'); packages/core/core/src/Strapi.ts ('core'); packages/core/core/src/index.ts ('core')."
+ },
+ "script": "scripts/smells_gate_tsjs_b.py",
+ "caveats": [
+  "Tables are declared by schema objects, not classes. A schema object is an object literal (or a schema.json file) with an 'attributes' object and a top-level 'collectionName', a top-level 'tableName', or an 'info.singularName'. The file holding it is treated as the model, entity, or schema class file of the rulebook.",
+  "Only the tables of the framework's own modules are listed (admin, upload, content releases, review workflows, internationalization, users and permissions, and core stores). Tables of an adopter's content types do not exist in this repository. The example content types under packages/cli/create-strapi-app/templates are scaffolding data for new projects and were not counted.",
+  "Link tables are not declared by name. Strapi derives them at start-up from relation attributes (packages/core/database/src/metadata/relations.ts). The script lists one 'no-model' table per relation attribute that the owning-side rules of that file turn into a join table, named <table>_<attribute>_lnk (or _mph for a morphToMany attribute, <table>_cmps for component attributes). Only the relation kind and the presence of mappedBy, inversedBy, useJoinTable and joinTable were read; the target of a relation was not read.",
+  "Attributes that other modules add to a content type at run time (creator fields, review-workflow stage and assignee fields on an adopter's content types) are not in the schema files and produce no listed table.",
+  "The nested 'collectionName' on the roles attribute of the admin user schema is not a top-level table declaration and was ignored.",
+  "strapi_sessions (admin sessions) and strapi_core_store_settings are first-party tables of named modules, not tables kept by a third-party framework, and are kept.",
+  "Shell: Strapi is distributed as packages; the adopter creates the host project. The executable and the root Strapi class, which loads and assembles the modules, ship in the repository inside named modules and are shell by location (Amendment 2). The example applications under examples/ are excluded by the frozen map and are not counted."
+ ]
+}

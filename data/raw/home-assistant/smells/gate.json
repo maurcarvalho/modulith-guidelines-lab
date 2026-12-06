@@ -1,0 +1,120 @@
+{
+ "repo": "home-assistant/core",
+ "sha": "57c3b9fc31a609ae1d4028f412b127fd492d6e49",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations: SQLAlchemy declarative models",
+  "evidence": [
+   "homeassistant/components/recorder/db_schema.py"
+  ],
+  "tables_total": 13,
+  "owned_named": 13,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 1,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "event_data",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "event_types",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "events",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "migration_changes",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "recorder_runs",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "schema_changes",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "state_attributes",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "states",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "states_meta",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "statistics",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "statistics_meta",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "statistics_runs",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   },
+   {
+    "table": "statistics_short_term",
+    "model_file": "homeassistant/components/recorder/db_schema.py",
+    "module": "recorder",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "homeassistant/bootstrap.py"
+  ],
+  "code_files": 1,
+  "loc": 808,
+  "note": ""
+ },
+ "script": "scripts/smells_gate_python.py",
+ "caveats": [
+  "Shell: not a Django project. The only Python shell location that applies is the top-level application factory, read as homeassistant/bootstrap.py (async_setup_hass builds the application object and loads the integrations). The process entry point homeassistant/__main__.py and homeassistant/runner.py are not on the Python location list and are not counted; this is a rule ambiguity. All three files sit in the residual module.",
+  "Bookkeeping: the recorder tables schema_changes and migration_changes hold migration history but are declared by first-party model classes, not by a framework, so they are kept in the table list.",
+  "The frozen graph was sampled; the table list is the full schema (G-3 rule 6).",
+  "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the values would be owned_named=13, residual=0, unmapped=0, owned_share=1.0, owning_modules=1 (identical).",
+  "Model discovery is static (ast): top-level classes only; 0 abstract, 0 proxy, and 0 unmanaged model classes declare no table; 148 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
+  "Table name declared more than once, first declaration kept: events, states.",
+  "335 files use syntax newer than the interpreter that runs this script and were not parsed. Of these, files whose text contains a table declaration marker (__tablename__ or models.Model): none.",
+  "Shell loc counts non-blank lines that do not start with a comment marker; docstrings count as code."
+ ]
+}

@@ -152,3 +152,15 @@ grep -c "Router," packages/trpc/server/router.ts                                
 
 # 19. ISI two-stage sample (seed 20260718, n=20 over 5189 sites / 39 pairs)
 python3 scripts/documenso_isi_sample.py   # -> site list; log in data/raw/documenso/isi-sample.md
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; files are read from the pinned tree, the clone is not modified.
+# git -C workdir/documenso rev-parse HEAD                                   # equals the sha in data/repos.csv
+# python3.13 scripts/smells_gate_tsjs_a.py --self-check                    # self-check ok
+# python3.13 scripts/smells_gate_tsjs_a.py documenso                        # writes data/raw/documenso/smells/gate.json
+# grep -rhoE 'CREATE TABLE "_[A-Za-z]+"' workdir/documenso/packages/prisma/migrations | sort -u     # none: no implicit join table (table names only)
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history documenso
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

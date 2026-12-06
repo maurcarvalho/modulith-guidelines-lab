@@ -1,0 +1,373 @@
+{
+ "repo": "plausible/analytics",
+ "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "schema dump (structure.sql of the PostgreSQL and ClickHouse repos)",
+  "evidence": [
+   "priv/repo/structure.sql",
+   "priv/ingest_repo/structure.sql"
+  ],
+  "tables_total": 52,
+  "owned_named": 34,
+  "residual": 3,
+  "no_model": 15,
+  "unmapped": 0,
+  "owned_share": 0.6538,
+  "owning_modules": 9,
+  "excluded_bookkeeping": [
+   "fun_with_flags_toggles",
+   "oban_jobs",
+   "oban_peers",
+   "schema_migrations"
+  ],
+  "tables": [
+   {
+    "table": "api_keys",
+    "model_file": "lib/plausible/auth/api_key.ex",
+    "module": "auth",
+    "status": "named"
+   },
+   {
+    "table": "check_stats_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "create_site_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "email_activation_codes",
+    "model_file": "lib/plausible/auth/email_activation_code.ex",
+    "module": "auth",
+    "status": "named"
+   },
+   {
+    "table": "email_verification_codes",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "enterprise_plans",
+    "model_file": "lib/plausible/billing/enterprise_plan.ex",
+    "module": "billing",
+    "status": "named"
+   },
+   {
+    "table": "events_v2",
+    "model_file": "lib/plausible/clickhouse_event_v2.ex",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "feedback_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "funnel_steps",
+    "model_file": "extra/lib/plausible/funnel/step.ex",
+    "module": "funnel",
+    "status": "named"
+   },
+   {
+    "table": "funnels",
+    "model_file": "extra/lib/plausible/funnel.ex",
+    "module": "funnel",
+    "status": "named"
+   },
+   {
+    "table": "goals",
+    "model_file": "lib/plausible/goal.ex",
+    "module": "goals",
+    "status": "named"
+   },
+   {
+    "table": "google_auth",
+    "model_file": "lib/plausible/site/google_auth.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "imported_browsers",
+    "model_file": "lib/plausible/imported/browser.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_custom_events",
+    "model_file": "lib/plausible/imported/custom_event.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_devices",
+    "model_file": "lib/plausible/imported/device.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_entry_pages",
+    "model_file": "lib/plausible/imported/entry_page.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_exit_pages",
+    "model_file": "lib/plausible/imported/exit_page.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_locations",
+    "model_file": "lib/plausible/imported/location.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_operating_systems",
+    "model_file": "lib/plausible/imported/operating_system.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_pages",
+    "model_file": "lib/plausible/imported/page.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_sources",
+    "model_file": "lib/plausible/imported/source.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "imported_visitors",
+    "model_file": "lib/plausible/imported/visitor.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "ingest_counters",
+    "model_file": "lib/plausible/ingestion/counters/record.ex",
+    "module": "ingestion",
+    "status": "named"
+   },
+   {
+    "table": "intro_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "invitations",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "location_data",
+    "model_file": "lib/plausible/clickhouse_location_data.ex",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "monthly_reports",
+    "model_file": "lib/plausible/site/monthly_report.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "plans",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "plugins_api_tokens",
+    "model_file": "lib/plausible/plugins/api/token.ex",
+    "module": "plugins",
+    "status": "named"
+   },
+   {
+    "table": "salts",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "sent_accept_traffic_until_notifications",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "sent_monthly_reports",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "sent_renewal_notifications",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "sent_weekly_reports",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "sessions_v2",
+    "model_file": "lib/plausible/clickhouse_session_v2.ex",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "setup_help_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "setup_success_emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "shared_links",
+    "model_file": "lib/plausible/site/shared_link.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "shield_rules_country",
+    "model_file": "lib/plausible/shield/country_rule.ex",
+    "module": "shield",
+    "status": "named"
+   },
+   {
+    "table": "shield_rules_hostname",
+    "model_file": "lib/plausible/shield/hostname_rule.ex",
+    "module": "shield",
+    "status": "named"
+   },
+   {
+    "table": "shield_rules_ip",
+    "model_file": "lib/plausible/shield/ip_rule.ex",
+    "module": "shield",
+    "status": "named"
+   },
+   {
+    "table": "shield_rules_page",
+    "model_file": "lib/plausible/shield/page_rule.ex",
+    "module": "shield",
+    "status": "named"
+   },
+   {
+    "table": "site_imports",
+    "model_file": "lib/plausible/imported/site_import.ex",
+    "module": "imported",
+    "status": "named"
+   },
+   {
+    "table": "site_memberships",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "site_user_preferences",
+    "model_file": "lib/plausible/site/user_preference.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "sites",
+    "model_file": "lib/plausible/site.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "spike_notifications",
+    "model_file": "lib/plausible/site/traffic_change_notification.ex",
+    "module": "site",
+    "status": "named"
+   },
+   {
+    "table": "subscriptions",
+    "model_file": "lib/plausible/billing/subscription.ex",
+    "module": "billing",
+    "status": "named"
+   },
+   {
+    "table": "totp_recovery_codes",
+    "model_file": "lib/plausible/auth/totp/recovery_code.ex",
+    "module": "auth",
+    "status": "named"
+   },
+   {
+    "table": "user_sessions",
+    "model_file": "lib/plausible/auth/user_session.ex",
+    "module": "auth",
+    "status": "named"
+   },
+   {
+    "table": "users",
+    "model_file": "lib/plausible/auth/user.ex",
+    "module": "auth",
+    "status": "named"
+   },
+   {
+    "table": "weekly_reports",
+    "model_file": "lib/plausible/site/weekly_report.ex",
+    "module": "site",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "config/ce.exs",
+   "config/ce_dev.exs",
+   "config/ce_test.exs",
+   "config/config.exs",
+   "config/dev.exs",
+   "config/e2e_test.exs",
+   "config/load.exs",
+   "config/prod.exs",
+   "config/runtime.exs",
+   "config/test.exs",
+   "lib/plausible/application.ex",
+   "lib/plausible_web/endpoint.ex",
+   "lib/plausible_web/router.ex"
+  ],
+  "code_files": 13,
+  "loc": 2150,
+  "note": "application.ex, the web endpoint, the root router, and config/*.exs; config/** is outside the module map, the three lib files map to the residual module"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "Table list source: the rulebook takes the first source that exists and a schema dump exists, so the two kept structure.sql files are the table list. The dumps are older than the migrations at the pinned SHA (see the git log dates recorded in commands.sh), so tables created later are missing and tables dropped later are still listed. This is the literal reading; the rulebook does not say what to do with a stale dump.",
+  "Alternative table list from the mapping declarations (every Ecto `schema \"table\"` outside the map exclusions, both stores): {\"tables_total\": 52, \"owned_named\": 49, \"residual\": 3, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 0.9423, \"owning_modules\": 15}.",
+  "Tables in the dumps with no Ecto schema (status no-model): check_stats_emails, create_site_emails, email_verification_codes, feedback_emails, intro_emails, invitations, plans, salts, sent_accept_traffic_until_notifications, sent_monthly_reports, sent_renewal_notifications, sent_weekly_reports, setup_help_emails, setup_success_emails, site_memberships.",
+  "Tables with an Ecto schema in mapped code that the dumps do not list: annotations, audit_entries, domains_lookup, guest_invitations, guest_memberships, segments, sso_domains, sso_integrations, team_invitations, team_membership_user_preferences, team_memberships, team_site_transfers, teams, tracker_script_configuration, trial_prospects.",
+  "Column store: the ClickHouse dump (events_v2, imported_browsers, imported_custom_events, imported_devices, imported_entry_pages, imported_exit_pages, imported_locations, imported_operating_systems, imported_pages, imported_sources, imported_visitors, ingest_counters, location_data, sessions_v2) is included because it declares SQL tables for persisted product data and is not a search, index, cache, or document store; the rulebook does not name column stores. CREATE DICTIONARY statements are not tables and are not counted. PostgreSQL dump only: {\"tables_total\": 38, \"owned_named\": 23, \"residual\": 0, \"no_model\": 15, \"unmapped\": 0, \"owned_share\": 0.6053, \"owning_modules\": 8}.",
+  "Bookkeeping: fun_with_flags_toggles is the table of a third-party feature-flag library; it is excluded by analogy with the rulebook examples, which do not name it.",
+  "Tables declared by more than one schema file (site_imports, tracker_script_configuration): the least-indented declaration wins, which prefers the top-level schema module over a copy nested inside a data-migration module.",
+  "Embedded schemas create no table and are ignored. Schemas under test/ are outside the map and are never owners.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

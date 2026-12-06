@@ -1,0 +1,1560 @@
+{
+ "repo": "ietf-tools/datatracker",
+ "sha": "a828b395dd0c275ae2b1e9ab6ac4e0343f7708d0",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations: Django models",
+  "evidence": [
+   "ietf/blobdb/models.py",
+   "ietf/community/models.py",
+   "ietf/dbtemplate/models.py",
+   "ietf/doc/models.py",
+   "ietf/group/models.py",
+   "ietf/iesg/models.py",
+   "ietf/ipr/models.py",
+   "ietf/liaisons/models.py",
+   "ietf/mailinglists/models.py",
+   "ietf/mailtrigger/models.py",
+   "ietf/meeting/models.py",
+   "ietf/message/models.py",
+   "ietf/name/models.py",
+   "ietf/nomcom/models.py",
+   "ietf/person/models.py",
+   "ietf/redirects/models.py",
+   "ietf/review/models.py",
+   "ietf/stats/models.py",
+   "ietf/status/models.py",
+   "ietf/submit/models.py",
+   "ietf/utils/models.py"
+  ],
+  "tables_total": 245,
+  "owned_named": 196,
+  "residual": 0,
+  "no_model": 49,
+  "unmapped": 0,
+  "owned_share": 0.8,
+  "owning_modules": 21,
+  "excluded_bookkeeping": [
+   "django_migrations (Django migration history)",
+   "third-party app: django.contrib.admindocs",
+   "third-party app: django.contrib.auth",
+   "third-party app: django.contrib.contenttypes",
+   "third-party app: django.contrib.humanize",
+   "third-party app: django.contrib.messages",
+   "third-party app: django.contrib.sessions",
+   "third-party app: django.contrib.sitemaps",
+   "third-party app: django.contrib.sites",
+   "third-party app: django.contrib.staticfiles",
+   "third-party app: analytical",
+   "third-party app: django_vite",
+   "third-party app: django_bootstrap5",
+   "third-party app: django_celery_beat",
+   "third-party app: django_celery_results",
+   "third-party app: corsheaders",
+   "third-party app: django_markup",
+   "third-party app: django_filters",
+   "third-party app: oidc_provider",
+   "third-party app: drf_spectacular",
+   "third-party app: drf_standardized_errors",
+   "third-party app: rest_framework",
+   "third-party app: rangefilter",
+   "third-party app: simple_history",
+   "third-party app: tastypie",
+   "third-party app: widget_tweaks"
+  ],
+  "tables": [
+   {
+    "table": "blobdb_blob",
+    "model_file": "ietf/blobdb/models.py",
+    "module": "blobdb",
+    "status": "named"
+   },
+   {
+    "table": "blobdb_resolvedmaterial",
+    "model_file": "ietf/blobdb/models.py",
+    "module": "blobdb",
+    "status": "named"
+   },
+   {
+    "table": "community_communitylist",
+    "model_file": "ietf/community/models.py",
+    "module": "community",
+    "status": "named"
+   },
+   {
+    "table": "community_communitylist_added_docs",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "community_emailsubscription",
+    "model_file": "ietf/community/models.py",
+    "module": "community",
+    "status": "named"
+   },
+   {
+    "table": "community_searchrule",
+    "model_file": "ietf/community/models.py",
+    "module": "community",
+    "status": "named"
+   },
+   {
+    "table": "community_searchrule_name_contains_index",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "dbtemplate_dbtemplate",
+    "model_file": "ietf/dbtemplate/models.py",
+    "module": "dbtemplate",
+    "status": "named"
+   },
+   {
+    "table": "doc_addedmessageevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_ballotdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_ballotpositiondocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_ballottype",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_ballottype_positions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_bofreqeditordocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_bofreqeditordocevent_editors",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_bofreqresponsibledocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_bofreqresponsibledocevent_responsible",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_consensusdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_deletedevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_docevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_docextresource",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_dochistory",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_dochistory_formal_languages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_dochistory_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_dochistory_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_dochistoryauthor",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_docreminder",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_document",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_document_formal_languages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_document_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_document_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_documentactionholder",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_documentauthor",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_documenturl",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_editedauthorsdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_editedrfcauthorsdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_ianaexpertdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_initialreviewdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_irsgballotdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_lastcalldocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_newrevisiondocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_relateddochistory",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_relateddocument",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_reviewassignmentdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_reviewrequestdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_rfcauthor",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_rpcassignmentdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_state",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_state_next_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "doc_statedocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_statetype",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_storedobject",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_submissiondocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_telechatdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "doc_writeupdocevent",
+    "model_file": "ietf/doc/models.py",
+    "module": "doc",
+    "status": "named"
+   },
+   {
+    "table": "group_appeal",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_appealartifact",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_changestategroupevent",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_group",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_group_unused_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_group_unused_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_groupevent",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupextresource",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupfeatures",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupfeatures_parent_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_grouphistory",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_grouphistory_unused_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_grouphistory_unused_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_groupmilestone",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupmilestone_docs",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_groupmilestonehistory",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupmilestonehistory_docs",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_groupstatetransitions",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_groupstatetransitions_next_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "group_groupurl",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_milestonegroupevent",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_role",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "group_rolehistory",
+    "model_file": "ietf/group/models.py",
+    "module": "group",
+    "status": "named"
+   },
+   {
+    "table": "iesg_telechatagendacontent",
+    "model_file": "ietf/iesg/models.py",
+    "module": "iesg",
+    "status": "named"
+   },
+   {
+    "table": "iesg_telechatagendaitem",
+    "model_file": "ietf/iesg/models.py",
+    "module": "iesg",
+    "status": "named"
+   },
+   {
+    "table": "iesg_telechatdate",
+    "model_file": "ietf/iesg/models.py",
+    "module": "iesg",
+    "status": "named"
+   },
+   {
+    "table": "ipr_genericiprdisclosure",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_holderiprdisclosure",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_iprdisclosurebase",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_iprdocrel",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_iprevent",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_legacymigrationiprevent",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_nondocspecificiprdisclosure",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_relatedipr",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_removediprdisclosure",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "ipr_thirdpartyiprdisclosure",
+    "model_file": "ietf/ipr/models.py",
+    "module": "ipr",
+    "status": "named"
+   },
+   {
+    "table": "liaisons_liaisonstatement",
+    "model_file": "ietf/liaisons/models.py",
+    "module": "liaisons",
+    "status": "named"
+   },
+   {
+    "table": "liaisons_liaisonstatement_from_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "liaisons_liaisonstatement_tags",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "liaisons_liaisonstatement_to_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "liaisons_liaisonstatementattachment",
+    "model_file": "ietf/liaisons/models.py",
+    "module": "liaisons",
+    "status": "named"
+   },
+   {
+    "table": "liaisons_liaisonstatementevent",
+    "model_file": "ietf/liaisons/models.py",
+    "module": "liaisons",
+    "status": "named"
+   },
+   {
+    "table": "liaisons_relatedliaisonstatement",
+    "model_file": "ietf/liaisons/models.py",
+    "module": "liaisons",
+    "status": "named"
+   },
+   {
+    "table": "mailinglists_allowlisted",
+    "model_file": "ietf/mailinglists/models.py",
+    "module": "mailinglists",
+    "status": "named"
+   },
+   {
+    "table": "mailinglists_nonwgmailinglist",
+    "model_file": "ietf/mailinglists/models.py",
+    "module": "mailinglists",
+    "status": "named"
+   },
+   {
+    "table": "mailtrigger_historicalmailtrigger",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "mailtrigger_historicalrecipient",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "mailtrigger_mailtrigger",
+    "model_file": "ietf/mailtrigger/models.py",
+    "module": "mailtrigger",
+    "status": "named"
+   },
+   {
+    "table": "mailtrigger_mailtrigger_cc",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "mailtrigger_mailtrigger_to",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "mailtrigger_recipient",
+    "model_file": "ietf/mailtrigger/models.py",
+    "module": "mailtrigger",
+    "status": "named"
+   },
+   {
+    "table": "meeting_attended",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_businessconstraint",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_constraint",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_constraint_timeranges",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_floorplan",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_importantdate",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_meeting",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_meeting_group_conflict_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_meetinghost",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_proceedingsmaterial",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_registration",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_registrationticket",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_resourceassociation",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_room",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_room_resources",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_room_session_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_schedtimesessassignment",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_schedule",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_schedulingevent",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_session",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_session_joint_with_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_session_materials",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_session_resources",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meeting_slidesubmission",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_timeslot",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "meeting_urlresource",
+    "model_file": "ietf/meeting/models.py",
+    "module": "meeting",
+    "status": "named"
+   },
+   {
+    "table": "message_announcementfrom",
+    "model_file": "ietf/message/models.py",
+    "module": "message",
+    "status": "named"
+   },
+   {
+    "table": "message_message",
+    "model_file": "ietf/message/models.py",
+    "module": "message",
+    "status": "named"
+   },
+   {
+    "table": "message_message_related_docs",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "message_message_related_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "message_messageattachment",
+    "model_file": "ietf/message/models.py",
+    "module": "message",
+    "status": "named"
+   },
+   {
+    "table": "message_sendqueue",
+    "model_file": "ietf/message/models.py",
+    "module": "message",
+    "status": "named"
+   },
+   {
+    "table": "name_agendafiltertypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_agendatypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_appealartifacttypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_attendancetypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_ballotpositionname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_constraintname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_continentname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_countryname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_dbtemplatetypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_docrelationshipname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_docremindertypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_doctagname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_doctypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_docurltagname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_draftsubmissionstatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_draftsubmissionstatename_next_states",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "name_extresourcename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_extresourcetypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_feedbacktypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_formallanguagename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_groupmilestonestatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_groupstatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_grouptypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_importantdatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_intendedstdlevelname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_iprdisclosurestatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_ipreventtypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_iprlicensetypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_liaisonstatementeventtypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_liaisonstatementpurposename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_liaisonstatementstate",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_liaisonstatementtagname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_meetingtypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_nomineepositionstatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_proceedingsmaterialtypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_registrationtickettypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_reviewassignmentstatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_reviewerqueuepolicyname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_reviewrequeststatename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_reviewresultname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_reviewtypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_rolename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_roomresourcename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_sessionpurposename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_sessionstatusname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_slidesubmissionstatusname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_stdlevelname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_streamname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_telechatagendasectionname",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_timerangename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_timeslottypename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "name_topicaudiencename",
+    "model_file": "ietf/name/models.py",
+    "module": "name",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_feedback",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_feedback_nominees",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "nomcom_feedback_positions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "nomcom_feedback_topics",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "nomcom_feedbacklastseen",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_nomcom",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_nomination",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_nominee",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_nomineeposition",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_position",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_reminderdates",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_topic",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_topicfeedbacklastseen",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "nomcom_volunteer",
+    "model_file": "ietf/nomcom/models.py",
+    "module": "nomcom",
+    "status": "named"
+   },
+   {
+    "table": "person_alias",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_email",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_historicalemail",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "person_historicalperson",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "person_person",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_personalapikey",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_personapikeyevent",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_personevent",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "person_personextresource",
+    "model_file": "ietf/person/models.py",
+    "module": "person",
+    "status": "named"
+   },
+   {
+    "table": "redirects_command",
+    "model_file": "ietf/redirects/models.py",
+    "module": "redirects",
+    "status": "named"
+   },
+   {
+    "table": "redirects_redirect",
+    "model_file": "ietf/redirects/models.py",
+    "module": "redirects",
+    "status": "named"
+   },
+   {
+    "table": "redirects_suffix",
+    "model_file": "ietf/redirects/models.py",
+    "module": "redirects",
+    "status": "named"
+   },
+   {
+    "table": "review_historicalreviewassignment",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_historicalreviewersettings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_historicalreviewrequest",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_historicalunavailableperiod",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_nextreviewerinteam",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewassignment",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewersettings",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewrequest",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewsecretarysettings",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewteamsettings",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_reviewteamsettings_notify_ad_when",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_reviewteamsettings_review_results",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_reviewteamsettings_review_types",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "review_reviewwish",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "review_unavailableperiod",
+    "model_file": "ietf/review/models.py",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "stats_affiliationalias",
+    "model_file": "ietf/stats/models.py",
+    "module": "stats",
+    "status": "named"
+   },
+   {
+    "table": "stats_affiliationignoredending",
+    "model_file": "ietf/stats/models.py",
+    "module": "stats",
+    "status": "named"
+   },
+   {
+    "table": "stats_countryalias",
+    "model_file": "ietf/stats/models.py",
+    "module": "stats",
+    "status": "named"
+   },
+   {
+    "table": "stats_meetingregistration",
+    "model_file": "ietf/stats/models.py",
+    "module": "stats",
+    "status": "named"
+   },
+   {
+    "table": "status_status",
+    "model_file": "ietf/status/models.py",
+    "module": "status",
+    "status": "named"
+   },
+   {
+    "table": "submit_preapproval",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "submit_submission",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "submit_submission_formal_languages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "submit_submissioncheck",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "submit_submissionemailevent",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "submit_submissionevent",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "submit_submissionextresource",
+    "model_file": "ietf/submit/models.py",
+    "module": "submit",
+    "status": "named"
+   },
+   {
+    "table": "utils_dirtybits",
+    "model_file": "ietf/utils/models.py",
+    "module": "utils",
+    "status": "named"
+   },
+   {
+    "table": "utils_dumpinfo",
+    "model_file": "ietf/utils/models.py",
+    "module": "utils",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "ietf/settings.py",
+   "ietf/urls.py",
+   "ietf/wsgi.py",
+   "ietf/manage.py"
+  ],
+  "code_files": 4,
+  "loc": 1182,
+  "note": ""
+ },
+ "script": "scripts/smells_gate_python.py",
+ "caveats": [
+  "Shell: ietf/settings_test.py and ietf/settings_testcrawl.py are test settings and are not counted; ietf/doc/settings.py is an app-local file inside the doc module, not the settings module.",
+  "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the values would be owned_named=196, residual=0, unmapped=0, owned_share=0.8, owning_modules=21 (identical).",
+  "Model discovery is static (ast): top-level classes only; 6 abstract, 0 proxy, and 0 unmanaged model classes declare no table; 0 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
+  "8 history tables are generated at run time by a third-party history library from a HistoricalRecords() attribute; no model class exists in the repository, so they are no-model: mailtrigger_historicalmailtrigger, mailtrigger_historicalrecipient, person_historicalemail, person_historicalperson, review_historicalreviewassignment, review_historicalreviewersettings, review_historicalreviewrequest, review_historicalunavailableperiod.",
+  "excluded_bookkeeping lists third-party apps from INSTALLED_APPS, not their table names: those tables are declared in packages outside the repository.",
+  "Shell loc counts non-blank lines that do not start with a comment marker; docstrings count as code."
+ ]
+}

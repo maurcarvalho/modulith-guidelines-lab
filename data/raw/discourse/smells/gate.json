@@ -1,0 +1,2141 @@
+{
+ "repo": "discourse/discourse",
+ "sha": "30d8364f0abba8599fc0b82df0d9017b54d85d21",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "db/structure.sql",
+  "evidence": [
+   "db/structure.sql"
+  ],
+  "tables_total": 341,
+  "owned_named": 118,
+  "residual": 212,
+  "no_model": 11,
+  "unmapped": 0,
+  "owned_share": 0.346,
+  "owning_modules": 19,
+  "excluded_bookkeeping": [
+   "ar_internal_metadata",
+   "scheduler_stats",
+   "schema_migration_details",
+   "schema_migrations"
+  ],
+  "tables": [
+   {
+    "table": "access_control_lists",
+    "model_file": "app/models/access_control_list.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ad_plugin_house_ads",
+    "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/house_ad.rb",
+    "module": "discourse-adplugin",
+    "status": "named"
+   },
+   {
+    "table": "ad_plugin_house_ads_categories",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ad_plugin_house_ads_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ad_plugin_house_ads_routes",
+    "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/house_ad_route.rb",
+    "module": "discourse-adplugin",
+    "status": "named"
+   },
+   {
+    "table": "ad_plugin_impressions",
+    "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/ad_impression.rb",
+    "module": "discourse-adplugin",
+    "status": "named"
+   },
+   {
+    "table": "admin_dashboard_reports",
+    "model_file": "app/models/admin_dashboard_report.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "admin_dashboard_sections",
+    "model_file": "app/models/admin_dashboard_section.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "admin_notices",
+    "model_file": "app/models/admin_notice.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "ai_agent_mcp_servers",
+    "model_file": "plugins/discourse-ai/app/models/ai_agent_mcp_server.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_agents",
+    "model_file": "plugins/discourse-ai/app/models/ai_agent.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_api_audit_logs",
+    "model_file": "plugins/discourse-ai/app/models/ai_api_audit_log.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_api_request_stats",
+    "model_file": "plugins/discourse-ai/app/models/ai_api_request_stat.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_artifact_key_values",
+    "model_file": "plugins/discourse-ai/app/models/ai_artifact_key_value.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_artifact_versions",
+    "model_file": "plugins/discourse-ai/app/models/ai_artifact_version.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_artifacts",
+    "model_file": "plugins/discourse-ai/app/models/ai_artifact.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_document_fragments_embeddings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ai_mcp_oauth_tokens",
+    "model_file": "plugins/discourse-ai/app/models/ai_mcp_oauth_token.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_mcp_servers",
+    "model_file": "plugins/discourse-ai/app/models/ai_mcp_server.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_moderation_settings",
+    "model_file": "plugins/discourse-ai/app/models/ai_moderation_setting.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_post_image_captions",
+    "model_file": "plugins/discourse-ai/app/models/ai_post_image_caption.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_posts_embeddings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ai_secrets",
+    "model_file": "plugins/discourse-ai/app/models/ai_secret.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_spam_logs",
+    "model_file": "plugins/discourse-ai/app/models/ai_spam_log.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_summaries",
+    "model_file": "plugins/discourse-ai/app/models/ai_summary.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_tool_actions",
+    "model_file": "plugins/discourse-ai/app/models/ai_tool_action.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_tool_secret_bindings",
+    "model_file": "plugins/discourse-ai/app/models/ai_tool_secret_binding.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_tools",
+    "model_file": "plugins/discourse-ai/app/models/ai_tool.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "ai_topics_embeddings",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "allowed_pm_users",
+    "model_file": "app/models/allowed_pm_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "anonymous_users",
+    "model_file": "app/models/anonymous_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "api_key_scopes",
+    "model_file": "app/models/api_key_scope.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "api_keys",
+    "model_file": "app/models/api_key.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "application_requests",
+    "model_file": "app/models/application_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "assignments",
+    "model_file": "plugins/discourse-assign/app/models/assignment.rb",
+    "module": "discourse-assign",
+    "status": "named"
+   },
+   {
+    "table": "associated_groups",
+    "model_file": "app/models/associated_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "backup_draft_posts",
+    "model_file": "app/models/backup_draft_post.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "backup_draft_topics",
+    "model_file": "app/models/backup_draft_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "backup_metadata",
+    "model_file": "app/models/backup_metadata.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "badge_groupings",
+    "model_file": "app/models/badge_grouping.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "badge_types",
+    "model_file": "app/models/badge_type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "badges",
+    "model_file": "app/models/badge.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "bookmarks",
+    "model_file": "app/models/bookmark.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_country_daily_rollups",
+    "model_file": "app/models/browser_pageview_country_daily_rollup.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_event_scores",
+    "model_file": "app/models/browser_pageview_event_score.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_events",
+    "model_file": "app/models/browser_pageview_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_referrer_daily_rollups",
+    "model_file": "app/models/browser_pageview_referrer_daily_rollup.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_session_engagement_daily_rollups",
+    "model_file": "app/models/browser_pageview_session_engagement_daily_rollup.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "browser_pageview_session_engagements",
+    "model_file": "app/models/browser_pageview_session_engagement.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "calendar_events",
+    "model_file": "plugins/discourse-calendar/app/models/calendar_event.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "categories",
+    "model_file": "app/models/category.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "categories_web_hooks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "category_custom_fields",
+    "model_file": "app/models/category_custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_featured_topics",
+    "model_file": "app/models/category_featured_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_form_templates",
+    "model_file": "app/models/category_form_template.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_groups",
+    "model_file": "app/models/category_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_localizations",
+    "model_file": "app/models/category_localization.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_moderation_groups",
+    "model_file": "app/models/category_moderation_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_posting_review_groups",
+    "model_file": "app/models/category_posting_review_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_required_tag_groups",
+    "model_file": "app/models/category_required_tag_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_search_data",
+    "model_file": "app/models/category_search_data.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_settings",
+    "model_file": "app/models/category_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_tag_groups",
+    "model_file": "app/models/category_tag_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_tag_stats",
+    "model_file": "app/models/category_tag_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_tags",
+    "model_file": "app/models/category_tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "category_users",
+    "model_file": "app/models/category_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "chat_channel_archives",
+    "model_file": "plugins/chat/app/models/chat/channel_archive.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_channel_custom_fields",
+    "model_file": "plugins/chat/app/models/chat/channel_custom_field.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_channels",
+    "model_file": "plugins/chat/app/models/chat/channel.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_drafts",
+    "model_file": "plugins/chat/app/models/chat/draft.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_mention_notifications",
+    "model_file": "plugins/chat/app/models/chat/mention_notification.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_mentions",
+    "model_file": "plugins/chat/app/models/chat/mention.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_custom_fields",
+    "model_file": "plugins/chat/app/models/chat/message_custom_field.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_custom_prompts",
+    "model_file": "plugins/discourse-ai/app/models/chat_message_custom_prompt.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_interactions",
+    "model_file": "plugins/chat/app/models/chat/message_interaction.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_links",
+    "model_file": "plugins/chat/app/models/chat/message_link.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_reactions",
+    "model_file": "plugins/chat/app/models/chat/message_reaction.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_revisions",
+    "model_file": "plugins/chat/app/models/chat/message_revision.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_message_search_data",
+    "model_file": "plugins/chat/app/models/chat/message_search_data.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_messages",
+    "model_file": "plugins/chat/app/models/chat/message.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_pinned_messages",
+    "model_file": "plugins/chat/app/models/chat/pinned_message.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_thread_custom_fields",
+    "model_file": "plugins/chat/app/models/chat/thread_custom_field.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_threads",
+    "model_file": "plugins/chat/app/models/chat/thread.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "chat_webhook_events",
+    "model_file": "plugins/chat/app/models/chat/webhook_event.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "child_themes",
+    "model_file": "app/models/child_theme.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "classification_results",
+    "model_file": "plugins/discourse-ai/app/models/classification_result.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "color_scheme_colors",
+    "model_file": "app/models/color_scheme_color.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "color_schemes",
+    "model_file": "app/models/color_scheme.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "completion_prompts",
+    "model_file": "plugins/discourse-ai/app/models/completion_prompt.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "custom_emojis",
+    "model_file": "app/models/custom_emoji.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "data_explorer_queries",
+    "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query.rb",
+    "module": "discourse-data-explorer",
+    "status": "named"
+   },
+   {
+    "table": "data_explorer_query_groups",
+    "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query_group.rb",
+    "module": "discourse-data-explorer",
+    "status": "named"
+   },
+   {
+    "table": "data_explorer_query_stats",
+    "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query_stat.rb",
+    "module": "discourse-data-explorer",
+    "status": "named"
+   },
+   {
+    "table": "developers",
+    "model_file": "app/models/developer.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "direct_message_channels",
+    "model_file": "plugins/chat/app/models/chat/direct_message.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "direct_message_users",
+    "model_file": "plugins/chat/app/models/chat/direct_message_user.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "directory_columns",
+    "model_file": "app/models/directory_column.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "directory_items",
+    "model_file": "app/models/directory_item.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "discourse_ai_ai_bot_conversation_stars",
+    "model_file": "plugins/discourse-ai/app/models/discourse_ai/ai_bot/conversation_star.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_automations",
+    "model_file": "plugins/automation/app/models/discourse_automation/automation.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_fields",
+    "model_file": "plugins/automation/app/models/discourse_automation/field.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_pending_automations",
+    "model_file": "plugins/automation/app/models/discourse_automation/pending_automation.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_pending_pms",
+    "model_file": "plugins/automation/app/models/discourse_automation/pending_pm.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_stats",
+    "model_file": "plugins/automation/app/models/discourse_automation/stat.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_automation_user_global_notices",
+    "model_file": "plugins/automation/app/models/discourse_automation/user_global_notice.rb",
+    "module": "automation",
+    "status": "named"
+   },
+   {
+    "table": "discourse_calendar_disabled_holidays",
+    "model_file": "plugins/discourse-calendar/app/models/discourse_calendar/disabled_holiday.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "discourse_calendar_post_event_dates",
+    "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/event_date.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "discourse_post_event_events",
+    "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/event.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "discourse_post_event_invitees",
+    "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/invitee.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "discourse_reactions_reaction_users",
+    "model_file": "plugins/discourse-reactions/app/models/discourse_reactions/reaction_user.rb",
+    "module": "discourse-reactions",
+    "status": "named"
+   },
+   {
+    "table": "discourse_reactions_reactions",
+    "model_file": "plugins/discourse-reactions/app/models/discourse_reactions/reaction.rb",
+    "module": "discourse-reactions",
+    "status": "named"
+   },
+   {
+    "table": "discourse_rss_polling_poll_attempts",
+    "model_file": "plugins/discourse-rss-polling/app/models/discourse_rss_polling/poll_attempt.rb",
+    "module": "discourse-rss-polling",
+    "status": "named"
+   },
+   {
+    "table": "discourse_rss_polling_rss_feeds",
+    "model_file": "plugins/discourse-rss-polling/app/models/discourse_rss_polling/rss_feed.rb",
+    "module": "discourse-rss-polling",
+    "status": "named"
+   },
+   {
+    "table": "discourse_solved_shared_issues",
+    "model_file": "plugins/discourse-solved/app/models/discourse_solved/shared_issue.rb",
+    "module": "discourse-solved",
+    "status": "named"
+   },
+   {
+    "table": "discourse_solved_solved_topics",
+    "model_file": "plugins/discourse-solved/app/models/discourse_solved/solved_topic.rb",
+    "module": "discourse-solved",
+    "status": "named"
+   },
+   {
+    "table": "discourse_solved_topic_answers",
+    "model_file": "plugins/discourse-solved/app/models/discourse_solved/topic_answer.rb",
+    "module": "discourse-solved",
+    "status": "named"
+   },
+   {
+    "table": "discourse_subscriptions_customers",
+    "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/customer.rb",
+    "module": "discourse-subscriptions",
+    "status": "named"
+   },
+   {
+    "table": "discourse_subscriptions_products",
+    "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/product.rb",
+    "module": "discourse-subscriptions",
+    "status": "named"
+   },
+   {
+    "table": "discourse_subscriptions_subscriptions",
+    "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/subscription.rb",
+    "module": "discourse-subscriptions",
+    "status": "named"
+   },
+   {
+    "table": "discourse_templates_usage_count",
+    "model_file": "plugins/discourse-templates/app/models/discourse_templates/usage_count.rb",
+    "module": "discourse-templates",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_ai_authoring_sessions",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/ai_authoring_session.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_credentials",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/credential.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_data_tables",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/data_table.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_execution_data",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution_data.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_execution_stats",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution_stat.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_executions",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_variables",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/variable.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_webhooks",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/webhook.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_workflow_call_runs",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_call_run.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_workflow_dependencies",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_dependency.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_workflow_publish_history",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_publish_history.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_workflow_versions",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_version.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "discourse_workflows_workflows",
+    "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow.rb",
+    "module": "discourse-workflows",
+    "status": "named"
+   },
+   {
+    "table": "dismissed_topic_users",
+    "model_file": "app/models/dismissed_topic_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "do_not_disturb_timings",
+    "model_file": "app/models/do_not_disturb_timing.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "draft_sequences",
+    "model_file": "app/models/draft_sequence.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "drafts",
+    "model_file": "app/models/draft.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_change_requests",
+    "model_file": "app/models/email_change_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_login_codes",
+    "model_file": "app/models/email_login_code.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_logs",
+    "model_file": "app/models/email_log.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "email_tokens",
+    "model_file": "app/models/email_token.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "embeddable_host_tags",
+    "model_file": "app/models/embeddable_host_tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "embeddable_hosts",
+    "model_file": "app/models/embeddable_host.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "embedding_definitions",
+    "model_file": "plugins/discourse-ai/app/models/embedding_definition.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "external_upload_stubs",
+    "model_file": "app/models/external_upload_stub.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "flags",
+    "model_file": "app/models/flag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "form_templates",
+    "model_file": "app/models/form_template.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "gamification_leaderboard_scores",
+    "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_leaderboard_score.rb",
+    "module": "discourse-gamification",
+    "status": "named"
+   },
+   {
+    "table": "gamification_leaderboards",
+    "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_leaderboard.rb",
+    "module": "discourse-gamification",
+    "status": "named"
+   },
+   {
+    "table": "gamification_score_events",
+    "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_score_event.rb",
+    "module": "discourse-gamification",
+    "status": "named"
+   },
+   {
+    "table": "gamification_scores",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "github_commits",
+    "model_file": "plugins/discourse-github/app/models/github_commit.rb",
+    "module": "discourse-github",
+    "status": "named"
+   },
+   {
+    "table": "github_repos",
+    "model_file": "plugins/discourse-github/app/models/github_repo.rb",
+    "module": "discourse-github",
+    "status": "named"
+   },
+   {
+    "table": "given_daily_likes",
+    "model_file": "app/models/given_daily_like.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_archived_messages",
+    "model_file": "app/models/group_archived_message.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_associated_groups",
+    "model_file": "app/models/group_associated_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_category_notification_defaults",
+    "model_file": "app/models/group_category_notification_default.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_custom_fields",
+    "model_file": "app/models/group_custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_histories",
+    "model_file": "app/models/group_history.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_mentions",
+    "model_file": "app/models/group_mention.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_requests",
+    "model_file": "app/models/group_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_tag_notification_defaults",
+    "model_file": "app/models/group_tag_notification_default.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "group_users",
+    "model_file": "app/models/group_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "groups",
+    "model_file": "app/models/group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "groups_web_hooks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "ignored_users",
+    "model_file": "app/models/ignored_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "incoming_chat_webhooks",
+    "model_file": "plugins/chat/app/models/chat/incoming_webhook.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "incoming_domains",
+    "model_file": "app/models/incoming_domain.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "incoming_emails",
+    "model_file": "app/models/incoming_email.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "incoming_links",
+    "model_file": "app/models/incoming_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "incoming_referers",
+    "model_file": "app/models/incoming_referer.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "inferred_concept_posts",
+    "model_file": "plugins/discourse-ai/app/models/inferred_concept_post.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "inferred_concept_topics",
+    "model_file": "plugins/discourse-ai/app/models/inferred_concept_topic.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "inferred_concepts",
+    "model_file": "plugins/discourse-ai/app/models/inferred_concept.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "invited_groups",
+    "model_file": "app/models/invited_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "invited_users",
+    "model_file": "app/models/invited_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "invites",
+    "model_file": "app/models/invite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "javascript_caches",
+    "model_file": "app/models/javascript_cache.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "linked_topics",
+    "model_file": "app/models/linked_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "livestream_topic_chat_channels",
+    "model_file": "plugins/discourse-calendar/app/models/discourse_calendar/livestream/topic_chat_channel.rb",
+    "module": "discourse-calendar",
+    "status": "named"
+   },
+   {
+    "table": "llm_credit_allocations",
+    "model_file": "plugins/discourse-ai/app/models/llm_credit_allocation.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "llm_credit_daily_usages",
+    "model_file": "plugins/discourse-ai/app/models/llm_credit_daily_usage.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "llm_feature_credit_costs",
+    "model_file": "plugins/discourse-ai/app/models/llm_feature_credit_cost.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "llm_models",
+    "model_file": "plugins/discourse-ai/app/models/llm_model.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "llm_quota_usages",
+    "model_file": "plugins/discourse-ai/app/models/llm_quota_usage.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "llm_quotas",
+    "model_file": "plugins/discourse-ai/app/models/llm_quota.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "message_bus",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "model_accuracies",
+    "model_file": "plugins/discourse-ai/app/models/model_accuracy.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "moved_posts",
+    "model_file": "app/models/moved_post.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "muted_users",
+    "model_file": "app/models/muted_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "nested_topics",
+    "model_file": "app/models/nested_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "nested_view_post_stats",
+    "model_file": "app/models/nested_view_post_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "notifications",
+    "model_file": "app/models/notification.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "oauth2_user_infos",
+    "model_file": "app/models/oauth2_user_info.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "onceoff_logs",
+    "model_file": "app/models/onceoff_log.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "optimized_images",
+    "model_file": "app/models/optimized_image.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "optimized_videos",
+    "model_file": "app/models/optimized_video.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "permalinks",
+    "model_file": "app/models/permalink.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "plugin_store_rows",
+    "model_file": "app/models/plugin_store_row.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "policy_users",
+    "model_file": "plugins/discourse-policy/app/models/policy_user.rb",
+    "module": "discourse-policy",
+    "status": "named"
+   },
+   {
+    "table": "poll_options",
+    "model_file": "plugins/poll/app/models/poll_option.rb",
+    "module": "poll",
+    "status": "named"
+   },
+   {
+    "table": "poll_votes",
+    "model_file": "plugins/poll/app/models/poll_vote.rb",
+    "module": "poll",
+    "status": "named"
+   },
+   {
+    "table": "polls",
+    "model_file": "plugins/poll/app/models/poll.rb",
+    "module": "poll",
+    "status": "named"
+   },
+   {
+    "table": "post_action_types",
+    "model_file": "app/models/post_action_type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_actions",
+    "model_file": "app/models/post_action.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_custom_fields",
+    "model_file": "app/models/post_custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_custom_prompts",
+    "model_file": "plugins/discourse-ai/app/models/post_custom_prompt.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "post_details",
+    "model_file": "app/models/post_detail.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_hotlinked_media",
+    "model_file": "app/models/post_hotlinked_media.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_localizations",
+    "model_file": "app/models/post_localization.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_policies",
+    "model_file": "plugins/discourse-policy/app/models/post_policy.rb",
+    "module": "discourse-policy",
+    "status": "named"
+   },
+   {
+    "table": "post_policy_groups",
+    "model_file": "plugins/discourse-policy/app/models/post_policy_group.rb",
+    "module": "discourse-policy",
+    "status": "named"
+   },
+   {
+    "table": "post_replies",
+    "model_file": "app/models/post_reply.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_reply_keys",
+    "model_file": "app/models/post_reply_key.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_revisions",
+    "model_file": "app/models/post_revision.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_search_data",
+    "model_file": "app/models/post_search_data.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_stats",
+    "model_file": "app/models/post_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_timings",
+    "model_file": "app/models/post_timing.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "post_voting_comment_custom_fields",
+    "model_file": "plugins/discourse-post-voting/app/models/post_voting_comment_custom_field.rb",
+    "module": "discourse-post-voting",
+    "status": "named"
+   },
+   {
+    "table": "post_voting_comments",
+    "model_file": "plugins/discourse-post-voting/app/models/post_voting_comment.rb",
+    "module": "discourse-post-voting",
+    "status": "named"
+   },
+   {
+    "table": "post_voting_votes",
+    "model_file": "plugins/discourse-post-voting/app/models/post_voting_vote.rb",
+    "module": "discourse-post-voting",
+    "status": "named"
+   },
+   {
+    "table": "posts",
+    "model_file": "app/models/post.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "problem_check_trackers",
+    "model_file": "app/models/problem_check_tracker.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "published_pages",
+    "model_file": "app/models/published_page.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "push_subscriptions",
+    "model_file": "app/models/push_subscription.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "quoted_posts",
+    "model_file": "app/models/quoted_post.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "rag_document_fragments",
+    "model_file": "plugins/discourse-ai/app/models/rag_document_fragment.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "redelivering_webhook_events",
+    "model_file": "app/models/redelivering_webhook_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "remote_themes",
+    "model_file": "app/models/remote_theme.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reviewable_claimed_topics",
+    "model_file": "app/models/reviewable_claimed_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reviewable_histories",
+    "model_file": "app/models/reviewable_history.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reviewable_notes",
+    "model_file": "app/models/reviewable_note.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reviewable_scores",
+    "model_file": "app/models/reviewable_score.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "reviewables",
+    "model_file": "app/models/reviewable.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "screened_emails",
+    "model_file": "app/models/screened_email.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "screened_ip_addresses",
+    "model_file": "app/models/screened_ip_address.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "screened_urls",
+    "model_file": "app/models/screened_url.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "search_logs",
+    "model_file": "app/models/search_log.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "shared_ai_conversations",
+    "model_file": "plugins/discourse-ai/app/models/shared_ai_conversation.rb",
+    "module": "discourse-ai",
+    "status": "named"
+   },
+   {
+    "table": "shared_drafts",
+    "model_file": "app/models/shared_draft.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "shelved_notifications",
+    "model_file": "app/models/shelved_notification.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "sidebar_section_links",
+    "model_file": "app/models/sidebar_section_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "sidebar_sections",
+    "model_file": "app/models/sidebar_section.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "sidebar_urls",
+    "model_file": "app/models/sidebar_url.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "silenced_assignments",
+    "model_file": "plugins/discourse-assign/app/models/silenced_assignment.rb",
+    "module": "discourse-assign",
+    "status": "named"
+   },
+   {
+    "table": "single_sign_on_records",
+    "model_file": "app/models/single_sign_on_record.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "site_setting_groups",
+    "model_file": "app/models/site_setting_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "site_setting_localizations",
+    "model_file": "app/models/site_setting_localization.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "site_settings",
+    "model_file": "app/models/site_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "sitemaps",
+    "model_file": "app/models/sitemap.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "skipped_email_logs",
+    "model_file": "app/models/skipped_email_log.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "stylesheet_cache",
+    "model_file": "app/models/stylesheet_cache.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "summary_sections",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "tag_group_memberships",
+    "model_file": "app/models/tag_group_membership.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_group_permissions",
+    "model_file": "app/models/tag_group_permission.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_groups",
+    "model_file": "app/models/tag_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_localizations",
+    "model_file": "app/models/tag_localization.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_search_data",
+    "model_file": "app/models/tag_search_data.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tag_users",
+    "model_file": "app/models/tag_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tags",
+    "model_file": "app/models/tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "tags_web_hooks",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "theme_fields",
+    "model_file": "app/models/theme_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_modifier_sets",
+    "model_file": "app/models/theme_modifier_set.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_settings",
+    "model_file": "app/models/theme_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_settings_migrations",
+    "model_file": "app/models/theme_settings_migration.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_site_settings",
+    "model_file": "app/models/theme_site_setting.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_svg_sprites",
+    "model_file": "app/models/theme_svg_sprite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "theme_translation_overrides",
+    "model_file": "app/models/theme_translation_override.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "themes",
+    "model_file": "app/models/theme.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "top_topics",
+    "model_file": "app/models/top_topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_allowed_groups",
+    "model_file": "app/models/topic_allowed_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_allowed_users",
+    "model_file": "app/models/topic_allowed_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_custom_fields",
+    "model_file": "app/models/topic_custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_embeds",
+    "model_file": "app/models/topic_embed.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_groups",
+    "model_file": "app/models/topic_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_hot_scores",
+    "model_file": "app/models/topic_hot_score.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_invites",
+    "model_file": "app/models/topic_invite.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_link_clicks",
+    "model_file": "app/models/topic_link_click.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_links",
+    "model_file": "app/models/topic_link.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_localizations",
+    "model_file": "app/models/topic_localization.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_search_data",
+    "model_file": "app/models/topic_search_data.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_tags",
+    "model_file": "app/models/topic_tag.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_thumbnails",
+    "model_file": "app/models/topic_thumbnail.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_timers",
+    "model_file": "app/models/base_timer.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_users",
+    "model_file": "app/models/topic_user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_view_stats",
+    "model_file": "app/models/topic_view_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_views",
+    "model_file": "app/models/topic_view_item.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "topic_voting_category_settings",
+    "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/category_setting.rb",
+    "module": "discourse-topic-voting",
+    "status": "named"
+   },
+   {
+    "table": "topic_voting_topic_vote_count",
+    "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/topic_vote_count.rb",
+    "module": "discourse-topic-voting",
+    "status": "named"
+   },
+   {
+    "table": "topic_voting_votes",
+    "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/vote.rb",
+    "module": "discourse-topic-voting",
+    "status": "named"
+   },
+   {
+    "table": "topics",
+    "model_file": "app/models/topic.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "translation_overrides",
+    "model_file": "app/models/translation_override.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "unsubscribe_keys",
+    "model_file": "app/models/unsubscribe_key.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "upcoming_change_events",
+    "model_file": "app/models/upcoming_change_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "upload_references",
+    "model_file": "app/models/upload_reference.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "uploads",
+    "model_file": "app/models/upload.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_actions",
+    "model_file": "app/models/user_action.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_api_key_client_scopes",
+    "model_file": "app/models/user_api_key_client_scope.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_api_key_clients",
+    "model_file": "app/models/user_api_key_client.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_api_key_scopes",
+    "model_file": "app/models/user_api_key_scope.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_api_keys",
+    "model_file": "app/models/user_api_key.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_archived_messages",
+    "model_file": "app/models/user_archived_message.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_associated_accounts",
+    "model_file": "app/models/user_associated_account.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_associated_groups",
+    "model_file": "app/models/user_associated_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_auth_token_logs",
+    "model_file": "app/models/user_auth_token_log.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_auth_tokens",
+    "model_file": "app/models/user_auth_token.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_avatars",
+    "model_file": "app/models/user_avatar.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_badges",
+    "model_file": "app/models/user_badge.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_chat_channel_memberships",
+    "model_file": "plugins/chat/app/models/chat/user_chat_channel_membership.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "user_chat_thread_memberships",
+    "model_file": "plugins/chat/app/models/chat/user_chat_thread_membership.rb",
+    "module": "chat",
+    "status": "named"
+   },
+   {
+    "table": "user_custom_fields",
+    "model_file": "app/models/user_custom_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_emails",
+    "model_file": "app/models/user_email.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_exports",
+    "model_file": "app/models/user_export.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_field_options",
+    "model_file": "app/models/user_field_option.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_fields",
+    "model_file": "app/models/user_field.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_histories",
+    "model_file": "app/models/user_history.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_ip_address_histories",
+    "model_file": "app/models/user_ip_address_history.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_notification_schedules",
+    "model_file": "app/models/user_notification_schedule.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_open_ids",
+    "model_file": "app/models/user_open_id.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_options",
+    "model_file": "app/models/user_option.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_passwords",
+    "model_file": "app/models/user_password.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_profile_views",
+    "model_file": "app/models/user_profile_view.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_profiles",
+    "model_file": "app/models/user_profile.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_required_fields_versions",
+    "model_file": "app/models/user_required_fields_version.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_search_data",
+    "model_file": "app/models/user_search_data.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_second_factors",
+    "model_file": "app/models/user_second_factor.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_security_keys",
+    "model_file": "app/models/user_security_key.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_stats",
+    "model_file": "app/models/user_stat.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_statuses",
+    "model_file": "app/models/user_status.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_uploads",
+    "model_file": "app/models/user_upload.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_visits",
+    "model_file": "app/models/user_visit.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "user_warnings",
+    "model_file": "app/models/user_warning.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "users",
+    "model_file": "app/models/user.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "watched_word_groups",
+    "model_file": "app/models/watched_word_group.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "watched_words",
+    "model_file": "app/models/watched_word.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_crawler_requests",
+    "model_file": "app/models/web_crawler_request.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_hook_event_types",
+    "model_file": "app/models/web_hook_event_type.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_hook_event_types_hooks",
+    "model_file": "app/models/web_hook_event_types_hook.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_hook_events",
+    "model_file": "app/models/web_hook_event.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_hook_events_daily_aggregates",
+    "model_file": "app/models/web_hook_events_daily_aggregate.rb",
+    "module": "core",
+    "status": "residual"
+   },
+   {
+    "table": "web_hooks",
+    "model_file": "app/models/web_hook.rb",
+    "module": "core",
+    "status": "residual"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "config/application.rb",
+   "config/environments/development.rb",
+   "config/environments/production.rb",
+   "config/environments/profile.rb",
+   "config/environments/test.rb",
+   "config/initializers/000-active_record.rb",
+   "config/initializers/000-development_reload_warnings.rb",
+   "config/initializers/000-mini_racer.rb",
+   "config/initializers/000-mini_sql.rb",
+   "config/initializers/000-pg_connection_patch.rb",
+   "config/initializers/000-post_migration.rb",
+   "config/initializers/000-trace_pg_connections.rb",
+   "config/initializers/000-zeitwerk.rb",
+   "config/initializers/001-redis.rb",
+   "config/initializers/002-freedom_patches.rb",
+   "config/initializers/002-rails_failover.rb",
+   "config/initializers/003-imagemagick.rb",
+   "config/initializers/004-message_bus.rb",
+   "config/initializers/005-site_settings.rb",
+   "config/initializers/006-mini_profiler.rb",
+   "config/initializers/008-rack-cors.rb",
+   "config/initializers/009-omniauth.rb",
+   "config/initializers/012-category_types.rb",
+   "config/initializers/012-web_hook_events.rb",
+   "config/initializers/014-track-setting-changes.rb",
+   "config/initializers/015-track-upcoming-change-toggle.rb",
+   "config/initializers/099-anon-cache.rb",
+   "config/initializers/099-drain_pool.rb",
+   "config/initializers/100-active-support-type-extensions.rb",
+   "config/initializers/100-anonymous_actions.rb",
+   "config/initializers/100-custom-timezones.rb",
+   "config/initializers/100-flags.rb",
+   "config/initializers/100-i18n.rb",
+   "config/initializers/100-logster.rb",
+   "config/initializers/100-oj.rb",
+   "config/initializers/100-onebox_options.rb",
+   "config/initializers/100-quiet_logger.rb",
+   "config/initializers/100-regex-timeout.rb",
+   "config/initializers/100-secret_token.rb",
+   "config/initializers/100-session_store.rb",
+   "config/initializers/100-sidekiq.rb",
+   "config/initializers/100-silence_logger.rb",
+   "config/initializers/100-strong_parameters.rb",
+   "config/initializers/100-verify_config.rb",
+   "config/initializers/100-wrap_parameters.rb",
+   "config/initializers/101-lograge.rb",
+   "config/initializers/102-truncate-logs.rb",
+   "config/initializers/200-first_middlewares.rb",
+   "config/initializers/300-nested-replies.rb",
+   "config/initializers/300-perf.rb",
+   "config/initializers/400-deprecations.rb",
+   "config/initializers/999-themes.rb",
+   "config/initializers/assets.rb",
+   "config/initializers/filter_parameter_logging.rb",
+   "config/routes.rb"
+  ],
+  "code_files": 55,
+  "loc": 3534,
+  "note": "Shell locations of G-4 searched under every directory that holds config/application.rb outside test and vendor directories: .."
+ },
+ "script": "scripts/smells_gate_rails.py",
+ "caveats": [
+  "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
+  "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."
+ ]
+}

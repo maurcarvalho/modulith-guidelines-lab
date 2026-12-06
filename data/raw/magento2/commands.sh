@@ -188,3 +188,14 @@ grep -c '@api' workdir/magento2/app/code/Magento/Catalog/Api/*.php | grep -vc ':
 head workdir/magento2/dev/tests/static/testsuite/Magento/Test/Integrity/_files/dependency_test/whitelist/redundant_dependencies_ce.php
 sed -n '1,30p' workdir/magento2/.github/workflows/pr-quality-gates.yml
 # -> adoption.json written: data/raw/magento2/adoption.json
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Run from the lab root; the clone is read only.
+git -C workdir/magento2 rev-parse HEAD                 # equals the sha in data/repos.csv
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py magento2   # -> data/raw/magento2/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history magento2
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

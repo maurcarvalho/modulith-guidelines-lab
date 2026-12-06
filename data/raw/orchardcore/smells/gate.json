@@ -1,0 +1,315 @@
+{
+ "repo": "OrchardCMS/OrchardCore",
+ "sha": "6b7e61a9c552f1e16147d6df13bd2ad360ca5b22",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "migrations replayed by name (index and plain tables created through the document store's schema builder)",
+  "evidence": [
+   "src/OrchardCore.Modules/OrchardCore.AdminDashboard/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Alias/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.ArchiveLater/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.AuditTrail/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Autoroute/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/UserPickerMigrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.ContentLocalization/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Deployment/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Indexing/DataMigrations/IndexingMigrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Indexing/DataMigrations/RecordIndexingTaskMigrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Layers/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Lists/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Notifications/Migrations/NotificationMigrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.PublishLater/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Taxonomies/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Users/Migrations.cs",
+   "src/OrchardCore.Modules/OrchardCore.Workflows/Migrations.cs",
+   "src/OrchardCore/OrchardCore.ContentManagement/Records/Migrations.cs",
+   "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Migrations/OpenIdMigrations.cs"
+  ],
+  "tables_total": 42,
+  "owned_named": 41,
+  "residual": 1,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 0.9762,
+  "owning_modules": 17,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "AliasPartIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Alias/Indexes/AliasPartIndex.cs",
+    "module": "OrchardCore.Alias",
+    "status": "named"
+   },
+   {
+    "table": "ArchiveLaterPartIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ArchiveLater/Indexes/ArchiveLaterPartIndex.cs",
+    "module": "OrchardCore.ArchiveLater",
+    "status": "named"
+   },
+   {
+    "table": "AuditTrailEventIndex",
+    "model_file": "src/OrchardCore/OrchardCore.AuditTrail.Abstractions/Indexes/AuditTrailEventIndex.cs",
+    "module": "OrchardCore.AuditTrail",
+    "status": "named"
+   },
+   {
+    "table": "AutoroutePartIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Autoroute.Core/Indexes/AutoroutePartIndex.cs",
+    "module": "OrchardCore.Autoroute",
+    "status": "named"
+   },
+   {
+    "table": "BooleanFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/BooleanFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "ContainedPartIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Lists/Indexes/ContainedPartIndex.cs",
+    "module": "OrchardCore.Lists",
+    "status": "named"
+   },
+   {
+    "table": "ContentItemIndex",
+    "model_file": "src/OrchardCore/OrchardCore.ContentManagement/Records/ContentItemIndex.cs",
+    "module": "platform-core",
+    "status": "residual"
+   },
+   {
+    "table": "ContentPickerFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/ContentPickerFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "DashboardPartIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.AdminDashboard/Indexes/DashboardPartIndex.cs",
+    "module": "OrchardCore.AdminDashboard",
+    "status": "named"
+   },
+   {
+    "table": "DateFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/DateFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "DateTimeFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/DateTimeFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "DeploymentPlanIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Deployment.Core/Indexes/DeploymentPlanIndex.cs",
+    "module": "OrchardCore.Deployment",
+    "status": "named"
+   },
+   {
+    "table": "HtmlFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/HtmlFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "IndexProfileIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Indexing.Core/Indexes/IndexProfileIndex.cs",
+    "module": "OrchardCore.Indexing",
+    "status": "named"
+   },
+   {
+    "table": "LayerMetadataIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Layers/Indexes/LayerMetadataIndex.cs",
+    "module": "OrchardCore.Layers",
+    "status": "named"
+   },
+   {
+    "table": "LinkFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/LinkFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "LocalizedContentItemIndex",
+    "model_file": "src/OrchardCore/OrchardCore.ContentLocalization.Abstractions/Records/LocalizedContentItemIndex.cs",
+    "module": "OrchardCore.ContentLocalization",
+    "status": "named"
+   },
+   {
+    "table": "MultiTextFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/MultiTextFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "NotificationIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Notifications.Core/Indexes/NotificationIndex.cs",
+    "module": "OrchardCore.Notifications",
+    "status": "named"
+   },
+   {
+    "table": "NumericFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/NumericFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdAppByLogoutUriIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdApplicationIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdAppByRedirectUriIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdApplicationIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdAppByRoleNameIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdApplicationIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdApplicationIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdApplicationIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdAuthorizationIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdAuthorizationIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdScopeByResourceIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdScopeIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdScopeIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdScopeIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "OpenIdTokenIndex",
+    "model_file": "src/OrchardCore/OrchardCore.OpenId.Core/YesSql/Indexes/OpenIdTokenIndex.cs",
+    "module": "OrchardCore.OpenId",
+    "status": "named"
+   },
+   {
+    "table": "PublishLaterPartIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.PublishLater/Indexes/PublishLaterPartIndex.cs",
+    "module": "OrchardCore.PublishLater",
+    "status": "named"
+   },
+   {
+    "table": "RecordIndexingTask",
+    "model_file": "src/OrchardCore/OrchardCore.Indexing.Abstractions/RecordIndexingTask.cs",
+    "module": "OrchardCore.Indexing",
+    "status": "named"
+   },
+   {
+    "table": "TaxonomyIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Taxonomies.Core/Indexes/TaxonomyIndex.cs",
+    "module": "OrchardCore.Taxonomies",
+    "status": "named"
+   },
+   {
+    "table": "TextFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/TextFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "TimeFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/TimeFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "UserByClaimIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Users.Core/Indexes/UserByClaimIndex.cs",
+    "module": "OrchardCore.Users",
+    "status": "named"
+   },
+   {
+    "table": "UserByLoginInfoIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Users.Core/Indexes/UserByLoginInfoIndex.cs",
+    "module": "OrchardCore.Users",
+    "status": "named"
+   },
+   {
+    "table": "UserByRoleNameIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Users.Core/Indexes/UserByRoleNameIndex.cs",
+    "module": "OrchardCore.Users",
+    "status": "named"
+   },
+   {
+    "table": "UserIndex",
+    "model_file": "src/OrchardCore/OrchardCore.Users.Core/Indexes/UserIndex.cs",
+    "module": "OrchardCore.Users",
+    "status": "named"
+   },
+   {
+    "table": "UserPickerFieldIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.ContentFields/Indexing/SQL/UserPickerFieldIndexProvider.cs",
+    "module": "OrchardCore.ContentFields",
+    "status": "named"
+   },
+   {
+    "table": "WorkflowBlockingActivitiesIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Workflows/Indexes/WorkflowIndexProvider.cs",
+    "module": "OrchardCore.Workflows",
+    "status": "named"
+   },
+   {
+    "table": "WorkflowIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Workflows/Indexes/WorkflowIndexProvider.cs",
+    "module": "OrchardCore.Workflows",
+    "status": "named"
+   },
+   {
+    "table": "WorkflowTypeIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Workflows/Indexes/WorkflowTypeIndexProvider.cs",
+    "module": "OrchardCore.Workflows",
+    "status": "named"
+   },
+   {
+    "table": "WorkflowTypeStartActivitiesIndex",
+    "model_file": "src/OrchardCore.Modules/OrchardCore.Workflows/Indexes/WorkflowTypeIndexProvider.cs",
+    "module": "OrchardCore.Workflows",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/OrchardCore.Cms.Web/Program.cs",
+   "src/OrchardCore.Mvc.Web/Program.cs"
+  ],
+  "code_files": 2,
+  "loc": 26,
+  "note": "C# files of the two web host projects (src/OrchardCore.Cms.Web, src/OrchardCore.Mvc.Web); both are outside the module map"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "Persistence is a document store (YesSql) layered on a relational database. Every aggregate (content items, users, roles, settings, workflows, deployment plans, OpenID entities, audit events, notifications) is stored as a serialized document in the generic Document table of its collection. Those Document tables and the Identifiers table are created by the library at store initialization, are declared nowhere in the repository, belong to no module, and are not in the table list. The tables counted here are the index tables (queryable projections of documents) and one plain table that module migrations create; they are not the primary application state.",
+  "relational_schema is true on the literal reading that migration files declare relational tables. The rulebook also says document stores are not relational schemas; which sentence governs a document store that keeps relational index tables is ambiguous.",
+  "Table names are index type names (or the literal name of a plain table). The physical name adds the tenant table prefix and, for a collection, the collection name.",
+  "Replay: a table exists when the last create or drop call for its (type, collection) key, in source order inside its migration file, is a create. Method execution order is not modeled. Only the named `collection:` argument is read.",
+  "Owner: the file declaring a class with the table's name, preferring files inside the map, then a class deriving from MapIndex or ReduceIndex, then path order. For a plain table the class with the same name is taken as its model.",
+  "Tables whose index class and creating migration sit in different modules: none. The owner is the class file, as the rulebook states.",
+  "Content-type-specific data lives in documents; a tenant can also add index tables at run time, which no source file declares.",
+  "Not counted as shell: src/OrchardCore.AspireHost/ClamAV.cs, src/OrchardCore.AspireHost/Program.cs (58 lines), an orchestration project that starts the CMS host and references no module. Counting it would not change the gate result.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

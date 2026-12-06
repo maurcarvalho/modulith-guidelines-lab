@@ -167,3 +167,16 @@ python3 scripts/ghost_isi_sample.py --graph data/raw/ghost/graph.json \
 # grep -rn "await import(\`http" ghost/admin/app ...                                                                # 4 (koenig UMD via asset URL)
 # grep -rn "getFrontendAppConfig(" ghost/core/core/frontend --include='*.js' | grep -v "function" | wc -l           # 5
 # grep -rn "extends AdminXComponent" ghost/admin/app --include='*.js' | wc -l                                       # 1
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; files are read from the pinned tree, the clone is not modified.
+# git -C workdir/ghost rev-parse HEAD                                   # equals the sha in data/repos.csv
+# python3.13 scripts/smells_gate_tsjs_a.py --self-check                    # self-check ok
+# python3.13 scripts/smells_gate_tsjs_a.py ghost                        # writes data/raw/ghost/smells/gate.json
+# (cd workdir/ghost/ghost/core && node -e "console.log(Object.keys(require('./core/server/data/schema/schema.js')).length)")   # 89, cross-check of the table list
+# (cd workdir/ghost && cloc --quiet --json <the 7 shell paths of gate.json>)     # code 515, cross-check of loc
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history ghost
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

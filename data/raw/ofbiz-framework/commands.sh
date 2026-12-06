@@ -122,3 +122,15 @@ grep -riE "micrometer|opentelemetry|prometheus|dropwizard|statsd" \
 ls workdir/ofbiz/.github/workflows   # gradle.yml runs ./gradlew check javadoc (whole repo)
 grep -o 'component-location="[^"]*"' \
     workdir/ofbiz/applications/component-load.xml workdir/ofbiz/framework/component-load.xml
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md Part 1); clone read only
+git -C workdir/ofbiz rev-parse HEAD   # 2bc6eefafc91857d2de72c968e1b197790f5451d = data/repos.csv
+python3.13 scripts/smells_gate_jvm.py --selftest
+python3.13 scripts/smells_gate_jvm.py ofbiz-framework   # writes data/raw/ofbiz-framework/smells/gate.json
+# element counts for the hand check: 842 entity (1 inside an XML comment), 274 view-entity (1 commented), 13 extend-entity
+git -C workdir/ofbiz grep -h -o -E '<(entity|view-entity|extend-entity)([[:space:]]|$)' -- '*/entitydef/*.xml' | sort | uniq -c
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history ofbiz-framework
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

@@ -164,3 +164,15 @@ grep -c "config.has(" workdir/backstage/packages/backend/src/index.ts           
 # 9. Consolidated outputs
 # data/raw/backstage/metrics.json (superset of record), adoption.json,
 # isi-sample.md, sample20.json, contract-stability.json, cci.json, graph.json
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; files are read from the pinned tree, the clone is not modified.
+# git -C workdir/backstage rev-parse HEAD                                   # equals the sha in data/repos.csv
+# python3.13 scripts/smells_gate_tsjs_a.py --self-check                    # self-check ok
+# python3.13 scripts/smells_gate_tsjs_a.py backstage                        # writes data/raw/backstage/smells/gate.json
+# git -C workdir/backstage ls-files | grep -E "(^|/)migrations/" | sed -E 's#/migrations/.*#/migrations#' | sort | uniq -c     # migration directories listed in the script adapter
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history backstage
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

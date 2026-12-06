@@ -175,3 +175,15 @@ rg -li 'rollback|compensat' workdir/posthog/posthog/temporal workdir/posthog/pro
 # data/raw/posthog/metrics.json written from graph.json + cci.json +
 # metrics2.json + contract-stability inline run; guarded-edge annotations
 # appended to data/module-maps/posthog.md
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Structure only; the clone is read, never changed. python3.13, stdlib only.
+git -C workdir/posthog rev-parse HEAD   # -> 09130e65b6212bc0a8314741c478ca9924358b3b (equals the sha in data/repos.csv)
+git -C workdir/posthog status --porcelain --untracked-files=no   # -> empty
+python3.13 scripts/smells_gate_python.py --selftest
+python3.13 scripts/smells_gate_python.py posthog   # -> data/raw/posthog/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history posthog
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

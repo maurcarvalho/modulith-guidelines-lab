@@ -1,0 +1,2928 @@
+{
+ "repo": "PostHog/posthog",
+ "sha": "09130e65b6212bc0a8314741c478ca9924358b3b",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations: Django models",
+  "evidence": [
+   "ee/models/dashboard_privilege.py",
+   "ee/models/event_definition.py",
+   "ee/models/explicit_team_membership.py",
+   "ee/models/feature_flag_role_access.py",
+   "ee/models/license.py",
+   "ee/models/property_definition.py",
+   "ee/models/rbac/access_control.py",
+   "ee/models/rbac/organization_resource_access.py",
+   "ee/models/rbac/role.py",
+   "ee/models/scim_provisioned_user.py",
+   "ee/models/scim_request_log.py",
+   "posthog/ducklake/models.py",
+   "posthog/models/_deprecated_prompts.py",
+   "posthog/models/activity_logging/activity_log.py",
+   "posthog/models/activity_logging/notification_viewed.py",
+   "posthog/models/async_deletion/async_deletion.py",
+   "posthog/models/async_migration.py",
+   "posthog/models/column_configuration.py",
+   "posthog/models/comment/comment.py",
+   "posthog/models/core_event.py",
+   "posthog/models/data_color_theme.py",
+   "posthog/models/data_deletion_request.py",
+   "posthog/models/element/element.py",
+   "posthog/models/element_group.py",
+   "posthog/models/event/event.py",
+   "posthog/models/event_buffer.py",
+   "posthog/models/event_filter_config.py",
+   "posthog/models/event_ingestion_restriction_config.py",
+   "posthog/models/file_system/file_system.py",
+   "posthog/models/file_system/file_system_shortcut.py",
+   "posthog/models/file_system/file_system_view_log.py",
+   "posthog/models/file_system/folder_context_generation.py",
+   "posthog/models/file_system/folder_instructions.py",
+   "posthog/models/file_system/persisted_folder.py",
+   "posthog/models/file_system/user_product_list.py",
+   "posthog/models/global_rate_limit_threshold_config.py",
+   "posthog/models/group_usage_metric.py",
+   "posthog/models/health_issue.py",
+   "posthog/models/host_definition.py",
+   "posthog/models/identity_provider_config.py",
+   "posthog/models/instance_setting.py",
+   "posthog/models/integration.py",
+   "posthog/models/integration_repository_cache.py",
+   "posthog/models/materialized_column_slots.py",
+   "posthog/models/messaging.py",
+   "posthog/models/oauth.py",
+   "posthog/models/object_media_preview.py",
+   "posthog/models/organization.py",
+   "posthog/models/organization_domain.py",
+   "posthog/models/organization_integration.py",
+   "posthog/models/organization_invite.py",
+   "posthog/models/personal_api_key.py",
+   "posthog/models/product_intent/product_intent.py",
+   "posthog/models/project.py",
+   "posthog/models/project_secret_api_key.py",
+   "posthog/models/proxy_record.py",
+   "posthog/models/quick_filter.py",
+   "posthog/models/remote_config.py",
+   "posthog/models/repo_routing_rule.py",
+   "posthog/models/resource_transfer/resource_transfer.py",
+   "posthog/models/role_external_reference.py",
+   "posthog/models/share_password.py",
+   "posthog/models/sharing_configuration.py",
+   "posthog/models/tag.py",
+   "posthog/models/tagged_item.py",
+   "posthog/models/team/js_snippet_config.py",
+   "posthog/models/team/team.py",
+   "posthog/models/team/team_marketing_analytics_config.py",
+   "posthog/models/team/team_provisioning_config.py",
+   "posthog/models/team/team_revenue_analytics_config.py",
+   "posthog/models/uploaded_media.py",
+   "posthog/models/user.py",
+   "posthog/models/user_group/user_group.py",
+   "posthog/models/user_home_settings.py",
+   "posthog/models/user_integration.py",
+   "posthog/models/user_push_token.py",
+   "posthog/models/user_repo_preference.py",
+   "posthog/models/user_scene_personalisation.py",
+   "posthog/models/webauthn_credential.py",
+   "posthog/session/models.py",
+   "posthog/session_recordings/models/session_recording.py",
+   "posthog/session_recordings/models/session_recording_event.py",
+   "posthog/session_recordings/models/session_recording_external_reference.py",
+   "posthog/session_recordings/models/session_recording_playlist.py",
+   "posthog/session_recordings/models/session_recording_playlist_item.py",
+   "products/access_control/backend/models/property_access_control.py",
+   "products/actions/backend/models/action.py",
+   "products/actions/backend/models/action_step.py",
+   "products/agent_platform/backend/models.py",
+   "products/ai_observability/backend/models/clustering_config.py",
+   "products/ai_observability/backend/models/clustering_job.py",
+   "products/ai_observability/backend/models/datasets.py",
+   "products/ai_observability/backend/models/evaluation_config.py",
+   "products/ai_observability/backend/models/evaluation_reports.py",
+   "products/ai_observability/backend/models/evaluations.py",
+   "products/ai_observability/backend/models/llm_prompt.py",
+   "products/ai_observability/backend/models/llm_traces_summaries.py",
+   "products/ai_observability/backend/models/model_configuration.py",
+   "products/ai_observability/backend/models/parser_recipe.py",
+   "products/ai_observability/backend/models/provider_keys.py",
+   "products/ai_observability/backend/models/review_queues.py",
+   "products/ai_observability/backend/models/score_definitions.py",
+   "products/ai_observability/backend/models/taggers.py",
+   "products/ai_observability/backend/models/trace_reviews.py",
+   "products/alerts/backend/models/alert.py",
+   "products/analytics_platform/backend/models/preaggregation_job.py",
+   "products/annotations/backend/models/annotation.py",
+   "products/approvals/backend/models.py",
+   "products/batch_exports/backend/models/batch_export.py",
+   "products/business_knowledge/backend/models/knowledge_chunk.py",
+   "products/business_knowledge/backend/models/knowledge_document.py",
+   "products/business_knowledge/backend/models/knowledge_gap_suggestion.py",
+   "products/business_knowledge/backend/models/knowledge_source.py",
+   "products/cdp/backend/models/hog_function_template.py",
+   "products/cdp/backend/models/hog_functions/hog_function.py",
+   "products/cdp/backend/models/hook.py",
+   "products/cdp/backend/models/plugin.py",
+   "products/cohorts/backend/models/backfill.py",
+   "products/cohorts/backend/models/calculation_history.py",
+   "products/cohorts/backend/models/cohort.py",
+   "products/conversations/backend/models/assignment.py",
+   "products/conversations/backend/models/email_message_mapping.py",
+   "products/conversations/backend/models/email_outbox_message.py",
+   "products/conversations/backend/models/github_comment_mapping.py",
+   "products/conversations/backend/models/restore_token.py",
+   "products/conversations/backend/models/team_conversations_email_config.py",
+   "products/conversations/backend/models/team_conversations_slack_config.py",
+   "products/conversations/backend/models/team_conversations_teams_channel_sync.py",
+   "products/conversations/backend/models/team_conversations_teams_config.py",
+   "products/conversations/backend/models/ticket.py",
+   "products/conversations/backend/models/ticket_view.py",
+   "products/conversations/backend/models/zendesk_import_job.py",
+   "products/customer_analytics/backend/models/account.py",
+   "products/customer_analytics/backend/models/custom_property_definition.py",
+   "products/customer_analytics/backend/models/custom_property_source.py",
+   "products/customer_analytics/backend/models/custom_property_value.py",
+   "products/customer_analytics/backend/models/customer_journey.py",
+   "products/customer_analytics/backend/models/customer_profile_config.py",
+   "products/customer_analytics/backend/models/relationship.py",
+   "products/customer_analytics/backend/models/team_customer_analytics_config.py",
+   "products/dashboards/backend/models/dashboard.py",
+   "products/dashboards/backend/models/dashboard_templates.py",
+   "products/dashboards/backend/models/dashboard_tile.py",
+   "products/dashboards/backend/models/dashboard_widget.py",
+   "products/data_catalog/backend/models/certification.py",
+   "products/data_catalog/backend/models/metric.py",
+   "products/data_catalog/backend/models/relationship_proposal.py",
+   "products/data_modeling/backend/models/dag.py",
+   "products/data_modeling/backend/models/data_modeling_job.py",
+   "products/data_modeling/backend/models/datawarehouse_managed_viewset.py",
+   "products/data_modeling/backend/models/datawarehouse_saved_query.py",
+   "products/data_modeling/backend/models/datawarehouse_saved_query_column_annotation.py",
+   "products/data_modeling/backend/models/datawarehouse_saved_query_draft.py",
+   "products/data_modeling/backend/models/edge.py",
+   "products/data_modeling/backend/models/github_sync_config.py",
+   "products/data_modeling/backend/models/github_sync_plan.py",
+   "products/data_modeling/backend/models/github_synced_model.py",
+   "products/data_modeling/backend/models/modeling.py",
+   "products/data_modeling/backend/models/node.py",
+   "products/data_tools/backend/models/datawarehouse_saved_query_folder.py",
+   "products/data_tools/backend/models/join.py",
+   "products/data_tools/backend/models/query_tab_state.py",
+   "products/data_warehouse/backend/models/managed_warehouse_backfill_partition.py",
+   "products/data_warehouse/backend/models/revenue_analytics_config.py",
+   "products/data_warehouse/backend/models/team_data_warehouse_config.py",
+   "products/early_access_features/backend/models.py",
+   "products/endpoints/backend/models.py",
+   "products/error_tracking/backend/models.py",
+   "products/event_definitions/backend/models/event_definition.py",
+   "products/event_definitions/backend/models/event_property.py",
+   "products/event_definitions/backend/models/property_definition.py",
+   "products/event_definitions/backend/models/schema.py",
+   "products/experiments/backend/models/experiment.py",
+   "products/experiments/backend/models/team_experiments_config.py",
+   "products/exports/backend/models/exported_asset.py",
+   "products/exports/backend/models/subscription.py",
+   "products/feature_flags/backend/models/evaluation_context.py",
+   "products/feature_flags/backend/models/feature_flag.py",
+   "products/feature_flags/backend/models/scheduled_change.py",
+   "products/feature_flags/backend/models/team_feature_flag_defaults_config.py",
+   "products/feature_flags/backend/models/team_feature_flags_config.py",
+   "products/field_notes/backend/models.py",
+   "products/growth/backend/models.py",
+   "products/legal_documents/backend/models.py",
+   "products/links/backend/models.py",
+   "products/live_debugger/backend/models.py",
+   "products/logs/backend/models.py",
+   "products/managed_migrations/backend/models/batch_imports.py",
+   "products/marketing_analytics/backend/models/marketing_analytics_goal_mapping.py",
+   "products/mcp_analytics/backend/models.py",
+   "products/mcp_store/backend/models.py",
+   "products/messaging/backend/models/message_category.py",
+   "products/messaging/backend/models/message_preferences.py",
+   "products/messaging/backend/models/message_template.py",
+   "products/messaging/backend/models/optout_sync_config.py",
+   "products/notebooks/backend/models.py",
+   "products/notifications/backend/models.py",
+   "products/posthog_ai/backend/models/agent_memory.py",
+   "products/posthog_ai/backend/models/assistant.py",
+   "products/product_analytics/backend/models/insight.py",
+   "products/product_analytics/backend/models/insight_variable.py",
+   "products/product_tours/backend/models.py",
+   "products/pulse/backend/models.py",
+   "products/reminders/backend/models/reminder.py",
+   "products/replay/backend/models/exported_recording.py",
+   "products/replay/backend/models/session_summaries.py",
+   "products/replay/backend/models/team_session_summaries_config.py",
+   "products/replay_vision/backend/models/replay_observation.py",
+   "products/replay_vision/backend/models/replay_observation_label.py",
+   "products/replay_vision/backend/models/replay_observation_usage.py",
+   "products/replay_vision/backend/models/replay_quota_grant.py",
+   "products/replay_vision/backend/models/replay_scanner.py",
+   "products/replay_vision/backend/models/replay_scanner_prompt_suggestion.py",
+   "products/replay_vision/backend/models/vision_action.py",
+   "products/review_hog/backend/models.py",
+   "products/signals/backend/models.py",
+   "products/skills/backend/models/skills.py",
+   "products/slack_app/backend/models.py",
+   "products/stamphog/backend/models.py",
+   "products/streamlit_apps/backend/models.py",
+   "products/surveys/backend/models.py",
+   "products/tasks/backend/models.py",
+   "products/tracing/backend/models.py",
+   "products/user_interviews/backend/models.py",
+   "products/visual_review/backend/models.py",
+   "products/warehouse_sources/backend/models/column_annotation.py",
+   "products/warehouse_sources/backend/models/column_statistics.py",
+   "products/warehouse_sources/backend/models/credential.py",
+   "products/warehouse_sources/backend/models/custom_oauth2_integration.py",
+   "products/warehouse_sources/backend/models/external_data_job.py",
+   "products/warehouse_sources/backend/models/external_data_schema.py",
+   "products/warehouse_sources/backend/models/external_data_source.py",
+   "products/warehouse_sources/backend/models/oom_event.py",
+   "products/warehouse_sources/backend/models/pending_source_credential.py",
+   "products/warehouse_sources/backend/models/table.py",
+   "products/warehouse_sources_queue/backend/models.py",
+   "products/web_analytics/backend/models/heatmap_saved.py",
+   "products/web_analytics/backend/models/web_analytics_achievement_progress.py",
+   "products/web_analytics/backend/models/web_analytics_filter_preset.py",
+   "products/web_analytics/backend/models/web_analytics_interaction.py",
+   "products/web_analytics/backend/models/web_analytics_user_config.py",
+   "products/web_analytics/backend/models/web_analytics_visit.py",
+   "products/wizard/backend/models.py",
+   "products/workflows/backend/models/hog_flow/hog_flow.py",
+   "products/workflows/backend/models/hog_flow/hog_flow_template.py",
+   "products/workflows/backend/models/hog_flow_batch_job/hog_flow_batch_job.py",
+   "products/workflows/backend/models/hog_flow_schedule/hog_flow_schedule.py",
+   "products/workflows/backend/models/team_workflows_config.py"
+  ],
+  "tables_total": 429,
+  "owned_named": 418,
+  "residual": 0,
+  "no_model": 11,
+  "unmapped": 0,
+  "owned_share": 0.9744,
+  "owning_modules": 64,
+  "excluded_bookkeeping": [
+   "django_migrations (Django migration history)",
+   "third-party app: whitenoise.runserver_nostatic",
+   "third-party app: django.contrib.admin.apps.SimpleAdminConfig",
+   "third-party app: django.contrib.auth",
+   "third-party app: django.contrib.contenttypes",
+   "third-party app: django.contrib.messages",
+   "third-party app: django.contrib.postgres",
+   "third-party app: django.contrib.staticfiles",
+   "third-party app: rest_framework",
+   "third-party app: loginas",
+   "third-party app: corsheaders",
+   "third-party app: social_django",
+   "third-party app: django_filters",
+   "third-party app: axes",
+   "third-party app: django_structlog",
+   "third-party app: drf_spectacular",
+   "third-party app: django_otp",
+   "third-party app: django_otp.plugins.otp_static",
+   "third-party app: django_otp.plugins.otp_totp",
+   "third-party app: two_factor",
+   "third-party app: oauth2_provider",
+   "third-party app: django_admin_inline_paginator"
+  ],
+  "tables": [
+   {
+    "table": "access_control_propertyaccesscontrol",
+    "model_file": "products/access_control/backend/models/property_access_control.py",
+    "module": "products.access_control",
+    "status": "named"
+   },
+   {
+    "table": "agent_application",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_identity_credential",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_identity_link_state",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_revision",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_sandbox_instance",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_session",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_session_credential",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_tool_approval_request",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_transport_binding",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "agent_user",
+    "model_file": "products/agent_platform/backend/models.py",
+    "module": "products.agent_platform",
+    "status": "named"
+   },
+   {
+    "table": "ai_observability_parserrecipe",
+    "model_file": "products/ai_observability/backend/models/parser_recipe.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "analytics_platform_preaggregationjob",
+    "model_file": "products/analytics_platform/backend/models/preaggregation_job.py",
+    "module": "products.analytics_platform",
+    "status": "named"
+   },
+   {
+    "table": "cohort_backfill_chunks",
+    "model_file": "products/cohorts/backend/models/backfill.py",
+    "module": "products.cohorts",
+    "status": "named"
+   },
+   {
+    "table": "cohort_backfill_run_cohorts",
+    "model_file": "products/cohorts/backend/models/backfill.py",
+    "module": "products.cohorts",
+    "status": "named"
+   },
+   {
+    "table": "cohort_backfill_runs",
+    "model_file": "products/cohorts/backend/models/backfill.py",
+    "module": "products.cohorts",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_account",
+    "model_file": "products/customer_analytics/backend/models/account.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_accountrelationship",
+    "model_file": "products/customer_analytics/backend/models/relationship.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_accountrelationshipdefinition",
+    "model_file": "products/customer_analytics/backend/models/relationship.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_customerjourney",
+    "model_file": "products/customer_analytics/backend/models/customer_journey.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_customerprofileconfig",
+    "model_file": "products/customer_analytics/backend/models/customer_profile_config.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_custompropertydefinition",
+    "model_file": "products/customer_analytics/backend/models/custom_property_definition.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_custompropertysource",
+    "model_file": "products/customer_analytics/backend/models/custom_property_source.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_custompropertyvalue",
+    "model_file": "products/customer_analytics/backend/models/custom_property_value.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "customer_analytics_teamcustomeranalyticsconfig",
+    "model_file": "products/customer_analytics/backend/models/team_customer_analytics_config.py",
+    "module": "products.customer_analytics",
+    "status": "named"
+   },
+   {
+    "table": "data_catalog_metric",
+    "model_file": "products/data_catalog/backend/models/metric.py",
+    "module": "products.data_catalog",
+    "status": "named"
+   },
+   {
+    "table": "data_catalog_relationshipproposal",
+    "model_file": "products/data_catalog/backend/models/relationship_proposal.py",
+    "module": "products.data_catalog",
+    "status": "named"
+   },
+   {
+    "table": "data_catalog_tablecertification",
+    "model_file": "products/data_catalog/backend/models/certification.py",
+    "module": "products.data_catalog",
+    "status": "named"
+   },
+   {
+    "table": "data_modeling_datawarehousesavedquerycolumnannotation",
+    "model_file": "products/data_modeling/backend/models/datawarehouse_saved_query_column_annotation.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "data_warehouse_managedwarehousebackfillpartition",
+    "model_file": "products/data_warehouse/backend/models/managed_warehouse_backfill_partition.py",
+    "module": "products.data_warehouse",
+    "status": "named"
+   },
+   {
+    "table": "data_warehouse_teamdatawarehouseconfig",
+    "model_file": "products/data_warehouse/backend/models/team_data_warehouse_config.py",
+    "module": "products.data_warehouse",
+    "status": "named"
+   },
+   {
+    "table": "data_warehouse_teamdatawarehouseconfig_overview_dashboards",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "django_session",
+    "model_file": "posthog/session/models.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "ee_accesscontrol",
+    "model_file": "ee/models/rbac/access_control.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_agentartifact",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_conversation",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_conversationcheckpoint",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_conversationcheckpointblob",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_conversationcheckpointwrite",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_corememory",
+    "model_file": "products/posthog_ai/backend/models/assistant.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "ee_dashboardprivilege",
+    "model_file": "ee/models/dashboard_privilege.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_enterpriseeventdefinition",
+    "model_file": "ee/models/event_definition.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_enterprisepropertydefinition",
+    "model_file": "ee/models/property_definition.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_explicitteammembership",
+    "model_file": "ee/models/explicit_team_membership.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_featureflagroleaccess",
+    "model_file": "ee/models/feature_flag_role_access.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_group_session_summary",
+    "model_file": "products/replay/backend/models/session_summaries.py",
+    "module": "products.replay",
+    "status": "named"
+   },
+   {
+    "table": "ee_hook",
+    "model_file": "products/cdp/backend/models/hook.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "ee_license",
+    "model_file": "ee/models/license.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_llmtracesummary",
+    "model_file": "products/ai_observability/backend/models/llm_traces_summaries.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "ee_organizationresourceaccess",
+    "model_file": "ee/models/rbac/organization_resource_access.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_role",
+    "model_file": "ee/models/rbac/role.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_rolemembership",
+    "model_file": "ee/models/rbac/role.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_scimprovisioneduser",
+    "model_file": "ee/models/scim_provisioned_user.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_scimrequestlog",
+    "model_file": "ee/models/scim_request_log.py",
+    "module": "ee",
+    "status": "named"
+   },
+   {
+    "table": "ee_single_session_summary",
+    "model_file": "products/replay/backend/models/session_summaries.py",
+    "module": "products.replay",
+    "status": "named"
+   },
+   {
+    "table": "ee_teamsessionsummariesconfig",
+    "model_file": "products/replay/backend/models/team_session_summaries_config.py",
+    "module": "products.replay",
+    "status": "named"
+   },
+   {
+    "table": "endpoints_endpoint",
+    "model_file": "products/endpoints/backend/models.py",
+    "module": "products.endpoints",
+    "status": "named"
+   },
+   {
+    "table": "endpoints_endpointversion",
+    "model_file": "products/endpoints/backend/models.py",
+    "module": "products.endpoints",
+    "status": "named"
+   },
+   {
+    "table": "experiments_teamexperimentsconfig",
+    "model_file": "products/experiments/backend/models/team_experiments_config.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "feature_flags_teamfeatureflagdefaultsconfig",
+    "model_file": "products/feature_flags/backend/models/team_feature_flag_defaults_config.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "feature_flags_teamfeatureflagsconfig",
+    "model_file": "products/feature_flags/backend/models/team_feature_flags_config.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "growth_enrichmentsignupsnapshot",
+    "model_file": "products/growth/backend/models.py",
+    "module": "products.growth",
+    "status": "named"
+   },
+   {
+    "table": "growth_organizationenrichment",
+    "model_file": "products/growth/backend/models.py",
+    "module": "products.growth",
+    "status": "named"
+   },
+   {
+    "table": "growth_organizationenrichmentfetch",
+    "model_file": "products/growth/backend/models.py",
+    "module": "products.growth",
+    "status": "named"
+   },
+   {
+    "table": "growth_productpushcampaign",
+    "model_file": "products/growth/backend/models.py",
+    "module": "products.growth",
+    "status": "named"
+   },
+   {
+    "table": "hogflow_templates",
+    "model_file": "products/workflows/backend/models/hog_flow/hog_flow_template.py",
+    "module": "products.workflows",
+    "status": "named"
+   },
+   {
+    "table": "legal_documents_legaldocument",
+    "model_file": "products/legal_documents/backend/models.py",
+    "module": "products.legal_documents",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_clusteringconfig",
+    "model_file": "products/ai_observability/backend/models/clustering_config.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_clusteringjob",
+    "model_file": "products/ai_observability/backend/models/clustering_job.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_dataset",
+    "model_file": "products/ai_observability/backend/models/datasets.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_datasetitem",
+    "model_file": "products/ai_observability/backend/models/datasets.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_evaluation",
+    "model_file": "products/ai_observability/backend/models/evaluations.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_evaluationconfig",
+    "model_file": "products/ai_observability/backend/models/evaluation_config.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_evaluationreport",
+    "model_file": "products/ai_observability/backend/models/evaluation_reports.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_evaluationreportrun",
+    "model_file": "products/ai_observability/backend/models/evaluation_reports.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_llmmodelconfiguration",
+    "model_file": "products/ai_observability/backend/models/model_configuration.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_llmproviderkey",
+    "model_file": "products/ai_observability/backend/models/provider_keys.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_llmskill",
+    "model_file": "products/skills/backend/models/skills.py",
+    "module": "products.skills",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_llmskillfile",
+    "model_file": "products/skills/backend/models/skills.py",
+    "module": "products.skills",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_reviewqueue",
+    "model_file": "products/ai_observability/backend/models/review_queues.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_reviewqueueitem",
+    "model_file": "products/ai_observability/backend/models/review_queues.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_scoredefinition",
+    "model_file": "products/ai_observability/backend/models/score_definitions.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_scoredefinitionversion",
+    "model_file": "products/ai_observability/backend/models/score_definitions.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_tagger",
+    "model_file": "products/ai_observability/backend/models/taggers.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_tracereview",
+    "model_file": "products/ai_observability/backend/models/trace_reviews.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "llm_analytics_tracereviewscore",
+    "model_file": "products/ai_observability/backend/models/trace_reviews.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "logs_logsalertcheck",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "logs_logsalertconfiguration",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "logs_logsalertevent",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "logs_logsexclusionrule",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "logs_logsview",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "logs_teamlogsconfig",
+    "model_file": "products/logs/backend/models.py",
+    "module": "products.logs",
+    "status": "named"
+   },
+   {
+    "table": "mcp_store_mcpoauthstate",
+    "model_file": "products/mcp_store/backend/models.py",
+    "module": "products.mcp_store",
+    "status": "named"
+   },
+   {
+    "table": "mcp_store_mcpserverinstallation",
+    "model_file": "products/mcp_store/backend/models.py",
+    "module": "products.mcp_store",
+    "status": "named"
+   },
+   {
+    "table": "mcp_store_mcpserverinstallationtool",
+    "model_file": "products/mcp_store/backend/models.py",
+    "module": "products.mcp_store",
+    "status": "named"
+   },
+   {
+    "table": "mcp_store_mcpservertemplate",
+    "model_file": "products/mcp_store/backend/models.py",
+    "module": "products.mcp_store",
+    "status": "named"
+   },
+   {
+    "table": "notifications_notificationarchivestate",
+    "model_file": "products/notifications/backend/models.py",
+    "module": "products.notifications",
+    "status": "named"
+   },
+   {
+    "table": "notifications_notificationevent",
+    "model_file": "products/notifications/backend/models.py",
+    "module": "products.notifications",
+    "status": "named"
+   },
+   {
+    "table": "notifications_notificationreadstate",
+    "model_file": "products/notifications/backend/models.py",
+    "module": "products.notifications",
+    "status": "named"
+   },
+   {
+    "table": "posthog_action",
+    "model_file": "products/actions/backend/models/action.py",
+    "module": "products.actions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_action_events",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_actionstep",
+    "model_file": "products/actions/backend/models/action_step.py",
+    "module": "products.actions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_activitylog",
+    "model_file": "posthog/models/activity_logging/activity_log.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_ai_agentmemory",
+    "model_file": "products/posthog_ai/backend/models/agent_memory.py",
+    "module": "products.posthog_ai",
+    "status": "named"
+   },
+   {
+    "table": "posthog_alert",
+    "model_file": "products/alerts/backend/models/alert.py",
+    "module": "products.alerts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_alertcheck",
+    "model_file": "products/alerts/backend/models/alert.py",
+    "module": "products.alerts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_alertconfiguration",
+    "model_file": "products/alerts/backend/models/alert.py",
+    "module": "products.alerts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_alertsubscription",
+    "model_file": "products/alerts/backend/models/alert.py",
+    "module": "products.alerts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_annotation",
+    "model_file": "products/annotations/backend/models/annotation.py",
+    "module": "products.annotations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_approval",
+    "model_file": "products/approvals/backend/models.py",
+    "module": "products.approvals",
+    "status": "named"
+   },
+   {
+    "table": "posthog_approvalpolicy",
+    "model_file": "products/approvals/backend/models.py",
+    "module": "products.approvals",
+    "status": "named"
+   },
+   {
+    "table": "posthog_approvalpolicy_bypass_roles",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_asyncdeletion",
+    "model_file": "posthog/models/async_deletion/async_deletion.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_asyncmigration",
+    "model_file": "posthog/models/async_migration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_asyncmigrationerror",
+    "model_file": "posthog/models/async_migration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexport",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexportbackfill",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexportdestination",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexportfiledownload",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexportondemand",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchexportrun",
+    "model_file": "products/batch_exports/backend/models/batch_export.py",
+    "module": "products.batch_exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_batchimport",
+    "model_file": "products/managed_migrations/backend/models/batch_imports.py",
+    "module": "products.managed_migrations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_business_knowledge_knowledgechunk",
+    "model_file": "products/business_knowledge/backend/models/knowledge_chunk.py",
+    "module": "products.business_knowledge",
+    "status": "named"
+   },
+   {
+    "table": "posthog_business_knowledge_knowledgedocument",
+    "model_file": "products/business_knowledge/backend/models/knowledge_document.py",
+    "module": "products.business_knowledge",
+    "status": "named"
+   },
+   {
+    "table": "posthog_business_knowledge_knowledgegapsuggestion",
+    "model_file": "products/business_knowledge/backend/models/knowledge_gap_suggestion.py",
+    "module": "products.business_knowledge",
+    "status": "named"
+   },
+   {
+    "table": "posthog_business_knowledge_knowledgesource",
+    "model_file": "products/business_knowledge/backend/models/knowledge_source.py",
+    "module": "products.business_knowledge",
+    "status": "named"
+   },
+   {
+    "table": "posthog_buttontile",
+    "model_file": "products/dashboards/backend/models/dashboard_tile.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_changerequest",
+    "model_file": "products/approvals/backend/models.py",
+    "module": "products.approvals",
+    "status": "named"
+   },
+   {
+    "table": "posthog_cimdblocklistentry",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_cimdverificationtoken",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_code_invite",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_code_invite_redemption",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_code_pr_snapshot",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_code_workflow_config",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_code_workstream",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_cohort",
+    "model_file": "products/cohorts/backend/models/cohort.py",
+    "module": "products.cohorts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_cohortcalculationhistory",
+    "model_file": "products/cohorts/backend/models/calculation_history.py",
+    "module": "products.cohorts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_columnconfiguration",
+    "model_file": "posthog/models/column_configuration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_comment",
+    "model_file": "posthog/models/comment/comment.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_email_channel",
+    "model_file": "products/conversations/backend/models/team_conversations_email_config.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_email_message_mapping",
+    "model_file": "products/conversations/backend/models/email_message_mapping.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_email_outbox_message",
+    "model_file": "products/conversations/backend/models/email_outbox_message.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_github_comment_mapping",
+    "model_file": "products/conversations/backend/models/github_comment_mapping.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_restore_token",
+    "model_file": "products/conversations/backend/models/restore_token.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_slack_config",
+    "model_file": "products/conversations/backend/models/team_conversations_slack_config.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_teams_channel_sync",
+    "model_file": "products/conversations/backend/models/team_conversations_teams_channel_sync.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_teams_config",
+    "model_file": "products/conversations/backend/models/team_conversations_teams_config.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_ticket",
+    "model_file": "products/conversations/backend/models/ticket.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_ticket_assignment",
+    "model_file": "products/conversations/backend/models/assignment.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_tickets_views",
+    "model_file": "products/conversations/backend/models/ticket_view.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_conversations_zendesk_import_job",
+    "model_file": "products/conversations/backend/models/zendesk_import_job.py",
+    "module": "products.conversations",
+    "status": "named"
+   },
+   {
+    "table": "posthog_coreevent",
+    "model_file": "posthog/models/core_event.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_dashboard",
+    "model_file": "products/dashboards/backend/models/dashboard.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_dashboarditem",
+    "model_file": "products/product_analytics/backend/models/insight.py",
+    "module": "products.product_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_dashboardtemplate",
+    "model_file": "products/dashboards/backend/models/dashboard_templates.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_dashboardtile",
+    "model_file": "products/dashboards/backend/models/dashboard_tile.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_dashboardwidget",
+    "model_file": "products/dashboards/backend/models/dashboard_widget.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datacolortheme",
+    "model_file": "posthog/models/data_color_theme.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datadeletionrequest",
+    "model_file": "posthog/models/data_deletion_request.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelingdag",
+    "model_file": "products/data_modeling/backend/models/dag.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelingedge",
+    "model_file": "products/data_modeling/backend/models/edge.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelinggithubsyncconfig",
+    "model_file": "products/data_modeling/backend/models/github_sync_config.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelinggithubsyncedmodel",
+    "model_file": "products/data_modeling/backend/models/github_synced_model.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelinggithubsyncplan",
+    "model_file": "products/data_modeling/backend/models/github_sync_plan.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelingjob",
+    "model_file": "products/data_modeling/backend/models/data_modeling_job.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datamodelingnode",
+    "model_file": "products/data_modeling/backend/models/node.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousecredential",
+    "model_file": "products/warehouse_sources/backend/models/credential.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousejoin",
+    "model_file": "products/data_tools/backend/models/join.py",
+    "module": "products.data_tools",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousemanagedviewset",
+    "model_file": "products/data_modeling/backend/models/datawarehouse_managed_viewset.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousemodelpath",
+    "model_file": "products/data_modeling/backend/models/modeling.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousesavedquery",
+    "model_file": "products/data_modeling/backend/models/datawarehouse_saved_query.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousesavedquerydraft",
+    "model_file": "products/data_modeling/backend/models/datawarehouse_saved_query_draft.py",
+    "module": "products.data_modeling",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousesavedqueryfolder",
+    "model_file": "products/data_tools/backend/models/datawarehouse_saved_query_folder.py",
+    "module": "products.data_tools",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehousetable",
+    "model_file": "products/warehouse_sources/backend/models/table.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "posthog_datawarehouseviewlink",
+    "model_file": "products/data_tools/backend/models/join.py",
+    "module": "products.data_tools",
+    "status": "named"
+   },
+   {
+    "table": "posthog_duckgresserver",
+    "model_file": "posthog/ducklake/models.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_duckgresserverteam",
+    "model_file": "posthog/ducklake/models.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_duckgressinkschemastate",
+    "model_file": "posthog/ducklake/models.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_earlyaccessfeature",
+    "model_file": "products/early_access_features/backend/models.py",
+    "module": "products.early_access_features",
+    "status": "named"
+   },
+   {
+    "table": "posthog_element",
+    "model_file": "posthog/models/element/element.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_elementgroup",
+    "model_file": "posthog/models/element_group.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingassignmentrule",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingautocapturecontrols",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingbypassrule",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingexternalreference",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackinggroup",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackinggroupingrule",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingissue",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingissueassignment",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingissuecohort",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingissuefingerprint",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingissuefingerprintv2",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingrecommendation",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingrelease",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingsettings",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingspikedetectionconfig",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingspikeevent",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingstackframe",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingsuppressionrule",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_errortrackingsymbolset",
+    "model_file": "products/error_tracking/backend/models.py",
+    "module": "products.error_tracking",
+    "status": "named"
+   },
+   {
+    "table": "posthog_evaluationcontext",
+    "model_file": "products/feature_flags/backend/models/evaluation_context.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_event",
+    "model_file": "posthog/models/event/event.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventbuffer",
+    "model_file": "posthog/models/event_buffer.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventdefinition",
+    "model_file": "products/event_definitions/backend/models/event_definition.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventfilterconfig",
+    "model_file": "posthog/models/event_filter_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventingestionrestrictionconfig",
+    "model_file": "posthog/models/event_ingestion_restriction_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventproperty",
+    "model_file": "products/event_definitions/backend/models/event_property.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_eventschema",
+    "model_file": "products/event_definitions/backend/models/schema.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experiment",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimentholdout",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimentmetricresult",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimentmetricsrecalculation",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimentsavedmetric",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimenttimeseriesrecalculation",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_experimenttosavedmetric",
+    "model_file": "products/experiments/backend/models/experiment.py",
+    "module": "products.experiments",
+    "status": "named"
+   },
+   {
+    "table": "posthog_exportedasset",
+    "model_file": "products/exports/backend/models/exported_asset.py",
+    "module": "products.exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_exportedrecording",
+    "model_file": "products/replay/backend/models/exported_recording.py",
+    "module": "products.replay",
+    "status": "named"
+   },
+   {
+    "table": "posthog_externaldatajob",
+    "model_file": "products/warehouse_sources/backend/models/external_data_job.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "posthog_externaldataschema",
+    "model_file": "products/warehouse_sources/backend/models/external_data_schema.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "posthog_externaldatasource",
+    "model_file": "products/warehouse_sources/backend/models/external_data_source.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "posthog_externaldatasourcerevenueanalyticsconfig",
+    "model_file": "products/data_warehouse/backend/models/revenue_analytics_config.py",
+    "module": "products.data_warehouse",
+    "status": "named"
+   },
+   {
+    "table": "posthog_featureflag",
+    "model_file": "products/feature_flags/backend/models/feature_flag.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_featureflagdashboards",
+    "model_file": "products/feature_flags/backend/models/feature_flag.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_featureflagevaluationcontext",
+    "model_file": "products/feature_flags/backend/models/evaluation_context.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_featureflagoverride",
+    "model_file": "products/feature_flags/backend/models/feature_flag.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_field_note",
+    "model_file": "products/field_notes/backend/models.py",
+    "module": "products.field_notes",
+    "status": "named"
+   },
+   {
+    "table": "posthog_filesystem",
+    "model_file": "posthog/models/file_system/file_system.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_filesystemfoldercontextgeneration",
+    "model_file": "posthog/models/file_system/folder_context_generation.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_filesystemfolderinstructions",
+    "model_file": "posthog/models/file_system/folder_instructions.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_filesystemshortcut",
+    "model_file": "posthog/models/file_system/file_system_shortcut.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_filesystemviewlog",
+    "model_file": "posthog/models/file_system/file_system_view_log.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_globalratelimitthresholdconfig",
+    "model_file": "posthog/models/global_rate_limit_threshold_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_groupusagemetric",
+    "model_file": "posthog/models/group_usage_metric.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_healthissue",
+    "model_file": "posthog/models/health_issue.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_heatmapsaved",
+    "model_file": "products/web_analytics/backend/models/heatmap_saved.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_heatmapsnapshot",
+    "model_file": "products/web_analytics/backend/models/heatmap_saved.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_hogflow",
+    "model_file": "products/workflows/backend/models/hog_flow/hog_flow.py",
+    "module": "products.workflows",
+    "status": "named"
+   },
+   {
+    "table": "posthog_hogfunction",
+    "model_file": "products/cdp/backend/models/hog_functions/hog_function.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_hogfunctiontemplate",
+    "model_file": "products/cdp/backend/models/hog_function_template.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_hostdefinition",
+    "model_file": "posthog/models/host_definition.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_identityproviderconfig",
+    "model_file": "posthog/models/identity_provider_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_insightvariable",
+    "model_file": "products/product_analytics/backend/models/insight_variable.py",
+    "module": "products.product_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_insightviewed",
+    "model_file": "products/product_analytics/backend/models/insight.py",
+    "module": "products.product_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_instancesetting",
+    "model_file": "posthog/models/instance_setting.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_integration",
+    "model_file": "posthog/models/integration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_integrationrepositorycacheentry",
+    "model_file": "posthog/models/integration_repository_cache.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_kernelruntime",
+    "model_file": "products/notebooks/backend/models.py",
+    "module": "products.notebooks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_link",
+    "model_file": "products/links/backend/models.py",
+    "module": "products.links",
+    "status": "named"
+   },
+   {
+    "table": "posthog_livedebuggerbreakpoint",
+    "model_file": "products/live_debugger/backend/models.py",
+    "module": "products.live_debugger",
+    "status": "named"
+   },
+   {
+    "table": "posthog_llmprompt",
+    "model_file": "products/ai_observability/backend/models/llm_prompt.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "posthog_llmpromptlabel",
+    "model_file": "products/ai_observability/backend/models/llm_prompt.py",
+    "module": "products.ai_observability",
+    "status": "named"
+   },
+   {
+    "table": "posthog_marketinganalyticsgoalmapping",
+    "model_file": "products/marketing_analytics/backend/models/marketing_analytics_goal_mapping.py",
+    "module": "products.marketing_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_materializedcolumnslot",
+    "model_file": "posthog/models/materialized_column_slots.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_mcp_analytics_intent_cluster_snapshot",
+    "model_file": "products/mcp_analytics/backend/models.py",
+    "module": "products.mcp_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_mcp_analytics_intent_embedding_cache",
+    "model_file": "products/mcp_analytics/backend/models.py",
+    "module": "products.mcp_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_mcp_analytics_submission",
+    "model_file": "products/mcp_analytics/backend/models.py",
+    "module": "products.mcp_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_mcp_session",
+    "model_file": "products/mcp_analytics/backend/models.py",
+    "module": "products.mcp_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_messagecategory",
+    "model_file": "products/messaging/backend/models/message_category.py",
+    "module": "products.messaging",
+    "status": "named"
+   },
+   {
+    "table": "posthog_messagerecipientpreference",
+    "model_file": "products/messaging/backend/models/message_preferences.py",
+    "module": "products.messaging",
+    "status": "named"
+   },
+   {
+    "table": "posthog_messagetemplate",
+    "model_file": "products/messaging/backend/models/message_template.py",
+    "module": "products.messaging",
+    "status": "named"
+   },
+   {
+    "table": "posthog_messaging_optout_sync_config",
+    "model_file": "products/messaging/backend/models/optout_sync_config.py",
+    "module": "products.messaging",
+    "status": "named"
+   },
+   {
+    "table": "posthog_messagingrecord",
+    "model_file": "posthog/models/messaging.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_notebook",
+    "model_file": "products/notebooks/backend/models.py",
+    "module": "products.notebooks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_notebooknoderun",
+    "model_file": "products/notebooks/backend/models.py",
+    "module": "products.notebooks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_notificationviewed",
+    "model_file": "posthog/models/activity_logging/notification_viewed.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_oauthaccesstoken",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_oauthapplication",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_oauthgrant",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_oauthidtoken",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_oauthrefreshtoken",
+    "model_file": "posthog/models/oauth.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_objectmediapreview",
+    "model_file": "posthog/models/object_media_preview.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_organization",
+    "model_file": "posthog/models/organization.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_organizationdomain",
+    "model_file": "posthog/models/organization_domain.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_organizationintegration",
+    "model_file": "posthog/models/organization_integration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_organizationinvite",
+    "model_file": "posthog/models/organization_invite.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_organizationmembership",
+    "model_file": "posthog/models/organization.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_persistedfolder",
+    "model_file": "posthog/models/file_system/persisted_folder.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_personalapikey",
+    "model_file": "posthog/models/personal_api_key.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_plugin",
+    "model_file": "products/cdp/backend/models/plugin.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_plugin_has_private_access",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_pluginattachment",
+    "model_file": "products/cdp/backend/models/plugin.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_pluginconfig",
+    "model_file": "products/cdp/backend/models/plugin.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_pluginsourcefile",
+    "model_file": "products/cdp/backend/models/plugin.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_pluginstorage",
+    "model_file": "products/cdp/backend/models/plugin.py",
+    "module": "products.cdp",
+    "status": "named"
+   },
+   {
+    "table": "posthog_productintent",
+    "model_file": "posthog/models/product_intent/product_intent.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_project",
+    "model_file": "posthog/models/project.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_projectsecretapikey",
+    "model_file": "posthog/models/project_secret_api_key.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_prompt",
+    "model_file": "posthog/models/_deprecated_prompts.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_promptsequence",
+    "model_file": "posthog/models/_deprecated_prompts.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_promptsequence_must_have_completed",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_promptsequence_prompts",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_propertydefinition",
+    "model_file": "products/event_definitions/backend/models/property_definition.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_proxyrecord",
+    "model_file": "posthog/models/proxy_record.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_querytabstate",
+    "model_file": "products/data_tools/backend/models/query_tab_state.py",
+    "module": "products.data_tools",
+    "status": "named"
+   },
+   {
+    "table": "posthog_quickfilter",
+    "model_file": "posthog/models/quick_filter.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_quickfiltercontext",
+    "model_file": "posthog/models/quick_filter.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_remoteconfig",
+    "model_file": "posthog/models/remote_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_reporoutingrule",
+    "model_file": "posthog/models/repo_routing_rule.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_resourcenotebook",
+    "model_file": "products/notebooks/backend/models.py",
+    "module": "products.notebooks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_resourcetransfer",
+    "model_file": "posthog/models/resource_transfer/resource_transfer.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_roleexternalreference",
+    "model_file": "posthog/models/role_external_reference.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sandbox_custom_image",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sandbox_environment",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sandbox_snapshot",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_scheduledchange",
+    "model_file": "products/feature_flags/backend/models/scheduled_change.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_schemapropertygroup",
+    "model_file": "products/event_definitions/backend/models/schema.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_schemapropertygroupproperty",
+    "model_file": "products/event_definitions/backend/models/schema.py",
+    "module": "products.event_definitions",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecording",
+    "model_file": "posthog/session_recordings/models/session_recording.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingevent",
+    "model_file": "posthog/session_recordings/models/session_recording_event.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingexternalreference",
+    "model_file": "posthog/session_recordings/models/session_recording_external_reference.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingplaylist",
+    "model_file": "posthog/session_recordings/models/session_recording_playlist.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingplaylistitem",
+    "model_file": "posthog/session_recordings/models/session_recording_playlist_item.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingplaylistviewed",
+    "model_file": "posthog/session_recordings/models/session_recording_playlist.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sessionrecordingviewed",
+    "model_file": "posthog/session_recordings/models/session_recording_event.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sharepassword",
+    "model_file": "posthog/models/share_password.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_sharingconfiguration",
+    "model_file": "posthog/models/sharing_configuration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_subscription",
+    "model_file": "products/exports/backend/models/subscription.py",
+    "module": "products.exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_subscription_dashboard_export_insights",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_subscription_delivery",
+    "model_file": "products/exports/backend/models/subscription.py",
+    "module": "products.exports",
+    "status": "named"
+   },
+   {
+    "table": "posthog_survey",
+    "model_file": "products/surveys/backend/models.py",
+    "module": "products.surveys",
+    "status": "named"
+   },
+   {
+    "table": "posthog_survey_actions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_surveyresponsearchive",
+    "model_file": "products/surveys/backend/models.py",
+    "module": "products.surveys",
+    "status": "named"
+   },
+   {
+    "table": "posthog_tag",
+    "model_file": "posthog/models/tag.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_taggeditem",
+    "model_file": "posthog/models/tagged_item.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_artifact",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_automation",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_channel",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_channel_feed_message",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_presence",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_run",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_thread_message",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_task_thread_message_mention",
+    "model_file": "products/tasks/backend/models.py",
+    "module": "products.tasks",
+    "status": "named"
+   },
+   {
+    "table": "posthog_team",
+    "model_file": "posthog/models/team/team.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_teamdefaultevaluationcontext",
+    "model_file": "products/feature_flags/backend/models/evaluation_context.py",
+    "module": "products.feature_flags",
+    "status": "named"
+   },
+   {
+    "table": "posthog_teamjssnippetconfig",
+    "model_file": "posthog/models/team/js_snippet_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_teammarketinganalyticsconfig",
+    "model_file": "posthog/models/team/team_marketing_analytics_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_teamprovisioningconfig",
+    "model_file": "posthog/models/team/team_provisioning_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_teamrevenueanalyticsconfig",
+    "model_file": "posthog/models/team/team_revenue_analytics_config.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_text",
+    "model_file": "products/dashboards/backend/models/dashboard_tile.py",
+    "module": "products.dashboards",
+    "status": "named"
+   },
+   {
+    "table": "posthog_threshold",
+    "model_file": "products/alerts/backend/models/alert.py",
+    "module": "products.alerts",
+    "status": "named"
+   },
+   {
+    "table": "posthog_uploadedmedia",
+    "model_file": "posthog/models/uploaded_media.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_user",
+    "model_file": "posthog/models/user.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_user_groups",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_user_integration",
+    "model_file": "posthog/models/user_integration.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_user_push_token",
+    "model_file": "posthog/models/user_push_token.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_user_user_permissions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "posthog_usergroup",
+    "model_file": "posthog/models/user_group/user_group.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_usergroupmembership",
+    "model_file": "posthog/models/user_group/user_group.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_userhomesettings",
+    "model_file": "posthog/models/user_home_settings.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_userproductlist",
+    "model_file": "posthog/models/file_system/user_product_list.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_userpromptstate",
+    "model_file": "posthog/models/_deprecated_prompts.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_userrepopreference",
+    "model_file": "posthog/models/user_repo_preference.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_userscenepersonalisation",
+    "model_file": "posthog/models/user_scene_personalisation.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webanalyticsachievementprogress",
+    "model_file": "products/web_analytics/backend/models/web_analytics_achievement_progress.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webanalyticsfilterpreset",
+    "model_file": "products/web_analytics/backend/models/web_analytics_filter_preset.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webanalyticsinteraction",
+    "model_file": "products/web_analytics/backend/models/web_analytics_interaction.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webanalyticsuserconfig",
+    "model_file": "products/web_analytics/backend/models/web_analytics_user_config.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webanalyticsvisit",
+    "model_file": "products/web_analytics/backend/models/web_analytics_visit.py",
+    "module": "products.web_analytics",
+    "status": "named"
+   },
+   {
+    "table": "posthog_webauthncredential",
+    "model_file": "posthog/models/webauthn_credential.py",
+    "module": "posthog",
+    "status": "named"
+   },
+   {
+    "table": "product_tours_producttour",
+    "model_file": "products/product_tours/backend/models.py",
+    "module": "products.product_tours",
+    "status": "named"
+   },
+   {
+    "table": "product_tours_producttour_linked_surveys",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "pulse_briefconfig",
+    "model_file": "products/pulse/backend/models.py",
+    "module": "products.pulse",
+    "status": "named"
+   },
+   {
+    "table": "pulse_opportunity",
+    "model_file": "products/pulse/backend/models.py",
+    "module": "products.pulse",
+    "status": "named"
+   },
+   {
+    "table": "pulse_productbrief",
+    "model_file": "products/pulse/backend/models.py",
+    "module": "products.pulse",
+    "status": "named"
+   },
+   {
+    "table": "pulse_resourcelink",
+    "model_file": "products/pulse/backend/models.py",
+    "module": "products.pulse",
+    "status": "named"
+   },
+   {
+    "table": "reminders_reminder",
+    "model_file": "products/reminders/backend/models/reminder.py",
+    "module": "products.reminders",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayobservation",
+    "model_file": "products/replay_vision/backend/models/replay_observation.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayobservationlabel",
+    "model_file": "products/replay_vision/backend/models/replay_observation_label.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayobservationusage",
+    "model_file": "products/replay_vision/backend/models/replay_observation_usage.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayquotagrant",
+    "model_file": "products/replay_vision/backend/models/replay_quota_grant.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayscanner",
+    "model_file": "products/replay_vision/backend/models/replay_scanner.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_replayscannerpromptsuggestion",
+    "model_file": "products/replay_vision/backend/models/replay_scanner_prompt_suggestion.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_visionaction",
+    "model_file": "products/replay_vision/backend/models/vision_action.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "replay_vision_visionactionrun",
+    "model_file": "products/replay_vision/backend/models/vision_action.py",
+    "module": "products.replay_vision",
+    "status": "named"
+   },
+   {
+    "table": "review_hog_reviewreport",
+    "model_file": "products/review_hog/backend/models.py",
+    "module": "products.review_hog",
+    "status": "named"
+   },
+   {
+    "table": "review_hog_reviewreportartefact",
+    "model_file": "products/review_hog/backend/models.py",
+    "module": "products.review_hog",
+    "status": "named"
+   },
+   {
+    "table": "review_hog_reviewskillconfig",
+    "model_file": "products/review_hog/backend/models.py",
+    "module": "products.review_hog",
+    "status": "named"
+   },
+   {
+    "table": "review_hog_reviewusersettings",
+    "model_file": "products/review_hog/backend/models.py",
+    "module": "products.review_hog",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalemissionrecord",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalprojectprofile",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalreport",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalreportartefact",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalreportrefund",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalreporttask",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalscoutconfig",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalscoutemission",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalscoutrun",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalscratchpad",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalsourceconfig",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signalteamconfig",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "signals_signaluserautonomyconfig",
+    "model_file": "products/signals/backend/models.py",
+    "module": "products.signals",
+    "status": "named"
+   },
+   {
+    "table": "slack_app_slackchannel",
+    "model_file": "products/slack_app/backend/models.py",
+    "module": "products.slack_app",
+    "status": "named"
+   },
+   {
+    "table": "slack_app_slacksettings",
+    "model_file": "products/slack_app/backend/models.py",
+    "module": "products.slack_app",
+    "status": "named"
+   },
+   {
+    "table": "slack_app_slackthreadtaskmapping",
+    "model_file": "products/slack_app/backend/models.py",
+    "module": "products.slack_app",
+    "status": "named"
+   },
+   {
+    "table": "slack_app_slackuserprofilecache",
+    "model_file": "products/slack_app/backend/models.py",
+    "module": "products.slack_app",
+    "status": "named"
+   },
+   {
+    "table": "sourcebatch",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "sourcebatchduckgresapply",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "sourcebatchduckgresstatus",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "sourcebatchstatus",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "sourceduckgresgrouplease",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "sourcegrouplease",
+    "model_file": "products/warehouse_sources_queue/backend/models.py",
+    "module": "products.warehouse_sources_queue",
+    "status": "named"
+   },
+   {
+    "table": "stamphog_digestchannel",
+    "model_file": "products/stamphog/backend/models.py",
+    "module": "products.stamphog",
+    "status": "named"
+   },
+   {
+    "table": "stamphog_digestrun",
+    "model_file": "products/stamphog/backend/models.py",
+    "module": "products.stamphog",
+    "status": "named"
+   },
+   {
+    "table": "stamphog_pullrequest",
+    "model_file": "products/stamphog/backend/models.py",
+    "module": "products.stamphog",
+    "status": "named"
+   },
+   {
+    "table": "stamphog_reviewrun",
+    "model_file": "products/stamphog/backend/models.py",
+    "module": "products.stamphog",
+    "status": "named"
+   },
+   {
+    "table": "stamphog_stamphogrepoconfig",
+    "model_file": "products/stamphog/backend/models.py",
+    "module": "products.stamphog",
+    "status": "named"
+   },
+   {
+    "table": "streamlit_apps_streamlitapp",
+    "model_file": "products/streamlit_apps/backend/models.py",
+    "module": "products.streamlit_apps",
+    "status": "named"
+   },
+   {
+    "table": "streamlit_apps_streamlitappsandbox",
+    "model_file": "products/streamlit_apps/backend/models.py",
+    "module": "products.streamlit_apps",
+    "status": "named"
+   },
+   {
+    "table": "streamlit_apps_streamlitappversion",
+    "model_file": "products/streamlit_apps/backend/models.py",
+    "module": "products.streamlit_apps",
+    "status": "named"
+   },
+   {
+    "table": "tracing_tracingview",
+    "model_file": "products/tracing/backend/models.py",
+    "module": "products.tracing",
+    "status": "named"
+   },
+   {
+    "table": "user_interviews_intervieweecontext",
+    "model_file": "products/user_interviews/backend/models.py",
+    "module": "products.user_interviews",
+    "status": "named"
+   },
+   {
+    "table": "user_interviews_userinterview",
+    "model_file": "products/user_interviews/backend/models.py",
+    "module": "products.user_interviews",
+    "status": "named"
+   },
+   {
+    "table": "user_interviews_userinterviewtopic",
+    "model_file": "products/user_interviews/backend/models.py",
+    "module": "products.user_interviews",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_artifact",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_quarantinedidentifier",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_repo",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_run",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_runsnapshot",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "visual_review_toleratedhash",
+    "model_file": "products/visual_review/backend/models.py",
+    "module": "products.visual_review",
+    "status": "named"
+   },
+   {
+    "table": "warehouse_sources_customoauth2integration",
+    "model_file": "products/warehouse_sources/backend/models/custom_oauth2_integration.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "warehouse_sources_externaldataschemaoomevent",
+    "model_file": "products/warehouse_sources/backend/models/oom_event.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "warehouse_sources_pendingsourcecredential",
+    "model_file": "products/warehouse_sources/backend/models/pending_source_credential.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "warehouse_sources_warehousecolumnannotation",
+    "model_file": "products/warehouse_sources/backend/models/column_annotation.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "warehouse_sources_warehousecolumnstatistics",
+    "model_file": "products/warehouse_sources/backend/models/column_statistics.py",
+    "module": "products.warehouse_sources",
+    "status": "named"
+   },
+   {
+    "table": "wizard_wizardsession",
+    "model_file": "products/wizard/backend/models.py",
+    "module": "products.wizard",
+    "status": "named"
+   },
+   {
+    "table": "workflows_hogflowbatchjob",
+    "model_file": "products/workflows/backend/models/hog_flow_batch_job/hog_flow_batch_job.py",
+    "module": "products.workflows",
+    "status": "named"
+   },
+   {
+    "table": "workflows_hogflowschedule",
+    "model_file": "products/workflows/backend/models/hog_flow_schedule/hog_flow_schedule.py",
+    "module": "products.workflows",
+    "status": "named"
+   },
+   {
+    "table": "workflows_teamworkflowsconfig",
+    "model_file": "products/workflows/backend/models/team_workflows_config.py",
+    "module": "products.workflows",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "manage.py",
+   "posthog/settings/__init__.py",
+   "posthog/settings/access.py",
+   "posthog/settings/activity_log.py",
+   "posthog/settings/agents.py",
+   "posthog/settings/async_migrations.py",
+   "posthog/settings/base_variables.py",
+   "posthog/settings/batch_exports.py",
+   "posthog/settings/celery.py",
+   "posthog/settings/cohorts.py",
+   "posthog/settings/continuous_profiling.py",
+   "posthog/settings/dagster.py",
+   "posthog/settings/data_stores.py",
+   "posthog/settings/data_warehouse.py",
+   "posthog/settings/demo.py",
+   "posthog/settings/dynamic_settings.py",
+   "posthog/settings/ee.py",
+   "posthog/settings/email.py",
+   "posthog/settings/exports.py",
+   "posthog/settings/feature_flags.py",
+   "posthog/settings/geoip.py",
+   "posthog/settings/ingestion.py",
+   "posthog/settings/integrations.py",
+   "posthog/settings/kafka.py",
+   "posthog/settings/logs.py",
+   "posthog/settings/metrics.py",
+   "posthog/settings/object_storage.py",
+   "posthog/settings/overrides.py",
+   "posthog/settings/payments.py",
+   "posthog/settings/personhog.py",
+   "posthog/settings/schedules.py",
+   "posthog/settings/service_requirements.py",
+   "posthog/settings/ses.py",
+   "posthog/settings/session_replay.py",
+   "posthog/settings/session_replay_v2.py",
+   "posthog/settings/shell_plus.py",
+   "posthog/settings/statsd.py",
+   "posthog/settings/temporal.py",
+   "posthog/settings/utils.py",
+   "posthog/settings/web.py",
+   "posthog/urls.py",
+   "posthog/wsgi.py",
+   "posthog/asgi.py"
+  ],
+  "code_files": 43,
+  "loc": 3849,
+  "note": "Shell files inside a named module (counted, rulebook Amendment 2): asgi.py (1 files, 104 loc, e.g. posthog/asgi.py) in module posthog; root URL configuration (1 files, 544 loc, e.g. posthog/urls.py) in module posthog; settings package (39 files, 3116 loc, e.g. posthog/settings/__init__.py) in module posthog; wsgi.py (1 files, 54 loc, e.g. posthog/wsgi.py) in module posthog. posthog/settings/__init__.py star-imports (not counted): ee/settings.py (118 loc), posthog/settings/access.py (86 loc), posthog/settings/activity_log.py (3 loc), posthog/settings/agents.py (15 loc), posthog/settings/async_migrations.py (5 loc), posthog/settings/base_variables.py (65 loc), posthog/settings/batch_exports.py (112 loc), posthog/settings/celery.py (24 loc), posthog/settings/cohorts.py (9 loc), posthog/settings/dagster.py (47 loc), posthog/settings/data_stores.py (429 loc), posthog/settings/data_warehouse.py (45 loc), posthog/settings/demo.py (3 loc), posthog/settings/dynamic_settings.py (363 loc), posthog/settings/ee.py (7 loc), posthog/settings/email.py (7 loc), posthog/settings/exports.py (5 loc), posthog/settings/feature_flags.py (51 loc), posthog/settings/geoip.py (3 loc), posthog/settings/ingestion.py (70 loc), posthog/settings/integrations.py (84 loc), posthog/settings/kafka.py (144 loc), posthog/settings/logs.py (138 loc), posthog/settings/metrics.py (2 loc), posthog/settings/object_storage.py (45 loc), posthog/settings/overrides.py (28 loc), posthog/settings/payments.py (2 loc), posthog/settings/personhog.py (18 loc), posthog/settings/schedules.py (165 loc), posthog/settings/service_requirements.py (17 loc), posthog/settings/ses.py (12 loc), posthog/settings/session_replay.py (27 loc), posthog/settings/session_replay_v2.py (25 loc), posthog/settings/shell_plus.py (19 loc), posthog/settings/statsd.py (7 loc), posthog/settings/temporal.py (117 loc), posthog/settings/web.py (752 loc)."
+ },
+ "script": "scripts/smells_gate_python.py",
+ "caveats": [
+  "Scope: the table list is the Django mapping declarations (the first source that exists under G-3 rule 2). Excluded: the ClickHouse column store, whose tables are DDL text built in Python strings (posthog/clickhouse/, posthog/models/*/sql.py, products/*/backend/**/sql.py) with no mapping class; and the SQL migrations of the in-repo satellite services under rust/ and nodejs/, which are outside the module map scope. Whether the ClickHouse DDL counts as a relational schema for application state is a rule ambiguity; it has no model file, so every such table would be no-model.",
+  "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the values would be owned_named=418, residual=0, unmapped=0, owned_share=0.9744, owning_modules=64 (identical).",
+  "Model discovery is static (ast): top-level classes only; 13 abstract, 1 proxy, and 11 unmanaged model classes declare no table; 0 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
+  "Unmanaged models (no table created by the ORM, not listed): posthog_cohortpeople, posthog_featureflaghashkeyoverride, posthog_flatpersonoverride, posthog_group, posthog_grouptypemapping, posthog_pendingpersonoverride, posthog_persondistinctid, posthog_personlessdistinctid, posthog_personoverride, posthog_personoverridemapping, settings.PERSON_TABLE_NAME.",
+  "Table name is a non-literal expression, kept as source text: posthog/models/person/person.py:Person.",
+  "excluded_bookkeeping lists third-party apps from INSTALLED_APPS, not their table names: those tables are declared in packages outside the repository.",
+  "The module map keeps the residual module outside `modules`; its residual_globs are matched after every named module.",
+  "Shell loc counts non-blank lines that do not start with a comment marker; docstrings count as code."
+ ]
+}

@@ -155,3 +155,16 @@ grep -n "skip_ci_on_only_changed\|always_require_ci" workdir/kibana/.buildkite/p
 grep -rn "logger.get('plugins'" workdir/kibana/src/core/packages/plugins/server-internal/src   # plugin_context.ts:99
 # plugin DI wiring counts (inline python3.13 over mapped kibana.jsonc manifests):
 #   requiredPlugins 1463, optionalPlugins 667, requiredBundles 391 across 248 plugin manifests
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; files are read from the pinned tree, the clone is not modified.
+# git -C workdir/kibana rev-parse HEAD                                   # equals the sha in data/repos.csv
+# python3.13 scripts/smells_gate_tsjs_a.py --self-check                    # self-check ok
+# python3.13 scripts/smells_gate_tsjs_a.py kibana                        # writes data/raw/kibana/smells/gate.json
+# (cd workdir/kibana && cloc --quiet --json src/cli/kibana/dist.js src/cli/kibana/dev.js src/cli/kibana/cli.js src/cli/serve/serve.js)   # code 505, cross-check of loc
+# git -C workdir/kibana ls-files | grep -E "\.(sql|prisma)$"                    # none
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history kibana
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

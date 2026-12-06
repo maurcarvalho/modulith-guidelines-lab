@@ -114,3 +114,14 @@ cd ../..
 
 # --- Contract stability tag inspection ---
 git -C workdir/orchardcore tag -l | tail -15     # ... v2.2.0 v2.2.1 v3.0.0 v3.0.1
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1.
+# Read-only on the clone; run from the repository root. No dotnet SDK: source is parsed with python3.13.
+git -C workdir/orchardcore rev-parse HEAD   # equals the sha in data/repos.csv
+git -C workdir/orchardcore ls-files src/OrchardCore.Cms.Web src/OrchardCore.Mvc.Web src/OrchardCore.AspireHost   # host projects
+python3.13 scripts/smells_gate_dotnet_elixir.py orchardcore   # writes data/raw/orchardcore/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history orchardcore
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

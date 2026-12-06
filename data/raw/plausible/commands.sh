@@ -141,3 +141,19 @@ sed -n '75,97p' workdir/plausible/.github/workflows/elixir.yml                  
 grep -nE 'opentelemetry|prom_ex|sentry' workdir/plausible/mix.exs
 sed -n '1,60p' workdir/plausible/lib/plausible/prom_ex.ex
 cd workdir/plausible && rg -n ":telemetry\.execute|telemetry_event" lib extra/lib | head  # context-prefixed events
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1.
+# Read-only on the clone; run from the repository root.
+git -C workdir/plausible rev-parse HEAD   # equals the sha in data/repos.csv
+# Freshness of the kept schema dumps against the pinned commit and the migrations
+git -C workdir/plausible log -1 --format='%cs'
+git -C workdir/plausible log -3 --format='%h %cs %s' -- priv/repo/structure.sql
+git -C workdir/plausible log -3 --format='%h %cs %s' -- priv/ingest_repo/structure.sql
+ls workdir/plausible/priv/repo/migrations | tail -5
+ls workdir/plausible/priv/ingest_repo/migrations | tail -3
+python3.13 scripts/smells_gate_dotnet_elixir.py plausible   # writes data/raw/plausible/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history plausible
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

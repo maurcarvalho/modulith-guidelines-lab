@@ -112,3 +112,14 @@ cat .github/CODEOWNERS                          # single global rule
 ls src/Sylius/Bundle/CoreBundle/Migrations      # 22 centralized migrations
 grep -riE 'outbox|saga|Compensat' src/Sylius --include='*.php' | grep -viE 'tests|spec'  # 0 hits
 grep -iE 'open-telemetry|prometheus|statsd|datadog' composer.json src/Sylius/*/*/composer.json  # none
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Run from the lab root; the clone is read only.
+git -C workdir/sylius rev-parse HEAD                 # equals the sha in data/repos.csv
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py sylius   # -> data/raw/sylius/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history sylius
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

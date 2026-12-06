@@ -74,6 +74,56 @@
           { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
         ]
       }
+    },
+    {
+      "name": "smells_gate_values",
+      "path": "derived/smells_gate_values.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "map_coverage", "type": "number", "constraints": { "required": true, "minimum": 0 }, "description": "frozen module_map_coverage (gate G-1)" },
+          { "name": "public_surface", "type": "boolean", "constraints": { "required": true }, "description": "api_boundary_ratio computable in the frozen table (gate G-2)" },
+          { "name": "relational_schema", "type": "boolean", "constraints": { "required": true }, "description": "gate G-3 step 1" },
+          { "name": "tables_total", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "owned_share", "type": "number", "constraints": { "minimum": 0 }, "description": "tables owned by named modules / tables_total; empty when relational_schema=false" },
+          { "name": "owning_modules", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "shell_exists", "type": "boolean", "constraints": { "required": true }, "description": "gate G-4" },
+          { "name": "shell_code_files", "type": "integer", "constraints": { "required": true, "minimum": 0 } },
+          { "name": "t0_sha", "type": "string", "description": "first-parent commit at least 12 months before the pinned commit; empty when history is shorter" },
+          { "name": "history_24mo", "type": "boolean", "description": "empty when the local clone is shallow" },
+          { "name": "coverage_pin", "type": "number", "constraints": { "minimum": 0 }, "description": "named-module file share recomputed at the pinned SHA (stability check, not the frozen value)" },
+          { "name": "coverage_t0", "type": "number", "constraints": { "minimum": 0 } },
+          { "name": "coverage_stable", "type": "boolean", "description": "absolute difference of the two recomputed coverages at most 0.10; empty when the local clone is shallow" },
+          { "name": "linked_named_pairs", "type": "integer", "constraints": { "minimum": 0 }, "description": "unordered named-module pairs joined by a frozen graph edge" },
+          { "name": "a3_structural", "type": "boolean", "description": "gate G-1 and history_24mo and coverage_stable and linked_named_pairs >= 20; empty when the local clone is shallow" }
+        ],
+        "primaryKey": ["name"],
+        "foreignKeys": [
+          { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
+        ]
+      }
+    },
+    {
+      "name": "smells_eligibility",
+      "path": "derived/smells_eligibility.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "smell", "type": "string", "constraints": { "required": true, "enum": ["BE1", "BE2", "BE3", "BE4", "SC1", "SC2", "SC3", "SC4", "SC5", "DC1", "DC2", "DC3", "DC4", "DC5", "EV1", "EV2", "EV3"] } },
+          { "name": "status", "type": "string", "constraints": { "required": true, "enum": ["eligible", "not-eligible", "pending"] }, "description": "pending: gate G-5 not yet computed" },
+          { "name": "nc_reason", "type": "string", "constraints": { "enum": ["metric-degenerate", "no-public-surface-convention", "no-table-ownership-map", "no-composition-root", "tooling-failed"] }, "description": "required when status=not-eligible" }
+        ],
+        "primaryKey": ["name", "smell"],
+        "foreignKeys": [
+          { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
+        ]
+      }
     }
   ]
 }

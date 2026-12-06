@@ -1,0 +1,42 @@
+{
+ "repo": "elastic/elasticsearch",
+ "sha": "1ced785cfb634fcaa70eaf653b82b380a70fd837",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": false,
+  "schema_source": "none",
+  "evidence": [
+   "server/src/main/java/org/elasticsearch/index/store/Store.java",
+   "server/src/main/java/org/elasticsearch/index/engine/InternalEngine.java",
+   "server/src/main/java/org/elasticsearch/gateway/PersistedClusterStateService.java"
+  ],
+  "tables_total": 0,
+  "owned_named": 0,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 0.0,
+  "owning_modules": 0,
+  "excluded_bookkeeping": [],
+  "tables": []
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "distribution/tools/server-launcher/src/main/java/org/elasticsearch/server/launcher/ServerLauncher.java",
+   "distribution/tools/cli-launcher/src/main/java/org/elasticsearch/launcher/CliToolLauncher.java",
+   "distribution/tools/server-cli/src/main/java/org/elasticsearch/server/cli/ServerCli.java",
+   "server/src/main/java/org/elasticsearch/bootstrap/Elasticsearch.java",
+   "server/src/main/java/org/elasticsearch/bootstrap/Bootstrap.java"
+  ],
+  "code_files": 5,
+  "loc": 1162,
+  "note": "Designated by distribution/src/bin/elasticsearch. Shell files inside named modules (counted): ['distribution/tools/server-launcher/src/main/java/org/elasticsearch/server/launcher/ServerLauncher.java [tools:server-launcher]', 'distribution/tools/cli-launcher/src/main/java/org/elasticsearch/launcher/CliToolLauncher.java [tools:cli-launcher]', 'distribution/tools/server-cli/src/main/java/org/elasticsearch/server/cli/ServerCli.java [tools:server-cli]', 'server/src/main/java/org/elasticsearch/bootstrap/Elasticsearch.java [server]', 'server/src/main/java/org/elasticsearch/bootstrap/Bootstrap.java [server]']. Non-test files with a main method by location: {'named': 16, 'residual': 0, 'excluded': 10, 'unmapped': 0}; outside named modules and not excluded: none."
+ },
+ "script": "scripts/smells_gate_jvm.py",
+ "caveats": [
+  "G-3: no relational schema. The scan of first-party non-test files (module-map excludes and test directories removed) finds zero files importing jakarta.persistence or javax.persistence and zero .sql, .xml, or .java files containing CREATE TABLE. State is persisted in Lucene indices and the on-disk cluster state (evidence paths), which the rulebook classes as a search or index store. Gate result: fails with no-table-ownership-map.",
+  "G-3: the x-pack SQL plugin is a query language over indices; its only CREATE TABLE files are test fixtures under x-pack/plugin/sql/qa, which the module map excludes.",
+  "G-4: every entry-point and bootstrap class is inside a named module (server, tools:server-launcher, tools:cli-launcher, tools:server-cli); the map has no residual module. They are shell by location (Amendment 2)."
+ ]
+}

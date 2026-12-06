@@ -132,3 +132,14 @@ ls workdir/mastodon/db/                                                 # single
 ls workdir/mastodon/.rubocop_todo.yml                                   # repo-wide todo, no per-module budgets
 grep -riE "\bsaga\b|compensat" workdir/mastodon/app workdir/mastodon/lib --include='*.rb'  # -> no hits
 grep -rn "ActiveSupport::Notifications" workdir/mastodon/app --include='*.rb' | wc -l      # -> 1
+
+# --- smell study eligibility gate (2026-12-05) ---
+# Gates G-3 (table ownership) and G-4 (application shell) of analysis/SMELL-RULEBOOKS.md Part 1.
+# Structure only; read-only on the clone. python3.13 + tree-sitter-language-pack (ruby grammar).
+git -C workdir/mastodon rev-parse HEAD   # equals the sha pinned in data/repos.csv
+python3.13 scripts/smells_gate_rails.py --selftest
+python3.13 scripts/smells_gate_rails.py mastodon   # writes data/raw/mastodon/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history mastodon
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

@@ -186,3 +186,19 @@ sed -n '70,140p' workdir/home-assistant/.github/workflows/ci.yaml     # per-inte
 # hassfest job blocking: screening evidence re-verified (ci.yaml line 381 +
 # 'needs: hassfest' on test jobs); full field-by-field pointers in
 # data/raw/home-assistant/adoption.json
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Structure only; the clone is read, never changed. python3.13, stdlib only.
+git -C workdir/home-assistant rev-parse HEAD   # -> 57c3b9fc31a609ae1d4028f412b127fd492d6e49 (equals the sha in data/repos.csv)
+git -C workdir/home-assistant status --porcelain --untracked-files=no   # -> empty
+python3.13 scripts/smells_gate_python.py --selftest
+python3.13 scripts/smells_gate_python.py home-assistant   # -> data/raw/home-assistant/smells/gate.json
+# interpreter cross-check: python3.13 cannot parse 335 files that use newer syntax;
+# python3.14 parses all of them and yields identical table_ownership and app_shell
+python3.14 scripts/smells_gate_python.py home-assistant
+python3.13 scripts/smells_gate_python.py home-assistant   # committed output
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history home-assistant
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

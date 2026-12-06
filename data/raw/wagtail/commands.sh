@@ -242,3 +242,15 @@ grep -n "per-file-ignores" -A6 workdir/wagtail/ruff.toml    # test-scope relaxat
 ls -d workdir/wagtail/wagtail/*/migrations workdir/wagtail/wagtail/contrib/*/migrations | wc -l  # 11 per-app migration dirs
 ls workdir/wagtail/wagtail/api                              # conf.py v2 v3 (versioned API surfaces)
 grep -n "semgrep" -A8 workdir/wagtail/.pre-commit-config.yaml; head -20 workdir/wagtail/.semgrep.yml  # translation-string rules, not boundaries
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
+# Structure only; the clone is read, never changed. python3.13, stdlib only.
+git -C workdir/wagtail rev-parse HEAD   # -> af68909d2ee1408c1035ac028e7d552d51a605fd (equals the sha in data/repos.csv)
+git -C workdir/wagtail status --porcelain --untracked-files=no   # -> empty
+python3.13 scripts/smells_gate_python.py --selftest
+python3.13 scripts/smells_gate_python.py wagtail   # -> data/raw/wagtail/smells/gate.json
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history wagtail
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above

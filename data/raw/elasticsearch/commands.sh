@@ -138,3 +138,16 @@ grep -n "compileOnly project" workdir/elasticsearch/build.gradle       # line 31
 ls workdir/elasticsearch/.buildkite/pipelines/pull-request/            # part-1..part-6 checkPartN
 grep -cE "^(x-pack/plugin|modules/|libs/|plugins/)[a-z-]+/? " workdir/elasticsearch/.github/CODEOWNERS  # 13
 ls workdir/elasticsearch/server/src/main/resources/transport/definitions/referable | wc -l              # 455
+
+# --- smell study eligibility gate (2026-12-05) ---
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md Part 1); clone read only
+git -C workdir/elasticsearch rev-parse HEAD   # 1ced785cfb634fcaa70eaf653b82b380a70fd837 = data/repos.csv
+python3.13 scripts/smells_gate_jvm.py --selftest
+python3.13 scripts/smells_gate_jvm.py elasticsearch   # writes data/raw/elasticsearch/smells/gate.json
+# manual confirmation of the no-relational-schema scan (run inside the script as well)
+git -C workdir/elasticsearch grep -l -E 'import (jakarta|javax)\.persistence'   # no file
+git -C workdir/elasticsearch grep -l -i -E 'create table'                       # 14 files, all under x-pack/plugin/sql/qa (excluded test fixtures)
+
+# --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
+python3.13 scripts/smells_gate.py history elasticsearch
+# rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above
