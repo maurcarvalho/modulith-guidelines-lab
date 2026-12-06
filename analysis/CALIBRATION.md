@@ -181,8 +181,136 @@ documentary and prohibition-style; CCI, contract stability, and ABR are not
 computable; ISI classified at two stages (40 sites), first pass only, not yet
 researcher-verified and not part of the independent second rating.
 
+## Smell study eligibility gate on the references (added 2026-12-06)
+
+**Status of this section.** The smell study (`analysis/SMELL-STUDY-PLAN.md`) applies
+an eligibility gate before any detector runs. The gate was computed on the 30 corpus
+repositories first. This section runs the same gate scripts on the group D
+references as an instrument check. It changes nothing above: no frozen metric is
+recomputed, and the references stay outside the corpus and outside the eligibility
+tables in `data/derived/`.
+
+**Scope.** Two gates are computed by new code and are checked here: table ownership
+and application shell (`analysis/SMELL-RULEBOOKS.md`, Part 1, with Amendments 1 to
+4). Map coverage and public surface read frozen values and are not recomputed. The
+history preconditions of the prospective test are not run: the references are not
+part of that test.
+
+**Expectations, written before any reference run.**
+
+1. Application shell: every reference that ships a runnable application has a
+   shell. The framework reference (`abp`) carries no expectation, because a
+   framework may ship no host application.
+2. Table ownership: where a relational schema exists and the design assigns data to
+   modules, the owned share is at least 0.5 and at least two modules own tables.
+   This is expected for `modular-monolith-with-ddd`, `booking-modular-monolith`,
+   `dotnet-starter-kit`, `modular-monolith-laravel`, `modular-monolith-nodejs`,
+   `spring-modulith-with-ddd`, and the last stage of each staged reference.
+3. Staged references: the number of modules that own tables does not decrease from
+   the first to the last stage.
+4. The module assignment used by the gate reproduces the module assignment of the
+   frozen map of each reference.
+
+A reference that fails an expectation is explained individually below. If the cause
+is the instrument, the fix is a numbered amendment in the rulebook and the whole
+gate is re-run on the references and on the corpus. The rules are not tuned to make
+a reference pass, and no gate value of a corpus repository is edited by hand.
+
+**Results (2026-12-06).** Values are in `data/raw/<reference>/smells/gate.json`
+(per stage for the two staged references); commands are in each `commands.sh`.
+
+| Reference | Table source | Tables | Owned share | Owning modules | Table ownership | Shell files | Shell |
+|---|---|---|---|---|---|---|---|
+| `modular-monolith-with-ddd` | schema dump (SQL database project) | 44 | 0.3864 | 4 | **fail** | 3 | pass |
+| `booking-modular-monolith` | mapping declarations | 13 | 1.0 | 4 | pass | 2 | pass |
+| `dotnet-starter-kit` | mapping declarations | 45 | 0.9333 | 10 | pass | 1 | pass |
+| `abp` | mapping declarations | 87 | 1.0 | 13 | pass | 0 | fail |
+| `evolutionary-architecture` stages 1 to 4 | mapping declarations | 3, 3, 3, 5 | 1.0 at each | 3 at each | pass at each | 29, 2, 2, 2 | pass at each |
+| `modular-monolith-laravel` | mapping declarations | 10 | 0.9 | 3 | pass | 26 | pass |
+| `modular-monolith-nodejs` | mapping declarations | 9 | 1.0 | 4 | pass | 3 | pass |
+| `spring-modulith-with-ddd` | mapping declarations | 3 | 1.0 | 2 | pass | 2 | pass |
+| `railswhey-app` stages 1A to 5B | schema dump | 10 | 0.0 | 0 | fail | 11 to 12 | pass |
+| `railswhey-app` stages 5C to 7D | schema dump (three files on 7C, 7D) | 10 to 13 | 1.0 | 3 | pass | 12 | pass |
+
+**Against the expectations.**
+
+1. Application shell: met. Every runnable reference has a shell. `abp` has none
+   that counts: its runnable hosts sit under paths that its frozen map excludes as
+   harness trees and templates. No expectation was stated for it.
+2. Table ownership: met for six of the seven named references and for the last
+   stage of both staged references. **Not met for `modular-monolith-with-ddd`**
+   (owned share 0.3864, below the 0.5 floor). Explained below.
+3. Staged references: met. Owning modules are 3 at all four stages of
+   `evolutionary-architecture`, and 0 then 3 along the 28 stages of
+   `railswhey-app`. The early `railswhey-app` stages fail table ownership because
+   their models are flat files outside every named module, which is the state
+   those stages are built to show.
+4. Module assignment: met for named modules on every reference (no file receives
+   a different named module than under the reference's own frozen rule). Not met
+   for the residual of `railswhey-app`: the frozen maps place every other in-scope
+   file in a residual, and the gate places those files in no module, because the
+   map lists no residual glob. No gate value depends on it (table ownership is
+   identical under both readings at all 28 stages).
+
+**The one failed expectation: `modular-monolith-with-ddd`.** The rule assigns a
+table to the named module that contains its entity class. Of 44 tables in the
+schema dump, 17 have an entity class in a named module. The other 27 fall in two
+groups, and in both the data does belong to one module by design (every table
+sits in a per-module database schema):
+
+- 18 tables have no entity class. They are read and written through SQL text:
+  the event-sourced payment tables, the inbox tables, and four lookup tables.
+- 9 tables (internal commands and outbox, one copy per module schema) are bound
+  to one shared entity class outside every named module, by a mapping class that
+  is inside the module.
+
+The cause is the instrument, not the reference: the ownership rule sees only
+ownership that is expressed through an entity class in the module. Two other
+readings were computed and not used: owner taken from the module of the mapping
+declaration gives 26 of 44 (0.5909, five owning modules); the table list taken
+from the mapping declarations and not from the dump gives 17 of 26 (0.6538).
+**Instrument fix (Amendment 5 of the rulebook, 2026-12-06).** Where the entity
+class sits outside every named module and a mapping declaration that binds the
+table sits inside one, the table belongs to the module of the mapping
+declaration. The whole gate was re-run on the 30 corpus repositories and on every
+reference state. After the fix `modular-monolith-with-ddd` has 26 of 44 tables
+owned (0.5909, five owning modules) and passes; its 18 tables with no class stay
+unowned. `dotnet-starter-kit` moves from 42 to 45 of 45. No other reference value
+and no corpus value changes; both derived eligibility tables are byte-identical.
+The table above shows the values before the fix.
+
+**Readings fixed by this run (Amendment 6 of the rulebook).**
+
+- Several schema dumps in one repository: the table list is their union. Reading
+  only the primary dump would leave the last two `railswhey-app` stages with one
+  owning module. In the corpus, only one repository keeps more than one dump
+  file, and its extra files are links to, or the historical baseline of, the
+  primary dump, so no corpus value depends on this.
+- An object-relational model snapshot kept next to migrations counts as part of
+  the migrations, not as a schema dump.
+- A database project that keeps one creation script per table, in its declared
+  state, counts as a schema dump.
+
+**Effect of an existing reading (Amendment 2, not a new one).** At stage 1 of
+`evolutionary-architecture` the host project is the whole application, so the
+shell is 29 files, 28 of them inside named modules. The drop to 2 files at
+stage 2 follows from that.
+
+**Instrument changes made for the references.** New readers for two data layers
+that no corpus repository of the same ecosystem uses (an Entity Framework mapping
+reader and a MikroORM reader), a staged adapter for `railswhey-app`, a pin
+fallback for references that are not rows of `data/repos.csv`, and one test-path
+pattern in the JVM script. After every change the corpus adapters of the edited
+script were re-run and their `gate.json` files are byte-identical; the derived
+eligibility tables are unchanged.
+
+**Limits.** No reference was built or run: table lists are what the declarations
+state. The .NET sources are read with regular expressions, without a compiler.
+The 87 owner rows of `abp` were not cross-checked against a model snapshot.
+
 ## Post-verdict additions log (append-only; not instrument amendments)
 
 | Date | What | Effect on the calibration record |
 |---|---|---|
 | 2026-12-05 | railswhey/app added as a supplementary group D staged reference (28 stages, per-stage pins) | None on the verdict, the amendment log, or the frozen medians; adds observation O5 and corroborates Amendment 1 and O2 |
+| 2026-12-06 | Smell study eligibility gate (table ownership, application shell) run on the group D references | None on the verdict, the amendment log, or the frozen medians; one failed expectation (`modular-monolith-with-ddd`, table ownership) recorded with its cause and fixed by Amendment 5 of the smell rulebook, with a full gate re-run |

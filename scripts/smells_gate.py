@@ -237,7 +237,11 @@ def aggregate() -> None:
     values, elig = [], []
     for c in load_corpus():
         row, stem = c["row"], c["stem"]
-        cov = json.loads((c["raw"] / "metrics.json").read_text())["module_map_coverage"]
+        metrics = json.loads((c["raw"] / "metrics.json").read_text())
+        cov = metrics["module_map_coverage"]
+        # one map keeps its graph values under "graph"
+        god = metrics.get("god_modules", metrics.get("graph", {}).get("god_modules"))
+        assert god is not None, stem
         gate = json.loads((c["raw"] / "smells" / "gate.json").read_text())
         a3 = json.loads((c["raw"] / "smells" / "a3_preconditions.json").read_text())
         t, shell = gate["table_ownership"], gate["app_shell"]
@@ -250,8 +254,12 @@ def aggregate() -> None:
             fail["surface"] = "no-public-surface-convention"
         if not t["relational_schema"] or t["owned_share"] < OWNED_SHARE_FLOOR:
             fail["tables"] = "no-table-ownership-map"
-        elif t["owning_modules"] < MIN_OWNING_MODULES:
-            fail["tables"] = "metric-degenerate"
+        # a single-owner schema cannot show a cross-owner link; EV1 needs none
+        if "tables" not in fail and t["owning_modules"] < MIN_OWNING_MODULES:
+            fail["owners"] = "metric-degenerate"
+        # SC4 applies the frozen god_modules rule, which is n/c on small or flat graphs
+        if isinstance(god, dict):
+            fail["god"] = god["nc"]
         if not shell["exists"]:
             fail["shell"] = "no-composition-root"
 
@@ -278,6 +286,8 @@ def aggregate() -> None:
             gates = ["coverage"]
             gates += ["surface"] if s in PUBLIC_SURFACE else []
             gates += ["tables"] if s in TABLE_OWNERSHIP else []
+            gates += ["owners"] if s in TABLE_OWNERSHIP - {"EV1"} else []
+            gates += ["god"] if s == "SC4" else []
             gates += ["shell"] if s in APP_SHELL else []
             reason = next((fail[g] for g in gates if g in fail), "")
             status = "not-eligible" if reason else ("pending" if s in CALL_RESOLUTION else "eligible")

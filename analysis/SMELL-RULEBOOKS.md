@@ -41,20 +41,22 @@ Passes where `api_boundary_ratio` is computable in the frozen
    and document stores are not relational schemas. If none exists, the gate fails
    with `no-table-ownership-map` and `relational_schema` is false.
 2. **Table list.** The set of tables at the pinned SHA, from the first source
-   that exists, in this order: a schema dump kept in the repository; the mapping
+   that exists (Amendment 6 fixes three readings), in this order: a schema dump kept in the repository; the mapping
    declarations (entities, models, schemas); the migrations replayed by name
    (create, rename, drop). Framework bookkeeping tables (migration history,
    sessions kept by the framework, job-queue internals of a third-party library)
    are excluded and listed.
 3. **Owner.** A table belongs to the module that contains the file declaring its
    model, entity, or schema class (Amendment 3 covers a table reached through a
-   resource class). A table with no such class (for example a pure
+   resource class; Amendment 5 covers a class outside every named module that
+   is bound by a mapping declaration inside one). A table with no such class (for example a pure
    join table) is `no-model`. A class in the residual module gives `residual`. A
    class in a file that no module glob matches gives `unmapped`.
 4. **Values.** `tables_total`, `owned_named`, `residual`, `no_model`, `unmapped`,
    `owned_share` = `owned_named` / `tables_total`, and `owning_modules`, the
    number of distinct named modules that own at least one table.
-5. **Pass.** `owned_share` is at least 0.5 and `owning_modules` is at least 2.
+5. **Pass.** (Amendment 7 lifts the two-owner condition for EV1; Amendment 8
+   replaces step 3 with an ownership chain.) `owned_share` is at least 0.5 and `owning_modules` is at least 2.
    A schema with fewer than two owning modules cannot show a cross-owner link, so
    it fails with `metric-degenerate`. A share below 0.5 fails with
    `no-table-ownership-map`.
@@ -258,9 +260,10 @@ A contract with fewer than three remaining fields is not scored.
 
 ## Amendments
 
-All four amendments are dated 2026-12-05. They were made after the first gate
-values were computed and before any smell detector produced a number. The gate
-was recomputed for all 30 repositories under the amended text.
+Amendments 1 to 4 are dated 2026-12-05 and Amendments 5 to 8 are dated
+2026-12-06. All were made after the first gate values were computed and before
+any smell detector produced a number. Part 3, the detector definitions, follows
+the amendments.
 
 ### Amendment 1. Module assignment uses the matcher of the frozen map
 
@@ -332,3 +335,202 @@ They stay eligible, and every table or model that uses the data-coupling smells
 - plausible: the table list comes from structure dumps older than the
   migrations at the pinned SHA. Read from the mapping declarations, the share
   is 0.94 with 15 owning modules.
+
+### Amendment 5. A mapping declaration inside a module owns the table (2026-12-06)
+
+Dated 2026-12-06, after the gate was run on the group D calibration references
+(`analysis/CALIBRATION.md`) and before any smell detector produced a number.
+
+Where the entity class of a table sits outside every named module, and a
+separate object-relational mapping declaration that binds the table to that
+class sits inside a named module, the table belongs to the module of the
+mapping declaration. The row records `owner_basis: mapping-declaration` and the
+entity class file. A mapping declaration here is a declaration that names the
+table and its class: an entity type configuration or a table call in the
+persistence context of a module, or a mapping file. A schema file that declares
+tables without binding a class is not one (the declarative schema files of
+magento2 stay under Amendment 3). A table with no class at all stays
+`no-model`.
+
+Reason. The gate failed the canonical modular reference,
+`modular-monolith-with-ddd`: 17 of 44 tables owned (0.3864). Nine of its tables
+(the outbox and internal-command tables, one copy per module) are bound by a
+mapping class inside the module to one shared entity class outside every
+module. The rule as written saw the shared class and not the binding. This is
+an instrument fault, and it would undercount the same pattern in the corpus.
+
+Effect, after re-running the whole gate (30 corpus repositories and every
+reference state):
+
+- `modular-monolith-with-ddd`: 26 of 44 (0.5909), five owning modules; passes.
+  The 18 tables with no class (event-sourced tables and tables read through SQL
+  text) stay `no-model`.
+- `dotnet-starter-kit`: 45 of 45 (before: 42 of 45).
+- Corpus: no value changes. The rule can apply only where a reader separates
+  the mapping declaration from the class. In the corpus that is sylius (mapping
+  files), where no table has a class outside a named module. Both derived
+  eligibility tables are byte-identical.
+
+### Amendment 6. Three readings of the table list (2026-12-06)
+
+Fixed by the same reference run; no corpus value changes.
+
+- **Several schema dumps.** Where a repository keeps more than one schema dump
+  (one per database), the table list is their union. In the corpus only
+  gitlabhq keeps more than one dump file; its extra files are links to the
+  primary dump or its historical baseline, as its adapter already records.
+- **Model snapshots.** A model snapshot that an object-relational mapper writes
+  next to its migrations is part of the migrations (third source), not a schema
+  dump.
+- **A project of table scripts.** A database project that keeps one table
+  creation script per table, in its declared state, is a schema dump.
+
+### Amendment 7. SC4 and EV1 eligibility corrected (2026-12-06)
+
+Two errors in how the gates were applied, found by review. Both read values
+that already existed; no new measurement.
+
+- **G-7 God-module rule (SC4).** SC4 applies the frozen `god_modules` rule. A
+  repository where that frozen value is `n/c` fails SC4 with the frozen reason
+  code. This removes home-assistant, magento2, orchardcore, solidus, spree, and
+  vendure (all `metric-degenerate`). SC4: 27 eligible before, 21 after.
+- **EV1 needs one owner.** EV1 compares a contract with the columns of the
+  model of its own module, so the two-owner condition of G-3 step 5 does not
+  apply to it. This adds documenso, home-assistant, keycloak, and vendure.
+  EV1: 13 before, 17 after.
+
+### Amendment 8. Table ownership is a chain of three steps (2026-12-06)
+
+Written on 2026-12-06 and not yet run. The gate is re-run on the 30 corpus
+repositories and every reference state after the plan version that carries
+this amendment is deposited.
+
+G-3 step 3 is replaced. A table belongs to the first named module found in
+this order. The step that decided is recorded per table in `owner_basis`.
+
+1. `entity-class`: the module that contains the file declaring the table's
+   model, entity, or schema class, or its resource class as in Amendment 3.
+2. `mapping-declaration`: the module that contains a declaration binding the
+   table to a class, as in Amendment 5.
+3. `schema-declaration`: the module that contains the file declaring the table
+   itself, taken from the first of these that exists: a declarative schema
+   file; the migration or script that creates the table (the creating one, not
+   a later alteration); or, where the database places tables in named schemas
+   and exactly one named module has the schema's name compared in lowercase
+   with separators removed, that module.
+
+A step is skipped when it finds no file or finds one outside every named
+module. A table that no step assigns keeps the status of the earliest step
+that found a file (`residual` or `unmapped`), or `no-model` when none did.
+
+- **Readings.** The narrow reading is steps 1 and 2. The full reading is all
+  three. `owned_share` and `owning_modules` are recorded under both. The gate
+  is decided on the full reading.
+- **Conflict.** Where a later step would name a different named module than
+  the step that decided, the table is counted in `owner_conflicts` and listed.
+  The earlier step stands.
+- **Dominant owner.** A named module that owns more than half of the owned
+  tables under the full reading is recorded as `dominant_owner`.
+- Amendments 3 and 5 remain as the definitions of steps 1 and 2. The flag of
+  Amendment 4 on magento2 is replaced by the narrow and full values.
+
+Reason. The class-based rule ignored where a table is declared. On magento2
+every table sits in the schema file of a module, and 179 of 332 counted. On
+the canonical reference every table sits in a per-module database schema, and
+18 of 44 stayed unowned. The unowned tables are the ones reached through SQL
+text, which are the targets the raw SQL arm of DC1 and DC5 needs.
+
+## Part 3. Detector definitions
+
+No detector runs before its section here is committed. A change after a
+detector's first corpus run is a numbered amendment.
+
+### Common terms
+
+- **Unit.** A function, method, or top-level block.
+- **Module of a site.** The module of the file that contains it, by the frozen
+  matcher (Amendment 1). Sites in the residual, in tests, in generated or
+  vendored code, and in migrations are not counted.
+- **Resolution.** A site resolves when the script can name its table from the
+  text of the unit alone, by one of: a class or entity name written at the
+  site; a receiver whose type is declared in the same unit or as a typed
+  property or constructor parameter of the same class; a repository or manager
+  class bound to one entity by its declaration; a table name inside a string
+  literal. No data flow is followed beyond that. A site that does not resolve
+  is `unresolved`, is in no numerator, and its share is reported per repository.
+- **Raw SQL literal.** A string literal passed to an execution call of the
+  data layer. Table names are the identifiers after `FROM`, `JOIN`, `INTO`,
+  `UPDATE`, and `DELETE FROM`, matched against the table list, with quoting and
+  a configured prefix removed. A literal built by concatenation is read piece
+  by piece; an interpolated table name is `unresolved`.
+- **One hop.** The body of a unit plus the bodies of the units it calls
+  directly, where the callee resolves by the same rules as a receiver.
+- **Owner.** The owner of a table under Amendment 8. Every data-family value is
+  computed under the narrow and the full reading.
+
+### I5 by data layer
+
+Each row lists the forms the script matches. A data layer that is not in the
+table has no I5 and its repository is `n/c` (`tooling-failed`) for the data
+family until a row is added by amendment.
+
+| Data layer | Association (no constraint needed) | Database foreign key | Query site | Write site | Transaction scope |
+|---|---|---|---|---|---|
+| ActiveRecord | `belongs_to`, `has_one`, `has_many`, `has_and_belongs_to_many`; target from `class_name:` or the inflected name | `add_foreign_key`, `foreign_key: true` in the schema dump or migrations | a model constant followed by a finder or relation method (`where`, `find`, `find_by`, `joins`, `includes`, `pluck`, `exists?`, `count`, scopes are not followed) | `create`, `create!`, `update`, `update!`, `save`, `save!`, `destroy`, `delete`, `insert_all`, `upsert_all`, `update_all`, `delete_all`, `destroy_all`, `touch`, `increment!` on a model constant or a typed receiver | the block of `transaction`, `with_lock` |
+| Django ORM | `ForeignKey`, `OneToOneField`, `ManyToManyField`; target from the class or the `"app.Model"` string | the same fields unless `db_constraint=False` | `Model.objects`, `Model._default_manager`, or a custom manager attribute, followed by any queryset method | `save`, `delete` on a typed instance; `create`, `bulk_create`, `bulk_update`, `update`, `delete`, `get_or_create`, `update_or_create` on a manager or queryset | `transaction.atomic` as decorator or context manager; every view when `ATOMIC_REQUESTS` is set, counted separately |
+| Doctrine ORM | `many-to-one`, `one-to-many`, `one-to-one`, `many-to-many` in mapping files or attributes; a target that is an interface is resolved through the configured target-entity map | the same, as Doctrine generates the constraint; plus constraints in migrations | `getRepository(X::class)`, a repository class bound to X, `createQueryBuilder` in such a class, a DQL string naming X | `persist`, `remove` with a typed argument; DQL `UPDATE` and `DELETE` | `transactional`, `wrapInTransaction`, and the span from `beginTransaction` to `commit` inside one unit |
+| Shopware data abstraction layer | `FkField`, `ManyToOneAssociationField`, `OneToManyAssociationField`, `OneToOneAssociationField`, `ManyToManyAssociationField` in an entity definition | constraints in migrations | `search`, `searchIds`, `aggregate` on a repository injected under an entity name; criteria associations are not followed | `create`, `update`, `upsert`, `delete` on such a repository | `transactional`, `RetryableTransaction::retryable`, `beginTransaction` to `commit` |
+| Magento resource models | none declared; reported as not applicable | `constraint` of type foreign in declarative schema files | a collection or resource model bound to a table; `select()->from(...)` with `getTable` or `getTableName` | `save`, `delete` on a typed model; `insert`, `insertOnDuplicate`, `insertMultiple`, `update`, `delete` on the connection with a table argument | `beginTransaction` to `commit` on a connection or resource model; the transaction object of the framework |
+| Doctrine DBAL and other SQL builders (any PHP row) | none | as above | `from`, `join` with a table literal; execution calls with a raw SQL literal | `insert`, `update`, `delete` with a table literal; raw SQL literal | as the row of the host layer |
+| Eloquent | `belongsTo`, `hasOne`, `hasMany`, `belongsToMany`, `morphTo` and its family (counted, target unresolved) | `foreign`, `foreignId(...)->constrained` in migrations | a model class followed by a static or builder method; `DB::table('t')` | `create`, `update`, `save`, `delete`, `insert`, `upsert`, `updateOrCreate`, `firstOrCreate` | the closure of `DB::transaction`; `beginTransaction` to `commit` |
+| TypeORM and MikroORM | `ManyToOne`, `OneToMany`, `OneToOne`, `ManyToMany` decorators; target from the arrow function or the string | the same unless the decorator disables the constraint; plus constraints in migrations | a repository bound to an entity (injected, `getRepository(X)`, a class extending the repository of X); `find*`, `count`, `createQueryBuilder`; `manager.find(X, ...)` | `save`, `insert`, `update`, `upsert`, `delete`, `remove`, `softDelete`, `persist`, `nativeInsert`, `nativeUpdate`, `nativeDelete` with a bound repository or an entity argument | the callback of `transaction` or `transactional`; `startTransaction` to `commitTransaction`; a transactional decorator |
+| Strapi | attributes of `type: relation` with a `target` in a content-type schema | none declared; reported as not applicable | `strapi.db.query(uid)`, `strapi.entityService` and `strapi.documents(uid)` read methods; `strapi.query(uid)` | the create, update, delete, and publish methods of the same interfaces | the callback of `strapi.db.transaction` |
+| JPA and Hibernate | `ManyToOne`, `OneToMany`, `OneToOne`, `ManyToMany` | the same unless the constraint mode is disabled; plus DDL files | a repository interface bound to an entity; `find`, `createQuery` with a JPQL string naming the entity; named queries | `persist`, `merge`, `remove` with a typed argument; `save`, `delete` on a bound repository; JPQL `UPDATE` and `DELETE` | a method or class annotated transactional; a transaction template callback |
+| OFBiz entity engine | `relation` elements in entity model files | `relation` elements of type `one` that carry a foreign-key name | `EntityQuery...from("E")`, `delegator.find*("E", ...)`, `from("E")` in Groovy, `entity-one`, `entity-and`, `entity-condition` in XML actions | `delegator.create`, `store`, `remove*`, `makeValue("E")` followed by a store in the same unit; `create-value`, `store-value`, `remove-value` in XML | `TransactionUtil.begin` to `commit`; a service definition, which is transactional unless it says otherwise, counted separately as idiom |
+| Entity Framework Core | navigation properties and `HasOne`, `HasMany`, `WithOne`, `WithMany` | the same as generated; migrations and snapshots | a `DbSet<X>` member access followed by a query operator; `Set<X>()` | `Add`, `AddRange`, `Update`, `Remove`, `RemoveRange`, `ExecuteUpdate`, `ExecuteDelete` on a `DbSet<X>` or with a typed argument | `BeginTransaction` to `Commit`; an execution-strategy callback; a unit-of-work call is one scope per handler, counted separately as idiom |
+| YesSql index tables | none | none | `Query<T, TIndex>`, `QueryIndex<TIndex>` | the `Map` of an index provider for `TIndex` | a session scope, counted separately as idiom |
+| Ecto | `belongs_to`, `has_one`, `has_many`, `many_to_many` | `references(:t)` in migrations, or constraints in the structure dump | `from x in Schema`, `from(x in "t")`, `Repo.get`, `get_by`, `all`, `one`, `exists?`, `aggregate` with a schema argument or a query built in the same unit | `Repo.insert`, `update`, `delete`, `insert_all`, `update_all`, `delete_all`, `insert_or_update` where the struct, changeset module, or schema is named in the same unit | the function of `Repo.transaction`; an `Ecto.Multi` pipeline run in the same unit |
+
+Raw SQL literals are read in every row through the execution calls of that
+layer (for example `execute`, `exec_query`, `find_by_sql`, `cursor.execute`,
+`raw`, `executeStatement`, `fetchAllAssociative`, `query`, `Repo.query`,
+`FromSqlRaw`, `ExecuteSqlRaw`, a Dapper `Query` or `Execute` call).
+
+### DC4 Cross-Boundary Referential Constraint
+
+- Link: one association declaration or one database foreign key between two
+  tables that both have an owner. A link declared from both sides is one link.
+  A polymorphic association has no single target and is counted separately.
+- Levels: `fk` (a database constraint exists) and `association-only` (declared
+  with no constraint). A link is counted at one level.
+- Flag: the two tables have different owners.
+- Value per level: flagged links over links. Join tables of a many-to-many
+  link take the owner of the declaring side when they have none.
+
+### DC1 Cross-Module Schema Access
+
+- Site: a resolved query site in a named module, through the data layer or a
+  raw SQL literal, each tagged `orm` or `raw`.
+- Flag: the target table has an owner other than the module of the site.
+- Value: unordered module pairs with at least one flagged site, over linked
+  pairs of the frozen graph. Reported next to it: flagged sites over resolved
+  sites, the resolved share, and the `raw` share of flagged sites.
+- Reading a table through an association traversal (`order.customer`) is not a
+  site. This is an under-approximation and is stated.
+
+### DC5 Multi-Owner Table
+
+- Site: a resolved write site in a named module, lexical plus one hop.
+- Flag: an owned table with write sites in two or more named modules.
+- Value: flagged tables over owned tables. A write by the owner alone never
+  flags. Callback and hook writes are attributed to the module of the file
+  that declares the hook.
+
+### DC3 Cross-Module Transaction Entanglement
+
+- Scope: one transaction scope of the table above in a named module. Scopes
+  that the framework opens by idiom (the columns marked "counted separately")
+  are a separate denominator.
+- Flag: the write sites in the scope body plus one hop touch tables of two or
+  more owners. A flagged scope is then labeled under R-DC3.
+- Value: scopes labeled `entangled` over explicit scopes.
