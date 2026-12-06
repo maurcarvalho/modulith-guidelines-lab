@@ -80,3 +80,17 @@ python3.13 scripts/evolutionary_architecture_metrics.py
 # -> data/raw/evolutionary-architecture/chapter-{1,2,3,4}/metrics.json
 
 ## 10. Monotonicity table -> data/raw/evolutionary-architecture/monotonicity.md
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1 with Amendments 1 to 4.
+# Read-only on the clone (git ls-tree, git grep, git show at the pinned SHA); run from the repository root.
+# No dotnet SDK: C# and SQL sources are parsed with python3.13 (stdlib only).
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest   # Entity Framework mapping reader, inline fixture
+git -C workdir/evolutionary-architecture rev-parse HEAD   # 04c3f717d96f505d8355fac517c780904982d5bd, the sha in the chapter metrics.json files
+git -C workdir/evolutionary-architecture ls-tree -r --name-only HEAD | grep -E "\.csproj$|Program\.cs$"   # projects and entry points per chapter
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch1   # writes data/raw/evolutionary-architecture/chapter-1/smells/gate.json
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch2   # writes data/raw/evolutionary-architecture/chapter-2/smells/gate.json
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch3   # writes data/raw/evolutionary-architecture/chapter-3/smells/gate.json
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch4   # writes data/raw/evolutionary-architecture/chapter-4/smells/gate.json
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

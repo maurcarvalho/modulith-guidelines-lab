@@ -78,3 +78,15 @@ EOF
 # --- architecture tests: NOT RUN ---
 # dotnet --version -> command not found; NetArchTest suite present (118 tests, CI-blocking
 # per buildPipeline.yml) but not executed on the measurement machine.
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1 with Amendments 1 to 4.
+# Read-only on the clone (git ls-tree, git grep, git show at the pinned SHA); run from the repository root.
+# No dotnet SDK: C# and SQL sources are parsed with python3.13 (stdlib only).
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest   # Entity Framework mapping reader, inline fixture
+git -C workdir/modular-monolith-with-ddd rev-parse HEAD   # 91c8ef24b4cb6ef558c95d8267fa07d68c7059f8, the sha in metrics.json
+git -C workdir/modular-monolith-with-ddd ls-tree -r --name-only HEAD src/Database   # SQL database project: Structure/<schema>/Tables/*.sql (table list), Scripts/Migrations (not read)
+git -C workdir/modular-monolith-with-ddd ls-tree -r --name-only HEAD src/API        # host project
+python3.13 scripts/smells_gate_dotnet_elixir.py modular-monolith-with-ddd   # writes data/raw/modular-monolith-with-ddd/smells/gate.json
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

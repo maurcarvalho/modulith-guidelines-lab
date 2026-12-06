@@ -1,0 +1,62 @@
+{
+ "repo": "xsreality/spring-modulith-with-ddd",
+ "sha": "bbbabe06d3af9ddd78c5699ca7b4dab36792ee8c",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (JPA @Entity classes)",
+  "evidence": [
+   "src/main/java/example/borrow/domain",
+   "src/main/java/example/catalog/domain"
+  ],
+  "tables_total": 3,
+  "owned_named": 3,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 2,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "borrow_books",
+    "model_file": "src/main/java/example/borrow/domain/Book.java",
+    "module": "borrow",
+    "status": "named"
+   },
+   {
+    "table": "borrow_holds",
+    "model_file": "src/main/java/example/borrow/domain/Hold.java",
+    "module": "borrow",
+    "status": "named"
+   },
+   {
+    "table": "catalog_books",
+    "model_file": "src/main/java/example/catalog/domain/CatalogBook.java",
+    "module": "catalog",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/main/java/example/LibraryApplication.java",
+   "src/main/java/example/LibraryWebSecurityConfiguration.java"
+  ],
+  "code_files": 2,
+  "loc": 36,
+  "note": "Designated by pom.xml. Shell files inside named modules (counted): none. Non-test files with a main method by location: {'named': 0, 'residual': 1, 'excluded': 0, 'unmapped': 0}; outside named modules and not excluded: ['src/main/java/example/LibraryApplication.java']."
+ },
+ "script": "scripts/smells_gate_jvm.py",
+ "caveats": [
+  "G-3: 3 @Entity files read; @Table(name) gives the table name. Tables named only by @JoinTable, @CollectionTable, or @SecondaryTable have no entity class and are no-model: {} (value = the entity file whose annotation names the table).",
+  "G-3: @Entity files in test locations skipped as fixtures: []",
+  "G-3: single-table inheritance children (no table): []",
+  "Scope: group D calibration reference, run as an instrument check. The repository is not a row of data/repos.csv, so the pinned SHA is read from data/module-maps/spring-modulith-with-ddd.json (the same SHA as the frozen metrics.json). Only G-3 and G-4 are computed.",
+  "G-3: schema source. The pinned tree holds no schema dump and no DDL or migration file; the only .sql files (src/test/resources/borrow.sql, catalog_books.sql) are INSERT-only test fixtures. The mapping declarations are therefore the first source that exists. pom.xml declares an H2 database and application.yaml sets no schema generation property; the application was not started for this gate.",
+  "G-3: framework bookkeeping. pom.xml depends on spring-modulith-starter-jpa, whose event publication registry keeps its own table. That table is declared in the third-party library, not in the repository, so it never enters the list and nothing had to be excluded. Its run-time presence was not verified.",
+  "G-3: the useraccount module declares no entity (UserAccount is a plain record with no mapping annotation), so it owns no table. Gate result: owned_share at least 0.5 and owning_modules at least 2, passes.",
+  "G-4: rule ambiguity. The JVM row reads 'root configuration classes outside module packages'. Literal reading applied: classes annotated @Configuration in the root application package. The pinned tree has one (LibraryWebSecurityConfiguration); both shell files are in the residual module app-root. The package-info.java files that carry Spring Modulith annotations are inside module packages and are not counted. Gate result: passes."
+ ]
+}

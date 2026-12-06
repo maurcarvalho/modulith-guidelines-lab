@@ -98,3 +98,19 @@ python3.13 scripts/railswhey_ast_crosscheck.py
 #    edge sets, site counts and all compared metrics identical; 0 parse errors in 1,775 file reads
 
 ## 12. Monotonicity report -> data/raw/railswhey-app/monotonicity.md (prose over series-table.md)
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# (analysis/SMELL-RULEBOOKS.md Part 1: G-3 table ownership and G-4 application
+# shell only; instrument check, the reference is not a corpus repository).
+# The clone of step 1 was recreated with the same command; all 28 pinned SHAs
+# of stages.txt are present and still equal to their branch heads:
+git clone https://github.com/railswhey/app workdir/railswhey-app
+while read -r b sha d; do git -C workdir/railswhey-app cat-file -e "$sha^{commit}"; done < data/raw/railswhey-app/stages.txt
+# Every file is read with git show at the stage SHA (no checkout, no stage tree).
+python3.13 scripts/smells_gate_rails.py --selftest
+for s in $(cut -d- -f1 data/raw/railswhey-app/stages.txt); do
+  python3.13 scripts/smells_gate_rails.py railswhey-app "$s"
+done
+# -> data/raw/railswhey-app/<stage>/smells/gate.json (28)
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

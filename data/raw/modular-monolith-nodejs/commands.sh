@@ -91,3 +91,35 @@ ls docs/adr                                                                  # 5
 # python3: seed 20260717; pairs weighted by site count from depcruise.json cross
 # sites (non-test), one uniform site per draw, 10 draws; snippets read with head -20;
 # classifications in data/raw/modular-monolith-nodejs/isi-sample.md => ISI 5/10 = 0.5
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Instrument check of gates G-3 (table ownership) and G-4 (application shell) of
+# analysis/SMELL-RULEBOOKS.md, Part 1 with Amendments 1 to 4. Executed from the lab
+# root. Read-only on the clone; files are read from the pinned tree with
+# git ls-tree / git grep / git show. python3.13 with tree-sitter 0.26.1 and
+# tree-sitter-language-pack 1.25.2 (typescript grammar).
+git -C workdir/modular-monolith-nodejs rev-parse HEAD   # equals the sha of data/raw/modular-monolith-nodejs/metrics.json
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/gate.json
+# Cross-check only (not the table source): the migrations create the same 9 tables and drop or rename none.
+git -C workdir/modular-monolith-nodejs grep -h -o -E 'create table "[A-Za-z_]+"|drop table|rename to' 83adcbcf87f66668b4509c743a8907a7d35a0743 -- src/app/travelhoop/src/migrations | sort
+# The scheduler index.ts counted as shell is an empty file (prints 0).
+git -C workdir/modular-monolith-nodejs cat-file -s 83adcbcf87f66668b4509c743a8907a7d35a0743:src/app/scheduler/src/index.ts
+# Matcher check: frozen_matcher and the matcher of the gate script agree on all 323 files of the pinned tree (prints 0);
+# the 4 test files under src/ are excluded by the map and get no module.
+python3.13 -c "
+import json, subprocess, sys
+sys.path.insert(0, 'scripts')
+from smells_gate import frozen_matcher
+from git_cci import match_module
+mm = json.load(open('data/module-maps/modular-monolith-nodejs.json'))
+f = frozen_matcher('modular-monolith-nodejs', mm)
+files = subprocess.run(['git', '-C', 'workdir/modular-monolith-nodejs', 'ls-tree', '-r', '--name-only', mm['sha']], capture_output=True, text=True, check=True).stdout.splitlines()
+print(sum(f(p) != match_module(p, mm['modules'], tuple(mm['exclude'])) for p in files))
+print([p for p in files if p.startswith('src/') and f(p) is None])
+"
+# Regression of the edited script: the four corpus adapters reproduce their gate.json byte for byte.
+for r in n8n outline strapi vendure; do python3.13 scripts/smells_gate_tsjs_b.py $r; done
+git diff --stat -- data/raw/n8n/smells data/raw/outline/smells data/raw/strapi/smells data/raw/vendure/smells   # empty
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

@@ -65,3 +65,14 @@ grep -iE "opentelemetry|prometheus|app\.metrics|statsd" workdir/abp/Directory.Pa
 grep -rliE "netarchtest|archunit" workdir/abp/modules workdir/abp/framework workdir/abp/test   # none (no architecture tests to run; dotnet SDK also unavailable)
 grep -n "DbTablePrefix" workdir/abp/modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/AbpIdentityDbProperties.cs
 ls workdir/abp/framework/src/Volo.Abp.EventBus/Volo/Abp/EventBus/Distributed/ | grep -iE "box"  # Outbox/Inbox
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1 with Amendments 1 to 4.
+# Read-only on the clone (git ls-tree, git grep, git show at the pinned SHA); run from the repository root.
+# No dotnet SDK: C# and SQL sources are parsed with python3.13 (stdlib only).
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest   # Entity Framework mapping reader, inline fixture
+git -C workdir/abp rev-parse HEAD   # b86ef96606a00ef533ecbf9d3680ca1be4f736b6, the sha in metrics.json
+git -C workdir/abp ls-tree -r --name-only HEAD modules | grep -E "/(host|app|demo)/.*(Program|Startup)\.cs$"   # entry points of the harness trees, reported and not counted
+python3.13 scripts/smells_gate_dotnet_elixir.py abp   # writes data/raw/abp/smells/gate.json
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

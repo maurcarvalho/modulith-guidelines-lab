@@ -1,0 +1,422 @@
+{
+ "repo": "kgrzybek/modular-monolith-with-ddd",
+ "sha": "91c8ef24b4cb6ef558c95d8267fa07d68c7059f8",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "schema dump (one CREATE TABLE script per table in the SQL database project)",
+  "evidence": [
+   "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/InboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/InternalCommands.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/MeetingGroupProposals.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/Members.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/OutboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/app/Tables/Emails.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/app/Tables/MigrationsJournal.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Countries.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/InboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/InternalCommands.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingAttendees.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingCommentingConfigurations.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingComments.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroupMembers.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroupProposals.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroups.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingMemberCommentLikes.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingNotAttendees.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingWaitlistMembers.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Meetings.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MemberSubscriptions.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Members.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/OutboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/InboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/InternalCommands.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/MeetingFees.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Messages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/OutboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Payers.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/PriceListItems.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Streams.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionCheckpoints.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionDetails.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionPayments.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/InboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/InternalCommands.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/OutboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/UserRegistrations.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/InboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/InternalCommands.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/OutboxMessages.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/Permissions.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/RolesToPermissions.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/UserRoles.sql",
+   "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/Users.sql"
+  ],
+  "tables_total": 44,
+  "owned_named": 26,
+  "residual": 0,
+  "no_model": 18,
+  "unmapped": 0,
+  "owned_share": 0.5909,
+  "owning_modules": 5,
+  "excluded_bookkeeping": [
+   "app.MigrationsJournal"
+  ],
+  "tables": [
+   {
+    "table": "administration.InboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "administration.InternalCommands",
+    "model_file": "src/Modules/Administration/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "module": "Administration",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
+    "mapping_file": "src/Modules/Administration/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "administration.MeetingGroupProposals",
+    "model_file": "src/Modules/Administration/Domain/MeetingGroupProposals/MeetingGroupProposal.cs",
+    "module": "Administration",
+    "status": "named",
+    "mapping_file": "src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "administration.Members",
+    "model_file": "src/Modules/Administration/Domain/Members/Member.cs",
+    "module": "Administration",
+    "status": "named",
+    "mapping_file": "src/Modules/Administration/Infrastructure/Domain/Members/MemberEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "administration.OutboxMessages",
+    "model_file": "src/Modules/Administration/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "module": "Administration",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
+    "mapping_file": "src/Modules/Administration/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "app.Emails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meetings.Countries",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meetings.InboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "meetings.InternalCommands",
+    "model_file": "src/Modules/Meetings/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "module": "Meetings",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "meetings.MeetingAttendees",
+    "model_file": "src/Modules/Meetings/Domain/Meetings/MeetingAttendee.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingCommentingConfigurations",
+    "model_file": "src/Modules/Meetings/Domain/MeetingCommentingConfigurations/MeetingCommentingConfiguration.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingCommentingConfigurations/MeetingCommentingConfigurationEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingComments",
+    "model_file": "src/Modules/Meetings/Domain/MeetingComments/MeetingComment.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingComments/MeetingCommentEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingGroupMembers",
+    "model_file": "src/Modules/Meetings/Domain/MeetingGroups/MeetingGroupMember.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupsEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingGroupProposals",
+    "model_file": "src/Modules/Meetings/Domain/MeetingGroupProposals/MeetingGroupProposal.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingGroups",
+    "model_file": "src/Modules/Meetings/Domain/MeetingGroups/MeetingGroup.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupsEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingMemberCommentLikes",
+    "model_file": "src/Modules/Meetings/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLike.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingNotAttendees",
+    "model_file": "src/Modules/Meetings/Domain/Meetings/MeetingNotAttendee.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MeetingWaitlistMembers",
+    "model_file": "src/Modules/Meetings/Domain/Meetings/MeetingWaitlistMember.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.Meetings",
+    "model_file": "src/Modules/Meetings/Domain/Meetings/Meeting.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.MemberSubscriptions",
+    "model_file": "src/Modules/Meetings/Domain/Members/MemberSubscriptions/MemberSubscription.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberSubscriptions/MemberSubscriptionEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.Members",
+    "model_file": "src/Modules/Meetings/Domain/Members/Member.cs",
+    "module": "Meetings",
+    "status": "named",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "meetings.OutboxMessages",
+    "model_file": "src/Modules/Meetings/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "module": "Meetings",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
+    "mapping_file": "src/Modules/Meetings/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "payments.InboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.InternalCommands",
+    "model_file": "src/Modules/Payments/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "module": "Payments",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
+    "mapping_file": "src/Modules/Payments/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "payments.MeetingFees",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.Messages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.OutboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.Payers",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.PriceListItems",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.Streams",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.SubscriptionCheckpoints",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.SubscriptionDetails",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "payments.SubscriptionPayments",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "registrations.InboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "registrations.InternalCommands",
+    "model_file": "src/Modules/Registrations/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "module": "Registrations",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
+    "mapping_file": "src/Modules/Registrations/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "registrations.OutboxMessages",
+    "model_file": "src/Modules/Registrations/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "module": "Registrations",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
+    "mapping_file": "src/Modules/Registrations/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "registrations.UserRegistrations",
+    "model_file": "src/Modules/Registrations/Domain/UserRegistrations/UserRegistration.cs",
+    "module": "Registrations",
+    "status": "named",
+    "mapping_file": "src/Modules/Registrations/Infrastructure/Domain/UserRegistrations/UserRegistrationEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "users.InboxMessages",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "users.InternalCommands",
+    "model_file": "src/Modules/UserAccess/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "module": "UserAccess",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
+    "mapping_file": "src/Modules/UserAccess/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "users.OutboxMessages",
+    "model_file": "src/Modules/UserAccess/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "module": "UserAccess",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
+    "mapping_file": "src/Modules/UserAccess/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "users.Permissions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "users.RolesToPermissions",
+    "model_file": null,
+    "module": null,
+    "status": "no-model"
+   },
+   {
+    "table": "users.UserRoles",
+    "model_file": "src/Modules/UserAccess/Domain/Users/UserRole.cs",
+    "module": "UserAccess",
+    "status": "named",
+    "mapping_file": "src/Modules/UserAccess/Infrastructure/Domain/Users/UserEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "users.Users",
+    "model_file": "src/Modules/UserAccess/Domain/Users/User.cs",
+    "module": "UserAccess",
+    "status": "named",
+    "mapping_file": "src/Modules/UserAccess/Infrastructure/Domain/Users/UserEntityTypeConfiguration.cs",
+    "owner_basis": "entity-class"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/API/CompanyName.MyMeetings.API/Configuration/Extensions/SwaggerExtensions.cs",
+   "src/API/CompanyName.MyMeetings.API/Program.cs",
+   "src/API/CompanyName.MyMeetings.API/Startup.cs"
+  ],
+  "code_files": 3,
+  "loc": 225,
+  "note": "Program.cs, Startup.cs, and the files declaring an extension class (a static class with a `this` parameter) in the host project(s) src/API/CompanyName.MyMeetings.API; module of the shell files: no module (3)"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "Every table sits in a SQL schema named after one module (administration, meetings, payments, registrations, users) or in the shared schema app. The rulebook assigns a table to the module of its entity class and does not read the SQL schema name, so the schema name is not used. One module is event sourced and reads its tables through SQL text, and the internal command and outbox tables of every module map one entity class of the shared kernel (src/BuildingBlocks, outside every named module).",
+  "Mapping reader: C# source is read with regular expressions, not compiled (no .NET SDK). A table is every ToTable call that names a table; a DbSet<T> property or an IEntityTypeConfiguration<T> class adds a table by convention (property name, else type name) only when no ToTable call in the same module binds an entity of that name. Tables that the framework would create for entities reached only through navigation properties, and tables of types mapped by inheritance, are not seen.",
+  "Table names are written as schema.table from the ToTable arguments. A string literal or nameof() is resolved to its text; any other expression (a constant, a table prefix) is kept as written and not evaluated.",
+  "Owner: the file declaring a class, record, or struct with the name of the entity type that the mapping binds to the table. Among several declarations: one in a namespace the mapping file can see (its own namespace and parents, its using directives, or the qualifier of a qualified name), then one outside the map exclusions, then one in the module of the mapping file, then path order. Global using directives are not read. Owner basis counts: {\"entity-class\": 17, \"mapping-declaration\": 9, \"none\": 18}.",
+  "Amendment 3 is applied to Entity Framework as follows: where the bound entity type is declared in no file of the repository (a type of a third-party library) or the mapping names no type, the table belongs to the module of the mapping class that names it (owner_basis mapping-class). Whether an Entity Framework configuration class is a `resource class` in the sense of Amendment 3 is a reading, not stated by the rulebook.",
+  "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+  "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 44, \"owned_named\": 26, \"residual\": 0, \"no_model\": 18, \"unmapped\": 0, \"owned_share\": 0.5909, \"owning_modules\": 5}.",
+  "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 0 files. Their tables are not in the table list, as in the other adapters of this script.",
+  "Table list source: a schema dump kept in the repository comes first in the rulebook order, and the SQL database project keeps the declared state of every table as a CREATE TABLE script (src/Database/CompanyName.MyMeetings.Database/Structure/*/Tables/*.sql). That a database project is a `schema dump` is a reading; the same project also keeps numbered migration scripts, which are the third source and are not read. Views and table types are not tables.",
+  "Tables in the dump with no mapping declaration (status no-model): administration.InboxMessages, app.Emails, meetings.Countries, meetings.InboxMessages, payments.InboxMessages, payments.MeetingFees, payments.Messages, payments.OutboxMessages, payments.Payers, payments.PriceListItems, payments.Streams, payments.SubscriptionCheckpoints, payments.SubscriptionDetails, payments.SubscriptionPayments, registrations.InboxMessages, users.InboxMessages, users.Permissions, users.RolesToPermissions. They are read and written through SQL text or a third-party event store, with no entity class.",
+  "Tables named by a mapping declaration that the dump does not list: none.",
+  "Alternative table list from the mapping declarations alone (second source): {\"tables_total\": 26, \"owned_named\": 17, \"residual\": 0, \"no_model\": 0, \"unmapped\": 9, \"owned_share\": 0.6538, \"owning_modules\": 4}.",
+  "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 54 files, 1387 lines. Shell files outside every named module: 3 files, 225 lines.",
+  "Not counted as shell: src/Database/DatabaseMigrator/ (the database migration runner): 1 Program.cs or Startup.cs files, 51 lines.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

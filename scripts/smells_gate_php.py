@@ -14,6 +14,8 @@ in ADAPTERS below:
   - sylius:   Doctrine XML mapping declarations (`*.orm.xml`).
   - shopware: entity definition classes of the data abstraction layer.
   - koel:     Eloquent model classes.
+  - modular-monolith-laravel (calibration reference, not in the corpus):
+              Eloquent model classes.
 
 Usage:
   python3.13 scripts/smells_gate_php.py <repo>      # writes data/raw/<repo>/smells/gate.json
@@ -47,6 +49,8 @@ TEST_SEGMENT = re.compile(r"(^|/)(tests?|Tests?|spec|specs|fixtures?|_files)(/|$
 #   bookkeeping     framework bookkeeping tables removed from the list (G-3 step 2)
 #   shell_analogs   composition files outside the rulebook locations; reported
 #                   in app_shell.note with their size, never counted
+#   git_only        read every file with git show at the pinned SHA, never from
+#                   the working tree
 ADAPTERS = {
     "koel": {
         "kind": "eloquent",
@@ -60,6 +64,34 @@ ADAPTERS = {
                         "sessions", "cache", "cache_locks"],
         "migrations_dir": "database/migrations/",
         "shell_analogs": ["artisan", "server.php"],
+    },
+    # Calibration reference (group D), not a corpus repository: its SHA comes
+    # from data/raw/<repo>/metrics.json, not from data/repos.csv.
+    "modular-monolith-laravel": {
+        "kind": "eloquent",
+        "schema_source": "orm-mapping: Eloquent model classes (no schema dump in the repository)",
+        "model_bases": {"Model", "Authenticatable", "Pivot", "MorphPivot"},
+        "table_overrides": {},
+        "bookkeeping": ["migrations", "jobs", "failed_jobs", "job_batches",
+                        "sessions", "cache", "cache_locks"],
+        # framework migrations plus one migration directory per module
+        "migrations_dir": ("database/migrations/",
+                           "src/Inventory/Infrastructure/Database/Migrations/",
+                           "src/Order/Infrastructure/Database/Migrations/",
+                           "src/Payment/Infrastructure/Database/Migrations/",
+                           "src/Shipping/Infrastructure/Database/Migrations/"),
+        "git_only": True,
+        "shell_analogs": ["artisan", "server.php", "app/Http/Kernel.php", "app/Console/Kernel.php",
+                          "src/*/Providers/*.php", "src/*/routes.php"],
+        "shell_caveat": "Rule ambiguity (G-4): the rulebook row lists app/Providers/, routes/, and "
+                        "src/Kernel.php at the repository root. Each module also ships its own service "
+                        "providers (src/<Module>/Providers/) and route file (src/<Module>/routes.php), "
+                        "and the framework kernels are app/Http/Kernel.php and app/Console/Kernel.php. "
+                        "Read literally none of these is at a listed location, so none is shell; they "
+                        "are listed in app_shell.note and not counted. The frozen map excludes "
+                        "bootstrap/, config/, routes/, and public/ as framework scaffolding, not as "
+                        "examples or development-only hosts, so the files there are counted "
+                        "(Amendment 2), as on the corpus repositories.",
     },
     "sylius": {
         "kind": "doctrine-xml",
@@ -110,8 +142,8 @@ CLASS_RE = re.compile(r"^((?:abstract\s+|final\s+|readonly\s+)*)class\s+(\w+)(?:
 # ---------------------------------------------------------------- repository
 
 class Repo:
-    def __init__(self, name):
-        self.name = name
+    def __init__(self, name, git_only=False):
+        self.name, self.git_only = name, git_only
         self.dir = os.path.join(ROOT, "workdir", name)
         row = None
         with open(os.path.join(ROOT, "data", "repos.csv"), newline="") as fh:
@@ -119,8 +151,12 @@ class Repo:
                 if r["url"].rstrip("/").rsplit("/", 1)[-1].removesuffix(".git").lower() == name:
                     row = r
         mp = json.load(open(os.path.join(ROOT, "data", "module-maps", name + ".json")))
-        if row is None or mp is None:
-            sys.exit("no repos.csv row or module map for " + name)
+        frozen = os.path.join(ROOT, "data", "raw", name, "metrics.json")
+        if row is None and os.path.exists(frozen):  # calibration reference: SHA of the frozen metrics
+            m = json.load(open(frozen))
+            row = {"name": m["repo"], "sha": m["sha"]}
+        if row is None:
+            sys.exit("no repos.csv row or frozen metrics.json for " + name)
         self.full_name, self.sha = row["name"], row["sha"]
         self.modules, self.excludes = mp["modules"], mp.get("exclude", [])
         self.residual = mp.get("residual")
@@ -135,7 +171,7 @@ class Repo:
         return subprocess.check_output(["git", "-C", self.dir, *args], text=True)
 
     def read(self, path):
-        if self.head_verified:  # the working tree is the pinned tree
+        if self.head_verified and not self.git_only:  # the working tree is the pinned tree
             with open(os.path.join(self.dir, path), encoding="utf-8", errors="replace") as fh:
                 return fh.read()
         return self._git("show", self.sha + ":" + path)
@@ -277,9 +313,9 @@ def read_eloquent(repo, cfg, caveats):
         "Rule ambiguity (G-3 step 2): the first source that exists is the mapping declarations "
         "(Eloquent models), so the table list holds only tables that have a model class and "
         "no_model is 0 by construction. Replaying the migrations by name leaves %d tables with no "
-        "model class, not in the list: %s. %d migration statements use a non-literal table name "
-        "(third-party permission package) and are not replayed."
-        % (len(extra), ", ".join(extra), dynamic))
+        "model class, not in the list: %s." % (len(extra), ", ".join(extra))
+        + (" %d migration statements use a non-literal table name (third-party permission package) "
+           "and are not replayed." % dynamic if dynamic else ""))
     caveats.append("Table names follow the Eloquent convention (snake case plural of the class name) "
                    "unless the class sets $table or a #[Table] attribute name; %d of %d model classes "
                    "set one." % (explicit, sum(len(t["cands"]) for t in tables.values())))
@@ -544,10 +580,13 @@ def app_shell(repo, cfg, caveats):
 
 def gate(name):
     cfg = dict(ADAPTERS[name])
-    repo = Repo(name)
+    repo = Repo(name, cfg.get("git_only", False))
     caveats = []
     if not repo.head_verified:
         caveats.append("The clone HEAD differs from the pinned SHA; the pinned tree was read with git show.")
+    if repo.git_only:
+        caveats.append("Calibration reference: the SHA is the one in the frozen metrics.json, and every "
+                       "file was read with git show at that SHA, not from the working tree.")
     raw, evidence, derived = READERS[cfg["kind"]](repo, cfg, caveats)
     excluded = sorted(t for t in raw if t in cfg["bookkeeping"])
     ties, rows, alt_named = [], [], collections.Counter()
@@ -562,6 +601,12 @@ def gate(name):
             f = pick(info["cands"], repo, ties, table, decl_mod, derived)
             row["model_file"] = f
             row["module"], row["status"] = repo.status(f)
+            # Amendment 5: an entity class outside every named module, bound by a
+            # mapping declaration inside a named module, is owned by that module.
+            if (cfg["kind"] == "doctrine-xml" and row["status"] != "named"
+                    and decl_mod and decl_mod != repo.residual):
+                row.update(entity_class_file=f, model_file=decl, module=decl_mod,
+                           status="named", owner_basis="mapping-declaration")
         else:
             row["declared_in"], row["declared_in_module"] = decl, decl_mod
         if decl:

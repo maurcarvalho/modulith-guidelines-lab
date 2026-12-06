@@ -2,7 +2,7 @@
 # Stages are implemented in scripts/ as the study proceeds; a target whose script
 # does not exist yet fails loudly rather than pretending.
 
-.PHONY: env-check validate calibrate screen measure aggregate figures artifact check-anon
+.PHONY: env-check validate calibrate screen measure aggregate figures smells-gate artifact check-anon
 
 validate:
 	python3 scripts/validate.py
@@ -33,6 +33,20 @@ figures:
 
 reproduce:
 	scripts/reproduce.sh $(REPO)
+
+# Smell study eligibility gate (analysis/SMELL-RULEBOOKS.md, Part 1). The
+# per-repository gate commands are in data/raw/<repo>/commands.sh; this target
+# runs the script self-checks and joins the per-repository files.
+smells-gate:
+	python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
+	python3.13 scripts/smells_gate_jvm.py --selftest
+	python3.13 scripts/smells_gate_php.py --selftest
+	python3.13 scripts/smells_gate_python.py --selftest
+	python3.13 scripts/smells_gate_rails.py --selftest
+	python3.13 scripts/smells_gate_tsjs_a.py --self-check
+	python3.13 scripts/smells_gate_tsjs_b.py --self-check
+	python3.13 scripts/smells_gate.py aggregate
+	python3 scripts/validate.py
 
 # ---- maintainer-only targets (excluded from the public artifact) ----
 

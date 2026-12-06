@@ -134,3 +134,5 @@ git -C workdir/ofbiz grep -h -o -E '<(entity|view-entity|extend-entity)([[:space
 # --- smell study gate G-6, prospective-test preconditions (2026-12-05) ---
 python3.13 scripts/smells_gate.py history ofbiz-framework
 # rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

@@ -77,3 +77,17 @@ git -C workdir/dotnet-starter-kit ls-tree -d --name-only 1.1.0 | head
   rg -c "assembly: FshModule" src/Modules --no-heading | wc -l && \
   rg -o 'InternalsVisibleTo\("[^"]*"' src -g '*.cs' -g '*.csproj' --no-heading | wc -l && \
   rg -n 'Add(Scoped|Singleton|Transient)[<(].*FSH\.Modules\.' src/Modules --no-heading | wc -l )
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1 with Amendments 1 to 4.
+# Read-only on the clone (git ls-tree, git grep, git show at the pinned SHA); run from the repository root.
+# No dotnet SDK: C# and SQL sources are parsed with python3.13 (stdlib only).
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest   # Entity Framework mapping reader, inline fixture
+# The clone directory was absent on 2026-12-06 and was cloned again at the pinned SHA:
+git clone --filter=blob:none --no-checkout https://github.com/fullstackhero/dotnet-starter-kit.git workdir/dotnet-starter-kit
+git -C workdir/dotnet-starter-kit checkout -q 6f381db433dbf317f5a1bdf993df3ffbc99768af
+git -C workdir/dotnet-starter-kit rev-parse HEAD   # 6f381db433dbf317f5a1bdf993df3ffbc99768af, the sha in metrics.json
+git -C workdir/dotnet-starter-kit ls-tree -r --name-only HEAD src/Host   # host project, migration runner, orchestration host, migrations project
+python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit   # writes data/raw/dotnet-starter-kit/smells/gate.json
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

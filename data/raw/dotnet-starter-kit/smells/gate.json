@@ -1,0 +1,449 @@
+{
+ "repo": "fullstackhero/dotnet-starter-kit",
+ "sha": "6f381db433dbf317f5a1bdf993df3ffbc99768af",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (Entity Framework Core: ToTable calls, DbSet properties, and entity type configurations)",
+  "evidence": [
+   "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRecordConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/BillingPlanConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceLineItemConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/SubscriptionConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/TopupRequestConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/UsageSnapshotConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletConfiguration.cs",
+   "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletTransactionConfiguration.cs",
+   "src/Modules/Catalog/Modules.Catalog/Data/Configurations/BrandConfiguration.cs",
+   "src/Modules/Catalog/Modules.Catalog/Data/Configurations/CategoryConfiguration.cs",
+   "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductConfiguration.cs",
+   "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductImageConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/ChannelMemberConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/ChatChannelConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageAttachmentConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageMentionConfiguration.cs",
+   "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageReactionConfiguration.cs",
+   "src/Modules/Files/Modules.Files/Data/Configurations/FileAssetConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupRoleConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/Configurations/PasswordHistoryConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/Configurations/UserGroupConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/Configurations/UserSessionConfiguration.cs",
+   "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+   "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
+   "src/Modules/Identity/Modules.Identity/Data/ImpersonationGrantConfig.cs",
+   "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/AppTenantInfoConfiguration.cs",
+   "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantExpiryNoticeConfiguration.cs",
+   "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningConfiguration.cs",
+   "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningStepConfiguration.cs",
+   "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantThemeConfiguration.cs",
+   "src/Modules/Notifications/Modules.Notifications/Data/Configurations/NotificationConfiguration.cs",
+   "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketCommentConfiguration.cs",
+   "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketConfiguration.cs",
+   "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookDeliveryConfiguration.cs",
+   "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookSubscriptionConfiguration.cs"
+  ],
+  "tables_total": 45,
+  "owned_named": 45,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 10,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "Brands",
+    "model_file": "src/Modules/Catalog/Modules.Catalog/Domain/Brand.cs",
+    "module": "Catalog",
+    "status": "named",
+    "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/BrandConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Categories",
+    "model_file": "src/Modules/Catalog/Modules.Catalog/Domain/Category.cs",
+    "module": "Catalog",
+    "status": "named",
+    "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/CategoryConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "ChannelMembers",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/ChannelMember.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/ChannelMemberConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Channels",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/ChatChannelConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "FileAssets",
+    "model_file": "src/Modules/Files/Modules.Files/Domain/FileAsset.cs",
+    "module": "Files",
+    "status": "named",
+    "mapping_file": "src/Modules/Files/Modules.Files/Data/Configurations/FileAssetConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/GroupRole.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupRoleConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.Groups",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/Group.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/ImpersonationGrant.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/ImpersonationGrantConfig.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/PasswordHistory.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/PasswordHistoryConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.RoleClaims",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/FshRoleClaim.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.Roles",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/FshRole.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserClaims",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "mapping-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserGroups",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/UserGroup.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/UserGroupConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserLogins",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "mapping-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserRoles",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "mapping-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserSessions",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/UserSession.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/UserSessionConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.UserTokens",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "mapping-class"
+   },
+   {
+    "table": "IdentityModuleConstants.SchemaName.Users",
+    "model_file": "src/Modules/Identity/Modules.Identity/Domain/FshUser.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "InboxMessages",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
+    "module": "Identity",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Eventing/Inbox/InboxMessage.cs",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "InvoiceLineItems",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/InvoiceLineItem.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceLineItemConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Invoices",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/Invoice.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MessageAttachments",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/MessageAttachment.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageAttachmentConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MessageMentions",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/MessageMention.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageMentionConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MessageReactions",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/MessageReaction.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageReactionConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Messages",
+    "model_file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+    "module": "Chat",
+    "status": "named",
+    "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MultitenancyConstants.Schema.TenantExpiryNotices",
+    "model_file": "src/Modules/Multitenancy/Modules.Multitenancy/Domain/TenantExpiryNotice.cs",
+    "module": "Multitenancy",
+    "status": "named",
+    "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantExpiryNoticeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MultitenancyConstants.Schema.TenantProvisioningSteps",
+    "model_file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningStep.cs",
+    "module": "Multitenancy",
+    "status": "named",
+    "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningStepConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MultitenancyConstants.Schema.TenantProvisionings",
+    "model_file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioning.cs",
+    "module": "Multitenancy",
+    "status": "named",
+    "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MultitenancyConstants.Schema.TenantThemes",
+    "model_file": "src/Modules/Multitenancy/Modules.Multitenancy/Domain/TenantTheme.cs",
+    "module": "Multitenancy",
+    "status": "named",
+    "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantThemeConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "MultitenancyConstants.Schema.Tenants",
+    "model_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/AppTenantInfoConfiguration.cs",
+    "module": "Multitenancy",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Shared/Multitenancy/AppTenantInfo.cs",
+    "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/AppTenantInfoConfiguration.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "Notifications",
+    "model_file": "src/Modules/Notifications/Modules.Notifications/Domain/Notification.cs",
+    "module": "Notifications",
+    "status": "named",
+    "mapping_file": "src/Modules/Notifications/Modules.Notifications/Data/Configurations/NotificationConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "OutboxMessages",
+    "model_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
+    "module": "Identity",
+    "status": "named",
+    "entity_class_file": "src/BuildingBlocks/Eventing/Outbox/OutboxMessage.cs",
+    "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
+    "owner_basis": "mapping-declaration"
+   },
+   {
+    "table": "Plans",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/BillingPlan.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/BillingPlanConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "ProductImages",
+    "model_file": "src/Modules/Catalog/Modules.Catalog/Domain/ProductImage.cs",
+    "module": "Catalog",
+    "status": "named",
+    "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductImageConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Products",
+    "model_file": "src/Modules/Catalog/Modules.Catalog/Domain/Product.cs",
+    "module": "Catalog",
+    "status": "named",
+    "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Subscriptions",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/Subscription.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/SubscriptionConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "TicketComments",
+    "model_file": "src/Modules/Tickets/Modules.Tickets/Domain/TicketComment.cs",
+    "module": "Tickets",
+    "status": "named",
+    "mapping_file": "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketCommentConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Tickets",
+    "model_file": "src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs",
+    "module": "Tickets",
+    "status": "named",
+    "mapping_file": "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "TopupRequests",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/TopupRequest.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/TopupRequestConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "UsageSnapshots",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/UsageSnapshot.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/UsageSnapshotConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "WalletTransactions",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/WalletTransaction.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletTransactionConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Wallets",
+    "model_file": "src/Modules/Billing/Modules.Billing/Domain/Wallet.cs",
+    "module": "Billing",
+    "status": "named",
+    "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "audit.AuditRecords",
+    "model_file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRecord.cs",
+    "module": "Auditing",
+    "status": "named",
+    "mapping_file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRecordConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "webhooks.Deliveries",
+    "model_file": "src/Modules/Webhooks/Modules.Webhooks/Domain/WebhookDelivery.cs",
+    "module": "Webhooks",
+    "status": "named",
+    "mapping_file": "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookDeliveryConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "webhooks.Subscriptions",
+    "model_file": "src/Modules/Webhooks/Modules.Webhooks/Domain/WebhookSubscription.cs",
+    "module": "Webhooks",
+    "status": "named",
+    "mapping_file": "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookSubscriptionConfiguration.cs",
+    "owner_basis": "entity-class"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/Host/FSH.Starter.Api/Program.cs"
+  ],
+  "code_files": 1,
+  "loc": 97,
+  "note": "Program.cs, Startup.cs, and the files declaring an extension class (a static class with a `this` parameter) in the host project(s) src/Host/FSH.Starter.Api; module of the shell files: no module (1)"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "Shell: the frozen map excludes src/Host as the composition root, not as an example or development-only host, so the host project is read (Amendment 2).",
+  "The inbox and outbox mapping classes sit in src/BuildingBlocks, which the frozen map excludes, and take the schema of the calling module at run time. The table list holds one InboxMessages and one OutboxMessages entry, from the DbSet properties of the one module that declares them.",
+  "Mapping reader: C# source is read with regular expressions, not compiled (no .NET SDK). A table is every ToTable call that names a table; a DbSet<T> property or an IEntityTypeConfiguration<T> class adds a table by convention (property name, else type name) only when no ToTable call in the same module binds an entity of that name. Tables that the framework would create for entities reached only through navigation properties, and tables of types mapped by inheritance, are not seen.",
+  "Table names are written as schema.table from the ToTable arguments. A string literal or nameof() is resolved to its text; any other expression (a constant, a table prefix) is kept as written and not evaluated.",
+  "Owner: the file declaring a class, record, or struct with the name of the entity type that the mapping binds to the table. Among several declarations: one in a namespace the mapping file can see (its own namespace and parents, its using directives, or the qualifier of a qualified name), then one outside the map exclusions, then one in the module of the mapping file, then path order. Global using directives are not read. Owner basis counts: {\"entity-class\": 38, \"mapping-class\": 4, \"mapping-declaration\": 3}.",
+  "Amendment 3 is applied to Entity Framework as follows: where the bound entity type is declared in no file of the repository (a type of a third-party library) or the mapping names no type, the table belongs to the module of the mapping class that names it (owner_basis mapping-class). Whether an Entity Framework configuration class is a `resource class` in the sense of Amendment 3 is a reading, not stated by the rulebook.",
+  "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+  "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 45, \"owned_named\": 45, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 10}.",
+  "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 61 files; outside migration directories: src/BuildingBlocks/Eventing/Inbox/InboxMessage.cs, src/BuildingBlocks/Eventing/Outbox/OutboxMessage.cs, src/Tests/Architecture.Tests/TenantIsolationTests.cs. Their tables are not in the table list, as in the other adapters of this script.",
+  "Table list source: no SQL schema dump is kept. The repository keeps 10 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 1 files, 43 lines. Shell files outside every named module: 1 files, 97 lines.",
+  "Not counted as shell: src/Host/FSH.Starter.DbMigrator/ (the database migration runner): 1 Program.cs or Startup.cs files, 286 lines.",
+  "Not counted as shell: src/Host/FSH.Starter.AppHost/ (the development-time orchestration host): 0 Program.cs or Startup.cs files, 0 lines.",
+  "Not counted as shell: src/Tools/CLI/ (a command-line tool): 1 Program.cs or Startup.cs files, 24 lines.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

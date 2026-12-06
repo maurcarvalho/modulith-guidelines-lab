@@ -1,0 +1,112 @@
+{
+ "repo": "railswhey/app",
+ "stage": "3A-namespaced-controllers",
+ "sha": "c808607974e5c2d24cbc90d0af55ea209918ee25",
+ "head_verified": false,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "db/schema.rb",
+  "evidence": [
+   "db/schema.rb"
+  ],
+  "tables_total": 10,
+  "owned_named": 0,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 10,
+  "owned_share": 0.0,
+  "owning_modules": 0,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "accounts",
+    "model_file": "app/models/account.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "comments",
+    "model_file": "app/models/comment.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "invitations",
+    "model_file": "app/models/invitation.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "memberships",
+    "model_file": "app/models/membership.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "notifications",
+    "model_file": "app/models/notification.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "task_items",
+    "model_file": "app/models/task_item.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "task_list_transfers",
+    "model_file": "app/models/task_list_transfer.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "task_lists",
+    "model_file": "app/models/task_list.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "user_tokens",
+    "model_file": "app/models/user_token.rb",
+    "module": null,
+    "status": "unmapped"
+   },
+   {
+    "table": "users",
+    "model_file": "app/models/user.rb",
+    "module": null,
+    "status": "unmapped"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "config/application.rb",
+   "config/environments/development.rb",
+   "config/environments/production.rb",
+   "config/environments/test.rb",
+   "config/initializers/assets.rb",
+   "config/initializers/content_security_policy.rb",
+   "config/initializers/filter_parameter_logging.rb",
+   "config/initializers/inflections.rb",
+   "config/initializers/markdown_handler.rb",
+   "config/initializers/mime_types.rb",
+   "config/initializers/permissions_policy.rb",
+   "config/routes.rb"
+  ],
+  "code_files": 12,
+  "loc": 154,
+  "note": "Shell locations of G-4 searched under every directory that holds config/application.rb outside test and vendor directories: .."
+ },
+ "script": "scripts/smells_gate_rails.py",
+ "caveats": [
+  "Staged calibration reference, stage 3A-namespaced-controllers: every file was read with git show at the SHA pinned for the stage.",
+  "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
+  "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded.",
+  "The module map names the residual 'unnamespaced' but lists no glob for it, so a model file outside the named modules matches no glob and its table is `unmapped`, not `residual` (literal reading of G-3 step 3).",
+  "Module assignment is the generic matcher of the common rules (exclude globs, then the first fnmatch glob), because Amendment 1 names three repositories and this reference is not one of them. The frozen stage map was measured with path-aware globs and a residual made of every other Ruby file in scope. Of 155 Ruby files, 28 get another assignment under that matcher, 0 of them a difference in named module; the others are residual there and in no module here. 10 tables reported `unmapped` are `residual` under the frozen matcher. Table ownership under the frozen matcher: tables_total 10, owned_named 0, owned_share 0.0, owning_modules 0.",
+  "The frozen map excludes config/** as outside the dependency graph, not as an example or development-only host, so the shell files under config/ are counted (Amendment 2)."
+ ]
+}

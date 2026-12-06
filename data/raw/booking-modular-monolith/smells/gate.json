@@ -1,0 +1,166 @@
+{
+ "repo": "meysamhadeli/booking-modular-monolith",
+ "sha": "37104461815d230a1311f734664603ded7a94305",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (Entity Framework Core: ToTable calls, DbSet properties, and entity type configurations)",
+  "evidence": [
+   "src/BuildingBlocks/PersistMessageProcessor/IPersistMessageDbContext.cs",
+   "src/Modules/Flight/src/Data/Configurations/AircraftConfiguration.cs",
+   "src/Modules/Flight/src/Data/Configurations/AirportConfiguration.cs",
+   "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
+   "src/Modules/Flight/src/Data/Configurations/SeatConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/RoleClaimConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/RoleConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/UserClaimConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/UserConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/UserLoginConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/UserRoleConfiguration.cs",
+   "src/Modules/Identity/src/Data/Configurations/UserTokenConfiguration.cs",
+   "src/Modules/Passenger/src/Data/Configurations/PassengerConfiguration.cs"
+  ],
+  "tables_total": 13,
+  "owned_named": 13,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 4,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "Aircraft",
+    "model_file": "src/Modules/Flight/src/Aircrafts/Models/Aircraft.cs",
+    "module": "Flight",
+    "status": "named",
+    "mapping_file": "src/Modules/Flight/src/Data/Configurations/AircraftConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Airport",
+    "model_file": "src/Modules/Flight/src/Airports/Models/Airport.cs",
+    "module": "Flight",
+    "status": "named",
+    "mapping_file": "src/Modules/Flight/src/Data/Configurations/AirportConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Flight",
+    "model_file": "src/Modules/Flight/src/Flights/Models/Flight.cs",
+    "module": "Flight",
+    "status": "named",
+    "mapping_file": "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Passenger",
+    "model_file": "src/Modules/Passenger/src/Passengers/Models/Passenger.cs",
+    "module": "Passenger",
+    "status": "named",
+    "mapping_file": "src/Modules/Passenger/src/Data/Configurations/PassengerConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "PersistMessage",
+    "model_file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessage.cs",
+    "module": "BuildingBlocks",
+    "status": "named",
+    "mapping_file": "src/BuildingBlocks/PersistMessageProcessor/IPersistMessageDbContext.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Role",
+    "model_file": "src/Modules/Identity/src/Identity/Models/Role.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/RoleConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "RoleClaim",
+    "model_file": "src/Modules/Identity/src/Identity/Models/RoleClaim.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/RoleClaimConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Seat",
+    "model_file": "src/Modules/Flight/src/Seats/Models/Seat.cs",
+    "module": "Flight",
+    "status": "named",
+    "mapping_file": "src/Modules/Flight/src/Data/Configurations/SeatConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "User",
+    "model_file": "src/Modules/Identity/src/Identity/Models/User.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/UserConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "UserClaim",
+    "model_file": "src/Modules/Identity/src/Identity/Models/UserClaim.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/UserClaimConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "UserLogin",
+    "model_file": "src/Modules/Identity/src/Identity/Models/UserLogin.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/UserLoginConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "UserRole",
+    "model_file": "src/Modules/Identity/src/Identity/Models/UserRole.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/UserRoleConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "UserToken",
+    "model_file": "src/Modules/Identity/src/Identity/Models/UserToken.cs",
+    "module": "Identity",
+    "status": "named",
+    "mapping_file": "src/Modules/Identity/src/Data/Configurations/UserTokenConfiguration.cs",
+    "owner_basis": "entity-class"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/Api/src/Extensions/SharedInfrastructureExtensions.cs",
+   "src/Api/src/Program.cs"
+  ],
+  "code_files": 2,
+  "loc": 100,
+  "note": "Program.cs, Startup.cs, and the files declaring an extension class (a static class with a `this` parameter) in the host project(s) src/Api/src; module of the shell files: Api (2)"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "The frozen map lists four infrastructure nodes (BuildingBlocks, Api, ServiceDefaults, AppHost) under `modules` next to the four domain modules and has no residual. The gate treats every listed node as a named module: a table whose entity class is in BuildingBlocks counts as owned, BuildingBlocks counts as an owning module, and the host project is inside the node Api (Amendment 2).",
+  "One domain module keeps its state in an event store and a document store, which are not relational schemas; it owns no table. Document-store read models of the other modules are not read.",
+  "The database provider applies a snake-case naming convention at run time; table names here are the ToTable arguments as written.",
+  "Mapping reader: C# source is read with regular expressions, not compiled (no .NET SDK). A table is every ToTable call that names a table; a DbSet<T> property or an IEntityTypeConfiguration<T> class adds a table by convention (property name, else type name) only when no ToTable call in the same module binds an entity of that name. Tables that the framework would create for entities reached only through navigation properties, and tables of types mapped by inheritance, are not seen.",
+  "Table names are written as schema.table from the ToTable arguments. A string literal or nameof() is resolved to its text; any other expression (a constant, a table prefix) is kept as written and not evaluated.",
+  "Owner: the file declaring a class, record, or struct with the name of the entity type that the mapping binds to the table. Among several declarations: one in a namespace the mapping file can see (its own namespace and parents, its using directives, or the qualifier of a qualified name), then one outside the map exclusions, then one in the module of the mapping file, then path order. Global using directives are not read. Owner basis counts: {\"entity-class\": 13}.",
+  "Amendment 3 is applied to Entity Framework as follows: where the bound entity type is declared in no file of the repository (a type of a third-party library) or the mapping names no type, the table belongs to the module of the mapping class that names it (owner_basis mapping-class). Whether an Entity Framework configuration class is a `resource class` in the sense of Amendment 3 is a reading, not stated by the rulebook.",
+  "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+  "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 13, \"owned_named\": 13, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 4}.",
+  "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 6 files. Their tables are not in the table list, as in the other adapters of this script.",
+  "Table list source: no SQL schema dump is kept. The repository keeps 3 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 0 files, 0 lines. Shell files outside every named module: 0 files, 0 lines.",
+  "Not counted as shell: src/Aspire/src/AppHost/ (the development-time orchestration host): 1 Program.cs or Startup.cs files, 280 lines.",
+  "Not counted as shell: src/Aspire/src/ServiceDefaults/ (a shared defaults library, not a host): 0 Program.cs or Startup.cs files, 0 lines.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

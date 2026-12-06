@@ -55,3 +55,14 @@ grep -rln 'NetArchTest\|ArchUnit' "$R/src" || true        # none: no architectur
 git -C "$R" tag                                # v1.0.0 v1.0.1 -> contract_stability n/c no-release-tags
 
 # 8. ISI census (10 sites; see isi-sample.md)  -- sites enumerated by graph.py proto refs + step-4 greps
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# Gates G-3 (table ownership) and G-4 (application shell), analysis/SMELL-RULEBOOKS.md Part 1 with Amendments 1 to 4.
+# Read-only on the clone (git ls-tree, git grep, git show at the pinned SHA); run from the repository root.
+# No dotnet SDK: C# and SQL sources are parsed with python3.13 (stdlib only).
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest   # Entity Framework mapping reader, inline fixture
+git -C workdir/booking-modular-monolith rev-parse HEAD   # 37104461815d230a1311f734664603ded7a94305, the sha in metrics.json
+git -C workdir/booking-modular-monolith ls-tree -r --name-only HEAD src/Api src/Aspire   # host project and orchestration projects
+python3.13 scripts/smells_gate_dotnet_elixir.py booking-modular-monolith   # writes data/raw/booking-modular-monolith/smells/gate.json
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

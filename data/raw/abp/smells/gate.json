@@ -1,0 +1,755 @@
+{
+ "repo": "abpframework/abp",
+ "sha": "b86ef96606a00ef533ecbf9d3680ca1be4f736b6",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (Entity Framework Core: ToTable calls, DbSet properties, and entity type configurations)",
+  "evidence": [
+   "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+   "modules/background-jobs/src/Volo.Abp.BackgroundJobs.EntityFrameworkCore/Volo/Abp/BackgroundJobs/EntityFrameworkCore/BackgroundJobsDbContextModelCreatingExtensions.cs",
+   "modules/blob-storing-database/src/Volo.Abp.BlobStoring.Database.EntityFrameworkCore/Volo/Abp/BlobStoring/Database/EntityFrameworkCore/BlobStoringDbContextModelCreatingExtensions.cs",
+   "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+   "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+   "modules/docs/src/Volo.Docs.EntityFrameworkCore/Volo/Docs/EntityFrameworkCore/DocsDbContextModelBuilderExtensions.cs",
+   "modules/feature-management/src/Volo.Abp.FeatureManagement.EntityFrameworkCore/Volo/Abp/FeatureManagement/EntityFrameworkCore/FeatureManagementDbContextModelCreatingExtensions.cs",
+   "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+   "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+   "modules/openiddict/src/Volo.Abp.OpenIddict.EntityFrameworkCore/Volo/Abp/OpenIddict/EntityFrameworkCore/OpenIddictDbContextModelCreatingExtensions.cs",
+   "modules/permission-management/src/Volo.Abp.PermissionManagement.EntityFrameworkCore/Volo/Abp/PermissionManagement/EntityFrameworkCore/AbpPermissionManagementDbContextModelBuilderExtensions.cs",
+   "modules/setting-management/src/Volo.Abp.SettingManagement.EntityFrameworkCore/Volo/Abp/SettingManagement/EntityFrameworkCore/SettingManagementDbContextModelBuilderExtensions.cs",
+   "modules/tenant-management/src/Volo.Abp.TenantManagement.EntityFrameworkCore/Volo/Abp/TenantManagement/EntityFrameworkCore/AbpTenantManagementDbContextModelCreatingExtensions.cs"
+  ],
+  "tables_total": 87,
+  "owned_named": 87,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 13,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "AbpAuditLoggingDbProperties.DbSchema.AbpAuditLoggingDbProperties.DbTablePrefix + \"AuditLogActions\"",
+    "model_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.Domain/Volo/Abp/AuditLogging/AuditLogAction.cs",
+    "module": "audit-logging",
+    "status": "named",
+    "mapping_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpAuditLoggingDbProperties.DbSchema.AbpAuditLoggingDbProperties.DbTablePrefix + \"AuditLogExcelFiles\"",
+    "model_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.Domain/Volo/Abp/AuditLogging/AuditLogExcelFile.cs",
+    "module": "audit-logging",
+    "status": "named",
+    "mapping_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpAuditLoggingDbProperties.DbSchema.AbpAuditLoggingDbProperties.DbTablePrefix + \"AuditLogs\"",
+    "model_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.Domain/Volo/Abp/AuditLogging/AuditLog.cs",
+    "module": "audit-logging",
+    "status": "named",
+    "mapping_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpAuditLoggingDbProperties.DbSchema.AbpAuditLoggingDbProperties.DbTablePrefix + \"EntityChanges\"",
+    "model_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.Domain/Volo/Abp/AuditLogging/EntityChange.cs",
+    "module": "audit-logging",
+    "status": "named",
+    "mapping_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpAuditLoggingDbProperties.DbSchema.AbpAuditLoggingDbProperties.DbTablePrefix + \"EntityPropertyChanges\"",
+    "model_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.Domain/Volo/Abp/AuditLogging/EntityPropertyChange.cs",
+    "module": "audit-logging",
+    "status": "named",
+    "mapping_file": "modules/audit-logging/src/Volo.Abp.AuditLogging.EntityFrameworkCore/Volo/Abp/AuditLogging/EntityFrameworkCore/AbpAuditLoggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBackgroundJobsDbProperties.DbSchema.AbpBackgroundJobsDbProperties.DbTablePrefix + \"BackgroundJobs\"",
+    "model_file": "modules/background-jobs/src/Volo.Abp.BackgroundJobs.Domain/Volo/Abp/BackgroundJobs/BackgroundJobRecord.cs",
+    "module": "background-jobs",
+    "status": "named",
+    "mapping_file": "modules/background-jobs/src/Volo.Abp.BackgroundJobs.EntityFrameworkCore/Volo/Abp/BackgroundJobs/EntityFrameworkCore/BackgroundJobsDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBlobStoringDatabaseDbProperties.DbSchema.AbpBlobStoringDatabaseDbProperties.DbTablePrefix + \"BlobContainers\"",
+    "model_file": "modules/blob-storing-database/src/Volo.Abp.BlobStoring.Database.Domain/Volo/Abp/BlobStoring/Database/DatabaseBlobContainer.cs",
+    "module": "blob-storing-database",
+    "status": "named",
+    "mapping_file": "modules/blob-storing-database/src/Volo.Abp.BlobStoring.Database.EntityFrameworkCore/Volo/Abp/BlobStoring/Database/EntityFrameworkCore/BlobStoringDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBlobStoringDatabaseDbProperties.DbSchema.AbpBlobStoringDatabaseDbProperties.DbTablePrefix + \"Blobs\"",
+    "model_file": "modules/blob-storing-database/src/Volo.Abp.BlobStoring.Database.Domain/Volo/Abp/BlobStoring/Database/DatabaseBlob.cs",
+    "module": "blob-storing-database",
+    "status": "named",
+    "mapping_file": "modules/blob-storing-database/src/Volo.Abp.BlobStoring.Database.EntityFrameworkCore/Volo/Abp/BlobStoring/Database/EntityFrameworkCore/BlobStoringDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"Blogs\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Blogs/Blog.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"Comments\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Comments/Comment.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"PostTags\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Posts/PostTag.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"Posts\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Posts/Post.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"Tags\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Tagging/Tag.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpBloggingDbProperties.DbSchema.AbpBloggingDbProperties.DbTablePrefix + \"Users\"",
+    "model_file": "modules/blogging/src/Volo.Blogging.Domain/Volo/Blogging/Users/BlogUser.cs",
+    "module": "blogging",
+    "status": "named",
+    "mapping_file": "modules/blogging/src/Volo.Blogging.EntityFrameworkCore/Volo/Blogging/EntityFrameworkCore/BloggingDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"BlogFeatures\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Blogs/BlogFeature.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"BlogPosts\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Blogs/BlogPost.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Blogs\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Blogs/Blog.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Comments\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Comments/Comment.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"EntityTags\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Tags/EntityTag.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"GlobalResources\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/GlobalResources/GlobalResource.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"MediaDescriptors\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/MediaDescriptors/MediaDescriptor.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"MenuItems\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Menus/MenuItem.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Pages\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Pages/Page.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Ratings\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Ratings/Rating.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Tags\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Tags/Tag.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"UserMarkedItems\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/MarkedItems/UserMarkedItem.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"UserReactions\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Reactions/UserReaction.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpCmsKitDbProperties.DbSchema.AbpCmsKitDbProperties.DbTablePrefix + \"Users\"",
+    "model_file": "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Users/CmsUser.cs",
+    "module": "cms-kit",
+    "status": "named",
+    "mapping_file": "modules/cms-kit/src/Volo.CmsKit.EntityFrameworkCore/Volo/CmsKit/EntityFrameworkCore/CmsKitDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpDocsDbProperties.DbSchema.AbpDocsDbProperties.DbTablePrefix + \"DocumentContributors\"",
+    "model_file": "modules/docs/src/Volo.Docs.Domain/Volo/Docs/Documents/DocumentContributor.cs",
+    "module": "docs",
+    "status": "named",
+    "mapping_file": "modules/docs/src/Volo.Docs.EntityFrameworkCore/Volo/Docs/EntityFrameworkCore/DocsDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpDocsDbProperties.DbSchema.AbpDocsDbProperties.DbTablePrefix + \"Documents\"",
+    "model_file": "modules/docs/src/Volo.Docs.Domain/Volo/Docs/Documents/Document.cs",
+    "module": "docs",
+    "status": "named",
+    "mapping_file": "modules/docs/src/Volo.Docs.EntityFrameworkCore/Volo/Docs/EntityFrameworkCore/DocsDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpDocsDbProperties.DbSchema.AbpDocsDbProperties.DbTablePrefix + \"ProjectPdfFiles\"",
+    "model_file": "modules/docs/src/Volo.Docs.Domain/Volo/Docs/Projects/ProjectPdfFile.cs",
+    "module": "docs",
+    "status": "named",
+    "mapping_file": "modules/docs/src/Volo.Docs.EntityFrameworkCore/Volo/Docs/EntityFrameworkCore/DocsDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpDocsDbProperties.DbSchema.AbpDocsDbProperties.DbTablePrefix + \"Projects\"",
+    "model_file": "modules/docs/src/Volo.Docs.Domain/Volo/Docs/Projects/Project.cs",
+    "module": "docs",
+    "status": "named",
+    "mapping_file": "modules/docs/src/Volo.Docs.EntityFrameworkCore/Volo/Docs/EntityFrameworkCore/DocsDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpFeatureManagementDbProperties.DbSchema.AbpFeatureManagementDbProperties.DbTablePrefix + \"FeatureGroups\"",
+    "model_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.Domain/Volo/Abp/FeatureManagement/FeatureGroupDefinitionRecord.cs",
+    "module": "feature-management",
+    "status": "named",
+    "mapping_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.EntityFrameworkCore/Volo/Abp/FeatureManagement/EntityFrameworkCore/FeatureManagementDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpFeatureManagementDbProperties.DbSchema.AbpFeatureManagementDbProperties.DbTablePrefix + \"FeatureValues\"",
+    "model_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.Domain/Volo/Abp/FeatureManagement/FeatureValue.cs",
+    "module": "feature-management",
+    "status": "named",
+    "mapping_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.EntityFrameworkCore/Volo/Abp/FeatureManagement/EntityFrameworkCore/FeatureManagementDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpFeatureManagementDbProperties.DbSchema.AbpFeatureManagementDbProperties.DbTablePrefix + \"Features\"",
+    "model_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.Domain/Volo/Abp/FeatureManagement/FeatureDefinitionRecord.cs",
+    "module": "feature-management",
+    "status": "named",
+    "mapping_file": "modules/feature-management/src/Volo.Abp.FeatureManagement.EntityFrameworkCore/Volo/Abp/FeatureManagement/EntityFrameworkCore/FeatureManagementDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"ClaimTypes\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityClaimType.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"LinkUsers\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityLinkUser.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"OrganizationUnitRoles\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/OrganizationUnitRole.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"OrganizationUnits\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/OrganizationUnit.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"RoleClaims\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityRoleClaim.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"Roles\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityRole.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"SecurityLogs\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentitySecurityLog.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"Sessions\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentitySession.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserClaims\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserClaim.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserDelegations\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserDelegation.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserLogins\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserLogin.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserOrganizationUnits\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserOrganizationUnit.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserPasskeys\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserPasskey.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserPasswordHistories\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserPasswordHistory.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserRoles\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserRole.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"UserTokens\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUserToken.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityDbProperties.DbSchema.AbpIdentityDbProperties.DbTablePrefix + \"Users\"",
+    "model_file": "modules/identity/src/Volo.Abp.Identity.Domain/Volo/Abp/Identity/IdentityUser.cs",
+    "module": "identity",
+    "status": "named",
+    "mapping_file": "modules/identity/src/Volo.Abp.Identity.EntityFrameworkCore/Volo/Abp/Identity/EntityFrameworkCore/IdentityDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiResourceClaims\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiResources/ApiResourceClaim.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiResourceProperties\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiResources/ApiResourceProperty.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiResourceScopes\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiResources/ApiResourceScope.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiResourceSecrets\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiResources/ApiResourceSecret.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiResources\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiResources/ApiResource.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiScopeClaims\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiScopes/ApiScopeClaim.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiScopeProperties\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiScopes/ApiScopeProperty.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ApiScopes\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/ApiScopes/ApiScope.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientClaims\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientClaim.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientCorsOrigins\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientCorsOrigin.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientGrantTypes\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientGrantType.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientIdPRestrictions\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientIdPRestriction.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientPostLogoutRedirectUris\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientPostLogoutRedirectUri.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientProperties\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientProperty.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientRedirectUris\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientRedirectUri.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientScopes\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientScope.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"ClientSecrets\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/ClientSecret.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"Clients\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Clients/Client.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"DeviceFlowCodes\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Devices/DeviceFlowCodes.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"IdentityResourceClaims\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/IdentityResources/IdentityResourceClaim.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"IdentityResourceProperties\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/IdentityResources/IdentityResourceProperty.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"IdentityResources\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/IdentityResources/IdentityResource.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpIdentityServerDbProperties.DbSchema.AbpIdentityServerDbProperties.DbTablePrefix + \"PersistedGrants\"",
+    "model_file": "modules/identityserver/src/Volo.Abp.IdentityServer.Domain/Volo/Abp/IdentityServer/Grants/PersistedGrant.cs",
+    "module": "identityserver",
+    "status": "named",
+    "mapping_file": "modules/identityserver/src/Volo.Abp.IdentityServer.EntityFrameworkCore/Volo/Abp/IdentityServer/EntityFrameworkCore/IdentityServerDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpOpenIddictDbProperties.DbSchema.AbpOpenIddictDbProperties.DbTablePrefix + \"Applications\"",
+    "model_file": "modules/openiddict/src/Volo.Abp.OpenIddict.Domain/Volo/Abp/OpenIddict/Applications/OpenIddictApplication.cs",
+    "module": "openiddict",
+    "status": "named",
+    "mapping_file": "modules/openiddict/src/Volo.Abp.OpenIddict.EntityFrameworkCore/Volo/Abp/OpenIddict/EntityFrameworkCore/OpenIddictDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpOpenIddictDbProperties.DbSchema.AbpOpenIddictDbProperties.DbTablePrefix + \"Authorizations\"",
+    "model_file": "modules/openiddict/src/Volo.Abp.OpenIddict.Domain/Volo/Abp/OpenIddict/Authorizations/OpenIddictAuthorization.cs",
+    "module": "openiddict",
+    "status": "named",
+    "mapping_file": "modules/openiddict/src/Volo.Abp.OpenIddict.EntityFrameworkCore/Volo/Abp/OpenIddict/EntityFrameworkCore/OpenIddictDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpOpenIddictDbProperties.DbSchema.AbpOpenIddictDbProperties.DbTablePrefix + \"Scopes\"",
+    "model_file": "modules/openiddict/src/Volo.Abp.OpenIddict.Domain/Volo/Abp/OpenIddict/Scopes/OpenIddictScope.cs",
+    "module": "openiddict",
+    "status": "named",
+    "mapping_file": "modules/openiddict/src/Volo.Abp.OpenIddict.EntityFrameworkCore/Volo/Abp/OpenIddict/EntityFrameworkCore/OpenIddictDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpOpenIddictDbProperties.DbSchema.AbpOpenIddictDbProperties.DbTablePrefix + \"Tokens\"",
+    "model_file": "modules/openiddict/src/Volo.Abp.OpenIddict.Domain/Volo/Abp/OpenIddict/Tokens/OpenIddictToken.cs",
+    "module": "openiddict",
+    "status": "named",
+    "mapping_file": "modules/openiddict/src/Volo.Abp.OpenIddict.EntityFrameworkCore/Volo/Abp/OpenIddict/EntityFrameworkCore/OpenIddictDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpPermissionManagementDbProperties.DbSchema.AbpPermissionManagementDbProperties.DbTablePrefix + \"PermissionGrants\"",
+    "model_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo/Abp/PermissionManagement/PermissionGrant.cs",
+    "module": "permission-management",
+    "status": "named",
+    "mapping_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.EntityFrameworkCore/Volo/Abp/PermissionManagement/EntityFrameworkCore/AbpPermissionManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpPermissionManagementDbProperties.DbSchema.AbpPermissionManagementDbProperties.DbTablePrefix + \"PermissionGroups\"",
+    "model_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo/Abp/PermissionManagement/PermissionGroupDefinitionRecord.cs",
+    "module": "permission-management",
+    "status": "named",
+    "mapping_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.EntityFrameworkCore/Volo/Abp/PermissionManagement/EntityFrameworkCore/AbpPermissionManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpPermissionManagementDbProperties.DbSchema.AbpPermissionManagementDbProperties.DbTablePrefix + \"Permissions\"",
+    "model_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo/Abp/PermissionManagement/PermissionDefinitionRecord.cs",
+    "module": "permission-management",
+    "status": "named",
+    "mapping_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.EntityFrameworkCore/Volo/Abp/PermissionManagement/EntityFrameworkCore/AbpPermissionManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpPermissionManagementDbProperties.DbSchema.AbpPermissionManagementDbProperties.DbTablePrefix + \"ResourcePermissionGrants\"",
+    "model_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.Domain/Volo/Abp/PermissionManagement/ResourcePermissionGrant.cs",
+    "module": "permission-management",
+    "status": "named",
+    "mapping_file": "modules/permission-management/src/Volo.Abp.PermissionManagement.EntityFrameworkCore/Volo/Abp/PermissionManagement/EntityFrameworkCore/AbpPermissionManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpSettingManagementDbProperties.DbSchema.AbpSettingManagementDbProperties.DbTablePrefix + \"SettingDefinitions\"",
+    "model_file": "modules/setting-management/src/Volo.Abp.SettingManagement.Domain/Volo/Abp/SettingManagement/SettingDefinitionRecord.cs",
+    "module": "setting-management",
+    "status": "named",
+    "mapping_file": "modules/setting-management/src/Volo.Abp.SettingManagement.EntityFrameworkCore/Volo/Abp/SettingManagement/EntityFrameworkCore/SettingManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpSettingManagementDbProperties.DbSchema.AbpSettingManagementDbProperties.DbTablePrefix + \"Settings\"",
+    "model_file": "modules/setting-management/src/Volo.Abp.SettingManagement.Domain/Volo/Abp/SettingManagement/Setting.cs",
+    "module": "setting-management",
+    "status": "named",
+    "mapping_file": "modules/setting-management/src/Volo.Abp.SettingManagement.EntityFrameworkCore/Volo/Abp/SettingManagement/EntityFrameworkCore/SettingManagementDbContextModelBuilderExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpTenantManagementDbProperties.DbSchema.AbpTenantManagementDbProperties.DbTablePrefix + \"TenantConnectionStrings\"",
+    "model_file": "modules/tenant-management/src/Volo.Abp.TenantManagement.Domain/Volo/Abp/TenantManagement/TenantConnectionString.cs",
+    "module": "tenant-management",
+    "status": "named",
+    "mapping_file": "modules/tenant-management/src/Volo.Abp.TenantManagement.EntityFrameworkCore/Volo/Abp/TenantManagement/EntityFrameworkCore/AbpTenantManagementDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "AbpTenantManagementDbProperties.DbSchema.AbpTenantManagementDbProperties.DbTablePrefix + \"Tenants\"",
+    "model_file": "modules/tenant-management/src/Volo.Abp.TenantManagement.Domain/Volo/Abp/TenantManagement/Tenant.cs",
+    "module": "tenant-management",
+    "status": "named",
+    "mapping_file": "modules/tenant-management/src/Volo.Abp.TenantManagement.EntityFrameworkCore/Volo/Abp/TenantManagement/EntityFrameworkCore/AbpTenantManagementDbContextModelCreatingExtensions.cs",
+    "owner_basis": "entity-class"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": false,
+  "paths": [],
+  "code_files": 0,
+  "loc": 0,
+  "note": "no host project: the repository ships a framework and modules"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "Shell: the repository ships a framework and application modules; the host application is left to the adopter. Runnable hosts exist only under modules/*/host, modules/*/app, and modules/*/demo, which the frozen map lists as harness trees (`graph_exclude`), and under templates/, which the frozen map excludes. Amendment 2 leaves files under paths that the frozen map excludes as examples or development-only hosts uncounted, so no shell file is counted. Ambiguous: `graph_exclude` is a second list beside `exclude`, and some trees under modules/*/app are deployable applications of one module rather than development-only hosts. The counts of the uncounted entry points follow.",
+  "Document-store (MongoDB) mappings of the same modules are not relational and are not read. The table prefix and schema of each module are run-time settings and are kept as written.",
+  "Mapping reader: C# source is read with regular expressions, not compiled (no .NET SDK). A table is every ToTable call that names a table; a DbSet<T> property or an IEntityTypeConfiguration<T> class adds a table by convention (property name, else type name) only when no ToTable call in the same module binds an entity of that name. Tables that the framework would create for entities reached only through navigation properties, and tables of types mapped by inheritance, are not seen.",
+  "Table names are written as schema.table from the ToTable arguments. A string literal or nameof() is resolved to its text; any other expression (a constant, a table prefix) is kept as written and not evaluated.",
+  "Owner: the file declaring a class, record, or struct with the name of the entity type that the mapping binds to the table. Among several declarations: one in a namespace the mapping file can see (its own namespace and parents, its using directives, or the qualifier of a qualified name), then one outside the map exclusions, then one in the module of the mapping file, then path order. Global using directives are not read. Owner basis counts: {\"entity-class\": 87}.",
+  "Amendment 3 is applied to Entity Framework as follows: where the bound entity type is declared in no file of the repository (a type of a third-party library) or the mapping names no type, the table belongs to the module of the mapping class that names it (owner_basis mapping-class). Whether an Entity Framework configuration class is a `resource class` in the sense of Amendment 3 is a reading, not stated by the rulebook.",
+  "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+  "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 87, \"owned_named\": 87, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 13}.",
+  "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 95 files; outside migration directories: framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/Domain/Repositories/EfCoreRepositoryExtensions.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/Domain/Repositories/EntityFrameworkCore/EfCoreRepository.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/Domain/Repositories/EntityFrameworkCore/IEfCoreRepository.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/DbContextHelper.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/DistributedEvents/EventInboxDbContextModelBuilderExtensions.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/DistributedEvents/EventOutboxDbContextModelBuilderExtensions.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/DistributedEvents/IHasEventInbox.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/DistributedEvents/IHasEventOutbox.cs, framework/src/Volo.Abp.EntityFrameworkCore/Volo/Abp/EntityFrameworkCore/IEfCoreDbContext.cs, framework/test/Volo.Abp.Auditing.Tests/Volo/Abp/Auditing/App/EntityFrameworkCore/AbpAuditingTestDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/FifthContext/FifthDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/FifthContext/IFifthDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/FourthContext/FourthDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/FourthContext/IFourthDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/SecondContext/SecondDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/ThirdDbContext/IThirdDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests.SecondContext/Volo/Abp/EntityFrameworkCore/TestApp/ThirdDbContext/ThirdDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests/Volo/Abp/EntityFrameworkCore/TestMigrationsDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests/Volo/Abp/TestApp/EntityFrameworkCore/HostTestAppDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests/Volo/Abp/TestApp/EntityFrameworkCore/TenantTestAppDbContext.cs, framework/test/Volo.Abp.EntityFrameworkCore.Tests/Volo/Abp/TestApp/EntityFrameworkCore/TestAppDbContext.cs, templates/app/aspnet-core/src/MyCompanyName.MyProjectName.EntityFrameworkCore/EntityFrameworkCore/MyProjectNameDbContext.cs, templates/module/aspnet-core/src/MyCompanyName.MyProjectName.EntityFrameworkCore/EntityFrameworkCore/IMyProjectNameDbContext.cs, templates/module/aspnet-core/src/MyCompanyName.MyProjectName.EntityFrameworkCore/EntityFrameworkCore/MyProjectNameDbContext.cs, templates/module/aspnet-core/src/MyCompanyName.MyProjectName.EntityFrameworkCore/EntityFrameworkCore/MyProjectNameDbContextModelCreatingExtensions.cs, test/AbpPerfTest/AbpPerfTest.WithAbp/EntityFramework/BookDbContext.cs, test/AbpPerfTest/AbpPerfTest.WithoutAbp/EntityFramework/BookDbContext.cs. Their tables are not in the table list, as in the other adapters of this script.",
+  "Table list source: no SQL schema dump is kept. The repository keeps 20 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Not counted as shell: modules/*/host/ (per-module development hosts (harness trees of the frozen map)): 8 Program.cs or Startup.cs files, 282 lines.",
+  "Not counted as shell: modules/*/app/ (per-module applications (harness trees of the frozen map)): 16 Program.cs or Startup.cs files, 818 lines.",
+  "Not counted as shell: modules/*/demo/ (per-module demos (harness trees of the frozen map)): 2 Program.cs or Startup.cs files, 58 lines.",
+  "Not counted as shell: templates/ (project templates for adopters (excluded by the frozen map)): 36 Program.cs or Startup.cs files, 1622 lines.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

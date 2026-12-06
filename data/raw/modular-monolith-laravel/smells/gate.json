@@ -1,0 +1,133 @@
+{
+ "repo": "avosalmon/modular-monolith-laravel",
+ "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "orm-mapping: Eloquent model classes (no schema dump in the repository)",
+  "evidence": [
+   "app/Models/User.php",
+   "src/Inventory/Domain/Models/Product.php",
+   "src/Order/Domain/Models/Cart.php",
+   "src/Order/Domain/Models/CartItem.php",
+   "src/Order/Domain/Models/Order.php",
+   "src/Order/Domain/Models/OrderHistory.php",
+   "src/Order/Domain/Models/OrderLine.php",
+   "src/Order/Domain/Models/OrderStatus.php",
+   "src/Order/Domain/Models/TaxRate.php",
+   "src/Shipping/Domain/Models/ShippingAddress.php"
+  ],
+  "tables_total": 10,
+  "owned_named": 9,
+  "residual": 1,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 0.9,
+  "owning_modules": 3,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "cart_items",
+    "model_file": "src/Order/Domain/Models/CartItem.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "carts",
+    "model_file": "src/Order/Domain/Models/Cart.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "order_histories",
+    "model_file": "src/Order/Domain/Models/OrderHistory.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "order_lines",
+    "model_file": "src/Order/Domain/Models/OrderLine.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "order_statuses",
+    "model_file": "src/Order/Domain/Models/OrderStatus.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "orders",
+    "model_file": "src/Order/Domain/Models/Order.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "products",
+    "model_file": "src/Inventory/Domain/Models/Product.php",
+    "module": "Inventory",
+    "status": "named"
+   },
+   {
+    "table": "shipping_addresses",
+    "model_file": "src/Shipping/Domain/Models/ShippingAddress.php",
+    "module": "Shipping",
+    "status": "named"
+   },
+   {
+    "table": "tax_rates",
+    "model_file": "src/Order/Domain/Models/TaxRate.php",
+    "module": "Order",
+    "status": "named"
+   },
+   {
+    "table": "users",
+    "model_file": "app/Models/User.php",
+    "module": "Common",
+    "status": "residual"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "app/Providers/AppServiceProvider.php",
+   "app/Providers/AuthServiceProvider.php",
+   "app/Providers/BroadcastServiceProvider.php",
+   "app/Providers/EventServiceProvider.php",
+   "app/Providers/RouteServiceProvider.php",
+   "bootstrap/app.php",
+   "config/app.php",
+   "config/auth.php",
+   "config/broadcasting.php",
+   "config/cache.php",
+   "config/cors.php",
+   "config/database.php",
+   "config/filesystems.php",
+   "config/hashing.php",
+   "config/ide-helper.php",
+   "config/logging.php",
+   "config/mail.php",
+   "config/queue.php",
+   "config/sanctum.php",
+   "config/services.php",
+   "config/session.php",
+   "config/view.php",
+   "public/index.php",
+   "routes/api.php",
+   "routes/channels.php",
+   "routes/console.php"
+  ],
+  "code_files": 26,
+  "loc": 732,
+  "note": "Locations of the rulebook row 'Laravel and Symfony', anchored at the repository root; PHP files only. Not counted, outside the designated locations: 16 composition files, 231 lines of code (app/Console/Kernel.php, app/Http/Kernel.php, artisan, server.php, src/Inventory/Providers/InventoryServiceProvider.php, src/Inventory/routes.php, src/Order/Providers/AuthServiceProvider.php, src/Order/Providers/EventServiceProvider.php, src/Order/Providers/OrderServiceProvider.php, src/Order/Providers/RouteServiceProvider.php, src/Order/routes.php, src/Payment/Providers/PaymentServiceProvider.php, src/Payment/routes.php, src/Shipping/Providers/EventServiceProvider.php, src/Shipping/Providers/ShippingServiceProvider.php, src/Shipping/routes.php). 1 files of other types at these locations (YAML, XML, keys) are not code files and are not counted."
+ },
+ "script": "scripts/smells_gate_php.py",
+ "caveats": [
+  "Calibration reference: the SHA is the one in the frozen metrics.json, and every file was read with git show at that SHA, not from the working tree.",
+  "Rule ambiguity (G-3 step 2): the first source that exists is the mapping declarations (Eloquent models), so the table list holds only tables that have a model class and no_model is 0 by construction. Replaying the migrations by name leaves 4 tables with no model class, not in the list: billing_addresses, failed_jobs, password_resets, personal_access_tokens.",
+  "Table names follow the Eloquent convention (snake case plural of the class name) unless the class sets $table or a #[Table] attribute name; 0 of 10 model classes set one.",
+  "Files matched by an exclude glob of the module map (tests, vendored code) are not scanned for declarations.",
+  "Rule ambiguity (G-4): the rulebook row lists app/Providers/, routes/, and src/Kernel.php at the repository root. Each module also ships its own service providers (src/<Module>/Providers/) and route file (src/<Module>/routes.php), and the framework kernels are app/Http/Kernel.php and app/Console/Kernel.php. Read literally none of these is at a listed location, so none is shell; they are listed in app_shell.note and not counted. The frozen map excludes bootstrap/, config/, routes/, and public/ as framework scaffolding, not as examples or development-only hosts, so the files there are counted (Amendment 2), as on the corpus repositories."
+ ]
+}

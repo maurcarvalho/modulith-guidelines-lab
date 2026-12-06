@@ -9,11 +9,15 @@ No association, foreign key, query, or write site is read.
 
 Usage:
   python3.13 scripts/smells_gate_rails.py <repo>     # e.g. mastodon
+  python3.13 scripts/smells_gate_rails.py railswhey-app <stage>   # e.g. 7D
   python3.13 scripts/smells_gate_rails.py --selftest
 
 Reads workdir/<repo> at the SHA pinned in data/repos.csv (working tree when HEAD
 equals the pin, `git show` otherwise) and data/module-maps/<repo>.json. Writes
-data/raw/<repo>/smells/gate.json. Requires tree-sitter-language-pack (ruby
+data/raw/<repo>/smells/gate.json. The staged calibration reference (one pinned
+commit per stage in data/raw/railswhey-app/stages.txt, one frozen map per
+stage) is always read with `git show` and writes
+data/raw/railswhey-app/<stage>/smells/gate.json. Requires tree-sitter-language-pack (ruby
 grammar), pinned in scripts/ENVIRONMENT.md.
 
 Table list (G-3 step 2): the schema dump when the repository keeps one, else
@@ -38,7 +42,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from smells_gate import frozen_matcher  # noqa: E402  (module assignment, Amendment 1)
+from smells_gate import frozen_matcher, glob_re  # noqa: E402  (module assignment, Amendment 1)
 
 SCRIPT = "scripts/smells_gate_rails.py"
 
@@ -114,6 +118,15 @@ ADAPTERS = {
         # squashed migrations create tables through `Tables::<Name>` classes
         # kept in db/migrate/tables/; table name = underscored class name
         "tables_dsl": True,
+        "model_skip": [],
+    },
+    # Group D staged reference: 28 stages of one application, run as
+    # `railswhey-app <stage>`. Pins: data/raw/railswhey-app/stages.txt.
+    "railswhey-app": {
+        "staged": "railswhey/app",
+        # every schema dump under db/ (one per database from stage 7C on)
+        "schema": ("schema.rb files", None),
+        "bookkeeping": [],
         "model_skip": [],
     },
     "solidus": {
@@ -260,14 +273,17 @@ class Inflector:
 # Repository access at the pinned SHA
 # --------------------------------------------------------------------------
 class Repo:
-    def __init__(self, name):
+    def __init__(self, name, pin=None):
         self.dir = os.path.join("workdir", name)
-        row = next(r for r in csv.DictReader(open("data/repos.csv"))
-                   if r["url"].rstrip("/").removesuffix(".git").split("/")[-1].lower()
-                   in (name, {"spree": "spree"}.get(name, name)))
-        self.full_name, self.sha = row["name"], row["sha"]
+        if pin:  # staged reference: (full name, SHA); never read from the checkout
+            self.full_name, self.sha = pin
+        else:
+            row = next(r for r in csv.DictReader(open("data/repos.csv"))
+                       if r["url"].rstrip("/").removesuffix(".git").split("/")[-1].lower()
+                       in (name, {"spree": "spree"}.get(name, name)))
+            self.full_name, self.sha = row["name"], row["sha"]
         head = self._git("rev-parse", "HEAD").strip()
-        self.head_verified = head == self.sha
+        self.head_verified = head == self.sha and not pin
         self.files = self._git("ls-tree", "-r", "--name-only", self.sha).splitlines()
         self.fileset = set(self.files)
 
@@ -690,18 +706,91 @@ def app_shell(repo, module_of, residual):
 
 
 # --------------------------------------------------------------------------
+# Staged reference: readings the rulebook leaves open, reported as caveats
+# --------------------------------------------------------------------------
+def summary(rows, module_of):
+    owners = [module_of(r["model_file"]) for r in rows if r["model_file"]]
+    named = [m for m in owners if m is not None]
+    return (f"tables_total {len(rows)}, owned_named {len(named)}, owned_share "
+            f"{round(len(named) / len(rows), 4) if rows else 0.0}, owning_modules {len(set(named))}")
+
+
+def staged_caveats(repo, mm, module_of, rows, per_file, shell):
+    out = []
+    residual = mm["residual"]
+    # matcher the frozen stage map was measured with (scripts/railswhey_graph.py):
+    # path-aware globs, first match, every other in-scope Ruby file is residual
+    mods = [(n, [glob_re(g) for g in gs]) for n, gs in mm["modules"].items()]
+    scope = [glob_re(g) for g in mm["scope"]]
+    excl = [glob_re(g) for g in mm.get("exclude", [])]
+
+    def frozen(path):
+        if any(r.match(path) for r in excl) or not any(r.match(path) for r in scope):
+            return None
+        return next((n for n, rs in mods if any(r.match(path) for r in rs)), residual)
+
+    def named(path):  # named module under the frozen matcher, else None
+        return None if frozen(path) == residual else frozen(path)
+
+    rb = [f for f in repo.files if f.endswith(".rb")]
+    diff = [f for f in rb if module_of(f) != frozen(f)]
+    diff_named = [f for f in diff if module_of(f) != named(f)]
+    res_tables = sum(1 for r in rows if r["model_file"] and frozen(r["model_file"]) == residual)
+    out.append(
+        "Module assignment is the generic matcher of the common rules (exclude globs, then "
+        "the first fnmatch glob), because Amendment 1 names three repositories and this "
+        "reference is not one of them. The frozen stage map was measured with path-aware "
+        f"globs and a residual made of every other Ruby file in scope. Of {len(rb)} Ruby "
+        f"files, {len(diff)} get another assignment under that matcher, {len(diff_named)} of "
+        f"them a difference in named module; the others are residual there and in no module "
+        f"here. {res_tables} tables reported `unmapped` are `residual` under the frozen "
+        f"matcher. Table ownership under the frozen matcher: {summary(rows, named)}.")
+    if len(per_file) > 1:
+        primary = [r for r in rows if r["table"] in per_file.get("db/schema.rb", [])]
+        out.append(
+            f"{len(per_file)} schema dumps are kept, one per database. G-3 step 2 says \"a "
+            "schema dump\" and \"the set of tables at the pinned SHA\"; the table list is the "
+            "union of all dumps. Read from db/schema.rb alone (primary database): "
+            f"{summary(primary, module_of)}.")
+    engine = sorted(
+        f for f in rb if f not in shell and not is_test_or_vendor(f)
+        and re.search(r"/config/(routes\.rb$|routes/|initializers/|environments/)", f))
+    if engine:
+        out.append(
+            f"{len(engine)} files sit at the same relative locations inside mountable engines "
+            f"({', '.join(engine)}; {sum(ruby_loc(repo.read(f)) for f in engine)} lines of "
+            "code). An engine is neither a host nor a dummy application (it has no "
+            "config/application.rb), so under the Rails row of G-4 they are not shell.")
+    out.append("The frozen map excludes config/** as outside the dependency graph, not as an "
+               "example or development-only host, so the shell files under config/ are counted "
+               "(Amendment 2).")
+    return out
+
+
+# --------------------------------------------------------------------------
 # Main
 # --------------------------------------------------------------------------
-def run(name):
+def run(name, stage=None):
     ad = ADAPTERS[name]
-    repo = Repo(name)
-    mm = json.load(open(f"data/module-maps/{name}.json"))
+    branch = None
+    if ad.get("staged"):
+        branch, sha = next(ln.split()[:2] for ln in open(f"data/raw/{name}/stages.txt")
+                           if ln.split("-")[0] == stage)
+        repo = Repo(name, (ad["staged"], sha))
+        mm = json.load(open(f"data/module-maps/{name}-{stage}.json"))
+        assert mm["stage"] == branch, (mm["stage"], branch)
+    else:
+        repo = Repo(name)
+        mm = json.load(open(f"data/module-maps/{name}.json"))
     modules, excludes, residual = mm["modules"], tuple(mm.get("exclude", [])), mm.get("residual")
     if mm.get("sha") and mm["sha"] != repo.sha:
         raise SystemExit("module map SHA differs from data/repos.csv")
     residual_globs = mm.get("residual_globs", []) if residual not in modules else []
     caveats = []
-    if not repo.head_verified:
+    if branch:
+        caveats.append(f"Staged calibration reference, stage {branch}: every file was read "
+                       "with git show at the SHA pinned for the stage.")
+    elif not repo.head_verified:
         caveats.append("HEAD of the clone differs from the pinned SHA; every file was read "
                        "with git show at the pinned SHA.")
 
@@ -729,6 +818,11 @@ def run(name):
     kind, src = ad["schema"]
     if kind == "schema.rb":
         tables, evidence, schema_source = tables_schema_rb(repo.read(src)), [src], src
+    elif kind == "schema.rb files":
+        evidence = sorted(f for f in repo.files if re.fullmatch(r"db/(\w+_)?schema\.rb", f))
+        per_file = {f: tables_schema_rb(repo.read(f)) for f in evidence}
+        tables, schema_source = sorted(set().union(*per_file.values())), ", ".join(evidence)
+        assert len(tables) == sum(map(len, per_file.values())), "table in two schema dumps"
     elif kind == "structure.sql":
         tables, evidence, schema_source = tables_structure_sql(repo.read(src)), [src], src
     else:
@@ -818,6 +912,8 @@ def run(name):
     caveats += ad.get("notes", [])
 
     hosts, spaths, sloc, in_named = app_shell(repo, module_of, residual)
+    if branch:
+        caveats += staged_caveats(repo, mm, module_of, rows, per_file, set(spaths))
     note = ("Shell locations of G-4 searched under every directory that holds "
             "config/application.rb outside test and vendor directories: "
             + (", ".join(h or "." for h in hosts) if hosts else "none found") + ".")
@@ -827,7 +923,8 @@ def run(name):
         note += " No host application ships in the repository (no-composition-root)."
 
     gate = {
-        "repo": repo.full_name, "sha": repo.sha, "head_verified": repo.head_verified,
+        "repo": repo.full_name, **({"stage": branch} if branch else {}),
+        "sha": repo.sha, "head_verified": repo.head_verified,
         "table_ownership": {
             "relational_schema": relational, "schema_source": schema_source,
             "evidence": evidence,
@@ -840,7 +937,7 @@ def run(name):
         "script": SCRIPT, "caveats": caveats,
     }
     assert total == named + count("residual") + count("no-model") + count("unmapped")
-    out = f"data/raw/{name}/smells/gate.json"
+    out = f"data/raw/{name}/{stage}/smells/gate.json" if branch else f"data/raw/{name}/smells/gate.json"
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as fh:
         json.dump(gate, fh, indent=1)
@@ -884,11 +981,17 @@ def selftest():
     assert ops == [("create_table", "a"), ("rename_table", ("a", "b"))] and dyn == 1, (ops, dyn)
     assert tables_structure_sql('CREATE TABLE public.users (\nCREATE TABLE p.x_01 (\n') == ["p.x_01", "users"]
     assert ruby_loc("# c\n\nx = 1\n=begin\ny\n=end\nz\n") == 2
+    assert re.fullmatch(r"db/(\w+_)?schema\.rb", "db/account_schema.rb")
+    assert not re.fullmatch(r"db/(\w+_)?schema\.rb", "db/migrate/schema.rb")
+    rows = [{"model_file": "app/models/a/x.rb"}, {"model_file": "app/models/y.rb"}, {"model_file": None}]
+    assert summary(rows, lambda f: "a" if "/a/" in f else None) == \
+        "tables_total 3, owned_named 1, owned_share 0.3333, owning_modules 1"
     print("selftest ok")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or (sys.argv[1] != "--selftest" and sys.argv[1] not in ADAPTERS):
-        raise SystemExit(f"usage: python3.13 {SCRIPT} <{'|'.join(ADAPTERS)}> | --selftest")
+    staged = len(sys.argv) > 1 and bool(ADAPTERS.get(sys.argv[1], {}).get("staged"))
+    if len(sys.argv) != 2 + staged or (sys.argv[1] != "--selftest" and sys.argv[1] not in ADAPTERS):
+        raise SystemExit(f"usage: python3.13 {SCRIPT} <{'|'.join(ADAPTERS)}> [stage] | --selftest")
     sys.setrecursionlimit(20000)
-    selftest() if sys.argv[1] == "--selftest" else run(sys.argv[1])
+    selftest() if sys.argv[1] == "--selftest" else run(*sys.argv[1:])

@@ -29,7 +29,7 @@ SCRIPT = "scripts/smells_gate_jvm.py"
 
 # Test locations: a mapping declaration here is a test fixture, not application
 # state, and an entry point here is not the application shell.
-TEST_GLOBS = ["**/src/test/**", "*/src/test/**", "**/src/test-providers/**",
+TEST_GLOBS = ["src/test/**", "**/src/test/**", "*/src/test/**", "**/src/test-providers/**",
               "testsuite/**", "tests/**", "**/tests/**", "**/qa/**", "qa/**",
               "test/**", "**/src/testFixtures/**", "**/src/*Test/**"]
 
@@ -90,6 +90,25 @@ ADAPTERS = {
         "shell_evidence": ["build.gradle"],
         "shell_candidates": [],
         "shell_dirs": ["framework/start/src/main/java/"],
+    },
+    # Group D calibration reference (instrument check, not a corpus repository).
+    "spring-modulith-with-ddd": {
+        "repo": "xsreality/spring-modulith-with-ddd",
+        "clone": "spring-modulith-with-ddd",
+        # Not a row of data/repos.csv: the SHA is the one the frozen module map pins.
+        "pin": "module-map",
+        # No schema dump and no migration files at the pinned SHA; the JPA
+        # mapping declarations are the first source that exists.
+        "schema": "jpa",
+        # pom.xml: spring-boot-maven-plugin with no mainClass set, so the build
+        # starts the single class with a main method (@SpringBootApplication).
+        "shell_evidence": ["pom.xml"],
+        # The entry point and the one @Configuration class in the root package,
+        # outside the three module packages.
+        "shell_candidates": [
+            "src/main/java/example/LibraryApplication.java",
+            "src/main/java/example/LibraryWebSecurityConfiguration.java",
+        ],
     },
 }
 
@@ -392,10 +411,13 @@ def main():
         sys.exit(f"usage: {SCRIPT} <{'|'.join(ADAPTERS)}>")
     name = sys.argv[1]
     cfg = ADAPTERS[name]
-    with open(ROOT / "data" / "repos.csv", newline="") as fh:
-        sha = next(r for r in csv.reader(fh) if r and r[0] == cfg["repo"])[2]
-    head_ok = git(cfg["clone"], "rev-parse", "HEAD").strip() == sha
     mm = json.loads((ROOT / "data" / "module-maps" / f"{name}.json").read_text())
+    if cfg.get("pin") == "module-map":
+        sha = mm["sha"]
+    else:
+        with open(ROOT / "data" / "repos.csv", newline="") as fh:
+            sha = next(r for r in csv.reader(fh) if r and r[0] == cfg["repo"])[2]
+    head_ok = git(cfg["clone"], "rev-parse", "HEAD").strip() == sha
     modules, excludes, residual = mm["modules"], mm.get("exclude", []), mm.get("residual")
     tree = set(git(cfg["clone"], "ls-tree", "-r", "--name-only", sha).splitlines())
     caveats = []
@@ -471,6 +493,33 @@ CAVEATS = {
         "applications/component-load.xml) and the root Gradle build files are "
         "assembly configuration in the residual module but are not classes, so "
         "they are not counted.",
+    ],
+    "spring-modulith-with-ddd": [
+        "Scope: group D calibration reference, run as an instrument check. The "
+        "repository is not a row of data/repos.csv, so the pinned SHA is read "
+        "from data/module-maps/spring-modulith-with-ddd.json (the same SHA as "
+        "the frozen metrics.json). Only G-3 and G-4 are computed.",
+        "G-3: schema source. The pinned tree holds no schema dump and no DDL or "
+        "migration file; the only .sql files (src/test/resources/borrow.sql, "
+        "catalog_books.sql) are INSERT-only test fixtures. The mapping "
+        "declarations are therefore the first source that exists. pom.xml "
+        "declares an H2 database and application.yaml sets no schema "
+        "generation property; the application was not started for this gate.",
+        "G-3: framework bookkeeping. pom.xml depends on "
+        "spring-modulith-starter-jpa, whose event publication registry keeps "
+        "its own table. That table is declared in the third-party library, not "
+        "in the repository, so it never enters the list and nothing had to be "
+        "excluded. Its run-time presence was not verified.",
+        "G-3: the useraccount module declares no entity (UserAccount is a plain "
+        "record with no mapping annotation), so it owns no table. Gate "
+        "result: owned_share at least 0.5 and owning_modules at least 2, passes.",
+        "G-4: rule ambiguity. The JVM row reads 'root configuration classes "
+        "outside module packages'. Literal reading applied: classes annotated "
+        "@Configuration in the root application package. The pinned tree has "
+        "one (LibraryWebSecurityConfiguration); both shell files are in the "
+        "residual module app-root. The package-info.java files that carry "
+        "Spring Modulith annotations are inside module packages and are not "
+        "counted. Gate result: passes.",
     ],
 }
 

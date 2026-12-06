@@ -1,0 +1,73 @@
+{
+ "repo": "evolutionary-architecture/evolutionary-architecture-by-example#chapter-2",
+ "sha": "04c3f717d96f505d8355fac517c780904982d5bd",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "mapping declarations (Entity Framework Core: ToTable calls, DbSet properties, and entity type configurations)",
+  "evidence": [
+   "Chapter-2-modules-separation/Src/Contracts/Fitnet.Contracts.Infrastructure/Database/ContractEntityConfiguration.cs",
+   "Chapter-2-modules-separation/Src/Offers/Fitnet.Offers.DataAccess/Database/OfferEntityConfiguration.cs",
+   "Chapter-2-modules-separation/Src/Passes/Fitnet.Passes.DataAccess/Database/PassEntityConfiguration.cs"
+  ],
+  "tables_total": 3,
+  "owned_named": 3,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 3,
+  "excluded_bookkeeping": [],
+  "tables": [
+   {
+    "table": "Contracts",
+    "model_file": "Chapter-2-modules-separation/Src/Contracts/Fitnet.Contracts.Core/Contract.cs",
+    "module": "Contracts",
+    "status": "named",
+    "mapping_file": "Chapter-2-modules-separation/Src/Contracts/Fitnet.Contracts.Infrastructure/Database/ContractEntityConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Offers",
+    "model_file": "Chapter-2-modules-separation/Src/Offers/Fitnet.Offers.DataAccess/Offer.cs",
+    "module": "Offers",
+    "status": "named",
+    "mapping_file": "Chapter-2-modules-separation/Src/Offers/Fitnet.Offers.DataAccess/Database/OfferEntityConfiguration.cs",
+    "owner_basis": "entity-class"
+   },
+   {
+    "table": "Passes",
+    "model_file": "Chapter-2-modules-separation/Src/Passes/Fitnet.Passes.DataAccess/Pass.cs",
+    "module": "Passes",
+    "status": "named",
+    "mapping_file": "Chapter-2-modules-separation/Src/Passes/Fitnet.Passes.DataAccess/Database/PassEntityConfiguration.cs",
+    "owner_basis": "entity-class"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "Chapter-2-modules-separation/Src/Fitnet/Modules/ModulesRegistry.cs",
+   "Chapter-2-modules-separation/Src/Fitnet/Program.cs"
+  ],
+  "code_files": 2,
+  "loc": 51,
+  "note": "Program.cs, Startup.cs, and the files declaring an extension class (a static class with a `this` parameter) in the host project(s) Chapter-2-modules-separation/Src/Fitnet; module of the shell files: Host (2)"
+ },
+ "script": "scripts/smells_gate_dotnet_elixir.py",
+ "caveats": [
+  "One stage of a staged reference: only files under Chapter-2-modules-separation/ are read.",
+  "Mapping reader: C# source is read with regular expressions, not compiled (no .NET SDK). A table is every ToTable call that names a table; a DbSet<T> property or an IEntityTypeConfiguration<T> class adds a table by convention (property name, else type name) only when no ToTable call in the same module binds an entity of that name. Tables that the framework would create for entities reached only through navigation properties, and tables of types mapped by inheritance, are not seen.",
+  "Table names are written as schema.table from the ToTable arguments. A string literal or nameof() is resolved to its text; any other expression (a constant, a table prefix) is kept as written and not evaluated.",
+  "Owner: the file declaring a class, record, or struct with the name of the entity type that the mapping binds to the table. Among several declarations: one in a namespace the mapping file can see (its own namespace and parents, its using directives, or the qualifier of a qualified name), then one outside the map exclusions, then one in the module of the mapping file, then path order. Global using directives are not read. Owner basis counts: {\"entity-class\": 3}.",
+  "Amendment 3 is applied to Entity Framework as follows: where the bound entity type is declared in no file of the repository (a type of a third-party library) or the mapping names no type, the table belongs to the module of the mapping class that names it (owner_basis mapping-class). Whether an Entity Framework configuration class is a `resource class` in the sense of Amendment 3 is a reading, not stated by the rulebook.",
+  "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+  "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 3, \"owned_named\": 3, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 3}.",
+  "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 11 files. Their tables are not in the table list, as in the other adapters of this script.",
+  "Table list source: no SQL schema dump is kept. The repository keeps 3 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 2 files, 10 lines. Shell files outside every named module: 2 files, 51 lines.",
+  "Not counted as shell: Chapter-2-modules-separation/Src/Fitnet.AppHost/ (the development-time orchestration host): 1 Program.cs or Startup.cs files, 14 lines.",
+  "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
+ ]
+}

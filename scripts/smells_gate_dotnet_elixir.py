@@ -9,8 +9,10 @@ site is read. Everything is read from the pinned tree with git (ls-tree, grep,
 show); the clone is never changed.
 
 Usage (from the repository root):
-  python3.13 scripts/smells_gate_dotnet_elixir.py <repo>      # orchardcore | plausible
-Writes data/raw/<repo>/smells/gate.json.
+  python3.13 scripts/smells_gate_dotnet_elixir.py <repo>      # a key of ADAPTERS
+  python3.13 scripts/smells_gate_dotnet_elixir.py --selftest  # Entity Framework reader
+Writes data/raw/<repo>/smells/gate.json (calibration references: the `out` of
+their adapter).
 """
 import csv
 import fnmatch
@@ -74,6 +76,132 @@ ADAPTERS = {
         "comment": "//",
     },
 }
+
+# ---------------------------------------------------------------------------
+# Calibration references (.NET, Entity Framework Core). Not in data/repos.csv:
+# repository name and pinned SHA come from the reference's metrics.json.
+# `hosts` are the host project directories (rulebook G-4, .NET row);
+# `not_hosts` are other entry-point projects, reported and not counted.
+# ---------------------------------------------------------------------------
+EF_SHELL_NOTE = ("Program.cs, Startup.cs, and the files declaring an extension "
+                 "class (a static class with a `this` parameter) in the host "
+                 "project(s) ")
+ADAPTERS.update({
+    "modular-monolith-with-ddd": {
+        "kind": "dotnet-efcore",
+        "metrics": "data/raw/modular-monolith-with-ddd/metrics.json",
+        # Rulebook source order: a schema dump kept in the repository comes
+        # first. The SQL database project keeps one CREATE TABLE script per table.
+        "dump": "src/Database/CompanyName.MyMeetings.Database/Structure/*/Tables/*.sql",
+        "bookkeeping": ["app.MigrationsJournal"],  # migration history of the migrator
+        "hosts": ["src/API/CompanyName.MyMeetings.API/"],
+        "not_hosts": {"src/Database/DatabaseMigrator/": "the database migration runner"},
+        "shell_note": EF_SHELL_NOTE + "src/API/CompanyName.MyMeetings.API",
+        "notes": [
+            "Every table sits in a SQL schema named after one module (administration, "
+            "meetings, payments, registrations, users) or in the shared schema app. The "
+            "rulebook assigns a table to the module of its entity class and does not read "
+            "the SQL schema name, so the schema name is not used. One module is event "
+            "sourced and reads its tables through SQL text, and the internal command and "
+            "outbox tables of every module map one entity class of the shared kernel "
+            "(src/BuildingBlocks, outside every named module)."],
+    },
+    "booking-modular-monolith": {
+        "kind": "dotnet-efcore",
+        "metrics": "data/raw/booking-modular-monolith/metrics.json",
+        "hosts": ["src/Api/src/"],
+        "not_hosts": {"src/Aspire/src/AppHost/": "the development-time orchestration host",
+                      "src/Aspire/src/ServiceDefaults/": "a shared defaults library, not a host"},
+        "shell_note": EF_SHELL_NOTE + "src/Api/src",
+        "notes": [
+            "The frozen map lists four infrastructure nodes (BuildingBlocks, Api, "
+            "ServiceDefaults, AppHost) under `modules` next to the four domain modules and "
+            "has no residual. The gate treats every listed node as a named module: a table "
+            "whose entity class is in BuildingBlocks counts as owned, BuildingBlocks counts "
+            "as an owning module, and the host project is inside the node Api (Amendment 2).",
+            "One domain module keeps its state in an event store and a document store, "
+            "which are not relational schemas; it owns no table. Document-store read models "
+            "of the other modules are not read.",
+            "The database provider applies a snake-case naming convention at run time; "
+            "table names here are the ToTable arguments as written."],
+    },
+    "abp": {
+        "kind": "dotnet-efcore",
+        "metrics": "data/raw/abp/metrics.json",
+        # A framework and its modules; the host application is left to the
+        # adopter. The map's `graph_exclude` names the per-module harness trees.
+        "hosts": [],
+        "not_hosts": {"modules/*/host/": "per-module development hosts (harness trees of the frozen map)",
+                      "modules/*/app/": "per-module applications (harness trees of the frozen map)",
+                      "modules/*/demo/": "per-module demos (harness trees of the frozen map)",
+                      "templates/": "project templates for adopters (excluded by the frozen map)"},
+        "shell_note": "no host project: the repository ships a framework and modules",
+        "notes": [
+            "Shell: the repository ships a framework and application modules; the host "
+            "application is left to the adopter. Runnable hosts exist only under "
+            "modules/*/host, modules/*/app, and modules/*/demo, which the frozen map lists "
+            "as harness trees (`graph_exclude`), and under templates/, which the frozen map "
+            "excludes. Amendment 2 leaves files under paths that the frozen map excludes as "
+            "examples or development-only hosts uncounted, so no shell file is counted. "
+            "Ambiguous: `graph_exclude` is a second list beside `exclude`, and some trees "
+            "under modules/*/app are deployable applications of one module rather than "
+            "development-only hosts. The counts of the uncounted entry points follow.",
+            "Document-store (MongoDB) mappings of the same modules are not relational "
+            "and are not read. The table prefix and schema of each module are run-time "
+            "settings and are kept as written."],
+    },
+    "dotnet-starter-kit": {
+        "kind": "dotnet-efcore",
+        "metrics": "data/raw/dotnet-starter-kit/metrics.json",
+        "hosts": ["src/Host/FSH.Starter.Api/"],
+        "not_hosts": {"src/Host/FSH.Starter.DbMigrator/": "the database migration runner",
+                      "src/Host/FSH.Starter.AppHost/": "the development-time orchestration host",
+                      "src/Tools/CLI/": "a command-line tool"},
+        "shell_note": EF_SHELL_NOTE + "src/Host/FSH.Starter.Api",
+        "notes": [
+            "Shell: the frozen map excludes src/Host as the composition root, not as an "
+            "example or development-only host, so the host project is read (Amendment 2).",
+            "The inbox and outbox mapping classes sit in src/BuildingBlocks, which the "
+            "frozen map excludes, and take the schema of the calling module at run time. "
+            "The table list holds one InboxMessages and one OutboxMessages entry, from the "
+            "DbSet properties of the one module that declares them."],
+    },
+})
+for _n, _ch, _hosts, _apphosts in (
+        (1, "Chapter-1-initial-architecture/", ["Src/Fitnet/"], ["Src/Fitnet.AppHost/"]),
+        (2, "Chapter-2-modules-separation/", ["Src/Fitnet/"], ["Src/Fitnet.AppHost/"]),
+        (3, "Chapter-3-microservice-extraction/",
+         ["Fitnet/Src/Fitnet/", "Fitnet.Contracts/Src/Fitnet.Contracts/"],
+         ["Fitnet/Src/Fitnet.AppHost/", "Fitnet.Contracts/Src/Fitnet.Contracts.AppHost/"]),
+        (4, "Chapter-4-applying-tactical-domain-driven-design/",
+         ["Fitnet/Src/Fitnet/", "Fitnet.Contracts/Src/Fitnet.Contracts/"],
+         ["Fitnet/Src/AppHost/", "Fitnet.Contracts/Src/AppHost/"])):
+    ADAPTERS[f"evolutionary-architecture-ch{_n}"] = {
+        "kind": "dotnet-efcore",
+        "clone": "evolutionary-architecture",
+        "out": f"evolutionary-architecture/chapter-{_n}",
+        "metrics": f"data/raw/evolutionary-architecture/chapter-{_n}/metrics.json",
+        "scope": _ch,  # one stage per chapter directory; the other chapters are not read
+        "hosts": [_ch + h for h in _hosts],
+        "not_hosts": {_ch + h: "the development-time orchestration host" for h in _apphosts},
+        "shell_note": EF_SHELL_NOTE + ", ".join(_ch + h.rstrip("/") for h in _hosts),
+        "notes": ["One stage of a staged reference: only files under " + _ch + " are read."] + [
+            "Shell: at this stage the application is one project and the modules are "
+            "folders inside it, so the host project is the whole application. On the "
+            "literal reading every extension class of that project is shell, including "
+            "the registration and endpoint-mapping classes inside module folders "
+            "(Amendment 2 counts a file at a designated location wherever it sits). The "
+            "files outside every named module are reported below."] * (_n == 1) + [
+            "Shell: this stage has two deployables, the modular application and one "
+            "module extracted to a service of its own; the frozen map keeps the extracted "
+            "service as a named module. Both host projects are read, so one Program.cs "
+            "sits inside a named module (Amendment 2).",
+            "One module registers the inbox and outbox entities of a third-party "
+            "messaging library through library calls (AddInboxStateEntity, "
+            "AddOutboxMessageEntity, AddOutboxStateEntity). They are declared by no ToTable "
+            "call, DbSet property, or configuration class, so the mapping reader does not "
+            "list them; they are messaging internals of a third-party library."] * (_n >= 3),
+    }
 
 
 def git(clone, *args):
@@ -181,6 +309,176 @@ def class_files(clone, sha, names, excludes):
 
 
 # ---------------------------------------------------------------------------
+# .NET with Entity Framework Core: tables from the mapping declarations
+# (ToTable calls, DbSet properties, entity type configurations); owners are
+# the files declaring the mapped entity classes.
+# ---------------------------------------------------------------------------
+EF_BINDER = re.compile(r"\b(?:Entity|OwnsMany|OwnsOne)\s*(?:<\s*([\w.]+)[^()]*?>)?\s*\(")
+EF_CONFIG = re.compile(r"\b(IEntityTypeConfiguration|EntityTypeBuilder)\s*<\s*([\w.]+)")
+EF_DBSET = re.compile(r"\bDbSet\s*<\s*([\w.]+)[^;{}()]*?>\s+(\w+)\s*(?:\{|=>|;)")
+EF_TOTABLE = re.compile(r"\.ToTable\s*\(")
+CS_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
+CS_TYPE = r"\b(?:class|record|struct)\s+(%s)\b"
+TSQL_TABLE = re.compile(r"^\s*CREATE\s+TABLE\s+\[?(\w+)\]?\.\[?(\w+)\]?", re.M | re.I)
+EXT_CLASS = re.compile(r"\bstatic\s+(?:partial\s+)?class\b.*?\(\s*this\s+\w", re.S)
+
+
+def call_end(src, i):
+    """Index just past the parenthesis closing the one that opens before i.
+    shortcut: parentheses inside string literals are counted; none occur in
+    the mapping files read. Use a tokenizer if one does."""
+    depth = 1
+    while depth:
+        depth += (src[i] == "(") - (src[i] == ")")
+        i += 1
+    return i
+
+
+def ef_arg(expr):
+    """A table or schema argument as a name: a string literal or nameof()
+    gives its text, any other expression is kept as written."""
+    expr = " ".join(expr.split())
+    m = re.fullmatch(r'"([^"]*)"', expr) or re.fullmatch(r"nameof\((?:\w+\.)*(\w+)\)", expr)
+    return m.group(1) if m else expr
+
+
+def ef_sites(src):
+    """Mapping declarations of one C# source text.
+    Returns (tables, entities): tables = [(label, entity or None)] for every
+    ToTable call that names a table, the entity being the type argument of the
+    innermost enclosing Entity<T>(, OwnsMany<T>(, or OwnsOne<T>( call, else of
+    the nearest preceding IEntityTypeConfiguration<T> or EntityTypeBuilder<T>;
+    entities = [(entity, table name by convention)] for DbSet<T> properties
+    (property name) and IEntityTypeConfiguration<T> classes (type name)."""
+    src = CS_COMMENT.sub("", src)
+    spans = [(m.start(), call_end(src, m.end()), m.group(1)) for m in EF_BINDER.finditer(src)]
+    configs = [(m.start(), m.group(2)) for m in EF_CONFIG.finditer(src)]
+    tables = []
+    for m in EF_TOTABLE.finditer(src):
+        args, depth, cur = [], 0, ""
+        for ch in src[m.end():call_end(src, m.end()) - 1]:
+            depth += (ch in "([{") - (ch in ")]}")
+            if ch == "," and not depth:
+                args.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        args = [a for a in args + [cur] if a.strip() and "=>" not in a]
+        if not args:  # ToTable(t => ...) configures the table and does not name it
+            continue
+        inner = [s for s in spans if s[0] < m.start() < s[1]]
+        before = [c for c in configs if c[0] < m.start()]
+        entity = max(inner)[2] if inner else before[-1][1] if before else None
+        label = ".".join(ef_arg(a) for a in reversed(args[:2]))  # schema.table
+        tables.append((label, entity))
+    entities = [(m.group(1), m.group(2)) for m in EF_DBSET.finditer(src)]
+    entities += [(m.group(2), m.group(2).rpartition(".")[2])
+                 for m in EF_CONFIG.finditer(src) if m.group(1) == "IEntityTypeConfiguration"]
+    return tables, entities
+
+
+def ef_tables(clone, sha, files, module_of):
+    """label -> (entity, mapping file) over the mapping files. A DbSet<T> or
+    configuration class adds a table by convention only when no ToTable call
+    in the same module binds an entity of that name."""
+    tables, bound, loose = {}, set(), []
+    for f in files:
+        sites, entities = ef_sites(show(clone, sha, f))
+        for label, entity in sites:
+            assert label not in tables, f"table {label} named twice: {f}, {tables[label][1]}"
+            tables[label] = (entity, f)
+            if entity:
+                bound.add((module_of(f), entity.rpartition(".")[2]))
+        loose += [(entity, default, f) for entity, default in entities]
+    for entity, default, f in loose:  # DbSet properties come first within a file
+        key = (module_of(f), entity.rpartition(".")[2])
+        if key not in bound:
+            bound.add(key)
+            assert default not in tables, f"table {default} named twice: {f}, {tables[default][1]}"
+            tables[default] = (entity, f)
+    return tables
+
+
+def cs_namespaces(src):
+    """(namespace declared, namespaces visible without qualification)."""
+    m = re.search(r"^\s*namespace\s+([\w.]+)", src, re.M)
+    ns = m.group(1) if m else ""
+    parts = ns.split(".")
+    return ns, set(re.findall(r"^\s*using\s+([\w.]+)\s*;", src, re.M)) | {
+        ".".join(parts[:i]) for i in range(1, len(parts) + 1)}
+
+
+def ef_class_files(clone, sha, tables, excludes, module_of):
+    """label -> sorted candidates (not visible?, excluded?, other module?, path)
+    over the files declaring a class, record, or struct with the entity's name.
+    Visible: the candidate's namespace is the mapping file's namespace, one of
+    its parents, or one of its using directives; for a qualified entity name,
+    the namespace ends with the qualifier."""
+    names = sorted({e.rpartition(".")[2] for e, _ in tables.values() if e})
+    decl = {}
+    if names:
+        out = git(clone, "grep", "-n", "-E", "(class|record|struct) +(" + "|".join(names) + ")",
+                  sha, "--", "*.cs")
+        pat = re.compile(CS_TYPE % "|".join(names))
+        for line in out.splitlines():
+            path, _, text = line.split(":", 1)[1].split(":", 2)
+            m = pat.search(text)
+            if m:
+                decl.setdefault(m.group(1), set()).add(path)
+    found = {}
+    for label, (entity, mfile) in tables.items():
+        if not entity:
+            continue
+        qualifier, _, name = entity.rpartition(".")
+        visible = cs_namespaces(show(clone, sha, mfile))[1]
+        for path in decl.get(name, ()):
+            ns = cs_namespaces(show(clone, sha, path))[0]
+            seen = (ns == qualifier or ns.endswith("." + qualifier)) if qualifier else ns in visible
+            found.setdefault(label, []).append(
+                (not seen, is_excluded(path, excludes), module_of(path) != module_of(mfile), path))
+    return {k: sorted(v) for k, v in found.items()}
+
+
+def host_shell(clone, sha, tree, hosts):
+    """Rulebook G-4, .NET row, over the C# files of the host projects:
+    (shell files, other files)."""
+    shell, other = [], []
+    for p in sorted(tree):
+        if p.endswith(".cs") and any(p.startswith(h) for h in hosts):
+            is_shell = (p.rpartition("/")[2] in ("Program.cs", "Startup.cs")
+                        or EXT_CLASS.search(CS_COMMENT.sub("", show(clone, sha, p))))
+            (shell if is_shell else other).append(p)
+    return shell, other
+
+
+def selftest():
+    src = """
+    using Shop.Domain;  // ToTable("Commented", "out")
+    namespace Shop.Data;
+    class Ctx { public DbSet<Order> Orders => Set<Order>(); DbSet<Legacy.Audit> Audits { get; set; }
+        DbSet<TEntity> Set<TEntity>() where TEntity : class; }
+    class OrderConfig : IEntityTypeConfiguration<Order> {
+      public void Configure(EntityTypeBuilder<Order> builder) {
+        builder.ToTable("Orders", "shop");
+        builder.OwnsMany<OrderLine>("_lines", y => { y.ToTable(nameof(Shop.OrderLine)); y.HasKey("Id"); });
+        builder.OwnsOne(x => x.Price, m => m.ToTable(Db.Prefix + "Prices", Db.Schema));
+        builder.ToTable(t => t.HasCheckConstraint("c", "x > 0"));
+      } }
+    static class Ext { static void Map(this ModelBuilder b) { b.Entity<Role>(r => { r.ToTable("Roles"); }); } }
+    """
+    tables, entities = ef_sites(src)
+    assert tables == [("shop.Orders", "Order"), ("OrderLine", "OrderLine"),
+                      ('Db.Schema.Db.Prefix + "Prices"', None), ("Roles", "Role")], tables
+    assert entities == [("Order", "Orders"), ("Legacy.Audit", "Audits"), ("Order", "Order")], entities
+    assert cs_namespaces(src) == ("Shop.Data", {"Shop.Domain", "Shop", "Shop.Data"})
+    assert EXT_CLASS.search(src) and not EXT_CLASS.search("static class A { void M(int x) {} }")
+    assert TSQL_TABLE.findall("CREATE TABLE meetings.[Meetings]\n(\n);\nGO\n create table [app].[Log] (") == [
+        ("meetings", "Meetings"), ("app", "Log")]
+    assert loc("// a\n\nint x; /* b\n c */\n", "//") == 1
+    print("selftest ok")
+
+
+# ---------------------------------------------------------------------------
 def summarize(rows):
     n = len(rows)
     c = {s: sum(r["status"] == s for r in rows)
@@ -202,13 +500,176 @@ def owner_row(table, candidates, modules, excludes, residual):
     status = "unmapped" if module is None else "residual" if module == residual else "named"
     return {"table": table, "model_file": path, "module": module, "status": status}
 
+def ef_gate(clone, sha, cfg, tree, modules, excludes, residual, caveats):
+    """G-3 for an Entity Framework Core repository. Returns (rows,
+    excluded bookkeeping, schema source, evidence) and appends caveats."""
+    def module_of(path):
+        return match_module(path, modules, excludes)
+
+    scope = cfg.get("scope", "")
+    hits = sorted(p.split(":", 1)[1] for p in git(
+        clone, "grep", "-l", "-E", r"\.ToTable[[:space:]]*\(|DbSet[[:space:]]*<|IEntityTypeConfiguration[[:space:]]*<",
+        sha, "--", "*.cs").split("\n") if p)
+    files = [f for f in hits if f.startswith(scope) and not is_excluded(f, excludes)]
+    skipped = [f for f in hits if f.startswith(scope) and is_excluded(f, excludes)]
+    mapped = ef_tables(clone, sha, files, module_of)
+    cls = ef_class_files(clone, sha, mapped, excludes, module_of)
+
+    if "dump" in cfg:
+        dump_files = sorted(p for p in tree if fnmatch.fnmatch(p, cfg["dump"]))
+        dumped = {f"{s}.{t}": f for f in dump_files
+                  for s, t in TSQL_TABLE.findall(show(clone, sha, f))}
+        by_fold = {k.casefold(): k for k in mapped}
+        assert len(by_fold) == len(mapped)
+        names = {t: by_fold.get(t.casefold()) for t in dumped}  # dump name -> mapping label
+        book = sorted(t for t in dumped if t in cfg["bookkeeping"])
+        schema_source = "schema dump (one CREATE TABLE script per table in the SQL database project)"
+        evidence = dump_files
+    else:
+        names, book = {t: t for t in mapped}, []
+        schema_source = ("mapping declarations (Entity Framework Core: ToTable calls, DbSet "
+                         "properties, and entity type configurations)")
+        evidence = sorted({f for _, f in mapped.values()})
+
+    rows, alt, basis = [], [], {}
+    for t in sorted(set(names) - set(book)):
+        label = names[t]
+        mfile = mapped[label][1] if label else None
+        cands = cls.get(label, []) if label else []
+        # Amendment 3: with no entity class declared in the repository, the
+        # class that names the table (the mapping class) is the declaring class.
+        how = "entity-class" if cands else "mapping-class" if label else "none"
+        row = owner_row(t, cands or ([(False, mfile)] if label else []), modules, excludes, residual)
+        # Amendment 5: an entity class outside every named module, bound by a
+        # mapping declaration inside a named module, is owned by that module.
+        if cands and row["status"] != "named":
+            by_map = owner_row(t, [(False, mfile)], modules, excludes, residual)
+            if by_map["status"] == "named":
+                row, how = dict(by_map, entity_class_file=row["model_file"]), "mapping-declaration"
+        if label:
+            row["mapping_file"] = mfile
+            row["owner_basis"] = how
+            alt.append(owner_row(t, [(False, mfile)], modules, excludes, residual))
+        else:
+            alt.append(row)
+        basis[how] = basis.get(how, 0) + 1
+        rows.append(row)
+
+    def listed(status):
+        return ", ".join(r["table"] for r in rows if r["status"] == status) or "none"
+
+    caveats += [
+        "Mapping reader: C# source is read with regular expressions, not compiled (no "
+        ".NET SDK). A table is every ToTable call that names a table; a DbSet<T> property "
+        "or an IEntityTypeConfiguration<T> class adds a table by convention (property name, "
+        "else type name) only when no ToTable call in the same module binds an entity of "
+        "that name. Tables that the framework would create for entities reached only "
+        "through navigation properties, and tables of types mapped by inheritance, are "
+        "not seen.",
+        "Table names are written as schema.table from the ToTable arguments. A string "
+        "literal or nameof() is resolved to its text; any other expression (a constant, a "
+        "table prefix) is kept as written and not evaluated.",
+        "Owner: the file declaring a class, record, or struct with the name of the entity "
+        "type that the mapping binds to the table. Among several declarations: one in a "
+        "namespace the mapping file can see (its own namespace and parents, its using "
+        "directives, or the qualifier of a qualified name), then one outside the map "
+        "exclusions, then one in the module of the mapping file, then path order. Global "
+        "using directives are not read. Owner basis counts: " + json.dumps(basis, sort_keys=True) + ".",
+        "Amendment 3 is applied to Entity Framework as follows: where the bound entity "
+        "type is declared in no file of the repository (a type of a third-party library) "
+        "or the mapping names no type, the table belongs to the module of the mapping "
+        "class that names it (owner_basis mapping-class). Whether an Entity Framework "
+        "configuration class is a `resource class` in the sense of Amendment 3 is a "
+        "reading, not stated by the rulebook.",
+        "Tables whose entity class is declared outside every named module (status "
+        "unmapped): " + listed("unmapped") + ". Tables whose entity class is in the "
+        "residual: " + listed("residual") + ". A table whose entity class is outside "
+        "every named module and whose mapping class is inside one belongs to the module "
+        "of the mapping class (Amendment 5, owner_basis mapping-declaration).",
+        "Alternative, not used for the gate: owner = the module of the mapping file "
+        "(the class that names the table) for every mapped table: "
+        + json.dumps(summarize(alt)) + ".",
+        "Mapping files not read because the frozen map excludes them (migration "
+        "snapshots and designer files, tests, and other excluded trees): "
+        + str(len(skipped)) + " files"
+        + ("; outside migration directories: " + ", ".join(
+            f for f in skipped if "/Migrations/" not in f and "Migrations." not in f)
+           if any("/Migrations/" not in f and "Migrations." not in f for f in skipped) else "")
+        + ". Their tables are not in the table list, as in the other adapters of this script.",
+    ]
+    if "dump" in cfg:
+        only_mapped = sorted(set(mapped) - {v for v in names.values() if v})
+        caveats += [
+            "Table list source: a schema dump kept in the repository comes first in the "
+            "rulebook order, and the SQL database project keeps the declared state of every "
+            "table as a CREATE TABLE script (" + cfg["dump"] + "). That a database project "
+            "is a `schema dump` is a reading; the same project also keeps numbered "
+            "migration scripts, which are the third source and are not read. Views and "
+            "table types are not tables.",
+            "Tables in the dump with no mapping declaration (status no-model): "
+            + listed("no-model") + ". They are read and written through SQL text or a "
+            "third-party event store, with no entity class.",
+            "Tables named by a mapping declaration that the dump does not list: "
+            + (", ".join(only_mapped) or "none") + ".",
+            "Alternative table list from the mapping declarations alone (second source): "
+            + json.dumps(summarize([owner_row(
+                t, cls.get(t, []) or [(False, mapped[t][1])], modules, excludes, residual)
+                for t in sorted(mapped)])) + ".",
+        ]
+    else:
+        snaps = [p for p in tree if p.startswith(scope) and p.endswith("ModelSnapshot.cs")]
+        caveats.append(
+            "Table list source: no SQL schema dump is kept. The repository keeps "
+            + str(len(snaps)) + " Entity Framework model snapshot files (*ModelSnapshot.cs), "
+            "generated C# that the migration tool maintains. They are read as part of the "
+            "migrations (third source), not as a schema dump (first source), so the "
+            "mapping declarations (second source) are the table list. Whether a model "
+            "snapshot is a `schema dump` is ambiguous in the rulebook.")
+    return rows, book, schema_source, evidence
+
+
+def ef_shell(clone, sha, cfg, tree, modules, excludes, residual, caveats):
+    """G-4 for a .NET host project; appends caveats, completes the note."""
+    shell, other = host_shell(clone, sha, tree, cfg["hosts"])
+    mods = {}
+    for p in shell:
+        m = match_module(p, modules, excludes) or "no module"
+        mods[m] = mods.get(m, 0) + 1
+    outside = [p for p in shell if match_module(p, modules, excludes) in (None, residual)]
+    if shell:
+        cfg["shell_note"] += "; module of the shell files: " + ", ".join(
+            f"{m} ({n})" for m, n in sorted(mods.items()))
+        caveats.append(
+            "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of "
+            "the host project. Other C# files of the host project(s) are not counted: "
+            + str(len(other)) + " files, "
+            + str(sum(loc(show(clone, sha, p), "//") for p in other)) + " lines. Shell "
+            "files outside every named module: " + str(len(outside)) + " files, "
+            + str(sum(loc(show(clone, sha, p), "//") for p in outside)) + " lines.")
+    for prefix, why in cfg["not_hosts"].items():
+        fs = sorted(p for p in tree if fnmatch.fnmatch(p, prefix + "*")
+                    and p.rpartition("/")[2] in ("Program.cs", "Startup.cs"))
+        caveats.append(
+            "Not counted as shell: " + prefix + " (" + why + "): " + str(len(fs))
+            + " Program.cs or Startup.cs files, "
+            + str(sum(loc(show(clone, sha, p), "//") for p in fs)) + " lines.")
+    return shell
+
+
 
 def main():
     name = sys.argv[1]
+    if name == "--selftest":
+        return selftest()
     cfg = ADAPTERS[name]
-    clone = f"workdir/{name}"
-    with open("data/repos.csv") as fh:
-        sha = next(r["sha"] for r in csv.DictReader(fh) if r["name"] == cfg["repo"])
+    clone = f"workdir/{cfg.get('clone', name)}"
+    if "metrics" in cfg:  # calibration reference
+        with open(cfg["metrics"]) as fh:
+            ref = json.load(fh)
+        cfg["repo"], sha = ref["repo"], ref["sha"]
+    else:
+        with open("data/repos.csv") as fh:
+            sha = next(r["sha"] for r in csv.DictReader(fh) if r["name"] == cfg["repo"])
     head_verified = git(clone, "rev-parse", "HEAD").strip() == sha
     mm = json.load(open(f"data/module-maps/{name}.json"))
     modules, excludes, residual = mm["modules"], tuple(mm.get("exclude", [])), mm.get("residual")
@@ -263,6 +724,10 @@ def main():
             "Embedded schemas create no table and are ignored. Schemas under test/ are "
             "outside the map and are never owners.",
         ]
+    elif cfg["kind"] == "dotnet-efcore":
+        caveats += cfg["notes"]
+        rows, excluded_bookkeeping, schema_source, evidence = ef_gate(
+            clone, sha, cfg, tree, modules, excludes, residual, caveats)
     else:
         created = yessql_tables(clone, sha, excludes)
         cls = class_files(clone, sha, set(created), excludes)
@@ -322,8 +787,11 @@ def main():
     for r in rows:
         assert r["model_file"] is None or r["model_file"] in tree, r
 
-    shell = sorted(p for p in tree for g in cfg["shell_globs"] if fnmatch.fnmatch(p, g))
     # The designated location decides (Amendment 2), not module membership.
+    if cfg["kind"] == "dotnet-efcore":
+        shell = ef_shell(clone, sha, cfg, tree, modules, excludes, residual, caveats)
+    else:
+        shell = sorted(p for p in tree for g in cfg["shell_globs"] if fnmatch.fnmatch(p, g))
     caveats.append("Shell lines of code count non-blank lines that are not line "
                    "comments (and, for C#, not inside block comments); documentation "
                    "strings count as code.")
@@ -336,12 +804,13 @@ def main():
             "excluded_bookkeeping": excluded_bookkeeping, "tables": rows},
         "app_shell": {
             "exists": bool(shell), "paths": shell, "code_files": len(shell),
-            "loc": sum(loc(show(clone, sha, p), cfg["comment"]) for p in shell),
+            "loc": sum(loc(show(clone, sha, p), cfg.get("comment", "//")) for p in shell),
             "note": cfg["shell_note"]},
         "script": SCRIPT, "caveats": caveats,
     }
-    os.makedirs(f"data/raw/{name}/smells", exist_ok=True)
-    with open(f"data/raw/{name}/smells/gate.json", "w") as fh:
+    out = f"data/raw/{cfg.get('out', name)}/smells"
+    os.makedirs(out, exist_ok=True)
+    with open(f"{out}/gate.json", "w") as fh:
         json.dump(gate, fh, indent=1)
         fh.write("\n")
     print(json.dumps({k: v for k, v in gate["table_ownership"].items() if k != "tables"}

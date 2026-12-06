@@ -72,3 +72,40 @@ while len(chosen)<10 and len(seen)<len(sites):
     seen.add((s[1],s[2])); chosen.append(s)
 for s in chosen: print(s)
 EOF
+
+# smell study eligibility gate on the calibration reference, 2026-12-06
+# G-3 table ownership and G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1,
+# Amendments 1 to 4). Instrument check only: the reference is not a corpus repository.
+# Run from the lab root; the clone is read only, files are read with git show at the SHA.
+git -C workdir/modular-monolith-laravel rev-parse HEAD   # equals the sha in data/raw/modular-monolith-laravel/metrics.json
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py modular-monolith-laravel   # -> data/raw/modular-monolith-laravel/smells/gate.json
+# regression: the four corpus adapters are byte-identical after the adapter was added
+for r in koel sylius shopware magento2; do python3.13 scripts/smells_gate_php.py "$r"; done
+git diff --stat data/raw/koel/smells data/raw/sylius/smells data/raw/shopware/smells data/raw/magento2/smells   # empty
+# matcher check: the generic matcher of the gate against the scan scope and
+# module_of_path of data/raw/modular-monolith-laravel/graph.py, file by file
+python3.13 - <<'EOF'
+import sys, json, subprocess, collections
+sys.path.insert(0, 'scripts')
+from smells_gate import frozen_matcher
+stem = 'modular-monolith-laravel'
+mm = json.load(open(f'data/module-maps/{stem}.json'))
+f = frozen_matcher(stem, mm)
+files = subprocess.check_output(['git', '-C', f'workdir/{stem}', 'ls-tree', '-r', '--name-only', mm['sha']], text=True).split()
+NAMED = ["Inventory", "Order", "Payment", "Shipping"]
+def graph_py(p):
+    if not p.endswith('.php') or not p.startswith(('src/', 'app/')) or '/Tests/' in p:
+        return None
+    if p.startswith('src/'):
+        m = p.split('/')[1]
+        return m if m in NAMED else None
+    return 'Common'
+diff = [(p, f(p), graph_py(p)) for p in files if f(p) != graph_py(p)]
+print('files', len(files), 'differ', len(diff), 'php differ', sum(d[0].endswith('.php') for d in diff))
+print(collections.Counter(f(p) for p in files if p.endswith('.php')))
+EOF
+# -> files 201 differ 43 php differ 0 (the 43 are .gitkeep placeholders, which graph.py does not scan);
+#    PHP files per module 17 / 36 / 7 / 8 / 18, as in data/module-maps/modular-monolith-laravel.md
+
+# rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise

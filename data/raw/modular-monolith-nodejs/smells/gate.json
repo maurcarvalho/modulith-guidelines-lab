@@ -1,0 +1,106 @@
+{
+ "repo": "mgce/modular-monolith-nodejs",
+ "sha": "83adcbcf87f66668b4509c743a8907a7d35a0743",
+ "head_verified": true,
+ "table_ownership": {
+  "relational_schema": true,
+  "schema_source": "orm-entities (MikroORM @Entity classes and EntitySchema declarations)",
+  "evidence": [
+   "src/app/travelhoop/src/config/db-config.ts",
+   "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas",
+   "src/modules/couch/src/core/entities",
+   "src/modules/review/src/core/entities",
+   "src/modules/user/src/core/entities",
+   "src/shared/infrastructure/src/mikro-orm/entity-schema"
+  ],
+  "tables_total": 9,
+  "owned_named": 9,
+  "residual": 0,
+  "no_model": 0,
+  "unmapped": 0,
+  "owned_share": 1.0,
+  "owning_modules": 4,
+  "excluded_bookkeeping": [
+   "mikro_orm_migrations (MikroORM migration history table; src/app/travelhoop/src/config/db-config.ts)"
+  ],
+  "tables": [
+   {
+    "table": "BookableCouch",
+    "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/bookable-couch.entity.ts",
+    "module": "booking",
+    "status": "named"
+   },
+   {
+    "table": "Booking",
+    "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/booking.ts",
+    "module": "booking",
+    "status": "named"
+   },
+   {
+    "table": "BookingCancellation",
+    "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/booking-cancellation.entity.ts",
+    "module": "booking",
+    "status": "named"
+   },
+   {
+    "table": "BookingReview",
+    "model_file": "src/modules/review/src/core/entities/booking-review.ts",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "Couch",
+    "model_file": "src/modules/couch/src/core/entities/couch.ts",
+    "module": "couch",
+    "status": "named"
+   },
+   {
+    "table": "CouchBookingRequest",
+    "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/couch-booking-request.entity.ts",
+    "module": "booking",
+    "status": "named"
+   },
+   {
+    "table": "Profile",
+    "model_file": "src/modules/user/src/core/entities/profile.ts",
+    "module": "user",
+    "status": "named"
+   },
+   {
+    "table": "ReviewDetails",
+    "model_file": "src/modules/review/src/core/entities/review-details.ts",
+    "module": "review",
+    "status": "named"
+   },
+   {
+    "table": "User",
+    "model_file": "src/modules/user/src/core/entities/user.ts",
+    "module": "user",
+    "status": "named"
+   }
+  ]
+ },
+ "app_shell": {
+  "exists": true,
+  "paths": [
+   "src/app/travelhoop/src/server.ts",
+   "src/app/travelhoop/src/app.ts",
+   "src/app/scheduler/src/index.ts"
+  ],
+  "code_files": 3,
+  "loc": 66,
+  "note": "Candidates at the Node and TypeScript shell locations: src/app/travelhoop/src/server.ts (server entry file (server.ts)); src/app/travelhoop/src/app.ts (root application module (builds the Express application, mounts the modules, and registers the root route)); src/app/scheduler/src/index.ts (index.ts of the scheduler package). Shell files inside a named module (counted): src/app/travelhoop/src/server.ts ('app'); src/app/travelhoop/src/app.ts ('app'); src/app/scheduler/src/index.ts ('scheduler')."
+ },
+ "script": "scripts/smells_gate_tsjs_b.py",
+ "caveats": [
+  "Instrument check on a calibration reference, not a corpus repository. The SHA comes from data/raw/modular-monolith-nodejs/metrics.json.",
+  "Schema source is the second of the rulebook order (mapping declarations): the repository keeps no schema dump. The MikroORM migrations under src/app/travelhoop/src/migrations were not used to build the table list.",
+  "Two declaration styles are read: classes decorated with @Entity (user, couch, review) and EntitySchema objects (booking). The table name is the entity name, because db-config.ts sets EntityCaseNamingStrategy; the script asserts that setting and supports no other strategy.",
+  "Ambiguity (file declaring the class): for an EntitySchema table the mapping object and the domain class are in two files. model_file is the file of the EntitySchema object, which is the declaration that names the table. Both files are in the module 'booking', so the owner is the same under either reading.",
+  "The EntitySchema objects CouchBooking and UnavailableBooking extend Booking, which declares a discriminator column (single-table inheritance); they share the Booking table and create no table. AggregateRoot (module 'infrastructure') is marked abstract and creates no table.",
+  "Pivot tables of many-to-many relations are not derived by the reader; a file with such a relation would be listed as an unresolved declaration. None was found.",
+  "Shell: the frozen map has no residual; every shell file is inside the named module 'app' or 'scheduler' and is shell by location (Amendment 2).",
+  "Ambiguity (root application module): only files at the named locations of the Node and TypeScript row were counted. container.ts and module.loader.ts of src/app/travelhoop also assemble the application (dependency container, run-time module discovery) but are not a server entry file, a root application module file, a package index, or a root router file, and were not counted. There is no separate root router file; each module mounts its own router through app.ts.",
+  "Ambiguity (empty file): src/app/scheduler/src/index.ts is the index.ts of the scheduler deployable and is an empty file at the pinned SHA. It is counted by location and adds 0 lines of code; without it the shell is 2 files with the same lines of code. The scheduler is started by cron on src/app/scheduler/src/jobs/finish-bookings.job.ts, which is not at a designated location and was not counted."
+ ]
+}

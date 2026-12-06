@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Smell study eligibility gates G-3 (table ownership) and G-4 (application shell)
-for four TypeScript/JavaScript repositories: n8n, outline, strapi, vendure.
+for four TypeScript/JavaScript repositories: n8n, outline, strapi, vendure, and
+for the TypeScript calibration reference modular-monolith-nodejs (instrument check).
 
 Implements analysis/SMELL-RULEBOOKS.md Part 1 ("Common rules", G-3, G-4). Structure
 only: which tables exist, which file declares each table's model, which module that
@@ -8,7 +9,8 @@ file maps to, and which application-shell files exist. Join and link tables are
 listed by name only; the modules they connect are never read or recorded.
 
 Every file is read from the pinned tree (git ls-tree / git grep / git show at the
-SHA of data/repos.csv), never from the working tree. The clone is not modified.
+SHA of data/repos.csv, or of the frozen metrics.json for the calibration
+reference), never from the working tree. The clone is not modified.
 
 Usage:  python3.13 scripts/smells_gate_tsjs_b.py <repo>
         python3.13 scripts/smells_gate_tsjs_b.py --self-check
@@ -244,6 +246,80 @@ ADAPTERS = {
             "host that the frozen map excludes; it is not counted.",
         ],
     },
+    # Calibration reference (group D), run as an instrument check of the gate. It
+    # is not a row of data/repos.csv; the SHA is read from the frozen metrics.json.
+    "modular-monolith-nodejs": {
+        "csv_name": "mgce/modular-monolith-nodejs",
+        "sha_json": "data/raw/modular-monolith-nodejs/metrics.json",
+        # Source 2: mapping declarations (MikroORM @Entity classes and EntitySchema
+        # objects). No schema dump is kept; the migrations are not the source.
+        "schema": "mikroorm",
+        # The reader names a table as its entity, which holds only under this
+        # naming strategy; the token must occur in the file.
+        "naming": ("src/app/travelhoop/src/config/db-config.ts",
+                   "namingStrategy: EntityCaseNamingStrategy"),
+        "evidence_extra": ["src/app/travelhoop/src/config/db-config.ts",
+                           "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas",
+                           "src/modules/couch/src/core/entities",
+                           "src/modules/review/src/core/entities",
+                           "src/modules/user/src/core/entities",
+                           "src/shared/infrastructure/src/mikro-orm/entity-schema"],
+        "pathspec": ["src"],
+        "ignore": [],
+        "bookkeeping": [
+            ("mikro_orm_migrations", "src/app/travelhoop/src/config/db-config.ts",
+             "mikro_orm_migrations", "MikroORM migration history table"),
+        ],
+        # Two deployables (docker/Dockerfile, docker/Dockerfile.scheduler).
+        "shell_candidates": [
+            ("src/app/travelhoop/src/server.ts", "server entry file (server.ts)"),
+            ("src/app/travelhoop/src/app.ts",
+             "root application module (builds the Express application, mounts the "
+             "modules, and registers the root route)"),
+            ("src/app/scheduler/src/index.ts", "index.ts of the scheduler package"),
+        ],
+        "caveats": [
+            "Instrument check on a calibration reference, not a corpus repository. "
+            "The SHA comes from data/raw/modular-monolith-nodejs/metrics.json.",
+            "Schema source is the second of the rulebook order (mapping "
+            "declarations): the repository keeps no schema dump. The MikroORM "
+            "migrations under src/app/travelhoop/src/migrations were not used to "
+            "build the table list.",
+            "Two declaration styles are read: classes decorated with @Entity (user, "
+            "couch, review) and EntitySchema objects (booking). The table name is "
+            "the entity name, because db-config.ts sets EntityCaseNamingStrategy; "
+            "the script asserts that setting and supports no other strategy.",
+            "Ambiguity (file declaring the class): for an EntitySchema table the "
+            "mapping object and the domain class are in two files. model_file is "
+            "the file of the EntitySchema object, which is the declaration that "
+            "names the table. Both files are in the module 'booking', so the owner "
+            "is the same under either reading.",
+            "The EntitySchema objects CouchBooking and UnavailableBooking extend "
+            "Booking, which declares a discriminator column (single-table "
+            "inheritance); they share the Booking table and create no table. "
+            "AggregateRoot (module 'infrastructure') is marked abstract and creates "
+            "no table.",
+            "Pivot tables of many-to-many relations are not derived by the reader; "
+            "a file with such a relation would be listed as an unresolved "
+            "declaration. None was found.",
+            "Shell: the frozen map has no residual; every shell file is inside the "
+            "named module 'app' or 'scheduler' and is shell by location "
+            "(Amendment 2).",
+            "Ambiguity (root application module): only files at the named locations "
+            "of the Node and TypeScript row were counted. container.ts and "
+            "module.loader.ts of src/app/travelhoop also assemble the application "
+            "(dependency container, run-time module discovery) but are not a server "
+            "entry file, a root application module file, a package index, or a root "
+            "router file, and were not counted. There is no separate root router "
+            "file; each module mounts its own router through app.ts.",
+            "Ambiguity (empty file): src/app/scheduler/src/index.ts is the index.ts "
+            "of the scheduler deployable and is an empty file at the pinned SHA. It "
+            "is counted by location and adds 0 lines of code; without it the shell "
+            "is 2 files with the same lines of code. The scheduler is started by "
+            "cron on src/app/scheduler/src/jobs/finish-bookings.job.ts, which is "
+            "not at a designated location and was not counted.",
+        ],
+    },
 }
 
 
@@ -339,6 +415,58 @@ def typeorm_scan(sources):
         joins.setdefault(typeorm_snake(
             f"{class_table[owners[-1]]}_{prop.group(1)}_{class_table[target.group(1)]}"), path)
     return entities, joins, problems
+
+
+# --------------------------------------------------------------------------
+# MikroORM (decorated classes and EntitySchema objects)
+# --------------------------------------------------------------------------
+MIKRO_TABLE_RE = re.compile(r"\b(?:tableName|collection):\s*['\"](\w+)['\"]")
+
+
+def mikroorm_scan(sources):
+    """sources: {path: text}. Returns ({table: [declaring files]}, problems).
+
+    The table is named as the entity (EntityCaseNamingStrategy) unless the
+    declaration names it. Abstract entities and single-table-inheritance
+    children create no table.
+
+    shortcut: pivot tables of many-to-many relations are reported as problems,
+    not derived; add the derivation when a repository with one is read.
+    """
+    from tree_sitter_language_pack import get_parser
+    parser = get_parser("typescript")
+    entities, schemas, problems = {}, {}, []
+    for path in sorted(sources):
+        src = strip_comments(sources[path])
+        if re.search(r"ManyToMany|['\"]m:n['\"]", src):
+            problems.append(f"{path}: many-to-many relation, pivot table not derived")
+        for m in ENTITY_RE.finditer(src):
+            end = balanced(src, m.end() - 1)
+            args = src[m.end():end - 1]
+            cm = CLASS_AFTER_RE.match(src, end)
+            if not cm:
+                problems.append(f"{path}: @Entity not followed by a class")
+            elif not re.search(r"\babstract:\s*true|\bdiscriminatorValue:", args):
+                nm = MIKRO_TABLE_RE.search(args)
+                entities.setdefault(nm.group(1) if nm else cm.group(1), []).append(path)
+        if "EntitySchema" in src:
+            for obj in js_objects(parser.parse(src.encode()).root_node):
+                if isinstance(obj, dict) and isinstance(obj.get("name"), str) \
+                        and isinstance(obj.get("properties"), dict):
+                    schemas[obj["name"]] = (path, obj)
+    for name in sorted(schemas):
+        path, obj = schemas[name]
+        if obj.get("abstract") is True:
+            continue
+        if "extends" in obj:
+            parent = schemas.get(obj["extends"]) if isinstance(obj["extends"], str) else None
+            if parent is None:
+                problems.append(f"{path}: parent schema of {name} not found")
+            elif "discriminatorColumn" in parent[1]:
+                continue  # single-table inheritance: shares the parent's table
+        table = obj.get("tableName") or obj.get("collection") or name
+        entities.setdefault(table, []).append(path)
+    return entities, problems
 
 
 # --------------------------------------------------------------------------
@@ -470,6 +598,7 @@ def strapi_scan(sources, cfg):
 MARKERS = {
     "typeorm": (r"@(Entity|ChildEntity|JoinTable)[[:space:]]*\(", ("*.ts",)),
     "sequelize": (r"@Table[[:space:]]*\(", ("*.ts",)),
+    "mikroorm": (r"@Entity[[:space:]]*\(|new[[:space:]]+EntitySchema", ("*.ts",)),
     "strapi": (r"collectionName|tableName|singularName", ("*.ts", "*.js", "*.json")),
 }
 
@@ -477,8 +606,11 @@ MARKERS = {
 def run(repo):
     cfg = ADAPTERS[repo]
     repo_dir = os.path.join("workdir", repo)
-    with open("data/repos.csv", newline="") as fh:
-        sha = next(r["sha"] for r in csv.DictReader(fh) if r["name"] == cfg["csv_name"])
+    if "sha_json" in cfg:  # calibration reference, not a row of data/repos.csv
+        sha = json.load(open(cfg["sha_json"]))["sha"]
+    else:
+        with open("data/repos.csv", newline="") as fh:
+            sha = next(r["sha"] for r in csv.DictReader(fh) if r["name"] == cfg["csv_name"])
     head_verified = git(repo_dir, "rev-parse", "HEAD").strip() == sha
     mm = json.load(open(f"data/module-maps/{repo}.json"))
     modules, excludes, residual = mm["modules"], tuple(mm.get("exclude", [])), mm.get("residual")
@@ -511,6 +643,10 @@ def run(repo):
         entities, joins, problems = typeorm_scan(sources)
     elif kind == "sequelize":
         entities, problems = sequelize_scan(sources)
+    elif kind == "mikroorm":
+        path, token = cfg["naming"]
+        assert token in show(path), (path, token)
+        entities, problems = mikroorm_scan(sources)
     else:
         entities, joins, problems = strapi_scan(sources, cfg)
     caveats += [f"Unresolved declaration: {p}." for p in problems]
@@ -529,6 +665,8 @@ def run(repo):
     else:
         source = {"typeorm": "orm-entities (TypeORM @Entity classes and @JoinTable declarations)",
                   "sequelize": "orm-models (sequelize-typescript @Table classes)",
+                  "mikroorm": "orm-entities (MikroORM @Entity classes and EntitySchema "
+                              "declarations)",
                   "strapi": "schema-declarations (Strapi content-type schemas and database "
                             "models; link tables derived from relation attributes)"}[kind]
         names = sorted(set(entities) | set(joins))
@@ -632,6 +770,21 @@ def self_check():
     assert joins == {"things_channels_channel": "a.ts", "named_join": "a.ts"}, joins
     assert sequelize_scan({"m.ts": '@Table({\n  tableName: "t1", modelName: "x" })\nclass X {}'}) \
         == ({"t1": ["m.ts"]}, [])
+    ents, probs = mikroorm_scan({
+        "u.ts": "@Entity()\nexport class User {}\n@Entity({ tableName: 'people' })\n"
+                "export class Person {}\n@Entity({ abstract: true })\n"
+                "export abstract class Base {}\n// @Entity()\n// class Gone {}\n",
+        "s.ts": "export const a = new EntitySchema<P<Q>>({ name: 'Root', abstract: true,"
+                " properties: { id: { type: X } } });\n"
+                "export const b = new EntitySchema<B>({ name: 'Booking',"
+                " discriminatorColumn: 'd', properties: { name: { type: 'string' } } });\n"
+                "export const c = new EntitySchema<C, B>({ name: 'Kid', class: Kid as any,"
+                " extends: 'Booking', properties: {} });\n"
+                "export const d = new EntitySchema<D>({ name: 'Couch', extends: 'Root',"
+                " properties: {} });\n"})
+    assert ents == {"User": ["u.ts"], "people": ["u.ts"], "Booking": ["s.ts"],
+                    "Couch": ["s.ts"]} and not probs, (ents, probs)
+    assert mikroorm_scan({"m.ts": "@Entity()\nclass A { @ManyToMany() b; }"})[1]
     links, probs = strapi_link_tables("up_users", {
         "role": {"type": "relation", "relation": "manyToOne", "inversedBy": "users"},
         "users": {"type": "relation", "relation": "oneToMany", "mappedBy": "role"},
