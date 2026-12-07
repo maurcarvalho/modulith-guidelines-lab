@@ -537,4 +537,12 @@ Append-only. Any departure from this plan is logged here with date and reason.
       repositories were printed before this section was committed. They are
       SC1 inputs that Study B had already frozen in another form. The rule in
       the section was not changed after seeing them.
+  29. First run of Amendment 8 (commit `b32eae9`). Narrow values reproduce
+      the earlier gate on every repository and reference state. Eligibility
+      after the first run: the data family 13 to 14 and EV1 17 to 18, both by
+      one repository (backstage) whose tables are all created by migrations
+      inside modules. The run exposed an instrument fault on the canonical
+      reference and uneven readings across ecosystems; Amendment 9 fixes the
+      readings and the gate is re-run. Counts after that re-run are recorded
+      in the next entry.
 

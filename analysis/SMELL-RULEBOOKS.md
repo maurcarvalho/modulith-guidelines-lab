@@ -440,6 +440,39 @@ the canonical reference every table sits in a per-module database schema, and
 18 of 44 stayed unowned. The unowned tables are the ones reached through SQL
 text, which are the targets the raw SQL arm of DC1 and DC5 needs.
 
+### Amendment 9. Readings of the ownership chain fixed after its first run (2026-12-07)
+
+Written after the first run of Amendment 8 on the references and the corpus
+(commit `b32eae9`) and before any data-family detector output. The first run
+was done per ecosystem and the same sentences were read in different ways. One
+reading failed on the canonical reference. The readings below are now the
+rule, and every gate script is re-run under them, references first.
+
+1. **Sources of step 3 are tried in order.** A source that finds no file, or
+   finds a file outside every named module, is passed over and the next source
+   is tried. The first run read "the first of these that exists" as stopping
+   at the first source with a file. On the canonical reference every table has
+   a creation script outside every module, so the per-module database schema
+   was never consulted and the 18 tables the amendment was written for stayed
+   without an owner. This is the instrument fault of the first run.
+2. **A link table declared by an association.** A table with no class of its
+   own that exists because of an association or collection declaration (a
+   many-to-many join table, a collection or secondary table, a derived
+   translation or component table) has that declaration's file as its
+   declarative schema file. It is the first source of step 3. The first run
+   applied this in one ecosystem and not in the others.
+3. **A schema dump is not a declarative schema file.** A dump is generated
+   output. A declarative schema file is one a developer writes and the
+   framework turns into tables.
+4. **The creating migration** is the first one that creates the table since
+   its last drop, followed through renames. Where a script does not replay
+   renames, its output says so.
+5. **Files the frozen map excludes** are outside every named module, as for
+   any other file. Where a map excludes its migration directories, step 3
+   finds no module through a migration there.
+6. **Status of a table without an owner** stays as Amendment 8 words it: the
+   status of the earliest step that found a file.
+
 ## Part 3. Detector definitions
 
 No detector runs before its section here is committed. A change after a
