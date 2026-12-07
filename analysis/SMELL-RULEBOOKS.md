@@ -594,3 +594,39 @@ These restate values frozen in Study B as rates. They read
 - **SC2.** The pair of the BE1 frozen reading and the frozen 12-month CCI,
   with no cut.
 
+### I2 Symbol graph, BE1 (symbol reading), and EV3
+
+Written on 2026-12-07 before the symbol graph ran on any repository.
+
+- **Public surface.** The surface of a named module is what the repository's
+  own convention exposes, the same convention the frozen `api_boundary_ratio`
+  was measured with and that the module-map log of the repository records
+  (package exports and entry files, an API or contracts namespace or
+  directory, public visibility in a module system, a declared plugin
+  contract). The script names the convention it applied in its output.
+- **Symbol.** A named top-level declaration (class, interface, trait, enum,
+  function, constant, type alias) reachable through the surface, identified by
+  module, file, and name. A file that re-exports is followed one level. Where
+  the convention exposes files and not names, each top-level declaration of
+  an exposed file is a symbol.
+- **Reference.** A use of a symbol's name in a file of another module,
+  resolved through the import, use, alias, or require statement of that file
+  that binds the name, or through a fully qualified name. A namespace or
+  wildcard import counts for the members accessed through it by name. No type
+  inference and no data flow. References from tests, generated, and vendored
+  files are not counted. A reference from the residual counts as a consumer.
+- **BE1, symbol reading.** Cross-module references that resolve to a
+  declaration of a named module outside its surface, over all cross-module
+  references that resolve to a declaration of a named module.
+- **EV3.** Surface symbols of named modules with no reference from another
+  module, over surface symbols. The plan excludes symbols reached through a
+  wiring registration; the wiring instrument is in the second tier, so the
+  value is reported with the reading `no-wiring-exclusion` and is an upper
+  bound on two counts: consumers outside the repository are invisible, and
+  symbols used only through registration are counted as dead. Repositories
+  that publish a plugin or extension API are marked.
+- **Sampled graphs.** On the repositories whose frozen graph was sampled, the
+  same sampling frame applies.
+- A repository whose surface convention the script cannot read is `n/c`
+  (`tooling-failed`) for both values.
+

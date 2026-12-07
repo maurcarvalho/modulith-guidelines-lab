@@ -128,6 +128,30 @@
           { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
         ]
       }
+    },
+    {
+      "name": "smells_long",
+      "path": "derived/smells_long.csv",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "fields": [
+          { "name": "name", "type": "string", "constraints": { "required": true } },
+          { "name": "group", "type": "string", "constraints": { "required": true, "enum": ["A", "B", "C"] } },
+          { "name": "ecosystem", "type": "string", "constraints": { "required": true, "enum": ["ruby-rails", "ts-js", "python", "php", "jvm", "dotnet", "go", "elixir", "other"] } },
+          { "name": "smell", "type": "string", "constraints": { "required": true, "enum": ["BE1", "BE2", "BE3", "BE4", "SC1", "SC2", "SC3", "SC4", "SC5", "DC1", "DC2", "DC3", "DC4", "DC5", "EV1", "EV2", "EV3"] } },
+          { "name": "measure", "type": "string", "constraints": { "required": true } },
+          { "name": "reading", "type": "string", "constraints": { "required": true, "enum": ["frozen", "narrow", "full", "full-without-dominant-owner", "all"] }, "description": "frozen: restated from Study B; narrow / full: table ownership reading; all: independent of ownership" },
+          { "name": "value", "type": "number", "description": "numerator / denominator; empty when the denominator is zero or the frozen value is not computable" },
+          { "name": "numerator", "type": "integer", "constraints": { "minimum": 0 } },
+          { "name": "denominator", "type": "integer", "constraints": { "minimum": 0 } },
+          { "name": "instrument", "type": "string", "constraints": { "required": true } },
+          { "name": "note", "type": "string" }
+        ],
+        "primaryKey": ["name", "smell", "measure", "reading"],
+        "foreignKeys": [
+          { "fields": ["name"], "reference": { "resource": "repos", "fields": ["name"] } }
+        ]
+      }
     }
   ]
 }

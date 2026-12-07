@@ -2,7 +2,7 @@
 # Stages are implemented in scripts/ as the study proceeds; a target whose script
 # does not exist yet fails loudly rather than pretending.
 
-.PHONY: env-check validate calibrate screen measure aggregate figures smells-gate artifact check-anon
+.PHONY: env-check validate calibrate screen measure aggregate figures smells-gate smells-values artifact check-anon
 
 validate:
 	python3 scripts/validate.py
@@ -46,6 +46,15 @@ smells-gate:
 	python3.13 scripts/smells_gate_tsjs_a.py --self-check
 	python3.13 scripts/smells_gate_tsjs_b.py --self-check
 	python3.13 scripts/smells_gate.py aggregate
+	python3 scripts/validate.py
+
+# Collects the smell values already computed per repository (frozen-based and
+# data-family) into data/derived/smells_long.csv.
+smells-values:
+	python3.13 scripts/smells_frozen.py --selftest
+	python3.13 scripts/smells_data.py --selftest
+	python3.13 scripts/smells_frozen.py
+	python3.13 scripts/smells_long.py
 	python3 scripts/validate.py
 
 # ---- maintainer-only targets (excluded from the public artifact) ----

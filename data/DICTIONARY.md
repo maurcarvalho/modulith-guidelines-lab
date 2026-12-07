@@ -178,3 +178,25 @@ Long format: `name,group,ecosystem,smell,status,nc_reason`. `status` is
 computed). `nc_reason` is required when `status` is `not-eligible` and uses the
 closed vocabulary above. When several gates fail, map coverage is reported first.
 
+### data/derived/smells_long.csv
+
+Long format: `name,group,ecosystem,smell,measure,reading,value,numerator,denominator,instrument,note`.
+One row per repository, smell, measure, and reading, only for smells the
+repository is eligible for. Collected by `scripts/smells_long.py` from
+`data/raw/<repo>/smells/values_*.json`. Definitions of the measures:
+`analysis/SMELL-RULEBOOKS.md`, Part 3.
+
+| Field | Definition |
+|---|---|
+| measure | name of the rate, for example `scc_module_share`, `cross_owner_link_share_fk`, `cross_owner_site_share` |
+| reading | `frozen` (restated from Study B), `narrow` or `full` (table ownership under steps 1 and 2, or steps 1 to 3, of the ownership chain), `full-without-dominant-owner` (full reading without the tables of the dominant owner), `all` (independent of ownership) |
+| value / numerator / denominator | the rate and its counts; counts are empty where the frozen value carries none; value is empty when the denominator is zero |
+| instrument | instrument of the plan (`I1`, `I5`, ...) or `frozen Study B` |
+
+### data/raw/<repo>/smells/data.json and values_*.json
+
+`data.json` holds the links and the query and write sites extracted by the
+data-layer scripts (`scripts/smells_data_<layer>.py`); its fields are listed in
+the docstring of `scripts/smells_data.py`. `values_frozen.json` and
+`values_data.json` hold the rows that `smells_long.csv` collects.
+
