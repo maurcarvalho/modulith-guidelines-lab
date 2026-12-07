@@ -534,3 +534,30 @@ layer (for example `execute`, `exec_query`, `find_by_sql`, `cursor.execute`,
 - Flag: the write sites in the scope body plus one hop touch tables of two or
   more owners. A flagged scope is then labeled under R-DC3.
 - Value: scopes labeled `entangled` over explicit scopes.
+
+### Detections built on frozen values (SC1, SC4, BE1, SC2)
+
+These restate values frozen in Study B as rates. They read
+`data/raw/<repo>/graph.json`, `metrics.json`, the frozen map, and
+`data/derived/study_b_long.csv`. No repository is parsed again.
+
+- **Named modules.** The keys of `modules` in the frozen map, without the
+  residual.
+- **SC1, frozen graph.** Directed edges are read from the frozen graph file as
+  the eligibility gate reads them. Edges that touch the residual and self-edges
+  are dropped. Value: named modules inside a strongly connected component of
+  two or more modules, over named modules. The frozen `cycles` and
+  `largest_cycle_size`, which may include the residual, are recorded next to
+  it; a difference between the two is expected where a residual exists and is
+  otherwise listed as a discrepancy. The reading with wiring links is a
+  separate value that waits for the wiring instrument.
+- **SC4.** Named modules in the frozen `god_modules` list, over named modules.
+  The residual is removed from the list when it is there.
+- **BE1, frozen reading.** One minus the frozen `api_boundary_ratio`: the share
+  of cross-module reference sites that bypass the public surface, as each
+  repository's frozen convention defines it. Counts are not carried, so the
+  numerator and denominator are empty. A symbol-graph reading is a separate
+  value that waits for that instrument.
+- **SC2.** The pair of the BE1 frozen reading and the frozen 12-month CCI,
+  with no cut.
+

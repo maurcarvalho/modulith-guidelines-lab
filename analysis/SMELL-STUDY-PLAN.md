@@ -532,4 +532,9 @@ Append-only. Any departure from this plan is logged here with date and reason.
       asks for is not made yet; until it is, the public push is the only
       ordering evidence, and it is weaker than a deposit because the host can
       rewrite history. The deposit identifier is added here when it exists.
+  28. Frozen-based detections defined (rulebook Part 3). While checking that
+      the frozen graph files can be read, named-only cycle counts for the 30
+      repositories were printed before this section was committed. They are
+      SC1 inputs that Study B had already frozen in another form. The rule in
+      the section was not changed after seeing them.
 
