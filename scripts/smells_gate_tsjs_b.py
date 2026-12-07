@@ -54,6 +54,11 @@ ADAPTERS = {
                            "packages/cli/src/modules"],
         "pathspec": ["packages"],
         "ignore": [],
+        # Step 3 of the ownership chain: the migrations that the PostgreSQL
+        # database of the dump runs, and the database schema of the dump rows.
+        "migrations": ["packages/@n8n/db/src/migrations/common/*",
+                       "packages/@n8n/db/src/migrations/postgresdb/*"],
+        "db_schema": "public",
         "bookkeeping": [
             ("migrations", "packages/@n8n/db/src/connection/db-connection-options.ts",
              "migrationsTableName", "TypeORM migration history table"),
@@ -94,6 +99,7 @@ ADAPTERS = {
         "evidence_extra": [".sequelizerc", "server/models"],
         "pathspec": ["server", "plugins", "shared"],
         "ignore": [],
+        "migrations": ["server/migrations/*"],
         "bookkeeping": [
             ("SequelizeMeta", ".sequelizerc", "migrations-path",
              "sequelize-cli migration history table (library default name)"),
@@ -266,6 +272,7 @@ ADAPTERS = {
                            "src/shared/infrastructure/src/mikro-orm/entity-schema"],
         "pathspec": ["src"],
         "ignore": [],
+        "migrations": ["src/app/travelhoop/src/migrations/*"],
         "bookkeeping": [
             ("mikro_orm_migrations", "src/app/travelhoop/src/config/db-config.ts",
              "mikro_orm_migrations", "MikroORM migration history table"),
@@ -367,7 +374,9 @@ CLASS_AFTER_RE = re.compile(
     r"(?:abstract\s+)?class\s+(\w+)")
 CLASS_RE = re.compile(r"\bclass\s+(\w+)")
 JOIN_RE = re.compile(r"@JoinTable\s*\(")
-M2M_RE = re.compile(r"@ManyToMany\s*\(\s*(?:\(?\s*\w*\s*\)?\s*=>\s*)?(\w+)")
+# The target is a class reference, an arrow function returning one, or the
+# class name as a string.
+M2M_RE = re.compile(r"@ManyToMany\s*\(\s*(?:\(?\s*\w*\s*\)?\s*=>\s*)?['\"]?(\w+)")
 PROP_RE = re.compile(r"(\w+)\s*[!?]?:\s*[^:;()]*$")
 
 
@@ -593,6 +602,93 @@ def strapi_scan(sources, cfg):
 
 
 # --------------------------------------------------------------------------
+# Ownership chain (Amendment 8)
+# --------------------------------------------------------------------------
+NAME_EXPR = r"((?:\$\{[^}]*\}|[^\s(,])+)"
+CREATE_TABLE_RE = re.compile(
+    r"\bcreateTable\(\s*([^,)\s]+)|\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?" + NAME_EXPR,
+    re.I)
+RENAME_TABLE_RE = re.compile(
+    r"\brenameTable\(\s*([^,)\s]+)\s*,\s*([^,)\s]+)|"
+    r"\balter\s+table\s+" + NAME_EXPR + r"\s+rename\s+to\s+" + NAME_EXPR, re.I)
+PREFIX = r"\$\{\w*[pP]refix\}"
+
+
+def table_name(expr, src, call):
+    """Table named by the argument of a creation or rename statement, or None.
+
+    A quoted name or a name in SQL text is literal (a table prefix
+    interpolation is dropped). An identifier (the argument of a call, or a lone
+    interpolation in SQL text) is resolved to the string literal assigned to
+    it in the same file.
+
+    shortcut: the lookup is by the last segment of the identifier, anywhere in
+    the file; upgrade to scope-aware resolution if two tables of one file share
+    a variable name.
+    """
+    e = expr.replace("\\", "").strip("'\"`;,)")
+    lone = re.fullmatch(r"\$\{([^}]*)\}", e)
+    if lone or (call and e == expr):
+        ident = lone.group(1) if lone else e
+        lit = re.match(r"escape\.tableName\(\s*['\"](\w+)", ident)
+        if not lit and re.fullmatch(r"[\w.]+", ident):
+            lit = re.search(r"\b" + ident.split(".")[-1] + r"\s*[:=]\s*(?:escape\.tableName\(\s*)?"
+                            r"['\"`](?:" + PREFIX + r")?(\w+)['\"`]", src)
+        e = lit.group(1) if lit else ""
+    else:
+        e = re.sub("^" + PREFIX, "", e)
+    return e if re.fullmatch(r"\w+", e) else None
+
+
+def migration_creates(sources):
+    """sources: {path: text} of migration files. Returns ({table: file}, unresolved).
+
+    The file is the earliest migration, in file-name order, that creates the
+    table under its name or under a name that a migration later renames to it.
+    A later migration that creates the name again (a rebuild through a
+    temporary table) is an alteration and does not replace the first one.
+    """
+    created, unresolved = {}, []
+    for path in sorted(sources, key=lambda p: (os.path.basename(p), p)):
+        src = strip_comments(sources[path])
+        for m in CREATE_TABLE_RE.finditer(src):
+            table = table_name(m.group(1) or m.group(2), src, bool(m.group(1)))
+            if table:
+                created.setdefault(table, path)
+            else:
+                unresolved.append(f"{path}: {m.group(1) or m.group(2)}")
+        for m in RENAME_TABLE_RE.finditer(src):
+            old, new = (table_name(g, src, bool(m.group(1)))
+                        for g in (m.group(1) or m.group(3), m.group(2) or m.group(4)))
+            if old in created and new:
+                created.setdefault(new, created[old])
+    return created, unresolved
+
+
+def schema_module(schema, modules, residual):
+    """The one named module whose name equals a database schema name, compared
+    in lowercase with separators removed; None when there is none or several."""
+    def norm(s):
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+    same = [m for m in modules if m != residual and norm(m) == norm(schema)]
+    return same[0] if len(same) == 1 else None
+
+
+def own_chain(found, residual):
+    """found: [(basis, module)] for the steps that found a declaration, in step
+    order. Returns (module, status, owner_basis, conflicts): the first named
+    module owns the table; a later step naming another named module is a
+    conflict (other module, other basis) and the earlier step stands."""
+    named = [(b, m) for b, m in found if status_for(m, residual) == "named"]
+    if not named:
+        if not found:
+            return None, "no-model", None, []
+        return found[0][1], status_for(found[0][1], residual), None, []
+    basis, mod = named[0]
+    return mod, "named", basis, [(m, b) for b, m in named[1:] if m != mod]
+
+
+# --------------------------------------------------------------------------
 # Driver
 # --------------------------------------------------------------------------
 MARKERS = {
@@ -677,28 +773,83 @@ def run(repo):
         excluded_bookkeeping.append(f"{table} ({reason}; {path})")
     book = {b[0] for b in cfg["bookkeeping"]}
 
-    tables = []
+    # Step 3 sources (Amendment 8): the declaration of a table that has no
+    # class (joins), else the migration that creates the table, else the
+    # database schema name.
+    mig_all = sorted(p for p in fileset
+                     if any(fnmatch.fnmatch(p, g) for g in cfg.get("migrations", [])))
+    mig = [p for p in mig_all if not is_excluded(p, excludes)]
+    created, unresolved = migration_creates({p: show(p) for p in mig})
+    caveats.append(
+        "Ownership chain (Amendment 8). Step 1 is the file this script already "
+        "read as the declaration of the table's model, entity, or schema object. "
+        "Step 2 finds no file: no declaration here binds a table to a class from "
+        "a file other than the one step 1 reads. Step 3 reads, in order: the "
+        "declaration that puts a table without a class in the table list (a "
+        "@JoinTable decorator, or the schema object whose relation or component "
+        "attribute makes the framework derive the link table), read as the "
+        "declarative schema file of the rulebook because it is the only file in "
+        "the repository that declares that table; then the earliest migration "
+        "that creates the table; then the database schema name. The file step 1 "
+        "reads is not offered again at step 3.")
+    if not cfg.get("migrations"):
+        caveats.append("Ownership chain: the repository keeps no migration that "
+                       "creates a listed table; step 3 has no migration source.")
+    elif not mig:
+        caveats.append(f"Ownership chain: the {len(mig_all)} files under "
+                       f"{', '.join(cfg['migrations'])} are excluded by the frozen map "
+                       "and were not read, like every other excluded file; step 3 "
+                       "has no migration source.")
+    else:
+        caveats.append(
+            f"Ownership chain: {len(mig)} migration files read ({', '.join(cfg['migrations'])}); "
+            f"{len(unresolved)} creation statements name the table through an "
+            "expression the reader does not resolve and are skipped. A migration "
+            "that creates a table the list does not hold (a dropped or temporary "
+            "table) is not used.")
+    if "db_schema" in cfg:
+        caveats.append(
+            f"Ownership chain: the tables sit in the database schema "
+            f"'{cfg['db_schema']}'; the named module with that name is "
+            f"{schema_module(cfg['db_schema'], modules, residual)!r}.")
+
+    tables, conflicts = [], []
     for table in sorted(names):
         if table in book:
             continue
         files = entities.get(table)
-        if not files:
-            tables.append({"table": table, "model_file": None, "module": None,
-                           "status": "no-model"})
-            continue
-        assert all(f in fileset for f in files)
-        mod = module_of(files[0])
-        entry = {"table": table, "model_file": files[0], "module": mod,
-                 "status": status_for(mod, residual)}
-        if len(files) > 1:
+        found = []
+        entry = {"table": table, "model_file": None}
+        if files:
+            assert all(f in fileset for f in files)
+            entry["model_file"] = files[0]
+            found.append(("entity-class", module_of(files[0])))
+        declared = joins.get(table) or created.get(table)
+        if declared:
+            found.append(("schema-declaration", module_of(declared)))
+        elif "db_schema" in cfg and schema_module(cfg["db_schema"], modules, residual):
+            found.append(("schema-declaration",
+                          schema_module(cfg["db_schema"], modules, residual)))
+        entry["module"], entry["status"], entry["owner_basis"], other = \
+            own_chain(found, residual)
+        if files and len(files) > 1:
             entry["model_files"] = files
             assert len({module_of(f) for f in files}) == 1, files
+        if found and found[-1][0] == "schema-declaration":
+            entry["declared_in"] = declared
+            entry["declared_in_module"] = found[-1][1]
+        conflicts += [{"table": table, "module": entry["module"], "other_module": m,
+                       "other_basis": b} for m, b in other]
         tables.append(entry)
 
     count = {s: sum(1 for t in tables if t["status"] == s)
              for s in ("named", "residual", "no-model", "unmapped")}
     total = len(tables)
     assert total == sum(count.values())
+    narrow = [t["module"] for t in tables
+              if t["owner_basis"] in ("entity-class", "mapping-declaration")]
+    owners = [t["module"] for t in tables if t["status"] == "named"]
+    dominant = [m for m in sorted(set(owners)) if owners.count(m) * 2 > len(owners)]
     ownership = {
         "relational_schema": True,
         "schema_source": source,
@@ -709,7 +860,13 @@ def run(repo):
         "no_model": count["no-model"],
         "unmapped": count["unmapped"],
         "owned_share": round(count["named"] / total, 4) if total else 0.0,
-        "owning_modules": len({t["module"] for t in tables if t["status"] == "named"}),
+        "owning_modules": len(set(owners)),
+        "owned_named_narrow": len(narrow),
+        "owned_share_narrow": round(len(narrow) / total, 4) if total else 0.0,
+        "owning_modules_narrow": len(set(narrow)),
+        "owner_conflicts": len({c["table"] for c in conflicts}),
+        "owner_conflict_tables": conflicts,
+        "dominant_owner": dominant[0] if dominant else None,
         "excluded_bookkeeping": excluded_bookkeeping,
         "tables": tables,
     }
@@ -748,7 +905,8 @@ def run(repo):
         json.dump(out, fh, indent=1)
         fh.write("\n")
     print(repo, len(searched), "files searched",
-          {k: v for k, v in ownership.items() if k not in ("tables", "evidence")},
+          {k: v for k, v in ownership.items()
+           if k not in ("tables", "evidence", "owner_conflict_tables")},
           {k: v for k, v in app_shell.items() if k != "note"})
 
 
@@ -762,7 +920,7 @@ def self_check():
                 "  @Column() a: string;\n"
                 "  @ManyToMany(type => Channel, c => c.things)\n  @JoinTable()\n"
                 "  channels: Channel[];\n"
-                "  @ManyToMany(() => Channel)\n  @JoinTable({ name: 'named_join', "
+                "  @ManyToMany('Channel')\n  @JoinTable({ name: 'named_join', "
                 "joinColumn: { name: 'x' } })\n  more: Channel[];\n"
                 "  @OneToMany(type => Channel, c => c.t)\n  @JoinTable()\n  lines: Channel[];\n}\n"
                 "// @Entity('ghost')\n@ChildEntity()\nexport class Sub extends Thing {}\n"})
@@ -794,6 +952,31 @@ def self_check():
     assert links == ["up_users_cmps", "up_users_related_mph", "up_users_role_lnk"] and not probs
     assert is_schema({"info": {"singularName": "locale"}, "attributes": {}})
     assert not is_schema({"collectionName": "x"})
+    # Ownership chain, step 3 (Amendment 8).
+    created, unresolved = migration_creates({
+        "m/2-b.ts": "await createTable('late');\n"
+                    "q(`CREATE TABLE \"${tablePrefix}tmp_first\" (id int)`);\n"
+                    "q(`ALTER TABLE \"${tablePrefix}tmp_first\" RENAME TO \"${tablePrefix}first\"`);\n"
+                    "const names = { link: 'a_b' };\nawait createTable(names.link);\n"
+                    "q(`CREATE TABLE ${escape.tableName(other)} (id int)`);\n",
+        "m/1-a.js": "this.addSql('create table \"First\" (\"id\" uuid);');\n"
+                    "// create table \"gone\" (id int)\n"
+                    "await queryInterface.createTable(\n  \"atlases\", {});\n"
+                    "await queryInterface.renameTable(\"atlases\", \"collections\");\n"})
+    assert created == {"First": "m/1-a.js", "atlases": "m/1-a.js", "collections": "m/1-a.js",
+                       "late": "m/2-b.ts", "tmp_first": "m/2-b.ts", "first": "m/2-b.ts",
+                       "a_b": "m/2-b.ts"}, created
+    assert unresolved == ["m/2-b.ts: ${escape.tableName(other)}"], unresolved
+    assert schema_module("User_Access", {"user-access": [], "core": []}, "core") == "user-access"
+    assert schema_module("core", {"user-access": [], "core": []}, "core") is None
+    assert own_chain([], "core") == (None, "no-model", None, [])
+    assert own_chain([("entity-class", "core"), ("schema-declaration", None)], "core") \
+        == ("core", "residual", None, [])
+    assert own_chain([("entity-class", None), ("schema-declaration", "a")], "core") \
+        == ("a", "named", "schema-declaration", [])
+    assert own_chain([("entity-class", "a"), ("schema-declaration", "b")], "core") \
+        == ("a", "named", "entity-class", [("b", "schema-declaration")])
+    assert own_chain([("entity-class", "a"), ("schema-declaration", "a")], "core")[3] == []
     print("self-check ok")
 
 

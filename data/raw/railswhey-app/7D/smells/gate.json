@@ -18,85 +18,130 @@
   "unmapped": 0,
   "owned_share": 1.0,
   "owning_modules": 3,
+  "owned_named_narrow": 13,
+  "owned_share_narrow": 1.0,
+  "owning_modules_narrow": 3,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [],
   "tables": [
    {
     "table": "account_invitations",
     "model_file": "app/models/account/invitation.rb",
     "module": "account",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/account_migrate/20260228233015_create_invitations.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_memberships",
     "model_file": "app/models/account/membership.rb",
     "module": "account",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/account_migrate/20240803000947_create_memberships.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_people",
     "model_file": "app/models/account/person.rb",
     "module": "account",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/account_migrate/20260319181853_create_account_people.rb",
+    "declared_in_module": null
    },
    {
     "table": "accounts",
     "model_file": "app/models/account.rb",
     "module": "account",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/account_migrate/20240803000804_create_accounts.rb",
+    "declared_in_module": null
    },
    {
     "table": "user_notifications",
     "model_file": "app/models/user/notification.rb",
     "module": "user",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20260302224442_create_notifications.rb",
+    "declared_in_module": null
    },
    {
     "table": "user_tokens",
     "model_file": "app/models/user/token.rb",
     "module": "user",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20240803001042_create_user_tokens.rb",
+    "declared_in_module": null
    },
    {
     "table": "users",
     "model_file": "app/models/user.rb",
     "module": "user",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20240803000825_create_users.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspace_comments",
     "model_file": "app/models/workspace/comment.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspace_list_transfers",
     "model_file": "app/models/workspace/list/transfer.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspace_lists",
     "model_file": "app/models/workspace/list.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspace_members",
     "model_file": "app/models/workspace/member.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspace_tasks",
     "model_file": "app/models/workspace/task.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    },
    {
     "table": "workspaces",
     "model_file": "app/models/workspace.rb",
     "module": "workspace",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/workspace_migrate/20260318031346_create_workspaces_bounded_context.rb",
+    "declared_in_module": null
    }
   ]
  },
@@ -123,11 +168,13 @@
  "script": "scripts/smells_gate_rails.py",
  "caveats": [
   "Staged calibration reference, stage 7D-shared-kernel: every file was read with git show at the SHA pinned for the stage.",
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 0 of 13 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded.",
   "The module map names the residual 'unnamespaced' but lists no glob for it, so a model file outside the named modules matches no glob and its table is `unmapped`, not `residual` (literal reading of G-3 step 3).",
   "Module assignment is the generic matcher of the common rules (exclude globs, then the first fnmatch glob), because Amendment 1 names three repositories and this reference is not one of them. The frozen stage map was measured with path-aware globs and a residual made of every other Ruby file in scope. Of 233 Ruby files, 9 get another assignment under that matcher, 0 of them a difference in named module; the others are residual there and in no module here. 0 tables reported `unmapped` are `residual` under the frozen matcher. Table ownership under the frozen matcher: tables_total 13, owned_named 13, owned_share 1.0, owning_modules 3.",
   "3 schema dumps are kept, one per database. G-3 step 2 says \"a schema dump\" and \"the set of tables at the pinned SHA\"; the table list is the union of all dumps. Read from db/schema.rb alone (primary database): tables_total 3, owned_named 3, owned_share 1.0, owning_modules 1.",
+  "A database per bounded context is not read as a named database schema (Amendment 8 step 3 says \"named schemas\"), so the name of the database a table lives in assigns no owner.",
   "2 files sit at the same relative locations inside mountable engines (engines/api/config/routes.rb, engines/web/config/routes.rb; 98 lines of code). An engine is neither a host nor a dummy application (it has no config/application.rb), so under the Rails row of G-4 they are not shell.",
   "The frozen map excludes config/** as outside the dependency graph, not as an example or development-only host, so the shell files under config/ are counted (Amendment 2)."
  ]

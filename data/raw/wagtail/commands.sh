@@ -256,3 +256,8 @@ python3.13 scripts/smells_gate.py history wagtail
 # rerun 2026-12-05 after Amendments 1 to 4 of analysis/SMELL-RULEBOOKS.md: same gate and history commands as above
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_python.py wagtail
+# 2026-12-07 frozen-based smell values (SC1, SC4, BE1, SC2), all corpus repositories in one run
+# python3.13 scripts/smells_frozen.py

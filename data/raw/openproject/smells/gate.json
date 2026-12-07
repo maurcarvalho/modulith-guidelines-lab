@@ -34,12 +34,18 @@
    "modules/wikis/db/migrate"
   ],
   "tables_total": 204,
-  "owned_named": 69,
-  "residual": 114,
-  "no_model": 21,
+  "owned_named": 77,
+  "residual": 127,
+  "no_model": 0,
   "unmapped": 0,
-  "owned_share": 0.3382,
+  "owned_share": 0.3775,
   "owning_modules": 21,
+  "owned_named_narrow": 69,
+  "owned_share_narrow": 0.3382,
+  "owning_modules_narrow": 21,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "good_job_batches",
    "good_job_executions",
@@ -53,1225 +59,1837 @@
     "table": "announcements",
     "model_file": "app/models/announcement.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "attachable_journals",
     "model_file": "app/models/journal/attachable_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "attachment_journals",
     "model_file": "app/models/journal/attachment_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "attachments",
     "model_file": "app/models/attachment.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "attribute_help_texts",
     "model_file": "app/models/attribute_help_text.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "auth_providers",
     "model_file": "app/models/auth_provider.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "autologin_session_links",
     "model_file": "app/models/sessions/autologin_session_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250923142124_add_autologin_session_link.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "backlog_buckets",
     "model_file": "modules/backlogs/app/models/backlog_bucket.rb",
     "module": "backlogs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/backlogs/db/migrate/20260415182824_create_backlog_buckets.rb",
+    "declared_in_module": "backlogs"
    },
    {
     "table": "backlog_excluded_types",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "backlogs",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/backlogs/db/migrate/20260505120000_add_backlog_excluded_types.rb",
+    "declared_in_module": "backlogs"
    },
    {
     "table": "bcf_comments",
     "model_file": "modules/bim/app/models/bim/bcf/comment.rb",
     "module": "bim",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/bim/db/migrate/1001015_aggregated_bim_migrations.rb",
+    "declared_in_module": "bim"
    },
    {
     "table": "bcf_issues",
     "model_file": "modules/bim/app/models/bim/bcf/issue.rb",
     "module": "bim",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/bim/db/migrate/1001015_aggregated_bim_migrations.rb",
+    "declared_in_module": "bim"
    },
    {
     "table": "bcf_viewpoints",
     "model_file": "modules/bim/app/models/bim/bcf/viewpoint.rb",
     "module": "bim",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/bim/db/migrate/1001015_aggregated_bim_migrations.rb",
+    "declared_in_module": "bim"
    },
    {
     "table": "budget_journals",
     "model_file": "modules/budgets/app/models/journal/budget_journal.rb",
     "module": "budgets",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/budgets/db/migrate/1004015_aggregated_budget_migrations.rb",
+    "declared_in_module": "budgets"
    },
    {
     "table": "budgets",
     "model_file": "modules/budgets/app/models/budget.rb",
     "module": "budgets",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/budgets/db/migrate/1004015_aggregated_budget_migrations.rb",
+    "declared_in_module": "budgets"
    },
    {
     "table": "calculated_value_errors",
     "model_file": "app/models/calculated_value_error.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250908072653_create_calculated_value_errors.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "categories",
     "model_file": "app/models/category.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "changes",
     "model_file": "app/models/change.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "changeset_journals",
     "model_file": "app/models/journal/changeset_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "changesets",
     "model_file": "app/models/changeset.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "changesets_work_packages",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "colors",
     "model_file": "app/models/color.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "comments",
     "model_file": "app/models/comment.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "cost_entries",
     "model_file": "modules/costs/app/models/cost_entry.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "cost_queries",
     "model_file": "modules/reporting/app/models/cost_query.rb",
     "module": "reporting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/reporting/db/migrate/1005015_aggregated_reporting_migrations.rb",
+    "declared_in_module": "reporting"
    },
    {
     "table": "cost_types",
     "model_file": "modules/costs/app/models/cost_type.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "cost_types_projects",
     "model_file": "modules/costs/app/models/cost_types_project.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20260513120000_add_project_scoping_to_cost_types.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_actions",
     "model_file": "app/models/custom_action.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_actions_projects",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_actions_roles",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_actions_statuses",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_actions_types",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_comment_journals",
     "model_file": "app/models/journal/custom_comment_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251204134427_create_custom_comments.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_comments",
     "model_file": "app/models/custom_comment.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251204134427_create_custom_comments.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_field_sections",
     "model_file": "app/models/custom_field_section.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_fields",
     "model_file": "app/models/custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_fields_projects",
     "model_file": "app/models/custom_fields_project.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_fields_roles",
     "model_file": "app/models/custom_fields_role.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251111145039_create_custom_field_role_association.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_fields_types",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_options",
     "model_file": "app/models/custom_option.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_styles",
     "model_file": "app/models/custom_style.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "custom_values",
     "model_file": "app/models/custom_value.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "customizable_journals",
     "model_file": "app/models/journal/customizable_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "deploy_status_checks",
     "model_file": "modules/github_integration/app/models/deploy_status_check.rb",
     "module": "github_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "deploy_targets",
     "model_file": "modules/github_integration/app/models/deploy_target.rb",
     "module": "github_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "design_colors",
     "model_file": "app/models/design_color.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "document_journals",
     "model_file": "modules/documents/app/models/journal/document_journal.rb",
     "module": "documents",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/documents/db/migrate/1012015_aggregated_documents_migrations.rb",
+    "declared_in_module": "documents"
    },
    {
     "table": "document_types",
     "model_file": "modules/documents/app/models/document_type.rb",
     "module": "documents",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/documents/db/migrate/20250819152511_create_document_types.rb",
+    "declared_in_module": "documents"
    },
    {
     "table": "documents",
     "model_file": "modules/documents/app/models/document.rb",
     "module": "documents",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/documents/db/migrate/1012015_aggregated_documents_migrations.rb",
+    "declared_in_module": "documents"
    },
    {
     "table": "done_statuses_for_project",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "backlogs",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/backlogs/db/migrate/1002015_aggregated_backlogs_migrations.rb",
+    "declared_in_module": "backlogs"
    },
    {
     "table": "emoji_reactions",
     "model_file": "app/models/emoji_reaction.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "enabled_modules",
     "model_file": "app/models/enabled_module.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "enterprise_tokens",
     "model_file": "app/models/enterprise_token.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "enumerations",
     "model_file": "app/models/enumeration.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "export_settings",
     "model_file": "app/models/export_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "exports",
     "model_file": "app/models/export.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "favorites",
     "model_file": "app/models/favorite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "file_links",
     "model_file": "modules/storages/app/models/storages/file_link.rb",
     "module": "storages",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/storages/db/migrate/1017016_aggregated_storages_migrations.rb",
+    "declared_in_module": "storages"
    },
    {
     "table": "forums",
     "model_file": "app/models/forum.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "friendly_id_slugs",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260312121938_initialize_historic_identifiers.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "github_check_runs",
     "model_file": "modules/github_integration/app/models/github_check_run.rb",
     "module": "github_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "github_pull_requests",
     "model_file": "modules/github_integration/app/models/github_pull_request.rb",
     "module": "github_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "github_pull_requests_work_packages",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "github_integration",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "github_users",
     "model_file": "modules/github_integration/app/models/github_user.rb",
     "module": "github_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in_module": "github_integration"
    },
    {
     "table": "gitlab_issues",
     "model_file": "modules/gitlab_integration/app/models/gitlab_issue.rb",
     "module": "gitlab_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "gitlab_issues_work_packages",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "gitlab_integration",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "gitlab_merge_requests",
     "model_file": "modules/gitlab_integration/app/models/gitlab_merge_request.rb",
     "module": "gitlab_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "gitlab_merge_requests_work_packages",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "gitlab_integration",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "gitlab_pipelines",
     "model_file": "modules/gitlab_integration/app/models/gitlab_pipeline.rb",
     "module": "gitlab_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "gitlab_users",
     "model_file": "modules/gitlab_integration/app/models/gitlab_user.rb",
     "module": "gitlab_integration",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in_module": "gitlab_integration"
    },
    {
     "table": "grid_widgets",
     "model_file": "modules/grids/app/models/grids/widget.rb",
     "module": "grids",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/grids/db/migrate/1020015_aggregated_grid_migrations.rb",
+    "declared_in_module": "grids"
    },
    {
     "table": "grids",
     "model_file": "modules/grids/app/models/grids/grid.rb",
     "module": "grids",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/grids/db/migrate/1020015_aggregated_grid_migrations.rb",
+    "declared_in_module": "grids"
    },
    {
     "table": "group_details",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260309130829_add_group_details.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_users",
     "model_file": "app/models/group_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "health_reports",
     "model_file": "app/models/health_report.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260428133700_create_health_reports.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "hierarchical_item_hierarchies",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "hierarchical_items",
     "model_file": "app/models/custom_field/hierarchy/item.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ical_token_query_assignments",
     "model_file": "modules/calendar/app/models/ical_token_query_assignment.rb",
     "module": "calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/calendar/db/migrate/1007015_aggregated_calendar_migrations.rb",
+    "declared_in_module": "calendar"
    },
    {
     "table": "ifc_models",
     "model_file": "modules/bim/app/models/bim/ifc_models/ifc_model.rb",
     "module": "bim",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/bim/db/migrate/1001015_aggregated_bim_migrations.rb",
+    "declared_in_module": "bim"
    },
    {
     "table": "jira_fields",
     "model_file": "app/models/import/jira_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_import_transitions",
     "model_file": "app/models/import/jira_import_transition.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_imports",
     "model_file": "app/models/import/jira_import.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_issue_types",
     "model_file": "app/models/import/jira_issue_type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_issues",
     "model_file": "app/models/import/jira_issue.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_open_project_references",
     "model_file": "app/models/import/jira_open_project_reference.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_priorities",
     "model_file": "app/models/import/jira_priority.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_project_types",
     "model_file": "app/models/import/jira_project_type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_projects",
     "model_file": "app/models/import/jira_project.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_status_categories",
     "model_file": "app/models/import/jira_status_category.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_statuses",
     "model_file": "app/models/import/jira_status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jira_users",
     "model_file": "app/models/import/jira_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "jiras",
     "model_file": "app/models/import/jira.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250927215339_create_jira_migration_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "job_statuses",
     "model_file": "modules/job_status/app/models/job_status/status.rb",
     "module": "job_status",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/job_status/db/migrate/1013015_aggregated_job_status_migrations.rb",
+    "declared_in_module": "job_status"
    },
    {
     "table": "journals",
     "model_file": "app/models/journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "labor_budget_items",
     "model_file": "modules/budgets/app/models/labor_budget_item.rb",
     "module": "budgets",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/budgets/db/migrate/1004015_aggregated_budget_migrations.rb",
+    "declared_in_module": "budgets"
    },
    {
     "table": "last_project_folders",
     "model_file": "modules/storages/app/models/storages/last_project_folder.rb",
     "module": "storages",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/storages/db/migrate/1017016_aggregated_storages_migrations.rb",
+    "declared_in_module": "storages"
    },
    {
     "table": "ldap_auth_sources",
     "model_file": "app/models/ldap_auth_source.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ldap_departments_memberships",
     "model_file": "modules/ldap_departments/app/models/ldap_departments/membership.rb",
     "module": "ldap_departments",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_departments/db/migrate/20260622150055_create_ldap_departments_tables.rb",
+    "declared_in_module": "ldap_departments"
    },
    {
     "table": "ldap_departments_synchronized_departments",
     "model_file": "modules/ldap_departments/app/models/ldap_departments/synchronized_department.rb",
     "module": "ldap_departments",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_departments/db/migrate/20260622150055_create_ldap_departments_tables.rb",
+    "declared_in_module": "ldap_departments"
    },
    {
     "table": "ldap_departments_synchronized_trees",
     "model_file": "modules/ldap_departments/app/models/ldap_departments/synchronized_tree.rb",
     "module": "ldap_departments",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_departments/db/migrate/20260622150055_create_ldap_departments_tables.rb",
+    "declared_in_module": "ldap_departments"
    },
    {
     "table": "ldap_groups_memberships",
     "model_file": "modules/ldap_groups/app/models/ldap_groups/membership.rb",
     "module": "ldap_groups",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_groups/db/migrate/1008015_aggregated_ldap_groups_migrations.rb",
+    "declared_in_module": "ldap_groups"
    },
    {
     "table": "ldap_groups_synchronized_filters",
     "model_file": "modules/ldap_groups/app/models/ldap_groups/synchronized_filter.rb",
     "module": "ldap_groups",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_groups/db/migrate/1008015_aggregated_ldap_groups_migrations.rb",
+    "declared_in_module": "ldap_groups"
    },
    {
     "table": "ldap_groups_synchronized_groups",
     "model_file": "modules/ldap_groups/app/models/ldap_groups/synchronized_group.rb",
     "module": "ldap_groups",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/ldap_groups/db/migrate/1008015_aggregated_ldap_groups_migrations.rb",
+    "declared_in_module": "ldap_groups"
    },
    {
     "table": "material_budget_items",
     "model_file": "modules/budgets/app/models/material_budget_item.rb",
     "module": "budgets",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/budgets/db/migrate/1004015_aggregated_budget_migrations.rb",
+    "declared_in_module": "budgets"
    },
    {
     "table": "mcp_configurations",
     "model_file": "app/models/mcp_configuration.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251218133700_create_mcp_configurations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "meeting_agenda_item_journals",
     "model_file": "modules/meeting/app/models/journal/meeting_agenda_item_journal.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_agenda_items",
     "model_file": "modules/meeting/app/models/meeting_agenda_item.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_content_journals",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "meeting",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_contents",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "meeting",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_journals",
     "model_file": "modules/meeting/app/models/journal/meeting_journal.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_outcomes",
     "model_file": "modules/meeting/app/models/meeting_outcome.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_participant_journals",
     "model_file": "modules/meeting/app/models/journal/meeting_participant_journal.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/20260506000001_create_meeting_participant_journals.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_participants",
     "model_file": "modules/meeting/app/models/meeting_participant.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meeting_sections",
     "model_file": "modules/meeting/app/models/meeting_section.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "meetings",
     "model_file": "modules/meeting/app/models/meeting.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "member_roles",
     "model_file": "app/models/member_role.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "members",
     "model_file": "app/models/member.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "menu_items",
     "model_file": "app/models/menu_item.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "message_journals",
     "model_file": "app/models/journal/message_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "messages",
     "model_file": "app/models/message.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "news",
     "model_file": "app/models/news.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "news_journals",
     "model_file": "app/models/journal/news_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "non_working_days",
     "model_file": "app/models/non_working_day.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "notification_settings",
     "model_file": "app/models/notification_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "notifications",
     "model_file": "app/models/notification.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth_access_grants",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth_access_tokens",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth_applications",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth_client_tokens",
     "model_file": "app/models/oauth_client_token.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth_clients",
     "model_file": "app/models/oauth_client.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oidc_group_links",
     "model_file": "modules/openid_connect/app/models/openid_connect/group_link.rb",
     "module": "openid_connect",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/openid_connect/db/migrate/20250710133700_add_oidc_group_links.rb",
+    "declared_in_module": "openid_connect"
    },
    {
     "table": "oidc_group_memberships",
     "model_file": "modules/openid_connect/app/models/openid_connect/group_membership.rb",
     "module": "openid_connect",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/openid_connect/db/migrate/20250711133700_add_oidc_group_memberships.rb",
+    "declared_in_module": "openid_connect"
    },
    {
     "table": "oidc_user_session_links",
     "model_file": "modules/openid_connect/app/models/openid_connect/user_session_link.rb",
     "module": "openid_connect",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/openid_connect/db/migrate/1018016_aggregated_openid_connect_migrations.rb",
+    "declared_in_module": "openid_connect"
    },
    {
     "table": "oidc_user_tokens",
     "model_file": "modules/openid_connect/app/models/openid_connect/user_token.rb",
     "module": "openid_connect",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/openid_connect/db/migrate/1018016_aggregated_openid_connect_migrations.rb",
+    "declared_in_module": "openid_connect"
    },
    {
     "table": "ordered_persisted_query_entities",
     "model_file": "app/models/ordered_persisted_query_entity.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260422110809_create_ordered_persisted_query_entities.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ordered_work_packages",
     "model_file": "app/models/ordered_work_package.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "paper_trail_audits",
     "model_file": "app/models/paper_trail_audit.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "persisted_queries",
     "model_file": "app/models/persisted_query.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260422081417_create_persisted_queries.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "persisted_views",
     "model_file": "app/models/persisted_view.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260422081810_create_persisted_views.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_custom_field_project_mappings",
     "model_file": "app/models/project_custom_field_project_mapping.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_custom_field_type_mappings",
     "model_file": "app/models/project_custom_field_type_mapping.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260615120000_create_project_custom_field_type_mappings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_journals",
     "model_file": "app/models/journal/project_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_phase_definitions",
     "model_file": "app/models/project/phase_definition.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_phase_journals",
     "model_file": "app/models/journal/project_phase_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_phases",
     "model_file": "app/models/project/phase.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_queries",
     "model_file": "app/models/project_query.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "project_storages",
     "model_file": "modules/storages/app/models/storages/project_storage.rb",
     "module": "storages",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/storages/db/migrate/1017016_aggregated_storages_migrations.rb",
+    "declared_in_module": "storages"
    },
    {
     "table": "projects",
     "model_file": "app/models/project.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "projects_types",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "queries",
     "model_file": "app/models/query.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "rates",
     "model_file": "modules/costs/app/models/rate.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "recaptcha_entries",
     "model_file": "modules/recaptcha/app/models/recaptcha/entry.rb",
     "module": "recaptcha",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/recaptcha/db/migrate/1016015_aggregated_recaptcha_migrations.rb",
+    "declared_in_module": "recaptcha"
    },
    {
     "table": "recurring_meeting_interim_responses",
     "model_file": "modules/meeting/app/models/recurring_meeting_interim_response.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/20251204100529_create_recurring_meeting_interim_responses.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "recurring_meetings",
     "model_file": "modules/meeting/app/models/recurring_meeting.rb",
     "module": "meeting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/meeting/db/migrate/1003016_aggregated_meeting_migrations.rb",
+    "declared_in_module": "meeting"
    },
    {
     "table": "relations",
     "model_file": "app/models/relation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reminder_notifications",
     "model_file": "app/models/reminder_notification.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reminders",
     "model_file": "app/models/reminder.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "remote_identities",
     "model_file": "app/models/remote_identity.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "repositories",
     "model_file": "app/models/repository.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "resource_allocation_journals",
     "model_file": "modules/resource_management/app/models/journal/resource_allocation_journal.rb",
     "module": "resource_management",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/resource_management/db/migrate/20260602152807_create_resource_allocation_journals.rb",
+    "declared_in_module": "resource_management"
    },
    {
     "table": "resource_allocations",
     "model_file": "modules/resource_management/app/models/resource_allocation.rb",
     "module": "resource_management",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/resource_management/db/migrate/20260507141533_create_resource_allocations.rb",
+    "declared_in_module": "resource_management"
    },
    {
     "table": "role_permissions",
     "model_file": "app/models/role_permission.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "roles",
     "model_file": "app/models/role.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "scim_clients",
     "model_file": "app/models/scim_client.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250605133700_create_scim_clients.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "service_account_associations",
     "model_file": "app/models/service_account_association.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "settings",
     "model_file": "app/models/setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "sprint_goals",
     "model_file": "modules/backlogs/app/models/sprint_goal.rb",
     "module": "backlogs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/backlogs/db/migrate/20260519144514_create_sprint_goals.rb",
+    "declared_in_module": "backlogs"
    },
    {
     "table": "sprints",
     "model_file": "modules/backlogs/app/models/sprint.rb",
     "module": "backlogs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/backlogs/db/migrate/20260202093215_create_sprints.rb",
+    "declared_in_module": "backlogs"
    },
    {
     "table": "statuses",
     "model_file": "app/models/status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "storages",
     "model_file": "modules/storages/app/models/storages/storage.rb",
     "module": "storages",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/storages/db/migrate/1017016_aggregated_storages_migrations.rb",
+    "declared_in_module": "storages"
    },
    {
     "table": "storages_file_links_journals",
     "model_file": "app/models/journal/storable_journal.rb",
-    "module": "core",
-    "status": "residual"
+    "module": "storages",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "modules/storages/db/migrate/1017016_aggregated_storages_migrations.rb",
+    "declared_in_module": "storages"
    },
    {
     "table": "subproject_template_assignments",
     "model_file": "app/models/subproject_template_assignment.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251125000000_create_subproject_template_assignments.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "time_entries",
     "model_file": "modules/costs/app/models/time_entry.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "time_entry_activities_projects",
     "model_file": "modules/costs/app/models/time_entry_activities_project.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "time_entry_journals",
     "model_file": "modules/costs/app/models/journal/time_entry_journal.rb",
     "module": "costs",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/costs/db/migrate/1009016_aggregated_costs_migrations.rb",
+    "declared_in_module": "costs"
    },
    {
     "table": "tokens",
     "model_file": "app/models/token/base.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "two_factor_authentication_devices",
     "model_file": "modules/two_factor_authentication/app/models/two_factor_authentication/device.rb",
     "module": "two_factor_authentication",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/two_factor_authentication/db/migrate/1010015_aggregated_two_factor_authentication_migrations.rb",
+    "declared_in_module": "two_factor_authentication"
    },
    {
     "table": "type_configuration_links",
     "model_file": "app/models/type/configuration_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260707120000_create_type_configuration_links.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "types",
     "model_file": "app/models/type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_auth_provider_links",
     "model_file": "app/models/user_auth_provider_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250512114003_move_users_identity_url_to_user_auth_provider_links.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_non_working_times",
     "model_file": "app/models/user_non_working_time.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260219152519_add_user_non_working_times.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_passwords",
     "model_file": "app/models/user_password.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_preferences",
     "model_file": "app/models/user_preference.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_working_hours",
     "model_file": "app/models/user_working_hours.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260219151850_add_user_working_hours.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "users",
     "model_file": "app/models/principal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "versions",
     "model_file": "app/models/version.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "views",
     "model_file": "app/models/view.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "watchers",
     "model_file": "app/models/watcher.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "webhooks_events",
     "model_file": "modules/webhooks/app/models/webhooks/event.rb",
     "module": "webhooks",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/webhooks/db/migrate/1006015_aggregated_webhook_migrations.rb",
+    "declared_in_module": "webhooks"
    },
    {
     "table": "webhooks_logs",
     "model_file": "modules/webhooks/app/models/webhooks/log.rb",
     "module": "webhooks",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/webhooks/db/migrate/1006015_aggregated_webhook_migrations.rb",
+    "declared_in_module": "webhooks"
    },
    {
     "table": "webhooks_projects",
     "model_file": "modules/webhooks/app/models/webhooks/project.rb",
     "module": "webhooks",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/webhooks/db/migrate/1006015_aggregated_webhook_migrations.rb",
+    "declared_in_module": "webhooks"
    },
    {
     "table": "webhooks_webhooks",
     "model_file": "modules/webhooks/app/models/webhooks/webhook.rb",
     "module": "webhooks",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/webhooks/db/migrate/1006015_aggregated_webhook_migrations.rb",
+    "declared_in_module": "webhooks"
    },
    {
     "table": "wiki_page_journals",
     "model_file": "app/models/journal/wiki_page_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "wiki_page_links",
     "model_file": "modules/wikis/app/models/wikis/page_link.rb",
     "module": "wikis",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/wikis/db/migrate/20260318133702_create_wiki_page_links.rb",
+    "declared_in_module": "wikis"
    },
    {
     "table": "wiki_pages",
     "model_file": "app/models/wiki_page.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "wiki_providers",
     "model_file": "modules/wikis/app/models/wikis/provider.rb",
     "module": "wikis",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "modules/wikis/db/migrate/20260318133701_create_wiki_providers.rb",
+    "declared_in_module": "wikis"
    },
    {
     "table": "wiki_redirects",
     "model_file": "app/models/wiki_redirect.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "wikis",
     "model_file": "app/models/wiki.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_package_hierarchies",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_package_journals",
     "model_file": "app/models/journal/work_package_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_package_semantic_aliases",
     "model_file": "app/models/work_package_semantic_alias.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260330100000_create_work_package_semantic_ids.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_package_version_journals",
     "model_file": "app/models/journal/work_package_version_journal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260707090000_create_work_package_version_journals.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_package_versions",
     "model_file": "app/models/work_package_version.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260622100448_create_work_package_versions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "work_packages",
     "model_file": "app/models/work_package.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "workflows",
     "model_file": "app/models/workflow.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in_module": "core"
    }
   ]
  },
@@ -1386,6 +2004,7 @@
  "caveats": [
   "No schema dump is kept in the repository. Table list = 230 migration files replayed in file-name order (create_table, create_join_table, rename_table, drop_table; `down` bodies skipped). G-3 step 2 lists mapping declarations before migrations; an ActiveRecord class declares no table (columns are read from the database at run time), so that source was treated as absent on Rails. Under the other reading (table list = tables of the model classes) no_model would be 0 by construction and tables_total would be 190 before bookkeeping exclusions.",
   "Squashed migrations create tables through Tables::<Name> classes; each reference in a migration file is replayed as a create of the underscored class name.",
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 0 of 204 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "6 model-derived table names are absent from the table list (tableless or view-backed classes, classes over tables of another database, or naming the conventions do not capture): actions, capabilities, days, enterprise_trials, form_models, scheduled_meetings",
   "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."

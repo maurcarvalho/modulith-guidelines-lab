@@ -108,3 +108,7 @@ print('coverage', named, '/', mapped, '=', round(named / mapped, 4))
 PY
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_jvm.py --selftest
+python3.13 scripts/smells_gate_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/gate.json

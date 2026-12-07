@@ -20,12 +20,18 @@
    "plugins/user-settings-backend/migrations"
   ],
   "tables_total": 32,
-  "owned_named": 0,
+  "owned_named": 32,
   "residual": 0,
-  "no_model": 32,
+  "no_model": 0,
   "unmapped": 0,
-  "owned_share": 0.0,
-  "owning_modules": 0,
+  "owned_share": 1.0,
+  "owning_modules": 11,
+  "owned_named_narrow": 0,
+  "owned_share_narrow": 0.0,
+  "owning_modules_narrow": 0,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "knex_migrations (implicit, created by the migration library)",
    "knex_migrations_lock (implicit, created by the migration library)",
@@ -35,8 +41,9 @@
    {
     "table": "backstage_backend_public_keys__keys",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/backend-defaults",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "packages/backend-defaults/migrations/auth",
     "declared_in": "packages/backend-defaults/migrations/auth/20240327104803_public_keys.js",
     "declared_in_module": "@backstage/backend-defaults"
@@ -44,8 +51,9 @@
    {
     "table": "backstage_backend_tasks__tasks",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/backend-defaults",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "packages/backend-defaults/migrations/scheduler",
     "declared_in": "packages/backend-defaults/migrations/scheduler/20210928160613_init.js",
     "declared_in_module": "@backstage/backend-defaults"
@@ -53,8 +61,9 @@
    {
     "table": "static_assets_cache",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-app-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/app-backend/migrations",
     "declared_in": "plugins/app-backend/migrations/20211229105307_init.js",
     "declared_in_module": "@backstage/plugin-app-backend"
@@ -62,8 +71,9 @@
    {
     "table": "oauth_authorization_sessions",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -71,8 +81,9 @@
    {
     "table": "offline_sessions",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20251020000000_offline_sessions.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -80,8 +91,9 @@
    {
     "table": "oidc_authorization_codes",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -89,8 +101,9 @@
    {
     "table": "oidc_clients",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -98,8 +111,9 @@
    {
     "table": "signing_keys",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20200619125845_init.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -107,8 +121,9 @@
    {
     "table": "user_info",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-auth-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/auth-backend/migrations",
     "declared_in": "plugins/auth-backend/migrations/20240510120825_user_info.js",
     "declared_in_module": "@backstage/plugin-auth-backend"
@@ -116,8 +131,9 @@
    {
     "table": "ingestion_mark_entities",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
     "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
     "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
@@ -125,8 +141,9 @@
    {
     "table": "ingestion_marks",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
     "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
     "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
@@ -134,8 +151,9 @@
    {
     "table": "ingestions",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend-module-incremental-ingestion/migrations",
     "declared_in": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
     "declared_in_module": "@backstage/plugin-catalog-backend-module-incremental-ingestion"
@@ -143,8 +161,9 @@
    {
     "table": "final_entities",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -152,8 +171,9 @@
    {
     "table": "location_update_log",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20200805163904_location_update_log_duplication_fix.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -161,8 +181,9 @@
    {
     "table": "locations",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20200511113813_init.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -170,8 +191,9 @@
    {
     "table": "refresh_keys",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20220616202842_refresh_keys.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -179,8 +201,9 @@
    {
     "table": "refresh_state",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -188,8 +211,9 @@
    {
     "table": "refresh_state_references",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -197,8 +221,9 @@
    {
     "table": "relations",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -206,8 +231,9 @@
    {
     "table": "search",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -215,8 +241,9 @@
    {
     "table": "stitch_queue",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-catalog-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/catalog-backend/migrations",
     "declared_in": "plugins/catalog-backend/migrations/20260215000000_move_stitch_queue.js",
     "declared_in_module": "@backstage/plugin-catalog-backend"
@@ -224,8 +251,9 @@
    {
     "table": "event_bus_events",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-events-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/events-backend/migrations",
     "declared_in": "plugins/events-backend/migrations/20240523100528_init.js",
     "declared_in_module": "@backstage/plugin-events-backend"
@@ -233,8 +261,9 @@
    {
     "table": "event_bus_subscriptions",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-events-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/events-backend/migrations",
     "declared_in": "plugins/events-backend/migrations/20240523100528_init.js",
     "declared_in_module": "@backstage/plugin-events-backend"
@@ -242,8 +271,9 @@
    {
     "table": "slack_message_timestamps",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-notifications-backend-module-slack",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/notifications-backend-module-slack/migrations",
     "declared_in": "plugins/notifications-backend-module-slack/migrations/20260327000000_create_slack_message_timestamps.js",
     "declared_in_module": "@backstage/plugin-notifications-backend-module-slack"
@@ -251,8 +281,9 @@
    {
     "table": "broadcast",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-notifications-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/notifications-backend/migrations",
     "declared_in": "plugins/notifications-backend/migrations/20240313_broadcast.js",
     "declared_in_module": "@backstage/plugin-notifications-backend"
@@ -260,8 +291,9 @@
    {
     "table": "broadcast_user_status",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-notifications-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/notifications-backend/migrations",
     "declared_in": "plugins/notifications-backend/migrations/20240313_broadcast.js",
     "declared_in_module": "@backstage/plugin-notifications-backend"
@@ -269,8 +301,9 @@
    {
     "table": "notification",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-notifications-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/notifications-backend/migrations",
     "declared_in": "plugins/notifications-backend/migrations/20231215_init.js",
     "declared_in_module": "@backstage/plugin-notifications-backend"
@@ -278,8 +311,9 @@
    {
     "table": "user_settings",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-notifications-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/notifications-backend/migrations",
     "declared_in": "plugins/notifications-backend/migrations/20240808_settings.js",
     "declared_in_module": "@backstage/plugin-notifications-backend"
@@ -287,8 +321,9 @@
    {
     "table": "task_events",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-scaffolder-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/scaffolder-backend/migrations",
     "declared_in": "plugins/scaffolder-backend/migrations/20210120143715_init.js",
     "declared_in_module": "@backstage/plugin-scaffolder-backend"
@@ -296,8 +331,9 @@
    {
     "table": "tasks",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-scaffolder-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/scaffolder-backend/migrations",
     "declared_in": "plugins/scaffolder-backend/migrations/20210120143715_init.js",
     "declared_in_module": "@backstage/plugin-scaffolder-backend"
@@ -305,8 +341,9 @@
    {
     "table": "documents",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-search-backend-module-pg",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/search-backend-module-pg/migrations",
     "declared_in": "plugins/search-backend-module-pg/migrations/20210311110000_init.js",
     "declared_in_module": "@backstage/plugin-search-backend-module-pg"
@@ -314,8 +351,9 @@
    {
     "table": "user_settings",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
+    "module": "@backstage/plugin-user-settings-backend",
+    "status": "named",
+    "owner_basis": "schema-declaration",
     "schema_scope": "plugins/user-settings-backend/migrations",
     "declared_in": "plugins/user-settings-backend/migrations/20220824183000_init.js",
     "declared_in_module": "@backstage/plugin-user-settings-backend"
@@ -337,7 +375,9 @@
  },
  "script": "scripts/smells_gate_tsjs_a.py",
  "caveats": [
-  "No object-relational mapping is used: tables are created by knex migrations and read through query-builder calls. No model, entity or schema class exists for any table, so every table is 'no-model' under the rulebook. The migration file that last created each table is kept in 'declared_in' and its module in 'declared_in_module'; these keys do not change the status.",
+  "No object-relational mapping is used: tables are created by knex migrations and read through query-builder calls. No model, entity or schema class exists for any table, so every table is 'no-model' under the narrow reading. Amendment 8, step 3: no declarative schema file exists, so the table belongs to the module of the migration that creates it ('declared_in', 'declared_in_module').",
+  "Amendment 8, creating migration: where a table was dropped and created again, the latest creation is the creating one; where it was renamed, the migration that created it under the old name is the creating one (a rename is a later alteration).",
+  "Amendment 8, named database schemas: the migrations place no table in a named database schema (each plugin has its own database or history table), so the third source of step 3 does not apply.",
   "Some plugins keep TypeScript row types (for example a tables.ts file with Db...Row types). A row type is not a model, entity or schema class under the most literal reading and was not used as the owner.",
   "Each migration directory is a separate set (one database per plugin, or a separate history table), so the same table name can occur in two sets. Each occurrence is one table; the 'schema_scope' key gives the set.",
   "Replay reads the 'up' function of each migration in file-name order and applies create, rename and drop statements in textual order. Both branches of a database-engine conditional are applied; they name the same tables.",

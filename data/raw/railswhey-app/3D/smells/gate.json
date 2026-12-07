@@ -16,67 +16,103 @@
   "unmapped": 10,
   "owned_share": 0.0,
   "owning_modules": 0,
+  "owned_named_narrow": 0,
+  "owned_share_narrow": 0.0,
+  "owning_modules_narrow": 0,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [],
   "tables": [
    {
     "table": "accounts",
     "model_file": "app/models/account.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240803000804_create_accounts.rb",
+    "declared_in_module": null
    },
    {
     "table": "comments",
     "model_file": "app/models/comment.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260303140725_create_comments.rb",
+    "declared_in_module": null
    },
    {
     "table": "invitations",
     "model_file": "app/models/invitation.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260228233015_create_invitations.rb",
+    "declared_in_module": null
    },
    {
     "table": "memberships",
     "model_file": "app/models/membership.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240803000947_create_memberships.rb",
+    "declared_in_module": null
    },
    {
     "table": "notifications",
     "model_file": "app/models/notification.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260302224442_create_notifications.rb",
+    "declared_in_module": null
    },
    {
     "table": "task_items",
     "model_file": "app/models/task_item.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240813005242_create_task_items.rb",
+    "declared_in_module": null
    },
    {
     "table": "task_list_transfers",
     "model_file": "app/models/task_list_transfer.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260228233021_create_task_list_transfers.rb",
+    "declared_in_module": null
    },
    {
     "table": "task_lists",
     "model_file": "app/models/task_list.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240803001228_create_task_lists.rb",
+    "declared_in_module": null
    },
    {
     "table": "user_tokens",
     "model_file": "app/models/user_token.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240803001042_create_user_tokens.rb",
+    "declared_in_module": null
    },
    {
     "table": "users",
     "model_file": "app/models/user.rb",
     "module": null,
-    "status": "unmapped"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240803000825_create_users.rb",
+    "declared_in_module": null
    }
   ]
  },
@@ -103,6 +139,7 @@
  "script": "scripts/smells_gate_rails.py",
  "caveats": [
   "Staged calibration reference, stage 3D-context-mailers: every file was read with git show at the SHA pinned for the stage.",
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 0 of 10 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded.",
   "The module map names the residual 'unnamespaced' but lists no glob for it, so a model file outside the named modules matches no glob and its table is `unmapped`, not `residual` (literal reading of G-3 step 3).",

@@ -217,7 +217,75 @@ def jpa_tables(clone, sha):
         "single_table_children": no_table,
         "no_model_declared_in": {t: p for t, p in sorted(secondary.items())
                                  if t not in tables},
+        "db_schema_attrs": sum(bool(DB_SCHEMA_RE.search(f["code"])) for f in facts.values()),
     }
+
+
+# ------------------------------------- ownership chain (Amendment 8, steps 2-3)
+
+DB_SCHEMA_RE = re.compile(r"@(?:Table|JoinTable|CollectionTable|SecondaryTable)\s*"
+                          r"\([^()]*\b(?:schema|catalog)\s*=", re.S)
+CREATE_RES = [re.compile(r"<createTable\b[^>]*\btableName=\"(\w+)\"", re.S),
+              re.compile(r"\bcreate\s+table\s+(?:if\s+not\s+exists\s+)?[`\"\[]?(?:\w+\.)?(\w+)", re.I)]
+RENAME_RES = [re.compile(r"<renameTable\b[^>]*\boldTableName=\"(\w+)\"[^>]*\bnewTableName=\"(\w+)\"", re.S),
+              re.compile(r"<renameTable\b[^>]*\bnewTableName=\"(?P<n>\w+)\"[^>]*\boldTableName=\"(?P<o>\w+)\"", re.S)]
+
+
+def created_tables(texts):
+    """{table name in lowercase: sorted files that create it}, from Liquibase
+    createTable elements and SQL CREATE TABLE statements in texts {path: text}.
+    A renamed table goes back to the files that created its first name; later
+    alterations are not read.
+    shortcut: a name freed by a rename and created again keeps both creating
+    files; upgrade to a replay in changelog order if they ever sit in
+    different modules (table_ownership stops when they do)."""
+    made, renames = {}, []
+    for path, text in sorted(texts.items()):
+        text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+        for rx in CREATE_RES:
+            for m in rx.finditer(text):
+                made.setdefault(m.group(1).lower(), set()).add(path)
+        renames += [m.group(1, 2) for m in RENAME_RES[0].finditer(text)]
+        renames += [m.group("o", "n") for m in RENAME_RES[1].finditer(text)]
+    for _ in renames:  # enough passes for a chain of renames
+        for old, new in renames:
+            if old.lower() in made:
+                made.setdefault(new.lower(), set()).update(made[old.lower()])
+    return {t: sorted(fs) for t, fs in made.items()}
+
+
+def jpa_declarations(clone, sha):
+    """Step 2 and step 3 sources of a JPA repository: (mapping files, {table in
+    lowercase: files that create it}). Test locations are skipped as fixtures."""
+    grep = lambda pat, *spec: sorted(  # noqa: E731
+        p for p in (l.split(":", 1)[1] for l in git(
+            clone, "grep", "-l", "-i", "-E", pat, sha, "--", *spec).splitlines())
+        if not is_test(p))
+    mapping = grep(r"<(entity-mappings|hibernate-mapping)", "*.xml")
+    made = created_tables({p: git(clone, "show", f"{sha}:{p}")
+                           for p in grep(r"create ?table", "*.xml", "*.sql")})
+    return mapping, made
+
+
+def owner_chain(found, modules, excludes, residual):
+    """Amendment 8. found = [(basis, file or None)] in step order. Returns
+    (status, module, basis, [(other named module, its basis)]): the first step
+    whose file is in a named module decides; a later step naming another named
+    module is a conflict; with no owner, the earliest file found gives the
+    status."""
+    status, module, basis, others = "no-model", None, None, []
+    for b, path in found:
+        if path is None:
+            continue
+        m = match_module(path, modules, excludes)
+        named = m is not None and m != residual
+        if basis is None and named:
+            status, module, basis = "named", m, b
+        elif basis is None and status == "no-model":
+            status, module = ("unmapped" if m is None else "residual"), m
+        elif basis is not None and named and m != module:
+            others.append((m, b))
+    return status, module, basis, others
 
 
 # ------------------------------------------------- schema: OFBiz entity models
@@ -276,6 +344,9 @@ def table_ownership(cfg, sha, tree, modules, excludes, residual, caveats):
     out = {"relational_schema": kind != "none", "schema_source": "none",
            "evidence": [], "tables_total": 0, "owned_named": 0, "residual": 0,
            "no_model": 0, "unmapped": 0, "owned_share": 0.0, "owning_modules": 0,
+           "owned_named_narrow": 0, "owned_share_narrow": 0.0,
+           "owning_modules_narrow": 0, "owner_conflicts": 0,
+           "owner_conflict_tables": [], "dominant_owner": None,
            "excluded_bookkeeping": [], "tables": []}
     if kind == "none":
         sig = relational_signals(clone, sha, excludes)
@@ -300,13 +371,42 @@ def table_ownership(cfg, sha, tree, modules, excludes, residual, caveats):
         caveats.append(
             f"G-3: {info['entity_files']} @Entity files read; @Table(name) gives the "
             "table name. Tables named only by @JoinTable, @CollectionTable, or "
-            "@SecondaryTable have no entity class and are no-model: "
+            "@SecondaryTable have no entity class (step 1 finds no file): "
             + json.dumps(info["no_model_declared_in"], sort_keys=True)
             + " (value = the entity file whose annotation names the table).")
         caveats.append("G-3: @Entity files in test locations skipped as fixtures: "
                        + json.dumps(info["skipped_test_files"]))
         caveats.append("G-3: single-table inheritance children (no table): "
                        + json.dumps(info["single_table_children"]))
+        mapping, made = jpa_declarations(clone, sha)
+        # Loud stops: sources of the chain that no adapted repository has and
+        # that this script therefore does not read.
+        if mapping:
+            sys.exit(f"mapping files found, step 2 is not implemented: {mapping}")
+        if info["db_schema_attrs"]:
+            sys.exit("a mapping annotation names a database schema or catalog; "
+                     "the schema-name clause of step 3 is not implemented")
+        declared = {}
+        for table, _ in rows:
+            files = made.get(table.lower(), [])
+            if len({match_module(p, modules, excludes) for p in files}) > 1:
+                sys.exit(f"{table} is created in several modules: {files}")
+            declared[table] = files[0] if files else None
+        caveats.append(
+            "G-3 (Amendment 8): ownership chain. Step 2: no mapping file exists "
+            "(zero non-test XML files with an entity-mappings or hibernate-mapping "
+            "element), so no table has a mapping declaration. Step 3: no "
+            "declarative schema file exists; the creating migration or script is "
+            "the non-test .xml or .sql file with a Liquibase createTable element "
+            "or an SQL CREATE TABLE statement for the table name (compared in "
+            "lowercase; a renamed table goes back to the file that created its "
+            "first name; when several files create one name, for example a "
+            f"per-database variant, the first in path order is recorded): "
+            f"{len(made)} created names read, {sum(v is not None for v in declared.values())} "
+            f"of {len(rows)} listed tables found. The files are read for the "
+            "creating file only; the table list is unchanged. No mapping "
+            "annotation names a database schema or catalog, so the schema-name "
+            "clause of step 3 does not apply.")
     else:
         rows, evidence, info = ofbiz_tables(clone, sha, tree, cfg["component_skip"])
         out["schema_source"] = "mapping declarations (XML entity-model files)"
@@ -318,28 +418,50 @@ def table_ownership(cfg, sha, tree, modules, excludes, residual, caveats):
             f"{info['view_entities']} view-entity and {info['extend_entities']} "
             "extend-entity elements. Duplicate entity names (later definition "
             "dropped): " + json.dumps(info["duplicate_entity_names"]) + ".")
+        declared = dict(rows)
+        caveats.append(
+            "G-3 (Amendment 8): ownership chain, rule ambiguity. The entity-model "
+            "file stays the step 1 file (entity-class). It is also the only file "
+            "that declares the table itself, so the literal reading takes it as "
+            "the declarative schema file of step 3 and declared_in repeats it; "
+            "step 3 can therefore neither add an owner nor conflict. Step 2: the "
+            "entity engine has no separate declaration binding a table to a "
+            "class. The pinned tree has no DDL or migration file (the entity "
+            "engine creates the tables from the entity models).")
     out["evidence"] = evidence
-    owners = set()
+    owned = {}  # named module -> [tables under the full reading, under the narrow]
     for table, path in sorted(rows):
-        if path is None:
-            status, module = "no-model", None
-        else:
-            module = match_module(path, modules, excludes)
-            status = ("unmapped" if module is None else
-                      "residual" if module == residual else "named")
+        status, module, basis, others = owner_chain(
+            [("entity-class", path), ("mapping-declaration", None),
+             ("schema-declaration", declared[table])], modules, excludes, residual)
+        row = {"table": table, "model_file": path, "module": module,
+               "status": status, "owner_basis": basis}
+        if declared[table]:
+            row["declared_in"] = declared[table]
+            row["declared_in_module"] = match_module(declared[table], modules, excludes)
         if status == "named":
-            owners.add(module)
-        out["tables"].append({"table": table, "model_file": path,
-                              "module": module, "status": status})
+            n = owned.setdefault(module, [0, 0])
+            n[0] += 1
+            n[1] += basis != "schema-declaration"
+        out["owner_conflict_tables"] += [
+            {"table": table, "module": module, "other_module": m, "other_basis": b}
+            for m, b in others]
+        out["owner_conflicts"] += bool(others)
+        out["tables"].append(row)
     count = lambda s: sum(1 for t in out["tables"] if t["status"] == s)  # noqa: E731
     out.update(tables_total=len(out["tables"]), owned_named=count("named"),
                residual=count("residual"), no_model=count("no-model"),
-               unmapped=count("unmapped"), owning_modules=len(owners))
+               unmapped=count("unmapped"), owning_modules=len(owned),
+               owned_named_narrow=sum(n[1] for n in owned.values()),
+               owning_modules_narrow=sum(1 for n in owned.values() if n[1]),
+               dominant_owner=next((m for m, n in sorted(owned.items())
+                                    if 2 * n[0] > count("named")), None))
     assert out["tables_total"] == (out["owned_named"] + out["residual"]
                                    + out["no_model"] + out["unmapped"])
     assert len({t["table"] for t in out["tables"]}) == out["tables_total"]
     if out["tables_total"]:
         out["owned_share"] = round(out["owned_named"] / out["tables_total"], 4)
+        out["owned_share_narrow"] = round(out["owned_named_narrow"] / out["tables_total"], 4)
     return out
 
 
@@ -401,6 +523,23 @@ def selftest():
                   ' @CollectionTable(name="T_C", joinColumns={})\n Set<String> c; }')
     assert (f["cls"], f["sup"], f["entity"], f["table"]) == ("A", "B", True, "T_A")
     assert jpa_class("@MappedSuperclass\nabstract class S {}")["entity"] is False
+    # Amendment 8: a table with no class is owned through the file that creates
+    # it; a renamed table goes back to that file; an earlier step stands.
+    made = created_tables({"b/db/2.sql": "ALTER TABLE t_a ADD c INT; create table B.T_D (id int);",
+                           "a/db/1.xml": '<!-- <createTable tableName="NO"/> -->'
+                                         '<createTable tableName="T_OLD"/>'
+                                         '<renameTable oldTableName="T_OLD" newTableName="T_A"/>'})
+    assert made == {"t_old": ["a/db/1.xml"], "t_a": ["a/db/1.xml"], "t_d": ["b/db/2.sql"]}
+    mods = {"a": ["a/**"], "b": ["b/**"], "rest": ["*.java"]}
+    chain = lambda e, d: owner_chain([("entity-class", e), ("mapping-declaration", None),  # noqa: E731
+                                      ("schema-declaration", d)], mods, (), "rest")
+    assert chain(None, "a/db/1.xml") == ("named", "a", "schema-declaration", [])
+    assert chain("b/E.java", "a/db/1.xml") == ("named", "b", "entity-class",
+                                               [("a", "schema-declaration")])
+    assert chain("E.java", "a/db/1.xml") == ("named", "a", "schema-declaration", [])
+    assert chain("E.java", "x/y/1.xml") == ("residual", "rest", None, [])
+    assert chain(None, "x/y/1.xml") == ("unmapped", None, None, [])
+    assert chain(None, None) == ("no-model", None, None, [])
     print("selftest ok")
 
 
@@ -437,7 +576,9 @@ def main():
     t, s = gate["table_ownership"], gate["app_shell"]
     print(name, {k: t[k] for k in ("relational_schema", "tables_total", "owned_named",
                                    "residual", "no_model", "unmapped", "owned_share",
-                                   "owning_modules")},
+                                   "owning_modules", "owned_named_narrow",
+                                   "owned_share_narrow", "owning_modules_narrow",
+                                   "owner_conflicts", "dominant_owner")},
           {k: s[k] for k in ("exists", "code_files", "loc")})
 
 
@@ -461,7 +602,8 @@ CAVEATS = {
         "cross-check (createTable, renameTable, dropTable names over the non-db2 "
         "changelogs; recorded in commands.sh) gives the same 97 tables plus "
         "JGROUPS_PING, a table that no entity maps and that would be no-model "
-        "under a changelog reading (98 tables, owned_share 0.7551, same result).",
+        "under a changelog reading (98 tables, owned_share 0.7551, same result). "
+        "The shares in this caveat are the narrow reading of Amendment 8.",
         "G-3: Liquibase bookkeeping tables (DATABASECHANGELOG, "
         "DATABASECHANGELOGLOCK) are not mapped by any entity, so they never enter "
         "the list and nothing had to be excluded.",

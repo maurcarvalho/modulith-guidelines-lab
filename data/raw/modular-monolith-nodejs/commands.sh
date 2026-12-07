@@ -123,3 +123,7 @@ for r in n8n outline strapi vendure; do python3.13 scripts/smells_gate_tsjs_b.py
 git diff --stat -- data/raw/n8n/smells data/raw/outline/smells data/raw/strapi/smells data/raw/vendure/smells   # empty
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/gate.json

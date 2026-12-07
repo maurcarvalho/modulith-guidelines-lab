@@ -32,6 +32,12 @@ table. Table names follow the Rails conventions: explicit `self.table_name`,
 `isolate_namespace` installs), nesting inside a model class, pluralization with
 the repository's own inflection rules, and single-table inheritance (a subclass
 shares the table of its base class and creates no table).
+
+Ownership chain (Amendment 8): step 1 is the class file above. Step 2 (a
+separate mapping declaration) does not exist on Rails, where the ActiveRecord
+class is itself the binding. Step 3 is the migration that creates the table,
+found by replaying the migrations by file name; a schema dump is not read as a
+declarative schema file.
 """
 import csv
 import fnmatch
@@ -59,6 +65,8 @@ SCRIPT = "scripts/smells_gate_rails.py"
 #   default, mapped to the constant they return by default.
 # table_overrides: first-party class -> table, where a third-party mixin sets
 #   the table name outside the class body.
+# baseline: SQL script that creates the tables the kept migrations start from
+#   (Amendment 8 step 3, "the migration or script that creates the table").
 # model_skip: path fragments whose classes are throwaway copies of a model
 #   (migration-local classes), never the declaration of record.
 GENERIC_BOOKKEEPING = {"schema_migrations", "ar_internal_metadata"}
@@ -92,6 +100,7 @@ ADAPTERS = {
         # db/structure.sql; db/init_structure.sql is the historical baseline
         # that the migrations start from, not the schema at the pin.
         "schema": ("structure.sql", "db/structure.sql"),
+        "baseline": "db/init_structure.sql",
         "bookkeeping": [],
         # doorkeeper (OAuth provider gem): the gem mixin sets these table names
         # on first-party classes; Doorkeeper::Application stays in the gem
@@ -647,24 +656,44 @@ def migration_ops(root, inflector, tables_dsl):
     return ops, dynamic
 
 
-def tables_migrations(repo, inflector, tables_dsl):
+def tables_migrations(repo, inflector, tables_dsl, dirs="migrate", baseline=None):
+    """Replay; `created` = table -> file of its first create since its last drop
+    (a rename keeps the creating file). Tables of `baseline` exist before the replay."""
     files = [f for f in repo.files
-             if re.search(r"(^|/)db/migrate/\d[^/]*\.rb$", f) and not is_test_or_vendor(f)]
+             if re.search(rf"(^|/)db/{dirs}/\d[^/]*\.rb$", f) and not is_test_or_vendor(f)]
     files.sort(key=lambda f: (os.path.basename(f), f))  # replay by name
     tables, dynamic = set(), 0
+    created = {t: baseline for t in tables_structure_sql(repo.read(baseline))} if baseline else {}
+    tables |= set(created)
     for f in files:
         ops, dyn = migration_ops(parse(repo.read(f)).root_node, inflector, tables_dsl)
         dynamic += dyn
         for op, arg in ops:
             if op == "create_table":
                 tables.add(arg)
+                created.setdefault(arg, f)
             elif op == "drop_table":
                 tables.discard(arg)
+                created.pop(arg, None)
             elif op == "rename_table" and arg[0] in tables:
                 tables.discard(arg[0])
                 tables.add(arg[1])
+                created[arg[1]] = created.pop(arg[0])
     dirs = sorted({os.path.dirname(f) for f in files})
-    return sorted(tables), dirs, len(files), dynamic
+    return sorted(tables), dirs, len(files), dynamic, created
+
+
+def chain(steps, residual):
+    """Ownership chain of Amendment 8. steps = [(basis, file, module)] of the steps
+    that found a file, in chain order -> (module, status, owner_basis, conflicts)."""
+    status = lambda m: "unmapped" if m is None else "residual" if m == residual else "named"  # noqa: E731
+    named = [s for s in steps if status(s[2]) == "named"]
+    if named:
+        basis, _, mod = named[0]
+        return mod, "named", basis, [(m, b) for b, _, m in named[1:] if m != mod]
+    if steps:  # no step names a module: status of the earliest step that found a file
+        return steps[0][2], status(steps[0][2]), None, []
+    return None, "no-model", None, []
 
 
 # --------------------------------------------------------------------------
@@ -752,6 +781,10 @@ def staged_caveats(repo, mm, module_of, rows, per_file, shell):
             "schema dump\" and \"the set of tables at the pinned SHA\"; the table list is the "
             "union of all dumps. Read from db/schema.rb alone (primary database): "
             f"{summary(primary, module_of)}.")
+        out.append(
+            "A database per bounded context is not read as a named database schema (Amendment "
+            "8 step 3 says \"named schemas\"), so the name of the database a table lives in "
+            "assigns no owner.")
     engine = sorted(
         f for f in rb if f not in shell and not is_test_or_vendor(f)
         and re.search(r"/config/(routes\.rb$|routes/|initializers/|environments/)", f))
@@ -826,7 +859,8 @@ def run(name, stage=None):
     elif kind == "structure.sql":
         tables, evidence, schema_source = tables_structure_sql(repo.read(src)), [src], src
     else:
-        tables, evidence, nfiles, dynamic = tables_migrations(repo, inf, ad.get("tables_dsl", False))
+        tables, evidence, nfiles, dynamic, created = tables_migrations(
+            repo, inf, ad.get("tables_dsl", False))
         schema_source = "migrations replayed by name"
         caveats.append(
             f"No schema dump is kept in the repository. Table list = {nfiles} migration files "
@@ -845,28 +879,75 @@ def run(name, stage=None):
                            "each reference in a migration file is replayed as a create of the "
                            "underscored class name.")
     relational = bool(tables) or bool(owners)
+    if kind == "schema.rb files":
+        # creating migrations (step 3), one replay per database: the dump
+        # db/<name>_schema.rb goes with db/<name>_migrate (Rails multi-database layout)
+        created = {}
+        for f, ts in per_file.items():
+            made = tables_migrations(repo, inf, False, f[3:-len("schema.rb")] + "migrate")[4]
+            created.update({t: made[t] for t in ts if t in made})
+    elif kind != "migrations":  # one database: every db/*migrate directory
+        created = tables_migrations(repo, inf, False, r"(?:\w+_)?migrate", ad.get("baseline"))[4]
 
     book = sorted(t for t in tables if t in GENERIC_BOOKKEEPING or t in ad["bookkeeping"])
     tables = [t for t in tables if t not in book]
 
     module_of = frozen_matcher(name, mm)
-    rows, ties = [], 0
+    norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())  # noqa: E731
+    rows, ties, conflicts, narrow = [], 0, [], []
     for t in tables:
         cands = owners.get(t)
-        if not cands:
-            rows.append({"table": t, "model_file": None, "module": None, "status": "no-model"})
-            continue
-        if len({c[2] for c in cands}) > 1:
-            ties += 1
-        f = cands[0][2]
-        mod = module_of(f)  # folds in `residual_globs` where the map keeps them apart
-        status = "unmapped" if mod is None else "residual" if mod == residual else "named"
-        rows.append({"table": t, "model_file": f, "module": mod, "status": status})
+        steps, extra = [], {}
+        if cands:
+            if len({c[2] for c in cands}) > 1:
+                ties += 1
+            f = cands[0][2]
+            # folds in `residual_globs` where the map keeps them apart
+            steps.append(("entity-class", f, module_of(f)))
+        # step 3: the creating migration or script, else the database schema of the table
+        if t in created:
+            extra = {"declared_in": created[t], "declared_in_module": module_of(created[t])}
+        elif "." in t:
+            same = [m for m in modules if m != residual and norm(m) == norm(t.split(".")[0])]
+            if len(same) == 1:
+                extra = {"declared_in": "database schema " + t.split(".")[0],
+                         "declared_in_module": same[0]}
+        if extra:
+            steps.append(("schema-declaration", *extra.values()))
+        mod, status, basis, other = chain(steps, residual)
+        rows.append({"table": t, "model_file": cands[0][2] if cands else None, "module": mod,
+                     "status": status, "owner_basis": basis, **extra})
+        conflicts += [{"table": t, "module": mod, "other_module": m, "other_basis": b}
+                      for m, b in other]
+        if basis == "entity-class":  # narrow reading: steps 1 and 2
+            narrow.append(mod)
 
     count = lambda s: sum(1 for r in rows if r["status"] == s)  # noqa: E731
     total = len(rows)
     named = count("named")
-    owning = len({r["module"] for r in rows if r["status"] == "named"})
+    by_owner = {}
+    for r in rows:
+        if r["status"] == "named":
+            by_owner[r["module"]] = by_owner.get(r["module"], 0) + 1
+    owning = len(by_owner)
+    dominant = next((m for m in sorted(by_owner) if by_owner[m] * 2 > named), None)
+    undeclared = sum(1 for r in rows if "declared_in" not in r)
+    caveats.append(
+        "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class "
+        "is itself the binding of table and class, so the narrow reading is step 1. Step 3 "
+        "reads the migration that creates the table: the migrations of every db/*migrate "
+        "directory replayed in file-name order (one replay per database where one schema dump "
+        "is kept per database), the first create since the last drop, kept through a rename. "
+        "A schema dump (db/schema.rb, db/structure.sql) is not read as a "
+        "declarative schema file, because Amendment 8 lists a declarative schema file and a "
+        "creating migration or script, and the rulebook names a schema dump as another kind "
+        "of source. Under the other reading the dump, which sits outside every named module, "
+        "would be the declaring file of every table and no migration would be read. "
+        f"{undeclared} of {total} tables have no creating migration found (created by SQL "
+        "text or under a non-literal name, or older than the kept migrations) and no database "
+        "schema named like exactly one module. A table that no step assigns takes the status "
+        "of the earliest step that found a file, so a table without a class whose creating "
+        "migration sits outside every named module is `residual` or `unmapped`, not `no-model`.")
 
     orphan = sorted(t for t in owners if t not in set(tables) and t not in book)
     caveats.append(
@@ -931,7 +1012,13 @@ def run(name, stage=None):
             "tables_total": total, "owned_named": named, "residual": count("residual"),
             "no_model": count("no-model"), "unmapped": count("unmapped"),
             "owned_share": round(named / total, 4) if total else 0.0,
-            "owning_modules": owning, "excluded_bookkeeping": book, "tables": rows},
+            "owning_modules": owning,
+            "owned_named_narrow": len(narrow),
+            "owned_share_narrow": round(len(narrow) / total, 4) if total else 0.0,
+            "owning_modules_narrow": len(set(narrow)),
+            "owner_conflicts": len(conflicts), "owner_conflict_tables": conflicts,
+            "dominant_owner": dominant,
+            "excluded_bookkeeping": book, "tables": rows},
         "app_shell": {"exists": bool(spaths), "paths": spaths, "code_files": len(spaths),
                       "loc": sloc, "note": note},
         "script": SCRIPT, "caveats": caveats,
@@ -945,7 +1032,10 @@ def run(name, stage=None):
     t = gate["table_ownership"]
     print(json.dumps({k: t[k] for k in ("schema_source", "tables_total", "owned_named",
                                         "residual", "no_model", "unmapped", "owned_share",
-                                        "owning_modules", "excluded_bookkeeping")}
+                                        "owning_modules", "owned_named_narrow",
+                                        "owned_share_narrow", "owning_modules_narrow",
+                                        "owner_conflicts", "dominant_owner",
+                                        "excluded_bookkeeping")}
                      | {"shell_exists": bool(spaths), "shell_files": len(spaths),
                         "shell_loc": sloc, "inflection_files": infl_files}))
 
@@ -986,6 +1076,23 @@ def selftest():
     rows = [{"model_file": "app/models/a/x.rb"}, {"model_file": "app/models/y.rb"}, {"model_file": None}]
     assert summary(rows, lambda f: "a" if "/a/" in f else None) == \
         "tables_total 3, owned_named 1, owned_share 0.3333, owning_modules 1"
+    # Amendment 8: creating migration through a rename, and the chain
+    class Fake:
+        src = {"m/db/migrate/1_a.rb": "create_table :a\ncreate_table :gone",
+               "db/post_migrate/2_b.rb": "rename_table :a, :b\ndrop_table :gone",
+               "db/migrate/3_c.rb": "create_table :b, if_not_exists: true\ncreate_table :c"}
+        files, read = list(src), src.get
+    assert tables_migrations(Fake, Inflector(), False, r"(?:\w+_)?migrate")[4] == \
+        {"b": "m/db/migrate/1_a.rb", "c": "db/migrate/3_c.rb"}
+    assert tables_migrations(Fake, Inflector(), False)[0] == ["a", "b", "c", "gone"]
+    cls, mig = ("entity-class", "x.rb", "core"), ("schema-declaration", "m/1.rb", "m")
+    assert chain([cls, mig], "core") == ("m", "named", "schema-declaration", [])
+    assert chain([("entity-class", "x.rb", "n"), mig], "core") == ("n", "named", "entity-class",
+                                                                   [("m", "schema-declaration")])
+    assert chain([("entity-class", "x.rb", None), ("schema-declaration", "d.rb", "core")],
+                 "core") == (None, "unmapped", None, [])
+    assert chain([("schema-declaration", "d.rb", "core")], "core") == ("core", "residual", None, [])
+    assert chain([], "core") == (None, "no-model", None, [])
     print("selftest ok")
 
 

@@ -52,6 +52,12 @@
   "unmapped": 0,
   "owned_share": 1.0,
   "owning_modules": 10,
+  "owned_named_narrow": 45,
+  "owned_share_narrow": 1.0,
+  "owning_modules_narrow": 10,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [],
   "tables": [
    {
@@ -60,7 +66,9 @@
     "module": "Catalog",
     "status": "named",
     "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/BrandConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Catalog/20260430033202_InitialCatalog.cs",
+    "declared_in_module": null
    },
    {
     "table": "Categories",
@@ -68,7 +76,9 @@
     "module": "Catalog",
     "status": "named",
     "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/CategoryConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Catalog/20260430033849_AddCategories.cs",
+    "declared_in_module": null
    },
    {
     "table": "ChannelMembers",
@@ -76,7 +86,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/ChannelMemberConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512193158_InitialChat.cs",
+    "declared_in_module": null
    },
    {
     "table": "Channels",
@@ -84,7 +96,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/ChatChannelConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512193158_InitialChat.cs",
+    "declared_in_module": null
    },
    {
     "table": "FileAssets",
@@ -92,7 +106,9 @@
     "module": "Files",
     "status": "named",
     "mapping_file": "src/Modules/Files/Modules.Files/Data/Configurations/FileAssetConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Files/20260512080750_CreateFileAssets.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.GroupRoles",
@@ -100,7 +116,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupRoleConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251223042602_UserGroups.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.Groups",
@@ -108,7 +126,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/GroupConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251223042602_UserGroups.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
@@ -116,7 +136,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/ImpersonationGrantConfig.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20260517022531_ImpersonationGrants.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
@@ -124,7 +146,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/PasswordHistoryConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.RoleClaims",
@@ -132,7 +156,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.Roles",
@@ -140,7 +166,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserClaims",
@@ -148,7 +176,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "mapping-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserGroups",
@@ -156,7 +186,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/UserGroupConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251223042602_UserGroups.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserLogins",
@@ -164,7 +196,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "mapping-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserRoles",
@@ -172,7 +206,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "mapping-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserSessions",
@@ -180,7 +216,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/Configurations/UserSessionConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251223002642_SessionManagement.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.UserTokens",
@@ -188,7 +226,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "mapping-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "IdentityModuleConstants.SchemaName.Users",
@@ -196,7 +236,9 @@
     "module": "Identity",
     "status": "named",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityConfigurations.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "InboxMessages",
@@ -205,7 +247,9 @@
     "status": "named",
     "entity_class_file": "src/BuildingBlocks/Eventing/Inbox/InboxMessage.cs",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
-    "owner_basis": "mapping-declaration"
+    "owner_basis": "mapping-declaration",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "InvoiceLineItems",
@@ -213,7 +257,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceLineItemConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260420140335_InitialBilling.cs",
+    "declared_in_module": null
    },
    {
     "table": "Invoices",
@@ -221,7 +267,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/InvoiceConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260420140335_InitialBilling.cs",
+    "declared_in_module": null
    },
    {
     "table": "MessageAttachments",
@@ -229,7 +277,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageAttachmentConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512193158_InitialChat.cs",
+    "declared_in_module": null
    },
    {
     "table": "MessageMentions",
@@ -237,7 +287,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageMentionConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512205427_AddMessageMentions.cs",
+    "declared_in_module": null
    },
    {
     "table": "MessageReactions",
@@ -245,7 +297,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageReactionConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512210921_AddMessageReactions.cs",
+    "declared_in_module": null
    },
    {
     "table": "Messages",
@@ -253,7 +307,9 @@
     "module": "Chat",
     "status": "named",
     "mapping_file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/20260512193158_InitialChat.cs",
+    "declared_in_module": null
    },
    {
     "table": "MultitenancyConstants.Schema.TenantExpiryNotices",
@@ -261,7 +317,9 @@
     "module": "Multitenancy",
     "status": "named",
     "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantExpiryNoticeConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/20260528151105_AddTenantExpiryNotices.cs",
+    "declared_in_module": null
    },
    {
     "table": "MultitenancyConstants.Schema.TenantProvisioningSteps",
@@ -269,7 +327,9 @@
     "module": "Multitenancy",
     "status": "named",
     "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningStepConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/20251203034638_Add Multitenancy.cs",
+    "declared_in_module": null
    },
    {
     "table": "MultitenancyConstants.Schema.TenantProvisionings",
@@ -277,7 +337,9 @@
     "module": "Multitenancy",
     "status": "named",
     "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantProvisioningConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/20251203034638_Add Multitenancy.cs",
+    "declared_in_module": null
    },
    {
     "table": "MultitenancyConstants.Schema.TenantThemes",
@@ -285,7 +347,9 @@
     "module": "Multitenancy",
     "status": "named",
     "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/TenantThemeConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/20251212100109_AddTenantTheme.cs",
+    "declared_in_module": null
    },
    {
     "table": "MultitenancyConstants.Schema.Tenants",
@@ -294,7 +358,9 @@
     "status": "named",
     "entity_class_file": "src/BuildingBlocks/Shared/Multitenancy/AppTenantInfo.cs",
     "mapping_file": "src/Modules/Multitenancy/Modules.Multitenancy/Data/Configurations/AppTenantInfoConfiguration.cs",
-    "owner_basis": "mapping-declaration"
+    "owner_basis": "mapping-declaration",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/20251203034638_Add Multitenancy.cs",
+    "declared_in_module": null
    },
    {
     "table": "Notifications",
@@ -302,7 +368,9 @@
     "module": "Notifications",
     "status": "named",
     "mapping_file": "src/Modules/Notifications/Modules.Notifications/Data/Configurations/NotificationConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Notifications/20260512204534_InitialNotifications.cs",
+    "declared_in_module": null
    },
    {
     "table": "OutboxMessages",
@@ -311,7 +379,9 @@
     "status": "named",
     "entity_class_file": "src/BuildingBlocks/Eventing/Outbox/OutboxMessage.cs",
     "mapping_file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbContext.cs",
-    "owner_basis": "mapping-declaration"
+    "owner_basis": "mapping-declaration",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/20251222232937_Initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "Plans",
@@ -319,7 +389,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/BillingPlanConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260420140335_InitialBilling.cs",
+    "declared_in_module": null
    },
    {
     "table": "ProductImages",
@@ -327,7 +399,9 @@
     "module": "Catalog",
     "status": "named",
     "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductImageConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Catalog/20260512142004_AddProductImages.cs",
+    "declared_in_module": null
    },
    {
     "table": "Products",
@@ -335,7 +409,9 @@
     "module": "Catalog",
     "status": "named",
     "mapping_file": "src/Modules/Catalog/Modules.Catalog/Data/Configurations/ProductConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Catalog/20260430034535_AddProducts.cs",
+    "declared_in_module": null
    },
    {
     "table": "Subscriptions",
@@ -351,7 +427,9 @@
     "module": "Tickets",
     "status": "named",
     "mapping_file": "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketCommentConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Tickets/20260430102356_InitialTickets.cs",
+    "declared_in_module": null
    },
    {
     "table": "Tickets",
@@ -359,7 +437,9 @@
     "module": "Tickets",
     "status": "named",
     "mapping_file": "src/Modules/Tickets/Modules.Tickets/Data/Configurations/TicketConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Tickets/20260430102356_InitialTickets.cs",
+    "declared_in_module": null
    },
    {
     "table": "TopupRequests",
@@ -367,7 +447,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/TopupRequestConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260625190639_WhatsAppWalletTopup.cs",
+    "declared_in_module": null
    },
    {
     "table": "UsageSnapshots",
@@ -375,7 +457,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/UsageSnapshotConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260420140335_InitialBilling.cs",
+    "declared_in_module": null
    },
    {
     "table": "WalletTransactions",
@@ -383,7 +467,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletTransactionConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260625190639_WhatsAppWalletTopup.cs",
+    "declared_in_module": null
    },
    {
     "table": "Wallets",
@@ -391,7 +477,9 @@
     "module": "Billing",
     "status": "named",
     "mapping_file": "src/Modules/Billing/Modules.Billing/Data/Configurations/WalletConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/20260625190639_WhatsAppWalletTopup.cs",
+    "declared_in_module": null
    },
    {
     "table": "audit.AuditRecords",
@@ -399,7 +487,9 @@
     "module": "Auditing",
     "status": "named",
     "mapping_file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRecordConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Audit/20251203033647_Add Audits.cs",
+    "declared_in_module": null
    },
    {
     "table": "webhooks.Deliveries",
@@ -407,7 +497,9 @@
     "module": "Webhooks",
     "status": "named",
     "mapping_file": "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookDeliveryConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Webhooks/20260403090248_InitialWebhooks.cs",
+    "declared_in_module": null
    },
    {
     "table": "webhooks.Subscriptions",
@@ -415,7 +507,9 @@
     "module": "Webhooks",
     "status": "named",
     "mapping_file": "src/Modules/Webhooks/Modules.Webhooks/Data/WebhookSubscriptionConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Host/FSH.Starter.Migrations.PostgreSQL/Webhooks/20260403090248_InitialWebhooks.cs",
+    "declared_in_module": null
    }
   ]
  },
@@ -439,7 +533,10 @@
   "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
   "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 45, \"owned_named\": 45, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 10}.",
   "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 61 files; outside migration directories: src/BuildingBlocks/Eventing/Inbox/InboxMessage.cs, src/BuildingBlocks/Eventing/Outbox/OutboxMessage.cs, src/Tests/Architecture.Tests/TenantIsolationTests.cs. Their tables are not in the table list, as in the other adapters of this script.",
+  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the first Entity Framework migration, in path order, with a CreateTable call for it (45 calls read, migration files that the frozen map excludes included). A call is matched to a table by schema and name, else by name alone when every call with that name has one schema, compared in lowercase with separators removed; table names that are not literals cannot match. Tables with no creating migration found: 1 (Subscriptions). The database schema of a table is the first part of a schema.table name of two plain words; it is compared with the module names only when no declaring file exists.",
   "Table list source: no SQL schema dump is kept. The repository keeps 10 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is the step 3 file takes the status of that file (residual or unmapped).",
+  "Ownership chain, reading of step 3: its sources are taken literally as `the first of these that exists`. The first source that has a file for the table decides, and when that file is outside every named module the step is skipped; a later source (a creating migration, the database schema name) is not tried. Alternative, not used for the gate: the first source that gives a named module decides: {\"tables_total\": 45, \"owned_named\": 45, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 10}, owner conflicts 0.",
   "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 1 files, 43 lines. Shell files outside every named module: 1 files, 97 lines.",
   "Not counted as shell: src/Host/FSH.Starter.DbMigrator/ (the database migration runner): 1 Program.cs or Startup.cs files, 286 lines.",
   "Not counted as shell: src/Host/FSH.Starter.AppHost/ (the development-time orchestration host): 0 Program.cs or Startup.cs files, 0 lines.",

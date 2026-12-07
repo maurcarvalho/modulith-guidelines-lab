@@ -114,3 +114,9 @@ done
 # -> data/raw/railswhey-app/<stage>/smells/gate.json (28)
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_rails.py --selftest
+for s in $(cut -d- -f1 data/raw/railswhey-app/stages.txt); do
+  python3.13 scripts/smells_gate_rails.py railswhey-app "$s"
+done

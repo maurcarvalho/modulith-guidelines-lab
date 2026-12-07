@@ -3,8 +3,9 @@
 for four TypeScript/JavaScript repositories: backstage, documenso, ghost, kibana.
 
 Implements analysis/SMELL-RULEBOOKS.md Part 1 ("Common rules", G-3, G-4). Structure
-only: which tables exist, which file declares each table's model, which module that
-file maps to, and which application-shell files exist. No foreign key, relation,
+only: which tables exist, which file declares each table's model, which file
+declares the table itself (ownership chain of Amendment 8), which module those
+files map to, and which application-shell files exist. No foreign key, relation,
 query, or write site is read.
 
 Every file is read from the pinned tree (git ls-tree / git show at the SHA of
@@ -62,6 +63,10 @@ ADAPTERS = {
             "The Prisma schema is one file, so the file declaring every model is "
             "packages/prisma/schema.prisma and every table maps to the named module "
             "'prisma'. owning_modules is 1 by construction of the data layer.",
+            "Amendment 8: a Prisma model block is both the entity class (step 1) and "
+            "the declaration of the table in a declarative schema file (step 3), in "
+            "the same file. Step 1 decides every table; step 3 names the same module, "
+            "so the narrow and the full reading are equal and no conflict can occur.",
             "Implicit many-to-many join tables were checked by table name only: no "
             "migration under packages/prisma/migrations creates a table whose name "
             "starts with an underscore, so the model list is the full table list.",
@@ -99,6 +104,13 @@ ADAPTERS = {
             "Every Bookshelf model file is under ghost/core, which the frozen map "
             "marks as the residual module 'core'. Tables with a model are therefore "
             "'residual', not 'named'.",
+            "Amendment 8: the declarative schema file of step 3 is schema.js, which is "
+            "also in the residual module 'core', so step 3 assigns no table. A table "
+            "with no model keeps the status of the earliest step that found a file: "
+            "step 3 found schema.js, so it is 'residual' under the full reading "
+            "('no-model' under the narrow reading). Because a declarative schema file "
+            "exists, the migrations and named database schemas were not consulted "
+            "(step 3 takes the first source that exists).",
             "A model is recognized by a top-level 'tableName' property (four-space "
             "indentation) in a file that calls Model.extend(. Nested 'tableName' "
             "keys (relation and filter configuration) are ignored.",
@@ -157,9 +169,16 @@ ADAPTERS = {
             "No object-relational mapping is used: tables are created by knex "
             "migrations and read through query-builder calls. No model, entity or "
             "schema class exists for any table, so every table is 'no-model' under "
-            "the rulebook. The migration file that last created each table is kept "
-            "in 'declared_in' and its module in 'declared_in_module'; these keys do "
-            "not change the status.",
+            "the narrow reading. Amendment 8, step 3: no declarative schema file "
+            "exists, so the table belongs to the module of the migration that creates "
+            "it ('declared_in', 'declared_in_module').",
+            "Amendment 8, creating migration: where a table was dropped and created "
+            "again, the latest creation is the creating one; where it was renamed, "
+            "the migration that created it under the old name is the creating one "
+            "(a rename is a later alteration).",
+            "Amendment 8, named database schemas: the migrations place no table in a "
+            "named database schema (each plugin has its own database or history "
+            "table), so the third source of step 3 does not apply.",
             "Some plugins keep TypeScript row types (for example a tables.ts file "
             "with Db...Row types). A row type is not a model, entity or schema "
             "class under the most literal reading and was not used as the owner.",
@@ -287,6 +306,22 @@ def status_for(module, residual):
     return "residual" if module == residual else "named"
 
 
+def owner(steps, module_of, residual):
+    """Ownership chain (Amendment 8). steps: (basis, file or None) in chain order.
+
+    Returns (module, status, owner_basis, conflicts); conflicts are the
+    (module, basis) of later steps that name a different named module.
+    """
+    found = [(basis, module_of(f)) for basis, f in steps if f is not None]
+    named = [(b, m) for b, m in found if status_for(m, residual) == "named"]
+    if named:
+        basis, mod = named[0]
+        return mod, "named", basis, [(m, b) for b, m in named[1:] if m != mod]
+    if found:  # no step assigns: status of the earliest step that found a file
+        return found[0][1], status_for(found[0][1], residual), None, []
+    return None, "no-model", None, []
+
+
 # --------------------------------------------------------------------------
 # Table list builders. Each returns rows of
 #   {"table", "model_file", extra keys...}
@@ -297,7 +332,8 @@ def tables_prisma(show, cfg):
     for m in re.finditer(r"^model\s+(\w+)\s*\{(.*?)^\}", src, re.M | re.S):
         mapped = re.search(r'@@map\(\s*"([^"]+)"', m.group(2))
         rows.append({"table": mapped.group(1) if mapped else m.group(1),
-                     "model_file": cfg["prisma_schema"]})
+                     "model_file": cfg["prisma_schema"],
+                     "declared_in": cfg["prisma_schema"]})
     return rows, [cfg["prisma_schema"]], "schema-dump: Prisma schema (packages/prisma/schema.prisma)"
 
 
@@ -317,7 +353,8 @@ def tables_ghost(show, files, excludes, cfg):
     rows = []
     for t in names:
         declaring = sorted(models.get(t, []))
-        row = {"table": t, "model_file": declaring[0] if declaring else None}
+        row = {"table": t, "model_file": declaring[0] if declaring else None,
+               "declared_in": cfg["schema_file"]}
         if len(declaring) > 1:
             row["model_files"] = declaring
         rows.append(row)
@@ -358,9 +395,8 @@ def replay(migrations):
             else:
                 old, new = (m.group("r1"), m.group("r2")) if m.group("rename") \
                     else (m.group("a1"), m.group("a2"))
-                if old in live:
-                    live.pop(old)
-                    live[new] = path
+                if old in live:  # a rename is an alteration: the creating file stays
+                    live[new] = live.pop(old)
     return live
 
 
@@ -442,7 +478,7 @@ def run(repo):
         else:
             rows, evidence, source = tables_knex(show, files, cfg)
 
-    tables = []
+    tables, narrow, owner_conflicts = [], [], []
     for row in rows:
         scope_key = (row.get("schema_scope"), row["table"])
         if scope_key in cfg["bookkeeping_declared"]:
@@ -450,25 +486,32 @@ def run(repo):
                 f"{row['table']} ({row.get('schema_scope')}: {cfg['bookkeeping_declared'][scope_key]})")
             continue
         mf = row["model_file"]
-        if mf is None:
-            entry = {"table": row["table"], "model_file": None, "module": None, "status": "no-model"}
-        else:
-            assert mf in fileset, mf
-            mod = module_of(mf)
-            entry = {"table": row["table"], "model_file": mf, "module": mod,
-                     "status": status_for(mod, residual)}
+        assert mf is None or mf in fileset, mf
+        # Ownership chain (Amendment 8). No adapter has a separate mapping
+        # declaration (step 2), so the narrow reading is step 1 alone.
+        steps = [("entity-class", mf), ("schema-declaration", row.get("declared_in"))]
+        mod, status, basis, conflicts = owner(steps, module_of, residual)
+        entry = {"table": row["table"], "model_file": mf, "module": mod,
+                 "status": status, "owner_basis": basis}
         if "model_files" in row:
             entry["model_files"] = row["model_files"]
-        if "declared_in" in row:
+        if "schema_scope" in row:
             entry["schema_scope"] = row["schema_scope"]
+        if "declared_in" in row:
             entry["declared_in"] = row["declared_in"]
             entry["declared_in_module"] = module_of(row["declared_in"])
         tables.append(entry)
+        narrow.append(owner(steps[:1], module_of, residual))
+        owner_conflicts += [{"table": row["table"], "module": mod, "other_module": m,
+                             "other_basis": b} for m, b in conflicts]
 
     count = {s: sum(1 for t in tables if t["status"] == s)
              for s in ("named", "residual", "no-model", "unmapped")}
     total = len(tables)
     assert total == sum(count.values())
+    owners = [t["module"] for t in tables if t["status"] == "named"]
+    owners_narrow = [m for m, status, _, _ in narrow if status == "named"]
+    dominant = [m for m in sorted(set(owners)) if owners.count(m) * 2 > len(owners)]
     ownership = {
         "relational_schema": relational,
         "schema_source": source,
@@ -479,7 +522,13 @@ def run(repo):
         "no_model": count["no-model"],
         "unmapped": count["unmapped"],
         "owned_share": round(count["named"] / total, 4) if total else 0.0,
-        "owning_modules": len({t["module"] for t in tables if t["status"] == "named"}),
+        "owning_modules": len(set(owners)),
+        "owned_named_narrow": len(owners_narrow),
+        "owned_share_narrow": round(len(owners_narrow) / total, 4) if total else 0.0,
+        "owning_modules_narrow": len(set(owners_narrow)),
+        "owner_conflicts": len({c["table"] for c in owner_conflicts}),
+        "owner_conflict_tables": owner_conflicts,
+        "dominant_owner": dominant[0] if dominant else None,
         "excluded_bookkeeping": excluded_bookkeeping,
         "tables": tables,
     }
@@ -530,9 +579,22 @@ def self_check():
         ("m/2.js", "exports.up = async k => { await k.schema.renameTable('a', 'c');"
                    " await k.raw('DROP TABLE IF EXISTS b'); /* createTable('z') */ };"),
     ])
-    assert live == {"c": "m/2.js"}, live
+    assert live == {"c": "m/1.js"}, live  # the creating migration, not the rename
     assert status_for(None, "r") == "unmapped" and status_for("r", "r") == "residual" \
         and status_for("x", "r") == "named"
+    # Ownership chain (Amendment 8): files under a/ and b/ are named modules, r/ is
+    # the residual, anything else is in no module.
+    def mod(path):
+        return path.split("/")[0] if path[:2] in ("a/", "b/", "r/") else None
+    def chain(model, declared):
+        return owner([("entity-class", model), ("schema-declaration", declared)], mod, "r")
+    assert chain("a/m.js", "b/s.js") == ("a", "named", "entity-class", [("b", "schema-declaration")])
+    assert chain("a/m.js", "a/s.js") == ("a", "named", "entity-class", [])
+    assert chain(None, "b/1_create.js") == ("b", "named", "schema-declaration", [])
+    assert chain("r/m.js", "b/s.js") == ("b", "named", "schema-declaration", [])
+    assert chain("x/m.js", "r/s.js") == (None, "unmapped", None, [])
+    assert chain(None, "r/s.js") == ("r", "residual", None, [])
+    assert chain(None, None) == (None, "no-model", None, [])
     print("self-check ok")
 
 

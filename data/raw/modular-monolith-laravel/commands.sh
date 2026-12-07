@@ -109,3 +109,7 @@ EOF
 #    PHP files per module 17 / 36 / 7 / 8 / 18, as in data/module-maps/modular-monolith-laravel.md
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_php.py --selftest
+python3.13 scripts/smells_gate_php.py modular-monolith-laravel   # -> data/raw/modular-monolith-laravel/smells/gate.json

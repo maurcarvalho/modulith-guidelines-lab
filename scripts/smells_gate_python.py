@@ -18,6 +18,12 @@ Table list source: the mapping declarations, parsed with the `ast` module.
     repository, status `no-model`.
   - SQLAlchemy: a top-level class with `__tablename__` and no `__abstract__`.
 
+Table owner: the ownership chain of rulebook Amendment 8. Step 1 is the module
+of the model file. Step 2 (a separate mapping declaration) has no form in this
+ecosystem. Step 3 is the module of the file that creates the table: the Django
+migration (replayed by name in dependency order), else an Alembic
+`op.create_table` call, else a `.sql` file with CREATE TABLE.
+
 Usage:
   python3.13 scripts/smells_gate_python.py <repo>     # writes data/raw/<repo>/smells/gate.json
   python3.13 scripts/smells_gate_python.py --selftest
@@ -471,6 +477,189 @@ def star_closure(idx, path):
     return sorted(set(seen) - {path})
 
 
+CREATE_RE = re.compile(r'CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([\w."]+)', re.I)
+ALEMBIC_RE = re.compile(r'op\.create_table\(\s*[\'"](\w+)[\'"]')
+
+
+def sql_tables(text):
+    """Names after CREATE TABLE, unquoted, without a schema prefix."""
+    return [t.replace('"', "").rpartition(".")[2] for t in CREATE_RE.findall(text)]
+
+
+def op_arg(call, i, kw):
+    for k in call.keywords:
+        if k.arg == kw:
+            return k.value
+    return call.args[i] if len(call.args) > i else None
+
+
+def flat_ops(node, db=True, state=True):
+    """Operation calls of a migration in listed order, each with whether it
+    touches the database and the model state (SeparateDatabaseAndState)."""
+    if isinstance(node, (ast.List, ast.Tuple)):
+        for e in node.elts:
+            yield from flat_ops(e, db, state)
+    elif isinstance(node, ast.BinOp):
+        yield from flat_ops(node.left, db, state)
+        yield from flat_ops(node.right, db, state)
+    elif isinstance(node, ast.Call):
+        name = (expr_dotted(node.func) or [""])[-1]
+        if name == "SeparateDatabaseAndState":
+            yield from flat_ops(op_arg(node, 0, "database_operations"), db, False)
+            yield from flat_ops(op_arg(node, 1, "state_operations"), False, state)
+        else:
+            yield name, node, db, state
+
+
+def auto_m2m(node):
+    """[db_table or None] for a many-to-many field with no `through`, else None."""
+    if not isinstance(node, ast.Call):
+        return None
+    fn = expr_dotted(node.func)
+    kws = {k.arg: k.value for k in node.keywords}
+    if not fn or not fn[-1].endswith("ManyToManyField") or "through" in kws:
+        return None
+    return [const_str(kws.get("db_table"))]
+
+
+def migration_creators(migs, configs):
+    """Table name -> path of the Django migration that creates the table
+    (rulebook Amendment 8, step 3). `migs` is [(path, ast tree)]. Migrations
+    are replayed in dependency order; only create, rename, delete, and table
+    name operations are read. A migration with `replaces` stands in for the
+    files it replaces, as on a fresh database. A table created in one app and
+    adopted by another through a state-only operation keeps its first file."""
+    info = {}  # (app label, migration name) -> (path, class attributes)
+    for path, tree in migs:
+        parts = path[:-3].split("/")
+        cls = next((n for n in tree.body
+                    if isinstance(n, ast.ClassDef) and n.name == "Migration"), None)
+        if cls is None or len(parts) < 3 or parts[-2] != "migrations":
+            continue
+        attrs = {n.targets[0].id: n.value for n in cls.body
+                 if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)}
+        info[(configs.get(".".join(parts[:-2])) or parts[-3], parts[-1])] = (path, attrs)
+
+    def pairs(node):
+        return [(const_str(e.elts[0]), const_str(e.elts[1])) for e in getattr(node, "elts", [])
+                if isinstance(e, ast.Tuple) and len(e.elts) == 2]
+
+    alias = {}
+    for mid in sorted(info):
+        for old in pairs(info[mid][1].get("replaces")):
+            alias[old] = mid
+    for old in alias:
+        info.pop(old, None)
+
+    def target(dep):
+        for _ in range(12):
+            dep = alias.get(dep, dep)
+        return dep
+
+    deps = {mid: {target(d) for d in pairs(attrs.get("dependencies"))} & info.keys() - {mid}
+            for mid, (_, attrs) in info.items()}
+    done, order = set(), []
+    while deps:
+        ready = sorted(m for m in deps if deps[m] <= done) or sorted(deps)[:1]  # cycle: by name
+        for m in ready:
+            del deps[m]
+        done.update(ready)
+        order += ready
+
+    # (label, model) -> {"table": explicit name, "file": creating file,
+    #                    "m2m": {field: [explicit name, creating file]}}
+    models, orphans = {}, {}
+
+    def names(key, obj):
+        t = obj["table"] or "_".join(key)
+        return [(t, obj["file"])] + [(n or f"{t}_{f}", p) for f, (n, p) in obj["m2m"].items()]
+
+    for mid in order:
+        path, attrs = info[mid]
+        for name, call, db, state in flat_ops(attrs.get("operations")):
+            if name == "RunSQL":
+                for sub in ast.walk(op_arg(call, 0, "sql") or ast.Pass()) if db else ():
+                    for t in sql_tables(const_str(sub) or ""):
+                        orphans.setdefault(t, path)
+                continue
+            first = "model_name" if name.endswith("Field") else \
+                "old_name" if name == "RenameModel" else "name"
+            key = (mid[0], (const_str(op_arg(call, 0, first)) or "").lower())
+            second = const_str(op_arg(call, 1, "name" if name != "RenameField" else "old_name"))
+            if name == "CreateModel":
+                opts = op_arg(call, 2, "options")
+                o = dict(zip(map(const_str, opts.keys), opts.values)) \
+                    if isinstance(opts, ast.Dict) else {}
+                real = not any(isinstance(o.get(k), ast.Constant) and o[k].value is v
+                               for k, v in (("proxy", True), ("managed", False)))
+                obj = {"table": const_str(o.get("db_table")),
+                       "file": path if db and real else None, "m2m": {}}
+                for e in getattr(op_arg(call, 1, "fields"), "elts", []):
+                    if isinstance(e, ast.Tuple) and len(e.elts) == 2 and auto_m2m(e.elts[1]):
+                        obj["m2m"][const_str(e.elts[0])] = auto_m2m(e.elts[1]) + [obj["file"]]
+                if state:
+                    models[key] = obj
+                else:
+                    orphans.update((t, p) for t, p in names(key, obj) if p)
+            elif not state:
+                continue
+            elif name == "DeleteModel":
+                obj = models.pop(key, None)
+                if obj and not db:  # the table stays in the database
+                    orphans.update((t, p) for t, p in names(key, obj) if p)
+            elif key not in models:
+                continue
+            elif name == "RenameModel":
+                models[(mid[0], (const_str(op_arg(call, 1, "new_name")) or "").lower())] = \
+                    models.pop(key)
+            elif name == "AlterModelTable":
+                models[key]["table"] = const_str(op_arg(call, 1, "table"))
+            elif name == "AddField" and auto_m2m(op_arg(call, 2, "field")):
+                models[key]["m2m"][second] = \
+                    auto_m2m(op_arg(call, 2, "field")) + [path if db else None]
+            elif name == "RemoveField":
+                models[key]["m2m"].pop(second, None)
+            elif name == "RenameField" and second in models[key]["m2m"]:
+                models[key]["m2m"][const_str(op_arg(call, 2, "new_name"))] = \
+                    models[key]["m2m"].pop(second)
+
+    out = dict(orphans)
+    for key, obj in models.items():
+        out.update((t, p) for t, p in names(key, obj) if p)
+    return out
+
+
+def apply_chain(rows, creators, owner, named):
+    """Ownership chain of rulebook Amendment 8 on rows that carry the result of
+    step 1. Step 2 has no form in this ecosystem. Returns the conflict list."""
+    def norm(s):
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+
+    conflicts = []
+    for r in rows:
+        r["owner_basis"] = "entity-class" if r["status"] == "named" else None
+        decl = creators.get(r["table"])
+        found = owner(decl) if decl else None
+        if decl:
+            r["declared_in"], r["declared_in_module"] = decl, found["module"]
+        elif "." in r["table"]:  # named database schema, no declaring file
+            same = [n for n in named if norm(n) == norm(r["table"].split(".")[0])]
+            if len(same) == 1:
+                found = {"module": same[0], "status": "named"}
+        if not found:
+            continue
+        if r["status"] == "named":
+            if found["status"] == "named" and found["module"] != r["module"]:
+                conflicts.append({"table": r["table"], "module": r["module"],
+                                  "other_module": found["module"],
+                                  "other_basis": "schema-declaration"})
+        elif found["status"] == "named":
+            r.update(found, owner_basis="schema-declaration")
+        elif r["status"] == "no-model":  # earliest step that found a file
+            r.update(found)
+    return conflicts
+
+
 def run(repo):
     cfg = ADAPTERS[repo]
     repo_dir = os.path.join("workdir", repo)
@@ -509,11 +698,22 @@ def run(repo):
     caveats = list(cfg["caveats"])
     test_globs = TEST_GLOBS + cfg["extra_test_globs"]
     parsed, test_parsed, syntax_errors, syntax_error_models = [], [], [], []
+    migs, creators = [], {}  # Amendment 8 step 3: migrations, then table -> creating file
     for path in files:
-        if not path.endswith(".py") or any_glob(path, SKIP_GLOBS):
+        if not path.endswith(".py"):
             continue
         is_test = any_glob(path, test_globs)
+        if any_glob(path, SKIP_GLOBS):
+            if not is_test:
+                try:
+                    migs.append((path, ast.parse(read(path))))
+                except SyntaxError:
+                    syntax_errors.append(path)
+            continue
         text = read(path)
+        if not is_test:
+            for t in ALEMBIC_RE.findall(text):
+                creators.setdefault(t, path)
         # cheap prefilter for test files: only class-bearing files matter
         if is_test and "Model" not in text and "__tablename__" not in text:
             continue
@@ -617,6 +817,41 @@ def run(repo):
     assert total == sum(count.values())
     owning = sorted({r["module"] for r in rows if r["status"] == "named"})
     evidence = sorted({r["model_file"] for r in rows if r["model_file"]})
+    # `count` and `owning` above are the narrow reading (steps 1 and 2).
+
+    # Amendment 8 step 3: Django migration, else Alembic, else a .sql file.
+    creators = {**creators, **migration_creators(migs, configs)}
+    for path in files:
+        if path.endswith(".sql") and not any_glob(path, test_globs):
+            for t in sql_tables(read(path)):
+                creators.setdefault(t, path)
+    conflicts = apply_chain(rows, creators, owner, [n for n in mm["modules"] if n != residual])
+    full = {s: sum(1 for r in rows if r["status"] == s)
+            for s in ("named", "residual", "no-model", "unmapped")}
+    assert total == sum(full.values())
+    by_owner = {}
+    for r in rows:
+        if r["status"] == "named":
+            by_owner[r["module"]] = by_owner.get(r["module"], 0) + 1
+    dominant = next((n for n in sorted(by_owner) if by_owner[n] * 2 > full["named"]), None)
+    declared = [r for r in rows if r.get("declared_in")]
+    if total:
+        where = {k: sum(1 for r in declared if owner(r["declared_in"])["status"] == k)
+                 for k in ("named", "residual", "unmapped")}
+        caveats.append(
+            "Ownership chain (rulebook Amendment 8). Step 2 has no form here: the model class "
+            "is the mapping declaration. Step 3 reads no declarative schema file (none exists "
+            "in this ecosystem) and takes the file that creates the table: the Django "
+            "migration, else an Alembic op.create_table call, else a .sql file with CREATE "
+            f"TABLE. A creating file was found for {len(declared)} of {total} tables: "
+            f"{where['named']} in a named module, {where['residual']} in the residual, "
+            f"{where['unmapped']} outside every module under the frozen matcher. A file the "
+            "frozen map excludes (for example a migrations directory) is outside every module, "
+            "so step 3 is skipped for it; this is the literal reading of the amendment. "
+            "Django migrations are replayed statically in dependency order; a migration with "
+            "`replaces` stands in for the files it replaces; operations built at run time are "
+            "not seen. The named-database-schema clause applies only to a table name with a "
+            "schema prefix and no creating file.")
 
     # The values above use the frozen map's matcher. The path-aware first-match
     # reading is reported for comparison only.
@@ -636,7 +871,7 @@ def run(repo):
             "Glob dialect: module assignment uses the matcher the frozen map was measured with "
             "(rulebook Amendment 1). Under a path-aware first-match reading "
             "of the same globs in the same order (`*` stays in one segment, `**/` spans zero or "
-            f"more directories) the values would be owned_named={alt['named']}, "
+            f"more directories) the narrow-reading values would be owned_named={alt['named']}, "
             f"residual={alt['residual']}, unmapped={alt['unmapped']}, "
             f"owned_share={round(alt['named'] / total, 4)}, owning_modules={len(alt_owning)}"
             + (" (identical)." if same else
@@ -738,10 +973,15 @@ def run(repo):
             "relational_schema": total > 0,
             "schema_source": ("mapping declarations: " + " + ".join(sorted(orms))) if total else "none",
             "evidence": evidence,
-            "tables_total": total, "owned_named": count["named"], "residual": count["residual"],
-            "no_model": count["no-model"], "unmapped": count["unmapped"],
-            "owned_share": round(count["named"] / total, 4) if total else 0.0,
-            "owning_modules": len(owning),
+            "tables_total": total, "owned_named": full["named"], "residual": full["residual"],
+            "no_model": full["no-model"], "unmapped": full["unmapped"],
+            "owned_share": round(full["named"] / total, 4) if total else 0.0,
+            "owning_modules": len(by_owner),
+            "owned_named_narrow": count["named"],
+            "owned_share_narrow": round(count["named"] / total, 4) if total else 0.0,
+            "owning_modules_narrow": len(owning),
+            "owner_conflicts": len(conflicts), "owner_conflict_tables": conflicts,
+            "dominant_owner": dominant,
             "excluded_bookkeeping": bookkeeping,
             "tables": rows,
         },
@@ -757,7 +997,9 @@ def run(repo):
     t = gate["table_ownership"]
     print(f"{repo}: tables={total} named={t['owned_named']} residual={t['residual']} "
           f"no_model={t['no_model']} unmapped={t['unmapped']} share={t['owned_share']} "
-          f"owning_modules={t['owning_modules']} shell_files={len(shell_paths)} loc={loc}")
+          f"owning_modules={t['owning_modules']} narrow={t['owned_named_narrow']}/"
+          f"{t['owning_modules_narrow']} conflicts={t['owner_conflicts']} "
+          f"dominant={t['dominant_owner']} shell_files={len(shell_paths)} loc={loc}")
 
 
 def selftest():
@@ -808,6 +1050,68 @@ def selftest():
     assert default_app_label("app.models", {}) == ("app", "models-package")
     assert default_app_label("a.b.models.x", {"a.b": "lbl"}) == ("lbl", "appconfig")
     assert loc_of("# c\n\nx = 1\n  # d\ny = 2\n") == 2
+    # Amendment 8 step 3: creating migration, rename, state-only adoption, chain
+    mig = {
+        "shop/migrations/0002_rename.py": (
+            "class Migration(migrations.Migration):\n"
+            "    dependencies = [('shop', '0001_initial')]\n"
+            "    operations = [migrations.RenameModel(old_name='Order', new_name='Purchase'),\n"
+            "        migrations.AlterField('purchase', 'x', models.IntegerField())]\n"),
+        "shop/migrations/0001_initial.py": (
+            "class Migration(migrations.Migration):\n"
+            "    dependencies = []\n"
+            "    operations = [migrations.CreateModel(name='Order', fields=[\n"
+            "        ('tags', models.ManyToManyField(to='x')),\n"
+            "        ('via', models.ManyToManyField(to='x', through='shop.B'))]),\n"
+            "        migrations.RunSQL('CREATE TABLE IF NOT EXISTS \"raw_t\" (id int)')]\n"),
+        "shop/migrations/0003_adopt.py": (
+            "class Migration(migrations.Migration):\n"
+            "    dependencies = [('shop', '0002_rename'), ('legacy', '0002_drop')]\n"
+            "    operations = [migrations.SeparateDatabaseAndState(state_operations=[\n"
+            "        migrations.CreateModel(name='Item', fields=[],\n"
+            "                               options={'db_table': 'legacy_item'})])]\n"),
+        "legacy/migrations/0001_initial.py": (
+            "class Migration(migrations.Migration):\n"
+            "    operations = [migrations.CreateModel('Item', []),\n"
+            "                  migrations.CreateModel('Gone', [])]\n"),
+        "legacy/migrations/0002_drop.py": (
+            "class Migration(migrations.Migration):\n"
+            "    dependencies = [('legacy', '0001_initial')]\n"
+            "    operations = [migrations.DeleteModel('Gone'),\n"
+            "        migrations.SeparateDatabaseAndState(\n"
+            "            state_operations=[migrations.DeleteModel('Item')])]\n"),
+    }
+    made = migration_creators([(p, ast.parse(t)) for p, t in mig.items()], {})
+    assert made == {
+        "shop_purchase": "shop/migrations/0001_initial.py",
+        "shop_purchase_tags": "shop/migrations/0001_initial.py",
+        "raw_t": "shop/migrations/0001_initial.py",
+        "legacy_item": "legacy/migrations/0001_initial.py"}, made
+
+    def own(path):
+        mod = {"shop": "shop", "legacy": "legacy", "core": "rest"}.get(path.split("/")[0])
+        return {"module": mod, "status": "unmapped" if mod is None
+                else "residual" if mod == "rest" else "named"}
+    rows = [
+        {"table": "shop_purchase", **own("core/models.py")},        # residual, step 3 names shop
+        {"table": "shop_purchase_tags", "module": None, "status": "no-model"},
+        {"table": "legacy_item", **own("shop/models.py")},          # conflict, step 1 stands
+        {"table": "raw_t", "module": None, "status": "no-model"},
+        {"table": "x_y", "module": None, "status": "no-model"},     # creating file unmapped
+        {"table": "nothing", "module": None, "status": "no-model"},
+        {"table": "le-gacy.z", "module": None, "status": "no-model"},  # named database schema
+    ]
+    made["x_y"] = "vendor/migrations/0001_initial.py"
+    conflicts = apply_chain(rows, made, own, ["shop", "legacy"])
+    assert [(r["module"], r["status"], r["owner_basis"]) for r in rows] == [
+        ("shop", "named", "schema-declaration"), ("shop", "named", "schema-declaration"),
+        ("shop", "named", "entity-class"), ("shop", "named", "schema-declaration"),
+        (None, "unmapped", None), (None, "no-model", None),
+        ("legacy", "named", "schema-declaration")], rows
+    assert conflicts == [{"table": "legacy_item", "module": "shop", "other_module": "legacy",
+                          "other_basis": "schema-declaration"}]
+    assert rows[2]["declared_in_module"] == "legacy" and "declared_in" not in rows[5]
+    assert sql_tables('create table if not exists public."a_b" (') == ["a_b"]
     print("selftest ok")
 
 

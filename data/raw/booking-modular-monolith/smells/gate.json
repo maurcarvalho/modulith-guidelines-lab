@@ -27,6 +27,12 @@
   "unmapped": 0,
   "owned_share": 1.0,
   "owning_modules": 4,
+  "owned_named_narrow": 13,
+  "owned_share_narrow": 1.0,
+  "owning_modules_narrow": 4,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": "Identity",
   "excluded_bookkeeping": [],
   "tables": [
    {
@@ -35,7 +41,9 @@
     "module": "Flight",
     "status": "named",
     "mapping_file": "src/Modules/Flight/src/Data/Configurations/AircraftConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Modules/Flight/src/Data/Migrations/20230611230948_initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "Airport",
@@ -43,7 +51,9 @@
     "module": "Flight",
     "status": "named",
     "mapping_file": "src/Modules/Flight/src/Data/Configurations/AirportConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Modules/Flight/src/Data/Migrations/20230611230948_initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "Flight",
@@ -51,7 +61,9 @@
     "module": "Flight",
     "status": "named",
     "mapping_file": "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Modules/Flight/src/Data/Migrations/20230611230948_initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "Passenger",
@@ -59,7 +71,9 @@
     "module": "Passenger",
     "status": "named",
     "mapping_file": "src/Modules/Passenger/src/Data/Configurations/PassengerConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Modules/Passenger/src/Data/Migrations/20230611213031_initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "PersistMessage",
@@ -91,7 +105,9 @@
     "module": "Flight",
     "status": "named",
     "mapping_file": "src/Modules/Flight/src/Data/Configurations/SeatConfiguration.cs",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "src/Modules/Flight/src/Data/Migrations/20230611230948_initial.cs",
+    "declared_in_module": null
    },
    {
     "table": "User",
@@ -157,7 +173,10 @@
   "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
   "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 13, \"owned_named\": 13, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 4}.",
   "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 6 files. Their tables are not in the table list, as in the other adapters of this script.",
+  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the first Entity Framework migration, in path order, with a CreateTable call for it (12 calls read, migration files that the frozen map excludes included). A call is matched to a table by schema and name, else by name alone when every call with that name has one schema, compared in lowercase with separators removed; table names that are not literals cannot match. Tables with no creating migration found: 8 (PersistMessage, Role, RoleClaim, User, UserClaim, UserLogin, UserRole, UserToken). The database schema of a table is the first part of a schema.table name of two plain words; it is compared with the module names only when no declaring file exists.",
   "Table list source: no SQL schema dump is kept. The repository keeps 3 Entity Framework model snapshot files (*ModelSnapshot.cs), generated C# that the migration tool maintains. They are read as part of the migrations (third source), not as a schema dump (first source), so the mapping declarations (second source) are the table list. Whether a model snapshot is a `schema dump` is ambiguous in the rulebook.",
+  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is the step 3 file takes the status of that file (residual or unmapped).",
+  "Ownership chain, reading of step 3: its sources are taken literally as `the first of these that exists`. The first source that has a file for the table decides, and when that file is outside every named module the step is skipped; a later source (a creating migration, the database schema name) is not tried. Alternative, not used for the gate: the first source that gives a named module decides: {\"tables_total\": 13, \"owned_named\": 13, \"residual\": 0, \"no_model\": 0, \"unmapped\": 0, \"owned_share\": 1.0, \"owning_modules\": 4}, owner conflicts 0.",
   "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 0 files, 0 lines. Shell files outside every named module: 0 files, 0 lines.",
   "Not counted as shell: src/Aspire/src/AppHost/ (the development-time orchestration host): 1 Program.cs or Startup.cs files, 280 lines.",
   "Not counted as shell: src/Aspire/src/ServiceDefaults/ (a shared defaults library, not a host): 0 Program.cs or Startup.cs files, 0 lines.",

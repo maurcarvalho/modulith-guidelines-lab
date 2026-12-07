@@ -90,3 +90,7 @@ git -C workdir/modular-monolith-with-ddd ls-tree -r --name-only HEAD src/API    
 python3.13 scripts/smells_gate_dotnet_elixir.py modular-monolith-with-ddd   # writes data/raw/modular-monolith-with-ddd/smells/gate.json
 
 # rerun 2026-12-06 after Amendments 5 and 6 (analysis/SMELL-RULEBOOKS.md): same gate commands as above; output unchanged unless the amendment text says otherwise
+
+# rerun 2026-12-07 under Amendment 8 (ownership chain)
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
+python3.13 scripts/smells_gate_dotnet_elixir.py modular-monolith-with-ddd

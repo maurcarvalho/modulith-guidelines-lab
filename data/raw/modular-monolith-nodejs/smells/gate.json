@@ -20,6 +20,67 @@
   "unmapped": 0,
   "owned_share": 1.0,
   "owning_modules": 4,
+  "owned_named_narrow": 9,
+  "owned_share_narrow": 1.0,
+  "owning_modules_narrow": 4,
+  "owner_conflicts": 9,
+  "owner_conflict_tables": [
+   {
+    "table": "BookableCouch",
+    "module": "booking",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "Booking",
+    "module": "booking",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "BookingCancellation",
+    "module": "booking",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "BookingReview",
+    "module": "review",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "Couch",
+    "module": "couch",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "CouchBookingRequest",
+    "module": "booking",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "Profile",
+    "module": "user",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "ReviewDetails",
+    "module": "review",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   },
+   {
+    "table": "User",
+    "module": "user",
+    "other_module": "app",
+    "other_basis": "schema-declaration"
+   }
+  ],
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "mikro_orm_migrations (MikroORM migration history table; src/app/travelhoop/src/config/db-config.ts)"
   ],
@@ -28,55 +89,82 @@
     "table": "BookableCouch",
     "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/bookable-couch.entity.ts",
     "module": "booking",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "Booking",
     "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/booking.ts",
     "module": "booking",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "BookingCancellation",
     "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/booking-cancellation.entity.ts",
     "module": "booking",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "BookingReview",
     "model_file": "src/modules/review/src/core/entities/booking-review.ts",
     "module": "review",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210604132200.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "Couch",
     "model_file": "src/modules/couch/src/core/entities/couch.ts",
     "module": "couch",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "CouchBookingRequest",
     "model_file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/couch-booking-request.entity.ts",
     "module": "booking",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "Profile",
     "model_file": "src/modules/user/src/core/entities/profile.ts",
     "module": "user",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "ReviewDetails",
     "model_file": "src/modules/review/src/core/entities/review-details.ts",
     "module": "review",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210604132200.ts",
+    "declared_in_module": "app"
    },
    {
     "table": "User",
     "model_file": "src/modules/user/src/core/entities/user.ts",
     "module": "user",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+    "declared_in_module": "app"
    }
   ]
  },
@@ -101,6 +189,8 @@
   "Pivot tables of many-to-many relations are not derived by the reader; a file with such a relation would be listed as an unresolved declaration. None was found.",
   "Shell: the frozen map has no residual; every shell file is inside the named module 'app' or 'scheduler' and is shell by location (Amendment 2).",
   "Ambiguity (root application module): only files at the named locations of the Node and TypeScript row were counted. container.ts and module.loader.ts of src/app/travelhoop also assemble the application (dependency container, run-time module discovery) but are not a server entry file, a root application module file, a package index, or a root router file, and were not counted. There is no separate root router file; each module mounts its own router through app.ts.",
-  "Ambiguity (empty file): src/app/scheduler/src/index.ts is the index.ts of the scheduler deployable and is an empty file at the pinned SHA. It is counted by location and adds 0 lines of code; without it the shell is 2 files with the same lines of code. The scheduler is started by cron on src/app/scheduler/src/jobs/finish-bookings.job.ts, which is not at a designated location and was not counted."
+  "Ambiguity (empty file): src/app/scheduler/src/index.ts is the index.ts of the scheduler deployable and is an empty file at the pinned SHA. It is counted by location and adds 0 lines of code; without it the shell is 2 files with the same lines of code. The scheduler is started by cron on src/app/scheduler/src/jobs/finish-bookings.job.ts, which is not at a designated location and was not counted.",
+  "Ownership chain (Amendment 8). Step 1 is the file this script already read as the declaration of the table's model, entity, or schema object. Step 2 finds no file: no declaration here binds a table to a class from a file other than the one step 1 reads. Step 3 reads, in order: the declaration that puts a table without a class in the table list (a @JoinTable decorator, or the schema object whose relation or component attribute makes the framework derive the link table), read as the declarative schema file of the rulebook because it is the only file in the repository that declares that table; then the earliest migration that creates the table; then the database schema name. The file step 1 reads is not offered again at step 3.",
+  "Ownership chain: 4 migration files read (src/app/travelhoop/src/migrations/*); 0 creation statements name the table through an expression the reader does not resolve and are skipped. A migration that creates a table the list does not hold (a dropped or temporary table) is not used."
  ]
 }

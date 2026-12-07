@@ -11,695 +11,1043 @@
   "tables_total": 114,
   "owned_named": 8,
   "residual": 100,
-  "no_model": 6,
-  "unmapped": 0,
+  "no_model": 0,
+  "unmapped": 6,
   "owned_share": 0.0702,
   "owning_modules": 4,
+  "owned_named_narrow": 8,
+  "owned_share_narrow": 0.0702,
+  "owning_modules_narrow": 4,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": "fasp",
   "excluded_bookkeeping": [],
   "tables": [
    {
     "table": "account_aliases",
     "model_file": "app/models/account_alias.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190915194355_create_account_aliases.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_conversations",
     "model_file": "app/models/account_conversation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180929222014_create_account_conversations.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_deletion_requests",
     "model_file": "app/models/account_deletion_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200908193330_create_account_deletion_requests.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_domain_blocks",
     "model_file": "app/models/account_domain_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170424003227_create_account_domain_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_migrations",
     "model_file": "app/models/account_migration.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190914202517_create_account_migrations.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_moderation_notes",
     "model_file": "app/models/account_moderation_note.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20171005102658_create_account_moderation_notes.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_notes",
     "model_file": "app/models/account_note.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200628133322_create_account_notes.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_pins",
     "model_file": "app/models/account_pin.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180808175627_create_account_pins.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_relationship_severance_events",
     "model_file": "app/models/account_relationship_severance_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240320140159_create_account_relationship_severance_events.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_stats",
     "model_file": "app/models/account_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181116165755_create_account_stats.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_statuses_cleanup_policies",
     "model_file": "app/models/account_statuses_cleanup_policy.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210722120340_create_account_statuses_cleanup_policies.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_warning_presets",
     "model_file": "app/models/account_warning_preset.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181213185533_create_account_warning_presets.rb",
+    "declared_in_module": null
    },
    {
     "table": "account_warnings",
     "model_file": "app/models/account_warning.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181213184704_create_account_warnings.rb",
+    "declared_in_module": null
    },
    {
     "table": "accounts",
     "model_file": "app/models/account.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160220174730_create_accounts.rb",
+    "declared_in_module": null
    },
    {
     "table": "accounts_tags",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181203003808_create_accounts_tags_join_table.rb",
+    "declared_in_module": null
    },
    {
     "table": "admin_action_logs",
     "model_file": "app/models/admin/action_log.rb",
     "module": "admin",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20171119172437_create_admin_action_logs.rb",
+    "declared_in_module": null
    },
    {
     "table": "announcement_mutes",
     "model_file": "app/models/announcement_mute.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200113125135_create_announcement_mutes.rb",
+    "declared_in_module": null
    },
    {
     "table": "announcement_reactions",
     "model_file": "app/models/announcement_reaction.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200114113335_create_announcement_reactions.rb",
+    "declared_in_module": null
    },
    {
     "table": "announcements",
     "model_file": "app/models/announcement.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20191218153258_create_announcements.rb",
+    "declared_in_module": null
    },
    {
     "table": "annual_report_statuses_per_account_counts",
     "model_file": "app/models/annual_report/statuses_per_account_count.rb",
     "module": "annual_report",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20241104082851_create_annual_report_statuses_per_account_counts.rb",
+    "declared_in_module": null
    },
    {
     "table": "appeals",
     "model_file": "app/models/appeal.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220124141035_create_appeals.rb",
+    "declared_in_module": null
    },
    {
     "table": "backups",
     "model_file": "app/models/backup.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180211015820_create_backups.rb",
+    "declared_in_module": null
    },
    {
     "table": "blocks",
     "model_file": "app/models/block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161003145426_create_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "bookmarks",
     "model_file": "app/models/bookmark.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180831171112_create_bookmarks.rb",
+    "declared_in_module": null
    },
    {
     "table": "bulk_import_rows",
     "model_file": "app/models/bulk_import_row.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230330140036_create_bulk_import_rows.rb",
+    "declared_in_module": null
    },
    {
     "table": "bulk_imports",
     "model_file": "app/models/bulk_import.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230330135507_create_bulk_imports.rb",
+    "declared_in_module": null
    },
    {
     "table": "canonical_email_blocks",
     "model_file": "app/models/canonical_email_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210416200740_create_canonical_email_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "collection_items",
     "model_file": "app/models/collection_item.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251119093332_create_collection_items.rb",
+    "declared_in_module": null
    },
    {
     "table": "collection_reports",
     "model_file": "app/models/collection_report.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260212131934_create_collection_reports.rb",
+    "declared_in_module": null
    },
    {
     "table": "collections",
     "model_file": "app/models/collection.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251118115657_create_collections.rb",
+    "declared_in_module": null
    },
    {
     "table": "conversation_mutes",
     "model_file": "app/models/conversation_mute.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170508230434_create_conversation_mutes.rb",
+    "declared_in_module": null
    },
    {
     "table": "conversations",
     "model_file": "app/models/conversation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170506235850_create_conversations.rb",
+    "declared_in_module": null
    },
    {
     "table": "custom_emoji_categories",
     "model_file": "app/models/custom_emoji_category.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190627222225_create_custom_emoji_categories.rb",
+    "declared_in_module": null
    },
    {
     "table": "custom_emojis",
     "model_file": "app/models/custom_emoji.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170917153509_create_custom_emojis.rb",
+    "declared_in_module": null
    },
    {
     "table": "custom_filter_keywords",
     "model_file": "app/models/custom_filter_keyword.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220613110628_create_custom_filter_keywords.rb",
+    "declared_in_module": null
    },
    {
     "table": "custom_filter_statuses",
     "model_file": "app/models/custom_filter_status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220808101323_create_custom_filter_statuses.rb",
+    "declared_in_module": null
    },
    {
     "table": "custom_filters",
     "model_file": "app/models/custom_filter.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180628181026_create_custom_filters.rb",
+    "declared_in_module": null
    },
    {
     "table": "domain_allows",
     "model_file": "app/models/domain_allow.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190705002136_create_domain_allows.rb",
+    "declared_in_module": null
    },
    {
     "table": "domain_blocks",
     "model_file": "app/models/domain_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161009120834_create_domain_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "email_domain_blocks",
     "model_file": "app/models/email_domain_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170928082043_create_email_domain_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "email_subscriptions",
     "model_file": "app/models/email_subscription.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260311212130_create_email_subscriptions.rb",
+    "declared_in_module": null
    },
    {
     "table": "fasp_backfill_requests",
     "model_file": "app/models/fasp/backfill_request.rb",
     "module": "fasp",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20250103131909_create_fasp_backfill_requests.rb",
+    "declared_in_module": null
    },
    {
     "table": "fasp_debug_callbacks",
     "model_file": "app/models/fasp/debug_callback.rb",
     "module": "fasp",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20241206131513_create_fasp_debug_callbacks.rb",
+    "declared_in_module": null
    },
    {
     "table": "fasp_follow_recommendations",
     "model_file": "app/models/fasp/follow_recommendation.rb",
     "module": "fasp",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20250627132728_create_fasp_follow_recommendations.rb",
+    "declared_in_module": null
    },
    {
     "table": "fasp_providers",
     "model_file": "app/models/fasp/provider.rb",
     "module": "fasp",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20241205103523_create_fasp_providers.rb",
+    "declared_in_module": null
    },
    {
     "table": "fasp_subscriptions",
     "model_file": "app/models/fasp/subscription.rb",
     "module": "fasp",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20241213130230_create_fasp_subscriptions.rb",
+    "declared_in_module": null
    },
    {
     "table": "favourites",
     "model_file": "app/models/favourite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160223171800_create_favourites.rb",
+    "declared_in_module": null
    },
    {
     "table": "featured_tags",
     "model_file": "app/models/featured_tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190203180359_create_featured_tags.rb",
+    "declared_in_module": null
    },
    {
     "table": "follow_recommendation_mutes",
     "model_file": "app/models/follow_recommendation_mute.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20231211234923_create_follow_recommendation_mutes.rb",
+    "declared_in_module": null
    },
    {
     "table": "follow_recommendation_suppressions",
     "model_file": "app/models/follow_recommendation_suppression.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210324171613_create_follow_recommendation_suppressions.rb",
+    "declared_in_module": null
    },
    {
     "table": "follow_requests",
     "model_file": "app/models/follow_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161222204147_create_follow_requests.rb",
+    "declared_in_module": null
    },
    {
     "table": "follows",
     "model_file": "app/models/follow.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160221003621_create_follows.rb",
+    "declared_in_module": null
    },
    {
     "table": "generated_annual_reports",
     "model_file": "app/models/generated_annual_report.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240111033014_create_generated_annual_reports.rb",
+    "declared_in_module": null
    },
    {
     "table": "identities",
     "model_file": "app/models/identity.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180204034416_create_identities.rb",
+    "declared_in_module": null
    },
    {
     "table": "instance_moderation_notes",
     "model_file": "app/models/instance_moderation_note.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250328153843_create_instance_moderation_notes.rb",
+    "declared_in_module": null
    },
    {
     "table": "invites",
     "model_file": "app/models/invite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20171125024930_create_invites.rb",
+    "declared_in_module": null
    },
    {
     "table": "ip_blocks",
     "model_file": "app/models/ip_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20201008202037_create_ip_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "keypairs",
     "model_file": "app/models/keypair.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260323105645_create_keypairs.rb",
+    "declared_in_module": null
    },
    {
     "table": "list_accounts",
     "model_file": "app/models/list_account.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20171116161857_create_list_accounts.rb",
+    "declared_in_module": null
    },
    {
     "table": "lists",
     "model_file": "app/models/list.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20171114231651_create_lists.rb",
+    "declared_in_module": null
    },
    {
     "table": "login_activities",
     "model_file": "app/models/login_activity.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210609202149_create_login_activities.rb",
+    "declared_in_module": null
    },
    {
     "table": "markers",
     "model_file": "app/models/marker.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190904222339_create_markers.rb",
+    "declared_in_module": null
    },
    {
     "table": "media_attachments",
     "model_file": "app/models/media_attachment.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905150353_create_media_attachments.rb",
+    "declared_in_module": null
    },
    {
     "table": "mentions",
     "model_file": "app/models/mention.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160224223247_create_mentions.rb",
+    "declared_in_module": null
    },
    {
     "table": "mutes",
     "model_file": "app/models/mute.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170301222600_create_mutes.rb",
+    "declared_in_module": null
    },
    {
     "table": "notification_permissions",
     "model_file": "app/models/notification_permission.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240222193403_create_notification_permissions.rb",
+    "declared_in_module": null
    },
    {
     "table": "notification_policies",
     "model_file": "app/models/notification_policy.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240222203722_create_notification_policies.rb",
+    "declared_in_module": null
    },
    {
     "table": "notification_requests",
     "model_file": "app/models/notification_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240221195828_create_notification_requests.rb",
+    "declared_in_module": null
    },
    {
     "table": "notifications",
     "model_file": "app/models/notification.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161119211120_create_notifications.rb",
+    "declared_in_module": null
    },
    {
     "table": "oauth_access_grants",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160306172223_create_doorkeeper_tables.rb",
+    "declared_in_module": null
    },
    {
     "table": "oauth_access_tokens",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160306172223_create_doorkeeper_tables.rb",
+    "declared_in_module": null
    },
    {
     "table": "oauth_applications",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160306172223_create_doorkeeper_tables.rb",
+    "declared_in_module": null
    },
    {
     "table": "pghero_space_stats",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181007025445_create_pghero_space_stats.rb",
+    "declared_in_module": null
    },
    {
     "table": "poll_votes",
     "model_file": "app/models/poll_vote.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190225031625_create_poll_votes.rb",
+    "declared_in_module": null
    },
    {
     "table": "polls",
     "model_file": "app/models/poll.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190225031541_create_polls.rb",
+    "declared_in_module": null
    },
    {
     "table": "preview_card_providers",
     "model_file": "app/models/preview_card_provider.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20211031031021_create_preview_card_providers.rb",
+    "declared_in_module": null
    },
    {
     "table": "preview_card_trends",
     "model_file": "app/models/preview_card_trend.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20221006061337_create_preview_card_trends.rb",
+    "declared_in_module": null
    },
    {
     "table": "preview_cards",
     "model_file": "app/models/preview_card.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170901141119_truncate_preview_cards.rb",
+    "declared_in_module": null
    },
    {
     "table": "preview_cards_statuses",
     "model_file": "app/models/preview_cards_status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170901142658_create_join_table_preview_cards_statuses.rb",
+    "declared_in_module": null
    },
    {
     "table": "quotes",
     "model_file": "app/models/quote.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250411094808_create_quotes.rb",
+    "declared_in_module": null
    },
    {
     "table": "relationship_severance_events",
     "model_file": "app/models/relationship_severance_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240312100644_create_relationship_severance_events.rb",
+    "declared_in_module": null
    },
    {
     "table": "relays",
     "model_file": "app/models/relay.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180711152640_create_relays.rb",
+    "declared_in_module": null
    },
    {
     "table": "report_notes",
     "model_file": "app/models/report_note.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180402040909_create_report_notes.rb",
+    "declared_in_module": null
    },
    {
     "table": "reports",
     "model_file": "app/models/report.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170214110202_create_reports.rb",
+    "declared_in_module": null
    },
    {
     "table": "rule_translations",
     "model_file": "app/models/rule_translation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250520204643_create_rule_translations.rb",
+    "declared_in_module": null
    },
    {
     "table": "rules",
     "model_file": "app/models/rule.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210221045109_create_rules.rb",
+    "declared_in_module": null
    },
    {
     "table": "scheduled_statuses",
     "model_file": "app/models/scheduled_status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190103124649_create_scheduled_statuses.rb",
+    "declared_in_module": null
    },
    {
     "table": "session_activations",
     "model_file": "app/models/session_activation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170623152212_create_session_activations.rb",
+    "declared_in_module": null
    },
    {
     "table": "settings",
     "model_file": "app/models/setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161006213403_rails_settings_migration.rb",
+    "declared_in_module": null
    },
    {
     "table": "severed_relationships",
     "model_file": "app/models/severed_relationship.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240312105620_create_severed_relationships.rb",
+    "declared_in_module": null
    },
    {
     "table": "site_uploads",
     "model_file": "app/models/site_upload.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170913000752_create_site_uploads.rb",
+    "declared_in_module": null
    },
    {
     "table": "software_deprecations",
     "model_file": "app/models/software_deprecation.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260706143100_create_software_deprecations.rb",
+    "declared_in_module": null
    },
    {
     "table": "software_updates",
     "model_file": "app/models/software_update.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230822081029_create_software_updates.rb",
+    "declared_in_module": null
    },
    {
     "table": "status_edits",
     "model_file": "app/models/status_edit.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210908220918_create_status_edits.rb",
+    "declared_in_module": null
    },
    {
     "table": "status_pins",
     "model_file": "app/models/status_pin.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170823162448_create_status_pins.rb",
+    "declared_in_module": null
    },
    {
     "table": "status_stats",
     "model_file": "app/models/status_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180812162710_create_status_stats.rb",
+    "declared_in_module": null
    },
    {
     "table": "status_trends",
     "model_file": "app/models/status_trend.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220824233535_create_status_trends.rb",
+    "declared_in_module": null
    },
    {
     "table": "statuses",
     "model_file": "app/models/status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160220211917_create_statuses.rb",
+    "declared_in_module": null
    },
    {
     "table": "statuses_tags",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161105130633_create_statuses_tags_join_table.rb",
+    "declared_in_module": null
    },
    {
     "table": "tag_follows",
     "model_file": "app/models/tag_follow.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220714171049_create_tag_follows.rb",
+    "declared_in_module": null
    },
    {
     "table": "tag_trends",
     "model_file": "app/models/tag_trend.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20241111141355_create_tag_trends.rb",
+    "declared_in_module": null
    },
    {
     "table": "tagged_objects",
     "model_file": "app/models/tagged_object.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260319142348_create_tagged_objects.rb",
+    "declared_in_module": null
    },
    {
     "table": "tags",
     "model_file": "app/models/tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161104173623_create_tags.rb",
+    "declared_in_module": null
    },
    {
     "table": "terms_of_services",
     "model_file": "app/models/terms_of_service.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20241123224956_create_terms_of_services.rb",
+    "declared_in_module": null
    },
    {
     "table": "tombstones",
     "model_file": "app/models/tombstone.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190117114553_create_tombstones.rb",
+    "declared_in_module": null
    },
    {
     "table": "unavailable_domains",
     "model_file": "app/models/unavailable_domain.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200407201300_create_unavailable_domains.rb",
+    "declared_in_module": null
    },
    {
     "table": "user_invite_requests",
     "model_file": "app/models/user_invite_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190409054914_create_user_invite_requests.rb",
+    "declared_in_module": null
    },
    {
     "table": "user_roles",
     "model_file": "app/models/user_role.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220611210335_create_user_roles.rb",
+    "declared_in_module": null
    },
    {
     "table": "username_blocks",
     "model_file": "app/models/username_block.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250717003848_create_username_blocks.rb",
+    "declared_in_module": null
    },
    {
     "table": "users",
     "model_file": "app/models/user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160221003140_create_users.rb",
+    "declared_in_module": null
    },
    {
     "table": "web_push_subscriptions",
     "model_file": "app/models/web/push_subscription.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170713175513_create_web_push_subscriptions.rb",
+    "declared_in_module": null
    },
    {
     "table": "web_settings",
     "model_file": "app/models/web/setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170109120109_create_web_settings.rb",
+    "declared_in_module": null
    },
    {
     "table": "webauthn_credentials",
     "model_file": "app/models/webauthn_credential.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200630190240_create_webauthn_credentials.rb",
+    "declared_in_module": null
    },
    {
     "table": "webhooks",
     "model_file": "app/models/webhook.rb",
     "module": "webhooks",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "db/migrate/20220606044941_create_webhooks.rb",
+    "declared_in_module": null
    }
   ]
  },
@@ -784,6 +1132,7 @@
  },
  "script": "scripts/smells_gate_rails.py",
  "caveats": [
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 0 of 114 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "39 tables have base-class declarations in more than one file; the owner is chosen by a fixed order: under app/models/, then conventional over explicit table name, then shortest path.",
   "6 model-derived table names are absent from the table list (tableless or view-backed classes, classes over tables of another database, or naming the conventions do not capture): account_identity_proofs, account_summaries, global_follow_recommendations, information_schema.role_table_grants, instances, user_ips",

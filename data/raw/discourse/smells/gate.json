@@ -9,12 +9,18 @@
    "db/structure.sql"
   ],
   "tables_total": 341,
-  "owned_named": 118,
-  "residual": 212,
-  "no_model": 11,
+  "owned_named": 124,
+  "residual": 217,
+  "no_model": 0,
   "unmapped": 0,
-  "owned_share": 0.346,
+  "owned_share": 0.3636,
   "owning_modules": 19,
+  "owned_named_narrow": 118,
+  "owned_share_narrow": 0.346,
+  "owning_modules_narrow": 19,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "ar_internal_metadata",
    "scheduler_stats",
@@ -26,2047 +32,3048 @@
     "table": "access_control_lists",
     "model_file": "app/models/access_control_list.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260610064425_introduce_permission_acl_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ad_plugin_house_ads",
     "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/house_ad.rb",
     "module": "discourse-adplugin",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-adplugin/db/migrate/20251104121941_create_house_ads_tables.rb",
+    "declared_in_module": "discourse-adplugin"
    },
    {
     "table": "ad_plugin_house_ads_categories",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-adplugin",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-adplugin/db/migrate/20251104121941_create_house_ads_tables.rb",
+    "declared_in_module": "discourse-adplugin"
    },
    {
     "table": "ad_plugin_house_ads_groups",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-adplugin",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-adplugin/db/migrate/20251104121941_create_house_ads_tables.rb",
+    "declared_in_module": "discourse-adplugin"
    },
    {
     "table": "ad_plugin_house_ads_routes",
     "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/house_ad_route.rb",
     "module": "discourse-adplugin",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-adplugin/db/migrate/20251231190601_create_house_ads_routes_table.rb",
+    "declared_in_module": "discourse-adplugin"
    },
    {
     "table": "ad_plugin_impressions",
     "model_file": "plugins/discourse-adplugin/app/models/ad_plugin/ad_impression.rb",
     "module": "discourse-adplugin",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-adplugin/db/migrate/20251104121942_create_ad_analytics_tables.rb",
+    "declared_in_module": "discourse-adplugin"
    },
    {
     "table": "admin_dashboard_reports",
     "model_file": "app/models/admin_dashboard_report.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260511080033_create_admin_dashboard_reports.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "admin_dashboard_sections",
     "model_file": "app/models/admin_dashboard_section.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260603115200_create_admin_dashboard_sections.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "admin_notices",
     "model_file": "app/models/admin_notice.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240311015942_create_admin_notices.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ai_agent_mcp_servers",
     "model_file": "plugins/discourse-ai/app/models/ai_agent_mcp_server.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260319000001_create_ai_agent_mcp_servers.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_agents",
     "model_file": "plugins/discourse-ai/app/models/ai_agent.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20231109011155_create_ai_personas.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_api_audit_logs",
     "model_file": "plugins/discourse-ai/app/models/ai_api_audit_log.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20230424055354_create_ai_api_audit_logs.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_api_request_stats",
     "model_file": "plugins/discourse-ai/app/models/ai_api_request_stat.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20251120090500_create_ai_api_request_stats.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_artifact_key_values",
     "model_file": "plugins/discourse-ai/app/models/ai_artifact_key_value.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250607071239_create_ai_artifacts_key_values.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_artifact_versions",
     "model_file": "plugins/discourse-ai/app/models/ai_artifact_version.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241130003808_add_artifact_versions.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_artifacts",
     "model_file": "plugins/discourse-ai/app/models/ai_artifact.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241104053017_add_ai_artifacts.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_document_fragments_embeddings",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-ai",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241230153300_new_embeddings_tables.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_mcp_oauth_tokens",
     "model_file": "plugins/discourse-ai/app/models/ai_mcp_oauth_token.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260319055039_create_ai_mcp_oauth_tokens.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_mcp_servers",
     "model_file": "plugins/discourse-ai/app/models/ai_mcp_server.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260319000000_create_ai_mcp_servers.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_moderation_settings",
     "model_file": "plugins/discourse-ai/app/models/ai_moderation_setting.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241206030229_add_ai_moderation_settings.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_post_image_captions",
     "model_file": "plugins/discourse-ai/app/models/ai_post_image_caption.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260706151932_create_ai_post_image_captions.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_posts_embeddings",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-ai",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241230153300_new_embeddings_tables.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_secrets",
     "model_file": "plugins/discourse-ai/app/models/ai_secret.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260206013735_create_ai_secrets.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_spam_logs",
     "model_file": "plugins/discourse-ai/app/models/ai_spam_log.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241206051225_add_ai_spam_logs.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_summaries",
     "model_file": "plugins/discourse-ai/app/models/ai_summary.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240606151348_create_ai_summaries_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_tool_actions",
     "model_file": "plugins/discourse-ai/app/models/ai_tool_action.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260310121612_create_ai_tool_actions.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_tool_secret_bindings",
     "model_file": "plugins/discourse-ai/app/models/ai_tool_secret_binding.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260218000000_add_secret_contracts_to_ai_tools.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_tools",
     "model_file": "plugins/discourse-ai/app/models/ai_tool.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240618080148_create_ai_tools.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "ai_topics_embeddings",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-ai",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241230153300_new_embeddings_tables.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "allowed_pm_users",
     "model_file": "app/models/allowed_pm_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200717193118_create_allowed_pm_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "anonymous_users",
     "model_file": "app/models/anonymous_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190529002752_add_unique_constraint_to_shadow_accounts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "api_key_scopes",
     "model_file": "app/models/api_key_scope.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200520124359_add_api_key_scopes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "api_keys",
     "model_file": "app/models/api_key.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131022151218_create_api_keys.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "application_requests",
     "model_file": "app/models/application_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150203041207_add_application_requests.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "assignments",
     "model_file": "plugins/discourse-assign/app/models/assignment.rb",
     "module": "discourse-assign",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-assign/db/migrate/20210627100932_create_assignments.rb",
+    "declared_in_module": "discourse-assign"
    },
    {
     "table": "associated_groups",
     "model_file": "app/models/associated_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20211106085344_create_associated_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "backup_draft_posts",
     "model_file": "app/models/backup_draft_post.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20191017044811_add_draft_backup_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "backup_draft_topics",
     "model_file": "app/models/backup_draft_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20191017044811_add_draft_backup_tables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "backup_metadata",
     "model_file": "app/models/backup_metadata.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190704133453_create_backup_metadata.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "badge_groupings",
     "model_file": "app/models/badge_grouping.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140716063802_add_badge_groupings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "badge_types",
     "model_file": "app/models/badge_type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140304200606_create_badge_types.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "badges",
     "model_file": "app/models/badge.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140304201403_create_badges.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "bookmarks",
     "model_file": "app/models/bookmark.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20191205100434_create_standalone_bookmarks_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_country_daily_rollups",
     "model_file": "app/models/browser_pageview_country_daily_rollup.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260525105006_create_browser_pageview_country_daily_rollups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_event_scores",
     "model_file": "app/models/browser_pageview_event_score.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260514055648_create_browser_pageview_event_scores.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_events",
     "model_file": "app/models/browser_pageview_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260511044542_create_pageview_events.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_referrer_daily_rollups",
     "model_file": "app/models/browser_pageview_referrer_daily_rollup.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260525105009_create_browser_pageview_referrer_daily_rollups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_session_engagement_daily_rollups",
     "model_file": "app/models/browser_pageview_session_engagement_daily_rollup.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260701073045_create_browser_pageview_session_engagement_daily_rollups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "browser_pageview_session_engagements",
     "model_file": "app/models/browser_pageview_session_engagement.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260623052745_create_browser_pageview_session_engagements.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "calendar_events",
     "model_file": "plugins/discourse-calendar/app/models/calendar_event.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-calendar/db/migrate/20200226183018_create_calendar_events.rb",
+    "declared_in_module": "discourse-calendar"
    },
    {
     "table": "categories",
     "model_file": "app/models/category.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120712150500_create_categories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "categories_web_hooks",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905092148_create_join_table_web_hooks_categories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_custom_fields",
     "model_file": "app/models/category_custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140425125742_add_custom_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_featured_topics",
     "model_file": "app/models/category_featured_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120713201324_create_category_featured_threads.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_form_templates",
     "model_file": "app/models/category_form_template.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230213234415_create_category_form_templates.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_groups",
     "model_file": "app/models/category_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130429000101_add_security_to_categories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_localizations",
     "model_file": "app/models/category_localization.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250421074012_create_category_localization_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_moderation_groups",
     "model_file": "app/models/category_moderation_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240828191047_create_category_moderation_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_posting_review_groups",
     "model_file": "app/models/category_posting_review_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260310072759_create_category_approval_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_required_tag_groups",
     "model_file": "app/models/category_required_tag_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220401130745_create_category_required_tag_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_search_data",
     "model_file": "app/models/category_search_data.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "category_settings",
     "model_file": "app/models/category_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230207093514_create_category_settings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_tag_groups",
     "model_file": "app/models/category_tag_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160606204319_create_category_tag_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_tag_stats",
     "model_file": "app/models/category_tag_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180207163946_create_category_tag_stats.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_tags",
     "model_file": "app/models/category_tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160527191614_create_category_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "category_users",
     "model_file": "app/models/category_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140101235747_add_category_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "chat_channel_archives",
     "model_file": "plugins/chat/app/models/chat/channel_archive.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20220228051724_create_chat_channel_archive_table.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_channel_custom_fields",
     "model_file": "plugins/chat/app/models/chat/channel_custom_field.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20241031050638_add_custom_fields_to_chat.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_channels",
     "model_file": "plugins/chat/app/models/chat/channel.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210225230057_create_chat_tables.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_drafts",
     "model_file": "plugins/chat/app/models/chat/draft.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20220203204002_create_chat_drafts_table.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_mention_notifications",
     "model_file": "plugins/chat/app/models/chat/mention_notification.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20231214180000_add_chat_mention_notifications.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_mentions",
     "model_file": "plugins/chat/app/models/chat/mention.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20211210191830_create_chat_mentions.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_custom_fields",
     "model_file": "plugins/chat/app/models/chat/message_custom_field.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20241031050638_add_custom_fields_to_chat.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_custom_prompts",
     "model_file": "plugins/discourse-ai/app/models/chat_message_custom_prompt.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240503042558_add_chat_message_custom_prompt.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "chat_message_interactions",
     "model_file": "plugins/chat/app/models/chat/message_interaction.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20241111022618_create_chat_message_interactions.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_links",
     "model_file": "plugins/chat/app/models/chat/message_link.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20251203000005_create_chat_message_links.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_reactions",
     "model_file": "plugins/chat/app/models/chat/message_reaction.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20211201171813_create_chat_reactions.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_revisions",
     "model_file": "plugins/chat/app/models/chat/message_revision.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210729134042_create_chat_message_revisions.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_message_search_data",
     "model_file": "plugins/chat/app/models/chat/message_search_data.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20250903091723_create_chat_message_search_data.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_messages",
     "model_file": "plugins/chat/app/models/chat/message.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210225230057_create_chat_tables.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_pinned_messages",
     "model_file": "plugins/chat/app/models/chat/pinned_message.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20260122134202_create_chat_pinned_messages.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_thread_custom_fields",
     "model_file": "plugins/chat/app/models/chat/thread_custom_field.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20241031050638_add_custom_fields_to_chat.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_threads",
     "model_file": "plugins/chat/app/models/chat/thread.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20230201012734_create_chat_threading_models.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "chat_webhook_events",
     "model_file": "plugins/chat/app/models/chat/webhook_event.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210823160357_create_chat_webhook_events.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "child_themes",
     "model_file": "app/models/child_theme.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170313192741_add_themes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "classification_results",
     "model_file": "plugins/discourse-ai/app/models/classification_result.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20230224165056_create_classification_results_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "color_scheme_colors",
     "model_file": "app/models/color_scheme_color.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140416202801_create_color_scheme_colors.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "color_schemes",
     "model_file": "app/models/color_scheme.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140416202746_create_color_schemes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "completion_prompts",
     "model_file": "plugins/discourse-ai/app/models/completion_prompt.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20230316160714_create_completion_prompt_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "custom_emojis",
     "model_file": "app/models/custom_emoji.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170201085745_create_custom_emojis.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "data_explorer_queries",
     "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query.rb",
     "module": "discourse-data-explorer",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-data-explorer/db/migrate/20200810053843_create_data_explorer_queries.rb",
+    "declared_in_module": "discourse-data-explorer"
    },
    {
     "table": "data_explorer_query_groups",
     "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query_group.rb",
     "module": "discourse-data-explorer",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-data-explorer/db/migrate/20200810053843_create_data_explorer_queries.rb",
+    "declared_in_module": "discourse-data-explorer"
    },
    {
     "table": "data_explorer_query_stats",
     "model_file": "plugins/discourse-data-explorer/app/models/discourse_data_explorer/query_stat.rb",
     "module": "discourse-data-explorer",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-data-explorer/db/migrate/20260703164430_create_data_explorer_query_stats.rb",
+    "declared_in_module": "discourse-data-explorer"
    },
    {
     "table": "developers",
     "model_file": "app/models/developer.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160727233044_create_developers_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "direct_message_channels",
     "model_file": "plugins/chat/app/models/chat/direct_message.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210812145801_create_direct_message_tables.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "direct_message_users",
     "model_file": "plugins/chat/app/models/chat/direct_message_user.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210812145801_create_direct_message_tables.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "directory_columns",
     "model_file": "app/models/directory_column.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210527131318_create_directory_columns.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "directory_items",
     "model_file": "app/models/directory_item.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150318143915_create_directory_items.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "discourse_ai_ai_bot_conversation_stars",
     "model_file": "plugins/discourse-ai/app/models/discourse_ai/ai_bot/conversation_star.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20260510232238_create_ai_bot_conversation_stars.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "discourse_automation_automations",
     "model_file": "plugins/automation/app/models/discourse_automation/automation.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20190601000001_create_automations_table.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_automation_fields",
     "model_file": "plugins/automation/app/models/discourse_automation/field.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20190601000001_create_automations_table.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_automation_pending_automations",
     "model_file": "plugins/automation/app/models/discourse_automation/pending_automation.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20190601000001_create_automations_table.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_automation_pending_pms",
     "model_file": "plugins/automation/app/models/discourse_automation/pending_pm.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20210108134117_add_pending_pms_table.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_automation_stats",
     "model_file": "plugins/automation/app/models/discourse_automation/stat.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20250319232839_add_automation_stats.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_automation_user_global_notices",
     "model_file": "plugins/automation/app/models/discourse_automation/user_global_notice.rb",
     "module": "automation",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/automation/db/migrate/20211119103353_adds_discourse_automation_user_global_notice.rb",
+    "declared_in_module": "automation"
    },
    {
     "table": "discourse_calendar_disabled_holidays",
     "model_file": "plugins/discourse-calendar/app/models/discourse_calendar/disabled_holiday.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-calendar/db/migrate/20220604200919_create_disabled_holidays.rb",
+    "declared_in_module": "discourse-calendar"
    },
    {
     "table": "discourse_calendar_post_event_dates",
     "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/event_date.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-calendar/db/migrate/20201110225115_create_post_event_dates_table.rb",
+    "declared_in_module": "discourse-calendar"
    },
    {
     "table": "discourse_post_event_events",
     "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/event.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "discourse_post_event_invitees",
     "model_file": "plugins/discourse-calendar/app/models/discourse_post_event/invitee.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "discourse_reactions_reaction_users",
     "model_file": "plugins/discourse-reactions/app/models/discourse_reactions/reaction_user.rb",
     "module": "discourse-reactions",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-reactions/db/migrate/20201217062324_create_discourse_reactions_reaction_users_table.rb",
+    "declared_in_module": "discourse-reactions"
    },
    {
     "table": "discourse_reactions_reactions",
     "model_file": "plugins/discourse-reactions/app/models/discourse_reactions/reaction.rb",
     "module": "discourse-reactions",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-reactions/db/migrate/20201217062301_create_discourse_reactions_reactions_table.rb",
+    "declared_in_module": "discourse-reactions"
    },
    {
     "table": "discourse_rss_polling_poll_attempts",
     "model_file": "plugins/discourse-rss-polling/app/models/discourse_rss_polling/poll_attempt.rb",
     "module": "discourse-rss-polling",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-rss-polling/db/migrate/20260611102547_create_rss_polling_poll_attempts.rb",
+    "declared_in_module": "discourse-rss-polling"
    },
    {
     "table": "discourse_rss_polling_rss_feeds",
     "model_file": "plugins/discourse-rss-polling/app/models/discourse_rss_polling/rss_feed.rb",
     "module": "discourse-rss-polling",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-rss-polling/db/migrate/20230318130154_create_discourse_rss_polling_rss_feeds.rb",
+    "declared_in_module": "discourse-rss-polling"
    },
    {
     "table": "discourse_solved_shared_issues",
     "model_file": "plugins/discourse-solved/app/models/discourse_solved/shared_issue.rb",
     "module": "discourse-solved",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-solved/db/migrate/20260429122035_create_discourse_solved_shared_issues.rb",
+    "declared_in_module": "discourse-solved"
    },
    {
     "table": "discourse_solved_solved_topics",
     "model_file": "plugins/discourse-solved/app/models/discourse_solved/solved_topic.rb",
     "module": "discourse-solved",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-solved/db/migrate/20250318024824_create_discourse_solved_solved_topics.rb",
+    "declared_in_module": "discourse-solved"
    },
    {
     "table": "discourse_solved_topic_answers",
     "model_file": "plugins/discourse-solved/app/models/discourse_solved/topic_answer.rb",
     "module": "discourse-solved",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-solved/db/migrate/20260408165014_add_discourse_solved_topic_answers.rb",
+    "declared_in_module": "discourse-solved"
    },
    {
     "table": "discourse_subscriptions_customers",
     "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/customer.rb",
     "module": "discourse-subscriptions",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-subscriptions/db/migrate/20191203014808_create_subscriptions_customers.rb",
+    "declared_in_module": "discourse-subscriptions"
    },
    {
     "table": "discourse_subscriptions_products",
     "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/product.rb",
     "module": "discourse-subscriptions",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-subscriptions/db/migrate/20200514175537_create_products.rb",
+    "declared_in_module": "discourse-subscriptions"
    },
    {
     "table": "discourse_subscriptions_subscriptions",
     "model_file": "plugins/discourse-subscriptions/app/models/discourse_subscriptions/subscription.rb",
     "module": "discourse-subscriptions",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-subscriptions/db/migrate/20200518145424_create_subscriptions.rb",
+    "declared_in_module": "discourse-subscriptions"
    },
    {
     "table": "discourse_templates_usage_count",
     "model_file": "plugins/discourse-templates/app/models/discourse_templates/usage_count.rb",
     "module": "discourse-templates",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-templates/db/migrate/20220303012356_create_discourse_templates_usage_count.rb",
+    "declared_in_module": "discourse-templates"
    },
    {
     "table": "discourse_workflows_ai_authoring_sessions",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/ai_authoring_session.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260601063855_create_ai_authoring_sessions.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_credentials",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/credential.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_data_tables",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/data_table.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_execution_data",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution_data.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_execution_stats",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution_stat.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260703163425_create_discourse_workflows_execution_stats.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_executions",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/execution.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_variables",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/variable.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_webhooks",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/webhook.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_workflow_call_runs",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_call_run.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260623090824_create_workflow_call_runs.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_workflow_dependencies",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_dependency.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_workflow_publish_history",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_publish_history.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_workflow_versions",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow_version.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "discourse_workflows_workflows",
     "model_file": "plugins/discourse-workflows/app/models/discourse_workflows/workflow.rb",
     "module": "discourse-workflows",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-workflows/db/migrate/20260312000000_create_workflow_tables.rb",
+    "declared_in_module": "discourse-workflows"
    },
    {
     "table": "dismissed_topic_users",
     "model_file": "app/models/dismissed_topic_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210131221311_create_dismissed_topic_users_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "do_not_disturb_timings",
     "model_file": "app/models/do_not_disturb_timing.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20201210151635_create_do_not_disturb_timings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "draft_sequences",
     "model_file": "app/models/draft_sequence.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121224095139_create_draft_sequence.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "drafts",
     "model_file": "app/models/draft.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121130010400_create_drafts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "email_change_requests",
     "model_file": "app/models/email_change_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160307190919_create_email_change_requests.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "email_login_codes",
     "model_file": "app/models/email_login_code.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260610205840_create_email_login_codes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "email_logs",
     "model_file": "app/models/email_log.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121011155904_create_email_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "email_tokens",
     "model_file": "app/models/email_token.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121129160035_create_email_tokens.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "embeddable_host_tags",
     "model_file": "app/models/embeddable_host_tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240430052017_create_embeddable_host_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "embeddable_hosts",
     "model_file": "app/models/embeddable_host.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150818190757_create_embeddable_hosts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "embedding_definitions",
     "model_file": "plugins/discourse-ai/app/models/embedding_definition.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20241217164540_create_embedding_definitions.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "external_upload_stubs",
     "model_file": "app/models/external_upload_stub.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210709042135_create_external_upload_stubs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "flags",
     "model_file": "app/models/flag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240423054323_create_flags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "form_templates",
     "model_file": "app/models/form_template.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230202173641_create_form_templates.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "gamification_leaderboard_scores",
     "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_leaderboard_score.rb",
     "module": "discourse-gamification",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-gamification/db/migrate/20260402141912_create_gamification_leaderboard_scores.rb",
+    "declared_in_module": "discourse-gamification"
    },
    {
     "table": "gamification_leaderboards",
     "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_leaderboard.rb",
     "module": "discourse-gamification",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-gamification/db/migrate/20220324210218_create_gamification_leaderboard_table.rb",
+    "declared_in_module": "discourse-gamification"
    },
    {
     "table": "gamification_score_events",
     "model_file": "plugins/discourse-gamification/app/models/discourse_gamification/gamification_score_event.rb",
     "module": "discourse-gamification",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-gamification/db/migrate/20230420185415_create_gamification_score_events.rb",
+    "declared_in_module": "discourse-gamification"
    },
    {
     "table": "gamification_scores",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "discourse-gamification",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "plugins/discourse-gamification/db/migrate/20220314190045_create_gamification_score_table.rb",
+    "declared_in_module": "discourse-gamification"
    },
    {
     "table": "github_commits",
     "model_file": "plugins/discourse-github/app/models/github_commit.rb",
     "module": "discourse-github",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-github/db/migrate/20190618183340_create_github_commits.rb",
+    "declared_in_module": "discourse-github"
    },
    {
     "table": "github_repos",
     "model_file": "plugins/discourse-github/app/models/github_repo.rb",
     "module": "discourse-github",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-github/db/migrate/20190618174229_create_github_repos.rb",
+    "declared_in_module": "discourse-github"
    },
    {
     "table": "given_daily_likes",
     "model_file": "app/models/given_daily_like.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160317174357_create_given_daily_likes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_archived_messages",
     "model_file": "app/models/group_archived_message.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20151220232725_add_user_archived_messages_group_archived_messages.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_associated_groups",
     "model_file": "app/models/group_associated_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20211106085605_create_group_associated_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_category_notification_defaults",
     "model_file": "app/models/group_category_notification_default.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200730205554_create_group_default_tracking.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_custom_fields",
     "model_file": "app/models/group_custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140425125742_add_custom_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_histories",
     "model_file": "app/models/group_history.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20161208064834_create_group_histories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_mentions",
     "model_file": "app/models/group_mention.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20151201035631_add_group_mentions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_requests",
     "model_file": "app/models/group_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190117191606_create_group_requests.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_tag_notification_defaults",
     "model_file": "app/models/group_tag_notification_default.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200730205554_create_group_default_tracking.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "group_users",
     "model_file": "app/models/group_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130416004933_group_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "groups",
     "model_file": "app/models/group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130416004607_create_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "groups_web_hooks",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905091958_create_join_table_web_hooks_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "ignored_users",
     "model_file": "app/models/ignored_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190225133654_add_ignored_users_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "incoming_chat_webhooks",
     "model_file": "plugins/chat/app/models/chat/incoming_webhook.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210819202912_create_incoming_chat_webhooks.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "incoming_domains",
     "model_file": "app/models/incoming_domain.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140804010803_incoming_link_normalization.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "incoming_emails",
     "model_file": "app/models/incoming_email.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160113160742_create_incoming_emails.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "incoming_links",
     "model_file": "app/models/incoming_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120629182637_create_incoming_links.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "incoming_referers",
     "model_file": "app/models/incoming_referer.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140804010803_incoming_link_normalization.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "inferred_concept_posts",
     "model_file": "plugins/discourse-ai/app/models/inferred_concept_post.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250509000001_create_inferred_concept_posts.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "inferred_concept_topics",
     "model_file": "plugins/discourse-ai/app/models/inferred_concept_topic.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250508183456_create_inferred_concept_topics.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "inferred_concepts",
     "model_file": "plugins/discourse-ai/app/models/inferred_concept.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250508182047_create_inferred_concepts_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "invited_groups",
     "model_file": "app/models/invited_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140508053815_add_invited_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "invited_users",
     "model_file": "app/models/invited_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200430072846_create_invited_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "invites",
     "model_file": "app/models/invite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121121202035_create_invites.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "javascript_caches",
     "model_file": "app/models/javascript_cache.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180927135248_create_javascript_caches.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "linked_topics",
     "model_file": "app/models/linked_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20201027110546_create_linked_topics.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "livestream_topic_chat_channels",
     "model_file": "plugins/discourse-calendar/app/models/discourse_calendar/livestream/topic_chat_channel.rb",
     "module": "discourse-calendar",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-calendar/db/migrate/20260603013342_add_livestream_tables_to_calendar.rb",
+    "declared_in_module": "discourse-calendar"
    },
    {
     "table": "llm_credit_allocations",
     "model_file": "plugins/discourse-ai/app/models/llm_credit_allocation.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20251001000001_add_llm_credit_allocation_system.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "llm_credit_daily_usages",
     "model_file": "plugins/discourse-ai/app/models/llm_credit_daily_usage.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20251201225314_create_llm_credit_daily_usages.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "llm_feature_credit_costs",
     "model_file": "plugins/discourse-ai/app/models/llm_feature_credit_cost.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20251001000001_add_llm_credit_allocation_system.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "llm_models",
     "model_file": "plugins/discourse-ai/app/models/llm_model.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240504222307_create_llm_model_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "llm_quota_usages",
     "model_file": "plugins/discourse-ai/app/models/llm_quota_usage.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250102035341_add_llm_quota_tables.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "llm_quotas",
     "model_file": "plugins/discourse-ai/app/models/llm_quota.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20250102035341_add_llm_quota_tables.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "message_bus",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120618214856_create_message_bus.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "model_accuracies",
     "model_file": "plugins/discourse-ai/app/models/model_accuracy.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20230307125342_created_model_accuracy_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "moved_posts",
     "model_file": "app/models/moved_post.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20241108154026_create_moved_posts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "muted_users",
     "model_file": "app/models/muted_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150323234856_add_muted_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "nested_topics",
     "model_file": "app/models/nested_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260325120000_create_nested_view_post_stats_in_core.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "nested_view_post_stats",
     "model_file": "app/models/nested_view_post_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260325120000_create_nested_view_post_stats_in_core.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "notifications",
     "model_file": "app/models/notification.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120622200242_create_notifications.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "oauth2_user_infos",
     "model_file": "app/models/oauth2_user_info.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130816024250_create_oauth2_user_infos.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "onceoff_logs",
     "model_file": "app/models/onceoff_log.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160407180149_create_onceoff_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "optimized_images",
     "model_file": "app/models/optimized_image.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130616082327_create_optimized_images.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "optimized_videos",
     "model_file": "app/models/optimized_video.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250606170129_create_optimized_videos.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "permalinks",
     "model_file": "app/models/permalink.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140828172407_create_permalinks.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "plugin_store_rows",
     "model_file": "app/models/plugin_store_row.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130826011521_create_plugin_store_rows.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "policy_users",
     "model_file": "plugins/discourse-policy/app/models/policy_user.rb",
     "module": "discourse-policy",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-policy/db/migrate/20191013212445_migrate_policy_users_table.rb",
+    "declared_in_module": "discourse-policy"
    },
    {
     "table": "poll_options",
     "model_file": "plugins/poll/app/models/poll_option.rb",
     "module": "poll",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/poll/db/migrate/20180820073549_create_polls_tables.rb",
+    "declared_in_module": "poll"
    },
    {
     "table": "poll_votes",
     "model_file": "plugins/poll/app/models/poll_vote.rb",
     "module": "poll",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/poll/db/migrate/20180820073549_create_polls_tables.rb",
+    "declared_in_module": "poll"
    },
    {
     "table": "polls",
     "model_file": "plugins/poll/app/models/poll.rb",
     "module": "poll",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/poll/db/migrate/20180820073549_create_polls_tables.rb",
+    "declared_in_module": "poll"
    },
    {
     "table": "post_action_types",
     "model_file": "app/models/post_action_type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120809175110_create_post_action_types.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_actions",
     "model_file": "app/models/post_action.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120809174649_create_post_actions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_custom_fields",
     "model_file": "app/models/post_custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140425125742_add_custom_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_custom_prompts",
     "model_file": "plugins/discourse-ai/app/models/post_custom_prompt.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20230519003106_post_custom_prompts.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "post_details",
     "model_file": "app/models/post_detail.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131015131652_create_post_details.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_hotlinked_media",
     "model_file": "app/models/post_hotlinked_media.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220428094026_create_post_hotlinked_media.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_localizations",
     "model_file": "app/models/post_localization.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250424054313_create_post_localizations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_policies",
     "model_file": "plugins/discourse-policy/app/models/post_policy.rb",
     "module": "discourse-policy",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-policy/db/migrate/20190817010101_migrate_post_policy_table.rb",
+    "declared_in_module": "discourse-policy"
    },
    {
     "table": "post_policy_groups",
     "model_file": "plugins/discourse-policy/app/models/post_policy_group.rb",
     "module": "discourse-policy",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-policy/db/migrate/20220609014748_add_post_policy_group.rb",
+    "declared_in_module": "discourse-policy"
    },
    {
     "table": "post_replies",
     "model_file": "app/models/post_reply.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120702211427_create_replies.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_reply_keys",
     "model_file": "app/models/post_reply_key.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180718062728_create_post_reply_keys.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_revisions",
     "model_file": "app/models/post_revision.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131209091702_create_post_revisions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_search_data",
     "model_file": "app/models/post_search_data.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "post_stats",
     "model_file": "app/models/post_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150802233112_add_post_stats.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_timings",
     "model_file": "app/models/post_timing.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120618212349_create_post_timings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "post_voting_comment_custom_fields",
     "model_file": "plugins/discourse-post-voting/app/models/post_voting_comment_custom_field.rb",
     "module": "discourse-post-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-post-voting/db/migrate/20231218171020_add_post_voting_comment_custom_fields.rb",
+    "declared_in_module": "discourse-post-voting"
    },
    {
     "table": "post_voting_comments",
     "model_file": "plugins/discourse-post-voting/app/models/post_voting_comment.rb",
     "module": "discourse-post-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "post_voting_votes",
     "model_file": "plugins/discourse-post-voting/app/models/post_voting_vote.rb",
     "module": "discourse-post-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "posts",
     "model_file": "app/models/post.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120311164326_create_posts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "problem_check_trackers",
     "model_file": "app/models/problem_check_tracker.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240223052820_create_problem_check_trackers.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "published_pages",
     "model_file": "app/models/published_page.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200401172023_create_published_pages.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "push_subscriptions",
     "model_file": "app/models/push_subscription.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180425185749_create_push_subscription.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "quoted_posts",
     "model_file": "app/models/quoted_post.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140715055242_add_quoted_posts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "rag_document_fragments",
     "model_file": "plugins/discourse-ai/app/models/rag_document_fragment.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240309034752_create_rag_document_fragment_table.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "redelivering_webhook_events",
     "model_file": "app/models/redelivering_webhook_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240627155730_create_redelivering_webhook_events.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "remote_themes",
     "model_file": "app/models/remote_theme.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170410170923_add_theme_remote_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reviewable_claimed_topics",
     "model_file": "app/models/reviewable_claimed_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190508141327_create_reviewable_claimed_topics.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reviewable_histories",
     "model_file": "app/models/reviewable_history.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190110212005_create_reviewable_histories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reviewable_notes",
     "model_file": "app/models/reviewable_note.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250603051201_create_reviewable_notes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reviewable_scores",
     "model_file": "app/models/reviewable_score.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190130163000_create_reviewable_scores.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "reviewables",
     "model_file": "app/models/reviewable.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190103160533_create_reviewables.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "screened_emails",
     "model_file": "app/models/screened_email.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130724201552_create_blocked_emails.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "screened_ip_addresses",
     "model_file": "app/models/screened_ip_address.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131017205954_create_screened_ip_addresses.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "screened_urls",
     "model_file": "app/models/screened_url.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130813204212_create_screened_urls.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "search_logs",
     "model_file": "app/models/search_log.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170713164357_create_search_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "shared_ai_conversations",
     "model_file": "plugins/discourse-ai/app/models/shared_ai_conversation.rb",
     "module": "discourse-ai",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-ai/db/migrate/20240309034751_add_shared_ai_conversations.rb",
+    "declared_in_module": "discourse-ai"
    },
    {
     "table": "shared_drafts",
     "model_file": "app/models/shared_draft.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180316165104_create_shared_drafts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "shelved_notifications",
     "model_file": "app/models/shelved_notification.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210126222142_create_shelved_notifications.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "sidebar_section_links",
     "model_file": "app/models/sidebar_section_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220628031850_create_sidebar_section_links.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "sidebar_sections",
     "model_file": "app/models/sidebar_section.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230115233416_create_sidebar_sections.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "sidebar_urls",
     "model_file": "app/models/sidebar_url.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230117002110_create_sidebar_url.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "silenced_assignments",
     "model_file": "plugins/discourse-assign/app/models/silenced_assignment.rb",
     "module": "discourse-assign",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/discourse-assign/db/migrate/20241212113000_create_silenced_assignments.rb",
+    "declared_in_module": "discourse-assign"
    },
    {
     "table": "single_sign_on_records",
     "model_file": "app/models/single_sign_on_record.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140224232913_add_single_sign_on_records.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "site_setting_groups",
     "model_file": "app/models/site_setting_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250925061202_add_site_setting_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "site_setting_localizations",
     "model_file": "app/models/site_setting_localization.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260622140747_create_site_setting_localizations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "site_settings",
     "model_file": "app/models/site_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120716020835_create_site_settings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "sitemaps",
     "model_file": "app/models/sitemap.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220331204447_create_sitemaps_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "skipped_email_logs",
     "model_file": "app/models/skipped_email_log.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180720054856_create_skipped_email_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "stylesheet_cache",
     "model_file": "app/models/stylesheet_cache.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150505044154_add_stylesheet_cache.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "summary_sections",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230608163854_create_summary_sections_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_group_memberships",
     "model_file": "app/models/tag_group_membership.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160602164008_create_tag_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_group_permissions",
     "model_file": "app/models/tag_group_permission.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180323154826_create_tag_group_permissions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_groups",
     "model_file": "app/models/tag_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160602164008_create_tag_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_localizations",
     "model_file": "app/models/tag_localization.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20251111073356_create_tag_localizations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_search_data",
     "model_file": "app/models/tag_search_data.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170823173427_create_tag_search_data.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tag_users",
     "model_file": "app/models/tag_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160503205953_create_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tags",
     "model_file": "app/models/tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160503205953_create_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "tags_web_hooks",
     "model_file": null,
-    "module": null,
-    "status": "no-model"
+    "module": "core",
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181204193426_create_join_table_web_hooks_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_fields",
     "model_file": "app/models/theme_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170328163918_break_up_themes_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_modifier_sets",
     "model_file": "app/models/theme_modifier_set.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200302120829_add_theme_modifier_set.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_settings",
     "model_file": "app/models/theme_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180118215249_create_theme_settings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_settings_migrations",
     "model_file": "app/models/theme_settings_migration.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230907225057_create_theme_settings_migrations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_site_settings",
     "model_file": "app/models/theme_site_setting.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250409035119_add_theme_site_setting_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_svg_sprites",
     "model_file": "app/models/theme_svg_sprite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230224193734_create_theme_svg_sprite.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "theme_translation_overrides",
     "model_file": "app/models/theme_translation_override.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181221121805_create_theme_translation_override.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "themes",
     "model_file": "app/models/theme.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121211233131_create_site_customizations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "top_topics",
     "model_file": "app/models/top_topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131223171005_create_top_topics.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_allowed_groups",
     "model_file": "app/models/topic_allowed_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130430052751_add_topic_allowed_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_allowed_users",
     "model_file": "app/models/topic_allowed_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121018133039_create_topic_allowed_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_custom_fields",
     "model_file": "app/models/topic_custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140425135354_add_topic_custom_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_embeds",
     "model_file": "app/models/topic_embed.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20131217174004_create_topic_embeds.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_groups",
     "model_file": "app/models/topic_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190820192341_create_topic_group_table.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_hot_scores",
     "model_file": "app/models/topic_hot_score.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240116043702_create_topic_hot_scores.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_invites",
     "model_file": "app/models/topic_invite.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121121205215_create_topic_invites.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_link_clicks",
     "model_file": "app/models/topic_link_click.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120813201426_create_forum_thread_link_clicks.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_links",
     "model_file": "app/models/topic_link.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120530212912_create_forum_thread_links.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_localizations",
     "model_file": "app/models/topic_localization.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20250424054312_create_topic_localizations.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_search_data",
     "model_file": "app/models/topic_search_data.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140808051823_create_topic_search_index.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_tags",
     "model_file": "app/models/topic_tag.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160503205953_create_tags.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_thumbnails",
     "model_file": "app/models/topic_thumbnail.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200429095034_add_topic_thumbnail_information.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_timers",
     "model_file": "app/models/base_timer.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170322065911_create_topic_status_updates.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_users",
     "model_file": "app/models/topic_user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120530150726_create_forum_thread_user.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_view_stats",
     "model_file": "app/models/topic_view_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240527015009_add_topic_view_stats.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_views",
     "model_file": "app/models/topic_view_item.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120523180723_create_views.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "topic_voting_category_settings",
     "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/category_setting.rb",
     "module": "discourse-topic-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "topic_voting_topic_vote_count",
     "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/topic_vote_count.rb",
     "module": "discourse-topic-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "topic_voting_votes",
     "model_file": "plugins/discourse-topic-voting/app/models/discourse_topic_voting/vote.rb",
     "module": "discourse-topic-voting",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "topics",
     "model_file": "app/models/topic.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120311163914_create_forum_threads.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "translation_overrides",
     "model_file": "app/models/translation_override.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20151113205046_create_translation_overrides.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "unsubscribe_keys",
     "model_file": "app/models/unsubscribe_key.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150213174159_create_digest_unsubscribe_keys.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "upcoming_change_events",
     "model_file": "app/models/upcoming_change_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20260108060111_create_upcoming_change_events.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "upload_references",
     "model_file": "app/models/upload_reference.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220308201942_create_upload_references.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "uploads",
     "model_file": "app/models/upload.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120529175956_create_uploads.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_actions",
     "model_file": "app/models/user_action.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120807223020_create_actions.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_api_key_client_scopes",
     "model_file": "app/models/user_api_key_client_scope.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20241112124552_create_user_api_key_client_scopes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_api_key_clients",
     "model_file": "app/models/user_api_key_client.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240729084803_create_user_api_key_clients.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_api_key_scopes",
     "model_file": "app/models/user_api_key_scope.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200918095554_add_user_api_key_scopes.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_api_keys",
     "model_file": "app/models/user_api_key.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160815002002_add_user_api_keys.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_archived_messages",
     "model_file": "app/models/user_archived_message.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20151220232725_add_user_archived_messages_group_archived_messages.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_associated_accounts",
     "model_file": "app/models/user_associated_account.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20181108115009_create_user_associated_accounts.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_associated_groups",
     "model_file": "app/models/user_associated_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20211106085527_create_user_associated_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_auth_token_logs",
     "model_file": "app/models/user_auth_token_log.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170213180857_add_user_auth_token_log.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_auth_tokens",
     "model_file": "app/models/user_auth_token.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170124181409_add_user_auth_tokens.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_avatars",
     "model_file": "app/models/user_avatar.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140522003151_add_user_avatars.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_badges",
     "model_file": "app/models/user_badge.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140305100909_create_user_badges.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_chat_channel_memberships",
     "model_file": "plugins/chat/app/models/chat/user_chat_channel_membership.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20210901130308_create_user_chat_channel_membership.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "user_chat_thread_memberships",
     "model_file": "plugins/chat/app/models/chat/user_chat_thread_membership.rb",
     "module": "chat",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "plugins/chat/db/migrate/20230510142249_add_user_chat_thread_memberships.rb",
+    "declared_in_module": "chat"
    },
    {
     "table": "user_custom_fields",
     "model_file": "app/models/user_custom_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140421235646_add_user_custom_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_emails",
     "model_file": "app/models/user_email.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170717084947_create_user_emails.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_exports",
     "model_file": "app/models/user_export.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20141223145058_create_csv_export_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_field_options",
     "model_file": "app/models/user_field_option.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150727193414_create_user_field_options.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_fields",
     "model_file": "app/models/user_field.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140925173220_create_user_fields.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_histories",
     "model_file": "app/models/user_history.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130411205132_create_admin_logs.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_ip_address_histories",
     "model_file": "app/models/user_ip_address_history.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20200916085541_create_user_ip_address_histories.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_notification_schedules",
     "model_file": "app/models/user_notification_schedule.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20210106181418_create_user_notification_schedules.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_open_ids",
     "model_file": "app/models/user_open_id.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120718044955_create_user_open_ids.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_options",
     "model_file": "app/models/user_option.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160225050317_add_user_options.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_passwords",
     "model_file": "app/models/user_password.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240603234529_create_user_passwords.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_profile_views",
     "model_file": "app/models/user_profile_view.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20150914021445_create_user_profile_views.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_profiles",
     "model_file": "app/models/user_profile.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140527163207_create_user_profiles.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_required_fields_versions",
     "model_file": "app/models/user_required_fields_version.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240531053226_create_user_required_fields_version.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_search_data",
     "model_file": "app/models/user_search_data.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "user_second_factors",
     "model_file": "app/models/user_second_factor.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180109222722_create_user_second_factors.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_security_keys",
     "model_file": "app/models/user_security_key.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20190904104533_create_user_security_keys.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_stats",
     "model_file": "app/models/user_stat.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20130911182437_create_user_stats.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_statuses",
     "model_file": "app/models/user_status.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20220519190829_create_user_statuses.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_uploads",
     "model_file": "app/models/user_upload.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180920042415_create_user_uploads.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_visits",
     "model_file": "app/models/user_visit.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20121123063630_create_user_visits.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "user_warnings",
     "model_file": "app/models/user_warning.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20140905171733_create_warnings.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "users",
     "model_file": "app/models/user.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20120311170118_create_users.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "watched_word_groups",
     "model_file": "app/models/watched_word_group.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20230515103515_create_watched_word_groups.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "watched_words",
     "model_file": "app/models/watched_word.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20170628152322_create_watched_words.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "web_crawler_requests",
     "model_file": "app/models/web_crawler_request.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20180320190339_create_web_crawler_requests.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "web_hook_event_types",
     "model_file": "app/models/web_hook_event_type.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905082217_create_web_hook_event_types.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "web_hook_event_types_hooks",
     "model_file": "app/models/web_hook_event_types_hook.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "web_hook_events",
     "model_file": "app/models/web_hook_event.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905084502_create_web_hook_events.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "web_hook_events_daily_aggregates",
     "model_file": "app/models/web_hook_events_daily_aggregate.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20240619123052_create_web_hook_events_daily_aggregates.rb",
+    "declared_in_module": "core"
    },
    {
     "table": "web_hooks",
     "model_file": "app/models/web_hook.rb",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "db/migrate/20160905082248_create_web_hooks.rb",
+    "declared_in_module": "core"
    }
   ]
  },
@@ -2135,6 +3142,7 @@
  },
  "script": "scripts/smells_gate_rails.py",
  "caveats": [
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 11 of 341 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."
  ]

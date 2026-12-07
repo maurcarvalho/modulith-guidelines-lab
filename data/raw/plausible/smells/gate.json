@@ -12,10 +12,16 @@
   "tables_total": 52,
   "owned_named": 34,
   "residual": 3,
-  "no_model": 15,
-  "unmapped": 0,
+  "no_model": 1,
+  "unmapped": 14,
   "owned_share": 0.6538,
   "owning_modules": 9,
+  "owned_named_narrow": 34,
+  "owned_share_narrow": 0.6538,
+  "owning_modules_narrow": 9,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "fun_with_flags_toggles",
    "oban_jobs",
@@ -27,313 +33,457 @@
     "table": "api_keys",
     "model_file": "lib/plausible/auth/api_key.ex",
     "module": "auth",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20210128084657_create_api_keys.exs",
+    "declared_in_module": null
    },
    {
     "table": "check_stats_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20200323084954_add_check_stats_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "create_site_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20200323083536_add_create_site_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "email_activation_codes",
     "model_file": "lib/plausible/auth/email_activation_code.ex",
     "module": "auth",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20231011101825_add_email_activation_codes.exs",
+    "declared_in_module": null
    },
    {
     "table": "email_verification_codes",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20201130083829_add_email_verification_codes.exs",
+    "declared_in_module": null
    },
    {
     "table": "enterprise_plans",
     "model_file": "lib/plausible/billing/enterprise_plan.ex",
     "module": "billing",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20211020093238_add_enterprise_plans.exs",
+    "declared_in_module": null
    },
    {
     "table": "events_v2",
     "model_file": "lib/plausible/clickhouse_event_v2.ex",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "feedback_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20190410095248_add_feedback_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "funnel_steps",
     "model_file": "extra/lib/plausible/funnel/step.ex",
     "module": "funnel",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20230417095029_init_funnels.exs",
+    "declared_in_module": null
    },
    {
     "table": "funnels",
     "model_file": "extra/lib/plausible/funnel.ex",
     "module": "funnel",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20230417095029_init_funnels.exs",
+    "declared_in_module": null
    },
    {
     "table": "goals",
     "model_file": "lib/plausible/goal.ex",
     "module": "goals",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20191031051340_add_goals.exs",
+    "declared_in_module": null
    },
    {
     "table": "google_auth",
     "model_file": "lib/plausible/site/google_auth.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190718160353_create_google_search_console_integration.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_browsers",
     "model_file": "lib/plausible/imported/browser.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_custom_events",
     "model_file": "lib/plausible/imported/custom_event.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    },
    {
     "table": "imported_devices",
     "model_file": "lib/plausible/imported/device.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_entry_pages",
     "model_file": "lib/plausible/imported/entry_page.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_exit_pages",
     "model_file": "lib/plausible/imported/exit_page.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_locations",
     "model_file": "lib/plausible/imported/location.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_operating_systems",
     "model_file": "lib/plausible/imported/operating_system.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_pages",
     "model_file": "lib/plausible/imported/page.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_sources",
     "model_file": "lib/plausible/imported/source.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "imported_visitors",
     "model_file": "lib/plausible/imported/visitor.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20211112130238_create_imported_tables.exs",
+    "declared_in_module": null
    },
    {
     "table": "ingest_counters",
     "model_file": "lib/plausible/ingestion/counters/record.ex",
     "module": "ingestion",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/ingest_repo/migrations/20230214114402_create_ingest_counters_table.exs",
+    "declared_in_module": null
    },
    {
     "table": "intro_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20190213224404_add_intro_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "invitations",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20210601090924_add_invitations.exs",
+    "declared_in_module": null
    },
    {
     "table": "location_data",
     "model_file": "lib/plausible/clickhouse_location_data.ex",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "monthly_reports",
     "model_file": "lib/plausible/site/monthly_report.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+    "declared_in_module": null
    },
    {
     "table": "plans",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20231121131602_create_plans_table.exs",
+    "declared_in_module": null
    },
    {
     "table": "plugins_api_tokens",
     "model_file": "lib/plausible/plugins/api/token.ex",
     "module": "plugins",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20230925072840_plugins_api_tokens.exs",
+    "declared_in_module": null
    },
    {
     "table": "salts",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20200619071221_create_salts_table.exs",
+    "declared_in_module": null
    },
    {
     "table": "sent_accept_traffic_until_notifications",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20231219083050_track_accept_traffic_until_notifcations.exs",
+    "declared_in_module": null
    },
    {
     "table": "sent_monthly_reports",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+    "declared_in_module": null
    },
    {
     "table": "sent_renewal_notifications",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20210420075623_add_sent_renewal_notifications.exs",
+    "declared_in_module": null
    },
    {
     "table": "sent_weekly_reports",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "no-model",
+    "owner_basis": null
    },
    {
     "table": "sessions_v2",
     "model_file": "lib/plausible/clickhouse_session_v2.ex",
     "module": "core",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null
    },
    {
     "table": "setup_help_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20200320100803_add_setup_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "setup_success_emails",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20200320100803_add_setup_emails.exs",
+    "declared_in_module": null
    },
    {
     "table": "shared_links",
     "model_file": "lib/plausible/site/shared_link.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20200122150130_add_shared_links.exs",
+    "declared_in_module": null
    },
    {
     "table": "shield_rules_country",
     "model_file": "lib/plausible/shield/country_rule.ex",
     "module": "shield",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240221122626_shield_country_rules.exs",
+    "declared_in_module": null
    },
    {
     "table": "shield_rules_hostname",
     "model_file": "lib/plausible/shield/hostname_rule.ex",
     "module": "shield",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240407104659_shield_hostname_rules.exs",
+    "declared_in_module": null
    },
    {
     "table": "shield_rules_ip",
     "model_file": "lib/plausible/shield/ip_rule.ex",
     "module": "shield",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240123085318_add_ip_block_list_table.exs",
+    "declared_in_module": null
    },
    {
     "table": "shield_rules_page",
     "model_file": "lib/plausible/shield/page_rule.ex",
     "module": "shield",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240307083402_shield_page_rules.exs",
+    "declared_in_module": null
    },
    {
     "table": "site_imports",
     "model_file": "lib/plausible/imported/site_import.ex",
     "module": "imported",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240123144308_add_site_imports.exs",
+    "declared_in_module": null
    },
    {
     "table": "site_memberships",
     "model_file": null,
     "module": null,
-    "status": "no-model"
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20190109173917_create_sites.exs",
+    "declared_in_module": null
    },
    {
     "table": "site_user_preferences",
     "model_file": "lib/plausible/site/user_preference.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20231109090334_add_site_user_preferences.exs",
+    "declared_in_module": null
    },
    {
     "table": "sites",
     "model_file": "lib/plausible/site.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190109173917_create_sites.exs",
+    "declared_in_module": null
    },
    {
     "table": "spike_notifications",
     "model_file": "lib/plausible/site/traffic_change_notification.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20201208173543_add_spike_notifications.exs",
+    "declared_in_module": null
    },
    {
     "table": "subscriptions",
     "model_file": "lib/plausible/billing/subscription.ex",
     "module": "billing",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190430152923_create_subscriptions.exs",
+    "declared_in_module": null
    },
    {
     "table": "totp_recovery_codes",
     "model_file": "lib/plausible/auth/totp/recovery_code.ex",
     "module": "auth",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20231115140646_add_totp_user_fields_and_recovery_codes.exs",
+    "declared_in_module": null
    },
    {
     "table": "user_sessions",
     "model_file": "lib/plausible/auth/user_session.ex",
     "module": "auth",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20240822095245_create_user_sessions.exs",
+    "declared_in_module": null
    },
    {
     "table": "users",
     "model_file": "lib/plausible/auth/user.ex",
     "module": "auth",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190109173917_create_sites.exs",
+    "declared_in_module": null
    },
    {
     "table": "weekly_reports",
     "model_file": "lib/plausible/site/weekly_report.ex",
     "module": "site",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class"
    }
   ]
  },
@@ -368,6 +518,9 @@
   "Bookkeeping: fun_with_flags_toggles is the table of a third-party feature-flag library; it is excluded by analogy with the rulebook examples, which do not name it.",
   "Tables declared by more than one schema file (site_imports, tracker_script_configuration): the least-indented declaration wins, which prefers the top-level schema module over a copy nested inside a data-migration module.",
   "Embedded schemas create no table and are ignored. Schemas under test/ are outside the map and are never owners.",
+  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the first Ecto migration, in path order, with a `create table(` call for it. The structure dumps are generated output, not declarative schema files, and are not taken as the declaring file. Tables created through SQL text are not found. Tables of the list with no creating migration found: events_v2, imported_custom_events, location_data, sent_weekly_reports, sessions_v2, weekly_reports. Modules of the creating migrations found: [\"None\"] (None: the frozen map excludes the file). Every table is in the default database schema, so no schema name is compared with the module names.",
+  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is the step 3 file takes the status of that file (residual or unmapped).",
+  "Ownership chain, reading of step 3: its sources are taken literally as `the first of these that exists`. The first source that has a file for the table decides, and when that file is outside every named module the step is skipped; a later source (a creating migration, the database schema name) is not tried. Alternative, not used for the gate: the first source that gives a named module decides: {\"tables_total\": 52, \"owned_named\": 34, \"residual\": 3, \"no_model\": 1, \"unmapped\": 14, \"owned_share\": 0.6538, \"owning_modules\": 9}, owner conflicts 0.",
   "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
  ]
 }

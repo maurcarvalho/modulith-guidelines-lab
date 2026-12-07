@@ -3,8 +3,9 @@
 G-4 application shell (analysis/SMELL-RULEBOOKS.md, Part 1).
 
 Structure only. The script reads which tables are declared, which file declares
-each table's model or entity class, which module that file maps to, and which
-application-shell files exist. It never resolves the target of a relation,
+each table's model or entity class, which file declares or creates the table
+itself, which module those files map to (the ownership chain of Amendment 8),
+and which application-shell files exist. It never resolves the target of a relation,
 never reads a foreign key, a query, or a write site, and never runs the
 measured application.
 
@@ -46,6 +47,8 @@ TEST_SEGMENT = re.compile(r"(^|/)(tests?|Tests?|spec|specs|fixtures?|_files)(/|$
 # Per-repository adapters. Everything here is a recorded structural decision.
 #   kind            which table-list reader runs
 #   schema_source   value written to table_ownership.schema_source
+#   create_globs    files that may create a table (migrations, bootstrap script),
+#                   in priority order; read for step 3 of the ownership chain
 #   bookkeeping     framework bookkeeping tables removed from the list (G-3 step 2)
 #   shell_analogs   composition files outside the rulebook locations; reported
 #                   in app_shell.note with their size, never counted
@@ -63,6 +66,7 @@ ADAPTERS = {
         "bookkeeping": ["migrations", "jobs", "failed_jobs", "job_batches",
                         "sessions", "cache", "cache_locks"],
         "migrations_dir": "database/migrations/",
+        "create_globs": ["database/migrations/*.php"],
         "shell_analogs": ["artisan", "server.php"],
     },
     # Calibration reference (group D), not a corpus repository: its SHA comes
@@ -80,6 +84,7 @@ ADAPTERS = {
                            "src/Order/Infrastructure/Database/Migrations/",
                            "src/Payment/Infrastructure/Database/Migrations/",
                            "src/Shipping/Infrastructure/Database/Migrations/"),
+        "create_globs": ["database/migrations/*.php", "src/*/Infrastructure/Database/Migrations/*.php"],
         "git_only": True,
         "shell_analogs": ["artisan", "server.php", "app/Http/Kernel.php", "app/Console/Kernel.php",
                           "src/*/Providers/*.php", "src/*/routes.php"],
@@ -98,6 +103,7 @@ ADAPTERS = {
         "schema_source": "orm-mapping: Doctrine XML mapping declarations (*.orm.xml; no schema dump in the repository)",
         "mapping_glob": "src/Sylius/Bundle/*/Resources/config/doctrine/model/*.orm.xml",
         "psr4": [("Sylius\\", "src/Sylius/")],
+        "create_globs": ["src/Sylius/Bundle/*/Migrations/*.php"],
         "bookkeeping": ["doctrine_migration_versions", "messenger_messages", "sessions"],
         "shell_analogs": [],
     },
@@ -110,6 +116,8 @@ ADAPTERS = {
         # table is created by a migration, so the first source that exists is
         # the mapping declarations.
         "not_a_dump": "src/Core/schema.sql",
+        # the bootstrap script runs before every migration
+        "create_globs": ["src/Core/schema.sql", "src/*/Migration/V*/*.php"],
         "definition_bases": {"EntityDefinition", "MappingEntityDefinition",
                              "EntityTranslationDefinition"},
         "bookkeeping": ["migration", "messenger_messages", "sessions"],
@@ -249,9 +257,44 @@ def pick(cands, repo, caveat_log, table, prefer_module=None, derived=None):
     return pool[0]
 
 
+# ---------------------------------------------------------------- ownership chain
+
+CREATE_RE = re.compile(r"Schema::create\(\s*'(\w+)'|CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", re.I)
+
+
+def creating_files(repo, cfg):
+    """{table: first file that creates it}, for step 3 of Amendment 8. Files are
+    taken in the order of create_globs, then by file name (the migration order),
+    so a later re-creation or alteration never replaces the creating file.
+    shortcut: a table that got its name only through a rename has no creating
+    file, upgrade by replaying renames if such a table ever sits in a module."""
+    globs, out = cfg.get("create_globs", []), {}
+    hits = [(i, os.path.basename(f), f) for f in repo.files
+            for i, g in enumerate(globs) if fnmatch.fnmatch(f, g)]
+    for _, _, f in sorted(hits):
+        for m in CREATE_RE.finditer(repo.read(f)):
+            out.setdefault(m.group(1) or m.group(2), f)
+    return out
+
+
+def own(steps, residual):
+    """Amendment 8. steps: [(basis, file or None, module or None)] in chain
+    order. Returns (module, status, owner_basis, [(other module, other basis)]):
+    the first named module wins, later steps naming another named module are
+    conflicts; with no named module, the status of the earliest file found."""
+    named = [(b, m) for b, f, m in steps if f and m is not None and m != residual]
+    if named:
+        b0, m0 = named[0]
+        return m0, "named", b0, [(m, b) for b, m in named[1:] if m != m0]
+    for _, f, m in steps:
+        if f:
+            return m, ("unmapped" if m is None else "residual"), None, []
+    return None, "no-model", None, []
+
+
 # ---------------------------------------------------------------- readers
-# Each reader returns {table: {"model_file": path or None, "declared_in": path
-# or None}} plus caveats and evidence paths.
+# Each reader returns {table: {"cands": candidate class files, "declared_in":
+# the reader's declaring file or None}} plus caveats and evidence paths.
 
 def plural_snake(cls):
     """Laravel default table name: snake case of the plural class name.
@@ -504,7 +547,8 @@ def read_magento(repo, cfg, caveats):
         "entity class of its own. The owner is read through the model chain: the model class bound "
         "to the resource model whose main table is the table (_init calls, plus the entity_model and "
         "table pairs of EAV setup classes); where no model class is bound, the resource model class "
-        "itself. A table with neither is no-model, with the declaring db_schema.xml in declared_in.")
+        "itself. A table with neither has no class; the declaring db_schema.xml, in declared_in, "
+        "is step 3 of the ownership chain (Amendment 8).")
     multi = sorted(t for t, files in decl.items() if len(files) > 1)
     caveats.append(
         "%d tables are declared in more than one db_schema.xml (a second module adds columns): %s. "
@@ -589,33 +633,55 @@ def gate(name):
                        "file was read with git show at that SHA, not from the working tree.")
     raw, evidence, derived = READERS[cfg["kind"]](repo, cfg, caveats)
     excluded = sorted(t for t in raw if t in cfg["bookkeeping"])
-    ties, rows, alt_named = [], [], collections.Counter()
+    creators = creating_files(repo, cfg)
+    ties, rows, conflicts = [], [], []
     for table in sorted(raw):
         if table in excluded:
             continue
         info = raw[table]
         decl = info["declared_in"]
         decl_mod = repo.module(decl) if decl else None
-        row = {"table": table, "model_file": None, "module": None, "status": "no-model"}
-        if info["cands"]:
-            f = pick(info["cands"], repo, ties, table, decl_mod, derived)
-            row["model_file"] = f
-            row["module"], row["status"] = repo.status(f)
-            # Amendment 5: an entity class outside every named module, bound by a
-            # mapping declaration inside a named module, is owned by that module.
-            if (cfg["kind"] == "doctrine-xml" and row["status"] != "named"
-                    and decl_mod and decl_mod != repo.residual):
-                row.update(entity_class_file=f, model_file=decl, module=decl_mod,
-                           status="named", owner_basis="mapping-declaration")
-        else:
-            row["declared_in"], row["declared_in_module"] = decl, decl_mod
-        if decl:
-            alt_named["named" if decl_mod and decl_mod != repo.residual else "other"] += 1
-            alt_named["mod:" + str(decl_mod)] += 0
+        f = pick(info["cands"], repo, ties, table, decl_mod, derived) if info["cands"] else None
+        # Amendment 8, step 2: a separate declaration binding the table to its
+        # class (Amendment 5). Step 3: the declarative schema file, else the
+        # file that creates the table. No database here uses named schemas.
+        mapping = decl if cfg["kind"] == "doctrine-xml" and f else None
+        schema = decl if cfg["kind"] == "magento-declarative" else creators.get(table)
+        steps = [(b, p, repo.module(p) if p else None) for b, p in
+                 (("entity-class", f), ("mapping-declaration", mapping), ("schema-declaration", schema))]
+        module, status, basis, others = own(steps, repo.residual)
+        row = {"table": table, "model_file": f, "module": module, "status": status, "owner_basis": basis}
+        if basis == "mapping-declaration":
+            row.update(entity_class_file=f, model_file=mapping)
+        if decl and not f and decl != schema:
+            row["named_in"] = decl  # names the table without binding a class
+        if schema:
+            row["declared_in"], row["declared_in_module"] = schema, steps[2][2]
+        conflicts += [{"table": table, "decided_module": module, "other_module": m, "other_basis": b}
+                      for m, b in others]
         rows.append(row)
     count = collections.Counter(r["status"] for r in rows)
     total = len(rows)
-    owners = {r["module"] for r in rows if r["status"] == "named"}
+    owners = collections.Counter(r["module"] for r in rows if r["status"] == "named")
+    narrow = [r for r in rows if r["owner_basis"] in ("entity-class", "mapping-declaration")]
+    dominant = [m for m, n in owners.items() if 2 * n > count["named"]]
+    step3 = [r for r in rows if r.get("declared_in")]
+    caveats.append(
+        "Ownership chain (Amendment 8): %d of %d tables are owned at step 1 or 2 (narrow reading), %d "
+        "more at step 3. Step 3 found a file for %d tables, %d of them in a named module. "
+        "owner_conflict_tables has one entry per later step that names another named module, so a "
+        "table can appear twice; owner_conflicts counts tables."
+        % (len(narrow), total, count["named"] - len(narrow), len(step3),
+           sum(1 for r in step3 if r["declared_in_module"] not in (None, repo.residual))))
+    if cfg.get("create_globs"):
+        caveats.append(
+            "Rule ambiguity (Amendment 8 step 3): the creating file is the first file that creates "
+            "the table by name (Schema::create or CREATE TABLE), in the order of %s and then by file "
+            "name; renames are not replayed. A mapping file or entity class that only names a table "
+            "(a join table, a derived translation table) is not read as a declarative schema file; it "
+            "is recorded in named_in and step 3 falls through to the creating file. No database in "
+            "this ecosystem places tables in named schemas, so the third source of step 3 never applies."
+            % ", ".join(cfg["create_globs"]))
     if ties:
         caveats.append(
             "Rule ambiguity (G-3 step 3): %d tables have more than one declaring class. Fixed tie "
@@ -625,20 +691,10 @@ def gate(name):
     if cfg["kind"] == "magento-declarative":
         via = [r for r in rows if r["table"] in cfg["_via_resource"]]
         v_named = sum(1 for r in via if r["status"] == "named")
-        dmods = {repo.module(cfg["_decl"][r["table"]]) for r in rows}
-        dmods_named = {m for m in dmods if m and m != repo.residual}
         caveats.append(
             "%d tables are owned through a resource model class with no bound model class (%d of them "
-            "in a named module). Read as no-model instead, owned_named would be %d of %d."
-            % (len(via), v_named, count["named"] - v_named, total))
-        caveats.append(
-            "Information only, the rule is not changed: by the module of the declaring db_schema.xml, "
-            "%d of %d tables sit in a named module, across %d modules."
-            % (alt_named["named"], total, len(dmods_named)))
-        diff = [r["table"] for r in rows if r["status"] == "named"
-                and r["module"] != repo.module(cfg["_decl"][r["table"]])]
-        caveats.append("%d tables have a model class in a module other than the module of the "
-                       "declaring db_schema.xml: %s." % (len(diff), ", ".join(diff)))
+            "in a named module). Read as no class instead, the narrow owned_named would be %d of %d."
+            % (len(via), v_named, len(narrow) - v_named, total))
     if repo.residual and repo.residual not in repo.modules:
         caveats.append(
             "Rule ambiguity (common rules): the module map names the residual module '%s' without "
@@ -658,7 +714,13 @@ def gate(name):
             "residual": count["residual"], "no_model": count["no-model"],
             "unmapped": count["unmapped"],
             "owned_share": round(count["named"] / total, 4) if total else 0.0,
-            "owning_modules": len(owners), "excluded_bookkeeping": excluded, "tables": rows},
+            "owning_modules": len(owners),
+            "owned_named_narrow": len(narrow),
+            "owned_share_narrow": round(len(narrow) / total, 4) if total else 0.0,
+            "owning_modules_narrow": len({r["module"] for r in narrow}),
+            "owner_conflicts": len({c["table"] for c in conflicts}), "owner_conflict_tables": conflicts,
+            "dominant_owner": dominant[0] if dominant else None,
+            "excluded_bookkeeping": excluded, "tables": rows},
         "app_shell": shell, "script": SCRIPT, "caveats": caveats,
     }
     dest = os.path.join(ROOT, "data", "raw", name, "smells")
@@ -683,6 +745,16 @@ def selftest():
     assert TEST_SEGMENT.search("a/tests/b.php") and not TEST_SEGMENT.search("config/latest.php")
     m = INIT_RE.search("$this->_init('cms_page', 'page_id');")
     assert m.group(1) == "'cms_page'" and m.group(2) == "'page_id'"
+    # Amendment 8: step 3 owns a table whose class is in the residual; an earlier
+    # named step stands and the later one is a conflict; no file is no-model.
+    e, s3 = ("entity-class", "a.php", "R"), ("schema-declaration", "m.php", "B")
+    assert own([e, ("mapping-declaration", None, None), s3], "R") == ("B", "named", "schema-declaration", [])
+    assert own([("entity-class", "a.php", "A"), s3], "R") == ("A", "named", "entity-class", [("B", "schema-declaration")])
+    assert own([e, ("schema-declaration", "m.php", None)], "R") == ("R", "residual", None, [])
+    assert own([("entity-class", None, None)], "R") == (None, "no-model", None, [])
+    m = CREATE_RE.search("CREATE TABLE IF NOT EXISTS `cart` (") or ()
+    assert m.group(2) == "cart" and CREATE_RE.search("Schema::create('orders', fn").group(1) == "orders"
+    assert not CREATE_RE.search("ALTER TABLE `cart` ADD")
     print("selftest ok")
 
 

@@ -24,67 +24,103 @@
   "unmapped": 0,
   "owned_share": 0.9,
   "owning_modules": 3,
+  "owned_named_narrow": 9,
+  "owned_share_narrow": 0.9,
+  "owning_modules_narrow": 3,
+  "owner_conflicts": 0,
+  "owner_conflict_tables": [],
+  "dominant_owner": "Order",
   "excluded_bookkeeping": [],
   "tables": [
    {
     "table": "cart_items",
     "model_file": "src/Order/Domain/Models/CartItem.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_072128_create_cart_items_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "carts",
     "model_file": "src/Order/Domain/Models/Cart.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_071834_create_carts_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "order_histories",
     "model_file": "src/Order/Domain/Models/OrderHistory.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_073258_create_order_histories_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "order_lines",
     "model_file": "src/Order/Domain/Models/OrderLine.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_072812_create_order_lines_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "order_statuses",
     "model_file": "src/Order/Domain/Models/OrderStatus.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_073028_create_order_statuses_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "orders",
     "model_file": "src/Order/Domain/Models/Order.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2021_11_24_093653_create_orders_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "products",
     "model_file": "src/Inventory/Domain/Models/Product.php",
     "module": "Inventory",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Inventory/Infrastructure/Database/Migrations/2021_11_23_234141_create_products_table.php",
+    "declared_in_module": "Inventory"
    },
    {
     "table": "shipping_addresses",
     "model_file": "src/Shipping/Domain/Models/ShippingAddress.php",
     "module": "Shipping",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Shipping/Infrastructure/Database/Migrations/2022_01_16_084411_create_shipping_addresses_table.php",
+    "declared_in_module": "Shipping"
    },
    {
     "table": "tax_rates",
     "model_file": "src/Order/Domain/Models/TaxRate.php",
     "module": "Order",
-    "status": "named"
+    "status": "named",
+    "owner_basis": "entity-class",
+    "declared_in": "src/Order/Infrastructure/Database/Migrations/2022_01_16_073648_create_tax_rates_table.php",
+    "declared_in_module": "Order"
    },
    {
     "table": "users",
     "model_file": "app/Models/User.php",
     "module": "Common",
-    "status": "residual"
+    "status": "residual",
+    "owner_basis": null,
+    "declared_in": "database/migrations/2014_10_12_000000_create_users_table.php",
+    "declared_in_module": null
    }
   ]
  },
@@ -127,6 +163,8 @@
   "Calibration reference: the SHA is the one in the frozen metrics.json, and every file was read with git show at that SHA, not from the working tree.",
   "Rule ambiguity (G-3 step 2): the first source that exists is the mapping declarations (Eloquent models), so the table list holds only tables that have a model class and no_model is 0 by construction. Replaying the migrations by name leaves 4 tables with no model class, not in the list: billing_addresses, failed_jobs, password_resets, personal_access_tokens.",
   "Table names follow the Eloquent convention (snake case plural of the class name) unless the class sets $table or a #[Table] attribute name; 0 of 10 model classes set one.",
+  "Ownership chain (Amendment 8): 9 of 10 tables are owned at step 1 or 2 (narrow reading), 0 more at step 3. Step 3 found a file for 10 tables, 9 of them in a named module. owner_conflict_tables has one entry per later step that names another named module, so a table can appear twice; owner_conflicts counts tables.",
+  "Rule ambiguity (Amendment 8 step 3): the creating file is the first file that creates the table by name (Schema::create or CREATE TABLE), in the order of database/migrations/*.php, src/*/Infrastructure/Database/Migrations/*.php and then by file name; renames are not replayed. A mapping file or entity class that only names a table (a join table, a derived translation table) is not read as a declarative schema file; it is recorded in named_in and step 3 falls through to the creating file. No database in this ecosystem places tables in named schemas, so the third source of step 3 never applies.",
   "Files matched by an exclude glob of the module map (tests, vendored code) are not scanned for declarations.",
   "Rule ambiguity (G-4): the rulebook row lists app/Providers/, routes/, and src/Kernel.php at the repository root. Each module also ships its own service providers (src/<Module>/Providers/) and route file (src/<Module>/routes.php), and the framework kernels are app/Http/Kernel.php and app/Console/Kernel.php. Read literally none of these is at a listed location, so none is shell; they are listed in app_shell.note and not counted. The frozen map excludes bootstrap/, config/, routes/, and public/ as framework scaffolding, not as examples or development-only hosts, so the files there are counted (Amendment 2), as on the corpus repositories."
  ]
