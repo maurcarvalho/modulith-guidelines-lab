@@ -524,3 +524,12 @@ Append-only. Any departure from this plan is logged here with date and reason.
       `schema_separation` prediction is withdrawn as not estimable. A2 gets a
       minimum of 10 repositories per pair. The held-out set gets a decision
       rule. The gate is stated as a selection, with a floor sweep.
+- 2026-12-07, before the Amendment 8 gate run and before any detector output.
+  27. Registration by public push. Commit `995247d` (this plan, version four,
+      with Amendments 7 and 8 and Part 3 of the rulebook) was pushed to the
+      public repository of the study on 2026-12-07 at 13:41 UTC. The runs that
+      follow start after that push. The timestamp deposit that version four
+      asks for is not made yet; until it is, the public push is the only
+      ordering evidence, and it is weaker than a deposit because the host can
+      rewrite history. The deposit identifier is added here when it exists.
+
