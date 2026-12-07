@@ -51,7 +51,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "database/migrations/2015_11_23_074709_create_albums_table.php",
+    "declared_in": "database/migrations/2025_07_20_165510_promote_public_ids.php",
     "declared_in_module": null
    },
    {
@@ -60,7 +60,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "database/migrations/2015_11_23_074600_create_artists_table.php",
+    "declared_in": "database/migrations/2025_07_20_165510_promote_public_ids.php",
     "declared_in_module": null
    },
    {
@@ -316,7 +316,7 @@
   "Rule ambiguity (G-3 step 2): the first source that exists is the mapping declarations (Eloquent models), so the table list holds only tables that have a model class and no_model is 0 by construction. Replaying the migrations by name leaves 10 tables with no model class, not in the list: agent_conversation_messages, agent_conversations, failed_jobs, genre_song, jobs, password_resets, personal_access_tokens, playlist_collaborators, playlist_playlist_folder, playlist_song. 5 migration statements use a non-literal table name (third-party permission package) and are not replayed.",
   "Table names follow the Eloquent convention (snake case plural of the class name) unless the class sets $table or a #[Table] attribute name; 1 of 23 model classes set one.",
   "Ownership chain (Amendment 8): 0 of 23 tables are owned at step 1 or 2 (narrow reading), 0 more at step 3. Step 3 found a file for 23 tables, 0 of them in a named module. owner_conflict_tables has one entry per later step that names another named module, so a table can appear twice; owner_conflicts counts tables.",
-  "Rule ambiguity (Amendment 8 step 3): the creating file is the first file that creates the table by name (Schema::create or CREATE TABLE), in the order of database/migrations/*.php and then by file name; renames are not replayed. A mapping file or entity class that only names a table (a join table, a derived translation table) is not read as a declarative schema file; it is recorded in named_in and step 3 falls through to the creating file. No database in this ecosystem places tables in named schemas, so the third source of step 3 never applies.",
+  "Amendment 8 step 3 as read by Amendment 9: the sources are tried in order and a source whose file is outside every named module is passed over. First, the declarative schema file; for a table with no class of its own that an association or translation declaration brings into being (a join table of a mapping file, a derived translation table of an attribute entity), that declaration's file. Second, the creating file: the first create since the last drop, followed through renames, replaying database/migrations/*.php in that order and then by file name (Schema::create, drop, rename and CREATE, DROP, RENAME TABLE with literal names; one table per drop or rename statement; down() bodies are not replayed). A file the module map excludes is outside every named module. No database in this ecosystem places tables in named schemas, so the third source never applies. A declarative file that was passed over is kept in named_in.",
   "Files matched by an exclude glob of the module map (tests, vendored code) are not scanned for declarations."
  ]
 }

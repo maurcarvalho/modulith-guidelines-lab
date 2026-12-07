@@ -127,3 +127,7 @@ git diff --stat -- data/raw/n8n/smells data/raw/outline/smells data/raw/strapi/s
 # rerun 2026-12-07 under Amendment 8 (ownership chain)
 python3.13 scripts/smells_gate_tsjs_b.py --self-check
 python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/gate.json
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_tsjs_b.py --self-check
+python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/gate.json

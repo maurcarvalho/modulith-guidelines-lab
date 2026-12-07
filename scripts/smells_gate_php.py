@@ -259,22 +259,50 @@ def pick(cands, repo, caveat_log, table, prefer_module=None, derived=None):
 
 # ---------------------------------------------------------------- ownership chain
 
-CREATE_RE = re.compile(r"Schema::create\(\s*'(\w+)'|CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?`?(\w+)`?", re.I)
+# create, drop, or rename of a table by literal name, Laravel schema calls and SQL
+CREATE_RE = re.compile(
+    r"Schema::(create|drop|dropIfExists|rename)\(\s*'(\w+)'(?:\s*,\s*'(\w+)')?"
+    r"|(CREATE|DROP)\s+TABLE\s+(?:IF\s+(?:NOT\s+)?EXISTS\s+)?`?(\w+)`?"
+    r"|RENAME\s+TABLE\s+`?(\w+)`?\s+TO\s+`?(\w+)`?"
+    r"|ALTER\s+TABLE\s+`?(\w+)`?\s+RENAME\s+(?:TO|AS)\s+`?(\w+)`?", re.I)
+
+
+def replay(sources, out=None):
+    """{table: creating file} after replaying (file, text) pairs in order: the
+    first create since the last drop, followed through renames (Amendment 9,
+    reading 4). The down() body of a migration is not replayed.
+    shortcut: one table per DROP or RENAME statement and literal names only,
+    upgrade if a multi-table statement ever decides an owner."""
+    out = {} if out is None else out
+    for f, src in sources:
+        cut = src.find("function down(")
+        for m in CREATE_RE.finditer(src[:cut] if cut >= 0 else src):
+            op = (m.group(1) or m.group(4) or "rename").lower()
+            a, b = m.group(2) or m.group(5) or m.group(6) or m.group(8), m.group(3) or m.group(7) or m.group(9)
+            if op == "create":
+                out.setdefault(a, f)
+            elif op == "rename":
+                if a in out and b:
+                    out[b] = out.pop(a)
+            else:
+                out.pop(a, None)
+    return out
 
 
 def creating_files(repo, cfg):
-    """{table: first file that creates it}, for step 3 of Amendment 8. Files are
-    taken in the order of create_globs, then by file name (the migration order),
-    so a later re-creation or alteration never replaces the creating file.
-    shortcut: a table that got its name only through a rename has no creating
-    file, upgrade by replaying renames if such a table ever sits in a module."""
-    globs, out = cfg.get("create_globs", []), {}
+    """{table: creating file}, for step 3 of Amendment 8. Files are replayed in
+    the order of create_globs, then by file name (the migration order)."""
+    globs = cfg.get("create_globs", [])
     hits = [(i, os.path.basename(f), f) for f in repo.files
             for i, g in enumerate(globs) if fnmatch.fnmatch(f, g)]
-    for _, _, f in sorted(hits):
-        for m in CREATE_RE.finditer(repo.read(f)):
-            out.setdefault(m.group(1) or m.group(2), f)
-    return out
+    return replay((f, repo.read(f)) for _, _, f in sorted(hits))
+
+
+def first_named(files, named):
+    """Step 3 sources in order (Amendment 9, reading 1): the first file inside a
+    named module, else the first file found, else None."""
+    files = [f for f in files if f]
+    return next((f for f in files if named(f)), files[0] if files else None)
 
 
 def own(steps, residual):
@@ -643,18 +671,22 @@ def gate(name):
         decl_mod = repo.module(decl) if decl else None
         f = pick(info["cands"], repo, ties, table, decl_mod, derived) if info["cands"] else None
         # Amendment 8, step 2: a separate declaration binding the table to its
-        # class (Amendment 5). Step 3: the declarative schema file, else the
-        # file that creates the table. No database here uses named schemas.
+        # class (Amendment 5). Step 3, sources in order (Amendment 9): the
+        # declarative schema file (db_schema.xml, or the association or
+        # translation declaration of a table with no class), then the file that
+        # creates the table. No database here uses named schemas.
         mapping = decl if cfg["kind"] == "doctrine-xml" and f else None
-        schema = decl if cfg["kind"] == "magento-declarative" else creators.get(table)
+        declarative = decl if cfg["kind"] == "magento-declarative" or not f else None
+        schema = first_named([declarative, creators.get(table)],
+                             lambda p: repo.module(p) not in (None, repo.residual))
         steps = [(b, p, repo.module(p) if p else None) for b, p in
                  (("entity-class", f), ("mapping-declaration", mapping), ("schema-declaration", schema))]
         module, status, basis, others = own(steps, repo.residual)
         row = {"table": table, "model_file": f, "module": module, "status": status, "owner_basis": basis}
         if basis == "mapping-declaration":
             row.update(entity_class_file=f, model_file=mapping)
-        if decl and not f and decl != schema:
-            row["named_in"] = decl  # names the table without binding a class
+        if declarative and declarative != schema:
+            row["named_in"] = declarative  # passed over: outside every named module
         if schema:
             row["declared_in"], row["declared_in_module"] = schema, steps[2][2]
         conflicts += [{"table": table, "decided_module": module, "other_module": m, "other_basis": b}
@@ -675,12 +707,17 @@ def gate(name):
            sum(1 for r in step3 if r["declared_in_module"] not in (None, repo.residual))))
     if cfg.get("create_globs"):
         caveats.append(
-            "Rule ambiguity (Amendment 8 step 3): the creating file is the first file that creates "
-            "the table by name (Schema::create or CREATE TABLE), in the order of %s and then by file "
-            "name; renames are not replayed. A mapping file or entity class that only names a table "
-            "(a join table, a derived translation table) is not read as a declarative schema file; it "
-            "is recorded in named_in and step 3 falls through to the creating file. No database in "
-            "this ecosystem places tables in named schemas, so the third source of step 3 never applies."
+            "Amendment 8 step 3 as read by Amendment 9: the sources are tried in order and a source "
+            "whose file is outside every named module is passed over. First, the declarative schema "
+            "file; for a table with no class of its own that an association or translation "
+            "declaration brings into being (a join table of a mapping file, a derived translation "
+            "table of an attribute entity), that declaration's file. Second, the creating file: the "
+            "first create since the last drop, followed through renames, replaying %s in that order "
+            "and then by file name (Schema::create, drop, rename and CREATE, DROP, RENAME TABLE with "
+            "literal names; one table per drop or rename statement; down() bodies are not replayed). "
+            "A file the module map excludes is outside every named module. No database in this "
+            "ecosystem places tables in named schemas, so the third source never applies. A "
+            "declarative file that was passed over is kept in named_in."
             % ", ".join(cfg["create_globs"]))
     if ties:
         caveats.append(
@@ -752,9 +789,21 @@ def selftest():
     assert own([("entity-class", "a.php", "A"), s3], "R") == ("A", "named", "entity-class", [("B", "schema-declaration")])
     assert own([e, ("schema-declaration", "m.php", None)], "R") == ("R", "residual", None, [])
     assert own([("entity-class", None, None)], "R") == (None, "no-model", None, [])
-    m = CREATE_RE.search("CREATE TABLE IF NOT EXISTS `cart` (") or ()
-    assert m.group(2) == "cart" and CREATE_RE.search("Schema::create('orders', fn").group(1) == "orders"
-    assert not CREATE_RE.search("ALTER TABLE `cart` ADD")
+    assert CREATE_RE.search("CREATE TABLE IF NOT EXISTS `cart` (").group(5) == "cart"
+    assert CREATE_RE.search("Schema::create('orders', fn").group(2) == "orders"
+    assert not CREATE_RE.search("ALTER TABLE `cart` ADD") and not CREATE_RE.search("ALTER TABLE a RENAME COLUMN b TO c")
+    # Amendment 9, reading 4: first create since the last drop, through renames
+    r = replay([("1", "CREATE TABLE a ("), ("2", "CREATE TABLE a_new (; DROP TABLE a; RENAME TABLE a_new TO a"),
+                ("3", "Schema::create('a', fn); function down() { Schema::dropIfExists('a'); }")])
+    assert r == {"a": "2"}
+    # Amendment 9, readings 1 and 2: the association file of a table with no
+    # class comes before the creating migration; a file outside every named
+    # module is passed over
+    named = lambda p: p.startswith("mod/")
+    assert first_named(["mod/X.orm.xml", "mod2/Migration.php"], named) == "mod/X.orm.xml"
+    assert first_named(["shared/X.orm.xml", "mod/Migration.php"], named) == "mod/Migration.php"
+    assert first_named(["shared/X.orm.xml", "db/Migration.php"], named) == "shared/X.orm.xml"
+    assert first_named([None, None], named) is None
     print("selftest ok")
 
 

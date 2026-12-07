@@ -120,3 +120,9 @@ python3.13 scripts/smells_gate_rails.py --selftest
 for s in $(cut -d- -f1 data/raw/railswhey-app/stages.txt); do
   python3.13 scripts/smells_gate_rails.py railswhey-app "$s"
 done
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_rails.py --selftest
+for s in $(cut -d- -f1 data/raw/railswhey-app/stages.txt); do
+  python3.13 scripts/smells_gate_rails.py railswhey-app "$s"
+done

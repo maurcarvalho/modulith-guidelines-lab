@@ -296,6 +296,27 @@ The table above shows the values before the fix.
 shell is 29 files, 28 of them inside named modules. The drop to 2 files at
 stage 2 follows from that.
 
+**Ownership chain on the references (added 2026-12-07, Amendments 8 and 9).**
+The gate was re-run twice on every reference state, each time before the
+corpus. Under the narrow reading every state reproduces the values in the
+table above after Amendment 5.
+
+- First run (Amendment 8 as first worded): no reference changed under the
+  full reading. `modular-monolith-with-ddd` stayed at 26 of 44. Each of its
+  18 unowned tables has a creation script outside every module, and the rule
+  stopped there without reading the per-module database schema. The
+  expectation that the chain would give these tables an owner failed. Cause:
+  the wording of step 3, an instrument fault.
+- Second run (Amendment 9, sources tried in order): 40 of 44 (0.9091), five
+  owning modules, no dominant owner. The four tables left are in schemas
+  `app` and `users`, which match no module name (`users` against
+  `UserAccess`). No other reference state changes.
+- A fault in one reader was found on `railswhey-app` and fixed before the
+  corpus run: migrations of several databases were replayed as one database.
+- Limits: the Rails, Laravel, and Spring references keep migrations outside
+  every module or have none, so step 3 assigns owners there only in the
+  self-tests and on the corpus.
+
 **Instrument changes made for the references.** New readers for two data layers
 that no corpus repository of the same ecosystem uses (an Entity Framework mapping
 reader and a MikroORM reader), a staged adapter for `railswhey-app`, a pin

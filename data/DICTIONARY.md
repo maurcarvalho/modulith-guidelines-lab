@@ -124,7 +124,7 @@ Long format: `name,group,ecosystem,enforced,metric,window,value,computable,nc_re
 | timeboxed-out | effort budget exhausted before the metric completed |
 | sampled-out | outside the sampling frame on a giant repo (sampling criteria in metrics.json) |
 | metric-degenerate | the metric's rule is structurally inert or meaningless at this repo's scale (e.g., god_modules below 8 modules or median fan < 1); in the smell study also a module map at or below 0.17 coverage, and a schema with fewer than two owning modules |
-| no-table-ownership-map | smell study only: the repository declares no relational schema, or fewer than half of its tables have a model in a named module |
+| no-table-ownership-map | smell study only: the repository declares no relational schema, or fewer than half of its tables have an owner in a named module under the ownership chain |
 | no-composition-root | smell study only: the repository ships modules or a library and contains no application shell of its own |
 
 Adding a code requires editing this file in the same commit that first uses it.
@@ -144,7 +144,11 @@ tables are not changed by these files.
 | table_ownership.owned_named / residual / no_model / unmapped | tables by owner status; they sum to `tables_total` |
 | table_ownership.owned_share | owned_named / tables_total |
 | table_ownership.owning_modules | distinct named modules that own at least one table |
-| table_ownership.tables | one record per table: table, model_file, module, status; `declared_in` and `declared_in_module` are informative only and never decide ownership |
+| table_ownership.owned_named_narrow / owned_share_narrow / owning_modules_narrow | the same three values under steps 1 and 2 of the ownership chain only (rulebook Amendments 8 and 9); the unsuffixed values are the full reading, steps 1 to 3 |
+| table_ownership.owner_conflicts / owner_conflict_tables | tables where a later step names another named module than the step that decided; the earlier step stands |
+| table_ownership.dominant_owner | named module owning more than half of the owned tables under the full reading, else null |
+| table_ownership.tables[].owner_basis | `entity-class`, `mapping-declaration`, `schema-declaration`, or null when the table has no owner |
+| table_ownership.tables | one record per table: table, model_file, module, status; `declared_in` and `declared_in_module` are the file and module found at step 3 of the ownership chain |
 | app_shell.exists / paths / code_files / loc | application-shell files at the designated assembly locations, wherever they sit in the module map |
 | caveats | every rule ambiguity met on this repository |
 

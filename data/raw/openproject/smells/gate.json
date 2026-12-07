@@ -133,7 +133,7 @@
     "module": "backlogs",
     "status": "named",
     "owner_basis": "schema-declaration",
-    "declared_in": "modules/backlogs/db/migrate/20260505120000_add_backlog_excluded_types.rb",
+    "declared_in": "modules/backlogs/lib/open_project/backlogs/patches/project_patch.rb",
     "declared_in_module": "backlogs"
    },
    {
@@ -232,7 +232,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/changeset.rb",
     "declared_in_module": "core"
    },
    {
@@ -304,7 +304,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/custom_action.rb",
     "declared_in_module": "core"
    },
    {
@@ -313,7 +313,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/custom_action.rb",
     "declared_in_module": "core"
    },
    {
@@ -322,7 +322,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/custom_action.rb",
     "declared_in_module": "core"
    },
    {
@@ -331,7 +331,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/custom_action.rb",
     "declared_in_module": "core"
    },
    {
@@ -394,7 +394,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/type.rb",
     "declared_in_module": "core"
    },
    {
@@ -493,7 +493,7 @@
     "module": "backlogs",
     "status": "named",
     "owner_basis": "schema-declaration",
-    "declared_in": "modules/backlogs/db/migrate/1002015_aggregated_backlogs_migrations.rb",
+    "declared_in": "modules/backlogs/lib/open_project/backlogs/patches/project_patch.rb",
     "declared_in_module": "backlogs"
    },
    {
@@ -610,7 +610,7 @@
     "module": "github_integration",
     "status": "named",
     "owner_basis": "schema-declaration",
-    "declared_in": "modules/github_integration/db/migrate/1014015_aggregated_github_migrations.rb",
+    "declared_in": "modules/github_integration/app/models/github_pull_request.rb",
     "declared_in_module": "github_integration"
    },
    {
@@ -637,7 +637,7 @@
     "module": "gitlab_integration",
     "status": "named",
     "owner_basis": "schema-declaration",
-    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in": "modules/gitlab_integration/app/models/gitlab_issue.rb",
     "declared_in_module": "gitlab_integration"
    },
    {
@@ -655,7 +655,7 @@
     "module": "gitlab_integration",
     "status": "named",
     "owner_basis": "schema-declaration",
-    "declared_in": "modules/gitlab_integration/db/migrate/1015015_aggregated_gitlab_migrations.rb",
+    "declared_in": "modules/gitlab_integration/app/models/gitlab_merge_request.rb",
     "declared_in_module": "gitlab_integration"
    },
    {
@@ -1384,7 +1384,7 @@
     "module": "core",
     "status": "residual",
     "owner_basis": null,
-    "declared_in": "db/migrate/1000016_aggregated_migrations.rb",
+    "declared_in": "app/models/project.rb",
     "declared_in_module": "core"
    },
    {
@@ -2004,7 +2004,7 @@
  "caveats": [
   "No schema dump is kept in the repository. Table list = 230 migration files replayed in file-name order (create_table, create_join_table, rename_table, drop_table; `down` bodies skipped). G-3 step 2 lists mapping declarations before migrations; an ActiveRecord class declares no table (columns are read from the database at run time), so that source was treated as absent on Rails. Under the other reading (table list = tables of the model classes) no_model would be 0 by construction and tables_total would be 190 before bookkeeping exclusions.",
   "Squashed migrations create tables through Tables::<Name> classes; each reference in a migration file is replayed as a create of the underscored class name.",
-  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 0 of 204 tables have no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
+  "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class is itself the binding of table and class, so the narrow reading is step 1. Step 3 reads, in order and passing over a file outside every named module (Amendment 9): for a table without a class, the file of the has_and_belongs_to_many declaration that names it through `join_table:` or through the ActiveRecord derivation from the tables of the two classes (the first file in path order; another named module that declares the same association is listed as a conflict); then the migration that creates the table: the migrations of every db/*migrate directory replayed in file-name order (one replay per database where one schema dump is kept per database), the first create since the last drop, kept through a rename. A schema dump (db/schema.rb, db/structure.sql) is not read as a declarative schema file, because Amendment 8 lists a declarative schema file and a creating migration or script, and the rulebook names a schema dump as another kind of source. Under the other reading the dump, which sits outside every named module, would be the declaring file of every table and no migration would be read. 12 tables take an association declaration as their file. 0 of 204 tables have no association declaration and no creating migration found (created by SQL text or under a non-literal name, or older than the kept migrations) and no database schema named like exactly one module. A later source of step 3 that names another module than an earlier source of step 3 is not counted as a conflict. A table that no step assigns takes the status of the earliest step that found a file, so a table without a class whose creating migration sits outside every named module is `residual` or `unmapped`, not `no-model`.",
   "Model classes found by a syntax-tree scan of first-party non-test Ruby files outside db/; table names by Rails conventions. Classes built by metaprogramming (Class.new, const_set) and table names set outside the class body are invisible.",
   "6 model-derived table names are absent from the table list (tableless or view-backed classes, classes over tables of another database, or naming the conventions do not capture): actions, capabilities, days, enterprise_trials, form_models, scheduled_meetings",
   "Tables of third-party libraries that hold application state (for example attachments, tags, OAuth grants) stay in the table list; only migration history, framework sessions and job-queue internals are excluded."

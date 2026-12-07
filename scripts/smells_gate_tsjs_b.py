@@ -84,6 +84,10 @@ ADAPTERS = {
             "(packages/cli, which contains the feature directories under "
             "packages/cli/src/modules). The feature directories are not modules of "
             "the frozen map, so owning_modules counts packages, not features.",
+            "A @JoinTable decorator is read when its @ManyToMany decorator names "
+            "the target as a class reference, an arrow function, or a string. The "
+            "string form was not read before the ownership chain; reading it "
+            "changes no table list, because the table list is the schema dump.",
             "The data-table feature creates one table per user-defined data table "
             "at run time. Those tables are not in the dump and are not listed.",
             "Shell: the frozen map has no residual and every shell file is inside "
@@ -614,54 +618,96 @@ RENAME_TABLE_RE = re.compile(
 PREFIX = r"\$\{\w*[pP]refix\}"
 
 
-def table_name(expr, src, call):
-    """Table named by the argument of a creation or rename statement, or None.
+def resolve(ident, src, depth=0):
+    """String literal behind an identifier or expression of a migration file:
+    a quoted name, escape.tableName(...) of one, a template holding only a
+    table prefix and a name, or an identifier assigned one of these in the
+    same file. None when it is anything else.
 
-    A quoted name or a name in SQL text is literal (a table prefix
-    interpolation is dropped). An identifier (the argument of a call, or a lone
-    interpolation in SQL text) is resolved to the string literal assigned to
-    it in the same file.
-
-    shortcut: the lookup is by the last segment of the identifier, anywhere in
-    the file; upgrade to scope-aware resolution if two tables of one file share
-    a variable name.
+    shortcut: the assignment is looked up by the last segment of the
+    identifier, anywhere in the file; upgrade to scope-aware resolution if two
+    tables of one file share a variable name.
     """
-    e = expr.replace("\\", "").strip("'\"`;,)")
-    lone = re.fullmatch(r"\$\{([^}]*)\}", e)
+    ident = ident.strip()
+    m = re.fullmatch(r"['\"`](?:" + PREFIX + r")?(?:(\w+)|\$\{([\w.]+)\})['\"`]", ident) \
+        or re.fullmatch(r"escape\.tableName\(\s*(?:['\"](\w+)['\"]|([\w.]+))\s*\)", ident)
+    if m:
+        return m.group(1) or resolve(m.group(2), src, depth + 1)
+    if depth > 3 or not re.fullmatch(r"[\w.]+", ident):
+        return None
+    found = (resolve(m.group(1), src, depth + 1) for m in re.finditer(
+        r"\b" + ident.split(".")[-1] + r"\s*[:=]\s*"
+        r"(['\"`][^'\"`]*['\"`]|escape\.tableName\([^)]*\)|[\w.]+)", src))
+    return next((t for t in found if t), None)
+
+
+def table_name(expr, src, call):
+    """Table named by the argument of a creation, drop, or rename statement, or
+    None. A quoted name or a name in SQL text is literal (a table prefix
+    interpolation is dropped). An identifier (the argument of a call, or a lone
+    interpolation in SQL text) is resolved in the same file."""
+    e = re.sub("^" + PREFIX, "", expr.replace("\\", "").strip("'\"`;,)"))
+    # a trailing interpolation after the name is an SQL suffix (for example CASCADE)
+    lone = re.fullmatch(r"\$\{([^}]*)\}(?:\$\{\w+\})*", e)
     if lone or (call and e == expr):
-        ident = lone.group(1) if lone else e
-        lit = re.match(r"escape\.tableName\(\s*['\"](\w+)", ident)
-        if not lit and re.fullmatch(r"[\w.]+", ident):
-            lit = re.search(r"\b" + ident.split(".")[-1] + r"\s*[:=]\s*(?:escape\.tableName\(\s*)?"
-                            r"['\"`](?:" + PREFIX + r")?(\w+)['\"`]", src)
-        e = lit.group(1) if lit else ""
-    else:
-        e = re.sub("^" + PREFIX, "", e)
+        e = resolve(lone.group(1) if lone else e, src) or ""
     return e if re.fullmatch(r"\w+", e) else None
+
+
+DROP_TABLE_RE = re.compile(
+    r"\bdropTable\(\s*([^,)\s]+)|\bdrop\s+table\s+(?:if\s+exists\s+)?" + NAME_EXPR, re.I)
+DOWN_RE = re.compile(r"\basync\s+down\s*\(|\bdown\s*:\s*(?:async\b|function\b|\()|^\s*down\s*\(", re.M)
+
+
+def without_down(src):
+    """src without the body of its first `down` method (the reverse migration).
+
+    shortcut: braces are counted without reading strings, and the parameter
+    list must be parenthesized; parse the file if a migration breaks either.
+    """
+    m = DOWN_RE.search(src)
+    if not m:
+        return src
+    i = src.find("{", balanced(src, src.index("(", m.start())))
+    depth, j = 0, i
+    while i >= 0 and j < len(src):
+        depth += {"{": 1, "}": -1}.get(src[j], 0)
+        j += 1
+        if depth == 0:
+            return src[:m.start()] + src[j:]
+    return src[:m.start()]
 
 
 def migration_creates(sources):
     """sources: {path: text} of migration files. Returns ({table: file}, unresolved).
 
-    The file is the earliest migration, in file-name order, that creates the
-    table under its name or under a name that a migration later renames to it.
-    A later migration that creates the name again (a rebuild through a
-    temporary table) is an alteration and does not replace the first one.
+    The migrations are replayed in file-name order, statements in source
+    order: the file is the first one that creates the table since its last
+    drop, followed through renames (Amendment 9, reading 4). A creation of a
+    name that already exists changes nothing.
+
+    The body of the `down` method of a file is not replayed.
     """
     created, unresolved = {}, []
     for path in sorted(sources, key=lambda p: (os.path.basename(p), p)):
         src = strip_comments(sources[path])
-        for m in CREATE_TABLE_RE.finditer(src):
-            table = table_name(m.group(1) or m.group(2), src, bool(m.group(1)))
-            if table:
-                created.setdefault(table, path)
-            else:
-                unresolved.append(f"{path}: {m.group(1) or m.group(2)}")
-        for m in RENAME_TABLE_RE.finditer(src):
-            old, new = (table_name(g, src, bool(m.group(1)))
-                        for g in (m.group(1) or m.group(3), m.group(2) or m.group(4)))
-            if old in created and new:
-                created.setdefault(new, created[old])
+        up = without_down(src)
+        events = sorted(
+            [(m.start(), kind, m) for kind, rx in (("create", CREATE_TABLE_RE),
+                                                   ("drop", DROP_TABLE_RE),
+                                                   ("rename", RENAME_TABLE_RE))
+             for m in rx.finditer(up)], key=lambda e: e[0])
+        for _, kind, m in events:
+            exprs = [g for g in m.groups() if g]
+            names = [table_name(g, src, bool(m.group(1))) for g in exprs]
+            if None in names:
+                unresolved.append(f"{path}: {kind} {' '.join(exprs)}")
+            elif kind == "create":
+                created.setdefault(names[0], path)
+            elif kind == "drop":
+                created.pop(names[0], None)
+            elif names[0] in created:
+                created[names[1]] = created.pop(names[0])
     return created, unresolved
 
 
@@ -787,11 +833,12 @@ def run(repo):
         "a file other than the one step 1 reads. Step 3 reads, in order: the "
         "declaration that puts a table without a class in the table list (a "
         "@JoinTable decorator, or the schema object whose relation or component "
-        "attribute makes the framework derive the link table), read as the "
-        "declarative schema file of the rulebook because it is the only file in "
-        "the repository that declares that table; then the earliest migration "
-        "that creates the table; then the database schema name. The file step 1 "
-        "reads is not offered again at step 3.")
+        "attribute makes the framework derive the link table), which is the "
+        "declarative schema file of a link table (Amendment 9, reading 2); then "
+        "the creating migration; then the database schema name. A source whose "
+        "file is outside every named module is passed over and the next one is "
+        "tried (Amendment 9, reading 1). The file step 1 reads is not offered "
+        "again at step 3.")
     if not cfg.get("migrations"):
         caveats.append("Ownership chain: the repository keeps no migration that "
                        "creates a listed table; step 3 has no migration source.")
@@ -803,10 +850,12 @@ def run(repo):
     else:
         caveats.append(
             f"Ownership chain: {len(mig)} migration files read ({', '.join(cfg['migrations'])}); "
-            f"{len(unresolved)} creation statements name the table through an "
-            "expression the reader does not resolve and are skipped. A migration "
-            "that creates a table the list does not hold (a dropped or temporary "
-            "table) is not used.")
+            f"{len(unresolved)} creation, drop, or rename statements name the table "
+            "through an expression the reader does not resolve and are skipped. "
+            "Creations, drops and renames are replayed in file-name order, so the "
+            "creating migration is the first one that creates the table since its "
+            "last drop, followed through renames (Amendment 9, reading 4). The "
+            "body of the down method of a file is not replayed.")
     if "db_schema" in cfg:
         caveats.append(
             f"Ownership chain: the tables sit in the database schema "
@@ -824,20 +873,22 @@ def run(repo):
             assert all(f in fileset for f in files)
             entry["model_file"] = files[0]
             found.append(("entity-class", module_of(files[0])))
-        declared = joins.get(table) or created.get(table)
+        # Sources of step 3 in order; one whose file is outside every named
+        # module is passed over (Amendment 9, reading 1).
+        step3 = [(f, module_of(f)) for f in (joins.get(table), created.get(table)) if f]
+        if "db_schema" in cfg and schema_module(cfg["db_schema"], modules, residual):
+            step3.append((None, schema_module(cfg["db_schema"], modules, residual)))
+        declared = next((x for x in step3 if status_for(x[1], residual) == "named"),
+                        step3[0] if step3 else None)
         if declared:
-            found.append(("schema-declaration", module_of(declared)))
-        elif "db_schema" in cfg and schema_module(cfg["db_schema"], modules, residual):
-            found.append(("schema-declaration",
-                          schema_module(cfg["db_schema"], modules, residual)))
+            found.append(("schema-declaration", declared[1]))
         entry["module"], entry["status"], entry["owner_basis"], other = \
             own_chain(found, residual)
         if files and len(files) > 1:
             entry["model_files"] = files
             assert len({module_of(f) for f in files}) == 1, files
         if found and found[-1][0] == "schema-declaration":
-            entry["declared_in"] = declared
-            entry["declared_in_module"] = found[-1][1]
+            entry["declared_in"], entry["declared_in_module"] = declared
         conflicts += [{"table": table, "module": entry["module"], "other_module": m,
                        "other_basis": b} for m, b in other]
         tables.append(entry)
@@ -954,19 +1005,27 @@ def self_check():
     assert not is_schema({"collectionName": "x"})
     # Ownership chain, step 3 (Amendment 8).
     created, unresolved = migration_creates({
-        "m/2-b.ts": "await createTable('late');\n"
-                    "q(`CREATE TABLE \"${tablePrefix}tmp_first\" (id int)`);\n"
-                    "q(`ALTER TABLE \"${tablePrefix}tmp_first\" RENAME TO \"${tablePrefix}first\"`);\n"
-                    "const names = { link: 'a_b' };\nawait createTable(names.link);\n"
-                    "q(`CREATE TABLE ${escape.tableName(other)} (id int)`);\n",
-        "m/1-a.js": "this.addSql('create table \"First\" (\"id\" uuid);');\n"
+        "m/1-a.js": "module.exports = { up: async (q) => {\n"
+                    "this.addSql('create table \"First\" (\"id\" uuid);');\n"
                     "// create table \"gone\" (id int)\n"
-                    "await queryInterface.createTable(\n  \"atlases\", {});\n"
-                    "await queryInterface.renameTable(\"atlases\", \"collections\");\n"})
-    assert created == {"First": "m/1-a.js", "atlases": "m/1-a.js", "collections": "m/1-a.js",
-                       "late": "m/2-b.ts", "tmp_first": "m/2-b.ts", "first": "m/2-b.ts",
-                       "a_b": "m/2-b.ts"}, created
-    assert unresolved == ["m/2-b.ts: ${escape.tableName(other)}"], unresolved
+                    "await q.createTable(\n  \"atlases\", {});\n"
+                    "await q.createTable('old', {});\n"
+                    "await q.renameTable(\"atlases\", \"collections\");\n"
+                    "}, down: async (q) => { await q.dropTable('First'); } };\n",
+        "m/2-b.ts": "async up() {\nawait createTable('late');\n"
+                    "q(`CREATE TABLE \"${tablePrefix}tmp_old\" (id int)`);\n"
+                    "q(`DROP TABLE ${escape.tableName('old')}${cascade}`);\n"
+                    "q(`ALTER TABLE \"${tablePrefix}tmp_old\" RENAME TO \"${tablePrefix}old\"`);\n"
+                    "const names = { link: 'a_b' };\nconst esc = escape.tableName(names.link);\n"
+                    "q(`CREATE TABLE ${esc} (id int)`);\n"
+                    "q(`CREATE TABLE IF NOT EXISTS First (id int)`);\n"
+                    "q(`CREATE TABLE ${escape.tableName(other)} (id int)`);\n}\n"
+                    "async down({ b: { dropTable } }: C) { if (x) { await dropTable('late'); } }\n"
+                    "async helper() { await createTable('after_down'); }\n"})
+    assert created == {"First": "m/1-a.js", "collections": "m/1-a.js", "late": "m/2-b.ts",
+                       "old": "m/2-b.ts", "a_b": "m/2-b.ts",
+                       "after_down": "m/2-b.ts"}, created
+    assert unresolved == ["m/2-b.ts: create ${escape.tableName(other)}"], unresolved
     assert schema_module("User_Access", {"user-access": [], "core": []}, "core") == "user-access"
     assert schema_module("core", {"user-access": [], "core": []}, "core") is None
     assert own_chain([], "core") == (None, "no-model", None, [])

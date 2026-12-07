@@ -101,3 +101,10 @@ python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch1
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch2
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch3
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch4
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch1
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch2
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch3
+python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch4

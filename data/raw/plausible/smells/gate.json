@@ -12,8 +12,8 @@
   "tables_total": 52,
   "owned_named": 34,
   "residual": 3,
-  "no_model": 1,
-  "unmapped": 14,
+  "no_model": 2,
+  "unmapped": 13,
   "owned_share": 0.6538,
   "owning_modules": 9,
   "owned_named_narrow": 34,
@@ -245,10 +245,8 @@
     "table": "invitations",
     "model_file": null,
     "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "priv/repo/migrations/20210601090924_add_invitations.exs",
-    "declared_in_module": null
+    "status": "no-model",
+    "owner_basis": null
    },
    {
     "table": "location_data",
@@ -324,8 +322,10 @@
     "table": "sent_weekly_reports",
     "model_file": null,
     "module": null,
-    "status": "no-model",
-    "owner_basis": null
+    "status": "unmapped",
+    "owner_basis": null,
+    "declared_in": "priv/repo/migrations/20190906111810_add_email_reporting.exs",
+    "declared_in_module": null
    },
    {
     "table": "sessions_v2",
@@ -410,10 +410,8 @@
     "table": "site_memberships",
     "model_file": null,
     "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "priv/repo/migrations/20190109173917_create_sites.exs",
-    "declared_in_module": null
+    "status": "no-model",
+    "owner_basis": null
    },
    {
     "table": "site_user_preferences",
@@ -483,7 +481,9 @@
     "model_file": "lib/plausible/site/weekly_report.ex",
     "module": "site",
     "status": "named",
-    "owner_basis": "entity-class"
+    "owner_basis": "entity-class",
+    "declared_in": "priv/repo/migrations/20190906111810_add_email_reporting.exs",
+    "declared_in_module": null
    }
   ]
  },
@@ -518,9 +518,9 @@
   "Bookkeeping: fun_with_flags_toggles is the table of a third-party feature-flag library; it is excluded by analogy with the rulebook examples, which do not name it.",
   "Tables declared by more than one schema file (site_imports, tracker_script_configuration): the least-indented declaration wins, which prefers the top-level schema module over a copy nested inside a data-migration module.",
   "Embedded schemas create no table and are ignored. Schemas under test/ are outside the map and are never owners.",
-  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the first Ecto migration, in path order, with a `create table(` call for it. The structure dumps are generated output, not declarative schema files, and are not taken as the declaring file. Tables created through SQL text are not found. Tables of the list with no creating migration found: events_v2, imported_custom_events, location_data, sent_weekly_reports, sessions_v2, weekly_reports. Modules of the creating migrations found: [\"None\"] (None: the frozen map excludes the file). Every table is in the default database schema, so no schema name is compared with the module names.",
-  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is the step 3 file takes the status of that file (residual or unmapped).",
-  "Ownership chain, reading of step 3: its sources are taken literally as `the first of these that exists`. The first source that has a file for the table decides, and when that file is outside every named module the step is skipped; a later source (a creating migration, the database schema name) is not tried. Alternative, not used for the gate: the first source that gives a named module decides: {\"tables_total\": 52, \"owned_named\": 34, \"residual\": 3, \"no_model\": 1, \"unmapped\": 14, \"owned_share\": 0.6538, \"owning_modules\": 9}, owner conflicts 0.",
+  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the Ecto migration with the first `create table(` call for it since its last drop, in path order, followed through `rename table(a), to: table(b)`. The structure dumps are generated output, not declarative schema files (Amendment 9, reading 3). Tables created through SQL text are not found. No table exists because of an association alone (Amendment 9, reading 2): the one many_to_many association joins through a schema module. Tables of the list with no creating migration found: events_v2, imported_custom_events, invitations, location_data, sessions_v2, site_memberships. Modules of the creating migrations found: [\"None\"] (None: the frozen map excludes the file). Every table is in the default database schema, so no schema name is compared with the module names.",
+  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is a step 3 file takes the status of that file (residual or unmapped).",
+  "Ownership chain, step 3 sources (Amendment 9, reading 1): the sources are tried in order, and a source that finds no file or a file outside every named module is passed over. `declared_in` is the source that named the module, else the first file found.",
   "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."
  ]
 }

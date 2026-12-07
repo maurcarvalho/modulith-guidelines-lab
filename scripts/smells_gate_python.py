@@ -18,11 +18,15 @@ Table list source: the mapping declarations, parsed with the `ast` module.
     repository, status `no-model`.
   - SQLAlchemy: a top-level class with `__tablename__` and no `__abstract__`.
 
-Table owner: the ownership chain of rulebook Amendment 8. Step 1 is the module
-of the model file. Step 2 (a separate mapping declaration) has no form in this
-ecosystem. Step 3 is the module of the file that creates the table: the Django
-migration (replayed by name in dependency order), else an Alembic
-`op.create_table` call, else a `.sql` file with CREATE TABLE.
+Table owner: the ownership chain of rulebook Amendments 8 and 9. Step 1 is the
+module of the model file. Step 2 (a separate mapping declaration) has no form
+in this ecosystem. Step 3 tries its sources in order and takes the first that
+names a module: for a table with no class of its own, the file of the field
+declaration it exists because of (many-to-many field, HistoricalRecords
+attribute); then the file that creates the table (the Django migration,
+replayed in dependency order through renames, else an Alembic
+`op.create_table` call, else a `.sql` file with CREATE TABLE); then a named
+database schema.
 
 Usage:
   python3.13 scripts/smells_gate_python.py <repo>     # writes data/raw/<repo>/smells/gate.json
@@ -378,8 +382,9 @@ HISTORY = object()  # marker: the attribute is a HistoricalRecords() declaration
 
 
 def m2m_fields(idx, m, cls, seen=None):
-    """Names (and optional db_table) of many-to-many fields with no `through`,
-    declared on the class or inherited from abstract parents. Only the field
+    """(name, optional db_table, declaring file) of many-to-many fields with no
+    `through`, declared on the class or inherited from abstract parents (the
+    file is then the parent's; None for an external parent). Only the field
     name and the presence of `through` are read; the target is not."""
     seen = seen if seen is not None else set()
     if (m.name, cls.name) in seen:
@@ -397,18 +402,18 @@ def m2m_fields(idx, m, cls, seen=None):
         fn = expr_dotted(value.func)
         kws = {k.arg: k.value for k in value.keywords}
         if fn and fn[-1] == "HistoricalRecords":
-            out.append((HISTORY, const_str(kws.get("table_name"), m.consts)))
+            out.append((HISTORY, const_str(kws.get("table_name"), m.consts), m.path))
         if not fn or not fn[-1].endswith("ManyToManyField"):
             continue
         if "through" in kws:
             continue
-        out.append((target.id, const_str(kws.get("db_table"), m.consts)))
+        out.append((target.id, const_str(kws.get("db_table"), m.consts), m.path))
     for b in idx.bases(m, cls):
         if b[0] == "int":
             if is_abstract(b[2]):
                 out += m2m_fields(idx, b[1], b[2], seen)
         else:
-            out += [(f, None) for f in EXTERNAL_M2M.get(b[2], [])]
+            out += [(f, None, None) for f in EXTERNAL_M2M.get(b[2], [])]
     return out
 
 
@@ -629,34 +634,36 @@ def migration_creators(migs, configs):
     return out
 
 
-def apply_chain(rows, creators, owner, named):
-    """Ownership chain of rulebook Amendment 8 on rows that carry the result of
-    step 1. Step 2 has no form in this ecosystem. Returns the conflict list."""
+def apply_chain(rows, sources, owner, named):
+    """Ownership chain of rulebook Amendments 8 and 9 on rows that carry the
+    result of step 1. Step 2 has no form in this ecosystem. `sources` are the
+    step 3 sources in order, each a table -> file dict; a named database schema
+    is the last source. A source with no file, or a file outside every named
+    module, is passed over. Returns the conflict list."""
     def norm(s):
         return re.sub(r"[^a-z0-9]", "", s.lower())
 
     conflicts = []
     for r in rows:
         r["owner_basis"] = "entity-class" if r["status"] == "named" else None
-        decl = creators.get(r["table"])
-        found = owner(decl) if decl else None
+        files = [src[r["table"]] for src in sources if r["table"] in src]
+        found = next((o for o in map(owner, files) if o["status"] == "named"), None)
+        decl = next((f for f in files if owner(f)["status"] == "named"), files[0] if files else None)
         if decl:
-            r["declared_in"], r["declared_in_module"] = decl, found["module"]
-        elif "." in r["table"]:  # named database schema, no declaring file
+            r["declared_in"], r["declared_in_module"] = decl, owner(decl)["module"]
+        if not found and "." in r["table"]:  # named database schema, no declaring file
             same = [n for n in named if norm(n) == norm(r["table"].split(".")[0])]
             if len(same) == 1:
                 found = {"module": same[0], "status": "named"}
-        if not found:
-            continue
         if r["status"] == "named":
-            if found["status"] == "named" and found["module"] != r["module"]:
+            if found and found["module"] != r["module"]:
                 conflicts.append({"table": r["table"], "module": r["module"],
                                   "other_module": found["module"],
                                   "other_basis": "schema-declaration"})
-        elif found["status"] == "named":
+        elif found:
             r.update(found, owner_basis="schema-declaration")
-        elif r["status"] == "no-model":  # earliest step that found a file
-            r.update(found)
+        elif r["status"] == "no-model" and files:  # earliest source that found a file
+            r.update(owner(files[0]))
     return conflicts
 
 
@@ -699,6 +706,7 @@ def run(repo):
     test_globs = TEST_GLOBS + cfg["extra_test_globs"]
     parsed, test_parsed, syntax_errors, syntax_error_models = [], [], [], []
     migs, creators = [], {}  # Amendment 8 step 3: migrations, then table -> creating file
+    assoc = {}               # Amendment 9 reading 2: table with no class -> declaring file
     for path in files:
         if not path.endswith(".py"):
             continue
@@ -802,12 +810,14 @@ def run(repo):
                 continue
             orms.add("Django models")
             add(table, m.path, owner(m.path))
-            for field, db_table in m2m_fields(idx, m, cls):
+            for field, db_table, declared in m2m_fields(idx, m, cls):
                 if field is HISTORY:
                     name = db_table or f"{label}_historical{cls.name.lower()}"
                     history_tables.append(name)
                 else:
                     name = db_table or f"{table}_{field}"
+                if declared and name not in tables:
+                    assoc[name] = declared
                 add(name, None, {"module": None, "status": "no-model"})
 
     rows = sorted(tables.values(), key=lambda r: r["table"])
@@ -819,13 +829,14 @@ def run(repo):
     evidence = sorted({r["model_file"] for r in rows if r["model_file"]})
     # `count` and `owning` above are the narrow reading (steps 1 and 2).
 
-    # Amendment 8 step 3: Django migration, else Alembic, else a .sql file.
+    # Step 3 creating file: Django migration, else Alembic, else a .sql file.
     creators = {**creators, **migration_creators(migs, configs)}
     for path in files:
         if path.endswith(".sql") and not any_glob(path, test_globs):
             for t in sql_tables(read(path)):
                 creators.setdefault(t, path)
-    conflicts = apply_chain(rows, creators, owner, [n for n in mm["modules"] if n != residual])
+    conflicts = apply_chain(rows, [assoc, creators], owner,
+                            [n for n in mm["modules"] if n != residual])
     full = {s: sum(1 for r in rows if r["status"] == s)
             for s in ("named", "residual", "no-model", "unmapped")}
     assert total == sum(full.values())
@@ -836,22 +847,34 @@ def run(repo):
     dominant = next((n for n in sorted(by_owner) if by_owner[n] * 2 > full["named"]), None)
     declared = [r for r in rows if r.get("declared_in")]
     if total:
-        where = {k: sum(1 for r in declared if owner(r["declared_in"])["status"] == k)
+        by_assoc = sum(1 for r in rows if r["owner_basis"] == "schema-declaration"
+                       and r.get("declared_in") == assoc.get(r["table"]))
+        hist = sum(1 for r in rows if r["owner_basis"] == "schema-declaration"
+                   and r["table"] in history_tables)
+        made = [creators[r["table"]] for r in rows if r["table"] in creators]
+        where = {k: sum(1 for f in made if owner(f)["status"] == k)
                  for k in ("named", "residual", "unmapped")}
         caveats.append(
-            "Ownership chain (rulebook Amendment 8). Step 2 has no form here: the model class "
-            "is the mapping declaration. Step 3 reads no declarative schema file (none exists "
-            "in this ecosystem) and takes the file that creates the table: the Django "
-            "migration, else an Alembic op.create_table call, else a .sql file with CREATE "
-            f"TABLE. A creating file was found for {len(declared)} of {total} tables: "
-            f"{where['named']} in a named module, {where['residual']} in the residual, "
-            f"{where['unmapped']} outside every module under the frozen matcher. A file the "
-            "frozen map excludes (for example a migrations directory) is outside every module, "
-            "so step 3 is skipped for it; this is the literal reading of the amendment. "
-            "Django migrations are replayed statically in dependency order; a migration with "
-            "`replaces` stands in for the files it replaces; operations built at run time are "
-            "not seen. The named-database-schema clause applies only to a table name with a "
-            "schema prefix and no creating file.")
+            "Ownership chain (rulebook Amendments 8 and 9). Step 2 has no form here: the model "
+            "class is the mapping declaration. Step 3 tries its sources in order and passes "
+            "over a source with no file or a file outside every named module. First source "
+            "(Amendment 9 reading 2): a table with no class of its own takes the file of the "
+            "field declaration it exists because of, which is the file of the many-to-many "
+            "field (the abstract parent's file when the field is inherited; no file when the "
+            f"parent is external). This source names the owner of {by_assoc} tables. Rule "
+            "ambiguity: a history table derived from a HistoricalRecords() attribute is read "
+            f"the same way, as a derived table; {hist} of those tables are history tables. "
+            "Second source: the file that creates the table, the Django migration, else an "
+            "Alembic op.create_table call, else a .sql file with CREATE TABLE. A creating file "
+            f"was found for {len(made)} of {total} tables: {where['named']} in a named module, "
+            f"{where['residual']} in the residual, {where['unmapped']} outside every module "
+            "under the frozen matcher. A file the frozen map excludes (for example a migrations "
+            "directory) is outside every module (reading 5), so this source names no module "
+            "for it. Django migrations are replayed statically in dependency order, through "
+            "renames; a migration with `replaces` stands in for the files it replaces; "
+            "operations built at run time are not seen. Last source: a named database schema, "
+            "for a table name with a schema prefix. declared_in is the file of the source that "
+            "named the owner, else of the first source that found a file.")
 
     # The values above use the frozen map's matcher. The path-aware first-match
     # reading is reported for comparison only.
@@ -1037,10 +1060,10 @@ def selftest():
     c = m.classes
     assert [n for n in c if idx.is_model(m, c[n])] == ["A", "B", "P", "U", "Child"]
     assert is_abstract(idx.mods["app.base"].classes["Base"]) and not is_abstract(c["B"])
-    assert [f for f, _ in m2m_fields(idx, m, c["A"])] == ["tags"]
-    assert [f for f, _ in m2m_fields(idx, m, c["B"])] == ["m"]
+    assert m2m_fields(idx, m, c["A"]) == [("tags", None, "app/models.py")]
+    assert m2m_fields(idx, m, c["B"]) == [("m", None, "app/base.py")]  # declared by the parent
     h = Module("h/models.py", ast.parse("class H(models.Model):\n    history = HistoricalRecords()\n"))
-    assert m2m_fields(Index([h], EXTERNAL_MODEL_BASES), h, h.classes["H"]) == [(HISTORY, None)]
+    assert m2m_fields(Index([h], EXTERNAL_MODEL_BASES), h, h.classes["H"]) == [(HISTORY, None, "h/models.py")]
     assert glob_re("a/**/*.py").match("a/x.py") and not fnmatch.fnmatch("a/x.py", "a/**/*.py")
     assert not glob_re("a/*.py").match("a/b/x.py") and fnmatch.fnmatch("a/b/x.py", "a/*.py")
     node, mod = meta_value(idx, m, c["B"], "db_table")
@@ -1102,12 +1125,24 @@ def selftest():
         {"table": "le-gacy.z", "module": None, "status": "no-model"},  # named database schema
     ]
     made["x_y"] = "vendor/migrations/0001_initial.py"
-    conflicts = apply_chain(rows, made, own, ["shop", "legacy"])
+    rows += [
+        {"table": "a_tags", "module": None, "status": "no-model"},   # reading 2: field file first
+        {"table": "b_tags", "module": None, "status": "no-model"},   # reading 1: passed over
+        {"table": "ve.c", "module": None, "status": "no-model"},     # file outside, no schema match
+    ]
+    made.update({"a_tags": "shop/migrations/0009.py", "b_tags": "shop/migrations/0009.py",
+                 "ve.c": "vendor/x.sql"})
+    assoc = {"a_tags": "legacy/models.py", "b_tags": "core/models.py"}
+    conflicts = apply_chain(rows, [assoc, made], own, ["shop", "legacy"])
     assert [(r["module"], r["status"], r["owner_basis"]) for r in rows] == [
         ("shop", "named", "schema-declaration"), ("shop", "named", "schema-declaration"),
         ("shop", "named", "entity-class"), ("shop", "named", "schema-declaration"),
         (None, "unmapped", None), (None, "no-model", None),
-        ("legacy", "named", "schema-declaration")], rows
+        ("legacy", "named", "schema-declaration"),
+        ("legacy", "named", "schema-declaration"), ("shop", "named", "schema-declaration"),
+        (None, "unmapped", None)], rows
+    assert rows[7]["declared_in"] == "legacy/models.py"
+    assert rows[8]["declared_in"] == "shop/migrations/0009.py"
     assert conflicts == [{"table": "legacy_item", "module": "shop", "other_module": "legacy",
                           "other_basis": "schema-declaration"}]
     assert rows[2]["declared_in_module"] == "legacy" and "declared_in" not in rows[5]

@@ -53,18 +53,18 @@
    "src/Database/CompanyName.MyMeetings.Database/Structure/users/Tables/Users.sql"
   ],
   "tables_total": 44,
-  "owned_named": 26,
+  "owned_named": 40,
   "residual": 0,
   "no_model": 0,
-  "unmapped": 18,
-  "owned_share": 0.5909,
+  "unmapped": 4,
+  "owned_share": 0.9091,
   "owning_modules": 5,
   "owned_named_narrow": 26,
   "owned_share_narrow": 0.5909,
   "owning_modules_narrow": 5,
   "owner_conflicts": 0,
   "owner_conflict_tables": [],
-  "dominant_owner": "Meetings",
+  "dominant_owner": null,
   "excluded_bookkeeping": [
    "app.MigrationsJournal"
   ],
@@ -72,11 +72,11 @@
    {
     "table": "administration.InboxMessages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/InboxMessages.sql",
-    "declared_in_module": null
+    "module": "Administration",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema administration",
+    "declared_in_module": "Administration"
    },
    {
     "table": "administration.InternalCommands",
@@ -86,8 +86,8 @@
     "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
     "mapping_file": "src/Modules/Administration/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/InternalCommands.sql",
-    "declared_in_module": null
+    "declared_in": "database schema administration",
+    "declared_in_module": "Administration"
    },
    {
     "table": "administration.MeetingGroupProposals",
@@ -96,8 +96,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/MeetingGroupProposals.sql",
-    "declared_in_module": null
+    "declared_in": "database schema administration",
+    "declared_in_module": "Administration"
    },
    {
     "table": "administration.Members",
@@ -106,8 +106,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Administration/Infrastructure/Domain/Members/MemberEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/Members.sql",
-    "declared_in_module": null
+    "declared_in": "database schema administration",
+    "declared_in_module": "Administration"
    },
    {
     "table": "administration.OutboxMessages",
@@ -117,8 +117,8 @@
     "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
     "mapping_file": "src/Modules/Administration/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/administration/Tables/OutboxMessages.sql",
-    "declared_in_module": null
+    "declared_in": "database schema administration",
+    "declared_in_module": "Administration"
    },
    {
     "table": "app.Emails",
@@ -132,20 +132,20 @@
    {
     "table": "meetings.Countries",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Countries.sql",
-    "declared_in_module": null
+    "module": "Meetings",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.InboxMessages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/InboxMessages.sql",
-    "declared_in_module": null
+    "module": "Meetings",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.InternalCommands",
@@ -155,8 +155,8 @@
     "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
     "mapping_file": "src/Modules/Meetings/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/InternalCommands.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingAttendees",
@@ -165,8 +165,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingAttendees.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingCommentingConfigurations",
@@ -175,8 +175,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingCommentingConfigurations/MeetingCommentingConfigurationEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingCommentingConfigurations.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingComments",
@@ -185,8 +185,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingComments/MeetingCommentEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingComments.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingGroupMembers",
@@ -195,8 +195,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupsEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroupMembers.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingGroupProposals",
@@ -205,8 +205,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroupProposals.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingGroups",
@@ -215,8 +215,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupsEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingGroups.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingMemberCommentLikes",
@@ -225,8 +225,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingMemberCommentLikes.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingNotAttendees",
@@ -235,8 +235,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingNotAttendees.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MeetingWaitlistMembers",
@@ -245,8 +245,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingWaitlistMembers.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.Meetings",
@@ -255,8 +255,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Meetings.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.MemberSubscriptions",
@@ -265,8 +265,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberSubscriptions/MemberSubscriptionEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MemberSubscriptions.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.Members",
@@ -275,8 +275,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/Members.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "meetings.OutboxMessages",
@@ -286,17 +286,17 @@
     "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
     "mapping_file": "src/Modules/Meetings/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/OutboxMessages.sql",
-    "declared_in_module": null
+    "declared_in": "database schema meetings",
+    "declared_in_module": "Meetings"
    },
    {
     "table": "payments.InboxMessages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/InboxMessages.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.InternalCommands",
@@ -306,98 +306,98 @@
     "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
     "mapping_file": "src/Modules/Payments/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/InternalCommands.sql",
-    "declared_in_module": null
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.MeetingFees",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/MeetingFees.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.Messages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Messages.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.OutboxMessages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/OutboxMessages.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.Payers",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Payers.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.PriceListItems",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/PriceListItems.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.Streams",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Streams.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.SubscriptionCheckpoints",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionCheckpoints.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.SubscriptionDetails",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionDetails.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "payments.SubscriptionPayments",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/SubscriptionPayments.sql",
-    "declared_in_module": null
+    "module": "Payments",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema payments",
+    "declared_in_module": "Payments"
    },
    {
     "table": "registrations.InboxMessages",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/InboxMessages.sql",
-    "declared_in_module": null
+    "module": "Registrations",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "database schema registrations",
+    "declared_in_module": "Registrations"
    },
    {
     "table": "registrations.InternalCommands",
@@ -407,8 +407,8 @@
     "entity_class_file": "src/BuildingBlocks/Infrastructure/InternalCommands/InternalCommand.cs",
     "mapping_file": "src/Modules/Registrations/Infrastructure/InternalCommands/InternalCommandEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/InternalCommands.sql",
-    "declared_in_module": null
+    "declared_in": "database schema registrations",
+    "declared_in_module": "Registrations"
    },
    {
     "table": "registrations.OutboxMessages",
@@ -418,8 +418,8 @@
     "entity_class_file": "src/BuildingBlocks/Application/Outbox/OutboxMessage.cs",
     "mapping_file": "src/Modules/Registrations/Infrastructure/Outbox/OutboxMessageEntityTypeConfiguration.cs",
     "owner_basis": "mapping-declaration",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/OutboxMessages.sql",
-    "declared_in_module": null
+    "declared_in": "database schema registrations",
+    "declared_in_module": "Registrations"
    },
    {
     "table": "registrations.UserRegistrations",
@@ -428,8 +428,8 @@
     "status": "named",
     "mapping_file": "src/Modules/Registrations/Infrastructure/Domain/UserRegistrations/UserRegistrationEntityTypeConfiguration.cs",
     "owner_basis": "entity-class",
-    "declared_in": "src/Database/CompanyName.MyMeetings.Database/Structure/registrations/Tables/UserRegistrations.sql",
-    "declared_in_module": null
+    "declared_in": "database schema registrations",
+    "declared_in_module": "Registrations"
    },
    {
     "table": "users.InboxMessages",
@@ -523,13 +523,13 @@
   "Tables whose entity class is declared outside every named module (status unmapped): none. Tables whose entity class is in the residual: none. A table whose entity class is outside every named module and whose mapping class is inside one belongs to the module of the mapping class (Amendment 5, owner_basis mapping-declaration).",
   "Alternative, not used for the gate: owner = the module of the mapping file (the class that names the table) for every mapped table: {\"tables_total\": 44, \"owned_named\": 26, \"residual\": 0, \"no_model\": 18, \"unmapped\": 0, \"owned_share\": 0.5909, \"owning_modules\": 5}.",
   "Mapping files not read because the frozen map excludes them (migration snapshots and designer files, tests, and other excluded trees): 0 files. Their tables are not in the table list, as in the other adapters of this script.",
-  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is its CREATE TABLE script in the SQL database project. The numbered migration scripts of the same project are not read: the table script exists for every table and comes first. The database schema of a table is the first part of a schema.table name of two plain words; it is compared with the module names only when no declaring file exists.",
+  "Ownership chain, step 3 (Amendment 8): the declaring file of a table is its CREATE TABLE script in the SQL database project: a file that a developer writes and the database project turns into a table, read as a declarative schema file and not as a generated dump (Amendment 9, reading 3; Amendment 6 calls the same project a schema dump for the table list, so this is a reading). The numbered migration scripts of the same project are not read; they sit in the same project, outside every named module. The database schema of a table is the first part of a schema.table name of two plain words; it is the last source and is compared with the module names when no earlier source gives a named module. No table of the list exists because of an association or collection declaration alone (Amendment 9, reading 2): no UsingEntity call is in mapped code, and owned collections are bound by ToTable calls that steps 1 and 2 already read.",
   "Table list source: a schema dump kept in the repository comes first in the rulebook order, and the SQL database project keeps the declared state of every table as a CREATE TABLE script (src/Database/CompanyName.MyMeetings.Database/Structure/*/Tables/*.sql). That a database project is a `schema dump` is a reading; the same project also keeps numbered migration scripts, which are the third source and are not read. Views and table types are not tables.",
   "Tables in the dump with no mapping declaration (status no-model): administration.InboxMessages, app.Emails, meetings.Countries, meetings.InboxMessages, payments.InboxMessages, payments.MeetingFees, payments.Messages, payments.OutboxMessages, payments.Payers, payments.PriceListItems, payments.Streams, payments.SubscriptionCheckpoints, payments.SubscriptionDetails, payments.SubscriptionPayments, registrations.InboxMessages, users.InboxMessages, users.Permissions, users.RolesToPermissions. They are read and written through SQL text or a third-party event store, with no entity class.",
   "Tables named by a mapping declaration that the dump does not list: none.",
   "Alternative table list from the mapping declarations alone (second source): {\"tables_total\": 26, \"owned_named\": 17, \"residual\": 0, \"no_model\": 0, \"unmapped\": 9, \"owned_share\": 0.6538, \"owning_modules\": 4}.",
-  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is the step 3 file takes the status of that file (residual or unmapped).",
-  "Ownership chain, reading of step 3: its sources are taken literally as `the first of these that exists`. The first source that has a file for the table decides, and when that file is outside every named module the step is skipped; a later source (a creating migration, the database schema name) is not tried. Alternative, not used for the gate: the first source that gives a named module decides: {\"tables_total\": 44, \"owned_named\": 40, \"residual\": 0, \"no_model\": 0, \"unmapped\": 4, \"owned_share\": 0.9091, \"owning_modules\": 5}, owner conflicts 0.",
+  "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to 3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other caveats are those of steps 1 and 2. A table that no step assigns and whose only file is a step 3 file takes the status of that file (residual or unmapped).",
+  "Ownership chain, step 3 sources (Amendment 9, reading 1): the sources are tried in order, and a source that finds no file or a file outside every named module is passed over. `declared_in` is the source that named the module, else the first file found.",
   "Shell: the rulebook names Program.cs, Startup.cs, and the extension classes of the host project. Other C# files of the host project(s) are not counted: 54 files, 1387 lines. Shell files outside every named module: 3 files, 225 lines.",
   "Not counted as shell: src/Database/DatabaseMigrator/ (the database migration runner): 1 Program.cs or Startup.cs files, 51 lines.",
   "Shell lines of code count non-blank lines that are not line comments (and, for C#, not inside block comments); documentation strings count as code."

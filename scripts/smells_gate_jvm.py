@@ -288,6 +288,16 @@ def owner_chain(found, modules, excludes, residual):
     return status, module, basis, others
 
 
+def first_source(files, modules, excludes, residual):
+    """Amendment 9 reading 1: the sources of step 3 are tried in order and one
+    whose file is outside every named module is passed over. Returns the first
+    file in a named module, else the first file found, else None."""
+    files = [p for p in files if p]
+    return next((p for p in files
+                 if match_module(p, modules, excludes) not in (None, residual)),
+                files[0] if files else None)
+
+
 # ------------------------------------------------- schema: OFBiz entity models
 
 def java_name_to_db_name(name):
@@ -391,22 +401,32 @@ def table_ownership(cfg, sha, tree, modules, excludes, residual, caveats):
             files = made.get(table.lower(), [])
             if len({match_module(p, modules, excludes) for p in files}) > 1:
                 sys.exit(f"{table} is created in several modules: {files}")
-            declared[table] = files[0] if files else None
+            # Step 3 sources in order: the association declaration of a table
+            # with no class (Amendment 9 reading 2), then the creating migration.
+            declared[table] = first_source(
+                [info["no_model_declared_in"].get(table)] + files[:1],
+                modules, excludes, residual)
         caveats.append(
-            "G-3 (Amendment 8): ownership chain. Step 2: no mapping file exists "
-            "(zero non-test XML files with an entity-mappings or hibernate-mapping "
-            "element), so no table has a mapping declaration. Step 3: no "
-            "declarative schema file exists; the creating migration or script is "
-            "the non-test .xml or .sql file with a Liquibase createTable element "
-            "or an SQL CREATE TABLE statement for the table name (compared in "
-            "lowercase; a renamed table goes back to the file that created its "
-            "first name; when several files create one name, for example a "
-            f"per-database variant, the first in path order is recorded): "
-            f"{len(made)} created names read, {sum(v is not None for v in declared.values())} "
-            f"of {len(rows)} listed tables found. The files are read for the "
-            "creating file only; the table list is unchanged. No mapping "
+            "G-3 (Amendments 8 and 9): ownership chain. Step 2: no mapping file "
+            "exists (zero non-test XML files with an entity-mappings or "
+            "hibernate-mapping element), so no table has a mapping declaration. "
+            "Step 3 sources are tried in order and a file outside every named "
+            "module is passed over. First source: for a table with no class of "
+            "its own, the entity file whose @JoinTable, @CollectionTable, or "
+            "@SecondaryTable annotation names it is its declarative schema file "
+            f"({len(info['no_model_declared_in'])} tables). Second source: the "
+            "creating migration or script, the non-test .xml or .sql file with a "
+            "Liquibase createTable element or an SQL CREATE TABLE statement for "
+            "the table name (compared in lowercase; a renamed table goes back to "
+            "the file that created its first name). Changelog order is not "
+            "replayed and drops are not read: when several files create one "
+            "name, for example a per-database variant or a create after a drop, "
+            "the first in path order is taken, and the script stops if such files "
+            f"sit in different modules. {len(made)} created names read, "
+            f"{sum(t.lower() in made for t, _ in rows)} of {len(rows)} listed "
+            "tables have a creating file. The table list is unchanged. No mapping "
             "annotation names a database schema or catalog, so the schema-name "
-            "clause of step 3 does not apply.")
+            "source of step 3 does not apply.")
     else:
         rows, evidence, info = ofbiz_tables(clone, sha, tree, cfg["component_skip"])
         out["schema_source"] = "mapping declarations (XML entity-model files)"
@@ -540,6 +560,13 @@ def selftest():
     assert chain("E.java", "x/y/1.xml") == ("residual", "rest", None, [])
     assert chain(None, "x/y/1.xml") == ("unmapped", None, None, [])
     assert chain(None, None) == ("no-model", None, None, [])
+    # Amendment 9: the association declaration comes before the creating
+    # migration; a source outside every named module is passed over.
+    src = lambda *fs: first_source(fs, mods, (), "rest")  # noqa: E731
+    assert src("b/E.java", "a/db/1.xml") == "b/E.java"
+    assert src(None, "a/db/1.xml") == "a/db/1.xml"
+    assert src("E.java", "a/db/1.xml") == "a/db/1.xml"
+    assert src("E.java", "x/y/1.xml") == "E.java" and src(None, None) is None
     print("selftest ok")
 
 

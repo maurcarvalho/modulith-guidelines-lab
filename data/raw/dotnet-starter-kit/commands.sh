@@ -95,3 +95,7 @@ python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit   # writes da
 # rerun 2026-12-07 under Amendment 8 (ownership chain)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
+python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit

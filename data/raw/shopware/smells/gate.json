@@ -238,11 +238,11 @@
    "src/Storefront/Theme/ThemeDefinition.php"
   ],
   "tables_total": 231,
-  "owned_named": 229,
-  "residual": 2,
+  "owned_named": 231,
+  "residual": 0,
   "no_model": 0,
   "unmapped": 0,
-  "owned_share": 0.9913,
+  "owned_share": 1.0,
   "owning_modules": 6,
   "owned_named_narrow": 229,
   "owned_share_narrow": 0.9913,
@@ -1027,12 +1027,11 @@
    {
     "table": "measurement_display_unit_translation",
     "model_file": null,
-    "module": "core-shared",
-    "status": "residual",
-    "owner_basis": null,
-    "named_in": "src/Core/Content/MeasurementSystem/DataAbstractionLayer/MeasurementDisplayUnitEntity.php",
-    "declared_in": "src/Core/Migration/V6_7/Migration1742199550MeasurementDisplayUnitTable.php",
-    "declared_in_module": "core-shared"
+    "module": "Core.Content",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "src/Core/Content/MeasurementSystem/DataAbstractionLayer/MeasurementDisplayUnitEntity.php",
+    "declared_in_module": "Core.Content"
    },
    {
     "table": "measurement_system",
@@ -1046,12 +1045,11 @@
    {
     "table": "measurement_system_translation",
     "model_file": null,
-    "module": "core-shared",
-    "status": "residual",
-    "owner_basis": null,
-    "named_in": "src/Core/Content/MeasurementSystem/DataAbstractionLayer/MeasurementSystemEntity.php",
-    "declared_in": "src/Core/Migration/V6_7/Migration1742199549MeasurementSystemTable.php",
-    "declared_in_module": "core-shared"
+    "module": "Core.Content",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "src/Core/Content/MeasurementSystem/DataAbstractionLayer/MeasurementSystemEntity.php",
+    "declared_in_module": "Core.Content"
    },
    {
     "table": "media",
@@ -2346,8 +2344,8 @@
   "src/Core/schema.sql holds two bootstrap tables (plugin, migration) and is not a schema dump; every other table is created by a migration, so the table list comes from the mapping declarations. Tables created only by migrations, with no entity definition, are not in the list.",
   "6 definition classes carry no literal entity name (runtime-defined custom entities) and declare no table at the pinned SHA: src/Core/Framework/DataAbstractionLayer/AttributeEntityDefinition.php, src/Core/Framework/DataAbstractionLayer/AttributeMappingDefinition.php, src/Core/Framework/DataAbstractionLayer/AttributeTranslationDefinition.php, src/Core/System/CustomEntity/Schema/DynamicEntityDefinition.php, src/Core/System/CustomEntity/Schema/DynamicMappingEntityDefinition.php, src/Core/System/CustomEntity/Schema/DynamicTranslationEntityDefinition.php.",
   "Mapping and translation definitions are classes, so join and translation tables are owned by the module of their definition file. Translation tables of attribute entities have no class and are no-model.",
-  "Ownership chain (Amendment 8): 229 of 231 tables are owned at step 1 or 2 (narrow reading), 0 more at step 3. Step 3 found a file for 229 tables, 6 of them in a named module. owner_conflict_tables has one entry per later step that names another named module, so a table can appear twice; owner_conflicts counts tables.",
-  "Rule ambiguity (Amendment 8 step 3): the creating file is the first file that creates the table by name (Schema::create or CREATE TABLE), in the order of src/Core/schema.sql, src/*/Migration/V*/*.php and then by file name; renames are not replayed. A mapping file or entity class that only names a table (a join table, a derived translation table) is not read as a declarative schema file; it is recorded in named_in and step 3 falls through to the creating file. No database in this ecosystem places tables in named schemas, so the third source of step 3 never applies.",
+  "Ownership chain (Amendment 8): 229 of 231 tables are owned at step 1 or 2 (narrow reading), 2 more at step 3. Step 3 found a file for 229 tables, 8 of them in a named module. owner_conflict_tables has one entry per later step that names another named module, so a table can appear twice; owner_conflicts counts tables.",
+  "Amendment 8 step 3 as read by Amendment 9: the sources are tried in order and a source whose file is outside every named module is passed over. First, the declarative schema file; for a table with no class of its own that an association or translation declaration brings into being (a join table of a mapping file, a derived translation table of an attribute entity), that declaration's file. Second, the creating file: the first create since the last drop, followed through renames, replaying src/Core/schema.sql, src/*/Migration/V*/*.php in that order and then by file name (Schema::create, drop, rename and CREATE, DROP, RENAME TABLE with literal names; one table per drop or rename statement; down() bodies are not replayed). A file the module map excludes is outside every named module. No database in this ecosystem places tables in named schemas, so the third source never applies. A declarative file that was passed over is kept in named_in.",
   "Rule ambiguity (G-3 step 3): 1 tables have more than one declaring class. Fixed tie order: a class that extends another candidate, a class not marked @deprecated, a class in the module of the declaring schema file, the first path. Chosen: notification -> src/Core/Framework/Notification/NotificationDefinition.php (of 2).",
   "Files matched by an exclude glob of the module map (tests, vendored code) are not scanned for declarations.",
   "Rule ambiguity (G-4): the kernel class is src/Core/Kernel.php, in the residual module, not at the listed location src/Kernel.php. Read literally it is not shell; it is listed in app_shell.note and not counted."

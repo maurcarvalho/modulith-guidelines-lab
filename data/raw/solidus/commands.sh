@@ -189,3 +189,6 @@ python3.13 scripts/smells_gate.py history solidus
 python3.13 scripts/smells_gate_rails.py solidus
 # 2026-12-07 frozen-based smell values (SC1, SC4, BE1, SC2), all corpus repositories in one run
 # python3.13 scripts/smells_frozen.py
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_rails.py solidus

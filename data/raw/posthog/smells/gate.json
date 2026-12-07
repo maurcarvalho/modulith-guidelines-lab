@@ -256,11 +256,11 @@
    "products/workflows/backend/models/team_workflows_config.py"
   ],
   "tables_total": 429,
-  "owned_named": 418,
+  "owned_named": 427,
   "residual": 0,
-  "no_model": 3,
-  "unmapped": 8,
-  "owned_share": 0.9744,
+  "no_model": 0,
+  "unmapped": 2,
+  "owned_share": 0.9953,
   "owning_modules": 64,
   "owned_named_narrow": 418,
   "owned_share_narrow": 0.9744,
@@ -575,11 +575,11 @@
    {
     "table": "data_warehouse_teamdatawarehouseconfig_overview_dashboards",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "products/data_warehouse/backend/migrations/0029_team_data_warehouse_config.py",
-    "declared_in_module": null
+    "module": "products.data_warehouse",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/data_warehouse/backend/models/team_data_warehouse_config.py",
+    "declared_in_module": "products.data_warehouse"
    },
    {
     "table": "django_session",
@@ -1196,11 +1196,11 @@
    {
     "table": "posthog_action_events",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "posthog/migrations/0001_initial_squashed_0284_improved_caching_state_idx.py",
-    "declared_in_module": null
+    "module": "products.actions",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/actions/backend/models/action.py",
+    "declared_in_module": "products.actions"
    },
    {
     "table": "posthog_actionstep",
@@ -1295,9 +1295,11 @@
    {
     "table": "posthog_approvalpolicy_bypass_roles",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
-    "owner_basis": null
+    "module": "products.approvals",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/approvals/backend/models.py",
+    "declared_in_module": "products.approvals"
    },
    {
     "table": "posthog_asyncdeletion",
@@ -2805,9 +2807,11 @@
    {
     "table": "posthog_plugin_has_private_access",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
-    "owner_basis": null
+    "module": "products.cdp",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/cdp/backend/models/plugin.py",
+    "declared_in_module": "products.cdp"
    },
    {
     "table": "posthog_pluginattachment",
@@ -2893,20 +2897,20 @@
    {
     "table": "posthog_promptsequence_must_have_completed",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "posthog/migrations/0001_initial_squashed_0284_improved_caching_state_idx.py",
-    "declared_in_module": null
+    "module": "posthog",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "posthog/models/_deprecated_prompts.py",
+    "declared_in_module": "posthog"
    },
    {
     "table": "posthog_promptsequence_prompts",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "posthog/migrations/0001_initial_squashed_0284_improved_caching_state_idx.py",
-    "declared_in_module": null
+    "module": "posthog",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "posthog/models/_deprecated_prompts.py",
+    "declared_in_module": "posthog"
    },
    {
     "table": "posthog_propertydefinition",
@@ -3145,9 +3149,11 @@
    {
     "table": "posthog_subscription_dashboard_export_insights",
     "model_file": null,
-    "module": null,
-    "status": "no-model",
-    "owner_basis": null
+    "module": "products.exports",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/exports/backend/models/subscription.py",
+    "declared_in_module": "products.exports"
    },
    {
     "table": "posthog_subscription_delivery",
@@ -3170,11 +3176,11 @@
    {
     "table": "posthog_survey_actions",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "posthog/migrations/0439_survey_actions.py",
-    "declared_in_module": null
+    "module": "products.surveys",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/surveys/backend/models.py",
+    "declared_in_module": "products.surveys"
    },
    {
     "table": "posthog_surveyresponsearchive",
@@ -3539,11 +3545,11 @@
    {
     "table": "product_tours_producttour_linked_surveys",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "products/product_tours/backend/migrations/0003_producttour_linked_surveys.py",
-    "declared_in_module": null
+    "module": "products.product_tours",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "products/product_tours/backend/models.py",
+    "declared_in_module": "products.product_tours"
    },
    {
     "table": "pulse_briefconfig",
@@ -4192,7 +4198,7 @@
  "script": "scripts/smells_gate_python.py",
  "caveats": [
   "Scope: the table list is the Django mapping declarations (the first source that exists under G-3 rule 2). Excluded: the ClickHouse column store, whose tables are DDL text built in Python strings (posthog/clickhouse/, posthog/models/*/sql.py, products/*/backend/**/sql.py) with no mapping class; and the SQL migrations of the in-repo satellite services under rust/ and nodejs/, which are outside the module map scope. Whether the ClickHouse DDL counts as a relational schema for application state is a rule ambiguity; it has no model file, so every such table would be no-model.",
-  "Ownership chain (rulebook Amendment 8). Step 2 has no form here: the model class is the mapping declaration. Step 3 reads no declarative schema file (none exists in this ecosystem) and takes the file that creates the table: the Django migration, else an Alembic op.create_table call, else a .sql file with CREATE TABLE. A creating file was found for 420 of 429 tables: 0 in a named module, 0 in the residual, 420 outside every module under the frozen matcher. A file the frozen map excludes (for example a migrations directory) is outside every module, so step 3 is skipped for it; this is the literal reading of the amendment. Django migrations are replayed statically in dependency order; a migration with `replaces` stands in for the files it replaces; operations built at run time are not seen. The named-database-schema clause applies only to a table name with a schema prefix and no creating file.",
+  "Ownership chain (rulebook Amendments 8 and 9). Step 2 has no form here: the model class is the mapping declaration. Step 3 tries its sources in order and passes over a source with no file or a file outside every named module. First source (Amendment 9 reading 2): a table with no class of its own takes the file of the field declaration it exists because of, which is the file of the many-to-many field (the abstract parent's file when the field is inherited; no file when the parent is external). This source names the owner of 9 tables. Rule ambiguity: a history table derived from a HistoricalRecords() attribute is read the same way, as a derived table; 0 of those tables are history tables. Second source: the file that creates the table, the Django migration, else an Alembic op.create_table call, else a .sql file with CREATE TABLE. A creating file was found for 420 of 429 tables: 0 in a named module, 0 in the residual, 420 outside every module under the frozen matcher. A file the frozen map excludes (for example a migrations directory) is outside every module (reading 5), so this source names no module for it. Django migrations are replayed statically in dependency order, through renames; a migration with `replaces` stands in for the files it replaces; operations built at run time are not seen. Last source: a named database schema, for a table name with a schema prefix. declared_in is the file of the source that named the owner, else of the first source that found a file.",
   "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the narrow-reading values would be owned_named=418, residual=0, unmapped=0, owned_share=0.9744, owning_modules=64 (identical).",
   "Model discovery is static (ast): top-level classes only; 13 abstract, 1 proxy, and 11 unmanaged model classes declare no table; 0 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
   "Unmanaged models (no table created by the ORM, not listed): posthog_cohortpeople, posthog_featureflaghashkeyoverride, posthog_flatpersonoverride, posthog_group, posthog_grouptypemapping, posthog_pendingpersonoverride, posthog_persondistinctid, posthog_personlessdistinctid, posthog_personoverride, posthog_personoverridemapping, settings.PERSON_TABLE_NAME.",

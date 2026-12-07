@@ -37,7 +37,8 @@ Ownership chain (Amendment 8): step 1 is the class file above. Step 2 (a
 separate mapping declaration) does not exist on Rails, where the ActiveRecord
 class is itself the binding. Step 3 is the migration that creates the table,
 found by replaying the migrations by file name; a schema dump is not read as a
-declarative schema file.
+declarative schema file. A join table without a class takes the file of the
+`has_and_belongs_to_many` declaration first (Amendment 9).
 """
 import csv
 import fnmatch
@@ -358,6 +359,7 @@ class ModelIndex:
         self.known = set()      # every class or module name declared anywhere
         self.overrides = {}     # fqn -> table set by a third-party mixin (adapter)
         self.unresolved_exprs = []
+        self.habtm = []         # (file, innermost scope, association, join_table:, class_name:)
         self._table = {}
 
     # ---- collection -----------------------------------------------------
@@ -397,6 +399,13 @@ class ModelIndex:
                 named = [c for c in args.children if c.is_named]
                 if named:
                     self.isolated.add(txt(named[0]).lstrip(":"))
+            if meth is not None and txt(meth) == "has_and_belongs_to_many" and args is not None:
+                named = [c for c in args.children if c.is_named]
+                opt = lambda k: (re.search(  # noqa: E731
+                    rf":?{k}\s*(?::|=>)\s*:?['\"]?([\w.:]+)", txt(args)) or [None, None])[1]
+                self.habtm.append((path, scopes[-1] if scopes else None,
+                                   literal(named[0]) if named else None,
+                                   opt("join_table"), opt("class_name")))
         for c in node.children:
             self._walk(c, scopes, path)
 
@@ -563,6 +572,28 @@ class ModelIndex:
         if sup in self.external:
             return False
         return self.classes[sup]["abstract"]
+
+    def join_tables(self):
+        """join table -> sorted files of the has_and_belongs_to_many declarations.
+        Name: `join_table:` when given, else the ActiveRecord derivation from the
+        tables of the two classes; a declaration that cannot be resolved is skipped."""
+        lower = {c.lower(): c for c in self.classes}
+        out = {}
+        for path, scope, name, jt, cn in self.habtm:
+            if jt is None and name and scope in self.classes:
+                target = (cn or "".join(w.capitalize() for w in
+                                        self.inf.singularize(name).split("_")))
+                parts = [] if target.startswith("::") else scope.split("::")
+                other = next((lower[c] for c in ("::".join(parts[:i] + [target.lstrip(":")]).lower()
+                                                 for i in range(len(parts), -1, -1))
+                              if c in lower), None)
+                a, b = self.table_of(scope), other and self.table_of(other)
+                if a and b:  # ActiveRecord derive_join_table
+                    jt = re.sub(r"^(.*[._])(.+)\0\1(.+)", r"\1\2_\3",
+                                "\0".join(sorted([a, b]))).replace("\0", "_")
+            if jt:
+                out.setdefault(jt, set()).add(path)
+        return {t: sorted(v) for t, v in out.items()}
 
     def owners(self):
         """table -> sorted candidate list [(rank, fqn, file)]."""
@@ -846,6 +877,7 @@ def run(name, stage=None):
         if pre.search(text):
             idx.add_file(f, text)
     owners = idx.owners()
+    habtm = idx.join_tables()
 
     # table list
     kind, src = ad["schema"]
@@ -904,17 +936,23 @@ def run(name, stage=None):
             f = cands[0][2]
             # folds in `residual_globs` where the map keeps them apart
             steps.append(("entity-class", f, module_of(f)))
-        # step 3: the creating migration or script, else the database schema of the table
+        # step 3 sources in order (Amendment 9): the association declaration of a join
+        # table without a class, the creating migration or script, the database schema
+        sources = [] if cands else [(f, module_of(f)) for f in habtm.get(t, [])]
         if t in created:
-            extra = {"declared_in": created[t], "declared_in_module": module_of(created[t])}
-        elif "." in t:
-            same = [m for m in modules if m != residual and norm(m) == norm(t.split(".")[0])]
-            if len(same) == 1:
-                extra = {"declared_in": "database schema " + t.split(".")[0],
-                         "declared_in_module": same[0]}
-        if extra:
-            steps.append(("schema-declaration", *extra.values()))
+            sources.append((created[t], module_of(created[t])))
+        same = [m for m in modules if m != residual and norm(m) == norm(t.split(".")[0])]
+        if "." in t and len(same) == 1:
+            sources.append(("database schema " + t.split(".")[0], same[0]))
+        # a source outside every named module is passed over; it still gives the status
+        pick = next((x for x in sources if x[1] not in (None, residual)), sources[:1] and sources[0])
+        if pick:
+            extra = {"declared_in": pick[0], "declared_in_module": pick[1]}
+            steps.append(("schema-declaration", *pick))
         mod, status, basis, other = chain(steps, residual)
+        if basis == "schema-declaration" and not cands:  # both sides declare the association
+            other += [(m, "schema-declaration") for m in sorted(
+                {module_of(f) for f in habtm.get(t, [])} - {None, residual, mod})]
         rows.append({"table": t, "model_file": cands[0][2] if cands else None, "module": mod,
                      "status": status, "owner_basis": basis, **extra})
         conflicts += [{"table": t, "module": mod, "other_module": m, "other_basis": b}
@@ -935,7 +973,12 @@ def run(name, stage=None):
     caveats.append(
         "Ownership chain (Amendment 8) on Rails. Step 2 does not exist: the ActiveRecord class "
         "is itself the binding of table and class, so the narrow reading is step 1. Step 3 "
-        "reads the migration that creates the table: the migrations of every db/*migrate "
+        "reads, in order and passing over a file outside every named module (Amendment 9): "
+        "for a table without a class, the file of the has_and_belongs_to_many declaration "
+        "that names it through `join_table:` or through the ActiveRecord derivation from the "
+        "tables of the two classes (the first file in path order; another named module that "
+        "declares the same association is listed as a conflict); then "
+        "the migration that creates the table: the migrations of every db/*migrate "
         "directory replayed in file-name order (one replay per database where one schema dump "
         "is kept per database), the first create since the last drop, kept through a rename. "
         "A schema dump (db/schema.rb, db/structure.sql) is not read as a "
@@ -943,9 +986,12 @@ def run(name, stage=None):
         "creating migration or script, and the rulebook names a schema dump as another kind "
         "of source. Under the other reading the dump, which sits outside every named module, "
         "would be the declaring file of every table and no migration would be read. "
-        f"{undeclared} of {total} tables have no creating migration found (created by SQL "
+        f"{sum(1 for r in rows if r.get('declared_in') in habtm.get(r['table'], ()))} tables "
+        f"take an association declaration as their file. {undeclared} of {total} tables have "
+        "no association declaration and no creating migration found (created by SQL "
         "text or under a non-literal name, or older than the kept migrations) and no database "
-        "schema named like exactly one module. A table that no step assigns takes the status "
+        "schema named like exactly one module. A later source of step 3 that names another "
+        "module than an earlier source of step 3 is not counted as a conflict. A table that no step assigns takes the status "
         "of the earliest step that found a file, so a table without a class whose creating "
         "migration sits outside every named module is `residual` or `unmapped`, not `no-model`.")
 
@@ -1064,6 +1110,11 @@ def selftest():
                  "class Base < ApplicationRecord\n self.abstract_class = true\nend")
     own = idx.owners()
     assert set(own) == {"ci_builds", "legacy", "shop_orders", "shop_order_lines"}, own
+    idx.add_file("app/models/ci/tag.rb", "module Ci\n class Tag < ApplicationRecord\n"
+                 "  has_and_belongs_to_many :builds\n"
+                 "  has_and_belongs_to_many :olds, join_table: :x_links, class_name: 'Old'\n end\nend")
+    assert idx.join_tables() == {"ci_builds_tags": ["app/models/ci/tag.rb"],
+                                 "x_links": ["app/models/ci/tag.rb"]}, idx.join_tables()
     ops, dyn = migration_ops(parse(
         "class M < ActiveRecord::Migration[7.0]\n def up\n  create_table :a do |t| end\n"
         "  rename_table :a, :b\n  create_table name\n end\n def down\n  drop_table :b\n end\nend").root_node,

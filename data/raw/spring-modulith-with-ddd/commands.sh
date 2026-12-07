@@ -112,3 +112,7 @@ PY
 # rerun 2026-12-07 under Amendment 8 (ownership chain)
 python3.13 scripts/smells_gate_jvm.py --selftest
 python3.13 scripts/smells_gate_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/gate.json
+
+# rerun 2026-12-07 under Amendment 9 (ownership chain readings)
+python3.13 scripts/smells_gate_jvm.py --selftest
+python3.13 scripts/smells_gate_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/gate.json

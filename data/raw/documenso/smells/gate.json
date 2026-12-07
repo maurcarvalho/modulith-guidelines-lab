@@ -503,7 +503,7 @@
  "caveats": [
   "The Prisma schema is one file, so the file declaring every model is packages/prisma/schema.prisma and every table maps to the named module 'prisma'. owning_modules is 1 by construction of the data layer.",
   "Amendment 8: a Prisma model block is both the entity class (step 1) and the declaration of the table in a declarative schema file (step 3), in the same file. Step 1 decides every table; step 3 names the same module, so the narrow and the full reading are equal and no conflict can occur.",
-  "Implicit many-to-many join tables were checked by table name only: no migration under packages/prisma/migrations creates a table whose name starts with an underscore, so the model list is the full table list.",
+  "Amendment 9, reading 2: a Prisma implicit many-to-many relation makes a join table with no model, named with a leading underscore; its declarative schema file would be the schema file that declares the relation. The script reads every migration.sql under packages/prisma/migrations and stops if one creates such a table; none does, so the model list is the full table list.",
   "Session, Account, VerificationToken, BackgroundJob and BackgroundJobTask are first-party models of the application (own authentication and own job runner), not internals of a third-party library, and are kept.",
   "Shell: the module map has no residual and every shell file (the Hono server entry, the root router, the React Router root and entry files) is inside the named module 'remix'; shell by location (Amendment 2). apps/openpage-api is a Next.js application with no server entry file of its own; it is also a named module."
  ]

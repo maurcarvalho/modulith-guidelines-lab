@@ -26,11 +26,11 @@
    "wagtail/users/models.py"
   ],
   "tables_total": 44,
-  "owned_named": 41,
+  "owned_named": 44,
   "residual": 0,
   "no_model": 0,
-  "unmapped": 3,
-  "owned_share": 0.9318,
+  "unmapped": 0,
+  "owned_share": 1.0,
   "owning_modules": 11,
   "owned_named_narrow": 41,
   "owned_share_narrow": 0.9318,
@@ -99,11 +99,11 @@
    {
     "table": "wagtailcore_collectionviewrestriction_groups",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "wagtail/migrations/0039_collectionviewrestriction.py",
-    "declared_in_module": null
+    "module": "core",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "wagtail/models/view_restrictions.py",
+    "declared_in_module": "core"
    },
    {
     "table": "wagtailcore_comment",
@@ -135,11 +135,11 @@
    {
     "table": "wagtailcore_groupapprovaltask_groups",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "wagtail/migrations/0047_add_workflow_models.py",
-    "declared_in_module": null
+    "module": "core",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "wagtail/models/workflows.py",
+    "declared_in_module": "core"
    },
    {
     "table": "wagtailcore_groupcollectionpermission",
@@ -225,11 +225,11 @@
    {
     "table": "wagtailcore_pageviewrestriction_groups",
     "model_file": null,
-    "module": null,
-    "status": "unmapped",
-    "owner_basis": null,
-    "declared_in": "wagtail/migrations/0031_add_page_view_restriction_types.py",
-    "declared_in_module": null
+    "module": "core",
+    "status": "named",
+    "owner_basis": "schema-declaration",
+    "declared_in": "wagtail/models/view_restrictions.py",
+    "declared_in_module": "core"
    },
    {
     "table": "wagtailcore_referenceindex",
@@ -450,7 +450,7 @@
   "Shell: the repository ships a library. No settings module, root URL configuration, wsgi.py, asgi.py, or manage.py exists outside test code. wagtail/test/settings.py and wagtail/test/urls.py are test code. wagtail/project_template/ is a scaffold rendered for the adopter by the start command (manage.py-tpl, placeholder project_name package); it is read as the host application left to the adopter and is not counted. wagtail/urls.py is an includable URL module inside the core module, not a root URL configuration. Counting the scaffold instead would be a different reading of the rule.",
   "Tables: models under wagtail/test/ and wagtail/project_template/ are test or scaffold code and are not listed. No production INSTALLED_APPS exists in the repository, so no third-party app list is derived.",
   "Tables: wagtailsearch_indexentry_fts is declared inside a conditional that is true only when the SQLite search backend is available; it is listed because the source declares it.",
-  "Ownership chain (rulebook Amendment 8). Step 2 has no form here: the model class is the mapping declaration. Step 3 reads no declarative schema file (none exists in this ecosystem) and takes the file that creates the table: the Django migration, else an Alembic op.create_table call, else a .sql file with CREATE TABLE. A creating file was found for 43 of 44 tables: 0 in a named module, 0 in the residual, 43 outside every module under the frozen matcher. A file the frozen map excludes (for example a migrations directory) is outside every module, so step 3 is skipped for it; this is the literal reading of the amendment. Django migrations are replayed statically in dependency order; a migration with `replaces` stands in for the files it replaces; operations built at run time are not seen. The named-database-schema clause applies only to a table name with a schema prefix and no creating file.",
+  "Ownership chain (rulebook Amendments 8 and 9). Step 2 has no form here: the model class is the mapping declaration. Step 3 tries its sources in order and passes over a source with no file or a file outside every named module. First source (Amendment 9 reading 2): a table with no class of its own takes the file of the field declaration it exists because of, which is the file of the many-to-many field (the abstract parent's file when the field is inherited; no file when the parent is external). This source names the owner of 3 tables. Rule ambiguity: a history table derived from a HistoricalRecords() attribute is read the same way, as a derived table; 0 of those tables are history tables. Second source: the file that creates the table, the Django migration, else an Alembic op.create_table call, else a .sql file with CREATE TABLE. A creating file was found for 43 of 44 tables: 0 in a named module, 0 in the residual, 43 outside every module under the frozen matcher. A file the frozen map excludes (for example a migrations directory) is outside every module (reading 5), so this source names no module for it. Django migrations are replayed statically in dependency order, through renames; a migration with `replaces` stands in for the files it replaces; operations built at run time are not seen. Last source: a named database schema, for a table name with a schema prefix. declared_in is the file of the source that named the owner, else of the first source that found a file.",
   "Glob dialect: module assignment uses the matcher the frozen map was measured with (rulebook Amendment 1). Under a path-aware first-match reading of the same globs in the same order (`*` stays in one segment, `**/` spans zero or more directories) the narrow-reading values would be owned_named=41, residual=0, unmapped=0, owned_share=0.9318, owning_modules=11 (identical).",
   "Model discovery is static (ast): top-level classes only; 34 abstract, 0 proxy, and 0 unmanaged model classes declare no table; 201 model classes under test or scaffold paths are not listed. Models built at run time are not seen. Table names follow the ORM default convention and are not truncated to the database identifier limit.",
   "excluded_bookkeeping lists third-party apps from INSTALLED_APPS, not their table names: those tables are declared in packages outside the repository.",

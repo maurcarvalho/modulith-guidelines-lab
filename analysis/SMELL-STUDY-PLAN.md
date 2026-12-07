@@ -545,4 +545,13 @@ Append-only. Any departure from this plan is logged here with date and reason.
       reference and uneven readings across ecosystems; Amendment 9 fixes the
       readings and the gate is re-run. Counts after that re-run are recorded
       in the next entry.
+  30. Second run of the gate, under Amendment 9, references first. The
+      canonical reference now has 40 of 44 tables owned (26 in the first run);
+      the four left sit in database schemas whose names match no module. No
+      eligibility row differs from the first run. Final eligibility: 27 for
+      BE2, BE3, SC1, SC5; 21 for SC4; 15 for BE1, SC2, EV2, EV3; 14 for DC1,
+      DC3, DC4, DC5; 18 for EV1; 24 for BE4; SC3 and DC2 pending. Under the
+      narrow reading the data family has 13 repositories; the one that enters
+      only under the full reading is backstage. Dominant owners among the 14:
+      n8n, ofbiz-framework, solidus, spree, wagtail.
 

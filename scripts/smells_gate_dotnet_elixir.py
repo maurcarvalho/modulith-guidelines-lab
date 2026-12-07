@@ -237,17 +237,27 @@ CREATE_TABLE = re.compile(
 ECTO_SCHEMA = re.compile(r"^(.+?):\d+:(\s*)schema \"(\w+)\"", re.M)
 
 
-ECTO_CREATE = re.compile(r"\bcreate(?:_if_not_exists)?[\s(]+table\(\s*[:\"](\w+)")
+ECTO_EVENT = re.compile(r"\b(create(?:_if_not_exists)?|drop(?:_if_exists)?|rename)[\s(]+table\(\s*[:\"](\w+)"
+                        r"[^()]*\)?(?:\s*,\s*to:\s*table\(\s*[:\"](\w+))?")
 
 
 def ecto_created(clone, sha, tree):
-    """table -> the first migration file, in path order (file names start with
-    a timestamp), that creates it through the Ecto `create table(` call."""
-    created = {}
+    """table -> the migration file that creates it (Amendment 9, reading 4):
+    the first `create table(` since its last drop, in path order (file names
+    start with a timestamp), followed through `rename table(a), to: table(b)`.
+    shortcut: a file is read up to its first `def down`, so a rollback written
+    above `def up` hides the file's calls; none is, reorder the cut if one is."""
+    state = {}
     for f in sorted(p for p in tree if "/migrations/" in p and p.endswith(".exs")):
-        for t in ECTO_CREATE.findall(re.sub(r"^\s*#.*$", "", show(clone, sha, f), flags=re.M)):
-            created.setdefault(t, f)
-    return created
+        text = re.sub(r"^\s*#.*$", "", show(clone, sha, f), flags=re.M).split("def down")[0]
+        for op, t, to in ECTO_EVENT.findall(text):
+            if op.startswith("create"):
+                state.setdefault(t, f)
+            elif op.startswith("drop"):
+                state.pop(t, None)
+            elif to and t in state:
+                state[to] = state.pop(t)
+    return state
 
 
 def elixir_tables(clone, sha, cfg, excludes):
@@ -297,7 +307,9 @@ def yessql_tables(clone, sha, excludes):
                 i += 1
             c = re.search(r"\bcollection:\s*([\w.]+)", src[m.start():i])
             coll = c.group(1) if c and c.group(1) != "null" else None
-            state[(m.group(2) or m.group(3), coll)] = (m.group(1) == "Create", f)
+            key, was = (m.group(2) or m.group(3), coll), state.get((m.group(2) or m.group(3), coll))
+            # Amendment 9, reading 4: the first create since the last drop.
+            state[key] = (m.group(1) == "Create", was[1] if was and was[0] else f)
     alive = {k: f for k, (ok, f) in state.items() if ok}
     names = [n for n, _ in alive]
     assert len(names) == len(set(names)), "one index type alive in two collections"
@@ -334,7 +346,8 @@ EF_TOTABLE = re.compile(r"\.ToTable\s*\(")
 CS_COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.S)
 CS_TYPE = r"\b(?:class|record|struct)\s+(%s)\b"
 TSQL_TABLE = re.compile(r"^\s*CREATE\s+TABLE\s+\[?(\w+)\]?\.\[?(\w+)\]?", re.M | re.I)
-EF_CREATE = re.compile(r'\.CreateTable\s*\(\s*name:\s*"(\w+)"\s*,(?:\s*schema:\s*"(\w+)"\s*,)?')
+EF_EVENT = re.compile(r'\.(Create|Drop|Rename)Table\s*\(\s*name:\s*"(\w+)"\s*(?:,\s*schema:\s*"(\w+)"\s*)?'
+                      r'(?:,\s*newName:\s*"(\w+)"\s*)?(?:,\s*newSchema:\s*"(\w+)")?')
 EXT_CLASS = re.compile(r"\bstatic\s+(?:partial\s+)?class\b.*?\(\s*this\s+\w", re.S)
 
 
@@ -415,14 +428,28 @@ def ef_tables(clone, sha, files, module_of):
 
 
 def ef_created(clone, sha, scope):
-    """[(schema or None, table, file)] for every CreateTable call of an Entity
-    Framework migration, in path order (file names start with a timestamp).
-    Migration files that the frozen map excludes are read too: the file
-    exists, and its module is then none."""
+    """[(schema or None, table, file)]: the Entity Framework migration that
+    creates each table (Amendment 9, reading 4): the first CreateTable call
+    since its last DropTable, in path order (file names start with a
+    timestamp), followed through RenameTable. Each file is read up to its Down
+    method. Migration files that the frozen map excludes are read too: the
+    file exists, and its module is then none."""
     files = sorted(p.split(":", 1)[1] for p in git(
         clone, "grep", "-l", "-E", r"\.CreateTable[[:space:]]*\(", sha, "--", "*.cs").split("\n") if p)
-    return [(m.group(2), m.group(1), f) for f in files if f.startswith(scope)
-            for m in EF_CREATE.finditer(CS_COMMENT.sub("", show(clone, sha, f)))]
+    state = {}
+    for f in files:
+        if not f.startswith(scope):
+            continue
+        for m in EF_EVENT.finditer(CS_COMMENT.sub("", show(clone, sha, f)).split("void Down(")[0]):
+            op, name, schema, new, new_schema = m.groups()
+            key = (schema, name)
+            if op == "Create":
+                state.setdefault(key, f)
+            elif op == "Drop":
+                state.pop(key, None)
+            elif key in state:
+                state[(new_schema or schema, new or name)] = state.pop(key)
+    return [(schema, name, f) for (schema, name), f in state.items()]
 
 
 def cs_namespaces(src):
@@ -502,29 +529,41 @@ def selftest():
         ("meetings", "Meetings"), ("app", "Log")]
     assert loc("// a\n\nint x; /* b\n c */\n", "//") == 1
     # Amendment 8, step 3.
-    assert EF_CREATE.findall('b.CreateTable(\n name: "Orders",\n schema: "shop",\n columns: t => 1); '
-                             'b.CreateTable(name: "Log", columns: t => 1);') == [("Orders", "shop"), ("Log", "")]
-    assert ECTO_CREATE.findall('create table(:users) do\n create_if_not_exists(table("logs"))\n '
-                               'alter table(:sites) do') == ["users", "logs"]
+    assert [m.groups() for m in EF_EVENT.finditer(
+        'b.CreateTable(\n name: "Orders",\n schema: "shop",\n columns: t => 1); '
+        'b.DropTable(name: "Log"); b.RenameTable(name: "A", schema: "s", newName: "B");')] == [
+        ("Create", "Orders", "shop", None, None), ("Drop", "Log", None, None, None),
+        ("Rename", "A", "s", "B", None)]
+    assert ECTO_EVENT.findall('create table(:users, primary_key: false) do\n '
+                              'create_if_not_exists(table("logs"))\n alter table(:sites) do\n '
+                              'rename table(:logs), to: table(:log)\n rename table(:a), :x, to: :y\n '
+                              'drop table(:users)') == [
+        ("create", "users", ""), ("create_if_not_exists", "logs", ""), ("rename", "logs", "log"),
+        ("rename", "a", ""), ("drop", "users", "")]
     mods = {"User-Access": [], "Shop": [], "Rest": []}
     assert schema_module("user_access", mods, "Rest") == "User-Access"
     assert schema_module("rest", mods, "Rest") is None and schema_module("users", mods, "Rest") is None
     rows = [{"table": "shop.A", "model_file": None, "module": None, "status": "no-model"},
             {"table": "B", "model_file": "x/B.cs", "module": "Shop", "status": "named"},
             {"table": "C", "model_file": "r/C.cs", "module": "Rest", "status": "residual"},
-            {"table": "D", "model_file": None, "module": None, "status": "no-model"}]
+            {"table": "D", "model_file": None, "module": None, "status": "no-model"},
+            {"table": "app.E", "model_file": None, "module": None, "status": "no-model"}]
     declared = {"shop.A": [("db/A.sql", None, True), ("database schema shop", "Shop", False)],
-                "B": [("u/1_b.cs", "User-Access", True)], "C": [("u/2_c.cs", "User-Access", True)]}
+                "B": [("db/B.sql", None, True), ("u/1_b.cs", "User-Access", True)],
+                "C": [("u/2_c.cs", "User-Access", True)],
+                "app.E": [("db/E.sql", None, True), ("database schema app", None, False)]}
     full, conflicts = chain(rows, declared, "Rest")
+    # Ordered sources (Amendment 9, reading 1): db/A.sql is outside every
+    # named module and is passed over, so the schema name decides shop.A.
     assert [(r["status"], r["module"], r["owner_basis"]) for r in full] == [
-        ("unmapped", None, None), ("named", "Shop", "entity-class"),
-        ("named", "User-Access", "schema-declaration"), ("no-model", None, None)], full
+        ("named", "Shop", "schema-declaration"), ("named", "Shop", "entity-class"),
+        ("named", "User-Access", "schema-declaration"), ("no-model", None, None),
+        ("unmapped", None, None)], full
     assert conflicts == [{"table": "B", "module": "Shop", "other_module": "User-Access",
                           "other_basis": "schema-declaration"}]
-    assert full[2]["declared_in"] == "u/2_c.cs" and "declared_in" not in full[3]
-    assert chain(rows, declared, "Rest", first_exists=False)[0][0]["status"] == "named"
+    assert [r.get("declared_in") for r in full] == [
+        "database schema shop", "u/1_b.cs", "u/2_c.cs", None, "db/E.sql"]
     assert rows[0]["status"] == "no-model"  # the narrow rows are not changed
-    assert chain(rows, declared, None)[0][0]["status"] == "unmapped"  # a map with no residual
     print("selftest ok")
 
 
@@ -551,15 +590,12 @@ def schema_module(schema, modules, residual):
     return hits[0] if len(hits) == 1 else None
 
 
-def chain(rows, declared, residual, first_exists=True):
+def chain(rows, declared, residual):
     """Amendment 8, step 3, applied to rows that carry steps 1 and 2.
     declared: table -> [(declared_in, module, is a file?)] over the step 3
-    sources that exist for the table, in rulebook order. The first one decides
-    (`first of these that exists`); with first_exists False, the first one
-    inside a named module does. Returns (rows of the full reading, conflicts)."""
-    def named(m):
-        return m is not None and m != residual
-
+    sources of the table, in rulebook order. The sources are tried in order
+    and one outside every named module is passed over (Amendment 9, reading
+    1). Returns (rows of the full reading, conflicts)."""
     out, conflicts = [], []
     for r in rows:
         r = dict(r)
@@ -568,18 +604,20 @@ def chain(rows, declared, residual, first_exists=True):
         r["owner_basis"] = (("entity-class" if basis == "mapping-class" else basis)
                             if r["status"] == "named" else None)
         cands = declared.get(r["table"], [])
+        pick = next((c for c in cands if c[1] is not None and c[1] != residual), None)
+        first_file = next((c for c in cands if c[2]), None)
         if cands:
-            where, mod, is_file = cands[0] if first_exists else next(
-                (c for c in cands if named(c[1])), cands[0])
-            r["declared_in"], r["declared_in_module"] = where, mod
-            if r["status"] == "named":
-                if named(mod) and mod != r["module"]:
-                    conflicts.append({"table": r["table"], "module": r["module"],
-                                      "other_module": mod, "other_basis": "schema-declaration"})
-            elif named(mod):
-                r.update(module=mod, status="named", owner_basis="schema-declaration")
-            elif r["status"] == "no-model" and is_file:
-                r.update(module=mod, status="unmapped" if mod is None else "residual")
+            r["declared_in"], r["declared_in_module"] = (pick or first_file or cands[0])[:2]
+        if r["status"] == "named":
+            if pick and pick[1] != r["module"]:
+                conflicts.append({"table": r["table"], "module": r["module"],
+                                  "other_module": pick[1], "other_basis": "schema-declaration"})
+        elif pick:
+            r.update(module=pick[1], status="named", owner_basis="schema-declaration")
+        elif r["status"] == "no-model" and first_file:
+            # The earliest step that found a file gives the status.
+            r.update(module=first_file[1],
+                     status="unmapped" if first_file[1] is None else "residual")
         out.append(r)
     return out, conflicts
 
@@ -720,19 +758,28 @@ def ef_gate(clone, sha, cfg, tree, modules, excludes, residual, caveats):
     caveats.append(
         "Ownership chain, step 3 (Amendment 8): "
         + ("the declaring file of a table is its CREATE TABLE script in the SQL database "
-           "project. The numbered migration scripts of the same project are not read: the "
-           "table script exists for every table and comes first."
+           "project: a file that a developer writes and the database project turns into a "
+           "table, read as a declarative schema file and not as a generated dump (Amendment 9, "
+           "reading 3; Amendment 6 calls the same project a schema dump for the table list, "
+           "so this is a reading). The numbered migration scripts of the same project are "
+           "not read; they sit in the same project, outside every named module."
            if "dump" in cfg else
-           "the declaring file of a table is the first Entity Framework migration, in path "
-           "order, with a CreateTable call for it (" + str(len(created)) + " calls read, "
-           "migration files that the frozen map excludes included). A call is matched to a "
+           "the declaring file of a table is the Entity Framework migration with the first "
+           "CreateTable call for it since its last DropTable, in path order, followed "
+           "through RenameTable (" + str(len(created)) + " tables alive after the replay, "
+           "migration files that the frozen map excludes included; such a file is outside "
+           "every named module). A call is matched to a "
            "table by schema and name, else by name alone when every call with that name has "
            "one schema, compared in lowercase with separators removed; table names that are "
            "not literals cannot match. Tables with no creating migration found: "
            + str(len(no_creator))
            + (" (" + ", ".join(no_creator) + ")" if 0 < len(no_creator) <= 20 else "") + ".")
         + " The database schema of a table is the first part of a schema.table name of two "
-        "plain words; it is compared with the module names only when no declaring file exists.")
+        "plain words; it is the last source and is compared with the module names when no "
+        "earlier source gives a named module. No table of the list exists because of an "
+        "association or collection declaration alone (Amendment 9, reading 2): no "
+        "UsingEntity call is in mapped code, and owned collections are bound by ToTable "
+        "calls that steps 1 and 2 already read.")
     if "dump" in cfg:
         only_mapped = sorted(set(mapped) - {v for v in names.values() if v})
         caveats += [
@@ -863,10 +910,12 @@ def main():
             "Embedded schemas create no table and are ignored. Schemas under test/ are "
             "outside the map and are never owners.",
             "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the "
-            "first Ecto migration, in path order, with a `create table(` call for it. The "
-            "structure dumps are generated output, not declarative schema files, and are "
-            "not taken as the declaring file. Tables created through SQL text are not "
-            "found. Tables of the list with no creating migration found: "
+            "Ecto migration with the first `create table(` call for it since its last "
+            "drop, in path order, followed through `rename table(a), to: table(b)`. The "
+            "structure dumps are generated output, not declarative schema files "
+            "(Amendment 9, reading 3). Tables created through SQL text are not found. No "
+            "table exists because of an association alone (Amendment 9, reading 2): the "
+            "one many_to_many association joins through a schema module. Tables of the list with no creating migration found: "
             + (", ".join(sorted(all_tables - book - set(created))) or "none") + ". Modules "
             "of the creating migrations found: " + json.dumps(sorted(
                 {str(declared[t][0][1]) for t in all_tables - book if t in declared})) + " "
@@ -883,8 +932,8 @@ def main():
         rows = []
         for t in sorted(created):
             rows.append(owner_row(t, cls.get(t, []), modules, excludes, residual))
-        # Amendment 8, step 3: the migration whose create call is the last
-        # event of the table in the replay.
+        # Amendment 8, step 3: the migration with the first create call of the
+        # table since its last drop.
         declared = {t: [(f, match_module(f, modules, excludes), True)] for t, f in created.items()}
         conflicts = []
         excluded_bookkeeping = []
@@ -925,8 +974,9 @@ def main():
             "Content-type-specific data lives in documents; a tenant can also add index "
             "tables at run time, which no source file declares.",
             "Ownership chain, step 3 (Amendment 8): the declaring file of a table is the "
-            "migration file whose create call is the last event of the table in the "
-            "replay. The document store has no named database schemas, so no schema name "
+            "migration file with the first create call of the table since its last drop "
+            "in the replay; renames are not replayed (the schema builder has no rename "
+            "call for tables). No table exists because of an association declaration. The document store has no named database schemas, so no schema name "
             "is compared with the module names.",
         ]
         for g in cfg["shell_not_counted"]:
@@ -943,7 +993,6 @@ def main():
     # Amendment 8: `rows` hold steps 1 and 2 (narrow reading); step 3 gives the
     # full reading, which the count keys report.
     narrow = summarize(rows)
-    other, other_conflicts = chain(rows, declared, residual, first_exists=False)
     rows, more = chain(rows, declared, residual)
     conflicts = sorted(conflicts + more, key=lambda c: (c["table"], c["other_basis"]))
     owned = [r["module"] for r in rows if r["status"] == "named"]
@@ -951,14 +1000,11 @@ def main():
         "Ownership chain (Amendment 8): the count keys are the full reading (steps 1 to "
         "3); the `_narrow` keys are steps 1 and 2. Statuses and counts named in the other "
         "caveats are those of steps 1 and 2. A table that no step assigns and whose only "
-        "file is the step 3 file takes the status of that file (residual or unmapped).",
-        "Ownership chain, reading of step 3: its sources are taken literally as `the first "
-        "of these that exists`. The first source that has a file for the table decides, "
-        "and when that file is outside every named module the step is skipped; a later "
-        "source (a creating migration, the database schema name) is not tried. "
-        "Alternative, not used for the gate: the first source that gives a named module "
-        "decides: " + json.dumps(summarize(other)) + ", owner conflicts "
-        + str(len(conflicts) - len(more) + len(other_conflicts)) + ".",
+        "file is a step 3 file takes the status of that file (residual or unmapped).",
+        "Ownership chain, step 3 sources (Amendment 9, reading 1): the sources are tried "
+        "in order, and a source that finds no file or a file outside every named module is "
+        "passed over. `declared_in` is the source that named the module, else the first "
+        "file found.",
     ]
 
     # The designated location decides (Amendment 2), not module membership.
