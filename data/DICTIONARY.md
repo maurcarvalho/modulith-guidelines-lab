@@ -189,7 +189,7 @@ repository is eligible for. Collected by `scripts/smells_long.py` from
 | Field | Definition |
 |---|---|
 | measure | name of the rate, for example `scc_module_share`, `cross_owner_link_share_fk`, `cross_owner_site_share` |
-| reading | `frozen` (restated from Study B), `narrow` or `full` (table ownership under steps 1 and 2, or steps 1 to 3, of the ownership chain), `full-without-dominant-owner` (full reading without the tables of the dominant owner), `all` (independent of ownership) |
+| reading | `frozen` (restated from Study B), `narrow` or `full` (table ownership under steps 1 and 2, or steps 1 to 3, of the ownership chain), `full-without-dominant-owner` (full reading without the tables of the dominant owner), `all` (independent of ownership), `symbol` (symbol-graph reading of BE1), `no-wiring-exclusion` (EV3 without the wiring exclusion, an upper bound) |
 | value / numerator / denominator | the rate and its counts; counts are empty where the frozen value carries none; value is empty when the denominator is zero |
 | instrument | instrument of the plan (`I1`, `I5`, ...) or `frozen Study B` |
 
