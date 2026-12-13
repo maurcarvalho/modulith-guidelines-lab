@@ -1,0 +1,672 @@
+{
+ "repo": "railswhey/app",
+ "stage": "6G-named-orchestrations",
+ "sha": "b6a65c7af351ce2db2668bd4bc5fa65f9e9a7003",
+ "data_layer": "ActiveRecord",
+ "residual": "unnamespaced",
+ "links": [
+  {
+   "from_table": "accounts",
+   "to_table": "account_memberships",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 4
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/account.rb",
+   "line": 5
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 6
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "task_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/account.rb",
+   "line": 7
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "account_invitations",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 8
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "task_list_transfers",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 9
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "task_list_transfers",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 10
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 12
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "account_memberships",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account.rb",
+   "line": 13
+  },
+  {
+   "from_table": "accounts",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/account.rb",
+   "line": 14
+  },
+  {
+   "from_table": "account_invitations",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account/invitation.rb",
+   "line": 4
+  },
+  {
+   "from_table": "account_invitations",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account/invitation.rb",
+   "line": 5
+  },
+  {
+   "from_table": "account_memberships",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account/membership.rb",
+   "line": 8
+  },
+  {
+   "from_table": "account_memberships",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/account/membership.rb",
+   "line": 9
+  },
+  {
+   "from_table": "task_comments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "app/models/task/comment.rb",
+   "line": 4
+  },
+  {
+   "from_table": "task_comments",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/comment.rb",
+   "line": 5
+  },
+  {
+   "from_table": "task_items",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/item.rb",
+   "line": 4
+  },
+  {
+   "from_table": "task_items",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/item.rb",
+   "line": 5
+  },
+  {
+   "from_table": "task_items",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "app/models/task/item.rb",
+   "line": 7
+  },
+  {
+   "from_table": "task_lists",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list.rb",
+   "line": 4
+  },
+  {
+   "from_table": "task_lists",
+   "to_table": "task_items",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list.rb",
+   "line": 6
+  },
+  {
+   "from_table": "task_lists",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "app/models/task/list.rb",
+   "line": 7
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list/transfer.rb",
+   "line": 4
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list/transfer.rb",
+   "line": 5
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list/transfer.rb",
+   "line": 6
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/task/list/transfer.rb",
+   "line": 7
+  },
+  {
+   "from_table": "users",
+   "to_table": "account_memberships",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 6
+  },
+  {
+   "from_table": "users",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/user.rb",
+   "line": 7
+  },
+  {
+   "from_table": "users",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/user.rb",
+   "line": 9
+  },
+  {
+   "from_table": "users",
+   "to_table": "account_memberships",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 11
+  },
+  {
+   "from_table": "users",
+   "to_table": "accounts",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/user.rb",
+   "line": 12
+  },
+  {
+   "from_table": "users",
+   "to_table": "task_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "app/models/user.rb",
+   "line": 13
+  },
+  {
+   "from_table": "users",
+   "to_table": "user_tokens",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 15
+  },
+  {
+   "from_table": "users",
+   "to_table": "user_notifications",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 17
+  },
+  {
+   "from_table": "users",
+   "to_table": "task_comments",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 18
+  },
+  {
+   "from_table": "users",
+   "to_table": "account_invitations",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 19
+  },
+  {
+   "from_table": "users",
+   "to_table": "task_items",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 20
+  },
+  {
+   "from_table": "users",
+   "to_table": "task_list_transfers",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user.rb",
+   "line": 21
+  },
+  {
+   "from_table": "user_notifications",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user/notification.rb",
+   "line": 16
+  },
+  {
+   "from_table": "user_notifications",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "app/models/user/notification.rb",
+   "line": 17
+  },
+  {
+   "from_table": "user_tokens",
+   "to_table": "users",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "app/models/user/token.rb",
+   "line": 4
+  },
+  {
+   "from_table": "account_invitations",
+   "to_table": "accounts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 135
+  },
+  {
+   "from_table": "account_invitations",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 136
+  },
+  {
+   "from_table": "account_memberships",
+   "to_table": "accounts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 137
+  },
+  {
+   "from_table": "account_memberships",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 138
+  },
+  {
+   "from_table": "task_comments",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 139
+  },
+  {
+   "from_table": "task_items",
+   "to_table": "task_lists",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 140
+  },
+  {
+   "from_table": "task_items",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 141
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "accounts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 143
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "task_lists",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 144
+  },
+  {
+   "from_table": "task_list_transfers",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 145
+  },
+  {
+   "from_table": "task_lists",
+   "to_table": "accounts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 146
+  },
+  {
+   "from_table": "user_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 147
+  },
+  {
+   "from_table": "user_tokens",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "db/schema.rb",
+   "line": 148
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+   "line": 10,
+   "module": "api",
+   "table": "account_invitations",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/api/v1/account/invitations/acceptances_controller.rb",
+   "line": 27,
+   "module": "api",
+   "table": "account_invitations",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/api/v1/account/transfers/responses_controller.rb",
+   "line": 10,
+   "module": "api",
+   "table": "task_list_transfers",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/api/v1/account/transfers/responses_controller.rb",
+   "line": 17,
+   "module": "api",
+   "table": "task_list_transfers",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/web/account/invitations/acceptances_controller.rb",
+   "line": 6,
+   "module": "web",
+   "table": "account_invitations",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/web/account/invitations/acceptances_controller.rb",
+   "line": 22,
+   "module": "web",
+   "table": "account_invitations",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/web/account/transfers/responses_controller.rb",
+   "line": 6,
+   "module": "web",
+   "table": "task_list_transfers",
+   "kind": "orm"
+  },
+  {
+   "file": "app/controllers/web/account/transfers/responses_controller.rb",
+   "line": 15,
+   "module": "web",
+   "table": "task_list_transfers",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/account/invitation/lifecycle.rb",
+   "line": 15,
+   "module": "account",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/account/member/authorization.rb",
+   "line": 45,
+   "module": "account",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/task/list/transfer.rb",
+   "line": 16,
+   "module": "task",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/task/list/transfer/facilitation.rb",
+   "line": 29,
+   "module": "task",
+   "table": "task_list_transfers",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/user/password_reset.rb",
+   "line": 5,
+   "module": "user",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "app/models/user/password_reset.rb",
+   "line": 13,
+   "module": "user",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "db/seeds.rb",
+   "line": 6,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "db/seeds.rb",
+   "line": 16,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "db/seeds.rb",
+   "line": 132,
+   "module": null,
+   "table": "task_list_transfers",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 0,
+ "write_sites": [
+  {
+   "file": "app/models/account/workspace.rb",
+   "line": 9,
+   "module": "account",
+   "table": "accounts",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "app/models/task/item.rb",
+   "line": 58,
+   "module": "task",
+   "table": "task_items",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "app/models/task/item.rb",
+   "line": 64,
+   "module": "task",
+   "table": "task_items",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "app/models/task/list/transfer/facilitation.rb",
+   "line": 31,
+   "module": "task",
+   "table": "task_list_transfers",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "app/models/user/notification/delivery.rb",
+   "line": 21,
+   "module": "user",
+   "table": "user_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "app/models/user/registration.rb",
+   "line": 19,
+   "module": "user",
+   "table": "accounts",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "app/models/user/token.rb",
+   "line": 28,
+   "module": "user",
+   "table": "user_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "db/seeds.rb",
+   "line": 133,
+   "module": null,
+   "table": "task_list_transfers",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 34,
+ "counts": {
+  "files_scanned": 104,
+  "tables": 10,
+  "links": 54,
+  "links_fk": 43,
+  "links_association_only": 7,
+  "links_polymorphic": 4,
+  "foreign_keys_read": 13,
+  "foreign_keys_non_literal": 0,
+  "association_declarations": 41,
+  "association_declarations_without_link": {},
+  "query_sites": 17,
+  "query_sites_orm": 17,
+  "query_sites_raw": 0,
+  "query_sites_orm_listed_methods": 8,
+  "query_sites_in_named_module": 14,
+  "query_sites_under_db": 3,
+  "unresolved_query_sites": 0,
+  "write_sites": 8,
+  "write_sites_hop0": 7,
+  "write_sites_hop1": 1,
+  "write_sites_raw": 0,
+  "write_sites_in_named_module": 7,
+  "write_sites_under_db": 1,
+  "unresolved_write_sites": 34,
+  "unresolved_write_sites_activerecord_only_names": 7,
+  "typed_calls_to_write_methods_not_in_rulebook": 0
+ },
+ "script": "scripts/smells_data_rails.py",
+ "caveats": [
+  "Files read: every .rb and .rake file of the tree outside test and vendor directories (the segments of scripts/smells_gate_rails.py), outside db/*migrate/ and the schema dumps. Seed and sample-data scripts under db/ are not migrations and are read; 3 query sites and 1 write sites sit under a db/ directory. Templates (.erb, .haml, .rabl, .jbuilder) are not read.",
+  "Constants are resolved from the nesting of the innermost class or module to a class of the model index of the gate script; a subclass under single-table inheritance gives the table of its base class. A model whose table is not in the table list gives an unresolved site.",
+  "Query site: a model constant (or self.class inside a model class) directly followed by a finder or relation method, one site per constant. The rulebook names where, find, find_by, joins, includes, pluck, exists?, count; it was read as examples of 'a finder or relation method', and the other methods of ActiveRecord::Querying are matched too. 8 of 17 ORM query sites use one of the eight named methods. A call that starts with a scope, an implicit receiver inside the model (where(...) in a class method or scope body), an association traversal, and the tables named by joins/includes arguments are not sites. find_or_create_by and its family are query sites only. A dynamic finder (find_by_<attribute>) is not matched, because a class method of the same shape cannot be told apart from it.",
+  "Unresolved query site: a model constant whose table is not known, a finder on a receiver that ends in constantize, klass, class or *_class, an interpolated table name in a raw SQL literal, and an execution call whose statement is not a literal at the call.",
+  "Write site: the fifteen methods of the rulebook. 'Typed receiver' was read, for a language without type declarations, as: a model constant through relation and finder methods (Model.where(...).update_all, Model.find(id).destroy, Model.new(...).save); self or the implicit receiver inside the body of a model class (callbacks included); a local or instance variable assigned in the same unit from such a chain (the last assignment in source order, branches not separated). Every other explicit receiver is unresolved, except a constant that is not a model and delete(argument) on an untyped receiver (a collection call). The unresolved write count is an upper bound: update, delete, create, save, destroy and touch also exist on hashes, files and service objects; 7 of 34 unresolved write sites use a name that only ActiveRecord defines. Methods that write and are not in the list of the rulebook (destroy!, update_column, update_columns, update_attribute, insert, upsert, toggle!, decrement!, find_or_create_by, create_or_find_by, first_or_create) are not write sites; 0 such calls have a typed receiver. An implicit write in a module (concern) is unresolved; in a class that is not a model it is not a site.",
+  "One hop is implemented for writes: a call Const.method(...) or Const.new(...).method(...) whose callee is a method written with def in the body of that class or module (def self.x or class << self for the first form) takes the resolved hop-0 write sites of the callee, at the line of the call, with hop 1. Inherited methods, methods made module-level by extend self or module_function, calls on self and calls on variables are not followed.",
+  "Raw SQL literal: the first argument of execute, exec_query, exec_update, exec_delete, exec_insert, select_all, select_one, select_rows, select_value, select_values, find_by_sql, count_by_sql, when it is a string, a heredoc, a concatenation with +, or the first element of an array. Identifiers after FROM and JOIN give query sites; after INTO, UPDATE and DELETE FROM they give write sites. Only the first table of a comma-separated FROM list is read. SQL fragments passed to where, joins, order, Arel.sql and similar builders are not execution calls and are not read.",
+  "Link: one row per association declaration written without a receiver in the body of a model class, and one row per foreign key. Target: class_name (a literal, or Constant.name / Constant.to_s) or the inflected name, looked up from the nesting of the declaring class as ActiveRecord does. A through association is resolved through the declarations of the through class (source or the association name) and links the two entity tables. has_and_belongs_to_many links the two entity tables. An association is 'fk' when a foreign key exists between its two tables in either direction, so a many-to-many link is 'association-only' even where its join table carries foreign keys (those constraints are rows of their own).",
+  "Polymorphic: belongs_to with polymorphic: true and the has_one / has_many side declared with as: are both emitted with polymorphic true and no target table.",
+  "Foreign keys: schema dump. In a dump: add_foreign_key lines. In migrations: add_foreign_key, remove_foreign_key, t.references / t.belongs_to / add_reference with foreign_key: true or foreign_key: {to_table:}, t.foreign_key, replayed with drop_table and rename_table; `down` bodies are skipped. 0 foreign-key calls name a table with a non-literal expression and are not read. Foreign keys created by SQL text are not read.",
+  "Association declarations that give no link: none."
+ ]
+}

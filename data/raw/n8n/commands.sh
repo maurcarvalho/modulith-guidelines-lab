@@ -213,3 +213,11 @@ python3.13 scripts/smells_gate_tsjs_b.py n8n   # writes data/raw/n8n/smells/gate
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_b.py --self-check
 python3.13 scripts/smells_gate_tsjs_b.py n8n   # writes data/raw/n8n/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+# mutation check first (TypeORM has no reference; <scratch> is a directory outside the repository)
+python3.13 scripts/smells_data_typeorm.py --mutate workdir/n8n <scratch>/mut-n8n
+python3.13 scripts/smells_data_typeorm.py n8n --root <scratch>/mut-n8n --out <scratch>/out-n8n
+python3.13 scripts/smells_data_typeorm.py n8n   # writes data/raw/n8n/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/n8n/smells data/raw/n8n/graph.json

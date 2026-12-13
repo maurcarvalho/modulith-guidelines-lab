@@ -117,3 +117,11 @@ python3.13 scripts/smells_gate_php.py modular-monolith-laravel   # -> data/raw/m
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_php.py --selftest
 python3.13 scripts/smells_gate_php.py modular-monolith-laravel   # -> data/raw/modular-monolith-laravel/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_php_orm.py --selftest
+python3.13 scripts/smells_data_php_orm.py modular-monolith-laravel   # -> data/raw/modular-monolith-laravel/smells/data.json
+python3.13 scripts/smells_data.py data/raw/modular-monolith-laravel/smells data/raw/modular-monolith-laravel/graph.json   # -> values_data.json
+# mutation check on a copy outside the lab tree ($SCRATCH is any empty directory)
+python3.13 scripts/smells_data_php_orm.py --mutate workdir/modular-monolith-laravel $SCRATCH/modular-monolith-laravel
+python3.13 scripts/smells_data_php_orm.py modular-monolith-laravel --root $SCRATCH/modular-monolith-laravel

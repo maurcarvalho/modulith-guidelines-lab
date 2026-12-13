@@ -146,3 +146,14 @@ python3.13 scripts/smells_gate_jvm.py ofbiz-framework   # writes data/raw/ofbiz-
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_jvm.py --selftest
 python3.13 scripts/smells_gate_jvm.py ofbiz-framework   # writes data/raw/ofbiz-framework/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_jvm.py --selftest
+# mutation check on a scratch copy outside the repository ($S = a scratch directory);
+# only the injected sites and the totals are compared with the unmutated run
+python3.13 scripts/smells_data_jvm.py --mutate workdir/ofbiz $S/ofbiz-mut
+python3.13 scripts/smells_data_jvm.py ofbiz-framework --tree $S/ofbiz-mut $S/ofbiz-mut-out
+python3.13 scripts/smells_data_jvm.py ofbiz-framework --tree workdir/ofbiz $S/ofbiz-base-out
+python3.13 scripts/smells_data_jvm.py ofbiz-framework   # writes data/raw/ofbiz-framework/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/ofbiz-framework/smells data/raw/ofbiz-framework/graph.json

@@ -197,3 +197,8 @@ python3.13 scripts/smells_gate_python.py posthog
 
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_python.py posthog
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_django.py posthog
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/posthog/smells data/raw/posthog/graph.json

@@ -98,3 +98,10 @@ python3.13 scripts/smells_gate_dotnet_elixir.py modular-monolith-with-ddd
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py modular-monolith-with-ddd
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+python3.13 scripts/smells_data_dotnet_elixir.py modular-monolith-with-ddd
+python3.13 scripts/smells_data.py data/raw/modular-monolith-with-ddd/smells data/raw/modular-monolith-with-ddd/graph.json
+# mutation check on a copy outside the repository (<scratch> is a temporary directory)
+python3.13 scripts/smells_data_dotnet_elixir.py --mutate workdir/modular-monolith-with-ddd <scratch>/mut_ddd

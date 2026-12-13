@@ -185,3 +185,12 @@ python3.13 scripts/smells_gate_tsjs_a.py backstage
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_a.py --self-check
 python3.13 scripts/smells_gate_tsjs_a.py backstage
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_strapi_knex.py --selftest
+# mutation check on a copy outside workdir/ (<scratch> is a temporary directory)
+# python3.13 scripts/smells_data_strapi_knex.py --mutate workdir/backstage <scratch>/mut_sk_backstage
+# python3.13 scripts/smells_data_strapi_knex.py backstage --tree <scratch>/mut_sk_backstage
+python3.13 scripts/smells_data_strapi_knex.py backstage   # writes data/raw/backstage/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/backstage/smells data/raw/backstage/graph.json

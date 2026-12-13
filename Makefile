@@ -53,7 +53,18 @@ smells-gate:
 smells-values:
 	python3.13 scripts/smells_frozen.py --selftest
 	python3.13 scripts/smells_data.py --selftest
+	python3.13 scripts/smells_data_django.py --selftest
+	python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+	python3.13 scripts/smells_data_jvm.py --selftest
+	python3.13 scripts/smells_data_magento.py --selftest
+	python3.13 scripts/smells_data_php_orm.py --selftest
+	python3.13 scripts/smells_data_rails.py --selftest
+	python3.13 scripts/smells_data_shopware.py --selftest
+	python3.13 scripts/smells_data_strapi_knex.py --selftest
+	python3.13 scripts/smells_data_typeorm.py --selftest
 	python3.13 scripts/smells_frozen.py
+	@# data-family rates: values_data.json is recomputed per repository with
+	@# scripts/smells_data.py after its extractor; commands are in data/raw/<repo>/commands.sh
 	python3.13 scripts/smells_long.py
 	python3 scripts/validate.py
 

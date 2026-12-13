@@ -162,3 +162,11 @@ python3.13 scripts/smells_gate_python.py datatracker
 
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_python.py datatracker
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_django.py --selftest
+# mutation check on a copy outside workdir/ (<scratch> is a temporary directory); compares the injected sites only
+python3.13 scripts/smells_data_django.py --mutate workdir/datatracker <scratch>/mut_django_datatracker
+python3.13 scripts/smells_data_django.py datatracker
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/datatracker/smells data/raw/datatracker/graph.json

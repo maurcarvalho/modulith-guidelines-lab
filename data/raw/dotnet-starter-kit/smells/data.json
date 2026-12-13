@@ -1,0 +1,2461 @@
+{
+ "repo": "fullstackhero/dotnet-starter-kit",
+ "sha": "6f381db433dbf317f5a1bdf993df3ffbc99768af",
+ "data_layer": "Entity Framework Core",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "InvoiceLineItems",
+   "to_table": "Invoices",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/BillingDbContextModelSnapshot.cs",
+   "line": 461
+  },
+  {
+   "from_table": "WalletTransactions",
+   "to_table": "Wallets",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Billing/BillingDbContextModelSnapshot.cs",
+   "line": 557
+  },
+  {
+   "from_table": "ProductImages",
+   "to_table": "Products",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Catalog/CatalogDbContextModelSnapshot.cs",
+   "line": 293
+  },
+  {
+   "from_table": "ChannelMembers",
+   "to_table": "Channels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/ChatDbContextModelSnapshot.cs",
+   "line": 316
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "Channels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/ChatDbContextModelSnapshot.cs",
+   "line": 325
+  },
+  {
+   "from_table": "MessageAttachments",
+   "to_table": "Messages",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/ChatDbContextModelSnapshot.cs",
+   "line": 334
+  },
+  {
+   "from_table": "MessageMentions",
+   "to_table": "Messages",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/ChatDbContextModelSnapshot.cs",
+   "line": 343
+  },
+  {
+   "from_table": "MessageReactions",
+   "to_table": "Messages",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Chat/ChatDbContextModelSnapshot.cs",
+   "line": 352
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.RoleClaims",
+   "to_table": "IdentityModuleConstants.SchemaName.Roles",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 716
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Groups",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 725
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Roles",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 731
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 744
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "to_table": "IdentityModuleConstants.SchemaName.Groups",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 755
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 761
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 774
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserClaims",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 785
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserLogins",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 794
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Roles",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 803
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 809
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserTokens",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Identity/IdentityDbContextModelSnapshot.cs",
+   "line": 818
+  },
+  {
+   "from_table": "MultitenancyConstants.Schema.TenantProvisioningSteps",
+   "to_table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/MultiTenancy/TenantDbContextModelSnapshot.cs",
+   "line": 336
+  },
+  {
+   "from_table": "TicketComments",
+   "to_table": "Tickets",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Host/FSH.Starter.Migrations.PostgreSQL/Tickets/TicketsDbContextModelSnapshot.cs",
+   "line": 159
+  },
+  {
+   "from_table": "Invoices",
+   "to_table": "InvoiceLineItems",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Billing/Modules.Billing/Domain/Invoice.cs",
+   "line": 13
+  },
+  {
+   "from_table": "Invoices",
+   "to_table": "InvoiceLineItems",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Billing/Modules.Billing/Domain/Invoice.cs",
+   "line": 42
+  },
+  {
+   "from_table": "Wallets",
+   "to_table": "WalletTransactions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Billing/Modules.Billing/Domain/Wallet.cs",
+   "line": 8
+  },
+  {
+   "from_table": "Wallets",
+   "to_table": "WalletTransactions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Billing/Modules.Billing/Domain/Wallet.cs",
+   "line": 17
+  },
+  {
+   "from_table": "Products",
+   "to_table": "ProductImages",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Catalog/Modules.Catalog/Domain/Product.cs",
+   "line": 26
+  },
+  {
+   "from_table": "Products",
+   "to_table": "ProductImages",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Catalog/Modules.Catalog/Domain/Product.cs",
+   "line": 27
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "Channels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Data/Configurations/MessageConfiguration.cs",
+   "line": 38
+  },
+  {
+   "from_table": "Channels",
+   "to_table": "ChannelMembers",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs",
+   "line": 36
+  },
+  {
+   "from_table": "Channels",
+   "to_table": "ChannelMembers",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/ChatChannel.cs",
+   "line": 37
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageAttachments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 24
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageAttachments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 25
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageMentions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 27
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageMentions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 28
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageReactions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 30
+  },
+  {
+   "from_table": "Messages",
+   "to_table": "MessageReactions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Chat/Modules.Chat/Domain/Message.cs",
+   "line": 31
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.Users",
+   "to_table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/FshUser.cs",
+   "line": 24
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.Groups",
+   "to_table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/Group.cs",
+   "line": 25
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.Groups",
+   "to_table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/Group.cs",
+   "line": 26
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Groups",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/GroupRole.cs",
+   "line": 9
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "to_table": "IdentityModuleConstants.SchemaName.Roles",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/GroupRole.cs",
+   "line": 10
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/PasswordHistory.cs",
+   "line": 11
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/UserGroup.cs",
+   "line": 11
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "to_table": "IdentityModuleConstants.SchemaName.Groups",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/UserGroup.cs",
+   "line": 12
+  },
+  {
+   "from_table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "to_table": "IdentityModuleConstants.SchemaName.Users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Identity/Modules.Identity/Domain/UserSession.cs",
+   "line": 29
+  },
+  {
+   "from_table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "to_table": "MultitenancyConstants.Schema.TenantProvisioningSteps",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioning.cs",
+   "line": 25
+  },
+  {
+   "from_table": "MultitenancyConstants.Schema.TenantProvisioningSteps",
+   "to_table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningStep.cs",
+   "line": 21
+  },
+  {
+   "from_table": "Tickets",
+   "to_table": "TicketComments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs",
+   "line": 17
+  },
+  {
+   "from_table": "Tickets",
+   "to_table": "TicketComments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Tickets/Modules.Tickets/Domain/Ticket.cs",
+   "line": 36
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAuditById/GetAuditByIdQueryHandler.cs",
+   "line": 27,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAuditSummary/GetAuditSummaryQueryHandler.cs",
+   "line": 98,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAuditSummary/GetAuditSummaryQueryHandler.cs",
+   "line": 110,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs",
+   "line": 151,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAudits/GetAuditsQueryHandler.cs",
+   "line": 163,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAuditsByCorrelation/GetAuditsByCorrelationQueryHandler.cs",
+   "line": 23,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetAuditsByTrace/GetAuditsByTraceQueryHandler.cs",
+   "line": 23,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetExceptionAudits/GetExceptionAuditsQueryHandler.cs",
+   "line": 41,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Features/v1/GetSecurityAudits/GetSecurityAuditsQueryHandler.cs",
+   "line": 27,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRetentionJob.cs",
+   "line": 64,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRetentionJob.cs",
+   "line": 67,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Data/BillingDbInitializer.cs",
+   "line": 26,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Invoices/GetInvoiceById/GetInvoiceByIdQueryHandler.cs",
+   "line": 27,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Invoices/GetInvoicePdf/GetInvoicePdfQueryHandler.cs",
+   "line": 27,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Invoices/GetInvoices/GetInvoicesQueryHandler.cs",
+   "line": 29,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Invoices/GetMyInvoices/GetMyInvoicesQueryHandler.cs",
+   "line": 25,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Plans/GetPlanTerm/GetPlanTermQueryHandler.cs",
+   "line": 19,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Plans/GetPlans/GetPlansQueryHandler.cs",
+   "line": 16,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Plans/UpdatePlan/UpdatePlanCommandHandler.cs",
+   "line": 16,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Subscriptions/AssignSubscription/AssignSubscriptionCommandHandler.cs",
+   "line": 31,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Subscriptions/AssignSubscription/AssignSubscriptionCommandHandler.cs",
+   "line": 35,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Subscriptions/GetSubscription/GetSubscriptionQueryHandler.cs",
+   "line": 30,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Subscriptions/GetSubscription/GetSubscriptionQueryHandler.cs",
+   "line": 31,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Usage/GetUsageSnapshots/GetUsageSnapshotsQueryHandler.cs",
+   "line": 28,
+   "module": "Billing",
+   "table": "UsageSnapshots",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Wallets/ApproveTopupRequest/ApproveTopupRequestCommandHandler.cs",
+   "line": 26,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Wallets/GetMyTopupRequests/GetMyTopupRequestsQueryHandler.cs",
+   "line": 27,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Wallets/GetTopupRequests/GetTopupRequestsQueryHandler.cs",
+   "line": 30,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Wallets/RejectTopupRequest/RejectTopupRequestCommandHandler.cs",
+   "line": 26,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/IntegrationEventHandlers/TenantSubscriptionMaintenance.cs",
+   "line": 22,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/IntegrationEventHandlers/TenantSubscriptionMaintenance.cs",
+   "line": 42,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 53,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 67,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 76,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 124,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 130,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 170,
+   "module": "Billing",
+   "table": "Wallets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 187,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 243,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 249,
+   "module": "Billing",
+   "table": "Wallets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 287,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 302,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 321,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/UsageReporter.cs",
+   "line": 43,
+   "module": "Billing",
+   "table": "UsageSnapshots",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandHandler.cs",
+   "line": 20,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/DeleteBrand/DeleteBrandCommandHandler.cs",
+   "line": 16,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/GetBrandById/GetBrandByIdQueryHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/ListTrashedBrands/ListTrashedBrandsQueryHandler.cs",
+   "line": 24,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/RestoreBrand/RestoreBrandCommandHandler.cs",
+   "line": 19,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/SearchBrands/SearchBrandsQueryHandler.cs",
+   "line": 21,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/UpdateBrand/UpdateBrandCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/UpdateBrand/UpdateBrandCommandHandler.cs",
+   "line": 24,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/CreateCategory/CreateCategoryCommandHandler.cs",
+   "line": 20,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/CreateCategory/CreateCategoryCommandHandler.cs",
+   "line": 31,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/DeleteCategory/DeleteCategoryCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/DeleteCategory/DeleteCategoryCommandHandler.cs",
+   "line": 22,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/GetCategoryById/GetCategoryByIdQueryHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/GetCategoryTree/GetCategoryTreeQueryHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/ListTrashedCategories/ListTrashedCategoriesQueryHandler.cs",
+   "line": 22,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/RestoreCategory/RestoreCategoryCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/SearchCategories/SearchCategoriesQueryHandler.cs",
+   "line": 21,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/UpdateCategory/UpdateCategoryCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/UpdateCategory/UpdateCategoryCommandHandler.cs",
+   "line": 44,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/UpdateCategory/UpdateCategoryCommandHandler.cs",
+   "line": 54,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/AddProductImage/AddProductImageCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/AdjustProductStock/AdjustProductStockCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/ChangeProductPrice/ChangeProductPriceCommandHandler.cs",
+   "line": 18,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/CreateProduct/CreateProductCommandHandler.cs",
+   "line": 19,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/CreateProduct/CreateProductCommandHandler.cs",
+   "line": 27,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/CreateProduct/CreateProductCommandHandler.cs",
+   "line": 44,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/CreateProduct/CreateProductCommandHandler.cs",
+   "line": 55,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/DeleteProduct/DeleteProductCommandHandler.cs",
+   "line": 18,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/GetProductById/GetProductByIdQueryHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/ListTrashedProducts/ListTrashedProductsQueryHandler.cs",
+   "line": 22,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/RemoveProductImage/RemoveProductImageCommandHandler.cs",
+   "line": 16,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/ReorderProductImages/ReorderProductImagesCommandHandler.cs",
+   "line": 16,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/RestoreProduct/RestoreProductCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/SearchProducts/SearchProductsQueryHandler.cs",
+   "line": 21,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/SetProductThumbnail/SetProductThumbnailCommandHandler.cs",
+   "line": 16,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/UpdateProduct/UpdateProductCommandHandler.cs",
+   "line": 17,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/UpdateProduct/UpdateProductCommandHandler.cs",
+   "line": 24,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/UpdateProduct/UpdateProductCommandHandler.cs",
+   "line": 35,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/UpdateProduct/UpdateProductCommandHandler.cs",
+   "line": 51,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Authorization/ChatChannelFileAccessPolicy.cs",
+   "line": 29,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Authorization/ChatChannelFileAccessPolicy.cs",
+   "line": 39,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/AddChannelMembers/AddChannelMembersCommandHandler.cs",
+   "line": 27,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/ArchiveChannel/ArchiveChannelCommandHandler.cs",
+   "line": 22,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/DiscoverChannels/DiscoverChannelsQueryHandler.cs",
+   "line": 29,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/FindOrCreateDm/FindOrCreateDmCommandHandler.cs",
+   "line": 41,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/GetChannelById/GetChannelByIdQueryHandler.cs",
+   "line": 24,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/GetChannelById/GetChannelByIdQueryHandler.cs",
+   "line": 39,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/ListMyChannels/ListMyChannelsQueryHandler.cs",
+   "line": 28,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/ListMyChannels/ListMyChannelsQueryHandler.cs",
+   "line": 39,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/ListMyChannels/ListMyChannelsQueryHandler.cs",
+   "line": 46,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/MarkChannelRead/MarkChannelReadCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/MarkChannelRead/MarkChannelReadCommandHandler.cs",
+   "line": 32,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/RemoveChannelMember/RemoveChannelMemberCommandHandler.cs",
+   "line": 27,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/RestoreChannel/RestoreChannelCommandHandler.cs",
+   "line": 17,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/UpdateChannel/UpdateChannelCommandHandler.cs",
+   "line": 22,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/DeleteMessage/DeleteMessageCommandHandler.cs",
+   "line": 29,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/DeleteMessage/DeleteMessageCommandHandler.cs",
+   "line": 33,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/DeleteMessage/DeleteMessageCommandHandler.cs",
+   "line": 47,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/EditMessage/EditMessageCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/EditMessage/EditMessageCommandHandler.cs",
+   "line": 31,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/GetPinnedMessages/GetPinnedMessagesQueryHandler.cs",
+   "line": 28,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/GetPinnedMessages/GetPinnedMessagesQueryHandler.cs",
+   "line": 33,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/ListChannelMessages/ListChannelMessagesQueryHandler.cs",
+   "line": 28,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/ListChannelMessages/ListChannelMessagesQueryHandler.cs",
+   "line": 34,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/ListMessageReplies/ListMessageRepliesQueryHandler.cs",
+   "line": 29,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/ListMessageReplies/ListMessageRepliesQueryHandler.cs",
+   "line": 36,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/ListMessageReplies/ListMessageRepliesQueryHandler.cs",
+   "line": 41,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/PinMessage/PinMessageCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/PinMessage/PinMessageCommandHandler.cs",
+   "line": 30,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs",
+   "line": 35,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs",
+   "line": 44,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/UnpinMessage/UnpinMessageCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/UnpinMessage/UnpinMessageCommandHandler.cs",
+   "line": 30,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Reactions/AddReaction/AddReactionCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Reactions/AddReaction/AddReactionCommandHandler.cs",
+   "line": 31,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Reactions/RemoveReaction/RemoveReactionCommandHandler.cs",
+   "line": 26,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Reactions/RemoveReaction/RemoveReactionCommandHandler.cs",
+   "line": 30,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Search/SearchMessagesQueryHandler.cs",
+   "line": 34,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Search/SearchMessagesQueryHandler.cs",
+   "line": 63,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Search/SearchMessagesQueryHandler.cs",
+   "line": 63,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Services/ChannelMembershipChecker.cs",
+   "line": 16,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Services/UserChannelLookup.cs",
+   "line": 16,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/ChangeVisibility/ChangeFileVisibilityCommandHandler.cs",
+   "line": 35,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/DeleteFile/DeleteFileCommandHandler.cs",
+   "line": 22,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/FinalizeUpload/FinalizeUploadCommandHandler.cs",
+   "line": 36,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/GetFileDownloadUrl/GetFileDownloadUrlQueryHandler.cs",
+   "line": 27,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/GetFileMetadata/GetFileMetadataQueryHandler.cs",
+   "line": 27,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/ListMyFiles/ListMyFilesQueryHandler.cs",
+   "line": 33,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/ListSharedFiles/ListSharedFilesQueryHandler.cs",
+   "line": 32,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/ListTrashedFiles/ListTrashedFilesQueryHandler.cs",
+   "line": 23,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/RestoreFile/RestoreFileCommandHandler.cs",
+   "line": 17,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeDeletedFilesJob.cs",
+   "line": 27,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeDeletedFilesJob.cs",
+   "line": 70,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeOrphanedFilesJob.cs",
+   "line": 25,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeOrphanedFilesJob.cs",
+   "line": 54,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 113,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 135,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 161,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/AddUsersToGroup/AddUsersToGroupCommandHandler.cs",
+   "line": 30,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/AddUsersToGroup/AddUsersToGroupCommandHandler.cs",
+   "line": 51,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/CreateGroup/CreateGroupCommandHandler.cs",
+   "line": 28,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/DeleteGroup/DeleteGroupCommandHandler.cs",
+   "line": 28,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/DeleteGroup/DeleteGroupCommandHandler.cs",
+   "line": 39,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroupById/GetGroupByIdQueryHandler.cs",
+   "line": 21,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroupById/GetGroupByIdQueryHandler.cs",
+   "line": 27,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroupMembers/GetGroupMembersQueryHandler.cs",
+   "line": 22,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroupMembers/GetGroupMembersQueryHandler.cs",
+   "line": 32,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroups/GetGroupsQueryHandler.cs",
+   "line": 20,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/GetGroups/GetGroupsQueryHandler.cs",
+   "line": 40,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/RemoveUserFromGroup/RemoveUserFromGroupCommandHandler.cs",
+   "line": 25,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/UpdateGroup/UpdateGroupCommandHandler.cs",
+   "line": 54,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/UpdateGroup/UpdateGroupCommandHandler.cs",
+   "line": 69,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/UpdateGroup/UpdateGroupCommandHandler.cs",
+   "line": 77,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/UpdateGroup/UpdateGroupCommandHandler.cs",
+   "line": 126,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Roles/RoleService.cs",
+   "line": 40,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Roles/RoleService.cs",
+   "line": 42,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Users/GetUserGroups/GetUserGroupsQueryHandler.cs",
+   "line": 32,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Users/GetUserGroups/GetUserGroupsQueryHandler.cs",
+   "line": 43,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Users/GetUserGroups/GetUserGroupsQueryHandler.cs",
+   "line": 50,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/GroupRoleService.cs",
+   "line": 21,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/GroupRoleService.cs",
+   "line": 32,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 49,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 60,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 82,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 129,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 183,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/PasswordHistoryService.cs",
+   "line": 44,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/PasswordHistoryService.cs",
+   "line": 96,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionCleanupHostedService.cs",
+   "line": 64,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 95,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 111,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 136,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 172,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 188,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 230,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 264,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 293,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 320,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 338,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 359,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 377,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 389,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/UserPermissionService.cs",
+   "line": 81,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/UserPermissionService.cs",
+   "line": 82,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/UserRegistrationService.cs",
+   "line": 283,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs",
+   "line": 77,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs",
+   "line": 170,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantExpiryScanJob.cs",
+   "line": 108,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantExpiryNotices",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 91,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 101,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 116,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 196,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 227,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 237,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/Features/v1/GetUnreadCount/GetUnreadCountQueryHandler.cs",
+   "line": 22,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/Features/v1/ListNotifications/ListNotificationsQueryHandler.cs",
+   "line": 28,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/Features/v1/MarkAllNotificationsRead/MarkAllNotificationsReadCommandHandler.cs",
+   "line": 24,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/Features/v1/MarkNotificationRead/MarkNotificationReadCommandHandler.cs",
+   "line": 24,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/AddTicketComment/AddTicketCommentCommandHandler.cs",
+   "line": 31,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/AssignTicket/AssignTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/CloseTicket/CloseTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/CreateTicket/CreateTicketCommandHandler.cs",
+   "line": 34,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/DeleteTicket/DeleteTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/GetTicketById/GetTicketByIdQueryHandler.cs",
+   "line": 18,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/GetTicketById/GetTicketByIdQueryHandler.cs",
+   "line": 28,
+   "module": "Tickets",
+   "table": "TicketComments",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/ListTicketComments/ListTicketCommentsQueryHandler.cs",
+   "line": 22,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/ListTicketComments/ListTicketCommentsQueryHandler.cs",
+   "line": 31,
+   "module": "Tickets",
+   "table": "TicketComments",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/ListTrashedTickets/ListTrashedTicketsQueryHandler.cs",
+   "line": 23,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/ReopenTicket/ReopenTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/ResolveTicket/ResolveTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/RestoreTicket/RestoreTicketCommandHandler.cs",
+   "line": 17,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/SearchTickets/SearchTicketsQueryHandler.cs",
+   "line": 21,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/SearchTickets/SearchTicketsQueryHandler.cs",
+   "line": 60,
+   "module": "Tickets",
+   "table": "TicketComments",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/UpdateTicket/UpdateTicketCommandHandler.cs",
+   "line": 16,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Features/v1/DeleteWebhookSubscription/DeleteWebhookSubscriptionCommandHandler.cs",
+   "line": 16,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Features/v1/GetWebhookDeliveries/GetWebhookDeliveriesQueryHandler.cs",
+   "line": 18,
+   "module": "Webhooks",
+   "table": "webhooks.Deliveries",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Features/v1/GetWebhookSubscriptions/GetWebhookSubscriptionsQueryHandler.cs",
+   "line": 18,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs",
+   "line": 79,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Services/WebhookFanoutHandler.cs",
+   "line": 70,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 16,
+ "write_sites": [
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRetentionJob.cs",
+   "line": 64,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Persistence/AuditRetentionJob.cs",
+   "line": 67,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Auditing/Modules.Auditing/Persistence/SqlAuditSink.cs",
+   "line": 67,
+   "module": "Auditing",
+   "table": "audit.AuditRecords",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Data/BillingDbInitializer.cs",
+   "line": 31,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Data/BillingDbInitializer.cs",
+   "line": 32,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Data/BillingDbInitializer.cs",
+   "line": 33,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Plans/CreatePlan/CreatePlanCommandHandler.cs",
+   "line": 17,
+   "module": "Billing",
+   "table": "Plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Subscriptions/AssignSubscription/AssignSubscriptionCommandHandler.cs",
+   "line": 41,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Features/v1/Wallets/CreateTopupRequest/CreateTopupRequestCommandHandler.cs",
+   "line": 28,
+   "module": "Billing",
+   "table": "TopupRequests",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/IntegrationEventHandlers/TenantSubscriptionMaintenance.cs",
+   "line": 27,
+   "module": "Billing",
+   "table": "Subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 107,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 177,
+   "module": "Billing",
+   "table": "Wallets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 205,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 256,
+   "module": "Billing",
+   "table": "Wallets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/BillingService.cs",
+   "line": 338,
+   "module": "Billing",
+   "table": "Invoices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Billing/Modules.Billing/Services/UsageReporter.cs",
+   "line": 60,
+   "module": "Billing",
+   "table": "UsageSnapshots",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/CreateBrand/CreateBrandCommandHandler.cs",
+   "line": 31,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Brands/DeleteBrand/DeleteBrandCommandHandler.cs",
+   "line": 21,
+   "module": "Catalog",
+   "table": "Brands",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/CreateCategory/CreateCategoryCommandHandler.cs",
+   "line": 42,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Categories/DeleteCategory/DeleteCategoryCommandHandler.cs",
+   "line": 33,
+   "module": "Catalog",
+   "table": "Categories",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/CreateProduct/CreateProductCommandHandler.cs",
+   "line": 66,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Catalog/Modules.Catalog/Features/v1/Products/DeleteProduct/DeleteProductCommandHandler.cs",
+   "line": 24,
+   "module": "Catalog",
+   "table": "Products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/CreateChannel/CreateChannelCommandHandler.cs",
+   "line": 25,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/FindOrCreateDm/FindOrCreateDmCommandHandler.cs",
+   "line": 47,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Channels/FindOrCreateDm/FindOrCreateDmCommandHandler.cs",
+   "line": 57,
+   "module": "Chat",
+   "table": "Channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Chat/Modules.Chat/Features/v1/Messages/SendMessage/SendMessageCommandHandler.cs",
+   "line": 86,
+   "module": "Chat",
+   "table": "Messages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/DeleteFile/DeleteFileCommandHandler.cs",
+   "line": 38,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/FinalizeUpload/FinalizeUploadCommandHandler.cs",
+   "line": 58,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/FinalizeUpload/FinalizeUploadCommandHandler.cs",
+   "line": 69,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Features/v1/RequestUploadUrl/RequestUploadUrlCommandHandler.cs",
+   "line": 99,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeDeletedFilesJob.cs",
+   "line": 70,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Files/Modules.Files/Jobs/PurgeOrphanedFilesJob.cs",
+   "line": 54,
+   "module": "Files",
+   "table": "FileAssets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 126,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 148,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Data/IdentityDbInitializer.cs",
+   "line": 167,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/AddUsersToGroup/AddUsersToGroupCommandHandler.cs",
+   "line": 63,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/CreateGroup/CreateGroupCommandHandler.cs",
+   "line": 63,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.GroupRoles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/CreateGroup/CreateGroupCommandHandler.cs",
+   "line": 66,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.Groups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Features/v1/Groups/RemoveUserFromGroup/RemoveUserFromGroupCommandHandler.cs",
+   "line": 41,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/ImpersonationGrantService.cs",
+   "line": 37,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.ImpersonationGrants",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/PasswordHistoryService.cs",
+   "line": 78,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/PasswordHistoryService.cs",
+   "line": 108,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.PasswordHistory",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionCleanupHostedService.cs",
+   "line": 64,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 71,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/SessionService.cs",
+   "line": 389,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserSessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Identity/Modules.Identity/Services/UserRegistrationService.cs",
+   "line": 290,
+   "module": "Identity",
+   "table": "IdentityModuleConstants.SchemaName.UserGroups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Provisioning/TenantProvisioningService.cs",
+   "line": 55,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantProvisionings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantExpiryScanJob.cs",
+   "line": 116,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantExpiryNotices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Multitenancy/Modules.Multitenancy/Services/TenantThemeService.cs",
+   "line": 123,
+   "module": "Multitenancy",
+   "table": "MultitenancyConstants.Schema.TenantThemes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/Features/v1/MarkAllNotificationsRead/MarkAllNotificationsReadCommandHandler.cs",
+   "line": 24,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Notifications/Modules.Notifications/IntegrationEventHandlers/MentionedInChannelIntegrationEventHandler.cs",
+   "line": 62,
+   "module": "Notifications",
+   "table": "Notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/CreateTicket/CreateTicketCommandHandler.cs",
+   "line": 48,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Tickets/Modules.Tickets/Features/v1/Tickets/DeleteTicket/DeleteTicketCommandHandler.cs",
+   "line": 23,
+   "module": "Tickets",
+   "table": "Tickets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Features/v1/CreateWebhookSubscription/CreateWebhookSubscriptionCommandHandler.cs",
+   "line": 21,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Features/v1/DeleteWebhookSubscription/DeleteWebhookSubscriptionCommandHandler.cs",
+   "line": 21,
+   "module": "Webhooks",
+   "table": "webhooks.Subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDeliveryService.cs",
+   "line": 56,
+   "module": "Webhooks",
+   "table": "webhooks.Deliveries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs",
+   "line": 118,
+   "module": "Webhooks",
+   "table": "webhooks.Deliveries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Webhooks/Modules.Webhooks/Services/WebhookDispatchJob.cs",
+   "line": 156,
+   "module": "Webhooks",
+   "table": "webhooks.Deliveries",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 3,
+ "counts": {
+  "files_scanned": 1028,
+  "links_fk": 50,
+  "links_association_only": 0,
+  "query_sites": 222,
+  "write_sites": 58,
+  "query_sites_in_named_modules": 222,
+  "write_sites_in_named_modules": 58,
+  "unresolved_query_sites_by_reason": {
+   "set-member-not-declared-in-repository": 16
+  },
+  "unresolved_write_sites_by_reason": {
+   "set-member-not-declared-in-repository": 3
+  }
+ },
+ "script": "scripts/smells_data_dotnet_elixir.py",
+ "caveats": [
+  "Sites are emitted for every file inside the frozen map that is not a test, generated, vendored, or migration file; `module` is null for a file of the residual. Test, generated, vendored, and migration files are recognized by path: a directory named test(s), spec(s), migration(s), data_migration(s), node_modules, vendor, deps, obj, bin, or wwwroot; a directory whose name has the word Test or Tests; a file named *Test(s).cs, *Migration(s).cs, *ModelSnapshot.cs, *.Designer.cs, *.g.cs, *_test.exs, or data_migration.ex. One-off data migration modules are read as migrations.",
+  "Unresolved sites are counted only in files of named modules, the population of the resolved share; counts.unresolved_sites_outside_named_modules holds the others. A site whose table is named but is not in the table list of the gate (a view, a table the list does not hold) is unresolved with reason not-in-table-list.",
+  "Raw SQL literal: the first argument of an execution call, read when it is a string literal, a concatenation of literals, or a name assigned from literals in the same unit (C#: else a field of the same class; Elixir: else a module attribute). This reads `a string literal passed to an execution call` as including a local name bound to the literal in the same unit. Every FROM and JOIN identifier is one query site and every INTO, UPDATE, and DELETE FROM identifier one write site, once per call and table. Names of common table expressions, table functions, and the keyword after FOR UPDATE or DO UPDATE are skipped. A comma-separated table list after FROM gives its first table only; a column after `EXTRACT(... FROM` or `IS DISTINCT FROM` is read as an identifier and is unresolved unless it is a table name. A call with no readable literal is one unresolved site (a write for Execute calls other than ExecuteScalar and ExecuteReader, else a query).",
+  "One hop is not implemented: every write site has hop 0. A write that a unit makes through a function of another module is attributed to the file that holds the write call.",
+  "No association form of these three data layers is polymorphic; no polymorphic link is emitted.",
+  "C# is read without compiling: comments are blanked through the syntax tree, member accesses are matched with regular expressions, raw SQL calls are read from the syntax tree.",
+  "Query site: `receiver.Member.Operator(` where the receiver's declared type (searched in the same file: field, property, parameter, primary constructor parameter, local, or a service lookup with a type argument) is a class or interface of the repository that declares `DbSet<X> Member`, through one level of base classes declared in the repository; `in receiver.Member` of a query expression or loop; and every `receiver.Set<X>()`. Any method called on the set other than a write method, Attach, or Entry counts as a query operator, so extension methods of the repository count. A set member that the class does not declare (inherited from a library context) and a receiver whose type is not declared in the file but whose name contains `context` or `db` and whose member has the name of a DbSet member are unresolved.",
+  "Write site: Add, AddRange, Update, Remove, RemoveRange, ExecuteUpdate, ExecuteDelete and their Async forms on a set member or on `Set<X>()`; ExecuteUpdate or ExecuteDelete later in the same statement as a query site (the statement is then one query site and one write site); and Add, AddRange, Update, Remove, RemoveRange on a receiver typed as a context of the repository or as DbContext, with the entity taken from `new X` or from the declared type of the argument. UpdateRange is not in the rulebook row and is not read. A change to a tracked entity saved by SaveChanges has no write call and is not a site.",
+  "Entity to table: the mapping reader of the gate binds an entity type to each table. A type name bound to several tables (one class mapped by several modules, or two classes of one name) resolves to the table mapped in the module of the file, else is unresolved; using directives are not read.",
+  "Association: a field or property of an entity class whose type text names a mapped entity (navigation), and HasOne<T>() or HasMany<T>() in a mapping. HasOne(x => x.Nav), WithOne, and WithMany name a navigation member and are counted through that member. Navigation members inherited from a base class, primary constructor parameters of records, and HasOne(typeof(T)) or HasOne(\"name\") are not read.",
+  "Database foreign key: `the same as generated; migrations and snapshots` is read as: a constraint exists when the kept schema declares it. Sources: REFERENCES clauses of the CREATE TABLE scripts of the SQL database project where the adapter has one, and the model snapshot files (*ModelSnapshot.cs: HasOne calls and owned types kept in a table of their own), which are the end state of the migrations; the migration files themselves are not replayed. An association with no constraint between its two tables in those sources is association-only. Snapshot table names are matched to the table list in lowercase with separators removed."
+ ]
+}

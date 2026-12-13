@@ -1,0 +1,330 @@
+{
+ "repo": "mgce/modular-monolith-nodejs",
+ "sha": "83adcbcf87f66668b4509c743a8907a7d35a0743",
+ "data_layer": "MikroORM",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "Booking",
+   "to_table": "BookableCouch",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+   "line": 29
+  },
+  {
+   "from_table": "User",
+   "to_table": "Profile",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/app/travelhoop/src/migrations/migration-20210503185713.ts",
+   "line": 31
+  },
+  {
+   "from_table": "BookingReview",
+   "to_table": "ReviewDetails",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/app/travelhoop/src/migrations/migration-20210604132200.ts",
+   "line": 19
+  },
+  {
+   "from_table": "BookableCouch",
+   "to_table": "Booking",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/bookable-couch.entity.ts",
+   "line": 13
+  },
+  {
+   "from_table": "Booking",
+   "to_table": "BookableCouch",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/entity-schemas/booking.ts",
+   "line": 16
+  },
+  {
+   "from_table": "BookingReview",
+   "to_table": "ReviewDetails",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/modules/review/src/core/entities/booking-review.ts",
+   "line": 17
+  },
+  {
+   "from_table": "User",
+   "to_table": "Profile",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/modules/user/src/core/entities/user.ts",
+   "line": 11
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/bookable-couch.repository.ts",
+   "line": 15,
+   "module": "booking",
+   "table": "BookableCouch",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/bookable-couch.repository.ts",
+   "line": 21,
+   "module": "booking",
+   "table": "BookableCouch",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/bookable-couch.repository.ts",
+   "line": 25,
+   "module": "booking",
+   "table": "BookableCouch",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/booking-cancellation.repository.ts",
+   "line": 14,
+   "module": "booking",
+   "table": "BookingCancellation",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/couch-booking-request.repository.ts",
+   "line": 14,
+   "module": "booking",
+   "table": "CouchBookingRequest",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/couch/src/core/repositories/couch.repository.ts",
+   "line": 21,
+   "module": "couch",
+   "table": "Couch",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/couch/src/core/repositories/couch.repository.ts",
+   "line": 31,
+   "module": "couch",
+   "table": "Couch",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/review/src/core/repositories/booking-review.repository.ts",
+   "line": 21,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/review/src/core/repositories/booking-review.repository.ts",
+   "line": 31,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/review/src/core/repositories/booking-review.repository.ts",
+   "line": 37,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/profile.repository.ts",
+   "line": 12,
+   "module": "user",
+   "table": "Profile",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/user.repository.ts",
+   "line": 17,
+   "module": "user",
+   "table": "User",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/user.repository.ts",
+   "line": 27,
+   "module": "user",
+   "table": "User",
+   "kind": "orm"
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/user.repository.ts",
+   "line": 37,
+   "module": "user",
+   "table": "User",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 0,
+ "write_sites": [
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/bookable-couch.repository.ts",
+   "line": 29,
+   "module": "booking",
+   "table": "BookableCouch",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/bookable-couch.repository.ts",
+   "line": 33,
+   "module": "booking",
+   "table": "BookableCouch",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/booking-cancellation.repository.ts",
+   "line": 18,
+   "module": "booking",
+   "table": "BookingCancellation",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/couch-booking-request.repository.ts",
+   "line": 18,
+   "module": "booking",
+   "table": "CouchBookingRequest",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/booking/src/infrastructure/mikro-orm/repositories/couch-booking-request.repository.ts",
+   "line": 22,
+   "module": "booking",
+   "table": "CouchBookingRequest",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/couch/src/core/repositories/couch.repository.ts",
+   "line": 13,
+   "module": "couch",
+   "table": "Couch",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/couch/src/core/repositories/couch.repository.ts",
+   "line": 17,
+   "module": "couch",
+   "table": "Couch",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/couch/src/core/services/couch.service.ts",
+   "line": 21,
+   "module": "couch",
+   "table": "Couch",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "src/modules/review/src/core/repositories/booking-review.repository.ts",
+   "line": 13,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/review/src/core/repositories/booking-review.repository.ts",
+   "line": 17,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/review/src/core/services/booking-review.service.ts",
+   "line": 32,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "src/modules/review/src/core/subscribers/booking-finished.subscriber.ts",
+   "line": 40,
+   "module": "review",
+   "table": "BookingReview",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/profile.repository.ts",
+   "line": 16,
+   "module": "user",
+   "table": "Profile",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/user/src/core/repositories/user.repository.ts",
+   "line": 13,
+   "module": "user",
+   "table": "User",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/modules/user/src/core/services/user.service.ts",
+   "line": 48,
+   "module": "user",
+   "table": "User",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "src/modules/user/src/core/subscribers/user-created.subscriber.ts",
+   "line": 23,
+   "module": "user",
+   "table": "Profile",
+   "kind": "orm",
+   "hop": 1
+  }
+ ],
+ "unresolved_write_sites": 0,
+ "counts": {
+  "files_scanned": 225,
+  "files_with_candidate_calls": 25,
+  "link_declarations_unresolved": 0,
+  "sites_entity_without_listed_table": 0,
+  "migration_files_read": 4,
+  "links": 7,
+  "links_fk": 7,
+  "links_association_only": 0,
+  "links_from_migrations": 3,
+  "query_sites": 14,
+  "query_sites_raw": 0,
+  "write_sites_hop0": 11,
+  "write_sites_hop1": 5,
+  "write_sites_raw": 0,
+  "entity_names": 11
+ },
+ "caveats": [
+  "Unit: the text searched for a declaration is the function that holds the site plus the functions that enclose it, up to the method or top-level function, and the top-level block of the file. A callback is read as part of the unit that contains it.",
+  "Candidate site: a call of a listed method counts as a site only when its receiver is a repository or a manager by the resolution rules (a declared type, getRepository, a class extending a repository, a property named manager or em, the parameter of a transaction callback), or when its first argument is an entity class or entity name. A call of find, delete, update and the like on any other receiver (arrays, maps, services) is not a site and is not counted as unresolved.",
+  "Unresolved site: the receiver is a repository or a manager but no table can be named from the unit (a repository typed with a type parameter, a manager call without an entity argument or with an argument of undeclared type, a raw SQL argument that is not a literal, an interpolated table name). Counted only in named modules.",
+  "Entity names resolve by class name across the repository; imports are not followed. A class name declared for two different tables resolves to no table.",
+  "Query methods: names that start with find, plus count and createQueryBuilder, as the row is written. countBy, exists, existsBy, sum, increment and other names are not read. A method of a custom repository whose name starts with find is a query site of the bound entity at the caller.",
+  "Write methods: the listed names, plus persistAndFlush and removeAndFlush, read as persist and remove (the same MikroORM call followed by a flush). softRemove, restore, increment, decrement and clear are not read.",
+  "Query builder: createQueryBuilder is one query site of the bound entity or of the entity passed to it; the chained from, join, into, update(Entity) without an entity argument, delete().from() and execute calls are not read, so a builder used to write is recorded as a query site and joined tables are not recorded. update, insert or delete with an entity class as first argument is a write site on any receiver, the builder included.",
+  "Association target: the arrow function or the string, as the row is written; a decorator that names no target (MikroORM infers it) takes the first entity name in the declared type of the property. EntitySchema properties with reference 1:1, 1:m, m:1 or m:n are read as the same associations. Every association is level fk unless the decorator sets createForeignKeyConstraints (or createForeignKeyConstraint) to false, as the row is written; whether a migration creates the constraint is not checked for an association.",
+  "An association declared in a class without a table of its own (an abstract base or a mixin) or whose target has no listed table is counted in counts.link_declarations_unresolved and emitted nowhere.",
+  "Foreign keys in migrations: REFERENCES clauses of SQL text (source table from the nearest preceding CREATE TABLE or ALTER TABLE), withForeignKey after createTable, and addForeignKey, in the migration files of the gate adapter, without the body of the down method. A constraint dropped by a later migration is still emitted (no replay).",
+  "Raw SQL: query and execute calls on a repository, a manager, or getConnection() of a manager, with a string literal, a template literal, a concatenation of them, or an identifier assigned one in the same unit. An interpolation that names a table prefix is removed; any other interpolation at a table position is unresolved. One site per table and role per literal. Tagged templates and query-builder raw fragments are not read.",
+  "Hop 1 (write sites only): a call whose receiver resolves by the same rules to a class of the repository, where the called method (own or inherited) holds hop-0 write sites, is emitted at the caller with hop 1 for each table of those sites. Calls to plain functions and to methods of untyped receivers are not followed.",
+  "Excluded: files the frozen map excludes (tests, fixtures, vendored and development trees), the ignore globs of the gate adapter, declaration files, and every file under a directory named migrations. No generated-code marker was searched beyond the map.",
+  "Reading a table through an association traversal or a relations or populate option is not a site (stated under-approximation of DC1)."
+ ],
+ "script": "scripts/smells_data_typeorm.py"
+}

@@ -1,0 +1,146 @@
+{
+ "repo": "xsreality/spring-modulith-with-ddd",
+ "sha": "bbbabe06d3af9ddd78c5699ca7b4dab36792ee8c",
+ "data_layer": "JPA and Hibernate",
+ "residual": "app-root",
+ "links": [],
+ "query_sites": [
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 29,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 39,
+   "module": "borrow",
+   "table": "borrow_holds",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 44,
+   "module": "borrow",
+   "table": "borrow_holds",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 59,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 67,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/domain/BookRepository.java",
+   "line": 14,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/borrow/domain/BookRepository.java",
+   "line": 19,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/catalog/application/CatalogManagement.java",
+   "line": 32,
+   "module": "catalog",
+   "table": "catalog_books",
+   "kind": "orm"
+  },
+  {
+   "file": "src/main/java/example/catalog/application/CatalogManagement.java",
+   "line": 38,
+   "module": "catalog",
+   "table": "catalog_books",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 0,
+ "write_sites": [
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 33,
+   "module": "borrow",
+   "table": "borrow_holds",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 53,
+   "module": "borrow",
+   "table": "borrow_holds",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 61,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 69,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/main/java/example/borrow/application/CirculationDesk.java",
+   "line": 76,
+   "module": "borrow",
+   "table": "borrow_books",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/main/java/example/catalog/application/CatalogManagement.java",
+   "line": 27,
+   "module": "catalog",
+   "table": "catalog_books",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 0,
+ "counts": {
+  "bound_repositories": 3,
+  "files_scanned": 28,
+  "links_fk": 0,
+  "links_association_only": 0,
+  "query_sites": 9,
+  "query_sites_in_named_modules": 9,
+  "write_sites": 6,
+  "write_sites_in_named_modules": 6,
+  "resolved_query_share": 1.0,
+  "resolved_write_share": 1.0
+ },
+ "script": "scripts/smells_data_jvm.py",
+ "caveats": [
+  "JPA and Hibernate. Links (DC4): one link per @ManyToOne, @OneToMany, @OneToOne, or @ManyToMany in an entity file whose target (targetEntity, else the last type argument, else the declared type) is an entity with a table. Level fk unless the declaration names ConstraintMode.NO_CONSTRAINT, as the I5 row says; whether the schema is generated from the mapping at all is not checked. A many-to-many is one link between the two entity tables. @Any and @ManyToAny are polymorphic. The script stops when a non-test .sql or .xml file declares a foreign key (the DDL clause of the row is not implemented); none exists here.",
+  "Query sites read: a call (or method reference) on a receiver whose declared type is a repository interface bound to an entity, for methods starting with find, get, exists, count, read, query, search, stream; an @Query, @NamedQuery, or @NamedNativeQuery string at its declaration; find(X.class), createQuery, createNamedQuery, createNativeQuery on a receiver typed EntityManager or Session; JdbcTemplate calls with an SQL literal (raw). Rule reading: a repository method that carries a query string is one site at the declaration and one site per call.",
+  "Write sites read: save*, delete*, remove*, insert*, update* on a bound repository; persist, merge, remove with an argument that is new X(...) or a name declared with an entity type; JPQL or SQL UPDATE, DELETE, and INSERT strings.",
+  "Receiver types are looked up in the whole file, not the unit (a field, a constructor parameter, a parameter, or a local); a name declared with two types in one file is unresolved. A value declared with var is unresolved.",
+  "Not read: the Criteria API and specifications, derived query methods that are never called, XML mapping files, receivers reached through a getter, entity classes nested in another class, @MappedSuperclass and @Embeddable associations.",
+  "Hop 1 is not implemented: every write site is hop 0.",
+  "Unresolved counts cover files in named modules only, as the resolved share does; the rest is in counts."
+ ]
+}

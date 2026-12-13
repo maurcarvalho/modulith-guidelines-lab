@@ -1,0 +1,2610 @@
+{
+ "repo": "strapi/strapi",
+ "sha": "878314aff3a80bfd0671ab10875193bf4def82ca",
+ "data_layer": "strapi",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "strapi_audit_logs",
+   "to_table": "admin_users",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/ee/server/src/audit-logs/content-types/audit-log.ts",
+   "line": 30
+  },
+  {
+   "from_table": "admin_permissions",
+   "to_table": "admin_roles",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/Permission.ts",
+   "line": 54
+  },
+  {
+   "from_table": "admin_permissions",
+   "to_table": "strapi_api_tokens",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/Permission.ts",
+   "line": 62
+  },
+  {
+   "from_table": "admin_roles",
+   "to_table": "admin_users",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/Role.ts",
+   "line": 42
+  },
+  {
+   "from_table": "admin_roles",
+   "to_table": "admin_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/Role.ts",
+   "line": 49
+  },
+  {
+   "from_table": "admin_users",
+   "to_table": "admin_roles",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/User.ts",
+   "line": 79
+  },
+  {
+   "from_table": "admin_users",
+   "to_table": "strapi_api_tokens",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/User.ts",
+   "line": 89
+  },
+  {
+   "from_table": "strapi_api_token_permissions",
+   "to_table": "strapi_api_tokens",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/api-token-permission.ts",
+   "line": 26
+  },
+  {
+   "from_table": "strapi_api_tokens",
+   "to_table": "strapi_api_token_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/api-token.ts",
+   "line": 69
+  },
+  {
+   "from_table": "strapi_api_tokens",
+   "to_table": "admin_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/api-token.ts",
+   "line": 77
+  },
+  {
+   "from_table": "strapi_api_tokens",
+   "to_table": "admin_users",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/api-token.ts",
+   "line": 85
+  },
+  {
+   "from_table": "strapi_transfer_token_permissions",
+   "to_table": "strapi_transfer_tokens",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/transfer-token-permission.ts",
+   "line": 26
+  },
+  {
+   "from_table": "strapi_transfer_tokens",
+   "to_table": "strapi_transfer_token_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/admin/server/src/content-types/transfer-token.ts",
+   "line": 45
+  },
+  {
+   "from_table": "strapi_history_versions",
+   "to_table": "admin_users",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/content-manager/server/src/history/models/history-version.ts",
+   "line": 40
+  },
+  {
+   "from_table": "strapi_release_actions",
+   "to_table": "strapi_releases",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/content-releases/server/src/content-types/release-action/schema.ts",
+   "line": 37
+  },
+  {
+   "from_table": "strapi_releases",
+   "to_table": "strapi_release_actions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/content-releases/server/src/content-types/release/schema.ts",
+   "line": 40
+  },
+  {
+   "from_table": "strapi_workflows_stages",
+   "to_table": "strapi_workflows",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/review-workflows/server/src/content-types/workflow-stage/index.ts",
+   "line": 34
+  },
+  {
+   "from_table": "strapi_workflows_stages",
+   "to_table": "admin_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/review-workflows/server/src/content-types/workflow-stage/index.ts",
+   "line": 41
+  },
+  {
+   "from_table": "strapi_workflows",
+   "to_table": "strapi_workflows_stages",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/review-workflows/server/src/content-types/workflow/index.ts",
+   "line": 26
+  },
+  {
+   "from_table": "strapi_workflows",
+   "to_table": "strapi_workflows_stages",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/review-workflows/server/src/content-types/workflow/index.ts",
+   "line": 32
+  },
+  {
+   "from_table": "files",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "packages/core/upload/server/src/content-types/file.ts",
+   "line": 90
+  },
+  {
+   "from_table": "files",
+   "to_table": "upload_folders",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/upload/server/src/content-types/file.ts",
+   "line": 95
+  },
+  {
+   "from_table": "upload_folders",
+   "to_table": "upload_folders",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/upload/server/src/content-types/folder.ts",
+   "line": 33
+  },
+  {
+   "from_table": "upload_folders",
+   "to_table": "upload_folders",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/upload/server/src/content-types/folder.ts",
+   "line": 39
+  },
+  {
+   "from_table": "upload_folders",
+   "to_table": "files",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/core/upload/server/src/content-types/folder.ts",
+   "line": 45
+  },
+  {
+   "from_table": "up_permissions",
+   "to_table": "up_roles",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/plugins/users-permissions/server/content-types/permission/index.js",
+   "line": 26
+  },
+  {
+   "from_table": "up_roles",
+   "to_table": "up_permissions",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/plugins/users-permissions/server/content-types/role/index.js",
+   "line": 36
+  },
+  {
+   "from_table": "up_roles",
+   "to_table": "up_users",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/plugins/users-permissions/server/content-types/role/index.js",
+   "line": 43
+  },
+  {
+   "from_table": "up_users",
+   "to_table": "up_roles",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "packages/plugins/users-permissions/server/content-types/user/index.js",
+   "line": 64
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "packages/cli/create-strapi-app/templates/example-js/scripts/seed.js",
+   "line": 40,
+   "module": "cli-create-strapi-app",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/cli/create-strapi-app/templates/example-js/scripts/seed.js",
+   "line": 119,
+   "module": "cli-create-strapi-app",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/cli/create-strapi-app/templates/example/scripts/seed.js",
+   "line": 40,
+   "module": "cli-create-strapi-app",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/cli/create-strapi-app/templates/example/scripts/seed.js",
+   "line": 119,
+   "module": "cli-create-strapi-app",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/audit-logs/services/audit-logs.ts",
+   "line": 48,
+   "module": "admin",
+   "table": "strapi_audit_logs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/audit-logs/services/audit-logs.ts",
+   "line": 69,
+   "module": "admin",
+   "table": "strapi_audit_logs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/auth.ts",
+   "line": 19,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/auth.ts",
+   "line": 59,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/metrics.ts",
+   "line": 27,
+   "module": "admin",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/metrics.ts",
+   "line": 31,
+   "module": "admin",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/seat-enforcement.ts",
+   "line": 38,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/seat-enforcement.ts",
+   "line": 52,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 131,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 173,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 243,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 247,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/utils/sso-lock.ts",
+   "line": 24,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/bootstrap.ts",
+   "line": 62,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/bootstrap.ts",
+   "line": 96,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 57,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 537,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 549,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 582,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 627,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 708,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 792,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 848,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 933,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 966,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1026,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1123,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1158,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1176,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1180,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1192,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1200,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/auth.ts",
+   "line": 88,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/auth.ts",
+   "line": 112,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/auth.ts",
+   "line": 155,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/homepage.ts",
+   "line": 26,
+   "module": "admin",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/homepage.ts",
+   "line": 27,
+   "module": "admin",
+   "table": "strapi_webhooks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 14,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 77,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 133,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 138,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 86,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 98,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 113,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 120,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 165,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 174,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 221,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 39,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 103,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 125,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 144,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 176,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 214,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 196,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 237,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 258,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 269,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 291,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 312,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 322,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 336,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 344,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 383,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 420,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 434,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 441,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 471,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/admin/server/src/strategies/admin.ts",
+   "line": 50,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/history.ts",
+   "line": 19,
+   "module": "content-manager",
+   "table": "strapi_history_versions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/history.ts",
+   "line": 90,
+   "module": "content-manager",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/lifecycles.ts",
+   "line": 189,
+   "module": "content-manager",
+   "table": "strapi_history_versions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/utils.ts",
+   "line": 104,
+   "module": "content-manager",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/utils.ts",
+   "line": 111,
+   "module": "content-manager",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/utils.ts",
+   "line": 282,
+   "module": "content-manager",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/homepage/services/homepage.ts",
+   "line": 48,
+   "module": "content-manager",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/services/utils/store.ts",
+   "line": 37,
+   "module": "content-manager",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-manager/server/src/services/utils/store.ts",
+   "line": 89,
+   "module": "content-manager",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/bootstrap.ts",
+   "line": 15,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/controllers/release.ts",
+   "line": 134,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/middlewares/documents.ts",
+   "line": 18,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/middlewares/documents.ts",
+   "line": 48,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/homepage.ts",
+   "line": 10,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 108,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 156,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 166,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 280,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 288,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 369,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 36,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 113,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 124,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 137,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 161,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 216,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/scheduling.ts",
+   "line": 13,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/scheduling.ts",
+   "line": 60,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/validation.ts",
+   "line": 23,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/validation.ts",
+   "line": 76,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/validation.ts",
+   "line": 93,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/core/src/services/core-store.ts",
+   "line": 90,
+   "module": "core",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/core/src/services/core-store.ts",
+   "line": 130,
+   "module": "core",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/core/src/services/webhook-store.ts",
+   "line": 110,
+   "module": "core",
+   "table": "strapi_webhooks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/core/src/services/webhook-store.ts",
+   "line": 115,
+   "module": "core",
+   "table": "strapi_webhooks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/core/src/utils/is-initialized.ts",
+   "line": 15,
+   "module": "core",
+   "table": "admin_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/assets-destination-writable.ts",
+   "line": 90,
+   "module": "data-transfer",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/assets-destination-writable.ts",
+   "line": 110,
+   "module": "data-transfer",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stage-permissions.ts",
+   "line": 112,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 25,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 32,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 201,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 51,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 65,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 256,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 110,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 140,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 173,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/admin-folder-file.ts",
+   "line": 233,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/admin-folder-file.ts",
+   "line": 237,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/admin-folder.ts",
+   "line": 21,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/admin-folder.ts",
+   "line": 59,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder-file.ts",
+   "line": 38,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder-file.ts",
+   "line": 43,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder-file.ts",
+   "line": 67,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder-file.ts",
+   "line": 72,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder.ts",
+   "line": 19,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder.ts",
+   "line": 71,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/controllers/validation/admin/folder.ts",
+   "line": 76,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata-jobs.ts",
+   "line": 19,
+   "module": "upload",
+   "table": "strapi_ai_metadata_jobs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata-jobs.ts",
+   "line": 43,
+   "module": "upload",
+   "table": "strapi_ai_metadata_jobs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata.ts",
+   "line": 33,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata.ts",
+   "line": 47,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata.ts",
+   "line": 117,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/api-upload-folder.ts",
+   "line": 33,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/file.ts",
+   "line": 169,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/file.ts",
+   "line": 175,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 28,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 67,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 79,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 125,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 248,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 572,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 584,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 593,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 674,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 675,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 711,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/core/upload/server/src/services/weekly-metrics.ts",
+   "line": 92,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/ai-localization-jobs.ts",
+   "line": 64,
+   "module": "plugin-i18n",
+   "table": "strapi_ai_localization_jobs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/ai-localization-jobs.ts",
+   "line": 76,
+   "module": "plugin-i18n",
+   "table": "strapi_ai_localization_jobs",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 6,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 8,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 11,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 13,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 68,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 158,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 242,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 281,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 478,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 565,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 584,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 593,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/auth.js",
+   "line": 681,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/content-manager-user.js",
+   "line": 69,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/content-manager-user.js",
+   "line": 78,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/content-manager-user.js",
+   "line": 140,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/content-manager-user.js",
+   "line": 150,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/role.js",
+   "line": 75,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/user.js",
+   "line": 51,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/user.js",
+   "line": 60,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/user.js",
+   "line": 76,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/user.js",
+   "line": 117,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/controllers/user.js",
+   "line": 127,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/jwt.js",
+   "line": 76,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/permission.js",
+   "line": 14,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/permission.js",
+   "line": 23,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/providers.js",
+   "line": 62,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/providers.js",
+   "line": 85,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 45,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 72,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 77,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 86,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 148,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 32,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 84,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 106,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 119,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 129,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 160,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 161,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 216,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/utils/index.js",
+   "line": 13,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 111,
+ "write_sites": [
+  {
+   "file": "packages/cli/create-strapi-app/templates/example-js/scripts/seed.js",
+   "line": 51,
+   "module": "cli-create-strapi-app",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/cli/create-strapi-app/templates/example/scripts/seed.js",
+   "line": 51,
+   "module": "cli-create-strapi-app",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/audit-logs/services/audit-logs.ts",
+   "line": 42,
+   "module": "admin",
+   "table": "strapi_audit_logs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/audit-logs/services/audit-logs.ts",
+   "line": 87,
+   "module": "admin",
+   "table": "strapi_audit_logs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/seat-enforcement.ts",
+   "line": 20,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/seat-enforcement.ts",
+   "line": 64,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/seat-enforcement.ts",
+   "line": 83,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 96,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 110,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 149,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/ee/server/src/services/user.ts",
+   "line": 186,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/bootstrap.ts",
+   "line": 103,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 572,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 767,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 786,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 830,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 869,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 982,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1109,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1136,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1145,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1153,
+   "module": "admin",
+   "table": "strapi_api_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/api-token.ts",
+   "line": 1215,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 33,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 46,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/permission/queries.ts",
+   "line": 62,
+   "module": "admin",
+   "table": "admin_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 74,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 151,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/role.ts",
+   "line": 207,
+   "module": "admin",
+   "table": "admin_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 85,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 97,
+   "module": "admin",
+   "table": "strapi_transfer_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 135,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 158,
+   "module": "admin",
+   "table": "strapi_transfer_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 168,
+   "module": "admin",
+   "table": "strapi_transfer_token_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 192,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/transfer/token.ts",
+   "line": 259,
+   "module": "admin",
+   "table": "strapi_transfer_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 67,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 163,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 177,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 362,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 396,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/services/user.ts",
+   "line": 450,
+   "module": "admin",
+   "table": "admin_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/strategies/api-token-utils.ts",
+   "line": 44,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/strategies/api-token-utils.ts",
+   "line": 50,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/admin/server/src/strategies/data-transfer.ts",
+   "line": 59,
+   "module": "admin",
+   "table": "strapi_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-manager/server/src/history/services/lifecycles.ts",
+   "line": 204,
+   "module": "content-manager",
+   "table": "strapi_history_versions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-manager/server/src/services/utils/store.ts",
+   "line": 83,
+   "module": "content-manager",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/bootstrap.ts",
+   "line": 21,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/middlewares/documents.ts",
+   "line": 31,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/middlewares/documents.ts",
+   "line": 54,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 136,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 320,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 345,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release-action.ts",
+   "line": 397,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 93,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 171,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 236,
+   "module": "content-releases",
+   "table": "strapi_release_actions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 244,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 323,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 393,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 403,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/content-releases/server/src/services/release.ts",
+   "line": 413,
+   "module": "content-releases",
+   "table": "strapi_releases",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/core-store.ts",
+   "line": 133,
+   "module": "core",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/core-store.ts",
+   "line": 142,
+   "module": "core",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/core-store.ts",
+   "line": 167,
+   "module": "core",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/webhook-store.ts",
+   "line": 121,
+   "module": "core",
+   "table": "strapi_webhooks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/webhook-store.ts",
+   "line": 131,
+   "module": "core",
+   "table": "strapi_webhooks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/core/src/services/webhook-store.ts",
+   "line": 139,
+   "module": "core",
+   "table": "strapi_webhooks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/assets-destination-writable.ts",
+   "line": 100,
+   "module": "data-transfer",
+   "table": "files",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/assets-destination-writable.ts",
+   "line": 117,
+   "module": "data-transfer",
+   "table": "files",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/strategies/restore/configuration.ts",
+   "line": 18,
+   "module": "data-transfer",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/data-transfer/src/strapi/providers/local-destination/strategies/restore/configuration.ts",
+   "line": 28,
+   "module": "data-transfer",
+   "table": "strapi_webhooks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 43,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 83,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 153,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 170,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/stages.ts",
+   "line": 182,
+   "module": "review-workflows",
+   "table": "strapi_workflows_stages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflow-content-types.ts",
+   "line": 75,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 110,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 192,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/review-workflows/server/src/services/workflows.ts",
+   "line": 238,
+   "module": "review-workflows",
+   "table": "strapi_workflows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 113,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 119,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 146,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 152,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/strapi/src/cli/commands/configuration/restore.ts",
+   "line": 181,
+   "module": "strapi",
+   "table": "strapi_core_store_settings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata-jobs.ts",
+   "line": 8,
+   "module": "upload",
+   "table": "strapi_ai_metadata_jobs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata-jobs.ts",
+   "line": 28,
+   "module": "upload",
+   "table": "strapi_ai_metadata_jobs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/ai-metadata-jobs.ts",
+   "line": 35,
+   "module": "upload",
+   "table": "strapi_ai_metadata_jobs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 54,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 91,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 134,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/folder.ts",
+   "line": 233,
+   "module": "upload",
+   "table": "upload_folders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 540,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 560,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/core/upload/server/src/services/upload.ts",
+   "line": 717,
+   "module": "upload",
+   "table": "files",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/ai-localization-jobs.ts",
+   "line": 31,
+   "module": "plugin-i18n",
+   "table": "strapi_ai_localization_jobs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/ai-localization-jobs.ts",
+   "line": 47,
+   "module": "plugin-i18n",
+   "table": "strapi_ai_localization_jobs",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 16,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 24,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/locales.ts",
+   "line": 38,
+   "module": "plugin-i18n",
+   "table": "i18n_locale",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/i18n/server/src/services/permissions/actions.ts",
+   "line": 202,
+   "module": "plugin-i18n",
+   "table": "admin_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/providers.js",
+   "line": 103,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 13,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 28,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 94,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 134,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 142,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 159,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 170,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/role.js",
+   "line": 177,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 66,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 92,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/user.js",
+   "line": 143,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 187,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 203,
+   "module": "plugin-users-permissions",
+   "table": "up_permissions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 219,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 227,
+   "module": "plugin-users-permissions",
+   "table": "up_roles",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/plugins/users-permissions/server/services/users-permissions.js",
+   "line": 240,
+   "module": "plugin-users-permissions",
+   "table": "up_users",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 47,
+ "counts": {
+  "files_scanned": 3066,
+  "files_parsed": 495,
+  "files_skipped_as_test_or_migration": 50,
+  "links_skipped": {
+   "target_not_literal": 0,
+   "target_not_listed": 0
+  },
+  "uids_mapped": 24,
+  "unresolved_outside_named_modules": 0,
+  "name_not_in_table_list": 0,
+  "ambiguous_table_name": 0,
+  "resolved_through_constant": 118,
+  "links_fk": 0,
+  "links_association-only": 28,
+  "links_polymorphic": 1,
+  "query_sites": 196,
+  "query_sites_in_named_modules": 196,
+  "query_sites_raw": 0,
+  "query_resolved_share": 0.6384,
+  "write_sites": 119,
+  "write_sites_in_named_modules": 119,
+  "write_sites_raw": 0,
+  "write_resolved_share": 0.7169
+ },
+ "script": "scripts/smells_data_strapi_knex.py",
+ "caveats": [
+  "Hop 1 is not implemented: every write site is lexical (hop 0).",
+  "A site is a query site or a write site, never both: a call followed by a write method is a write site only.",
+  "A name written at a site that is not in the table list (a table of an adopter, a common table expression, a temporary or bookkeeping table) is neither emitted nor unresolved; counts.name_not_in_table_list gives the number for data-layer calls.",
+  "An upper-case constant bound to one string literal is read as that literal (same file first, else the single value across the scanned files).",
+  "Unresolved sites are counted in named modules only; the others are in counts.unresolved_outside_named_modules.",
+  "Files under a tests, test, e2e, __tests__, __mocks__, __fixtures__ or migrations directory, .test. and .spec. files, and .d.ts files are not scanned, whether or not the frozen map excludes them.",
+  "Raw SQL: only table names after FROM, JOIN, INTO, UPDATE and DELETE FROM that are in the table list give a site; a keyword followed by an interpolation or a ? binding is unresolved.",
+  "Database foreign key: none declared in this data layer; not applicable. Every link is association-only.",
+  "A relation whose kind starts with morph (morphToMany, morphToOne, morphOne, morphMany) is emitted as polymorphic with no target table.",
+  "The uid of a schema is its literal uid, else the prefix of its package plus info.singularName (adapter table uid_prefix).",
+  "Receivers: X.query(uid) with X strapi or db (also as the last property, for example this.db or strapi.db); a call with no following method is a query site. Write methods: clone, create, createMany, delete, deleteMany, discardDraft, publish, unpublish, update, updateMany.",
+  "knex query-builder calls inside Strapi (for example strapi.db.connection('t')) are not in the Strapi row and are not read; raw SQL literals are."
+ ]
+}

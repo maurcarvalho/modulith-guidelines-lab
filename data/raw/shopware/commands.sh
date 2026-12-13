@@ -169,3 +169,13 @@ python3.13 scripts/smells_gate_php.py shopware   # -> data/raw/shopware/smells/g
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_php.py --selftest
 python3.13 scripts/smells_gate_php.py shopware   # -> data/raw/shopware/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_shopware.py --selftest
+# mutation check on a copy outside the repository (<scratch> is a temporary directory)
+python3.13 scripts/smells_data_shopware.py --mutate workdir/shopware <scratch>/shopware-mutated
+python3.13 scripts/smells_data_shopware.py shopware --tree <scratch>/shopware-mutated   # -> <scratch>/shopware-mutated/data.json
+python3.13 scripts/smells_data_shopware.py --check-mutants <scratch>/shopware-mutated
+python3.13 scripts/smells_data_shopware.py shopware   # -> data/raw/shopware/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/shopware/smells data/raw/shopware/graph.json

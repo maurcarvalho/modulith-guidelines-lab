@@ -1,0 +1,2630 @@
+{
+ "repo": "wagtail/wagtail",
+ "sha": "af68909d2ee1408c1035ac028e7d552d51a605fd",
+ "data_layer": "Django ORM",
+ "residual": "shared",
+ "links": [
+  {
+   "from_table": "wagtailadmin_editingsession",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "wagtail/admin/models.py",
+   "line": 102
+  },
+  {
+   "from_table": "wagtailadmin_formstate",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "wagtail/admin/models.py",
+   "line": 194
+  },
+  {
+   "from_table": "wagtailforms_formsubmission",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/forms/models.py",
+   "line": 45
+  },
+  {
+   "from_table": "wagtailredirects_redirect",
+   "to_table": "wagtailcore_site",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/redirects/models.py",
+   "line": 16
+  },
+  {
+   "from_table": "wagtailredirects_redirect",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/redirects/models.py",
+   "line": 33
+  },
+  {
+   "from_table": "wagtailsearchpromotions_querydailyhits",
+   "to_table": "wagtailsearchpromotions_query",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 76
+  },
+  {
+   "from_table": "wagtailsearchpromotions_searchpromotion",
+   "to_table": "wagtailsearchpromotions_query",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 101
+  },
+  {
+   "from_table": "wagtailsearchpromotions_searchpromotion",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 104
+  },
+  {
+   "from_table": "wagtailimages_rendition",
+   "to_table": "wagtailimages_image",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/images/models.py",
+   "line": 1545
+  },
+  {
+   "from_table": "wagtailcore_modellogentry",
+   "to_table": "wagtailcore_revision",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "wagtail/models/audit_log.py",
+   "line": 248
+  },
+  {
+   "from_table": "wagtailcore_pagelogentry",
+   "to_table": "wagtailcore_revision",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "wagtail/models/audit_log.py",
+   "line": 248
+  },
+  {
+   "from_table": "wagtailcore_page",
+   "to_table": "wagtailcore_revision",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/draft_state.py",
+   "line": 25
+  },
+  {
+   "from_table": "wagtailcore_page",
+   "to_table": "wagtailcore_locale",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/i18n.py",
+   "line": 179
+  },
+  {
+   "from_table": "wagtailcore_collectionviewrestriction",
+   "to_table": "wagtailcore_collection",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/media.py",
+   "line": 54
+  },
+  {
+   "from_table": "wagtaildocs_document",
+   "to_table": "wagtailcore_collection",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/media.py",
+   "line": 153
+  },
+  {
+   "from_table": "wagtailimages_image",
+   "to_table": "wagtailcore_collection",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/media.py",
+   "line": 153
+  },
+  {
+   "from_table": "wagtailcore_groupcollectionpermission",
+   "to_table": "wagtailcore_collection",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/media.py",
+   "line": 186
+  },
+  {
+   "from_table": "wagtailcore_page",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 401
+  },
+  {
+   "from_table": "wagtailcore_grouppagepermission",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2163
+  },
+  {
+   "from_table": "wagtailcore_pageviewrestriction",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2480
+  },
+  {
+   "from_table": "wagtailcore_workflowpage",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2547
+  },
+  {
+   "from_table": "wagtailcore_workflowpage",
+   "to_table": "wagtailcore_workflow",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2554
+  },
+  {
+   "from_table": "wagtailcore_pagelogentry",
+   "to_table": "wagtailcore_page",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2639
+  },
+  {
+   "from_table": "wagtailcore_comment",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2683
+  },
+  {
+   "from_table": "wagtailcore_comment",
+   "to_table": "wagtailcore_revision",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2703
+  },
+  {
+   "from_table": "wagtailcore_commentreply",
+   "to_table": "wagtailcore_comment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2806
+  },
+  {
+   "from_table": "wagtailcore_pagesubscription",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/pages.py",
+   "line": 2858
+  },
+  {
+   "from_table": "wagtailcore_revision",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "wagtail/models/revisions.py",
+   "line": 120
+  },
+  {
+   "from_table": "wagtailcore_page",
+   "to_table": "wagtailcore_revision",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/revisions.py",
+   "line": 254
+  },
+  {
+   "from_table": "wagtailcore_site",
+   "to_table": "wagtailcore_page",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/sites.py",
+   "line": 108
+  },
+  {
+   "from_table": "wagtailcore_groupsitepermission",
+   "to_table": "wagtailcore_site",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/sites.py",
+   "line": 301
+  },
+  {
+   "from_table": "wagtailcore_workflowcontenttype",
+   "to_table": "wagtailcore_workflow",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 54
+  },
+  {
+   "from_table": "wagtailcore_workflowstate",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "wagtail/models/workflows.py",
+   "line": 121
+  },
+  {
+   "from_table": "wagtailcore_workflowstate",
+   "to_table": "wagtailcore_workflow",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 126
+  },
+  {
+   "from_table": "wagtailcore_workflowstate",
+   "to_table": "wagtailcore_taskstate",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 148
+  },
+  {
+   "from_table": "wagtailcore_workflowtask",
+   "to_table": "wagtailcore_workflow",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 624
+  },
+  {
+   "from_table": "wagtailcore_workflowtask",
+   "to_table": "wagtailcore_task",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 630
+  },
+  {
+   "from_table": "wagtailcore_taskstate",
+   "to_table": "wagtailcore_workflowstate",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 959
+  },
+  {
+   "from_table": "wagtailcore_taskstate",
+   "to_table": "wagtailcore_revision",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 965
+  },
+  {
+   "from_table": "wagtailcore_taskstate",
+   "to_table": "wagtailcore_task",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/models/workflows.py",
+   "line": 971
+  },
+  {
+   "from_table": "wagtailsearch_indexentry_fts",
+   "to_table": "wagtailsearch_indexentry",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "wagtail/search/models.py",
+   "line": 33
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "wagtail/actions/move_page.py",
+   "line": 41,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/actions/move_page.py",
+   "line": 63,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/api/views.py",
+   "line": 99,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/filters.py",
+   "line": 120,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/filters.py",
+   "line": 150,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/choosers.py",
+   "line": 138,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/choosers.py",
+   "line": 150,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 95,
+   "module": "admin",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 150,
+   "module": "admin",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 159,
+   "module": "admin",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 289,
+   "module": "admin",
+   "table": "wagtailcore_groupcollectionpermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 339,
+   "module": "admin",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/pages.py",
+   "line": 34,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/pages.py",
+   "line": 270,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/pages.py",
+   "line": 288,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 85,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 119,
+   "module": "admin",
+   "table": "wagtailcore_workflowpage",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 206,
+   "module": "admin",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 237,
+   "module": "admin",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 247,
+   "module": "admin",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/models.py",
+   "line": 33,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/models.py",
+   "line": 46,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/models.py",
+   "line": 58,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/rich_text/converters/editor_html.py",
+   "line": 174,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/rich_text/converters/html_to_contentstate.py",
+   "line": 236,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/site_summary.py",
+   "line": 30,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/site_summary.py",
+   "line": 41,
+   "module": "admin",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+   "line": 291,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+   "line": 946,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/ui/side_panels.py",
+   "line": 293,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/userbar.py",
+   "line": 363,
+   "module": "admin",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 259,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 268,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 307,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 324,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 329,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 451,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 514,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/chooser.py",
+   "line": 679,
+   "module": "admin",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/editing_sessions.py",
+   "line": 56,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/editing_sessions.py",
+   "line": 79,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/editing_sessions.py",
+   "line": 215,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 322,
+   "module": "admin",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 395,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 492,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 506,
+   "module": "admin",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 509,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 525,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/history.py",
+   "line": 560,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/mixins.py",
+   "line": 752,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/models.py",
+   "line": 684,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/multiple_upload.py",
+   "line": 158,
+   "module": "admin",
+   "table": "wagtailcore_uploadedfile",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/preview.py",
+   "line": 40,
+   "module": "admin",
+   "table": "wagtailadmin_formstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/preview.py",
+   "line": 68,
+   "module": "admin",
+   "table": "wagtailadmin_formstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/preview.py",
+   "line": 94,
+   "module": "admin",
+   "table": "wagtailadmin_formstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/generic/workflow.py",
+   "line": 238,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 124,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 131,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 150,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 171,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 184,
+   "module": "admin",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 241,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 271,
+   "module": "admin",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/home.py",
+   "line": 278,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/bulk_actions/move.py",
+   "line": 19,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/choose_parent.py",
+   "line": 37,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/choose_parent.py",
+   "line": 47,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/choose_parent.py",
+   "line": 49,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/choose_parent.py",
+   "line": 60,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/copy.py",
+   "line": 49,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 240,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 245,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 252,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 556,
+   "module": "admin",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 172,
+   "module": "admin",
+   "table": "wagtailcore_pagesubscription",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 182,
+   "module": "admin",
+   "table": "wagtailcore_commentreply",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 183,
+   "module": "admin",
+   "table": "wagtailcore_comment",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 340,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 392,
+   "module": "admin",
+   "table": "wagtailcore_pagesubscription",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 1034,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/history.py",
+   "line": 97,
+   "module": "admin",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 62,
+   "module": "admin",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 81,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 92,
+   "module": "admin",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 102,
+   "module": "admin",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 264,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 352,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/listing.py",
+   "line": 487,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/preview.py",
+   "line": 33,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/pages/search.py",
+   "line": 111,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/aging_pages.py",
+   "line": 98,
+   "module": "admin",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/locked_pages.py",
+   "line": 65,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/page_types_usage.py",
+   "line": 22,
+   "module": "admin",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/page_types_usage.py",
+   "line": 37,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/page_types_usage.py",
+   "line": 89,
+   "module": "admin",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/page_types_usage.py",
+   "line": 114,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/page_types_usage.py",
+   "line": 131,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 38,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 79,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 99,
+   "module": "admin",
+   "table": "wagtailcore_workflow",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 106,
+   "module": "admin",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 122,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 209,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/reports/workflows.py",
+   "line": 290,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/workflows.py",
+   "line": 301,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/workflows.py",
+   "line": 404,
+   "module": "admin",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/workflows.py",
+   "line": 611,
+   "module": "admin",
+   "table": "wagtailcore_workflowtask",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/workflows.py",
+   "line": 740,
+   "module": "admin",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/views/workflows.py",
+   "line": 792,
+   "module": "admin",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/admin/viewsets/pages.py",
+   "line": 585,
+   "module": "admin",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/api/v2/querysets.py",
+   "line": 14,
+   "module": "api",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/api/v2/querysets.py",
+   "line": 19,
+   "module": "api",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/api/v2/querysets.py",
+   "line": 41,
+   "module": "api",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/filters.py",
+   "line": 23,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/forms.py",
+   "line": 14,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/forms.py",
+   "line": 40,
+   "module": "contrib_redirects",
+   "table": "wagtailredirects_redirect",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/forms.py",
+   "line": 113,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/management/commands/import_redirects.py",
+   "line": 95,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/middleware.py",
+   "line": 26,
+   "module": "contrib_redirects",
+   "table": "wagtailredirects_redirect",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/signal_handlers.py",
+   "line": 30,
+   "module": "contrib_redirects",
+   "table": "wagtailredirects_redirect",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/signal_handlers.py",
+   "line": 56,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/redirects/signal_handlers.py",
+   "line": 96,
+   "module": "contrib_redirects",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 23,
+   "module": "contrib_search_promotions",
+   "table": "wagtailsearchpromotions_querydailyhits",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/search_promotions/templatetags/wagtailsearchpromotions_tags.py",
+   "line": 13,
+   "module": "contrib_search_promotions",
+   "table": "wagtailsearchpromotions_searchpromotion",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/search_promotions/views/settings.py",
+   "line": 71,
+   "module": "contrib_search_promotions",
+   "table": "wagtailsearchpromotions_searchpromotion",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 54,
+   "module": "contrib_settings",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 89,
+   "module": "contrib_settings",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 118,
+   "module": "contrib_settings",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 123,
+   "module": "contrib_settings",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/jinja2tags.py",
+   "line": 68,
+   "module": "contrib_settings",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/templatetags/wagtailsettings_tags.py",
+   "line": 14,
+   "module": "contrib_settings",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/views.py",
+   "line": 70,
+   "module": "contrib_settings",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/settings/views.py",
+   "line": 170,
+   "module": "contrib_settings",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/forms.py",
+   "line": 40,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/forms.py",
+   "line": 67,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/forms.py",
+   "line": 85,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/forms.py",
+   "line": 95,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/models.py",
+   "line": 39,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+   "line": 58,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+   "line": 76,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+   "line": 104,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+   "line": 127,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/simple_translation/wagtail_hooks.py",
+   "line": 133,
+   "module": "contrib_simple_translation",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/contrib/sitemaps/sitemap_generator.py",
+   "line": 26,
+   "module": "contrib_sitemaps",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/coreutils.py",
+   "line": 330,
+   "module": "core",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/documents/api/v2/views.py",
+   "line": 30,
+   "module": "documents",
+   "table": "wagtailcore_collectionviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/documents/forms.py",
+   "line": 30,
+   "module": "documents",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/embeds/embeds.py",
+   "line": 31,
+   "module": "embeds",
+   "table": "wagtailembeds_embed",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/embeds/embeds.py",
+   "line": 57,
+   "module": "embeds",
+   "table": "wagtailembeds_embed",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/images/api/v2/views.py",
+   "line": 30,
+   "module": "images",
+   "table": "wagtailcore_collectionviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/images/forms.py",
+   "line": 33,
+   "module": "images",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/images/models.py",
+   "line": 799,
+   "module": "images",
+   "table": "wagtailimages_rendition",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/images/views/images.py",
+   "line": 400,
+   "module": "images",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/images/views/images.py",
+   "line": 402,
+   "module": "images",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/forms.py",
+   "line": 19,
+   "module": "locales",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/utils.py",
+   "line": 8,
+   "module": "locales",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/views.py",
+   "line": 30,
+   "module": "locales",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/views.py",
+   "line": 52,
+   "module": "locales",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/views.py",
+   "line": 90,
+   "module": "locales",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/locales/views.py",
+   "line": 97,
+   "module": "locales",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/log_actions.py",
+   "line": 176,
+   "module": "core",
+   "table": "wagtailcore_modellogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/create_log_entries_from_revisions.py",
+   "line": 22,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/create_log_entries_from_revisions.py",
+   "line": 45,
+   "module": "core",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/create_log_entries_from_revisions.py",
+   "line": 110,
+   "module": "core",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/fixtree.py",
+   "line": 38,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/move_pages.py",
+   "line": 14,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/move_pages.py",
+   "line": 15,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/publish_scheduled.py",
+   "line": 91,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/purge_embeds.py",
+   "line": 10,
+   "module": "core",
+   "table": "wagtailembeds_embed",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/purge_revisions.py",
+   "line": 58,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/purge_revisions.py",
+   "line": 60,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/purge_revisions.py",
+   "line": 62,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/rebuild_references_index.py",
+   "line": 42,
+   "module": "core",
+   "table": "wagtailcore_referenceindex",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/management/commands/show_references_index.py",
+   "line": 30,
+   "module": "core",
+   "table": "wagtailcore_referenceindex",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/i18n.py",
+   "line": 407,
+   "module": "core",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/media.py",
+   "line": 83,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/media.py",
+   "line": 86,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/media.py",
+   "line": 89,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/media.py",
+   "line": 101,
+   "module": "core",
+   "table": "wagtailcore_collectionviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 96,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 107,
+   "module": "core",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 202,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 718,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 775,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 900,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1015,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1523,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1910,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1917,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1924,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1960,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2527,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2567,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2568,
+   "module": "core",
+   "table": "wagtailcore_workflowpage",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2628,
+   "module": "core",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2632,
+   "module": "core",
+   "table": "wagtailcore_pagelogentry",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/reference_index.py",
+   "line": 706,
+   "module": "core",
+   "table": "wagtailcore_referenceindex",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 68,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 180,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 299,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 437,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/sites.py",
+   "line": 25,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/sites.py",
+   "line": 198,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/sites.py",
+   "line": 238,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 173,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 318,
+   "module": "core",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 377,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 387,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 397,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 480,
+   "module": "core",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 535,
+   "module": "core",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 591,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 596,
+   "module": "core",
+   "table": "wagtailcore_workflowpage",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 597,
+   "module": "core",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 606,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 692,
+   "module": "core",
+   "table": "wagtailcore_workflow",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 699,
+   "module": "core",
+   "table": "wagtailcore_workflow",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 792,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 808,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 894,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 912,
+   "module": "core",
+   "table": "wagtailcore_task",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 913,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1073,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1239,
+   "module": "core",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1275,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 31,
+   "module": "core",
+   "table": "wagtailcore_groupcollectionpermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 33,
+   "module": "core",
+   "table": "wagtailcore_groupcollectionpermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 71,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 73,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 124,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 127,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 377,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 380,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 388,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 406,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 423,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 426,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 475,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 477,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/collections.py",
+   "line": 480,
+   "module": "core",
+   "table": "wagtailcore_collection",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 17,
+   "module": "core",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 18,
+   "module": "core",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 61,
+   "module": "core",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 127,
+   "module": "core",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 141,
+   "module": "core",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 166,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 184,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/pages.py",
+   "line": 213,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 28,
+   "module": "core",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 30,
+   "module": "core",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 121,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 123,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 132,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/permission_policies/sites.py",
+   "line": 135,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/query.py",
+   "line": 402,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/query.py",
+   "line": 597,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/query.py",
+   "line": 623,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/query.py",
+   "line": 637,
+   "module": "core",
+   "table": "wagtailcore_site",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/query.py",
+   "line": 646,
+   "module": "core",
+   "table": "wagtailcore_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/rich_text/pages.py",
+   "line": 20,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/templatetags/wagtailcore_tags.py",
+   "line": 70,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/templatetags/wagtailcore_tags.py",
+   "line": 74,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/users/forms.py",
+   "line": 286,
+   "module": "users",
+   "table": "wagtailcore_page",
+   "kind": "orm"
+  },
+  {
+   "file": "wagtail/users/forms.py",
+   "line": 393,
+   "module": "users",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 162,
+ "write_sites": [
+  {
+   "file": "wagtail/actions/copy_page.py",
+   "line": 364,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/actions/create_alias.py",
+   "line": 259,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/actions/publish_revision.py",
+   "line": 117,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/forms/collections.py",
+   "line": 289,
+   "module": "admin",
+   "table": "wagtailcore_groupcollectionpermission",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 119,
+   "module": "admin",
+   "table": "wagtailcore_workflowpage",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 237,
+   "module": "admin",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/forms/workflows.py",
+   "line": 247,
+   "module": "admin",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/editing_sessions.py",
+   "line": 76,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/editing_sessions.py",
+   "line": 215,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/generic/mixins.py",
+   "line": 752,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/generic/multiple_upload.py",
+   "line": 158,
+   "module": "admin",
+   "table": "wagtailcore_uploadedfile",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/generic/preview.py",
+   "line": 40,
+   "module": "admin",
+   "table": "wagtailadmin_formstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 240,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 245,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/pages/create.py",
+   "line": 252,
+   "module": "admin",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 392,
+   "module": "admin",
+   "table": "wagtailcore_pagesubscription",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/admin/views/pages/edit.py",
+   "line": 1034,
+   "module": "admin",
+   "table": "wagtailadmin_editingsession",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/redirects/models.py",
+   "line": 152,
+   "module": "contrib_redirects",
+   "table": "wagtailredirects_redirect",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/redirects/signal_handlers.py",
+   "line": 30,
+   "module": "contrib_redirects",
+   "table": "wagtailredirects_redirect",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 18,
+   "module": "contrib_search_promotions",
+   "table": "wagtailsearchpromotions_query",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/search_promotions/models.py",
+   "line": 23,
+   "module": "contrib_search_promotions",
+   "table": "wagtailsearchpromotions_querydailyhits",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 118,
+   "module": "contrib_settings",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/contrib/settings/forms.py",
+   "line": 123,
+   "module": "contrib_settings",
+   "table": "wagtailcore_groupsitepermission",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/embeds/embeds.py",
+   "line": 57,
+   "module": "embeds",
+   "table": "wagtailembeds_embed",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/images/models.py",
+   "line": 799,
+   "module": "images",
+   "table": "wagtailimages_rendition",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/i18n.py",
+   "line": 80,
+   "module": "core",
+   "table": "wagtailcore_locale",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 782,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 900,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1015,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 1044,
+   "module": "core",
+   "table": "wagtailcore_page",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2501,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2543,
+   "module": "core",
+   "table": "wagtailcore_pageviewrestriction",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2748,
+   "module": "core",
+   "table": "wagtailcore_comment",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/pages.py",
+   "line": 2751,
+   "module": "core",
+   "table": "wagtailcore_comment",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 143,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 202,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/revisions.py",
+   "line": 437,
+   "module": "core",
+   "table": "wagtailcore_revision",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 189,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 211,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 275,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 289,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 331,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 369,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 553,
+   "module": "core",
+   "table": "wagtailcore_workflowstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 596,
+   "module": "core",
+   "table": "wagtailcore_workflowpage",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 597,
+   "module": "core",
+   "table": "wagtailcore_workflowcontenttype",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 807,
+   "module": "core",
+   "table": "wagtailcore_task",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1035,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1056,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/models/workflows.py",
+   "line": 1096,
+   "module": "core",
+   "table": "wagtailcore_taskstate",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "wagtail/users/forms.py",
+   "line": 393,
+   "module": "users",
+   "table": "wagtailcore_grouppagepermission",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 146,
+ "counts": {
+  "files_not_parsed": 0,
+  "files_scanned": 606,
+  "links_association_only": 3,
+  "links_fk": 34,
+  "links_polymorphic": 4,
+  "links_target_table_not_listed": 42,
+  "links_target_unresolved": 0,
+  "query_sites": 264,
+  "query_sites_named": 264,
+  "query_sites_raw": 0,
+  "query_table_not_listed": 94,
+  "unresolved_query_all": 162,
+  "unresolved_query_named": 162,
+  "unresolved_write_all": 146,
+  "unresolved_write_named": 146,
+  "write_sites": 51,
+  "write_sites_named": 51,
+  "write_sites_raw": 0,
+  "write_table_not_listed": 1
+ },
+ "script": "scripts/smells_data_django.py",
+ "caveats": [
+  "Class names resolve through the imports of the file and of the unit (function-local imports included) to a model class of the repository, with the gate's index. A model class of a third-party package, an unmanaged model, or any model whose table is not in the gate's table list gives a site that is neither emitted nor unresolved; it is counted in counts.*_table_not_listed.",
+  "Query site: one site per manager access (`Model.objects`, `Model._default_manager`, or a manager attribute declared on the model class or an in-repository parent) that is followed by a called method. 'Any queryset method' is read literally, so a manager access followed by a write method (`Model.objects.create`) is a query site and a write site. A proxy model resolves to the table of its concrete parent. A manager access on a receiver that is not a class name (`self.model.objects`, `cls.objects`, `get_user_model().objects`) or on an abstract model is unresolved; this also counts non-ORM attributes that happen to be named `objects`.",
+  "Write site, manager or queryset: a listed write method anywhere on the call chain of a manager access. The async forms (`acreate`, `aupdate`, `asave`, ...) are read as the listed methods. A write on a queryset held in a variable (`qs.update(...)`) or on a related manager (`order.items.create(...)`) has no manager access in its text and is not a site (not read).",
+  "Write site, instance: `save` or `delete` on a receiver typed in the unit: a parameter or variable annotation, `x = Model(...)` in the same unit, `Model(...).save()`, `self` or `super()` inside a method of a model class, `self.attr` when the class annotates `attr` or its constructor annotates a parameter of that name. A name typed two ways in one unit is unresolved. `save()` or `delete()` with no positional argument on any other receiver is an unresolved write site (this includes forms and serializers).",
+  "Raw SQL: `execute` and `executemany` on a receiver whose last identifier contains `cursor` or is `cur` or `c`, and `raw` on a manager chain. The literal is the first argument: a string, an f-string, a `+` concatenation, the left side of `%`, the receiver of `.format`, or a name assigned exactly once to such a literal in the same unit. FROM and JOIN give query sites; INTO, UPDATE, and DELETE FROM give write sites. An identifier that is not in the table list is ignored; an interpolated identifier or a non-literal argument is unresolved. `RawSQL`, `extra`, and other execution calls are not read. `Model.objects.raw(...)` is one orm site on the model plus raw sites for the other listed tables in its literal.",
+  "Links: `ForeignKey`, `OneToOneField`, `ManyToManyField` calls in the body of a model class with a listed table, and in its abstract in-repository parents (one link per concrete child). A field class that subclasses one of these in the repository, any name ending in `ManyToManyField`, and `ParentalKey` (a ForeignKey subclass of a third-party library) are read as the same forms. Level is `fk` unless `db_constraint=False`; a many-to-many link is one link between the two entity tables at level `fk` (the join table carries the constraints), also when `through` names a model. `GenericForeignKey` is emitted as a polymorphic link. The target is a class name, `'self'`, or an `'app.Model'` / `'Model'` string; `settings.AUTH_USER_MODEL` and other expressions are counted in counts.links_target_unresolved. The implicit parent pointer of multi-table inheritance is a database foreign key with no field declaration and is not emitted.",
+  "Unit: the innermost function or method; a class body or module body is a top-level block with no typed names. One hop is not implemented: every write site has hop 0.",
+  "unresolved_query_sites and unresolved_write_sites count sites in named modules only, to match the resolved share computed by scripts/smells_data.py; counts.unresolved_*_all include the residual and unmapped files. Test, migration, and map-excluded files are not scanned for sites."
+ ]
+}

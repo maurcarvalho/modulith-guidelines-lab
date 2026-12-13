@@ -108,3 +108,8 @@ python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch1
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch2
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch3
 python3.13 scripts/smells_gate_dotnet_elixir.py evolutionary-architecture-ch4
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+python3.13 scripts/smells_data_dotnet_elixir.py evolutionary-architecture 4
+python3.13 scripts/smells_data.py data/raw/evolutionary-architecture/chapter-4/smells data/raw/evolutionary-architecture/chapter-4/graph.json

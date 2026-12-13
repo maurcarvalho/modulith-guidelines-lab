@@ -116,3 +116,11 @@ python3.13 scripts/smells_gate_jvm.py spring-modulith-with-ddd   # writes data/r
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_jvm.py --selftest
 python3.13 scripts/smells_gate_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_jvm.py --selftest
+python3.13 scripts/smells_data_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/data.json
+python3.13 scripts/smells_data.py data/raw/spring-modulith-with-ddd/smells data/raw/spring-modulith-with-ddd/graph.json   # writes values_data.json
+# mutation check on a scratch copy outside the repository ($S = a scratch directory)
+python3.13 scripts/smells_data_jvm.py --mutate workdir/spring-modulith-with-ddd $S/spring-mut
+python3.13 scripts/smells_data_jvm.py spring-modulith-with-ddd --tree $S/spring-mut $S/spring-out

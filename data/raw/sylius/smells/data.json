@@ -1,0 +1,5296 @@
+{
+ "repo": "Sylius/Sylius",
+ "sha": "9ab28ca4b5ad5797216fe14e72e4d6cfe29c3fdb",
+ "data_layer": "Doctrine ORM",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "sylius_country",
+   "to_table": "sylius_province",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/AddressingBundle/Resources/config/doctrine/model/Country.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_province",
+   "to_table": "sylius_country",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/AddressingBundle/Resources/config/doctrine/model/Province.orm.xml",
+   "line": 29
+  },
+  {
+   "from_table": "sylius_zone",
+   "to_table": "sylius_zone_member",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/AddressingBundle/Resources/config/doctrine/model/Zone.orm.xml",
+   "line": 32
+  },
+  {
+   "from_table": "sylius_zone_member",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/AddressingBundle/Resources/config/doctrine/model/ZoneMember.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_address",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 130
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 131
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order_item",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 132
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order_item_unit",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 133
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 134
+  },
+  {
+   "from_table": "sylius_avatar_image",
+   "to_table": "sylius_admin_user",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 135
+  },
+  {
+   "from_table": "sylius_catalog_promotion_action",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 138
+  },
+  {
+   "from_table": "sylius_catalog_promotion_scope",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 139
+  },
+  {
+   "from_table": "sylius_catalog_promotion_translation",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 140
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_shop_billing_data",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 141
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_channel_price_history_config",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 142
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_locale",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 143
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 144
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 145
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 146
+  },
+  {
+   "from_table": "sylius_channel_pricing",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 155
+  },
+  {
+   "from_table": "sylius_channel_pricing_log_entry",
+   "to_table": "sylius_channel_pricing",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 158
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_customer_group",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 159
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 160
+  },
+  {
+   "from_table": "sylius_exchange_rate",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 161
+  },
+  {
+   "from_table": "sylius_exchange_rate",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 162
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 163
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 164
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 165
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_promotion_coupon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 166
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 167
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 170
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 171
+  },
+  {
+   "from_table": "sylius_order_item_unit",
+   "to_table": "sylius_order_item",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 172
+  },
+  {
+   "from_table": "sylius_order_item_unit",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 173
+  },
+  {
+   "from_table": "sylius_payment",
+   "to_table": "sylius_payment_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 174
+  },
+  {
+   "from_table": "sylius_payment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 175
+  },
+  {
+   "from_table": "sylius_payment_method",
+   "to_table": "sylius_gateway_config",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 176
+  },
+  {
+   "from_table": "sylius_payment_method_translation",
+   "to_table": "sylius_payment_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 179
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 180
+  },
+  {
+   "from_table": "sylius_product_association",
+   "to_table": "sylius_product_association_type",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 185
+  },
+  {
+   "from_table": "sylius_product_association",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 186
+  },
+  {
+   "from_table": "sylius_product_association_type_translation",
+   "to_table": "sylius_product_association_type",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 189
+  },
+  {
+   "from_table": "sylius_product_attribute_translation",
+   "to_table": "sylius_product_attribute",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 190
+  },
+  {
+   "from_table": "sylius_product_attribute_value",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 191
+  },
+  {
+   "from_table": "sylius_product_attribute_value",
+   "to_table": "sylius_product_attribute",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 192
+  },
+  {
+   "from_table": "sylius_product_image",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 193
+  },
+  {
+   "from_table": "sylius_product_option_translation",
+   "to_table": "sylius_product_option",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 196
+  },
+  {
+   "from_table": "sylius_product_option_value",
+   "to_table": "sylius_product_option",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 197
+  },
+  {
+   "from_table": "sylius_product_option_value_translation",
+   "to_table": "sylius_product_option_value",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 198
+  },
+  {
+   "from_table": "sylius_product_review",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 199
+  },
+  {
+   "from_table": "sylius_product_review",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 200
+  },
+  {
+   "from_table": "sylius_product_taxon",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 201
+  },
+  {
+   "from_table": "sylius_product_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 202
+  },
+  {
+   "from_table": "sylius_product_translation",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 203
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 204
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 205
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_shipping_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 206
+  },
+  {
+   "from_table": "sylius_product_variant_translation",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 209
+  },
+  {
+   "from_table": "sylius_promotion_action",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 212
+  },
+  {
+   "from_table": "sylius_promotion_coupon",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 213
+  },
+  {
+   "from_table": "sylius_promotion_rule",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 214
+  },
+  {
+   "from_table": "sylius_promotion_translation",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 215
+  },
+  {
+   "from_table": "sylius_province",
+   "to_table": "sylius_country",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 216
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_shipping_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 217
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 218
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_shipping_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 219
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 220
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 221
+  },
+  {
+   "from_table": "sylius_shipping_method_rule",
+   "to_table": "sylius_shipping_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 224
+  },
+  {
+   "from_table": "sylius_shipping_method_translation",
+   "to_table": "sylius_shipping_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 225
+  },
+  {
+   "from_table": "sylius_shop_user",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 226
+  },
+  {
+   "from_table": "sylius_tax_rate",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 227
+  },
+  {
+   "from_table": "sylius_tax_rate",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 228
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 229
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 230
+  },
+  {
+   "from_table": "sylius_taxon_image",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 231
+  },
+  {
+   "from_table": "sylius_taxon_translation",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 232
+  },
+  {
+   "from_table": "sylius_user_oauth",
+   "to_table": "sylius_shop_user",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 233
+  },
+  {
+   "from_table": "sylius_zone_member",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20160101092155.php",
+   "line": 234
+  },
+  {
+   "from_table": "sylius_payment_request",
+   "to_table": "sylius_payment_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20241020131432.php",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_payment_request",
+   "to_table": "sylius_payment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Migrations/Version20241020131432.php",
+   "line": 34
+  },
+  {
+   "from_table": "sylius_address",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Address.orm.xml",
+   "line": 17
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Adjustment.orm.xml",
+   "line": 17
+  },
+  {
+   "from_table": "sylius_admin_user",
+   "to_table": "sylius_avatar_image",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/AdminUser.orm.xml",
+   "line": 24
+  },
+  {
+   "from_table": "sylius_avatar_image",
+   "to_table": "sylius_user",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/AvatarImage.orm.xml",
+   "line": 19
+  },
+  {
+   "from_table": "sylius_catalog_promotion",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/CatalogPromotion.orm.xml",
+   "line": 19
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_locale",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 36
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 39
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 42
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 45
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_locale",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 59
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_country",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 69
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_shop_billing_data",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 80
+  },
+  {
+   "from_table": "sylius_channel",
+   "to_table": "sylius_channel_price_history_config",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Channel.orm.xml",
+   "line": 87
+  },
+  {
+   "from_table": "sylius_channel_price_history_config",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ChannelPriceHistoryConfig.orm.xml",
+   "line": 36
+  },
+  {
+   "from_table": "sylius_channel_pricing",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ChannelPricing.orm.xml",
+   "line": 37
+  },
+  {
+   "from_table": "sylius_channel_pricing",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ChannelPricing.orm.xml",
+   "line": 52
+  },
+  {
+   "from_table": "sylius_channel_pricing_log_entry",
+   "to_table": "sylius_channel_pricing",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ChannelPricingLogEntry.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Customer.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_user",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Customer.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Customer.orm.xml",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Customer.orm.xml",
+   "line": 42
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 21
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 25
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_address",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_promotion_coupon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 41
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_payment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 48
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 58
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 68
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 75
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/OrderItem.orm.xml",
+   "line": 24
+  },
+  {
+   "from_table": "sylius_order_item_unit",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/OrderItemUnit.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_payment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Payment.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_payment_method",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/PaymentMethod.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_product_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 44
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 59
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_product_image",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 63
+  },
+  {
+   "from_table": "sylius_product_image",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductImage.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_product_image",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductImage.orm.xml",
+   "line": 24
+  },
+  {
+   "from_table": "sylius_product_review",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductReview.orm.xml",
+   "line": 17
+  },
+  {
+   "from_table": "sylius_product_review",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductReview.orm.xml",
+   "line": 21
+  },
+  {
+   "from_table": "sylius_product_taxon",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductTaxon.orm.xml",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_product_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductTaxon.orm.xml",
+   "line": 37
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_shipping_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 31
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_channel_pricing",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 35
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_product_image",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 50
+  },
+  {
+   "from_table": "sylius_promotion",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Promotion.orm.xml",
+   "line": 23
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_adjustment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Shipment.orm.xml",
+   "line": 22
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Shipment.orm.xml",
+   "line": 32
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ShippingMethod.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ShippingMethod.orm.xml",
+   "line": 24
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_channel",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ShippingMethod.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_shop_user",
+   "to_table": "sylius_customer",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/ShopUser.orm.xml",
+   "line": 21
+  },
+  {
+   "from_table": "sylius_tax_rate",
+   "to_table": "sylius_zone",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/TaxRate.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon_image",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/Taxon.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_taxon_image",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CoreBundle/Resources/config/doctrine/model/TaxonImage.orm.xml",
+   "line": 16
+  },
+  {
+   "from_table": "sylius_exchange_rate",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CurrencyBundle/Resources/config/doctrine/model/ExchangeRate.orm.xml",
+   "line": 37
+  },
+  {
+   "from_table": "sylius_exchange_rate",
+   "to_table": "sylius_currency",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CurrencyBundle/Resources/config/doctrine/model/ExchangeRate.orm.xml",
+   "line": 40
+  },
+  {
+   "from_table": "sylius_customer",
+   "to_table": "sylius_customer_group",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/CustomerBundle/Resources/config/doctrine/model/Customer.orm.xml",
+   "line": 44
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/Adjustment.orm.xml",
+   "line": 40
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order_item",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/Adjustment.orm.xml",
+   "line": 44
+  },
+  {
+   "from_table": "sylius_adjustment",
+   "to_table": "sylius_order_item_unit",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/Adjustment.orm.xml",
+   "line": 48
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_order_item",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 32
+  },
+  {
+   "from_table": "sylius_order",
+   "to_table": "sylius_adjustment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/Order.orm.xml",
+   "line": 41
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_order",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/OrderItem.orm.xml",
+   "line": 32
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_adjustment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/OrderItem.orm.xml",
+   "line": 36
+  },
+  {
+   "from_table": "sylius_order_item",
+   "to_table": "sylius_order_item_unit",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/OrderItem.orm.xml",
+   "line": 45
+  },
+  {
+   "from_table": "sylius_order_item_unit",
+   "to_table": "sylius_order_item",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/OrderItemUnit.orm.xml",
+   "line": 26
+  },
+  {
+   "from_table": "sylius_order_item_unit",
+   "to_table": "sylius_adjustment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/OrderBundle/Resources/config/doctrine/model/OrderItemUnit.orm.xml",
+   "line": 30
+  },
+  {
+   "from_table": "sylius_payment",
+   "to_table": "sylius_payment_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PaymentBundle/Resources/config/doctrine/model/Payment.orm.xml",
+   "line": 22
+  },
+  {
+   "from_table": "sylius_payment",
+   "to_table": "sylius_payment_request",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PaymentBundle/Resources/config/doctrine/model/Payment.orm.xml",
+   "line": 26
+  },
+  {
+   "from_table": "sylius_payment_method",
+   "to_table": "sylius_gateway_config",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PaymentBundle/Resources/config/doctrine/model/PaymentMethod.orm.xml",
+   "line": 34
+  },
+  {
+   "from_table": "sylius_payment_request",
+   "to_table": "sylius_payment_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PaymentBundle/Resources/config/doctrine/model/PaymentRequest.orm.xml",
+   "line": 23
+  },
+  {
+   "from_table": "sylius_payment_request",
+   "to_table": "sylius_payment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PaymentBundle/Resources/config/doctrine/model/PaymentRequest.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_product_variant",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 32
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_product_option",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 42
+  },
+  {
+   "from_table": "sylius_product",
+   "to_table": "sylius_product_association",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/Product.orm.xml",
+   "line": 60
+  },
+  {
+   "from_table": "sylius_product_association",
+   "to_table": "sylius_product_association_type",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductAssociation.orm.xml",
+   "line": 33
+  },
+  {
+   "from_table": "sylius_product_association",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductAssociation.orm.xml",
+   "line": 39
+  },
+  {
+   "from_table": "sylius_product_association",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductAssociation.orm.xml",
+   "line": 45
+  },
+  {
+   "from_table": "sylius_product_attribute_value",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductAttributeValue.orm.xml",
+   "line": 20
+  },
+  {
+   "from_table": "sylius_product_attribute_value",
+   "to_table": "sylius_attribute",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductAttributeValue.orm.xml",
+   "line": 24
+  },
+  {
+   "from_table": "sylius_product_option",
+   "to_table": "sylius_product_option_value",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductOption.orm.xml",
+   "line": 38
+  },
+  {
+   "from_table": "sylius_product_option_value",
+   "to_table": "sylius_product_option",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductOptionValue.orm.xml",
+   "line": 23
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_product",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 35
+  },
+  {
+   "from_table": "sylius_product_variant",
+   "to_table": "sylius_product_option_value",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ProductBundle/Resources/config/doctrine/model/ProductVariant.orm.xml",
+   "line": 40
+  },
+  {
+   "from_table": "sylius_catalog_promotion",
+   "to_table": "sylius_catalog_promotion_scope",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/CatalogPromotion.orm.xml",
+   "line": 38
+  },
+  {
+   "from_table": "sylius_catalog_promotion",
+   "to_table": "sylius_catalog_promotion_action",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/CatalogPromotion.orm.xml",
+   "line": 46
+  },
+  {
+   "from_table": "sylius_catalog_promotion_action",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/CatalogPromotionAction.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_catalog_promotion_scope",
+   "to_table": "sylius_catalog_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/CatalogPromotionScope.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_promotion",
+   "to_table": "sylius_promotion_coupon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/Promotion.orm.xml",
+   "line": 39
+  },
+  {
+   "from_table": "sylius_promotion",
+   "to_table": "sylius_promotion_rule",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/Promotion.orm.xml",
+   "line": 47
+  },
+  {
+   "from_table": "sylius_promotion",
+   "to_table": "sylius_promotion_action",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/Promotion.orm.xml",
+   "line": 55
+  },
+  {
+   "from_table": "sylius_promotion_action",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/PromotionAction.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_promotion_coupon",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/PromotionCoupon.orm.xml",
+   "line": 26
+  },
+  {
+   "from_table": "sylius_promotion_rule",
+   "to_table": "sylius_promotion",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/PromotionBundle/Resources/config/doctrine/model/PromotionRule.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_shipping_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/Shipment.orm.xml",
+   "line": 22
+  },
+  {
+   "from_table": "sylius_shipment",
+   "to_table": "sylius_shipment_unit",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/Shipment.orm.xml",
+   "line": 29
+  },
+  {
+   "from_table": "sylius_shipment_unit",
+   "to_table": "sylius_shipment",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/ShipmentUnit.orm.xml",
+   "line": 22
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_shipping_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/ShippingMethod.orm.xml",
+   "line": 27
+  },
+  {
+   "from_table": "sylius_shipping_method",
+   "to_table": "sylius_shipping_method_rule",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/ShippingMethod.orm.xml",
+   "line": 30
+  },
+  {
+   "from_table": "sylius_shipping_method_rule",
+   "to_table": "sylius_shipping_method",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/ShippingBundle/Resources/config/doctrine/model/ShippingMethodRule.orm.xml",
+   "line": 28
+  },
+  {
+   "from_table": "sylius_tax_category",
+   "to_table": "sylius_tax_rate",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/TaxationBundle/Resources/config/doctrine/model/TaxCategory.orm.xml",
+   "line": 26
+  },
+  {
+   "from_table": "sylius_tax_rate",
+   "to_table": "sylius_tax_category",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/TaxationBundle/Resources/config/doctrine/model/TaxRate.orm.xml",
+   "line": 30
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Resources/config/doctrine/model/Taxon.orm.xml",
+   "line": 25
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Resources/config/doctrine/model/Taxon.orm.xml",
+   "line": 29
+  },
+  {
+   "from_table": "sylius_taxon",
+   "to_table": "sylius_taxon",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Resources/config/doctrine/model/Taxon.orm.xml",
+   "line": 35
+  },
+  {
+   "from_table": "sylius_user_oauth",
+   "to_table": "sylius_user",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Sylius/Bundle/UserBundle/Resources/config/doctrine/model/UserOAuth.orm.xml",
+   "line": 29
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Form/Type/CountryChoiceType.php",
+   "line": 46,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Form/Type/CountryChoiceType.php",
+   "line": 49,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Form/Type/ProvinceChoiceType.php",
+   "line": 36,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Form/Type/ZoneChoiceType.php",
+   "line": 47,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Form/Type/ZoneCodeChoiceType.php",
+   "line": 44,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Repository/ZoneRepository.php",
+   "line": 50,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Repository/ZoneRepository.php",
+   "line": 103,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Validator/Constraints/ProvinceAddressConstraintValidator.php",
+   "line": 67,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AddressingBundle/Validator/Constraints/ProvinceAddressConstraintValidator.php",
+   "line": 86,
+   "module": "Bundle/AddressingBundle",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Action/Account/RenderResetPasswordPageAction.php",
+   "line": 47,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Action/ResendOrderConfirmationEmailAction.php",
+   "line": 52,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Action/ResendShipmentConfirmationEmailAction.php",
+   "line": 50,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Console/Command/ChangeAdminUserPasswordCommand.php",
+   "line": 61,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Console/Command/DeleteAdminUserCommand.php",
+   "line": 58,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Console/Command/ListAdminUsersCommand.php",
+   "line": 65,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Console/Command/ListAdminUsersCommand.php",
+   "line": 90,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Controller/CustomerStatisticsController.php",
+   "line": 42,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Controller/DashboardController.php",
+   "line": 51,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Controller/DashboardController.php",
+   "line": 57,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Doctrine/Query/Taxon/AllTaxons.php",
+   "line": 44,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Doctrine/Query/Taxon/AllTaxons.php",
+   "line": 44,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_taxon_translation",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/DataTransformer/ProductsToProductAssociationsTransformer.php",
+   "line": 97,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/Type/AddressType.php",
+   "line": 48,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/Type/AddressType.php",
+   "line": 64,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/Type/CountryType.php",
+   "line": 94,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/Type/CurrencyType.php",
+   "line": 75,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_currency",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Form/Type/LocaleType.php",
+   "line": 71,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/PendingAction/Provider/CountOrdersToProcessProvider.php",
+   "line": 30,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/PendingAction/Provider/CountPendingPaymentsProvider.php",
+   "line": 30,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/PendingAction/Provider/CountProductVariantsOutOfStockProvider.php",
+   "line": 27,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/PendingAction/Provider/CountShipmentsToShipProvider.php",
+   "line": 30,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Provider/LoggedInAdminUserProvider.php",
+   "line": 88,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/ChannelNameExtension.php",
+   "line": 35,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/ChannelsCurrenciesExtension.php",
+   "line": 40,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Customer/OrderStatisticsComponent.php",
+   "line": 52,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/ChannelSelectorComponent.php",
+   "line": 54,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/ChannelSelectorComponent.php",
+   "line": 70,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/NewCustomersComponent.php",
+   "line": 43,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/NewOrdersComponent.php",
+   "line": 57,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/NewOrdersComponent.php",
+   "line": 69,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/PendingActionCountComponent.php",
+   "line": 51,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Dashboard/StatisticsComponent.php",
+   "line": 81,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Order/AddressHistoryComponent.php",
+   "line": 41,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_address_log_entries",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Product/FormComponent.php",
+   "line": 126,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_attribute",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/ProductVariant/FormComponent.php",
+   "line": 57,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Shared/Navbar/ShopPreviewComponent.php",
+   "line": 36,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Taxon/FormComponent.php",
+   "line": 56,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Taxon/TreeComponent.php",
+   "line": 51,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Twig/Component/Taxon/TreeComponent.php",
+   "line": 62,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Assigner/OrderPromotionCodeAssigner.php",
+   "line": 34,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Changer/PaymentMethodChanger.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Changer/PaymentMethodChanger.php",
+   "line": 45,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/ChangePaymentMethodHandler.php",
+   "line": 35,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/ChangeShopUserPasswordHandler.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/RegisterShopUserHandler.php",
+   "line": 62,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/RequestResetPasswordTokenHandler.php",
+   "line": 38,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/RequestShopUserVerificationHandler.php",
+   "line": 43,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendAccountRegistrationEmailHandler.php",
+   "line": 37,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendAccountRegistrationEmailHandler.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendResetPasswordEmailHandler.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendResetPasswordEmailHandler.php",
+   "line": 41,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendShopUserVerificationEmailHandler.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/SendShopUserVerificationEmailHandler.php",
+   "line": 48,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/VerifyShopUserHandler.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/AddItemToCartHandler.php",
+   "line": 52,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/AddItemToCartHandler.php",
+   "line": 59,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/BlameCartHandler.php",
+   "line": 44,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/BlameCartHandler.php",
+   "line": 51,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/ChangeItemQuantityInCartHandler.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/PickupCartHandler.php",
+   "line": 46,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/PickupCartHandler.php",
+   "line": 52,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/PickupCartHandler.php",
+   "line": 59,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Cart/RemoveItemFromCartHandler.php",
+   "line": 37,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Catalog/AddProductReviewHandler.php",
+   "line": 46,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChoosePaymentMethodHandler.php",
+   "line": 44,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChoosePaymentMethodHandler.php",
+   "line": 58,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChoosePaymentMethodHandler.php",
+   "line": 63,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChooseShippingMethodHandler.php",
+   "line": 43,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChooseShippingMethodHandler.php",
+   "line": 53,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ChooseShippingMethodHandler.php",
+   "line": 58,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/CompleteOrderHandler.php",
+   "line": 52,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/SendOrderConfirmationHandler.php",
+   "line": 35,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/SendShipmentConfirmationEmailHandler.php",
+   "line": 35,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/ShipShipmentHandler.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Checkout/UpdateCartHandler.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Customer/RemoveShopUserHandler.php",
+   "line": 35,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Payment/AddPaymentRequestHandler.php",
+   "line": 67,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Payment/AddPaymentRequestHandler.php",
+   "line": 77,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Payment/UpdatePaymentRequestHandler.php",
+   "line": 32,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Promotion/GeneratePromotionCouponHandler.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/SendContactRequestHandler.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Context/TokenValueBasedCartContext.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Controller/DeleteOrderItemAction.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Controller/GetProductBySlugAction.php",
+   "line": 44,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Controller/GetTaxonBySlugAction.php",
+   "line": 38,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Controller/Payment/GetPaymentConfiguration.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Controller/RemoveCustomerShopUserAction.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Creator/AvatarImageCreator.php",
+   "line": 45,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Creator/ProductImageCreator.php",
+   "line": 49,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Creator/TaxonImageCreator.php",
+   "line": 45,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Doctrine/ORM/Filter/ProductPriceOrderFilter.php",
+   "line": 49,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/EventSubscriber/TaxonDeletionEventSubscriber.php",
+   "line": 54,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/OpenApi/Documentation/AcceptLanguageHeaderDocumentationModifier.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/QueryHandler/GetCustomerStatisticsHandler.php",
+   "line": 37,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/QueryHandler/GetStatisticsHandler.php",
+   "line": 35,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Serializer/Normalizer/ShippingMethodNormalizer.php",
+   "line": 71,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Serializer/Normalizer/ShippingMethodNormalizer.php",
+   "line": 75,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Order/OrderItem/Adjustment/CollectionProvider.php",
+   "line": 45,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Order/Payment/PaymentMethod/CollectionProvider.php",
+   "line": 56,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Order/Payment/PaymentMethod/CollectionProvider.php",
+   "line": 63,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Order/Shipment/ShippingMethod/CollectionProvider.php",
+   "line": 51,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Payment/ItemProvider.php",
+   "line": 56,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Payment/PaymentRequest/ItemProvider.php",
+   "line": 51,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProvider/Shop/Shipment/ItemProvider.php",
+   "line": 56,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/AddingEligibleProductVariantToCartValidator.php",
+   "line": 52,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/AddingEligibleProductVariantToCartValidator.php",
+   "line": 59,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/AdminResetPasswordTokenNonExpiredValidator.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/CanPaymentMethodBeChangedValidator.php",
+   "line": 37,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChangedItemQuantityInCartValidator.php",
+   "line": 49,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChangedItemQuantityInCartValidator.php",
+   "line": 101,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/CheckoutCompletionValidator.php",
+   "line": 43,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChosenPaymentMethodEligibilityValidator.php",
+   "line": 48,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChosenPaymentMethodEligibilityValidator.php",
+   "line": 57,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChosenPaymentRequestActionEligibilityValidator.php",
+   "line": 50,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChosenShippingMethodEligibilityValidator.php",
+   "line": 48,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ChosenShippingMethodEligibilityValidator.php",
+   "line": 56,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/CorrectOrderAddressValidator.php",
+   "line": 65,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderAddressRequirementValidator.php",
+   "line": 47,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderItemAvailabilityValidator.php",
+   "line": 41,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderNotEmptyValidator.php",
+   "line": 43,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderPaymentMethodEligibilityValidator.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderProductEligibilityValidator.php",
+   "line": 41,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/OrderShippingMethodEligibilityValidator.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/PlacedOrderCartItemsImmutableValidator.php",
+   "line": 47,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/PromotionCouponEligibilityValidator.php",
+   "line": 46,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/PromotionCouponEligibilityValidator.php",
+   "line": 59,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ShipmentAlreadyShippedValidator.php",
+   "line": 36,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ShopUserNotVerifiedValidator.php",
+   "line": 37,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ShopUserResetPasswordTokenExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ShopUserResetPasswordTokenNotExpiredValidator.php",
+   "line": 41,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/ShopUserVerificationTokenEligibilityValidator.php",
+   "line": 39,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/UniqueReviewerEmailValidator.php",
+   "line": 45,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/UniqueShopUserEmailValidator.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/Validator/Constraints/UpdateCartEmailNotAllowedValidator.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AttributeBundle/Form/Type/AttributeChoiceType.php",
+   "line": 42,
+   "module": "Bundle/AttributeBundle",
+   "table": "sylius_attribute",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/AttributeBundle/Form/Type/AttributeValueType.php",
+   "line": 78,
+   "module": "Bundle/AttributeBundle",
+   "table": "sylius_attribute",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ChannelBundle/Collector/ChannelCollector.php",
+   "line": 60,
+   "module": "Bundle/ChannelBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ChannelBundle/Context/FakeChannel/FakeChannelContext.php",
+   "line": 40,
+   "module": "Bundle/ChannelBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ChannelBundle/Doctrine/ORM/ChannelRepository.php",
+   "line": 52,
+   "module": "Bundle/ChannelBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ChannelBundle/Form/Type/ChannelChoiceType.php",
+   "line": 42,
+   "module": "Bundle/ChannelBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Checker/InForTaxonsScopeVariantChecker.php",
+   "line": 45,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/ApplyCatalogPromotionsOnVariantsHandler.php",
+   "line": 40,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/DisableCatalogPromotionHandler.php",
+   "line": 32,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/RemoveCatalogPromotionHandler.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/UpdateCatalogPromotionStateHandler.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/CatalogPromotionCreatedListener.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/CatalogPromotionEndedListener.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/CatalogPromotionUpdatedListener.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/ProductCreatedListener.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/ProductUpdatedListener.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/ProductVariantCreatedListener.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Listener/ProductVariantUpdatedListener.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Processor/AllProductVariantsCatalogPromotionsProcessor.php",
+   "line": 29,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/Processor/CatalogPromotionRemovalProcessor.php",
+   "line": 54,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CommandHandler/Admin/Account/RequestResetPasswordEmailHandler.php",
+   "line": 41,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CommandHandler/Admin/Account/SendResetPasswordEmailHandler.php",
+   "line": 37,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CommandHandler/ResendOrderConfirmationEmailHandler.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CommandHandler/ResendShipmentConfirmationEmailHandler.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Console/Command/SetupCommand.php",
+   "line": 110,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Console/Command/SetupCommand.php",
+   "line": 157,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Console/Command/SetupCommand.php",
+   "line": 175,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Context/CustomerAndChannelBasedCartContext.php",
+   "line": 50,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/AddressRepository.php",
+   "line": 25,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_address",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/AddressRepository.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_address",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/AvatarImageRepository.php",
+   "line": 30,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_avatar_image",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ChannelPricingLogEntryRepository.php",
+   "line": 32,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ChannelPricingLogEntryRepository.php",
+   "line": 42,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ChannelPricingLogEntryRepository.php",
+   "line": 58,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ChannelPricingLogEntryRepository.php",
+   "line": 99,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ChannelPricingLogEntryRepository.php",
+   "line": 120,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/CustomerRepository.php",
+   "line": 29,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/CustomerRepository.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/CustomerRepository.php",
+   "line": 51,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderItemRepository.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderItemRepository.php",
+   "line": 47,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 99,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 111,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 131,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 143,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 164,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 179,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 192,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 204,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 218,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 236,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 255,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 268,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 337,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 350,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 366,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 383,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 397,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 419,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 450,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 472,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 494,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 515,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 527,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 542,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 557,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 570,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentMethodRepository.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentMethodRepository.php",
+   "line": 43,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 32,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 40,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 65,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 79,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PaymentRepository.php",
+   "line": 95,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductAssociationRepository.php",
+   "line": 32,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_association",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 47,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 71,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 114,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 143,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 160,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 189,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 215,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 225,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 250,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 264,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 274,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductTaxonRepository.php",
+   "line": 31,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductTaxonRepository.php",
+   "line": 42,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 35,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 48,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 63,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 74,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 85,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PromotionRepository.php",
+   "line": 44,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/PromotionRepository.php",
+   "line": 61,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 32,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 40,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 67,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 81,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 97,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShipmentRepository.php",
+   "line": 110,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShippingCategoryRepository.php",
+   "line": 30,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_category",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShippingMethodRepository.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/ShippingMethodRepository.php",
+   "line": 70,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Doctrine/ORM/UserRepository.php",
+   "line": 31,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/EventListener/ProductOptionValueDeletionListener.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/EventListener/TaxonDeletionListener.php",
+   "line": 45,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/AddressExampleFactory.php",
+   "line": 65,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/AddressExampleFactory.php",
+   "line": 112,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/AddressExampleFactory.php",
+   "line": 122,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/AddressExampleFactory.php",
+   "line": 137,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/CatalogPromotionExampleFactory.php",
+   "line": 148,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/OrderExampleFactory.php",
+   "line": 159,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/OrderExampleFactory.php",
+   "line": 217,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/OrderExampleFactory.php",
+   "line": 248,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/PaymentMethodExampleFactory.php",
+   "line": 110,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductAssociationTypeExampleFactory.php",
+   "line": 77,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductAttributeExampleFactory.php",
+   "line": 94,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductExampleFactory.php",
+   "line": 225,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductExampleFactory.php",
+   "line": 281,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductExampleFactory.php",
+   "line": 297,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_attribute",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ProductOptionExampleFactory.php",
+   "line": 159,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/PromotionExampleFactory.php",
+   "line": 195,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/ShippingMethodExampleFactory.php",
+   "line": 138,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/TaxonExampleFactory.php",
+   "line": 63,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Factory/TaxonExampleFactory.php",
+   "line": 124,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/Listener/CatalogPromotionExecutorListener.php",
+   "line": 45,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/PaymentFixture.php",
+   "line": 59,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/SimilarProductAssociationFixture.php",
+   "line": 57,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/SimilarProductAssociationFixture.php",
+   "line": 86,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/DataTransformer/ProductTaxonToTaxonTransformer.php",
+   "line": 57,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/DataTransformer/ProductVariantsToCodesTransformer.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/DataTransformer/ProductsToCodesTransformer.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/DataTransformer/TaxonsToCodesTransformer.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/EventSubscriber/CustomerRegistrationFormSubscriber.php",
+   "line": 51,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/AddressChoiceType.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_address",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/AddressChoiceType.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_address",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/ChannelCollectionType.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/Customer/CustomerCheckoutGuestType.php",
+   "line": 58,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/Customer/CustomerGuestType.php",
+   "line": 58,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Installer/Setup/ChannelSetup.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Installer/Setup/CurrencySetup.php",
+   "line": 47,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_currency",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Installer/Setup/LocaleSetup.php",
+   "line": 51,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OAuth/UserProvider.php",
+   "line": 73,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OAuth/UserProvider.php",
+   "line": 103,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Order/NumberGenerator/SequentialOrderNumberGenerator.php",
+   "line": 61,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order_sequence",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OrderPay/Action/PaymentRequestPayAction.php",
+   "line": 40,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OrderPay/Controller/OrderPayController.php",
+   "line": 42,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OrderPay/Provider/PaymentRequestAfterPayResponseProvider.php",
+   "line": 47,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OrderPay/Provider/PaymentRequestPayResponseProvider.php",
+   "line": 77,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/CommandDispatcher/BatchedApplyLowestPriceOnChannelPricingsCommandDispatcher.php",
+   "line": 49,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/CommandHandler/ApplyLowestPriceOnChannelPricingsHandler.php",
+   "line": 33,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/EntityObserver/ProcessLowestPricesOnChannelPriceHistoryConfigChangeObserver.php",
+   "line": 37,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/Processor/ProductLowestPriceBeforeDiscountProcessor.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/Processor/ProductLowestPriceBeforeDiscountProcessor.php",
+   "line": 51,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/Processor/ProductLowestPriceBeforeDiscountProcessor.php",
+   "line": 85,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/PriceHistory/Remover/ChannelPricingLogEntriesRemover.php",
+   "line": 49,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing_log_entry",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Provider/CustomerProvider.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Provider/FastestDeliveryTimeProvider.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Security/UserPasswordResetter.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/ShippingMethod/Updater/ShippingMethodUpdater.php",
+   "line": 30,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Storage/CartSessionStorage.php",
+   "line": 46,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/CountriesDataProvider.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/CountriesDataProvider.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_countries",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/CountriesDataProvider.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/CountriesDataProvider.php",
+   "line": 43,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/CurrenciesDataProvider.php",
+   "line": 34,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_currency",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/LocalesDataProvider.php",
+   "line": 35,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/LocalesDataProvider.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/LocalesDataProvider.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/MetricsCountsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/MetricsCountsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/MetricsCountsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/MetricsCountsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/MetricsCountsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/OrdersBusinessDataProvider.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/OrdersBusinessDataProvider.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order_item",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/PaymentMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_gateway_config",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/PaymentMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/PaymentMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_method",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/PaymentMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment_method_channels",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/ShippingMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/ShippingMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Telemetry/Provider/Business/ShippingMethodsDataProvider.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipping_method_channels",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ChannelCodeCollectionValidator.php",
+   "line": 123,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/CountryCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/CustomerGroupCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer_group",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ExistingChannelCodeValidator.php",
+   "line": 36,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ProductCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ProductVariantCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ProvinceCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/RegisteredUserValidator.php",
+   "line": 38,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ResendOrderConfirmationEmailWithValidOrderStateValidator.php",
+   "line": 46,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ResendShipmentConfirmationEmailWithValidShipmentStateValidator.php",
+   "line": 41,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_shipment",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/TaxonCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/TranslationForExistingLocalesValidator.php",
+   "line": 37,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/UniqueReviewerEmailValidator.php",
+   "line": 52,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Validator/Constraints/ZoneCodeExistsValidator.php",
+   "line": 39,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CurrencyBundle/Doctrine/ORM/ExchangeRateRepository.php",
+   "line": 35,
+   "module": "Bundle/CurrencyBundle",
+   "table": "sylius_exchange_rate",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CurrencyBundle/Form/Type/CurrencyChoiceType.php",
+   "line": 42,
+   "module": "Bundle/CurrencyBundle",
+   "table": "sylius_currency",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CurrencyBundle/Validator/Constraints/UniqueCurrencyPairValidator.php",
+   "line": 54,
+   "module": "Bundle/CurrencyBundle",
+   "table": "sylius_exchange_rate",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CustomerBundle/Doctrine/ORM/CustomerGroupRepository.php",
+   "line": 32,
+   "module": "Bundle/CustomerBundle",
+   "table": "sylius_customer_group",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CustomerBundle/Form/Type/CustomerChoiceType.php",
+   "line": 42,
+   "module": "Bundle/CustomerBundle",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/CustomerBundle/Form/Type/CustomerGroupChoiceType.php",
+   "line": 42,
+   "module": "Bundle/CustomerBundle",
+   "table": "sylius_customer_group",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/LocaleBundle/Checker/LocaleUsageChecker.php",
+   "line": 39,
+   "module": "Bundle/LocaleBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/LocaleBundle/Form/Type/LocaleChoiceType.php",
+   "line": 46,
+   "module": "Bundle/LocaleBundle",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Context/SessionBasedCartContext.php",
+   "line": 37,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderItemRepository.php",
+   "line": 30,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderItemRepository.php",
+   "line": 45,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order_item",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 31,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 42,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 54,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 66,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 77,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 89,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 101,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 113,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Doctrine/ORM/OrderRepository.php",
+   "line": 131,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/NumberGenerator/SequentialOrderNumberGenerator.php",
+   "line": 55,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order_sequence",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/OrderBundle/Remover/ExpiredCartsRemover.php",
+   "line": 51,
+   "module": "Bundle/OrderBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Action/PaymentMethodNotifyAction.php",
+   "line": 49,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Action/PaymentRequestNotifyAction.php",
+   "line": 44,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Canceller/PaymentRequestCanceller.php",
+   "line": 39,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Checker/PaymentRequestDuplicationChecker.php",
+   "line": 28,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentMethodRepository.php",
+   "line": 29,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentMethodRepository.php",
+   "line": 42,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentRequestRepository.php",
+   "line": 33,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentRequestRepository.php",
+   "line": 47,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentRequestRepository.php",
+   "line": 59,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentRequestRepository.php",
+   "line": 84,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Doctrine/ORM/PaymentRequestRepository.php",
+   "line": 99,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Form/Type/PaymentMethodChoiceType.php",
+   "line": 52,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Provider/DefaultActionProvider.php",
+   "line": 42,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PaymentBundle/Provider/PaymentRequestProvider.php",
+   "line": 31,
+   "module": "Bundle/PaymentBundle",
+   "table": "sylius_payment_request",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductAssociationTypeRepository.php",
+   "line": 31,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductAssociationTypeRepository.php",
+   "line": 40,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductAttributeRepository.php",
+   "line": 31,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_attribute",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductOptionRepository.php",
+   "line": 31,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_option",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductOptionRepository.php",
+   "line": 40,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_option",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductOptionRepository.php",
+   "line": 53,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_option",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductOptionRepository.php",
+   "line": 60,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_option",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductOptionRepository.php",
+   "line": 88,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_option",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 29,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 41,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductRepository.php",
+   "line": 56,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 31,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 41,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 53,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 66,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 81,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 94,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 107,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 127,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 141,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 161,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Doctrine/ORM/ProductVariantRepository.php",
+   "line": 179,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Form/DataTransformer/ProductsToProductAssociationsTransformer.php",
+   "line": 116,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Form/DataTransformer/ProductsToProductAssociationsTransformer.php",
+   "line": 131,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Form/Type/ProductAssociationTypeChoiceType.php",
+   "line": 42,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Form/Type/ProductAssociationsType.php",
+   "line": 48,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_association_type",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Form/Type/ProductChoiceType.php",
+   "line": 42,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ProductBundle/Validator/UniqueSimpleProductCodeValidator.php",
+   "line": 45,
+   "module": "Bundle/ProductBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Console/Command/GenerateCouponsCommand.php",
+   "line": 57,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/CatalogPromotionRepository.php",
+   "line": 30,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/PromotionCouponRepository.php",
+   "line": 30,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/PromotionCouponRepository.php",
+   "line": 49,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/PromotionCouponRepository.php",
+   "line": 62,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/PromotionCouponRepository.php",
+   "line": 75,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Doctrine/ORM/PromotionRepository.php",
+   "line": 30,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Form/Type/PromotionCouponToCodeType.php",
+   "line": 56,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/PromotionBundle/Provider/EligibleCatalogPromotionsProvider.php",
+   "line": 30,
+   "module": "Bundle/PromotionBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShippingBundle/Doctrine/ORM/ShippingMethodRepository.php",
+   "line": 29,
+   "module": "Bundle/ShippingBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShippingBundle/Doctrine/ORM/ShippingMethodRepository.php",
+   "line": 42,
+   "module": "Bundle/ShippingBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShippingBundle/Form/Type/ShippingCategoryChoiceType.php",
+   "line": 42,
+   "module": "Bundle/ShippingBundle",
+   "table": "sylius_shipping_category",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShippingBundle/Form/Type/ShippingMethodChoiceType.php",
+   "line": 60,
+   "module": "Bundle/ShippingBundle",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/EventListener/UserImpersonatedListener.php",
+   "line": 48,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Form/Type/AddressType.php",
+   "line": 49,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Form/Type/AddressType.php",
+   "line": 65,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Checkout/Address/FormComponent.php",
+   "line": 78,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Checkout/Address/FormComponent.php",
+   "line": 90,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_address",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Common/TaxonMenuComponent.php",
+   "line": 50,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/AssociationComponent.php",
+   "line": 51,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product_association",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/BreadcrumbComponent.php",
+   "line": 50,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/BySlugComponent.php",
+   "line": 48,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/CardComponent.php",
+   "line": 120,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/ListComponent.php",
+   "line": 52,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/SummaryComponent.php",
+   "line": 69,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/Trait/ProductLivePropTrait.php",
+   "line": 32,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/Product/Trait/ProductVariantLivePropTrait.php",
+   "line": 35,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/ProductReview/CountComponent.php",
+   "line": 40,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product_review",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/Twig/Component/ProductReview/ListComponent.php",
+   "line": 48,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_product_review",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxationBundle/Form/Type/TaxCategoryChoiceType.php",
+   "line": 42,
+   "module": "Bundle/TaxationBundle",
+   "table": "sylius_tax_category",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 76,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 92,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 106,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 117,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 130,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 137,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 164,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Doctrine/ORM/TaxonRepository.php",
+   "line": 169,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Provider/TaxonTreeProvider.php",
+   "line": 39,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Provider/TaxonTreeProvider.php",
+   "line": 40,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Provider/TaxonTreeProvider.php",
+   "line": 47,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Provider/TaxonTreeProvider.php",
+   "line": 54,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/TaxonomyBundle/Repository/TaxonTreeRepository.php",
+   "line": 31,
+   "module": "Bundle/TaxonomyBundle",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/UserBundle/Controller/UserController.php",
+   "line": 213,
+   "module": "Bundle/UserBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/UserBundle/Doctrine/ORM/UserRepository.php",
+   "line": 29,
+   "module": "Bundle/UserBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Bundle/UserBundle/Provider/AbstractUserProvider.php",
+   "line": 69,
+   "module": "Bundle/UserBundle",
+   "table": "sylius_user",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Checker/CountryProvincesDeletionChecker.php",
+   "line": 37,
+   "module": "Component/Addressing",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Checker/CountryProvincesDeletionChecker.php",
+   "line": 51,
+   "module": "Component/Addressing",
+   "table": "sylius_zone_member",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Checker/ZoneDeletionChecker.php",
+   "line": 29,
+   "module": "Component/Addressing",
+   "table": "sylius_zone_member",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 33,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 38,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 43,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 53,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 73,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Matcher/ZoneMatcher.php",
+   "line": 111,
+   "module": "Component/Addressing",
+   "table": "sylius_zone",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Provider/ProvinceNamingProvider.php",
+   "line": 39,
+   "module": "Component/Addressing",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Addressing/Provider/ProvinceNamingProvider.php",
+   "line": 56,
+   "module": "Component/Addressing",
+   "table": "sylius_province",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Channel/Checker/ChannelDeletionChecker.php",
+   "line": 34,
+   "module": "Component/Channel",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Channel/Context/RequestBased/HostnameBasedRequestResolver.php",
+   "line": 32,
+   "module": "Component/Channel",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Channel/Context/RequestBased/HostnameBasedRequestResolver.php",
+   "line": 43,
+   "module": "Component/Channel",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Channel/Context/SingleChannelContext.php",
+   "line": 27,
+   "module": "Component/Channel",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Channel/Context/SingleChannelContext.php",
+   "line": 34,
+   "module": "Component/Channel",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Customer/Statistics/CustomerStatisticsProvider.php",
+   "line": 35,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Customer/Statistics/CustomerStatisticsProvider.php",
+   "line": 42,
+   "module": "Component/Core",
+   "table": "sylius_channel",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/Eligibility/PromotionCouponPerCustomerUsageLimitEligibilityChecker.php",
+   "line": 50,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/ProductInPromotionRuleChecker.php",
+   "line": 30,
+   "module": "Component/Core",
+   "table": "sylius_promotion_rule",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/Rule/NthOrderRuleChecker.php",
+   "line": 56,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/Rule/ShippingCountryRuleChecker.php",
+   "line": 47,
+   "module": "Component/Core",
+   "table": "sylius_country",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/Rule/TotalOfItemsFromTaxonRuleChecker.php",
+   "line": 54,
+   "module": "Component/Core",
+   "table": "sylius_taxon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Checker/TaxonInPromotionRuleChecker.php",
+   "line": 30,
+   "module": "Component/Core",
+   "table": "sylius_promotion_rule",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Promotion/Updater/Rule/HasTaxonRuleUpdater.php",
+   "line": 34,
+   "module": "Component/Core",
+   "table": "sylius_promotion_rule",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Provider/ActivePromotionsByChannelProvider.php",
+   "line": 40,
+   "module": "Component/Core",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Provider/ActivePromotionsByChannelProvider.php",
+   "line": 43,
+   "module": "Component/Core",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Resolver/ChannelBasedPaymentMethodsResolver.php",
+   "line": 34,
+   "module": "Component/Core",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Resolver/DefaultPaymentMethodResolver.php",
+   "line": 42,
+   "module": "Component/Core",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Resolver/EligibleDefaultShippingMethodResolver.php",
+   "line": 66,
+   "module": "Component/Core",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Resolver/EligibleDefaultShippingMethodResolver.php",
+   "line": 72,
+   "module": "Component/Core",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Resolver/ZoneAndChannelBasedShippingMethodsResolver.php",
+   "line": 54,
+   "module": "Component/Core",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/BusinessActivitySummaryProvider.php",
+   "line": 38,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/BusinessActivitySummaryProvider.php",
+   "line": 41,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/BusinessActivitySummaryProvider.php",
+   "line": 44,
+   "module": "Component/Core",
+   "table": "sylius_customer",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersCount/DayBasedOrdersCountProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersCount/MonthBasedOrdersCountProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersCount/YearBasedOrdersCountProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersTotals/DayBasedOrdersTotalProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersTotals/MonthBasedOrdersTotalProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Statistics/Provider/OrdersTotals/YearBasedOrdersTotalProvider.php",
+   "line": 31,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Core/Updater/UnpaidOrdersStateUpdater.php",
+   "line": 57,
+   "module": "Component/Core",
+   "table": "sylius_order",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Currency/Converter/CurrencyConverter.php",
+   "line": 61,
+   "module": "Component/Currency",
+   "table": "sylius_exchange_rate",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Locale/Provider/LocaleCollectionProvider.php",
+   "line": 30,
+   "module": "Component/Locale",
+   "table": "sylius_locale",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Payment/Resolver/DefaultPaymentMethodResolver.php",
+   "line": 33,
+   "module": "Component/Payment",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Payment/Resolver/PaymentMethodsResolver.php",
+   "line": 29,
+   "module": "Component/Payment",
+   "table": "sylius_payment_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Product/Resolver/DefaultProductVariantResolver.php",
+   "line": 30,
+   "module": "Component/Product",
+   "table": "sylius_product_variant",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Promotion/Generator/PercentageGenerationPolicy.php",
+   "line": 51,
+   "module": "Component/Promotion",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Promotion/Generator/PromotionCouponGenerator.php",
+   "line": 96,
+   "module": "Component/Promotion",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Promotion/Provider/ActivePromotionsProvider.php",
+   "line": 27,
+   "module": "Component/Promotion",
+   "table": "sylius_promotion",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Shipping/Resolver/DefaultShippingMethodResolver.php",
+   "line": 30,
+   "module": "Component/Shipping",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Shipping/Resolver/ShippingMethodsResolver.php",
+   "line": 32,
+   "module": "Component/Shipping",
+   "table": "sylius_shipping_method",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/Taxation/Resolver/TaxRateResolver.php",
+   "line": 38,
+   "module": "Component/Taxation",
+   "table": "sylius_tax_rate",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Sylius/Component/User/Security/Checker/TokenUniquenessChecker.php",
+   "line": 30,
+   "module": "Component/User",
+   "table": "sylius_user",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 52,
+ "write_sites": [
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Action/RemoveAvatarAction.php",
+   "line": 49,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_avatar_image",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/AdminBundle/Console/Command/DeleteAdminUserCommand.php",
+   "line": 72,
+   "module": "Bundle/AdminBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Account/RegisterShopUserHandler.php",
+   "line": 64,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/CommandHandler/Customer/RemoveShopUserHandler.php",
+   "line": 42,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ApiBundle/StateProcessor/Admin/AvatarImage/PersistProcessor.php",
+   "line": 40,
+   "module": "Bundle/ApiBundle",
+   "table": "sylius_avatar_image",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/CatalogPromotion/CommandHandler/RemoveCatalogPromotionHandler.php",
+   "line": 49,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_catalog_promotion",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/CurrencyFixture.php",
+   "line": 37,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_currency",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/GeographicalFixture.php",
+   "line": 129,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_country",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/GeographicalFixture.php",
+   "line": 188,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_province",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/LocaleFixture.php",
+   "line": 48,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_locale",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Fixture/PaymentFixture.php",
+   "line": 83,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_payment",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Form/Type/Product/ChannelPricingType.php",
+   "line": 71,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel_pricing",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Installer/Setup/ChannelSetup.php",
+   "line": 48,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_channel",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/OAuth/UserProvider.php",
+   "line": 157,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/CoreBundle/Order/NumberGenerator/SequentialOrderNumberGenerator.php",
+   "line": 69,
+   "module": "Bundle/CoreBundle",
+   "table": "sylius_order_sequence",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/EventListener/OrderIntegrityChecker.php",
+   "line": 51,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_order",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/EventListener/OrderIntegrityChecker.php",
+   "line": 61,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_order",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/EventListener/UserRegistrationListener.php",
+   "line": 64,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/ShopBundle/EventListener/UserRegistrationListener.php",
+   "line": 74,
+   "module": "Bundle/ShopBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Bundle/UserBundle/Controller/UserController.php",
+   "line": 297,
+   "module": "Bundle/UserBundle",
+   "table": "sylius_user",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Sylius/Component/Promotion/Generator/PromotionCouponGenerator.php",
+   "line": 60,
+   "module": "Component/Promotion",
+   "table": "sylius_promotion_coupon",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 16,
+ "counts": {
+  "association_target_unresolved": 3,
+  "constraints_of_join_tables_skipped": 30,
+  "repository_add_calls_not_read": 11,
+  "files_scanned": 2742,
+  "mapping_files": 98,
+  "migration_files": 25,
+  "tables_in_list": 90
+ },
+ "script": "scripts/smells_data_php_orm.py",
+ "caveats": [
+  "Hop 1 is not implemented: every write site is in the unit itself (hop 0). No call is resolved to a callee.",
+  "Sites are not emitted for files the module map excludes, for files under a test, spec, or fixture directory (the path pattern of the gate script), or for migration files. Seeder, factory, and sample-data loader classes inside a module are neither and are scanned.",
+  "Declared types (Common terms, Resolution): a parameter type of the unit or of a closure inside it, a typed property, a constructor parameter that is promoted or carries the property's name, a local assigned from `new X`, and a docblock @param or @var type, including the generic parameter of a repository type. A variable assigned from a call is untyped, so a write on it is unresolved.",
+  "Unresolved counts cover files in named modules only, so they are comparable with the emitted sites; the counts for files outside named modules are in counts.",
+  "kind is raw only for a raw SQL literal passed to an execution call. A builder call with a table literal (from, join, insert, update, delete, DB::table) goes through the data layer and is tagged orm.",
+  "Raw SQL: the first table after FROM, JOIN, INTO, UPDATE, and DELETE FROM is matched against the table list; a table that is not in the list is no site; an interpolated name is unresolved; an execution call whose statement is no literal at all (a variable) is one unresolved query site. The generic names query, exec, and prepare are read only when an SQL literal is passed.",
+  "Every association in a mapping file is level fk: Doctrine generates the constraint (I5 row). No association-only link can occur in this data layer. Migration constraints are replayed from ALTER TABLE ... ADD CONSTRAINT and DROP statements only; constraints of many-to-many join tables are skipped because the association is emitted as one link between the two entity tables.",
+  "A target or type that is an interface resolves through the model and interface pairs of the resource configuration classes (scalarNode('model') and scalarNode('interface') defaults), and through the interfaces an interface extends when they agree on one table.",
+  "A repository is bound to an entity by the repository default of the resource configuration, by the docblock of its class or interface (@template T of X, @extends or @implements with X), or by the generic parameter of the declared type of the receiver. Every method call on such a receiver is one query site, except remove (a write site) and add. The add method of the resource repository persists an entity but is not in the I5 row; it is counted in counts.repository_add_calls_not_read and is no site.",
+  "persist is a write site on any receiver unless the receiver is declared with a type that is no manager or repository. remove is a write site only with a typed entity argument or on a manager or repository receiver. EntityManager::find, repository methods called inside a repository class other than createQueryBuilder, and attribute or annotation mappings are not read.",
+  "A query builder from, join, update, or delete call with an entity class constant is read as a site of that entity (the builder form of a DQL string naming X)."
+ ]
+}

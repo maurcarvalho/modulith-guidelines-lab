@@ -1,0 +1,886 @@
+{
+ "repo": "kgrzybek/modular-monolith-with-ddd",
+ "sha": "91c8ef24b4cb6ef558c95d8267fa07d68c7059f8",
+ "data_layer": "Entity Framework Core",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "meetings.MeetingCommentingConfigurations",
+   "to_table": "meetings.Meetings",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingCommentingConfigurations.sql",
+   "line": 7
+  },
+  {
+   "from_table": "meetings.MeetingMemberCommentLikes",
+   "to_table": "meetings.Members",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingMemberCommentLikes.sql",
+   "line": 7
+  },
+  {
+   "from_table": "meetings.MeetingMemberCommentLikes",
+   "to_table": "meetings.MeetingComments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Database/CompanyName.MyMeetings.Database/Structure/meetings/Tables/MeetingMemberCommentLikes.sql",
+   "line": 8
+  },
+  {
+   "from_table": "payments.Messages",
+   "to_table": "payments.Streams",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Database/CompanyName.MyMeetings.Database/Structure/payments/Tables/Messages.sql",
+   "line": 12
+  },
+  {
+   "from_table": "meetings.MeetingGroups",
+   "to_table": "meetings.MeetingGroupMembers",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Domain/MeetingGroups/MeetingGroup.cs",
+   "line": 23
+  },
+  {
+   "from_table": "meetings.Meetings",
+   "to_table": "meetings.MeetingAttendees",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Domain/Meetings/Meeting.cs",
+   "line": 16
+  },
+  {
+   "from_table": "meetings.Meetings",
+   "to_table": "meetings.MeetingNotAttendees",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Domain/Meetings/Meeting.cs",
+   "line": 18
+  },
+  {
+   "from_table": "meetings.Meetings",
+   "to_table": "meetings.MeetingWaitlistMembers",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Domain/Meetings/Meeting.cs",
+   "line": 20
+  },
+  {
+   "from_table": "meetings.MeetingCommentingConfigurations",
+   "to_table": "meetings.Meetings",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingCommentingConfigurations/MeetingCommentingConfigurationEntityTypeConfiguration.cs",
+   "line": 15
+  },
+  {
+   "from_table": "meetings.MeetingMemberCommentLikes",
+   "to_table": "meetings.Members",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeEntityTypeConfiguration.cs",
+   "line": 20
+  },
+  {
+   "from_table": "meetings.MeetingMemberCommentLikes",
+   "to_table": "meetings.MeetingComments",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeEntityTypeConfiguration.cs",
+   "line": 25
+  },
+  {
+   "from_table": "users.Users",
+   "to_table": "users.UserRoles",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Modules/UserAccess/Domain/Users/User.cs",
+   "line": 26
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 33,
+   "module": "Administration",
+   "table": "administration.InboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 38,
+   "module": "Administration",
+   "table": "administration.InternalCommands",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 45,
+   "module": "Administration",
+   "table": "administration.OutboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs",
+   "line": 32,
+   "module": "Administration",
+   "table": "administration.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerWithResultDecorator.cs",
+   "line": 31,
+   "module": "Administration",
+   "table": "administration.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalRepository.cs",
+   "line": 22,
+   "module": "Administration",
+   "table": "administration.MeetingGroupProposals",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Domain/Members/MemberRepository.cs",
+   "line": 22,
+   "module": "Administration",
+   "table": "administration.Members",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingCommentingConfigurations/GetMeetingCommentingConfiguration/GetMeetingCommentingConfigurationQueryHandler.cs",
+   "line": 28,
+   "module": "Meetings",
+   "table": "meetings.MeetingCommentingConfigurations",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/GetMeetingCommentLikers/GetMeetingCommentLikersQueryHandler.cs",
+   "line": 30,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/GetMeetingCommentLikers/GetMeetingCommentLikersQueryHandler.cs",
+   "line": 30,
+   "module": "Meetings",
+   "table": "meetings.Members",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/MeetingCommentLikedNotificationHandler.cs",
+   "line": 26,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/MeetingCommentUnlikeNotificationHandler.cs",
+   "line": 25,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Application/Members/MembersQueryHelper.cs",
+   "line": 42,
+   "module": "Meetings",
+   "table": "meetings.Meetings",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 32,
+   "module": "Meetings",
+   "table": "meetings.InboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 32,
+   "module": "Meetings",
+   "table": "meetings.InternalCommands",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 45,
+   "module": "Meetings",
+   "table": "meetings.OutboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs",
+   "line": 32,
+   "module": "Meetings",
+   "table": "meetings.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerWithResultDecorator.cs",
+   "line": 31,
+   "module": "Meetings",
+   "table": "meetings.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingCommentingConfigurations/MeetingCommentingConfigurationRepository.cs",
+   "line": 23,
+   "module": "Meetings",
+   "table": "meetings.MeetingCommentingConfigurations",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingComments/MeetingCommentRepository.cs",
+   "line": 21,
+   "module": "Meetings",
+   "table": "meetings.MeetingComments",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalRepository.cs",
+   "line": 22,
+   "module": "Meetings",
+   "table": "meetings.MeetingGroupProposals",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupRepository.cs",
+   "line": 27,
+   "module": "Meetings",
+   "table": "meetings.MeetingGroups",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeRepository.cs",
+   "line": 28,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeRepository.cs",
+   "line": 43,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingRepository.cs",
+   "line": 21,
+   "module": "Meetings",
+   "table": "meetings.Meetings",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberRepository.cs",
+   "line": 22,
+   "module": "Meetings",
+   "table": "meetings.Members",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberSubscriptions/MemberSubscriptionRepository.cs",
+   "line": 22,
+   "module": "Meetings",
+   "table": "meetings.MemberSubscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Payments/Application/MeetingFees/GetMeetingFees/GetMeetingFeesQueryHandler.cs",
+   "line": 31,
+   "module": "Payments",
+   "table": "payments.MeetingFees",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Payers/GetPayer/GetPayerQueryHandler.cs",
+   "line": 32,
+   "module": "Payments",
+   "table": "payments.Payers",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Payers/GetPayerEmail/PayerEmailProvider.cs",
+   "line": 19,
+   "module": "Payments",
+   "table": "payments.Payers",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/PriceListItems/GetPriceListItem/GetPriceListItemQueryHandler.cs",
+   "line": 33,
+   "module": "Payments",
+   "table": "payments.PriceListItems",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/PriceListItems/PriceListFactory.cs",
+   "line": 45,
+   "module": "Payments",
+   "table": "payments.PriceListItems",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/ExpireSubscriptionPayments/ExpireSubscriptionPaymentsCommandHandler.cs",
+   "line": 41,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/ExpireSubscriptions/ExpireSubscriptionsCommandHandler.cs",
+   "line": 35,
+   "module": "Payments",
+   "table": "payments.SubscriptionDetails",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetPayerSubscription/GetAuthenticatedPayerSubscriptionQueryHandler.cs",
+   "line": 37,
+   "module": "Payments",
+   "table": "payments.SubscriptionDetails",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/GetSubscriptionDetailsQueryHandler.cs",
+   "line": 30,
+   "module": "Payments",
+   "table": "payments.SubscriptionDetails",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionPayments/GetSubscriptionPaymentsQueryHandler.cs",
+   "line": 38,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/AggregateStore/SqlServerCheckpointStore.cs",
+   "line": 25,
+   "module": "Payments",
+   "table": "payments.SubscriptionCheckpoints",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 32,
+   "module": "Payments",
+   "table": "payments.InboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 31,
+   "module": "Payments",
+   "table": "payments.InternalCommands",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 45,
+   "module": "Payments",
+   "table": "payments.OutboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 33,
+   "module": "Registrations",
+   "table": "registrations.InboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 32,
+   "module": "Registrations",
+   "table": "registrations.InternalCommands",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 45,
+   "module": "Registrations",
+   "table": "registrations.OutboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs",
+   "line": 31,
+   "module": "Registrations",
+   "table": "registrations.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerWithResultDecorator.cs",
+   "line": 31,
+   "module": "Registrations",
+   "table": "registrations.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Domain/UserRegistrations/UserRegistrationRepository.cs",
+   "line": 22,
+   "module": "Registrations",
+   "table": "registrations.UserRegistrations",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/UserAccess/Application/Emails/GetAllEmailsQueryHandler.cs",
+   "line": 31,
+   "module": "UserAccess",
+   "table": "app.Emails",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 33,
+   "module": "UserAccess",
+   "table": "users.InboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 32,
+   "module": "UserAccess",
+   "table": "users.InternalCommands",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 45,
+   "module": "UserAccess",
+   "table": "users.OutboxMessages",
+   "kind": "raw"
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs",
+   "line": 31,
+   "module": "UserAccess",
+   "table": "users.InternalCommands",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerWithResultDecorator.cs",
+   "line": 31,
+   "module": "UserAccess",
+   "table": "users.InternalCommands",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 27,
+ "write_sites": [
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 59,
+   "module": "Administration",
+   "table": "administration.InboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 61,
+   "module": "Administration",
+   "table": "administration.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 62,
+   "module": "Administration",
+   "table": "administration.OutboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalRepository.cs",
+   "line": 17,
+   "module": "Administration",
+   "table": "administration.MeetingGroupProposals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Domain/Members/MemberRepository.cs",
+   "line": 17,
+   "module": "Administration",
+   "table": "administration.Members",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Administration/Infrastructure/Outbox/OutboxAccessor.cs",
+   "line": 16,
+   "module": "Administration",
+   "table": "administration.OutboxMessages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/MeetingCommentLikedNotificationHandler.cs",
+   "line": 26,
+   "module": "Meetings",
+   "table": "meetings.MeetingComments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Application/MeetingComments/MeetingCommentUnlikeNotificationHandler.cs",
+   "line": 25,
+   "module": "Meetings",
+   "table": "meetings.MeetingComments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 58,
+   "module": "Meetings",
+   "table": "meetings.InboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 51,
+   "module": "Meetings",
+   "table": "meetings.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 64,
+   "module": "Meetings",
+   "table": "meetings.OutboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingCommentingConfigurations/MeetingCommentingConfigurationRepository.cs",
+   "line": 18,
+   "module": "Meetings",
+   "table": "meetings.MeetingCommentingConfigurations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingComments/MeetingCommentRepository.cs",
+   "line": 16,
+   "module": "Meetings",
+   "table": "meetings.MeetingComments",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalRepository.cs",
+   "line": 17,
+   "module": "Meetings",
+   "table": "meetings.MeetingGroupProposals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroups/MeetingGroupRepository.cs",
+   "line": 17,
+   "module": "Meetings",
+   "table": "meetings.MeetingGroups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeRepository.cs",
+   "line": 23,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/MeetingMemberCommentLikes/MeetingMemberCommentLikeRepository.cs",
+   "line": 54,
+   "module": "Meetings",
+   "table": "meetings.MeetingMemberCommentLikes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Meetings/MeetingRepository.cs",
+   "line": 16,
+   "module": "Meetings",
+   "table": "meetings.Meetings",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberRepository.cs",
+   "line": 17,
+   "module": "Meetings",
+   "table": "meetings.Members",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberSubscriptions/MemberSubscriptionRepository.cs",
+   "line": 17,
+   "module": "Meetings",
+   "table": "meetings.MemberSubscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Meetings/Infrastructure/Outbox/OutboxAccessor.cs",
+   "line": 16,
+   "module": "Meetings",
+   "table": "meetings.OutboxMessages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/MeetingFees/GetMeetingFees/MeetingFeesProjector.cs",
+   "line": 58,
+   "module": "Payments",
+   "table": "payments.MeetingFees",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/PriceListItems/GetPriceListItem/PriceListItemsProjector.cs",
+   "line": 44,
+   "module": "Payments",
+   "table": "payments.PriceListItems",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/PriceListItems/GetPriceListItem/PriceListItemsProjector.cs",
+   "line": 56,
+   "module": "Payments",
+   "table": "payments.PriceListItems",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/PriceListItems/GetPriceListItem/PriceListItemsProjector.cs",
+   "line": 68,
+   "module": "Payments",
+   "table": "payments.PriceListItems",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/SubscriptionDetailsProjector.cs",
+   "line": 29,
+   "module": "Payments",
+   "table": "payments.SubscriptionDetails",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/SubscriptionDetailsProjector.cs",
+   "line": 47,
+   "module": "Payments",
+   "table": "payments.SubscriptionDetails",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionPayments/SubscriptionPaymentsProjector.cs",
+   "line": 52,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionPayments/SubscriptionPaymentsProjector.cs",
+   "line": 88,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionPayments/SubscriptionPaymentsProjector.cs",
+   "line": 100,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Application/Subscriptions/GetSubscriptionPayments/SubscriptionPaymentsProjector.cs",
+   "line": 112,
+   "module": "Payments",
+   "table": "payments.SubscriptionPayments",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/AggregateStore/SqlServerCheckpointStore.cs",
+   "line": 42,
+   "module": "Payments",
+   "table": "payments.SubscriptionCheckpoints",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/AggregateStore/SqlServerCheckpointStore.cs",
+   "line": 52,
+   "module": "Payments",
+   "table": "payments.SubscriptionCheckpoints",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 58,
+   "module": "Payments",
+   "table": "payments.InboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 51,
+   "module": "Payments",
+   "table": "payments.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 64,
+   "module": "Payments",
+   "table": "payments.OutboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Payments/Infrastructure/Configuration/Processing/PaymentsUnitOfWork.cs",
+   "line": 56,
+   "module": "Payments",
+   "table": "payments.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 59,
+   "module": "Registrations",
+   "table": "registrations.InboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 52,
+   "module": "Registrations",
+   "table": "registrations.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 64,
+   "module": "Registrations",
+   "table": "registrations.OutboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Domain/UserRegistrations/UserRegistrationRepository.cs",
+   "line": 17,
+   "module": "Registrations",
+   "table": "registrations.UserRegistrations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Registrations/Infrastructure/Outbox/OutboxAccessor.cs",
+   "line": 16,
+   "module": "Registrations",
+   "table": "registrations.OutboxMessages",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Inbox/ProcessInboxCommandHandler.cs",
+   "line": 59,
+   "module": "UserAccess",
+   "table": "users.InboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/InternalCommands/ProcessInternalCommandsCommandHandler.cs",
+   "line": 52,
+   "module": "UserAccess",
+   "table": "users.InternalCommands",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs",
+   "line": 64,
+   "module": "UserAccess",
+   "table": "users.OutboxMessages",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Domain/Users/UserRepository.cs",
+   "line": 16,
+   "module": "UserAccess",
+   "table": "users.Users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/UserAccess/Infrastructure/Outbox/OutboxAccessor.cs",
+   "line": 16,
+   "module": "UserAccess",
+   "table": "users.OutboxMessages",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 5,
+ "counts": {
+  "files_scanned": 914,
+  "links_fk": 7,
+  "links_association_only": 5,
+  "query_sites": 53,
+  "write_sites": 47,
+  "query_sites_in_named_modules": 53,
+  "write_sites_in_named_modules": 47,
+  "unresolved_query_sites_by_reason": {
+   "not-in-table-list": 27
+  },
+  "unresolved_write_sites_by_reason": {
+   "no-sql-literal": 5
+  }
+ },
+ "script": "scripts/smells_data_dotnet_elixir.py",
+ "caveats": [
+  "Sites are emitted for every file inside the frozen map that is not a test, generated, vendored, or migration file; `module` is null for a file of the residual. Test, generated, vendored, and migration files are recognized by path: a directory named test(s), spec(s), migration(s), data_migration(s), node_modules, vendor, deps, obj, bin, or wwwroot; a directory whose name has the word Test or Tests; a file named *Test(s).cs, *Migration(s).cs, *ModelSnapshot.cs, *.Designer.cs, *.g.cs, *_test.exs, or data_migration.ex. One-off data migration modules are read as migrations.",
+  "Unresolved sites are counted only in files of named modules, the population of the resolved share; counts.unresolved_sites_outside_named_modules holds the others. A site whose table is named but is not in the table list of the gate (a view, a table the list does not hold) is unresolved with reason not-in-table-list.",
+  "Raw SQL literal: the first argument of an execution call, read when it is a string literal, a concatenation of literals, or a name assigned from literals in the same unit (C#: else a field of the same class; Elixir: else a module attribute). This reads `a string literal passed to an execution call` as including a local name bound to the literal in the same unit. Every FROM and JOIN identifier is one query site and every INTO, UPDATE, and DELETE FROM identifier one write site, once per call and table. Names of common table expressions, table functions, and the keyword after FOR UPDATE or DO UPDATE are skipped. A comma-separated table list after FROM gives its first table only; a column after `EXTRACT(... FROM` or `IS DISTINCT FROM` is read as an identifier and is unresolved unless it is a table name. A call with no readable literal is one unresolved site (a write for Execute calls other than ExecuteScalar and ExecuteReader, else a query).",
+  "One hop is not implemented: every write site has hop 0. A write that a unit makes through a function of another module is attributed to the file that holds the write call.",
+  "No association form of these three data layers is polymorphic; no polymorphic link is emitted.",
+  "C# is read without compiling: comments are blanked through the syntax tree, member accesses are matched with regular expressions, raw SQL calls are read from the syntax tree.",
+  "Query site: `receiver.Member.Operator(` where the receiver's declared type (searched in the same file: field, property, parameter, primary constructor parameter, local, or a service lookup with a type argument) is a class or interface of the repository that declares `DbSet<X> Member`, through one level of base classes declared in the repository; `in receiver.Member` of a query expression or loop; and every `receiver.Set<X>()`. Any method called on the set other than a write method, Attach, or Entry counts as a query operator, so extension methods of the repository count. A set member that the class does not declare (inherited from a library context) and a receiver whose type is not declared in the file but whose name contains `context` or `db` and whose member has the name of a DbSet member are unresolved.",
+  "Write site: Add, AddRange, Update, Remove, RemoveRange, ExecuteUpdate, ExecuteDelete and their Async forms on a set member or on `Set<X>()`; ExecuteUpdate or ExecuteDelete later in the same statement as a query site (the statement is then one query site and one write site); and Add, AddRange, Update, Remove, RemoveRange on a receiver typed as a context of the repository or as DbContext, with the entity taken from `new X` or from the declared type of the argument. UpdateRange is not in the rulebook row and is not read. A change to a tracked entity saved by SaveChanges has no write call and is not a site.",
+  "Entity to table: the mapping reader of the gate binds an entity type to each table. A type name bound to several tables (one class mapped by several modules, or two classes of one name) resolves to the table mapped in the module of the file, else is unresolved; using directives are not read.",
+  "Association: a field or property of an entity class whose type text names a mapped entity (navigation), and HasOne<T>() or HasMany<T>() in a mapping. HasOne(x => x.Nav), WithOne, and WithMany name a navigation member and are counted through that member. Navigation members inherited from a base class, primary constructor parameters of records, and HasOne(typeof(T)) or HasOne(\"name\") are not read.",
+  "Database foreign key: `the same as generated; migrations and snapshots` is read as: a constraint exists when the kept schema declares it. Sources: REFERENCES clauses of the CREATE TABLE scripts of the SQL database project where the adapter has one, and the model snapshot files (*ModelSnapshot.cs: HasOne calls and owned types kept in a table of their own), which are the end state of the migrations; the migration files themselves are not replayed. An association with no constraint between its two tables in those sources is association-only. Snapshot table names are matched to the table list in lowercase with separators removed."
+ ]
+}

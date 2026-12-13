@@ -99,3 +99,8 @@ python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py dotnet-starter-kit
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+python3.13 scripts/smells_data_dotnet_elixir.py dotnet-starter-kit
+python3.13 scripts/smells_data.py data/raw/dotnet-starter-kit/smells data/raw/dotnet-starter-kit/graph.json

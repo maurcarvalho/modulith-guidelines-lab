@@ -46,6 +46,24 @@ def owners(gate: dict, reading: str, drop_module: str | None = None) -> dict[str
     return out
 
 
+def scope_duplicates(gate: dict, data: dict) -> int:
+    """Where one table name occurs in several schemas of a repository, key it by schema.
+
+    Gate rows and sites carry `schema_scope` there. Links carry no scope, so a
+    link that names such a table is dropped; the number dropped is returned.
+    """
+    names = [t["table"] for t in gate["table_ownership"]["tables"]]
+    dup = {n for n in names if names.count(n) > 1}
+    if not dup:
+        return 0
+    for rec in gate["table_ownership"]["tables"] + data["query_sites"] + data["write_sites"]:
+        if rec["table"] in dup:
+            rec["table"] = f"{rec.get('schema_scope')}:{rec['table']}"
+    before = len(data["links"])
+    data["links"] = [ln for ln in data["links"] if ln["from_table"] not in dup and ln["to_table"] not in dup]
+    return before - len(data["links"])
+
+
 def rate(num: int, den: int):
     return None if den == 0 else round(num / den, 4)
 
@@ -103,6 +121,9 @@ def compute(gate: dict, data: dict, linked_pairs: set[frozenset] | None) -> list
 def graph_pairs(path: Path, residual) -> set[frozenset] | None:
     from smells_gate import graph_edges
     edges = graph_edges(json.loads(path.read_text()))
+    sites = path.with_name("sites.json")  # per-pair site file, where the graph file keeps counts only
+    if edges is None and sites.exists():
+        edges = graph_edges({"edge_sites": {k: 1 for k in json.loads(sites.read_text()) if "->" in k}})
     if edges is None:
         return None
     return {frozenset(e) for e in edges if residual not in e and e[0] != e[1]}
@@ -112,7 +133,10 @@ def main(smells_dir: Path, graph: Path | None) -> None:
     gate = json.loads((smells_dir / "gate.json").read_text())
     data = json.loads((smells_dir / "data.json").read_text())
     pairs = graph_pairs(graph, data.get("residual")) if graph else None
+    dropped = scope_duplicates(gate, data)
     rows = compute(gate, data, pairs)
+    if dropped:
+        print(f"{smells_dir}: {dropped} links dropped, table name in several schemas")
     (smells_dir / "values_data.json").write_text(
         json.dumps({"repo": data.get("repo"), "data_layer": data.get("data_layer"), "rows": rows}, indent=1) + "\n")
     print(f"{smells_dir}: {len(rows)} rows")
@@ -150,6 +174,13 @@ def selftest() -> None:
     assert got[("DC1", "resolved_site_share", "all")] == (3, 4)
     assert got[("DC5", "multi_writer_table_share", "full")] == (1, 4)
     assert got[("DC5", "multi_writer_table_share", "narrow")] == (1, 3)
+    g2 = {"table_ownership": {"tables": [dict(t("s", "a", "entity-class"), schema_scope="x"),
+                                         dict(t("s", "b", "entity-class"), schema_scope="y")]}}
+    d2 = {"links": [{"from_table": "s", "to_table": "s"}], "write_sites": [],
+          "query_sites": [{"module": "a", "table": "s", "kind": "orm", "schema_scope": "y"}]}
+    assert scope_duplicates(g2, d2) == 1 and d2["query_sites"][0]["table"] == "y:s"
+    assert {r["measure"]: r["numerator"] for r in compute(g2, d2, None)
+            if r["reading"] == "full"}["cross_owner_site_share"] == 1
     print("selftest ok")
 
 

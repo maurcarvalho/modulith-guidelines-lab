@@ -1,0 +1,2319 @@
+{
+ "repo": "backstage/backstage",
+ "sha": "79c1d5836203d1876c6fde9b9a19c517236331d6",
+ "data_layer": "knex",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "oidc_authorization_codes",
+   "to_table": "oauth_authorization_sessions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/auth-backend/migrations/20250909120000_oidc_client_registration.js",
+   "line": 144
+  },
+  {
+   "from_table": "ingestion_marks",
+   "to_table": "ingestions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
+   "line": 109
+  },
+  {
+   "from_table": "ingestion_mark_entities",
+   "to_table": "ingestion_marks",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend-module-incremental-ingestion/migrations/20221116073152_init.js",
+   "line": 150
+  },
+  {
+   "from_table": "location_update_log",
+   "to_table": "locations",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20200805163904_location_update_log_duplication_fix.js",
+   "line": 31
+  },
+  {
+   "from_table": "final_entities",
+   "to_table": "refresh_state",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+   "line": 69
+  },
+  {
+   "from_table": "refresh_state_references",
+   "to_table": "refresh_state",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+   "line": 104
+  },
+  {
+   "from_table": "refresh_state_references",
+   "to_table": "refresh_state",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+   "line": 110
+  },
+  {
+   "from_table": "relations",
+   "to_table": "refresh_state",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20210302150147_refresh_state.js",
+   "line": 129
+  },
+  {
+   "from_table": "refresh_keys",
+   "to_table": "refresh_state",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20220616202842_refresh_keys.js",
+   "line": 27
+  },
+  {
+   "from_table": "search",
+   "to_table": "final_entities",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/catalog-backend/migrations/20260214000000_search_fk_final_entities.js",
+   "line": 164
+  },
+  {
+   "from_table": "broadcast_user_status",
+   "to_table": "broadcast",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/notifications-backend/migrations/20240313_broadcast.js",
+   "line": 43
+  },
+  {
+   "from_table": "task_events",
+   "to_table": "tasks",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "plugins/scaffolder-backend/migrations/20210120143715_init.js",
+   "line": 52
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "packages/backend-defaults/src/entrypoints/auth/plugin/keys/DatabaseKeyStore.ts",
+   "line": 86,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_public_keys__keys",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/PluginTaskSchedulerJanitor.ts",
+   "line": 60,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 140,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 159,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 191,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 394,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 419,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/app-backend/src/lib/assets/StaticAssetsStore.ts",
+   "line": 88,
+   "module": "@backstage/plugin-app-backend",
+   "table": "static_assets_cache",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/app-backend/src/lib/assets/StaticAssetsStore.ts",
+   "line": 132,
+   "module": "@backstage/plugin-app-backend",
+   "table": "static_assets_cache",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 110,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 149,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 179,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 134,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_clients",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 189,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oauth_authorization_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 226,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oauth_authorization_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 256,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_authorization_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 287,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_authorization_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/database/UserInfoDatabase.ts",
+   "line": 50,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "user_info",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/auth-backend/src/identity/DatabaseKeyStore.ts",
+   "line": 55,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "signing_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 119,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 134,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 153,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 157,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 168,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 198,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 209,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 224,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 230,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 240,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 329,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 329,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 329,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 343,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 343,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 343,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 368,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 553,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 568,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 578,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 618,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 662,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-unprocessed/src/UnprocessedEntitiesModule.ts",
+   "line": 114,
+   "module": "@backstage/plugin-catalog-backend-module-unprocessed",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-unprocessed/src/UnprocessedEntitiesModule.ts",
+   "line": 114,
+   "module": "@backstage/plugin-catalog-backend-module-unprocessed",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-unprocessed/src/UnprocessedEntitiesModule.ts",
+   "line": 132,
+   "module": "@backstage/plugin-catalog-backend-module-unprocessed",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend-module-unprocessed/src/UnprocessedEntitiesModule.ts",
+   "line": 132,
+   "module": "@backstage/plugin-catalog-backend-module-unprocessed",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultCatalogDatabase.ts",
+   "line": 73,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 127,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 232,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 294,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 207,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 241,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 278,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 278,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/metrics.ts",
+   "line": 89,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/metrics.ts",
+   "line": 142,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/metrics.ts",
+   "line": 152,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/metrics.ts",
+   "line": 192,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/metrics.ts",
+   "line": 212,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 110,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 116,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 148,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 162,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 242,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 242,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/refreshByRefreshKeys.ts",
+   "line": 38,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/refreshState/checkLocationKeyConflict.ts",
+   "line": 33,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/getDeferredStitchableEntities.ts",
+   "line": 64,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/markForStitching.ts",
+   "line": 76,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 71,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 71,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 73,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 91,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 212,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 238,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 252,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 94,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 182,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 198,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/util/deleteOrphanedEntities.ts",
+   "line": 36,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/util/deleteOrphanedEntities.ts",
+   "line": 36,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/util/deleteOrphanedEntities.ts",
+   "line": 38,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/util/deleteOrphanedEntities.ts",
+   "line": 38,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 160,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 197,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 220,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 225,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 242,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 288,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 313,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 321,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 335,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 391,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 478,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 519,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 658,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 98,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 103,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 125,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 135,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 146,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 150,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 272,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 272,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 307,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 311,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 353,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 447,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 474,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 474,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 490,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 511,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 517,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 664,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 667,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 667,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 695,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 695,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 709,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 709,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 718,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 718,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 744,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 767,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 767,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 802,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 822,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/catalog-backend/src/stitching/progressTracker.ts",
+   "line": 57,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 399,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 450,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 478,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 478,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 478,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 545,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 573,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 599,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 252,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 252,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast_user_status",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 267,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 408,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 422,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 451,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 454,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 471,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 496,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 515,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast_user_status",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 551,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 564,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 581,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/notifications-backend/migrations"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 261,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 344,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 401,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 463,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 490,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 583,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 607,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 683,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 134,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 185,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 188,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "raw"
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 192,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "orm"
+  },
+  {
+   "file": "plugins/user-settings-backend/src/database/DatabaseUserSettingsStore.ts",
+   "line": 76,
+   "module": "@backstage/plugin-user-settings-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/user-settings-backend/migrations"
+  },
+  {
+   "file": "plugins/user-settings-backend/src/database/DatabaseUserSettingsStore.ts",
+   "line": 137,
+   "module": "@backstage/plugin-user-settings-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/user-settings-backend/migrations"
+  }
+ ],
+ "unresolved_query_sites": 9,
+ "write_sites": [
+  {
+   "file": "packages/backend-defaults/src/entrypoints/auth/plugin/keys/DatabaseKeyStore.ts",
+   "line": 78,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_public_keys__keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/auth/plugin/keys/DatabaseKeyStore.ts",
+   "line": 113,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_public_keys__keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/PluginTaskSchedulerJanitor.ts",
+   "line": 63,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/PluginTaskSchedulerJanitor.ts",
+   "line": 76,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 147,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 172,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 346,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 472,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "packages/backend-defaults/src/entrypoints/scheduler/lib/TaskWorker.ts",
+   "line": 528,
+   "module": "@backstage/backend-defaults",
+   "table": "backstage_backend_tasks__tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/app-backend/src/lib/assets/StaticAssetsStore.ts",
+   "line": 104,
+   "module": "@backstage/plugin-app-backend",
+   "table": "static_assets_cache",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/app-backend/src/lib/assets/StaticAssetsStore.ts",
+   "line": 117,
+   "module": "@backstage/plugin-app-backend",
+   "table": "static_assets_cache",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/app-backend/src/lib/assets/StaticAssetsStore.ts",
+   "line": 166,
+   "module": "@backstage/plugin-app-backend",
+   "table": "static_assets_cache",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 103,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 123,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 127,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 192,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 205,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 214,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OfflineSessionDatabase.ts",
+   "line": 233,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "offline_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 119,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_clients",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 148,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oauth_authorization_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 185,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oauth_authorization_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 205,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oauth_authorization_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 242,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_authorization_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 283,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_authorization_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/OidcDatabase.ts",
+   "line": 303,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "oidc_authorization_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/database/UserInfoDatabase.ts",
+   "line": 39,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "user_info",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/identity/DatabaseKeyStore.ts",
+   "line": 48,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "signing_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/auth-backend/src/identity/DatabaseKeyStore.ts",
+   "line": 66,
+   "module": "@backstage/plugin-auth-backend",
+   "table": "signing_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 55,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 69,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 82,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 97,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 105,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 149,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 164,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 174,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 204,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 205,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 211,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 255,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 263,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 291,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 592,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_marks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 628,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-incremental-ingestion/src/database/IncrementalIngestionDatabaseManager.ts",
+   "line": 634,
+   "module": "@backstage/plugin-catalog-backend-module-incremental-ingestion",
+   "table": "ingestion_mark_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend-module-unprocessed/src/UnprocessedEntitiesModule.ts",
+   "line": 209,
+   "module": "@backstage/plugin-catalog-backend-module-unprocessed",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultCatalogDatabase.ts",
+   "line": 106,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 94,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 130,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 134,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 150,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "relations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 157,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 162,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 185,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 200,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 253,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 409,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProcessingDatabase.ts",
+   "line": 415,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 109,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 123,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 168,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 172,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/DefaultProviderDatabase.ts",
+   "line": 179,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 53,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 57,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/deleteWithEagerPruningOfChildren.ts",
+   "line": 66,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state_references",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/provider/refreshByRefreshKeys.ts",
+   "line": 36,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/refreshState/insertUnprocessedEntity.ts",
+   "line": 43,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/refreshState/updateUnprocessedEntity.ts",
+   "line": 38,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/getDeferredStitchableEntities.ts",
+   "line": 79,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/markDeferredStitchCompleted.ts",
+   "line": 56,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/markDeferredStitchCompleted.ts",
+   "line": 62,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/markForStitching.ts",
+   "line": 59,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/markForStitching.ts",
+   "line": 81,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "stitch_queue",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/performStitching.ts",
+   "line": 225,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "final_entities",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 94,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 94,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 198,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 235,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/stitcher/syncSearchRows.ts",
+   "line": 236,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "search",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/database/operations/util/deleteOrphanedEntities.ts",
+   "line": 76,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 107,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 128,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 235,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 252,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 296,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 494,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 525,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/DefaultLocationStore.ts",
+   "line": 609,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 95,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/providers/GenericScmEventRefreshProvider.ts",
+   "line": 122,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 679,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 689,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/catalog-backend/src/service/DefaultEntitiesCatalog.ts",
+   "line": 728,
+   "module": "@backstage/plugin-catalog-backend",
+   "table": "refresh_state",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 451,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 478,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 566,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 605,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/events-backend/src/service/hub/DatabaseEventBusStore.ts",
+   "line": 609,
+   "module": "@backstage/plugin-events-backend",
+   "table": "event_bus_subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend-module-slack/src/module.ts",
+   "line": 127,
+   "module": "@backstage/plugin-notifications-backend-module-slack",
+   "table": "slack_message_timestamps",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 356,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 362,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 366,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast_user_status",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 490,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 501,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast_user_status",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 647,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/notifications-backend/migrations",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 650,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/notifications-backend/migrations",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 669,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "notification",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/notifications-backend/src/database/DatabaseNotificationsStore.ts",
+   "line": 675,
+   "module": "@backstage/plugin-notifications-backend",
+   "table": "broadcast",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 378,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 414,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 448,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 501,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 526,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 568,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 595,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 694,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 705,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 718,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 744,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 764,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 769,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 790,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "tasks",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/scaffolder-backend/src/scaffolder/tasks/DatabaseTaskStore.ts",
+   "line": 809,
+   "module": "@backstage/plugin-scaffolder-backend",
+   "table": "task_events",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 121,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "raw",
+   "hop": 0
+  },
+  {
+   "file": "plugins/search-backend-module-pg/src/database/DatabaseDocumentStore.ts",
+   "line": 141,
+   "module": "@backstage/plugin-search-backend-module-pg",
+   "table": "documents",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "plugins/user-settings-backend/src/database/DatabaseUserSettingsStore.ts",
+   "line": 172,
+   "module": "@backstage/plugin-user-settings-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/user-settings-backend/migrations",
+   "hop": 0
+  },
+  {
+   "file": "plugins/user-settings-backend/src/database/DatabaseUserSettingsStore.ts",
+   "line": 188,
+   "module": "@backstage/plugin-user-settings-backend",
+   "table": "user_settings",
+   "kind": "orm",
+   "schema_scope": "plugins/user-settings-backend/migrations",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 2,
+ "counts": {
+  "files_scanned": 5144,
+  "files_parsed": 460,
+  "files_skipped_as_test_or_migration": 305,
+  "fk_dropped_table_not_listed": 2,
+  "unresolved_outside_named_modules": 0,
+  "name_not_in_table_list": 9,
+  "ambiguous_table_name": 0,
+  "resolved_through_constant": 40,
+  "links_fk": 12,
+  "links_association-only": 0,
+  "links_polymorphic": 0,
+  "query_sites": 162,
+  "query_sites_in_named_modules": 162,
+  "query_sites_raw": 8,
+  "query_resolved_share": 0.9474,
+  "write_sites": 129,
+  "write_sites_in_named_modules": 129,
+  "write_sites_raw": 5,
+  "write_resolved_share": 0.9847
+ },
+ "script": "scripts/smells_data_strapi_knex.py",
+ "caveats": [
+  "Hop 1 is not implemented: every write site is lexical (hop 0).",
+  "A site is a query site or a write site, never both: a call followed by a write method is a write site only.",
+  "A name written at a site that is not in the table list (a table of an adopter, a common table expression, a temporary or bookkeeping table) is neither emitted nor unresolved; counts.name_not_in_table_list gives the number for data-layer calls.",
+  "An upper-case constant bound to one string literal is read as that literal (same file first, else the single value across the scanned files).",
+  "Unresolved sites are counted in named modules only; the others are in counts.unresolved_outside_named_modules.",
+  "Files under a tests, test, e2e, __tests__, __mocks__, __fixtures__ or migrations directory, .test. and .spec. files, and .d.ts files are not scanned, whether or not the frozen map excludes them.",
+  "Raw SQL: only table names after FROM, JOIN, INTO, UPDATE and DELETE FROM that are in the table list give a site; a keyword followed by an interpolation or a ? binding is unresolved.",
+  "Association level: none exists in this data layer; not applicable. Every link is fk.",
+  "Foreign keys are replayed over the up function of every migration of a set, both branches of a database-engine conditional applied in textual order. A target table is looked up in the same set first, then as the one listed table of that name.",
+  "A table name that two migration sets declare (user_settings) resolves to the set owned by the module of the site and carries a schema_scope key; a site in any other module is unresolved. scripts/smells_data.py keys owners by table name alone and does not read schema_scope.",
+  "Builder handles: a call whose callee is, or ends in, one of client, database, db, dbOrTx, knex, trx, tx. A method form (.from, .table, .into, joins) with an argument that is not a literal is unresolved only when the chain starts at such a handle; otherwise it is not a site.",
+  "A builder kept in a variable and written to later is a query site (no data flow)."
+ ]
+}

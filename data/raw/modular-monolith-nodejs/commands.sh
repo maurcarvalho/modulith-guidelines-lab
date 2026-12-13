@@ -131,3 +131,11 @@ python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_b.py --self-check
 python3.13 scripts/smells_gate_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_typeorm.py --selftest
+python3.13 scripts/smells_data_typeorm.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/data.json
+python3.13 scripts/smells_data.py data/raw/modular-monolith-nodejs/smells   # writes values_data.json (no graph.json, pair rate left empty)
+# mutation check (instrument check; <scratch> is a directory outside the repository)
+python3.13 scripts/smells_data_typeorm.py --mutate workdir/modular-monolith-nodejs <scratch>/mut-mmn
+python3.13 scripts/smells_data_typeorm.py modular-monolith-nodejs --root <scratch>/mut-mmn --out <scratch>/out-mmn

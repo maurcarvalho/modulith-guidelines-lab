@@ -317,6 +317,49 @@ table above after Amendment 5.
   every module or have none, so step 3 assigns owners there only in the
   self-tests and on the corpus.
 
+**Data-ownership instrument on the references (added 2026-12-13).** Nine
+extractors (`scripts/smells_data_<layer>.py`) were run on the references
+before the corpus. Every flagged item was opened in the source.
+
+| Reference | Data layer | DC4 fk | DC4 association-only | DC1 sites | DC5 tables | Reading of the flagged items |
+|---|---|---|---|---|---|---|
+| `modular-monolith-with-ddd` | Entity Framework Core, SQL text | 0 | 0 | 0 of 53 | 0 | none flagged |
+| `booking-modular-monolith` | Entity Framework Core | 0 | 0 | 0 of 14 | 0 | none flagged |
+| `dotnet-starter-kit` | Entity Framework Core | 0 | 0 | 0 of 222 | 0 | none flagged |
+| `evolutionary-architecture`, chapter 4 | Entity Framework Core | 0 | 0 | 0 of 5 | 0 | none flagged |
+| `spring-modulith-with-ddd` | JPA | 0 of 0 | 0 of 0 | 0 of 9 | 0 of 3 | none flagged; every emitted site checked by hand |
+| `modular-monolith-nodejs` | MikroORM | 0 of 3 | 0 of 0 | 0 of 14 | 0 of 9 | none flagged |
+| `modular-monolith-laravel` | Eloquent | 0 of 4 | 1 of 1 | 0 of 10 | 0 of 9 | true: a cart item of the order module declares an association to the product of the inventory module, with no constraint |
+| `railswhey-app` 5C | ActiveRecord | 7 of 13 | 2 of 2 | 11 of 14 | 3 of 10 | all true: associations, finder calls, and saves across account, task, and user |
+| `railswhey-app` 6G | ActiveRecord | 7 of 13 | 3 of 3 | 11 of 14 | 1 of 10 | all true; the one table is written through one hop |
+| `railswhey-app` 7D | ActiveRecord | 0 of 14 | 0 of 2 | 21 of 31 | 6 of 13 | all true under the definition; no link crosses a context after the database split |
+
+- The staged reference moves as its own history says: cross-context links
+  are present while the contexts share a schema and are zero after the split
+  into one database per context. Cross-context reads remain, made by process
+  classes and controllers.
+- Five of the six tables flagged at stage 7D are written by a sign-up process
+  that calls the setup class of each context, one hop away. The rule counts
+  them. Whether an orchestrating process should count as a second writer is a
+  question about the smell definition and is reported with the result.
+- Reader errors found on the references and fixed before the corpus run: a
+  class method whose name starts with `find` read as a finder (ActiveRecord);
+  a file filter that missed persistence classes not named as contexts, and
+  static members read as navigations (Entity Framework Core).
+- Mutation check: each extractor injects one cross-owner association or
+  foreign key, one ORM query, one raw SQL query, and one write into a copy of
+  a reference, and for data layers with no reference into a copy of one
+  corpus repository, comparing only the injected sites. All injected sites
+  were detected: 69 of 69 across 16 copies. Two readers failed the check
+  first and were fixed before the corpus run (Ecto).
+- Two extractors were repaired after a first corpus attempt that produced no
+  output (a crash in the ActiveRecord reader; a counter in the knex reader).
+  Reference outputs were byte-identical before and after.
+- Limits. Django, Doctrine, the Shopware and Magento layers, TypeORM, Strapi,
+  knex, the OFBiz entity engine, YesSql, and Ecto have no reference; their
+  support is the synthetic tests and the mutation check. No recall was
+  measured anywhere.
+
 **Instrument changes made for the references.** New readers for two data layers
 that no corpus repository of the same ecosystem uses (an Entity Framework mapping
 reader and a MikroORM reader), a staged adapter for `railswhey-app`, a pin

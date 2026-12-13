@@ -1,0 +1,7160 @@
+{
+ "repo": "spree/spree",
+ "sha": "3b2a8625f1009f9ff9d12468c039702bf2697baf",
+ "data_layer": "ActiveRecord",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "spree_addresses",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/address.rb",
+   "line": 42
+  },
+  {
+   "from_table": "spree_addresses",
+   "to_table": "spree_states",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/address.rb",
+   "line": 43
+  },
+  {
+   "from_table": "spree_addresses",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/address.rb",
+   "line": 47
+  },
+  {
+   "from_table": "spree_adjustments",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/adjustment.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_adjustments",
+   "to_table": "spree_promotion_actions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/adjustment.rb",
+   "line": 32
+  },
+  {
+   "from_table": "spree_allowed_origins",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/allowed_origin.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_api_keys",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/api_key.rb",
+   "line": 48
+  },
+  {
+   "from_table": "spree_api_keys",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/api_key.rb",
+   "line": 49
+  },
+  {
+   "from_table": "spree_api_keys",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/api_key.rb",
+   "line": 50
+  },
+  {
+   "from_table": "spree_assets",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/asset.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_assets",
+   "to_table": "spree_variant_media",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/asset.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_assets",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/asset.rb",
+   "line": 33
+  },
+  {
+   "from_table": "spree_calculators",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/calculator.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_channels",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_channels",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_channels",
+   "to_table": "spree_order_routing_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 22
+  },
+  {
+   "from_table": "spree_channels",
+   "to_table": "spree_product_publications",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 23
+  },
+  {
+   "from_table": "spree_channels",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 24
+  },
+  {
+   "from_table": "spree_products_taxons",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/classification.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_products_taxons",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/classification.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_addresses",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_states",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_zone_members",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_market_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_countries",
+   "to_table": "spree_markets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/country.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_coupon_codes",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/coupon_code.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_coupon_codes",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/coupon_code.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_credit_cards",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_credit_cards",
+   "to_table": "spree_gateway_customers",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_credit_cards",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_customer_groups",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_group.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_customer_groups",
+   "to_table": "spree_customer_group_users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_group.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_customer_group_users",
+   "to_table": "spree_customer_groups",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_group_user.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_customer_group_users",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/customer_group_user.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_customer_returns",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_return.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_customer_returns",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_return.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_customer_returns",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_return.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_customer_returns",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_return.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_customer_returns",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/customer_return.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_data_feeds",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/data_feed.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_digitals",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/digital.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_digitals",
+   "to_table": "spree_digital_links",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/digital.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_digital_links",
+   "to_table": "spree_digitals",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/digital_link.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_digital_links",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/digital_link.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_exports",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/export.rb",
+   "line": 24
+  },
+  {
+   "from_table": "spree_gateway_customers",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gateway_customer.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_gift_cards",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 45
+  },
+  {
+   "from_table": "spree_gift_cards",
+   "to_table": "spree_gift_card_batches",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 48
+  },
+  {
+   "from_table": "spree_gift_cards",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 50
+  },
+  {
+   "from_table": "spree_gift_cards",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 51
+  },
+  {
+   "from_table": "spree_gift_card_batches",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gift_card_batch.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_gift_card_batches",
+   "to_table": "spree_gift_cards",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/gift_card_batch.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_imports",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/import.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_imports",
+   "to_table": "spree_import_mappings",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/import.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_imports",
+   "to_table": "spree_import_rows",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/import.rb",
+   "line": 23
+  },
+  {
+   "from_table": "spree_import_mappings",
+   "to_table": "spree_imports",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/import_mapping.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_import_rows",
+   "to_table": "spree_imports",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/import_row.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_import_rows",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/import_row.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_integrations",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/integration.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_inventory_units",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_invitations",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_invitations",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_invitations",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_invitations",
+   "to_table": "spree_roles",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_invitations",
+   "to_table": "spree_role_users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 20
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_tax_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_price_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 23
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 24
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 25
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_digital_links",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 26
+  },
+  {
+   "from_table": "spree_line_items",
+   "to_table": "spree_stock_reservations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/line_item.rb",
+   "line": 27
+  },
+  {
+   "from_table": "spree_log_entries",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/log_entry.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_markets",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_markets",
+   "to_table": "spree_market_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_markets",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_markets",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_market_countries",
+   "to_table": "spree_markets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market_country.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_market_countries",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/market_country.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_metafields",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/metafield.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_metafields",
+   "to_table": "spree_metafield_definitions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/metafield.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_metafield_definitions",
+   "to_table": "spree_metafields",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/metafield_definition.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_newsletter_subscribers",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/newsletter_subscriber.rb",
+   "line": 20
+  },
+  {
+   "from_table": "spree_option_types",
+   "to_table": "spree_option_values",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type.rb",
+   "line": 43
+  },
+  {
+   "from_table": "spree_option_types",
+   "to_table": "spree_product_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type.rb",
+   "line": 44
+  },
+  {
+   "from_table": "spree_option_types",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type.rb",
+   "line": 46
+  },
+  {
+   "from_table": "spree_option_types",
+   "to_table": "spree_option_type_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type.rb",
+   "line": 47
+  },
+  {
+   "from_table": "spree_option_types",
+   "to_table": "spree_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type.rb",
+   "line": 48
+  },
+  {
+   "from_table": "spree_option_type_prototypes",
+   "to_table": "spree_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type_prototype.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_option_type_prototypes",
+   "to_table": "spree_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_type_prototype.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_option_values",
+   "to_table": "spree_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value.rb",
+   "line": 27
+  },
+  {
+   "from_table": "spree_option_values",
+   "to_table": "spree_option_value_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_option_values",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_option_values",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_option_value_variants",
+   "to_table": "spree_option_values",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value_variant.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_option_value_variants",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/option_value_variant.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_addresses",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 156
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_addresses",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 162
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 168
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_markets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 169
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_channels",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 170
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 171
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 174
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 175
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 176
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_payment_sessions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 177
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 178
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 179
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_order_cancellations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 180
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_order_approvals",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 181
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 183
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_customer_returns",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 184
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 186
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_stock_reservations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 187
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 188
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 189
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 190
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_refunds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 191
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_adjustments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 192
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_order_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 198
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 199
+  },
+  {
+   "from_table": "spree_orders",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 201
+  },
+  {
+   "from_table": "spree_order_approvals",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_approval.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_order_approvals",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/order_approval.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_order_cancellations",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_cancellation.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_order_cancellations",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/order_cancellation.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_order_promotions",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_promotion.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_order_promotions",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_promotion.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_order_routing_rules",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_routing_rule.rb",
+   "line": 27
+  },
+  {
+   "from_table": "spree_order_routing_rules",
+   "to_table": "spree_channels",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/order_routing_rule.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 33
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 35
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_payment_capture_events",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 36
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_refunds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 37
+  },
+  {
+   "from_table": "spree_payments",
+   "to_table": "spree_payment_sessions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 39
+  },
+  {
+   "from_table": "spree_payment_capture_events",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_capture_event.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_credit_cards",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_payment_sessions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 33
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_payment_setup_sessions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_payment_methods",
+   "to_table": "spree_gateway_customers",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_method.rb",
+   "line": 35
+  },
+  {
+   "from_table": "spree_payment_sessions",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_session.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_payment_sessions",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_session.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_payment_sessions",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_session.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_payment_setup_sessions",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/payment_setup_session.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_payment_setup_sessions",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/payment_setup_session.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_payment_sources",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "fk",
+   "file": "spree/core/app/models/spree/payment_source.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_policies",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/policy.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_prices",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_prices",
+   "to_table": "spree_price_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_prices",
+   "to_table": "spree_price_histories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_price_histories",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_history.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_price_histories",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_history.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_price_lists",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_price_lists",
+   "to_table": "spree_price_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_price_lists",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_price_lists",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_price_lists",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_price_rules",
+   "to_table": "spree_price_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/price_rule.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_product_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 70
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 71
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_products_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 72
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 73
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 74
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_taxonomies",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 75
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_product_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 77
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 78
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 80
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 82
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_tax_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 86
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_shipping_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 87
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 88
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 90
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 95
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 100
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 106
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 108
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 110
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 111
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 112
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 114
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_assets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 119
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_option_value_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 121
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_option_values",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 122
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 124
+  },
+  {
+   "from_table": "spree_products",
+   "to_table": "spree_digitals",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 126
+  },
+  {
+   "from_table": "spree_product_option_types",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_option_type.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_product_option_types",
+   "to_table": "spree_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_option_type.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_product_promotion_rules",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_promotion_rule.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_product_promotion_rules",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_promotion_rule.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_product_publications",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_publication.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_product_publications",
+   "to_table": "spree_channels",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/product_publication.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_promotion_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 35
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_promotion_actions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 37
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_coupon_codes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 39
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_order_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 40
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 41
+  },
+  {
+   "from_table": "spree_promotions",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 42
+  },
+  {
+   "from_table": "spree_promotion_actions",
+   "to_table": "spree_promotion_action_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/actions/create_line_items.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_product_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/rules/product.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/rules/product.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_promotion_rule_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_promotion_rule_users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion/rules/user.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_promotion_actions",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_action.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_promotion_action_line_items",
+   "to_table": "spree_promotion_actions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_action_line_item.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_promotion_action_line_items",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_action_line_item.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_promotion_categories",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_category.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_promotion_rules",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_rule.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_promotion_rule_taxons",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_rule_taxon.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_promotion_rule_taxons",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_rule_taxon.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_promotion_rule_users",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/promotion_rule_user.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_prototypes",
+   "to_table": "spree_option_type_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_prototypes",
+   "to_table": "spree_option_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_prototypes",
+   "to_table": "spree_prototype_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_prototypes",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_prototype_taxons",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype_taxon.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_prototype_taxons",
+   "to_table": "spree_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/prototype_taxon.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_refresh_tokens",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/refresh_token.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_refunds",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/refund.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_refunds",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/refund.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_refunds",
+   "to_table": "spree_refund_reasons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/refund.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_refunds",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/refund.rb",
+   "line": 20
+  },
+  {
+   "from_table": "spree_refund_reasons",
+   "to_table": "spree_refunds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/refund_reason.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_reimbursements",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_reimbursements",
+   "to_table": "spree_customer_returns",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_reimbursements",
+   "to_table": "spree_refunds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_reimbursements",
+   "to_table": "spree_reimbursement_credits",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_reimbursements",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_reimbursement_credits",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement/credit.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_reimbursement_credits",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/reimbursement/credit.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_reimbursement_types",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/reimbursement_type.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_reports",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/report.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_return_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_customer_returns",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_refunds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_return_authorizations",
+   "to_table": "spree_return_authorization_reasons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 22
+  },
+  {
+   "from_table": "spree_return_authorization_reasons",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_authorization_reason.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_customer_returns",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_reimbursements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 32
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 37
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_reimbursement_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 38
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_reimbursement_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 39
+  },
+  {
+   "from_table": "spree_return_items",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 40
+  },
+  {
+   "from_table": "spree_roles",
+   "to_table": "spree_role_users",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/role.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_roles",
+   "to_table": "spree_invitations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/role.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_role_users",
+   "to_table": "spree_roles",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/role_user.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_role_users",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/role_user.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_role_users",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/role_user.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_role_users",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/role_user.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_role_users",
+   "to_table": "spree_invitations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/role_user.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_addresses",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 23
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 24
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 26
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_shipping_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 31
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 32
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 35
+  },
+  {
+   "from_table": "spree_shipments",
+   "to_table": "spree_shipping_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 36
+  },
+  {
+   "from_table": "spree_shipping_categories",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_category.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_shipping_categories",
+   "to_table": "spree_shipping_method_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_category.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_shipping_categories",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_category.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_shipping_method_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 25
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_shipping_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 26
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_shipping_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 27
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_shipping_method_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 32
+  },
+  {
+   "from_table": "spree_shipping_methods",
+   "to_table": "spree_tax_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method.rb",
+   "line": 34
+  },
+  {
+   "from_table": "spree_shipping_method_categories",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method_category.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_shipping_method_categories",
+   "to_table": "spree_shipping_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method_category.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_shipping_method_zones",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method_zone.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_shipping_method_zones",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_method_zone.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_shipping_rates",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_rate.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_shipping_rates",
+   "to_table": "spree_tax_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_rate.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_shipping_rates",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/shipping_rate.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_states",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/state.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_states",
+   "to_table": "spree_addresses",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/state.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_states",
+   "to_table": "spree_zone_members",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/state.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_states",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/state.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_state_changes",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/state_change.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_stock_items",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_stock_items",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_stock_items",
+   "to_table": "spree_stock_movements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_stock_items",
+   "to_table": "spree_stock_reservations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_stock_items",
+   "to_table": "spree_stock_reservations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 24
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 25
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 26
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_stock_movements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 27
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_states",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_stock_locations",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_stock_movements",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_movement.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_stock_movements",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/stock_movement.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_stock_reservations",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_reservation.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_stock_reservations",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_reservation.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_stock_reservations",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_reservation.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_stock_transfers",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/stock_transfer.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_stock_transfers",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_transfer.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_stock_transfers",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/stock_transfer.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 74
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 75
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 76
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 77
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_digital_links",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 78
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_shipments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 79
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 80
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_return_authorizations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 81
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 86
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 88
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_product_publications",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 89
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 90
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 91
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 92
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_price_lists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 93
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 94
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_option_value_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 95
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_customer_returns",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 96
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_store_credits",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 98
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_store_credit_events",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 99
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_taxonomies",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 101
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 102
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 103
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 105
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_wishlists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 107
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_data_feeds",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 109
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 111
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 112
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_reports",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 114
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_exports",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 115
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_integrations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 117
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_gift_cards",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 119
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 121
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_webhook_endpoints",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 123
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_webhook_deliveries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 124
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_channels",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 126
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_order_routing_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 127
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_customer_groups",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 129
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_api_keys",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 131
+  },
+  {
+   "from_table": "spree_stores",
+   "to_table": "spree_allowed_origins",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 132
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": "spree_store_credit_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 23
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": "spree_store_credit_types",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 25
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 26
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": "spree_store_credit_events",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 28
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 29
+  },
+  {
+   "from_table": "spree_store_credits",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 30
+  },
+  {
+   "from_table": "spree_store_credit_events",
+   "to_table": "spree_store_credits",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit_event.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_store_credit_events",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/store_credit_event.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_store_credit_events",
+   "to_table": "spree_payments",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit_event.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_store_credit_events",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit_event.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_store_credit_types",
+   "to_table": "spree_store_credits",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_credit_type.rb",
+   "line": 6
+  },
+  {
+   "from_table": "spree_payment_methods_stores",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_payment_method.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_payment_methods_stores",
+   "to_table": "spree_payment_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_payment_method.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_products_stores",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_product.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_products_stores",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_product.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_promotions_stores",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_promotion.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_promotions_stores",
+   "to_table": "spree_promotions",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/store_promotion.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_tax_categories",
+   "to_table": "spree_tax_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/tax_category.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_tax_categories",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/tax_category.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_tax_categories",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/tax_category.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_tax_rates",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/tax_rate.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_tax_rates",
+   "to_table": "spree_tax_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/tax_rate.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_taxonomies",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 41
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 42
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_products_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 43
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 44
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_prototype_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 46
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_prototypes",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 47
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_promotion_rule_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 49
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_promotion_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 50
+  },
+  {
+   "from_table": "spree_taxons",
+   "to_table": "spree_taxon_rules",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 170
+  },
+  {
+   "from_table": "spree_taxon_rules",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxon_rule.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_taxonomies",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxonomy.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_taxonomies",
+   "to_table": "spree_taxons",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxonomy.rb",
+   "line": 19
+  },
+  {
+   "from_table": "spree_taxonomies",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/taxonomy.rb",
+   "line": 20
+  },
+  {
+   "from_table": "spree_user_identities",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/user_identity.rb",
+   "line": 5
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_tax_categories",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 22
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_inventory_units",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 38
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_line_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 39
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_stock_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 40
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_orders",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 43
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_stock_locations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 45
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_stock_movements",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 46
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_stock_reservations",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 47
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_option_value_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 50
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_option_values",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 51
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 53
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_variant_media",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 55
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_assets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 59
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_assets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 63
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_prices",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 65
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_wished_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 71
+  },
+  {
+   "from_table": "spree_variants",
+   "to_table": "spree_digitals",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 73
+  },
+  {
+   "from_table": "spree_variant_media",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant_media.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_variant_media",
+   "to_table": "spree_assets",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/variant_media.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_webhook_deliveries",
+   "to_table": "spree_webhook_endpoints",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/webhook_delivery.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_webhook_endpoints",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/webhook_endpoint.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_webhook_endpoints",
+   "to_table": "spree_webhook_deliveries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/webhook_endpoint.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_wished_items",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wished_item.rb",
+   "line": 10
+  },
+  {
+   "from_table": "spree_wished_items",
+   "to_table": "spree_wishlists",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wished_item.rb",
+   "line": 11
+  },
+  {
+   "from_table": "spree_wished_items",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wished_item.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_wishlists",
+   "to_table": "spree_stores",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_wishlists",
+   "to_table": "spree_wished_items",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 18
+  },
+  {
+   "from_table": "spree_wishlists",
+   "to_table": "spree_variants",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 20
+  },
+  {
+   "from_table": "spree_wishlists",
+   "to_table": "spree_products",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 21
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_zone_members",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_tax_rates",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 9
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_countries",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 12
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_states",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 13
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_shipping_method_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 16
+  },
+  {
+   "from_table": "spree_zones",
+   "to_table": "spree_shipping_methods",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_zone_members",
+   "to_table": "spree_zones",
+   "polymorphic": false,
+   "level": "association-only",
+   "file": "spree/core/app/models/spree/zone_member.rb",
+   "line": 3
+  },
+  {
+   "from_table": "spree_zone_members",
+   "to_table": null,
+   "level": "association-only",
+   "polymorphic": true,
+   "file": "spree/core/app/models/spree/zone_member.rb",
+   "line": 4
+  },
+  {
+   "from_table": "spree_payment_sources",
+   "to_table": "spree_payment_methods",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20220113052823_create_payment_sources.rb",
+   "line": 7
+  },
+  {
+   "from_table": "spree_payment_sources",
+   "to_table": "spree_users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20220113052823_create_payment_sources.rb",
+   "line": 8
+  },
+  {
+   "from_table": "spree_product_translations",
+   "to_table": "spree_products",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20220706112554_create_product_name_and_description_translations_for_mobility_table_backend.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_taxon_translations",
+   "to_table": "spree_taxons",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20220718100743_create_spree_taxon_name_and_description_translations_for_mobility_table_backend.rb",
+   "line": 17
+  },
+  {
+   "from_table": "spree_option_type_translations",
+   "to_table": "spree_option_types",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20230103144439_create_option_type_translations.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_option_value_translations",
+   "to_table": "spree_option_values",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20230103151034_create_option_value_translations.rb",
+   "line": 15
+  },
+  {
+   "from_table": "spree_taxonomy_translations",
+   "to_table": "spree_taxonomies",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20230117115531_create_taxonomy_translations.rb",
+   "line": 14
+  },
+  {
+   "from_table": "spree_store_translations",
+   "to_table": "spree_stores",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "spree/core/db/migrate/20230210142732_create_store_translations.rb",
+   "line": 22
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "spree/admin/app/controllers/spree/admin/classifications_controller.rb",
+   "line": 13,
+   "module": "admin",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/dashboard_controller.rb",
+   "line": 83,
+   "module": "admin",
+   "table": "spree_line_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/markets_controller.rb",
+   "line": 16,
+   "module": "admin",
+   "table": "spree_market_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/markets_controller.rb",
+   "line": 21,
+   "module": "admin",
+   "table": "spree_market_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/metafields_controller.rb",
+   "line": 8,
+   "module": "admin",
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/orders/customer_returns_controller.rb",
+   "line": 53,
+   "module": "admin",
+   "table": "spree_return_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/products_controller.rb",
+   "line": 131,
+   "module": "admin",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/products_controller.rb",
+   "line": 132,
+   "module": "admin",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/products_controller.rb",
+   "line": 133,
+   "module": "admin",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/products_controller.rb",
+   "line": 134,
+   "module": "admin",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/search_controller.rb",
+   "line": 8,
+   "module": "admin",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/shipping_methods_controller.rb",
+   "line": 17,
+   "module": "admin",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/shipping_methods_controller.rb",
+   "line": 23,
+   "module": "admin",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/shipping_methods_controller.rb",
+   "line": 24,
+   "module": "admin",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/shipping_methods_controller.rb",
+   "line": 26,
+   "module": "admin",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/stores_controller.rb",
+   "line": 59,
+   "module": "admin",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/tax_rates_controller.rb",
+   "line": 16,
+   "module": "admin",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/tax_rates_controller.rb",
+   "line": 17,
+   "module": "admin",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/variants_controller.rb",
+   "line": 68,
+   "module": "admin",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/zones_controller.rb",
+   "line": 19,
+   "module": "admin",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/zones_controller.rb",
+   "line": 25,
+   "module": "admin",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/zones_controller.rb",
+   "line": 26,
+   "module": "admin",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/base_helper.rb",
+   "line": 362,
+   "module": "admin",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/base_helper.rb",
+   "line": 367,
+   "module": "admin",
+   "table": "spree_markets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/base_helper.rb",
+   "line": 372,
+   "module": "admin",
+   "table": "spree_channels",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/base_helper.rb",
+   "line": 382,
+   "module": "admin",
+   "table": "spree_customer_groups",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/base_helper.rb",
+   "line": 384,
+   "module": "admin",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/promotion_rules_helper.rb",
+   "line": 13,
+   "module": "admin",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/promotion_rules_helper.rb",
+   "line": 25,
+   "module": "admin",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/admin/app/helpers/spree/admin/users_helper.rb",
+   "line": 33,
+   "module": "admin",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/concerns/spree/api/v3/admin/role_grant_guard.rb",
+   "line": 37,
+   "module": "api",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/concerns/spree/api/v3/locale_and_currency.rb",
+   "line": 177,
+   "module": "api",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/admin_users_controller.rb",
+   "line": 100,
+   "module": "api",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/categories/products_controller.rb",
+   "line": 91,
+   "module": "api",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/countries_controller.rb",
+   "line": 28,
+   "module": "api",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/customers/store_credits_controller.rb",
+   "line": 17,
+   "module": "api",
+   "table": "spree_store_credit_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/invitations_controller.rb",
+   "line": 58,
+   "module": "api",
+   "table": "spree_invitations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/media_controller.rb",
+   "line": 59,
+   "module": "api",
+   "table": "spree_assets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/media_controller.rb",
+   "line": 62,
+   "module": "api",
+   "table": "spree_assets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/orders/refunds_controller.rb",
+   "line": 42,
+   "module": "api",
+   "table": "spree_refunds",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/auth_controller.rb",
+   "line": 78,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/customers_controller.rb",
+   "line": 102,
+   "module": "api",
+   "table": "spree_newsletter_subscribers",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/markets_controller.rb",
+   "line": 32,
+   "module": "api",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/newsletter_subscribers_controller.rb",
+   "line": 76,
+   "module": "api",
+   "table": "spree_newsletter_subscribers",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/jobs/spree/api_keys/mark_as_used.rb",
+   "line": 7,
+   "module": "api",
+   "table": "spree_api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/jobs/spree/webhook_delivery_job.rb",
+   "line": 17,
+   "module": "api",
+   "table": "spree_webhook_deliveries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/serializers/spree/api/v3/admin/dashboard_analytics_serializer.rb",
+   "line": 99,
+   "module": "api",
+   "table": "spree_line_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/services/spree/api/v3/filters_aggregator.rb",
+   "line": 94,
+   "module": "api",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/services/spree/api/v3/filters_aggregator.rb",
+   "line": 138,
+   "module": "api",
+   "table": "spree_option_value_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/services/spree/api/v3/filters_aggregator.rb",
+   "line": 201,
+   "module": "api",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/services/spree/api/v3/filters_aggregator.rb",
+   "line": 225,
+   "module": "api",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/services/spree/api/v3/filters_aggregator.rb",
+   "line": 242,
+   "module": "api",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/api/app/subscribers/spree/webhook_event_subscriber.rb",
+   "line": 53,
+   "module": "api",
+   "table": "spree_webhook_deliveries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/finders/spree/products/find.rb",
+   "line": 152,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/finders/spree/products/find.rb",
+   "line": 204,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/finders/spree/products/find.rb",
+   "line": 226,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/finders/spree/variants/option_types_finder.rb",
+   "line": 11,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/helpers/spree/addresses_helper.rb",
+   "line": 72,
+   "module": "core",
+   "table": "spree_states",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/helpers/spree/base_helper.rb",
+   "line": 17,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/addresses/geocode_address_job.rb",
+   "line": 9,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/coupon_codes/bulk_generate_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_promotions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/gift_cards/bulk_generate_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_gift_card_batches",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/images/save_from_url_job.rb",
+   "line": 116,
+   "module": "core",
+   "table": "spree_variant_media",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/assign_tags_job.rb",
+   "line": 5,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_categories_job.rb",
+   "line": 10,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_categories_job.rb",
+   "line": 11,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_rows_job.rb",
+   "line": 5,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_rows_job.rb",
+   "line": 13,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/process_group_job.rb",
+   "line": 9,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/process_group_job.rb",
+   "line": 45,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/process_rows_job.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/media/migrate_product_assets_job.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/media/migrate_product_assets_job.rb",
+   "line": 18,
+   "module": "core",
+   "table": "spree_assets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/media/migrate_product_assets_job.rb",
+   "line": 49,
+   "module": "core",
+   "table": "spree_assets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/payments/handle_webhook_job.rb",
+   "line": 11,
+   "module": "core",
+   "table": "spree_payment_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/payments/handle_webhook_job.rb",
+   "line": 12,
+   "module": "core",
+   "table": "spree_payment_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/auto_match_taxons_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/refresh_metrics_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/refresh_metrics_job.rb",
+   "line": 13,
+   "module": "core",
+   "table": "spree_line_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/touch_taxons_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/touch_taxons_job.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_taxonomies",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/search_provider/index_job.rb",
+   "line": 18,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/search_provider/remove_job.rb",
+   "line": 15,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/jobs/spree/variants/touch_job.rb",
+   "line": 5,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/legacy_multi_store_support.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/metafields.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/metafields.rb",
+   "line": 228,
+   "module": "core",
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/metafields.rb",
+   "line": 243,
+   "module": "core",
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 168,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 202,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 214,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 216,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 220,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 238,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 244,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 454,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 455,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 456,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/product_scopes.rb",
+   "line": 457,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/search_indexable.rb",
+   "line": 16,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/search_indexable.rb",
+   "line": 40,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/stores/markets.rb",
+   "line": 66,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/stores/markets.rb",
+   "line": 77,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/user_roles.rb",
+   "line": 21,
+   "module": "core",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/concerns/spree/user_roles.rb",
+   "line": 33,
+   "module": "core",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/address.rb",
+   "line": 37,
+   "module": "core",
+   "table": "spree_states",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 91,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 108,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 143,
+   "module": "core",
+   "table": "spree_channels",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 147,
+   "module": "core",
+   "table": "spree_channels",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 190,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 203,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/current.rb",
+   "line": 66,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/event.rb",
+   "line": 60,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/gateway/bogus.rb",
+   "line": 167,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 153,
+   "module": "core",
+   "table": "spree_gift_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/gift_card_batch.rb",
+   "line": 66,
+   "module": "core",
+   "table": "spree_gift_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 112,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 127,
+   "module": "core",
+   "table": "spree_markets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 133,
+   "module": "core",
+   "table": "spree_markets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/market_country.rb",
+   "line": 32,
+   "module": "core",
+   "table": "spree_market_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/option_value_variant.rb",
+   "line": 10,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 795,
+   "module": "core",
+   "table": "spree_state_changes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 796,
+   "module": "core",
+   "table": "spree_shipping_rates",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 918,
+   "module": "core",
+   "table": "spree_shipping_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 1014,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order/address_book.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order/address_book.rb",
+   "line": 38,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order/address_book.rb",
+   "line": 63,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order/checkout.rb",
+   "line": 268,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order/gift_card.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_store_credits",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/order_routing/rules/minimize_splits.rb",
+   "line": 38,
+   "module": "core",
+   "table": "spree_stock_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/payment_method/store_credit.rb",
+   "line": 86,
+   "module": "core",
+   "table": "spree_store_credit_events",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/payment_method/store_credit.rb",
+   "line": 128,
+   "module": "core",
+   "table": "spree_store_credit_events",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 213,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/price_rules/customer_group_rule.rb",
+   "line": 17,
+   "module": "core",
+   "table": "spree_customer_groups",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/price_rules/customer_group_rule.rb",
+   "line": 24,
+   "module": "core",
+   "table": "spree_customer_group_users",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/price_rules/market_rule.rb",
+   "line": 18,
+   "module": "core",
+   "table": "spree_markets",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 843,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 850,
+   "module": "core",
+   "table": "spree_prototypes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 949,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 104,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion.rb",
+   "line": 386,
+   "module": "core",
+   "table": "spree_promotions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/country.rb",
+   "line": 23,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/country.rb",
+   "line": 52,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/customer_group.rb",
+   "line": 17,
+   "module": "core",
+   "table": "spree_customer_groups",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/customer_group.rb",
+   "line": 24,
+   "module": "core",
+   "table": "spree_customer_group_users",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/option_value.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_option_value_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/option_value.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_option_value_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 79,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 104,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 111,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 116,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion_handler/coupon.rb",
+   "line": 132,
+   "module": "core",
+   "table": "spree_promotion_action_line_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/reports/products_performance.rb",
+   "line": 6,
+   "module": "core",
+   "table": "spree_line_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 194,
+   "module": "core",
+   "table": "spree_stock_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 257,
+   "module": "core",
+   "table": "spree_return_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 267,
+   "module": "core",
+   "table": "spree_return_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item/eligibility_validator/no_reimbursements.rb",
+   "line": 4,
+   "module": "core",
+   "table": "spree_return_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item/exchange_variant_eligibility/same_product.rb",
+   "line": 5,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/search_provider/meilisearch.rb",
+   "line": 211,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/search_provider/meilisearch.rb",
+   "line": 344,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/search_provider/meilisearch.rb",
+   "line": 422,
+   "module": "core",
+   "table": "spree_option_values",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/search_provider/meilisearch.rb",
+   "line": 455,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/stock/package.rb",
+   "line": 74,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/stock/packer.rb",
+   "line": 25,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 108,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 232,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 233,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 326,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 330,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 342,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 346,
+   "module": "core",
+   "table": "spree_zone_members",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 350,
+   "module": "core",
+   "table": "spree_states",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 351,
+   "module": "core",
+   "table": "spree_zone_members",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 356,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 357,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 365,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 384,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 388,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 417,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 418,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store_credit_category.rb",
+   "line": 23,
+   "module": "core",
+   "table": "spree_store_credits",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/store_credit_category.rb",
+   "line": 39,
+   "module": "core",
+   "table": "spree_store_credit_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/tax_category.rb",
+   "line": 23,
+   "module": "core",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/tax_rate.rb",
+   "line": 87,
+   "module": "core",
+   "table": "spree_adjustments",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 113,
+   "module": "core",
+   "table": "spree_taxonomies",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 227,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/taxon.rb",
+   "line": 477,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 138,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 268,
+   "module": "core",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 414,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 789,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 48,
+   "module": "core",
+   "table": "spree_wishlists",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 120,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/models/spree/zone.rb",
+   "line": 122,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/presenters/spree/variant_presenter.rb",
+   "line": 62,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/presenters/spree/variant_presenter.rb",
+   "line": 70,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/addresses/helper.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/cart/associate.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/checkout/select_shipping_method.rb",
+   "line": 21,
+   "module": "core",
+   "table": "spree_shipping_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/checkout/update.rb",
+   "line": 40,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/coupon_codes/bulk_generate.rb",
+   "line": 24,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/coupon_codes/coupon_codes_handler.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/customer.rb",
+   "line": 51,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 127,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 134,
+   "module": "core",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 204,
+   "module": "core",
+   "table": "spree_product_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 208,
+   "module": "core",
+   "table": "spree_product_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 265,
+   "module": "core",
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/newsletter/subscribe.rb",
+   "line": 51,
+   "module": "core",
+   "table": "spree_newsletter_subscribers",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 120,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 136,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 153,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 156,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 179,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/products/auto_match_taxons.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/products/auto_match_taxons.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/products/duplicator.rb",
+   "line": 93,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/products/prepare_nested_attributes.rb",
+   "line": 221,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/sample_data/loader.rb",
+   "line": 57,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/countries.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/countries.rb",
+   "line": 30,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/default_reimbursement_types.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_refund_reasons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/digital_delivery.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/digital_delivery.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/digital_delivery.rb",
+   "line": 10,
+   "module": "core",
+   "table": "spree_shipping_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/payment_methods.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/returns_environment.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_refund_reasons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/returns_environment.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_return_authorization_reasons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/returns_environment.rb",
+   "line": 21,
+   "module": "core",
+   "table": "spree_reimbursement_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/returns_environment.rb",
+   "line": 22,
+   "module": "core",
+   "table": "spree_reimbursement_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/returns_environment.rb",
+   "line": 23,
+   "module": "core",
+   "table": "spree_reimbursement_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/roles.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/shipping_categories.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/shipping_categories.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/states.rb",
+   "line": 12,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/stock_locations.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/store_credit_categories.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_store_credit_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/store_credit_categories.rb",
+   "line": 9,
+   "module": "core",
+   "table": "spree_store_credit_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/store_credit_categories.rb",
+   "line": 10,
+   "module": "core",
+   "table": "spree_store_credit_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/stores.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/tax_categories.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/tax_categories.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_tax_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 9,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 10,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 11,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 12,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 13,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 14,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 15,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 33,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/shipments/create.rb",
+   "line": 29,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/shipments/remove_item.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/extend.rb",
+   "line": 12,
+   "module": "core",
+   "table": "spree_stock_reservations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/release.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_stock_reservations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/reserve.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_stock_items",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/reserve.rb",
+   "line": 101,
+   "module": "core",
+   "table": "spree_stock_reservations",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/add_products.rb",
+   "line": 16,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/add_products.rb",
+   "line": 41,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/add_products.rb",
+   "line": 44,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/regenerate_products.rb",
+   "line": 35,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/regenerate_products.rb",
+   "line": 44,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 24,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 56,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 59,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/config/initializers/spree_store_setup_tasks.rb",
+   "line": 18,
+   "module": "core",
+   "table": "spree_tax_rates",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/markets.rb",
+   "line": 3,
+   "module": null,
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/markets.rb",
+   "line": 4,
+   "module": null,
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/markets.rb",
+   "line": 17,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/markets.rb",
+   "line": 45,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/markets.rb",
+   "line": 50,
+   "module": null,
+   "table": "spree_market_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/metafield_definitions.rb",
+   "line": 2,
+   "module": null,
+   "table": "spree_metafield_definitions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/options.rb",
+   "line": 1,
+   "module": null,
+   "table": "spree_option_types",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 4,
+   "module": null,
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 5,
+   "module": null,
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 13,
+   "module": null,
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 16,
+   "module": null,
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 27,
+   "module": null,
+   "table": "spree_addresses",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 81,
+   "module": null,
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 84,
+   "module": null,
+   "table": "spree_tax_rates",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 101,
+   "module": null,
+   "table": "spree_payment_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 110,
+   "module": null,
+   "table": "spree_credit_cards",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/payment_methods.rb",
+   "line": 1,
+   "module": null,
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/promotions.rb",
+   "line": 1,
+   "module": null,
+   "table": "spree_promotions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/promotions.rb",
+   "line": 8,
+   "module": null,
+   "table": "spree_promotion_actions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 2,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 8,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 9,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 10,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 11,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 12,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 13,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 14,
+   "module": null,
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 15,
+   "module": null,
+   "table": "spree_shipping_categories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 34,
+   "module": null,
+   "table": "spree_shipping_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 55,
+   "module": null,
+   "table": "spree_shipping_methods",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/controller_helpers/order.rb",
+   "line": 69,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 34,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 50,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 83,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 91,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/previews/export_preview.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_exports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/previews/invitation_preview.rb",
+   "line": 41,
+   "module": "core",
+   "table": "spree_roles",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/previews/report_preview.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/spree/core/previews/webhook_preview.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_webhook_endpoints",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 6,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 27,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 28,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 41,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 64,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 67,
+   "module": "core",
+   "table": "spree_product_publications",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 6,
+   "module": "core",
+   "table": "spree_role_users",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 16,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 21,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 29,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/markets.rake",
+   "line": 5,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/markets.rake",
+   "line": 9,
+   "module": "core",
+   "table": "spree_zones",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/markets.rake",
+   "line": 14,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/media.rake",
+   "line": 6,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/media.rake",
+   "line": 12,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/media.rake",
+   "line": 34,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/media.rake",
+   "line": 39,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/price_history.rake",
+   "line": 8,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/price_history.rake",
+   "line": 10,
+   "module": "core",
+   "table": "spree_price_histories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/price_history.rake",
+   "line": 30,
+   "module": "core",
+   "table": "spree_price_histories",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/products.rake",
+   "line": 7,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/products.rake",
+   "line": 26,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/publications.rake",
+   "line": 28,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/publications.rake",
+   "line": 36,
+   "module": "core",
+   "table": "spree_products_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/publications.rake",
+   "line": 48,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/publications.rake",
+   "line": 49,
+   "module": "core",
+   "table": "spree_products_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/role_users.rake",
+   "line": 16,
+   "module": "core",
+   "table": "spree_role_users",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/search.rake",
+   "line": 5,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/single_store_associations.rake",
+   "line": 20,
+   "module": "core",
+   "table": "spree_promotions",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/single_store_associations.rake",
+   "line": 21,
+   "module": "core",
+   "table": "spree_promotions_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/single_store_associations.rake",
+   "line": 42,
+   "module": "core",
+   "table": "spree_payment_methods_stores",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 13,
+   "module": "core",
+   "table": "spree_taxonomies",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 14,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 29,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 30,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 33,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 48,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 65,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/core/lib/tasks/variants.rake",
+   "line": 7,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/app/mailers/spree/order_mailer.rb",
+   "line": 6,
+   "module": "emails",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/app/mailers/spree/order_mailer.rb",
+   "line": 15,
+   "module": "emails",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/app/mailers/spree/order_mailer.rb",
+   "line": 24,
+   "module": "emails",
+   "table": "spree_orders",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/app/mailers/spree/reimbursement_mailer.rb",
+   "line": 6,
+   "module": "emails",
+   "table": "spree_reimbursements",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/app/mailers/spree/shipment_mailer.rb",
+   "line": 7,
+   "module": "emails",
+   "table": "spree_shipments",
+   "kind": "orm"
+  },
+  {
+   "file": "spree/emails/lib/spree/emails/previews/reimbursement_preview.rb",
+   "line": 8,
+   "module": "emails",
+   "table": "spree_reimbursements",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 39,
+ "write_sites": [
+  {
+   "file": "spree/admin/app/controllers/spree/admin/action_text/video_embeds_controller.rb",
+   "line": 14,
+   "module": "admin",
+   "table": "action_text_video_embeds",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/admin/app/controllers/spree/admin/invitations_controller.rb",
+   "line": 39,
+   "module": "admin",
+   "table": "spree_invitations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/auth_controller.rb",
+   "line": 24,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/invitation_acceptances_controller.rb",
+   "line": 37,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/admin/password_resets_controller.rb",
+   "line": 63,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/auth_controller.rb",
+   "line": 78,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/auth_controller.rb",
+   "line": 99,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/customer/password_resets_controller.rb",
+   "line": 62,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/api/app/controllers/spree/api/v3/store/customers_controller.rb",
+   "line": 18,
+   "module": "api",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 1
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/assign_tags_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_rows_job.rb",
+   "line": 56,
+   "module": "core",
+   "table": "spree_import_rows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/create_rows_job.rb",
+   "line": 63,
+   "module": "core",
+   "table": "spree_import_rows",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/imports/process_group_job.rb",
+   "line": 45,
+   "module": "core",
+   "table": "spree_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/media/migrate_product_assets_job.rb",
+   "line": 49,
+   "module": "core",
+   "table": "spree_assets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/media/migrate_product_assets_job.rb",
+   "line": 66,
+   "module": "core",
+   "table": "spree_variant_media",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/touch_taxons_job.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/jobs/spree/products/touch_taxons_job.rb",
+   "line": 8,
+   "module": "core",
+   "table": "spree_taxonomies",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/api_key.rb",
+   "line": 122,
+   "module": "core",
+   "table": "spree_api_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 89,
+   "module": "core",
+   "table": "spree_product_publications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 94,
+   "module": "core",
+   "table": "spree_channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 112,
+   "module": "core",
+   "table": "spree_channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 147,
+   "module": "core",
+   "table": "spree_channels",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 155,
+   "module": "core",
+   "table": "spree_order_routing_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 156,
+   "module": "core",
+   "table": "spree_order_routing_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/channel.rb",
+   "line": 157,
+   "module": "core",
+   "table": "spree_order_routing_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/coupon_code.rb",
+   "line": 30,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/coupon_code.rb",
+   "line": 34,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/credit_card.rb",
+   "line": 204,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/customer_group.rb",
+   "line": 68,
+   "module": "core",
+   "table": "spree_customer_group_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/customer_group.rb",
+   "line": 71,
+   "module": "core",
+   "table": "spree_customer_groups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/customer_group.rb",
+   "line": 89,
+   "module": "core",
+   "table": "spree_customer_groups",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/digital_link.rb",
+   "line": 51,
+   "module": "core",
+   "table": "spree_digital_links",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/digital_link.rb",
+   "line": 58,
+   "module": "core",
+   "table": "spree_digital_links",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/gateway/bogus.rb",
+   "line": 139,
+   "module": "core",
+   "table": "spree_credit_cards",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/gift_card.rb",
+   "line": 162,
+   "module": "core",
+   "table": "spree_gift_cards",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/gift_card_batch.rb",
+   "line": 59,
+   "module": "core",
+   "table": "spree_gift_cards",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 64,
+   "module": "core",
+   "table": "spree_inventory_units",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/inventory_unit.rb",
+   "line": 83,
+   "module": "core",
+   "table": "spree_inventory_units",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 136,
+   "module": "core",
+   "table": "spree_invitations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/invitation.rb",
+   "line": 144,
+   "module": "core",
+   "table": "spree_invitations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/log_entry.rb",
+   "line": 16,
+   "module": "core",
+   "table": "spree_log_entries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/market.rb",
+   "line": 133,
+   "module": "core",
+   "table": "spree_markets",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 566,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 595,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 676,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 679,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 691,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 795,
+   "module": "core",
+   "table": "spree_state_changes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order.rb",
+   "line": 796,
+   "module": "core",
+   "table": "spree_shipping_rates",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/order/address_book.rb",
+   "line": 78,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/payment.rb",
+   "line": 365,
+   "module": "core",
+   "table": "spree_payments",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/price.rb",
+   "line": 193,
+   "module": "core",
+   "table": "spree_price_histories",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 198,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 200,
+   "module": "core",
+   "table": "spree_price_lists",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 220,
+   "module": "core",
+   "table": "spree_price_lists",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/price_list.rb",
+   "line": 275,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 549,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/product.rb",
+   "line": 880,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/product.rb",
+   "line": 102,
+   "module": "core",
+   "table": "spree_product_promotion_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/product.rb",
+   "line": 108,
+   "module": "core",
+   "table": "spree_promotion_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/taxon.rb",
+   "line": 125,
+   "module": "core",
+   "table": "spree_promotion_rule_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/user.rb",
+   "line": 80,
+   "module": "core",
+   "table": "spree_promotion_rule_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/promotion/rules/user.rb",
+   "line": 86,
+   "module": "core",
+   "table": "spree_promotion_rules",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/refresh_token.rb",
+   "line": 23,
+   "module": "core",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/refresh_token.rb",
+   "line": 36,
+   "module": "core",
+   "table": "spree_refresh_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 111,
+   "module": "core",
+   "table": "spree_reimbursements",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/reimbursement.rb",
+   "line": 128,
+   "module": "core",
+   "table": "spree_reimbursements",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/return_authorization.rb",
+   "line": 101,
+   "module": "core",
+   "table": "spree_reimbursements",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 188,
+   "module": "core",
+   "table": "spree_return_items",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/return_item.rb",
+   "line": 201,
+   "module": "core",
+   "table": "spree_stock_movements",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 362,
+   "module": "core",
+   "table": "spree_shipments",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/shipment.rb",
+   "line": 395,
+   "module": "core",
+   "table": "spree_shipments",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_item.rb",
+   "line": 69,
+   "module": "core",
+   "table": "spree_stock_items",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 232,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_location.rb",
+   "line": 233,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/stock_transfer.rb",
+   "line": 53,
+   "module": "core",
+   "table": "spree_stock_transfers",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 236,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 367,
+   "module": "core",
+   "table": "spree_stock_locations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store.rb",
+   "line": 417,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 79,
+   "module": "core",
+   "table": "spree_store_credits",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 110,
+   "module": "core",
+   "table": "spree_store_credits",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/store_credit.rb",
+   "line": 128,
+   "module": "core",
+   "table": "spree_store_credits",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/taxonomy.rb",
+   "line": 43,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/variant.rb",
+   "line": 443,
+   "module": "core",
+   "table": "spree_variants",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/webhook_delivery.rb",
+   "line": 54,
+   "module": "core",
+   "table": "spree_webhook_deliveries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/webhook_endpoint.rb",
+   "line": 104,
+   "module": "core",
+   "table": "spree_webhook_endpoints",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/webhook_endpoint.rb",
+   "line": 110,
+   "module": "core",
+   "table": "spree_webhook_endpoints",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/models/spree/wishlist.rb",
+   "line": 48,
+   "module": "core",
+   "table": "spree_wishlists",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/addresses/create.rb",
+   "line": 20,
+   "module": "core",
+   "table": "spree_addresses",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/cart/associate.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/coupon_codes/bulk_generate.rb",
+   "line": 13,
+   "module": "core",
+   "table": "spree_coupon_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/imports/row_processors/product_variant.rb",
+   "line": 180,
+   "module": "core",
+   "table": "spree_option_types",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 84,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 136,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/prices/bulk_upsert.rb",
+   "line": 197,
+   "module": "core",
+   "table": "spree_prices",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/products/auto_match_taxons.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/products/auto_match_taxons.rb",
+   "line": 33,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/countries.rb",
+   "line": 24,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/countries.rb",
+   "line": 27,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/countries.rb",
+   "line": 30,
+   "module": "core",
+   "table": "spree_countries",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/digital_delivery.rb",
+   "line": 14,
+   "module": "core",
+   "table": "spree_calculators",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/digital_delivery.rb",
+   "line": 16,
+   "module": "core",
+   "table": "spree_shipping_methods",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/states.rb",
+   "line": 59,
+   "module": "core",
+   "table": "spree_states",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/stores.rb",
+   "line": 18,
+   "module": "core",
+   "table": "spree_stores",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/seeds/zones.rb",
+   "line": 48,
+   "module": "core",
+   "table": "spree_zone_members",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/extend.rb",
+   "line": 13,
+   "module": "core",
+   "table": "spree_stock_reservations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/stock_reservations/release.rb",
+   "line": 7,
+   "module": "core",
+   "table": "spree_stock_reservations",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/add_products.rb",
+   "line": 29,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/regenerate_products.rb",
+   "line": 32,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 19,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/app/services/spree/taxons/remove_products.rb",
+   "line": 41,
+   "module": "core",
+   "table": "spree_products_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/options.rb",
+   "line": 4,
+   "module": null,
+   "table": "spree_option_types",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 81,
+   "module": null,
+   "table": "spree_orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 116,
+   "module": null,
+   "table": "spree_credit_cards",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/orders.rb",
+   "line": 131,
+   "module": null,
+   "table": "spree_reimbursements",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 35,
+   "module": null,
+   "table": "spree_calculators",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/db/sample_data/shipping_methods.rb",
+   "line": 60,
+   "module": null,
+   "table": "spree_shipping_methods",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 85,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/spree/core/preferences/store.rb",
+   "line": 92,
+   "module": "core",
+   "table": "spree_preferences",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 74,
+   "module": "core",
+   "table": "spree_product_publications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/channels.rake",
+   "line": 75,
+   "module": "core",
+   "table": "spree_product_publications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 16,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 21,
+   "module": "core",
+   "table": "spree_products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/core.rake",
+   "line": 52,
+   "module": "core",
+   "table": "spree_newsletter_subscribers",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/price_history.rake",
+   "line": 12,
+   "module": "core",
+   "table": "spree_price_histories",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/price_history.rake",
+   "line": 31,
+   "module": "core",
+   "table": "spree_price_histories",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/role_users.rake",
+   "line": 17,
+   "module": "core",
+   "table": "spree_role_users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 15,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "spree/core/lib/tasks/taxons.rake",
+   "line": 34,
+   "module": "core",
+   "table": "spree_taxons",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 364,
+ "counts": {
+  "files_scanned": 1161,
+  "tables": 130,
+  "links": 448,
+  "links_fk": 9,
+  "links_association_only": 397,
+  "links_polymorphic": 42,
+  "foreign_keys_read": 8,
+  "foreign_keys_non_literal": 0,
+  "association_declarations": 477,
+  "association_declarations_without_link": {
+   "declared in a module (concern); the including class is not named": 54,
+   "target class not resolved": 37
+  },
+  "query_sites": 355,
+  "query_sites_orm": 355,
+  "query_sites_raw": 0,
+  "query_sites_orm_listed_methods": 278,
+  "query_sites_in_named_module": 325,
+  "query_sites_under_db": 30,
+  "unresolved_query_sites": 39,
+  "write_sites": 129,
+  "write_sites_hop0": 123,
+  "write_sites_hop1": 6,
+  "write_sites_raw": 0,
+  "write_sites_in_named_module": 123,
+  "write_sites_under_db": 6,
+  "unresolved_write_sites": 364,
+  "unresolved_write_sites_activerecord_only_names": 214,
+  "typed_calls_to_write_methods_not_in_rulebook": 45
+ },
+ "script": "scripts/smells_data_rails.py",
+ "caveats": [
+  "Files read: every .rb and .rake file of the tree outside test and vendor directories (the segments of scripts/smells_gate_rails.py), outside db/*migrate/ and the schema dumps. Seed and sample-data scripts under db/ are not migrations and are read; 30 query sites and 6 write sites sit under a db/ directory. Templates (.erb, .haml, .rabl, .jbuilder) are not read.",
+  "Constants are resolved from the nesting of the innermost class or module to a class of the model index of the gate script; a subclass under single-table inheritance gives the table of its base class. A model whose table is not in the table list gives an unresolved site.",
+  "Query site: a model constant (or self.class inside a model class) directly followed by a finder or relation method, one site per constant. The rulebook names where, find, find_by, joins, includes, pluck, exists?, count; it was read as examples of 'a finder or relation method', and the other methods of ActiveRecord::Querying are matched too. 278 of 355 ORM query sites use one of the eight named methods. A call that starts with a scope, an implicit receiver inside the model (where(...) in a class method or scope body), an association traversal, and the tables named by joins/includes arguments are not sites. find_or_create_by and its family are query sites only. A dynamic finder (find_by_<attribute>) is not matched, because a class method of the same shape cannot be told apart from it.",
+  "Unresolved query site: a model constant whose table is not known, a finder on a receiver that ends in constantize, klass, class or *_class, an interpolated table name in a raw SQL literal, and an execution call whose statement is not a literal at the call.",
+  "Write site: the fifteen methods of the rulebook. 'Typed receiver' was read, for a language without type declarations, as: a model constant through relation and finder methods (Model.where(...).update_all, Model.find(id).destroy, Model.new(...).save); self or the implicit receiver inside the body of a model class (callbacks included); a local or instance variable assigned in the same unit from such a chain (the last assignment in source order, branches not separated). Every other explicit receiver is unresolved, except a constant that is not a model and delete(argument) on an untyped receiver (a collection call). The unresolved write count is an upper bound: update, delete, create, save, destroy and touch also exist on hashes, files and service objects; 214 of 364 unresolved write sites use a name that only ActiveRecord defines. Methods that write and are not in the list of the rulebook (destroy!, update_column, update_columns, update_attribute, insert, upsert, toggle!, decrement!, find_or_create_by, create_or_find_by, first_or_create) are not write sites; 45 such calls have a typed receiver. An implicit write in a module (concern) is unresolved; in a class that is not a model it is not a site.",
+  "One hop is implemented for writes: a call Const.method(...) or Const.new(...).method(...) whose callee is a method written with def in the body of that class or module (def self.x or class << self for the first form) takes the resolved hop-0 write sites of the callee, at the line of the call, with hop 1. Inherited methods, methods made module-level by extend self or module_function, calls on self and calls on variables are not followed.",
+  "Raw SQL literal: the first argument of execute, exec_query, exec_update, exec_delete, exec_insert, select_all, select_one, select_rows, select_value, select_values, find_by_sql, count_by_sql, when it is a string, a heredoc, a concatenation with +, or the first element of an array. Identifiers after FROM and JOIN give query sites; after INTO, UPDATE and DELETE FROM they give write sites. Only the first table of a comma-separated FROM list is read. SQL fragments passed to where, joins, order, Arel.sql and similar builders are not execution calls and are not read.",
+  "Link: one row per association declaration written without a receiver in the body of a model class, and one row per foreign key. Target: class_name (a literal, or Constant.name / Constant.to_s) or the inflected name, looked up from the nesting of the declaring class as ActiveRecord does. A through association is resolved through the declarations of the through class (source or the association name) and links the two entity tables. has_and_belongs_to_many links the two entity tables. An association is 'fk' when a foreign key exists between its two tables in either direction, so a many-to-many link is 'association-only' even where its join table carries foreign keys (those constraints are rows of their own).",
+  "Polymorphic: belongs_to with polymorphic: true and the has_one / has_many side declared with as: are both emitted with polymorphic true and no target table.",
+  "Foreign keys: migrations replayed by file name (no schema dump is kept). In a dump: add_foreign_key lines. In migrations: add_foreign_key, remove_foreign_key, t.references / t.belongs_to / add_reference with foreign_key: true or foreign_key: {to_table:}, t.foreign_key, replayed with drop_table and rename_table; `down` bodies are skipped. 0 foreign-key calls name a table with a non-literal expression and are not read. Foreign keys created by SQL text are not read.",
+  "Association declarations that give no link: declared in a module (concern); the including class is not named: 54; target class not resolved: 37."
+ ]
+}

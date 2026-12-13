@@ -1,0 +1,3221 @@
+{
+ "repo": "plausible/analytics",
+ "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+ "data_layer": "Ecto",
+ "residual": "core",
+ "links": [
+  {
+   "from_table": "funnels",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "extra/lib/plausible/funnel.ex",
+   "line": 45
+  },
+  {
+   "from_table": "funnels",
+   "to_table": "funnel_steps",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "extra/lib/plausible/funnel.ex",
+   "line": 47
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "funnels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "extra/lib/plausible/funnel/step.ex",
+   "line": 13
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "goals",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "extra/lib/plausible/funnel/step.ex",
+   "line": 14
+  },
+  {
+   "from_table": "api_keys",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/api_key.ex",
+   "line": 55
+  },
+  {
+   "from_table": "email_activation_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/email_activation_code.ex",
+   "line": 17
+  },
+  {
+   "from_table": "totp_recovery_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/totp/recovery_code.ex",
+   "line": 19
+  },
+  {
+   "from_table": "users",
+   "to_table": "user_sessions",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/user.ex",
+   "line": 64
+  },
+  {
+   "from_table": "users",
+   "to_table": "api_keys",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/user.ex",
+   "line": 66
+  },
+  {
+   "from_table": "users",
+   "to_table": "google_auth",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/user.ex",
+   "line": 67
+  },
+  {
+   "from_table": "user_sessions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/auth/user_session.ex",
+   "line": 24
+  },
+  {
+   "from_table": "goals",
+   "to_table": "funnels",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "lib/plausible/goal.ex",
+   "line": 27
+  },
+  {
+   "from_table": "goals",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/goal.ex",
+   "line": 35
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/imported/site_import.ex",
+   "line": 27
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/imported/site_import.ex",
+   "line": 28
+  },
+  {
+   "from_table": "plugins_api_tokens",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/plugins/api/token.ex",
+   "line": 29
+  },
+  {
+   "from_table": "shield_rules_country",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/shield/country_rule.ex",
+   "line": 12
+  },
+  {
+   "from_table": "shield_rules_hostname",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/shield/hostname_rule.ex",
+   "line": 12
+  },
+  {
+   "from_table": "shield_rules_ip",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/shield/ip_rule.ex",
+   "line": 12
+  },
+  {
+   "from_table": "shield_rules_page",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/shield/page_rule.ex",
+   "line": 12
+  },
+  {
+   "from_table": "sites",
+   "to_table": "goals",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 45
+  },
+  {
+   "from_table": "sites",
+   "to_table": "goals",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 46
+  },
+  {
+   "from_table": "sites",
+   "to_table": "google_auth",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 47
+  },
+  {
+   "from_table": "sites",
+   "to_table": "weekly_reports",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 48
+  },
+  {
+   "from_table": "sites",
+   "to_table": "monthly_reports",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 49
+  },
+  {
+   "from_table": "sites",
+   "to_table": "site_imports",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site.ex",
+   "line": 66
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/google_auth.ex",
+   "line": 16
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/google_auth.ex",
+   "line": 17
+  },
+  {
+   "from_table": "monthly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/monthly_report.ex",
+   "line": 7
+  },
+  {
+   "from_table": "shared_links",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/shared_link.ex",
+   "line": 11
+  },
+  {
+   "from_table": "spike_notifications",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/traffic_change_notification.ex",
+   "line": 14
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/user_preference.ex",
+   "line": 16
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/user_preference.ex",
+   "line": 17
+  },
+  {
+   "from_table": "weekly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "lib/plausible/site/weekly_report.ex",
+   "line": 7
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190109173917_create_sites.exs",
+   "line": 22
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190109173917_create_sites.exs",
+   "line": 23
+  },
+  {
+   "from_table": "intro_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190213224404_add_intro_emails.exs",
+   "line": 6
+  },
+  {
+   "from_table": "intro_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190219130809_delete_intro_emails_when_user_is_deleted.exs",
+   "line": 6
+  },
+  {
+   "from_table": "intro_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190219130809_delete_intro_emails_when_user_is_deleted.exs",
+   "line": 8
+  },
+  {
+   "from_table": "feedback_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190410095248_add_feedback_emails.exs",
+   "line": 6
+  },
+  {
+   "from_table": "feedback_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190424162903_delete_feedback_emails_when_user_is_deleted.exs",
+   "line": 6
+  },
+  {
+   "from_table": "feedback_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190424162903_delete_feedback_emails_when_user_is_deleted.exs",
+   "line": 8
+  },
+  {
+   "from_table": "subscriptions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190430152923_create_subscriptions.exs",
+   "line": 8
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190718160353_create_google_search_console_integration.exs",
+   "line": 6
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190723141824_associate_google_auth_with_site.exs",
+   "line": 6
+  },
+  {
+   "from_table": "weekly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+   "line": 14
+  },
+  {
+   "from_table": "sent_weekly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+   "line": 27
+  },
+  {
+   "from_table": "monthly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+   "line": 33
+  },
+  {
+   "from_table": "sent_monthly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20190911102027_add_monthly_reports.exs",
+   "line": 40
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200106090739_cascade_google_auth_deletion.exs",
+   "line": 8
+  },
+  {
+   "from_table": "shared_links",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200122150130_add_shared_links.exs",
+   "line": 6
+  },
+  {
+   "from_table": "setup_help_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200320100803_add_setup_emails.exs",
+   "line": 6
+  },
+  {
+   "from_table": "setup_success_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200320100803_add_setup_emails.exs",
+   "line": 11
+  },
+  {
+   "from_table": "create_site_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200323083536_add_create_site_emails.exs",
+   "line": 6
+  },
+  {
+   "from_table": "check_stats_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200323084954_add_check_stats_emails.exs",
+   "line": 6
+  },
+  {
+   "from_table": "setup_help_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200408122329_cascade_setup_emails_deletion.exs",
+   "line": 9
+  },
+  {
+   "from_table": "setup_success_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20200408122329_cascade_setup_emails_deletion.exs",
+   "line": 13
+  },
+  {
+   "from_table": "email_verification_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201130083829_add_email_verification_codes.exs",
+   "line": 7
+  },
+  {
+   "from_table": "spike_notifications",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201208173543_add_spike_notifications.exs",
+   "line": 6
+  },
+  {
+   "from_table": "create_site_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201230085939_delete_email_records_when_user_is_deleted.exs",
+   "line": 6
+  },
+  {
+   "from_table": "create_site_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201230085939_delete_email_records_when_user_is_deleted.exs",
+   "line": 8
+  },
+  {
+   "from_table": "check_stats_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201230085939_delete_email_records_when_user_is_deleted.exs",
+   "line": 12
+  },
+  {
+   "from_table": "check_stats_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20201230085939_delete_email_records_when_user_is_deleted.exs",
+   "line": 14
+  },
+  {
+   "from_table": "spike_notifications",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210115092331_cascade_site_deletion_to_spike_notification.exs",
+   "line": 8
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210128083453_cascade_site_deletion.exs",
+   "line": 8
+  },
+  {
+   "from_table": "api_keys",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210128084657_create_api_keys.exs",
+   "line": 6
+  },
+  {
+   "from_table": "sent_renewal_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210420075623_add_sent_renewal_notifications.exs",
+   "line": 6
+  },
+  {
+   "from_table": "invitations",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210601090924_add_invitations.exs",
+   "line": 7
+  },
+  {
+   "from_table": "invitations",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210601090924_add_invitations.exs",
+   "line": 8
+  },
+  {
+   "from_table": "invitations",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20210629124428_cascade_site_deletion_to_invitations.exs",
+   "line": 8
+  },
+  {
+   "from_table": "enterprise_plans",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20211020093238_add_enterprise_plans.exs",
+   "line": 10
+  },
+  {
+   "from_table": "sent_renewal_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20221228123226_cascade_delete_sent_renewal_notifications.exs",
+   "line": 8
+  },
+  {
+   "from_table": "goals",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230410070312_fixup_goals_sites_assoc.exs",
+   "line": 6
+  },
+  {
+   "from_table": "funnels",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230417095029_init_funnels.exs",
+   "line": 7
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "goals",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230417095029_init_funnels.exs",
+   "line": 12
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "funnels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230417095029_init_funnels.exs",
+   "line": 13
+  },
+  {
+   "from_table": "subscriptions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 8
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 14
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 20
+  },
+  {
+   "from_table": "subscriptions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 28
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 34
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230802081520_cascade_delete_user.exs",
+   "line": 40
+  },
+  {
+   "from_table": "plugins_api_tokens",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20230925072840_plugins_api_tokens.exs",
+   "line": 7
+  },
+  {
+   "from_table": "email_activation_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20231011101825_add_email_activation_codes.exs",
+   "line": 7
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20231109090334_add_site_user_preferences.exs",
+   "line": 7
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20231109090334_add_site_user_preferences.exs",
+   "line": 8
+  },
+  {
+   "from_table": "totp_recovery_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20231115140646_add_totp_user_fields_and_recovery_codes.exs",
+   "line": 13
+  },
+  {
+   "from_table": "sent_accept_traffic_until_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20231219083050_track_accept_traffic_until_notifcations.exs",
+   "line": 6
+  },
+  {
+   "from_table": "shield_rules_ip",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240123085318_add_ip_block_list_table.exs",
+   "line": 7
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240123144308_add_site_imports.exs",
+   "line": 11
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240123144308_add_site_imports.exs",
+   "line": 12
+  },
+  {
+   "from_table": "shield_rules_ip",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240220144655_cascade_delete_ip_rules.exs",
+   "line": 8
+  },
+  {
+   "from_table": "shield_rules_ip",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240220144655_cascade_delete_ip_rules.exs",
+   "line": 16
+  },
+  {
+   "from_table": "shield_rules_country",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240221122626_shield_country_rules.exs",
+   "line": 7
+  },
+  {
+   "from_table": "shield_rules_page",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240307083402_shield_page_rules.exs",
+   "line": 7
+  },
+  {
+   "from_table": "shield_rules_hostname",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240407104659_shield_hostname_rules.exs",
+   "line": 7
+  },
+  {
+   "from_table": "user_sessions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20240822095245_create_user_sessions.exs",
+   "line": 6
+  },
+  {
+   "from_table": "enterprise_plans",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/migrations/20241016065749_cascade_delete_enterprise_plans.exs",
+   "line": 8
+  },
+  {
+   "from_table": "api_keys",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2253
+  },
+  {
+   "from_table": "check_stats_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2261
+  },
+  {
+   "from_table": "create_site_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2269
+  },
+  {
+   "from_table": "email_activation_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2277
+  },
+  {
+   "from_table": "email_verification_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2285
+  },
+  {
+   "from_table": "enterprise_plans",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2293
+  },
+  {
+   "from_table": "feedback_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2301
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "funnels",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2309
+  },
+  {
+   "from_table": "funnel_steps",
+   "to_table": "goals",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2317
+  },
+  {
+   "from_table": "funnels",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2325
+  },
+  {
+   "from_table": "goals",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2333
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2341
+  },
+  {
+   "from_table": "google_auth",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2349
+  },
+  {
+   "from_table": "intro_emails",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2357
+  },
+  {
+   "from_table": "invitations",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2365
+  },
+  {
+   "from_table": "invitations",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2373
+  },
+  {
+   "from_table": "monthly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2381
+  },
+  {
+   "from_table": "plugins_api_tokens",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2389
+  },
+  {
+   "from_table": "sent_accept_traffic_until_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2397
+  },
+  {
+   "from_table": "sent_monthly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2405
+  },
+  {
+   "from_table": "sent_renewal_notifications",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2413
+  },
+  {
+   "from_table": "sent_weekly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2421
+  },
+  {
+   "from_table": "setup_help_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2429
+  },
+  {
+   "from_table": "setup_success_emails",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2437
+  },
+  {
+   "from_table": "shared_links",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2445
+  },
+  {
+   "from_table": "shield_rules_country",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2453
+  },
+  {
+   "from_table": "shield_rules_hostname",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2461
+  },
+  {
+   "from_table": "shield_rules_ip",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2469
+  },
+  {
+   "from_table": "shield_rules_page",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2477
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2485
+  },
+  {
+   "from_table": "site_imports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2493
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2501
+  },
+  {
+   "from_table": "site_memberships",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2509
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2517
+  },
+  {
+   "from_table": "site_user_preferences",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2525
+  },
+  {
+   "from_table": "spike_notifications",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2533
+  },
+  {
+   "from_table": "subscriptions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2541
+  },
+  {
+   "from_table": "totp_recovery_codes",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2549
+  },
+  {
+   "from_table": "user_sessions",
+   "to_table": "users",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2557
+  },
+  {
+   "from_table": "weekly_reports",
+   "to_table": "sites",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "priv/repo/structure.sql",
+   "line": 2565
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "extra/lib/plausible/auth/sso.ex",
+   "line": 356,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/auth/sso.ex",
+   "line": 388,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/auth/sso/domains.ex",
+   "line": 220,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/auth/sso/domains.ex",
+   "line": 227,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/customer_support/resource/site.ex",
+   "line": 59,
+   "module": "customer_support",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/customer_support/resource/user.ex",
+   "line": 13,
+   "module": "customer_support",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/customer_support/resource/user.ex",
+   "line": 24,
+   "module": "customer_support",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/customer_support/resource/user.ex",
+   "line": 38,
+   "module": "customer_support",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/help_scout.ex",
+   "line": 296,
+   "module": "help_scout",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible/stats/sampling_cache.ex",
+   "line": 32,
+   "module": "stats",
+   "table": "ingest_counters",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/controllers/api/external_sites_controller.ex",
+   "line": 334,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/controllers/api/external_sites_controller.ex",
+   "line": 359,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/site/components/rescue_zone.ex",
+   "line": 57,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/site/components/rescue_zone.ex",
+   "line": 77,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/audit.ex",
+   "line": 180,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/audit.ex",
+   "line": 188,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/billing.ex",
+   "line": 269,
+   "module": null,
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/billing.ex",
+   "line": 384,
+   "module": null,
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/user.ex",
+   "line": 110,
+   "module": null,
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/user/components/keys.ex",
+   "line": 45,
+   "module": null,
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "extra/lib/plausible_web/sso/fake_saml_adapter.ex",
+   "line": 32,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/mix/tasks/cancel_subscription.ex",
+   "line": 18,
+   "module": null,
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/mix/tasks/create_free_subscription.ex",
+   "line": 19,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/mix/tasks/pull_sandbox_subscription.ex",
+   "line": 42,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/oban_error_reporter.ex",
+   "line": 46,
+   "module": null,
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/oban_error_reporter.ex",
+   "line": 58,
+   "module": null,
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/annotations/annotations.ex",
+   "line": 201,
+   "module": "annotations",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 127,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 134,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 143,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 248,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 293,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 331,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/email_verification.ex",
+   "line": 18,
+   "module": "auth",
+   "table": "email_activation_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/email_verification.ex",
+   "line": 64,
+   "module": "auth",
+   "table": "email_activation_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/email_verification.ex",
+   "line": 72,
+   "module": "auth",
+   "table": "email_activation_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/totp.ex",
+   "line": 311,
+   "module": "auth",
+   "table": "totp_recovery_codes",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/totp.ex",
+   "line": 367,
+   "module": "auth",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 17,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 27,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 54,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 67,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 113,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 150,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 172,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 192,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 80,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 110,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 132,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 170,
+   "module": "billing",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 261,
+   "module": "billing",
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 278,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/billing/plans.ex",
+   "line": 197,
+   "module": "billing",
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/exports.ex",
+   "line": 194,
+   "module": null,
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/exports.ex",
+   "line": 425,
+   "module": null,
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/exports.ex",
+   "line": 472,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 33,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 156,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 174,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 232,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 268,
+   "module": "goals",
+   "table": "funnels",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 276,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 292,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 327,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 338,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 349,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 360,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 398,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 485,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/google/api.ex",
+   "line": 39,
+   "module": "google",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/imported.ex",
+   "line": 95,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/imported.ex",
+   "line": 102,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/imported.ex",
+   "line": 110,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/imported.ex",
+   "line": 125,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/imported/csv_importer.ex",
+   "line": 63,
+   "module": "imported",
+   "table": "imported_pages",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/shared_links.ex",
+   "line": 14,
+   "module": "plugins",
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/shared_links.ex",
+   "line": 48,
+   "module": "plugins",
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/shared_links.ex",
+   "line": 56,
+   "module": "plugins",
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/tokens.ex",
+   "line": 25,
+   "module": "plugins",
+   "table": "plugins_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/tokens.ex",
+   "line": 42,
+   "module": "plugins",
+   "table": "plugins_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/tokens.ex",
+   "line": 49,
+   "module": "plugins",
+   "table": "plugins_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/plugins/api/tokens.ex",
+   "line": 55,
+   "module": "plugins",
+   "table": "plugins_api_tokens",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/props.ex",
+   "line": 173,
+   "module": null,
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/segments/segments.ex",
+   "line": 289,
+   "module": "segments",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/segments/segments.ex",
+   "line": 357,
+   "module": "segments",
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/session/salts.ex",
+   "line": 29,
+   "module": "session",
+   "table": "salts",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/session/salts.ex",
+   "line": 90,
+   "module": "session",
+   "table": "salts",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/country_rule_cache.ex",
+   "line": 26,
+   "module": "shield",
+   "table": "shield_rules_country",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/country_rule_cache.ex",
+   "line": 31,
+   "module": "shield",
+   "table": "shield_rules_country",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/hostname_rule_cache.ex",
+   "line": 26,
+   "module": "shield",
+   "table": "shield_rules_hostname",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/hostname_rule_cache.ex",
+   "line": 31,
+   "module": "shield",
+   "table": "shield_rules_hostname",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/ip_rule_cache.ex",
+   "line": 26,
+   "module": "shield",
+   "table": "shield_rules_ip",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/ip_rule_cache.ex",
+   "line": 31,
+   "module": "shield",
+   "table": "shield_rules_ip",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/page_rule_cache.ex",
+   "line": 26,
+   "module": "shield",
+   "table": "shield_rules_page",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/shield/page_rule_cache.ex",
+   "line": 31,
+   "module": "shield",
+   "table": "shield_rules_page",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/site/removal.ex",
+   "line": 17,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 73,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 83,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 110,
+   "module": "site",
+   "table": "site_user_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 140,
+   "module": "site",
+   "table": "site_user_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 483,
+   "module": "site",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 525,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites/index.ex",
+   "line": 305,
+   "module": "site",
+   "table": "sessions_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/sites/index.ex",
+   "line": 340,
+   "module": "site",
+   "table": "site_user_preferences",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/base.ex",
+   "line": 31,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/base.ex",
+   "line": 44,
+   "module": "stats",
+   "table": "sessions_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 20,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 39,
+   "module": "stats",
+   "table": "imported_visitors",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 48,
+   "module": "stats",
+   "table": "imported_visitors",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 62,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 116,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 168,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/clickhouse.ex",
+   "line": 201,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/current_visitors.ex",
+   "line": 13,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/goal_suggestions.ex",
+   "line": 69,
+   "module": "stats",
+   "table": "imported_custom_events",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/legacy/time_on_page.ex",
+   "line": 163,
+   "module": "stats",
+   "table": "imported_pages",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/sql/query_builder.ex",
+   "line": 36,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/sql/query_builder.ex",
+   "line": 57,
+   "module": "stats",
+   "table": "sessions_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/sql/query_builder.ex",
+   "line": 79,
+   "module": "stats",
+   "table": "sessions_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/sql/query_builder.ex",
+   "line": 112,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/stats/sql/where_builder.ex",
+   "line": 148,
+   "module": "stats",
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams.ex",
+   "line": 215,
+   "module": "teams",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams.ex",
+   "line": 217,
+   "module": "teams",
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams.ex",
+   "line": 317,
+   "module": "teams",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 99,
+   "module": "teams",
+   "table": "enterprise_plans",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 489,
+   "module": "teams",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 545,
+   "module": "teams",
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 564,
+   "module": "teams",
+   "table": "api_keys",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 592,
+   "module": "teams",
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 597,
+   "module": "teams",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 600,
+   "module": "teams",
+   "table": "funnels",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 603,
+   "module": "teams",
+   "table": "goals",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 707,
+   "module": "teams",
+   "table": "subscriptions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/memberships.ex",
+   "line": 50,
+   "module": "teams",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/memberships.ex",
+   "line": 87,
+   "module": "teams",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/users.ex",
+   "line": 92,
+   "module": "teams",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/teams/users.ex",
+   "line": 147,
+   "module": "teams",
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/users.ex",
+   "line": 37,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible/users.ex",
+   "line": 46,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_release.ex",
+   "line": 22,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site/membership_controller.ex",
+   "line": 139,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 178,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 179,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 181,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 183,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 358,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 368,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 380,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 412,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 422,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 434,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 478,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 495,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 508,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 523,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/stats_controller.ex",
+   "line": 169,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/stats_controller.ex",
+   "line": 228,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/stats_controller.ex",
+   "line": 248,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 7,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 8,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 29,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 30,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/change_domain/form.ex",
+   "line": 73,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/csv_export.ex",
+   "line": 23,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/csv_import.ex",
+   "line": 52,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/reset_password_form.ex",
+   "line": 14,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/shared_link_settings.ex",
+   "line": 23,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/shared_link_settings.ex",
+   "line": 192,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/shared_link_settings.ex",
+   "line": 209,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/live/shared_link_settings.ex",
+   "line": 234,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/plugs/authorize_public_api.ex",
+   "line": 245,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/plugs/authorize_site_access.ex",
+   "line": 177,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/plugs/authorize_site_access.ex",
+   "line": 205,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/plausible_web/two_factor/session.ex",
+   "line": 35,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/accept_traffic_until_notification.ex",
+   "line": 28,
+   "module": null,
+   "table": "sent_accept_traffic_until_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/accept_traffic_until_notification.ex",
+   "line": 85,
+   "module": null,
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/clean_user_sessions.ex",
+   "line": 21,
+   "module": null,
+   "table": "user_sessions",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/export_analytics.ex",
+   "line": 32,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/import_analytics.ex",
+   "line": 23,
+   "module": null,
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/local_import_analytics_cleaner.ex",
+   "line": 30,
+   "module": null,
+   "table": "site_imports",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/notify_annual_renewal.ex",
+   "line": 19,
+   "module": null,
+   "table": "sent_renewal_notifications",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/notify_exported_analytics.ex",
+   "line": 17,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/notify_exported_analytics.ex",
+   "line": 21,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/schedule_email_reports.ex",
+   "line": 30,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/schedule_email_reports.ex",
+   "line": 71,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/send_check_stats_emails.ex",
+   "line": 8,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/send_email_report.ex",
+   "line": 18,
+   "module": null,
+   "table": "sites",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/send_site_setup_emails.ex",
+   "line": 20,
+   "module": null,
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/send_site_setup_emails.ex",
+   "line": 30,
+   "module": null,
+   "table": "create_site_emails",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/set_legacy_time_on_page_cutoff.ex",
+   "line": 51,
+   "module": null,
+   "table": "events_v2",
+   "kind": "orm"
+  },
+  {
+   "file": "lib/workers/traffic_change_notifier.ex",
+   "line": 21,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 182,
+ "write_sites": [
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/site/components/overview.ex",
+   "line": 84,
+   "module": null,
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team.ex",
+   "line": 58,
+   "module": null,
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/billing.ex",
+   "line": 307,
+   "module": null,
+   "table": "enterprise_plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/team/components/billing.ex",
+   "line": 330,
+   "module": null,
+   "table": "enterprise_plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "extra/lib/plausible_web/live/customer_support/user/components/overview.ex",
+   "line": 113,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/mix/tasks/cancel_subscription.ex",
+   "line": 20,
+   "module": null,
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/mix/tasks/create_free_subscription.ex",
+   "line": 24,
+   "module": null,
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/mix/tasks/pull_sandbox_subscription.ex",
+   "line": 59,
+   "module": null,
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 275,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 287,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/auth.ex",
+   "line": 295,
+   "module": "auth",
+   "table": "api_keys",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/email_verification.ex",
+   "line": 29,
+   "module": "auth",
+   "table": "email_activation_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/email_verification.ex",
+   "line": 64,
+   "module": "auth",
+   "table": "email_activation_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/totp.ex",
+   "line": 243,
+   "module": "auth",
+   "table": "totp_recovery_codes",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 66,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 145,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 150,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 162,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 171,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/auth/user_sessions.ex",
+   "line": 201,
+   "module": "auth",
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 63,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 102,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 119,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/billing/billing.ex",
+   "line": 147,
+   "module": "billing",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/billing/feature.ex",
+   "line": 157,
+   "module": "billing",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 95,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 331,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 342,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 353,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 364,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/goals/goals.ex",
+   "line": 386,
+   "module": "goals",
+   "table": "goals",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/imported.ex",
+   "line": 125,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/imported/importer.ex",
+   "line": 141,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/imported/importer.ex",
+   "line": 173,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/imported/importer.ex",
+   "line": 191,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/imported/importer.ex",
+   "line": 255,
+   "module": "imported",
+   "table": "site_imports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/ingestion/counters.ex",
+   "line": 83,
+   "module": "ingestion",
+   "table": "ingest_counters",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/plugins/api/tokens.ex",
+   "line": 42,
+   "module": "plugins",
+   "table": "plugins_api_tokens",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/session/salts.ex",
+   "line": 82,
+   "module": "session",
+   "table": "salts",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/session/salts.ex",
+   "line": 90,
+   "module": "session",
+   "table": "salts",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/site/domain.ex",
+   "line": 60,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/site/removal.ex",
+   "line": 17,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 136,
+   "module": "site",
+   "table": "site_user_preferences",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 329,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 387,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 409,
+   "module": "site",
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 441,
+   "module": "site",
+   "table": "shared_links",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/sites.ex",
+   "line": 453,
+   "module": "site",
+   "table": "shared_links",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/teams.ex",
+   "line": 215,
+   "module": "teams",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/teams.ex",
+   "line": 217,
+   "module": "teams",
+   "table": "enterprise_plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/teams/billing.ex",
+   "line": 81,
+   "module": "teams",
+   "table": "subscriptions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/users.ex",
+   "line": 39,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible/users.ex",
+   "line": 47,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_release.ex",
+   "line": 192,
+   "module": null,
+   "table": "plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_release.ex",
+   "line": 220,
+   "module": null,
+   "table": "plans",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/auth_controller.ex",
+   "line": 726,
+   "module": null,
+   "table": "google_auth",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/settings_controller.ex",
+   "line": 248,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/settings_controller.ex",
+   "line": 262,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/settings_controller.ex",
+   "line": 294,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/settings_controller.ex",
+   "line": 319,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/settings_controller.ex",
+   "line": 401,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 254,
+   "module": null,
+   "table": "google_auth",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 278,
+   "module": null,
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 321,
+   "module": null,
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 332,
+   "module": null,
+   "table": "sites",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 347,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 358,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 370,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 382,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 401,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 412,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 424,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 436,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 459,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 477,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 498,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 510,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/site_controller.ex",
+   "line": 525,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 13,
+   "module": null,
+   "table": "weekly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/controllers/unsubscribe_controller.ex",
+   "line": 35,
+   "module": null,
+   "table": "monthly_reports",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/live/reset_password_form.ex",
+   "line": 87,
+   "module": null,
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/plausible_web/live/shared_link_settings.ex",
+   "line": 208,
+   "module": null,
+   "table": "shared_links",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/accept_traffic_until_notification.ex",
+   "line": 92,
+   "module": null,
+   "table": "sent_accept_traffic_until_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/clean_user_sessions.ex",
+   "line": 20,
+   "module": null,
+   "table": "user_sessions",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/notify_annual_renewal.ex",
+   "line": 65,
+   "module": null,
+   "table": "sent_renewal_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/send_check_stats_emails.ex",
+   "line": 48,
+   "module": null,
+   "table": "check_stats_emails",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/send_site_setup_emails.ex",
+   "line": 86,
+   "module": null,
+   "table": "create_site_emails",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/send_site_setup_emails.ex",
+   "line": 100,
+   "module": null,
+   "table": "setup_success_emails",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/send_site_setup_emails.ex",
+   "line": 114,
+   "module": null,
+   "table": "setup_help_emails",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/traffic_change_notifier.ex",
+   "line": 67,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "lib/workers/traffic_change_notifier.ex",
+   "line": 77,
+   "module": null,
+   "table": "spike_notifications",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 92,
+ "counts": {
+  "files_scanned": 562,
+  "foreign_keys_with_an_end_outside_the_table_list": 41,
+  "links_with_an_end_outside_the_table_list": 44,
+  "through_associations_not_counted": 6,
+  "unresolved_sites_outside_named_modules": 52,
+  "links_fk": 137,
+  "links_association_only": 1,
+  "query_sites": 191,
+  "write_sites": 91,
+  "query_sites_in_named_modules": 117,
+  "write_sites_in_named_modules": 43,
+  "unresolved_query_sites_by_reason": {
+   "no-sql-literal": 1,
+   "not-in-table-list": 108,
+   "query-not-built-in-the-unit": 69,
+   "source-is-not-a-schema-module": 4
+  },
+  "unresolved_write_sites_by_reason": {
+   "not-in-table-list": 45,
+   "query-not-built-in-the-unit": 10,
+   "struct-or-schema-not-named-in-the-unit": 37
+  }
+ },
+ "script": "scripts/smells_data_dotnet_elixir.py",
+ "caveats": [
+  "Sites are emitted for every file inside the frozen map that is not a test, generated, vendored, or migration file; `module` is null for a file of the residual. Test, generated, vendored, and migration files are recognized by path: a directory named test(s), spec(s), migration(s), data_migration(s), node_modules, vendor, deps, obj, bin, or wwwroot; a directory whose name has the word Test or Tests; a file named *Test(s).cs, *Migration(s).cs, *ModelSnapshot.cs, *.Designer.cs, *.g.cs, *_test.exs, or data_migration.ex. One-off data migration modules are read as migrations.",
+  "Unresolved sites are counted only in files of named modules, the population of the resolved share; counts.unresolved_sites_outside_named_modules holds the others. A site whose table is named but is not in the table list of the gate (a view, a table the list does not hold) is unresolved with reason not-in-table-list.",
+  "Raw SQL literal: the first argument of an execution call, read when it is a string literal, a concatenation of literals, or a name assigned from literals in the same unit (C#: else a field of the same class; Elixir: else a module attribute). This reads `a string literal passed to an execution call` as including a local name bound to the literal in the same unit. Every FROM and JOIN identifier is one query site and every INTO, UPDATE, and DELETE FROM identifier one write site, once per call and table. Names of common table expressions, table functions, and the keyword after FOR UPDATE or DO UPDATE are skipped. A comma-separated table list after FROM gives its first table only; a column after `EXTRACT(... FROM` or `IS DISTINCT FROM` is read as an identifier and is unresolved unless it is a table name. A call with no readable literal is one unresolved site (a write for Execute calls other than ExecuteScalar and ExecuteReader, else a query).",
+  "One hop is not implemented: every write site has hop 0. A write that a unit makes through a function of another module is attributed to the file that holds the write call.",
+  "No association form of these three data layers is polymorphic; no polymorphic link is emitted.",
+  "Query site: `from x in Schema` and `from x in \"table\"` (keyword and macro form), and Repo.get, get!, get_by, get_by!, all, one, one!, exists?, aggregate on a module whose name ends in Repo, with the schema as first or piped argument, or a query built from a schema in the same unit through pipes, Ecto.Query functions, and local names. A Repo read of a query built with `from` in the same unit adds no site, because the `from` is the site. A `from` over a local name, a function result, a subquery, or an association is a continuation and not a site. Joins (`join: y in Schema`) are not in the rulebook row and are not read. Repo.preload, reload, stream, and the project's own Repo functions are not read.",
+  "Write site: Repo.insert, update, delete, insert_or_update (and ! forms) where the argument, in the same unit, is or pipes from a struct literal, a call on a schema module, or a name matched to one of those (including a `%Schema{} = name` pattern in the function head); insert_all, update_all, delete_all with a schema, a table string, or a query built in the same unit. Ecto.Multi operations and the project's audited Repo wrappers are not in the row and are not read.",
+  "Raw SQL: Repo.query, Repo.query!, and Ecto.Adapters.SQL.query(!) with the SQL as second argument.",
+  "Schema modules are found by `schema \"table\"` inside `defmodule`; aliases are read per file (alias A.B, alias A.{B, C}, alias A.B, as: C, nested modules, __MODULE__), without scope.",
+  "Association: belongs_to, has_one, has_many, many_to_many with a schema module as second argument, inside a schema block; `through:` associations declare no new link and are counted in counts only. A many_to_many link joins the two schema tables.",
+  "Database foreign key: constraints of the structure dumps and `references(:t)` under `create table` or `alter table` in migrations, both read (`or` in the row is read as a union because the dumps are older than the migrations). Dropped constraints are not replayed."
+ ]
+}

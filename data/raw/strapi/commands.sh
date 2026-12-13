@@ -197,3 +197,12 @@ python3.13 scripts/smells_gate_tsjs_b.py strapi   # writes data/raw/strapi/smell
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_b.py --self-check
 python3.13 scripts/smells_gate_tsjs_b.py strapi   # writes data/raw/strapi/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_strapi_knex.py --selftest
+# mutation check on a copy outside workdir/ (<scratch> is a temporary directory)
+# python3.13 scripts/smells_data_strapi_knex.py --mutate workdir/strapi <scratch>/mut_sk_strapi
+# python3.13 scripts/smells_data_strapi_knex.py strapi --tree <scratch>/mut_sk_strapi
+python3.13 scripts/smells_data_strapi_knex.py strapi   # writes data/raw/strapi/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/strapi/smells data/raw/strapi/graph.json

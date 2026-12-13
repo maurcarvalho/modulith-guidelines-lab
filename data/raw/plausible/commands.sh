@@ -169,3 +169,11 @@ python3.13 scripts/smells_gate_dotnet_elixir.py plausible
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py plausible
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+# mutation check on a copy outside the repository (<scratch> is a temporary directory); only the injected sites are compared
+python3.13 scripts/smells_data_dotnet_elixir.py --mutate workdir/plausible <scratch>/mut_plausible
+python3.13 scripts/smells_data_dotnet_elixir.py plausible
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/plausible/smells data/raw/plausible/graph.json

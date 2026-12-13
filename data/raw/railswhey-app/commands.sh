@@ -126,3 +126,15 @@ python3.13 scripts/smells_gate_rails.py --selftest
 for s in $(cut -d- -f1 data/raw/railswhey-app/stages.txt); do
   python3.13 scripts/smells_gate_rails.py railswhey-app "$s"
 done
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_rails.py --selftest
+for s in 5C 6G 7D; do
+  python3.13 scripts/smells_data_rails.py railswhey-app "$s"
+  python3.13 scripts/smells_data.py "data/raw/railswhey-app/$s/smells" "data/raw/railswhey-app/$s/graph.json"
+done
+# mutation check (instrument check; trees live outside the repository, $T is a scratch directory)
+# git -C workdir/railswhey-app archive 2c10b67abbe7c47805df517dfda1c6630f7b536e | tar -x -C "$T/src-5C"
+# git -C workdir/railswhey-app archive 8729e33504c722ffb4dd73cb40bcbb66faf87356 | tar -x -C "$T/src-7D"
+# python3.13 scripts/smells_data_rails.py railswhey-app 5C --mutate "$T/src-5C" "$T/dst-5C"
+# python3.13 scripts/smells_data_rails.py railswhey-app 7D --mutate "$T/src-7D" "$T/dst-7D"

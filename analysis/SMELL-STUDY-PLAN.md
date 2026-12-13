@@ -554,4 +554,15 @@ Append-only. Any departure from this plan is logged here with date and reason.
       narrow reading the data family has 13 repositories; the one that enters
       only under the full reading is backstage. Dominant owners among the 14:
       n8n, ofbiz-framework, solidus, spree, wagtail.
+- 2026-12-13, after the data-ownership instrument ran and before the write-up.
+  31. Data family (DC4, DC1, DC5) measured on the 14 eligible repositories.
+      Calibration and the mutation check are in `analysis/CALIBRATION.md`; the
+      readings made while building the nine extractors are Amendment 10 of
+      the rulebook. Departures from this plan: (a) the extractor agents'
+      work was interrupted once by a usage limit and resumed; steps 1 to 3
+      were repeated where outputs had been lost; (b) one hop for DC5 exists
+      in two extractors only; (c) the transaction scopes of DC3 were not
+      extracted; (d) the public timestamp deposit is still not made, so the
+      ordering evidence for this run is the local commit history after the
+      public push of `995247d`.
 

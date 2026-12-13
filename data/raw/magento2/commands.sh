@@ -211,3 +211,11 @@ python3.13 scripts/smells_gate_php.py magento2   # -> data/raw/magento2/smells/g
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_php.py --selftest
 python3.13 scripts/smells_gate_php.py magento2   # -> data/raw/magento2/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_magento.py --selftest
+# mutation check on a copy outside the repository (<scratch> is any directory outside workdir/)
+python3.13 scripts/smells_data_magento.py --mutate workdir/magento2 <scratch>/mutated/magento2
+python3.13 scripts/smells_data_magento.py magento2   # -> data/raw/magento2/smells/data.json
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/magento2/smells data/raw/magento2/graph.json

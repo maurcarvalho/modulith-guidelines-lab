@@ -137,3 +137,11 @@ python3.13 scripts/smells_gate_dotnet_elixir.py orchardcore
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py orchardcore
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+# mutation check on a copy outside the repository (<scratch> is a temporary directory); only the injected sites are compared
+python3.13 scripts/smells_data_dotnet_elixir.py --mutate workdir/orchardcore <scratch>/mut_orchardcore
+python3.13 scripts/smells_data_dotnet_elixir.py orchardcore
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/orchardcore/smells data/raw/orchardcore/graph.json

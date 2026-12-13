@@ -1,0 +1,229 @@
+{
+ "repo": "avosalmon/modular-monolith-laravel",
+ "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+ "data_layer": "Eloquent",
+ "residual": "Common",
+ "links": [
+  {
+   "from_table": "carts",
+   "to_table": "cart_items",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/Cart.php",
+   "line": 28
+  },
+  {
+   "from_table": "cart_items",
+   "to_table": "carts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/CartItem.php",
+   "line": 40
+  },
+  {
+   "from_table": "cart_items",
+   "to_table": "products",
+   "level": "association-only",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/CartItem.php",
+   "line": 45
+  },
+  {
+   "from_table": "orders",
+   "to_table": "order_lines",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/Order.php",
+   "line": 41
+  },
+  {
+   "from_table": "order_histories",
+   "to_table": "orders",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/OrderHistory.php",
+   "line": 13
+  },
+  {
+   "from_table": "order_histories",
+   "to_table": "order_statuses",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/OrderHistory.php",
+   "line": 18
+  },
+  {
+   "from_table": "order_lines",
+   "to_table": "orders",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Domain/Models/OrderLine.php",
+   "line": 26
+  },
+  {
+   "from_table": "cart_items",
+   "to_table": "carts",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Infrastructure/Database/Migrations/2022_01_16_072128_create_cart_items_table.php",
+   "line": 18
+  },
+  {
+   "from_table": "order_lines",
+   "to_table": "orders",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Infrastructure/Database/Migrations/2022_01_16_072812_create_order_lines_table.php",
+   "line": 18
+  },
+  {
+   "from_table": "order_histories",
+   "to_table": "orders",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Infrastructure/Database/Migrations/2022_01_16_073258_create_order_histories_table.php",
+   "line": 18
+  },
+  {
+   "from_table": "order_histories",
+   "to_table": "order_statuses",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Order/Infrastructure/Database/Migrations/2022_01_16_073258_create_order_histories_table.php",
+   "line": 19
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/Inventory/Application/Http/Controllers/ProductController.php",
+   "line": 22,
+   "module": "Inventory",
+   "table": "products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Inventory/Infrastructure/Database/Seeders/ProductSeeder.php",
+   "line": 17,
+   "module": "Inventory",
+   "table": "products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Inventory/Infrastructure/Services/ProductService.php",
+   "line": 29,
+   "module": "Inventory",
+   "table": "products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Inventory/Infrastructure/Services/ProductService.php",
+   "line": 56,
+   "module": "Inventory",
+   "table": "products",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Application/Http/Controllers/OrderController.php",
+   "line": 42,
+   "module": "Order",
+   "table": "carts",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Domain/Models/Order.php",
+   "line": 64,
+   "module": "Order",
+   "table": "tax_rates",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Domain/Models/TaxRate.php",
+   "line": 47,
+   "module": "Order",
+   "table": "tax_rates",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Infrastructure/Database/Factories/CartItemFactory.php",
+   "line": 28,
+   "module": "Order",
+   "table": "carts",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Infrastructure/Database/Seeders/OrderSeeder.php",
+   "line": 20,
+   "module": "Order",
+   "table": "users",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Infrastructure/Database/Seeders/OrderSeeder.php",
+   "line": 22,
+   "module": "Order",
+   "table": "orders",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Order/Providers/RouteServiceProvider.php",
+   "line": 21,
+   "module": "Order",
+   "table": "orders",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 0,
+ "write_sites": [
+  {
+   "file": "src/Inventory/Infrastructure/Database/Seeders/ProductSeeder.php",
+   "line": 17,
+   "module": "Inventory",
+   "table": "products",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Order/Domain/Models/Order.php",
+   "line": 67,
+   "module": "Order",
+   "table": "orders",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Order/Infrastructure/Database/Seeders/OrderSeeder.php",
+   "line": 20,
+   "module": "Order",
+   "table": "users",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Order/Infrastructure/Database/Seeders/OrderSeeder.php",
+   "line": 22,
+   "module": "Order",
+   "table": "orders",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 0,
+ "counts": {
+  "files_scanned": 75,
+  "mapping_files": 0,
+  "migration_files": 16,
+  "tables_in_list": 10
+ },
+ "script": "scripts/smells_data_php_orm.py",
+ "caveats": [
+  "Hop 1 is not implemented: every write site is in the unit itself (hop 0). No call is resolved to a callee.",
+  "Sites are not emitted for files the module map excludes, for files under a test, spec, or fixture directory (the path pattern of the gate script), or for migration files. Seeder, factory, and sample-data loader classes inside a module are neither and are scanned.",
+  "Declared types (Common terms, Resolution): a parameter type of the unit or of a closure inside it, a typed property, a constructor parameter that is promoted or carries the property's name, a local assigned from `new X`, and a docblock @param or @var type, including the generic parameter of a repository type. A variable assigned from a call is untyped, so a write on it is unresolved.",
+  "Unresolved counts cover files in named modules only, so they are comparable with the emitted sites; the counts for files outside named modules are in counts.",
+  "kind is raw only for a raw SQL literal passed to an execution call. A builder call with a table literal (from, join, insert, update, delete, DB::table) goes through the data layer and is tagged orm.",
+  "Raw SQL: the first table after FROM, JOIN, INTO, UPDATE, and DELETE FROM is matched against the table list; a table that is not in the list is no site; an interpolated name is unresolved; an execution call whose statement is no literal at all (a variable) is one unresolved query site. The generic names query, exec, and prepare are read only when an SQL literal is passed.",
+  "Query site: every static call on a model class (also self and static inside a model class), whatever the method, so a factory or a custom static method counts. A chain that starts at a model class and calls a write method is also one write site.",
+  "Write site: a method of the I5 list on a receiver typed as a model, on $this inside a model class, or at the end of a chain that starts at a model class or at DB::table with a literal. A listed method on an untyped variable, or reached through a relation method, is unresolved. increment, decrement, saveMany, destroy, and forceDelete are not in the I5 row and are not read.",
+  "Association links are level association-only unless a migration constraint links the same two tables (foreign()->on() and foreignId()->constrained(), up() bodies; dropForeign is not replayed). The morph family is emitted as polymorphic with no target. hasOneThrough and hasManyThrough are not in the I5 row and are not read."
+ ]
+}

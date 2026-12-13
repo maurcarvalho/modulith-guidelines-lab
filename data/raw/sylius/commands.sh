@@ -135,3 +135,13 @@ python3.13 scripts/smells_gate_php.py sylius   # -> data/raw/sylius/smells/gate.
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_php.py --selftest
 python3.13 scripts/smells_gate_php.py sylius   # -> data/raw/sylius/smells/gate.json
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_php_orm.py --selftest
+# mutation check on a copy outside the lab tree ($SCRATCH is any empty directory); only the injected sites are compared
+python3.13 scripts/smells_data_php_orm.py --mutate workdir/sylius $SCRATCH/sylius
+python3.13 scripts/smells_data_php_orm.py sylius --root $SCRATCH/sylius
+python3.13 scripts/smells_data_php_orm.py sylius   # -> data/raw/sylius/smells/data.json
+python3.13 scripts/smells_data_php_orm.py sylius --root $SCRATCH/sylius   # repeated for the comparison with the unmutated run
+# 2026-12-13 data-family rates from data.json and gate.json
+# python3.13 scripts/smells_data.py data/raw/sylius/smells data/raw/sylius/graph.json

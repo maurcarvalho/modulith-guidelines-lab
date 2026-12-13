@@ -74,3 +74,8 @@ python3.13 scripts/smells_gate_dotnet_elixir.py booking-modular-monolith
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_dotnet_elixir.py --selftest
 python3.13 scripts/smells_gate_dotnet_elixir.py booking-modular-monolith
+
+# 2026-12-07 data-family extractor (I5)
+python3.13 scripts/smells_data_dotnet_elixir.py --selftest
+python3.13 scripts/smells_data_dotnet_elixir.py booking-modular-monolith
+python3.13 scripts/smells_data.py data/raw/booking-modular-monolith/smells

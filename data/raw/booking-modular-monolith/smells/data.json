@@ -1,0 +1,316 @@
+{
+ "repo": "meysamhadeli/booking-modular-monolith",
+ "sha": "37104461815d230a1311f734664603ded7a94305",
+ "data_layer": "Entity Framework Core",
+ "residual": null,
+ "links": [
+  {
+   "from_table": "Flight",
+   "to_table": "Aircraft",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
+   "line": 37
+  },
+  {
+   "from_table": "Flight",
+   "to_table": "Airport",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
+   "line": 43
+  },
+  {
+   "from_table": "Flight",
+   "to_table": "Airport",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Configurations/FlightConfiguration.cs",
+   "line": 49
+  },
+  {
+   "from_table": "Seat",
+   "to_table": "Flight",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Configurations/SeatConfiguration.cs",
+   "line": 34
+  },
+  {
+   "from_table": "Flight",
+   "to_table": "Aircraft",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Migrations/FlightDbContextModelSnapshot.cs",
+   "line": 379
+  },
+  {
+   "from_table": "Flight",
+   "to_table": "Airport",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Migrations/FlightDbContextModelSnapshot.cs",
+   "line": 386
+  },
+  {
+   "from_table": "Flight",
+   "to_table": "Airport",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Migrations/FlightDbContextModelSnapshot.cs",
+   "line": 393
+  },
+  {
+   "from_table": "Seat",
+   "to_table": "Flight",
+   "level": "fk",
+   "polymorphic": false,
+   "file": "src/Modules/Flight/src/Data/Migrations/FlightDbContextModelSnapshot.cs",
+   "line": 545
+  }
+ ],
+ "query_sites": [
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 56,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm"
+  },
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 62,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm"
+  },
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 75,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm"
+  },
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 111,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm"
+  },
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 123,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Aircrafts/Features/CreatingAircraft/V1/CreateAircraft.cs",
+   "line": 94,
+   "module": "Flight",
+   "table": "Aircraft",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Airports/Features/CreatingAirport/V1/CreateAirport.cs",
+   "line": 92,
+   "module": "Flight",
+   "table": "Airport",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/CreatingFlight/V1/CreateFlight.cs",
+   "line": 110,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/DeletingFlight/V1/DeleteFlight.cs",
+   "line": 86,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/UpdatingFlight/V1/UpdateFlight.cs",
+   "line": 107,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Seats/Features/CreatingSeat/V1/CreateSeat.cs",
+   "line": 100,
+   "module": "Flight",
+   "table": "Seat",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Flight/src/Seats/Features/ReservingSeat/V1/ReserveSeat.cs",
+   "line": 86,
+   "module": "Flight",
+   "table": "Seat",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Passenger/src/Identity/Consumers/RegisteringNewUser/V1/RegisterNewUser.cs",
+   "line": 41,
+   "module": "Passenger",
+   "table": "Passenger",
+   "kind": "orm"
+  },
+  {
+   "file": "src/Modules/Passenger/src/Passengers/Features/CompletingRegisterPassenger/V1/CompleteRegisterPassenger.cs",
+   "line": 100,
+   "module": "Passenger",
+   "table": "Passenger",
+   "kind": "orm"
+  }
+ ],
+ "unresolved_query_sites": 0,
+ "write_sites": [
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 195,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/BuildingBlocks/PersistMessageProcessor/PersistMessageProcessor.cs",
+   "line": 217,
+   "module": "BuildingBlocks",
+   "table": "PersistMessage",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Aircrafts/Features/CreatingAircraft/V1/CreateAircraft.cs",
+   "line": 104,
+   "module": "Flight",
+   "table": "Aircraft",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Airports/Features/CreatingAirport/V1/CreateAirport.cs",
+   "line": 101,
+   "module": "Flight",
+   "table": "Airport",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Data/Seed/FlightDataSeeder.cs",
+   "line": 36,
+   "module": "Flight",
+   "table": "Airport",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Data/Seed/FlightDataSeeder.cs",
+   "line": 50,
+   "module": "Flight",
+   "table": "Aircraft",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Data/Seed/FlightDataSeeder.cs",
+   "line": 65,
+   "module": "Flight",
+   "table": "Seat",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Data/Seed/FlightDataSeeder.cs",
+   "line": 79,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/CreatingFlight/V1/CreateFlight.cs",
+   "line": 123,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/DeletingFlight/V1/DeleteFlight.cs",
+   "line": 106,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Flights/Features/UpdatingFlight/V1/UpdateFlight.cs",
+   "line": 121,
+   "module": "Flight",
+   "table": "Flight",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Seats/Features/CreatingSeat/V1/CreateSeat.cs",
+   "line": 109,
+   "module": "Flight",
+   "table": "Seat",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Flight/src/Seats/Features/ReservingSeat/V1/ReserveSeat.cs",
+   "line": 97,
+   "module": "Flight",
+   "table": "Seat",
+   "kind": "orm",
+   "hop": 0
+  },
+  {
+   "file": "src/Modules/Passenger/src/Passengers/Features/CompletingRegisterPassenger/V1/CompleteRegisterPassenger.cs",
+   "line": 111,
+   "module": "Passenger",
+   "table": "Passenger",
+   "kind": "orm",
+   "hop": 0
+  }
+ ],
+ "unresolved_write_sites": 1,
+ "counts": {
+  "files_scanned": 343,
+  "foreign_keys_with_an_end_outside_the_table_list": 6,
+  "links_fk": 8,
+  "links_association_only": 0,
+  "query_sites": 14,
+  "write_sites": 14,
+  "query_sites_in_named_modules": 14,
+  "write_sites_in_named_modules": 14,
+  "unresolved_query_sites_by_reason": {},
+  "unresolved_write_sites_by_reason": {
+   "argument-type-not-declared-in-file": 1
+  }
+ },
+ "script": "scripts/smells_data_dotnet_elixir.py",
+ "caveats": [
+  "Sites are emitted for every file inside the frozen map that is not a test, generated, vendored, or migration file; `module` is null for a file of the residual. Test, generated, vendored, and migration files are recognized by path: a directory named test(s), spec(s), migration(s), data_migration(s), node_modules, vendor, deps, obj, bin, or wwwroot; a directory whose name has the word Test or Tests; a file named *Test(s).cs, *Migration(s).cs, *ModelSnapshot.cs, *.Designer.cs, *.g.cs, *_test.exs, or data_migration.ex. One-off data migration modules are read as migrations.",
+  "Unresolved sites are counted only in files of named modules, the population of the resolved share; counts.unresolved_sites_outside_named_modules holds the others. A site whose table is named but is not in the table list of the gate (a view, a table the list does not hold) is unresolved with reason not-in-table-list.",
+  "Raw SQL literal: the first argument of an execution call, read when it is a string literal, a concatenation of literals, or a name assigned from literals in the same unit (C#: else a field of the same class; Elixir: else a module attribute). This reads `a string literal passed to an execution call` as including a local name bound to the literal in the same unit. Every FROM and JOIN identifier is one query site and every INTO, UPDATE, and DELETE FROM identifier one write site, once per call and table. Names of common table expressions, table functions, and the keyword after FOR UPDATE or DO UPDATE are skipped. A comma-separated table list after FROM gives its first table only; a column after `EXTRACT(... FROM` or `IS DISTINCT FROM` is read as an identifier and is unresolved unless it is a table name. A call with no readable literal is one unresolved site (a write for Execute calls other than ExecuteScalar and ExecuteReader, else a query).",
+  "One hop is not implemented: every write site has hop 0. A write that a unit makes through a function of another module is attributed to the file that holds the write call.",
+  "No association form of these three data layers is polymorphic; no polymorphic link is emitted.",
+  "C# is read without compiling: comments are blanked through the syntax tree, member accesses are matched with regular expressions, raw SQL calls are read from the syntax tree.",
+  "Query site: `receiver.Member.Operator(` where the receiver's declared type (searched in the same file: field, property, parameter, primary constructor parameter, local, or a service lookup with a type argument) is a class or interface of the repository that declares `DbSet<X> Member`, through one level of base classes declared in the repository; `in receiver.Member` of a query expression or loop; and every `receiver.Set<X>()`. Any method called on the set other than a write method, Attach, or Entry counts as a query operator, so extension methods of the repository count. A set member that the class does not declare (inherited from a library context) and a receiver whose type is not declared in the file but whose name contains `context` or `db` and whose member has the name of a DbSet member are unresolved.",
+  "Write site: Add, AddRange, Update, Remove, RemoveRange, ExecuteUpdate, ExecuteDelete and their Async forms on a set member or on `Set<X>()`; ExecuteUpdate or ExecuteDelete later in the same statement as a query site (the statement is then one query site and one write site); and Add, AddRange, Update, Remove, RemoveRange on a receiver typed as a context of the repository or as DbContext, with the entity taken from `new X` or from the declared type of the argument. UpdateRange is not in the rulebook row and is not read. A change to a tracked entity saved by SaveChanges has no write call and is not a site.",
+  "Entity to table: the mapping reader of the gate binds an entity type to each table. A type name bound to several tables (one class mapped by several modules, or two classes of one name) resolves to the table mapped in the module of the file, else is unresolved; using directives are not read.",
+  "Association: a field or property of an entity class whose type text names a mapped entity (navigation), and HasOne<T>() or HasMany<T>() in a mapping. HasOne(x => x.Nav), WithOne, and WithMany name a navigation member and are counted through that member. Navigation members inherited from a base class, primary constructor parameters of records, and HasOne(typeof(T)) or HasOne(\"name\") are not read.",
+  "Database foreign key: `the same as generated; migrations and snapshots` is read as: a constraint exists when the kept schema declares it. Sources: REFERENCES clauses of the CREATE TABLE scripts of the SQL database project where the adapter has one, and the model snapshot files (*ModelSnapshot.cs: HasOne calls and owned types kept in a table of their own), which are the end state of the migrations; the migration files themselves are not replayed. An association with no constraint between its two tables in those sources is association-only. Snapshot table names are matched to the table list in lowercase with separators removed."
+ ]
+}

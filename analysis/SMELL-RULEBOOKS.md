@@ -473,6 +473,59 @@ rule, and every gate script is re-run under them, references first.
 6. **Status of a table without an owner** stays as Amendment 8 words it: the
    status of the earliest step that found a file.
 
+### Amendment 10. Readings made while building the data-ownership instrument (2026-12-13)
+
+Written after the nine data-layer extractors passed calibration and ran on the
+corpus, and before the write-up. The extractors were built per data layer. The
+readings below were made on references, on synthetic tests, or from the syntax
+of a data layer, and none after a corpus rate was seen. They apply to every
+row of the I5 table. Each extractor lists its own readings in the `caveats` of
+its output.
+
+1. **A row for knex.** Plain knex was missing from the I5 table (backstage).
+   Foreign keys: `references(...).inTable(...)`, `references('t.c')`,
+   `foreign(...)`, and `REFERENCES` in raw migration text, replayed over all
+   migrations of a plugin. No association level. Query sites: a handle called
+   with a table literal (`knex('t')`, `db('t')`, a transaction handle),
+   `from`, `table`, and the join family. Write sites: the same call when its
+   chain holds `insert`, `update`, `delete`, `del`, `truncate`, or
+   `onConflict` with `merge`; `into`; `batchInsert`. Raw: the first argument
+   of `raw` and of methods ending in `Raw`.
+2. **A candidate site needs a data-layer receiver.** A listed method name on
+   a receiver that is not a repository, manager, model, or connection by the
+   resolution rules is no site and is not counted as unresolved.
+3. **A table outside the table list.** A site that names a table or entity not
+   in the gate's table list is not emitted. Two extractors count it as
+   unresolved and the others count it apart; the count is in each output.
+4. **One step of name binding inside the unit.** A name assigned once to a
+   string literal or to a repository in the same unit is read as that literal
+   or repository. An upper-case constant holding a table or entity name is
+   read as the literal. This is wider than "a string literal passed to the
+   call" and is applied everywhere.
+5. **SQL text.** `FROM` and `JOIN` give query sites; `INTO`, `UPDATE`, and
+   `DELETE FROM` give write sites. One site per call and table. Only the first
+   table of a comma-separated list is read.
+6. **`kind`.** `raw` is an SQL literal passed to an execution call. A query
+   builder called with a table literal is `orm`.
+7. **Level of a link.** `fk` where a kept schema, dump, snapshot, or migration
+   declares the constraint; where a mapper is documented to generate the
+   constraint and no schema is kept, the row of the data layer decides
+   (Doctrine and TypeORM: `fk` unless disabled). Through associations link
+   the two entity tables and are `association-only`.
+8. **Unresolved counts** cover sites in named modules only.
+9. **One hop** is implemented for write sites in two extractors (ActiveRecord,
+   TypeORM and MikroORM) and not in the others. DC5 is lexical elsewhere.
+10. **Write lists are literal.** Forms that a row does not list are not write
+    sites even where they write (`destroy!` in ActiveRecord, repository `add`
+    in Doctrine, entity-auto services in OFBiz, async variants are the
+    exception and are read as their listed form). The affected calls are
+    counted in the outputs. DC5 is an under-approximation for this reason.
+11. **Seed, fixture, and sample-data code inside a named module is read.** It
+    is not test code under the frozen map. Where one such file dominates the
+    counts, the write-up reports the value with and without it.
+12. **A table name declared in several schemas of one repository** is keyed by
+    its schema; a link that names such a table is dropped and counted.
+
 ## Part 3. Detector definitions
 
 No detector runs before its section here is committed. A change after a
