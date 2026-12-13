@@ -1,0 +1,4983 @@
+{
+ "repo": "PostHog/posthog",
+ "sha": "09130e65b6212bc0a8314741c478ca9924358b3b",
+ "convention": "top-level names of the files under products/<name>/backend/facade (the facade convention of the products.* modules; the other named modules have no surface convention and are not subjects, as in the frozen api_boundary_ratio)",
+ "residual": "root-residual",
+ "modules": {
+  "products.access_control": {
+   "surface_symbols": 12,
+   "dead_symbols": 12,
+   "inbound_references": 30,
+   "bypassing_references": 30
+  },
+  "products.actions": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 226,
+   "bypassing_references": 226
+  },
+  "products.agent_platform": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.ai_gateway": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.ai_observability": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 361,
+   "bypassing_references": 361
+  },
+  "products.alerts": {
+   "surface_symbols": 10,
+   "dead_symbols": 0,
+   "inbound_references": 185,
+   "bypassing_references": 158
+  },
+  "products.analytics_platform": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 101,
+   "bypassing_references": 101
+  },
+  "products.annotations": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 14,
+   "bypassing_references": 14
+  },
+  "products.approvals": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 44,
+   "bypassing_references": 44
+  },
+  "products.batch_exports": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 74,
+   "bypassing_references": 57
+  },
+  "products.business_knowledge": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 48,
+   "bypassing_references": 48
+  },
+  "products.cdp": {
+   "surface_symbols": 3,
+   "dead_symbols": 0,
+   "inbound_references": 223,
+   "bypassing_references": 110
+  },
+  "products.cohorts": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 474,
+   "bypassing_references": 474
+  },
+  "products.conversations": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 38,
+   "bypassing_references": 38
+  },
+  "products.customer_analytics": {
+   "surface_symbols": 121,
+   "dead_symbols": 97,
+   "inbound_references": 58,
+   "bypassing_references": 4
+  },
+  "products.dashboards": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 315,
+   "bypassing_references": 315
+  },
+  "products.data_catalog": {
+   "surface_symbols": 28,
+   "dead_symbols": 24,
+   "inbound_references": 9,
+   "bypassing_references": 0
+  },
+  "products.data_modeling": {
+   "surface_symbols": 37,
+   "dead_symbols": 16,
+   "inbound_references": 411,
+   "bypassing_references": 0
+  },
+  "products.data_tools": {
+   "surface_symbols": 3,
+   "dead_symbols": 0,
+   "inbound_references": 49,
+   "bypassing_references": 0
+  },
+  "products.data_warehouse": {
+   "surface_symbols": 25,
+   "dead_symbols": 3,
+   "inbound_references": 98,
+   "bypassing_references": 8
+  },
+  "products.demo": {
+   "surface_symbols": 14,
+   "dead_symbols": 1,
+   "inbound_references": 66,
+   "bypassing_references": 0
+  },
+  "products.early_access_features": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 19,
+   "bypassing_references": 19
+  },
+  "products.endpoints": {
+   "surface_symbols": 26,
+   "dead_symbols": 22,
+   "inbound_references": 18,
+   "bypassing_references": 0
+  },
+  "products.engineering_analytics": {
+   "surface_symbols": 97,
+   "dead_symbols": 94,
+   "inbound_references": 6,
+   "bypassing_references": 0
+  },
+  "products.error_tracking": {
+   "surface_symbols": 193,
+   "dead_symbols": 158,
+   "inbound_references": 119,
+   "bypassing_references": 57
+  },
+  "products.event_definitions": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 193,
+   "bypassing_references": 193
+  },
+  "products.experiments": {
+   "surface_symbols": 5,
+   "dead_symbols": 4,
+   "inbound_references": 288,
+   "bypassing_references": 284
+  },
+  "products.exports": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 230,
+   "bypassing_references": 230
+  },
+  "products.feature_flags": {
+   "surface_symbols": 18,
+   "dead_symbols": 1,
+   "inbound_references": 422,
+   "bypassing_references": 373
+  },
+  "products.field_notes": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.growth": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 45,
+   "bypassing_references": 45
+  },
+  "products.legal_documents": {
+   "surface_symbols": 19,
+   "dead_symbols": 19,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "products.links": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "products.live_debugger": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.llm_analytics": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.logs": {
+   "surface_symbols": 14,
+   "dead_symbols": 0,
+   "inbound_references": 38,
+   "bypassing_references": 3
+  },
+  "products.managed_migrations": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.marketing_analytics": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 8,
+   "bypassing_references": 8
+  },
+  "products.mcp_analytics": {
+   "surface_symbols": 41,
+   "dead_symbols": 33,
+   "inbound_references": 36,
+   "bypassing_references": 20
+  },
+  "products.mcp_store": {
+   "surface_symbols": 5,
+   "dead_symbols": 3,
+   "inbound_references": 16,
+   "bypassing_references": 12
+  },
+  "products.messaging": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 37,
+   "bypassing_references": 37
+  },
+  "products.metrics": {
+   "surface_symbols": 32,
+   "dead_symbols": 31,
+   "inbound_references": 2,
+   "bypassing_references": 0
+  },
+  "products.notebooks": {
+   "surface_symbols": 32,
+   "dead_symbols": 11,
+   "inbound_references": 130,
+   "bypassing_references": 103
+  },
+  "products.notifications": {
+   "surface_symbols": 13,
+   "dead_symbols": 3,
+   "inbound_references": 191,
+   "bypassing_references": 0
+  },
+  "products.platform_features": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.posthog_ai": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 263,
+   "bypassing_references": 263
+  },
+  "products.product_analytics": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 323,
+   "bypassing_references": 323
+  },
+  "products.product_tours": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 18,
+   "bypassing_references": 18
+  },
+  "products.pulse": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 6,
+   "bypassing_references": 6
+  },
+  "products.reminders": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "products.replay": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 156,
+   "bypassing_references": 156
+  },
+  "products.replay_vision": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 16,
+   "bypassing_references": 14
+  },
+  "products.revenue_analytics": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 64,
+   "bypassing_references": 64
+  },
+  "products.review_hog": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 4,
+   "bypassing_references": 4
+  },
+  "products.signals": {
+   "surface_symbols": 11,
+   "dead_symbols": 4,
+   "inbound_references": 200,
+   "bypassing_references": 173
+  },
+  "products.skills": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 119,
+   "bypassing_references": 119
+  },
+  "products.slack_app": {
+   "surface_symbols": 5,
+   "dead_symbols": 3,
+   "inbound_references": 154,
+   "bypassing_references": 150
+  },
+  "products.stamphog": {
+   "surface_symbols": 22,
+   "dead_symbols": 17,
+   "inbound_references": 10,
+   "bypassing_references": 0
+  },
+  "products.streamlit_apps": {
+   "surface_symbols": 40,
+   "dead_symbols": 40,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "products.surveys": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 149,
+   "bypassing_references": 149
+  },
+  "products.tasks": {
+   "surface_symbols": 287,
+   "dead_symbols": 185,
+   "inbound_references": 352,
+   "bypassing_references": 7
+  },
+  "products.tracing": {
+   "surface_symbols": 7,
+   "dead_symbols": 7,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "products.user_interviews": {
+   "surface_symbols": 7,
+   "dead_symbols": 3,
+   "inbound_references": 14,
+   "bypassing_references": 4
+  },
+  "products.visual_review": {
+   "surface_symbols": 80,
+   "dead_symbols": 80,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.warehouse_sources": {
+   "surface_symbols": 84,
+   "dead_symbols": 20,
+   "inbound_references": 1220,
+   "bypassing_references": 30
+  },
+  "products.warehouse_sources_queue": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 10,
+   "bypassing_references": 10
+  },
+  "products.web_analytics": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 87,
+   "bypassing_references": 87
+  },
+  "products.wizard": {
+   "surface_symbols": 14,
+   "dead_symbols": 14,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "products.workflows": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 64,
+   "bypassing_references": 64
+  }
+ },
+ "dead": [
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "InvalidPropertyAccessControlTargetError"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "PropertyAccessControlRuleNotFoundError"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "PropertyDefinitionNotFoundError"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "available_access_levels"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "delete_property_access_control"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "get_property_access_state"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/api.py",
+   "name": "upsert_property_access_control"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/contracts.py",
+   "name": "DeletePropertyAccessControlInput"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/contracts.py",
+   "name": "PropertyAccessControlRule"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/contracts.py",
+   "name": "PropertyAccessControlState"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/contracts.py",
+   "name": "PropertyAccessLevel"
+  },
+  {
+   "module": "products.access_control",
+   "file": "products/access_control/backend/facade/contracts.py",
+   "name": "UpsertPropertyAccessControlInput"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/constants.py",
+   "name": "ACCOUNT_ASSIGNMENT_ROLE_FIELDS"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/constants.py",
+   "name": "CUSTOMER_ANALYTICS_CSP_FLAG"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/constants.py",
+   "name": "CUSTOM_PROPERTY_DISPLAY_TYPE_CHOICES"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/constants.py",
+   "name": "CUSTOM_PROPERTY_OPTION_COLORS"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "AccountConflictError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "AccountPropertiesValidationError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "AccountRelationshipAssigneeNotInOrganization"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "AccountRelationshipDefinitionConflictError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "AccountRelationshipDefinitionNotFound"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "Account_DoesNotExist"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomPropertyDefinitionConflictError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomPropertyDefinitionNotFound"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomPropertySourceValidationError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomPropertyValueConflict"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomPropertyValueSourceManaged"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomerJourneyConflictError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "CustomerJourney_DoesNotExist"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "InvalidCustomPropertyValue"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "ResourceForbiddenError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "assign_account_relationship"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_account_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_account_notebook"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_account_relationship_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_custom_property_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_custom_property_source"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_customer_journey"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "create_customer_profile_config"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_account_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_account_notebook"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_account_relationship_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_custom_property_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_custom_property_source"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_customer_journey"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "delete_customer_profile_config"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "end_account_relationship"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_accessible_account_id"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_account"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_account_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_account_notebook"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_account_relationship_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_custom_property_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_custom_property_source"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_customer_journey"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_customer_profile_config"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "get_external_account"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "insight_belongs_to_team"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_account_notebooks"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_account_notes_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_account_relationship_definitions"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_account_relationships"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_accounts_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_active_custom_property_values"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_custom_property_definitions"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_custom_property_sources"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_custom_property_value_suggestions"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_customer_journeys"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "list_customer_profile_configs"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "set_custom_property_value"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "set_external_account_custom_properties"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_account_for_view"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_account_relationship_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_custom_property_definition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_custom_property_source"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_customer_journey"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_customer_profile_config"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/api.py",
+   "name": "update_external_account"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "Account"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountAssignment"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountNote"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountNoteView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountNotebookView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountProperties"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountRelationship"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountRelationshipDefinition"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "AccountView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CreateAccountInput"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CreateAccountNotebookInput"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomPropertyDefinitionView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomPropertyOption"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomPropertyReference"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomPropertySourceView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomPropertyValue"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomerJourneyView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "CustomerProfileConfigView"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "ExternalAccount"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "ExternalAccountCustomPropertiesError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "ExternalAccountCustomPropertiesResult"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "ExternalAccountUpdateError"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "ExternalAccountUpdateResult"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "InvalidCustomPropertyOptions"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "UpdateAccountInput"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/contracts.py",
+   "name": "UserBasicInfo"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/hogql.py",
+   "name": "account_custom_properties_lazy_join"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/hogql.py",
+   "name": "account_notebooks_lazy_join"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/hogql.py",
+   "name": "account_relationships_lazy_join"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/facade/hogql.py",
+   "name": "account_tags_lazy_join"
+  },
+  {
+   "module": "products.customer_analytics",
+   "file": "products/customer_analytics/backend/max_tools.py",
+   "name": "OpenAccountTool"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "CreatedSource"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "HOGQL_DEFINITION_KIND"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "INSIGHT_DEFINITION_KINDS"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "MARKDOWN_DEFINITION_KIND"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "MetricStatus"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/facade/enums.py",
+   "name": "NODE_DEFINITION_KINDS"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/certifications.py",
+   "name": "certifications_for_team"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/certifications.py",
+   "name": "certify"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/certifications.py",
+   "name": "deprecate"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/certifications.py",
+   "name": "propose_certification"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/certifications.py",
+   "name": "revoke_certification"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/execution.py",
+   "name": "run_metric"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/flags.py",
+   "name": "DATA_CATALOG_FEATURE_FLAG"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "approve_metric"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "metrics_for_team"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "refresh_metric_from_insight"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "soft_delete_metric"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "update_metric"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/metrics.py",
+   "name": "upsert_metric"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/relationships.py",
+   "name": "accept_proposal"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/relationships.py",
+   "name": "propose_relationship"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/relationships.py",
+   "name": "reject_proposal"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/relationships.py",
+   "name": "relationships_for_team"
+  },
+  {
+   "module": "products.data_catalog",
+   "file": "products/data_catalog/backend/logic/validation.py",
+   "name": "validate_metric_definition"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/facade/contracts.py",
+   "name": "DataModelingJob"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/facade/managed_viewset_hooks.py",
+   "name": "ExpectedViewsProvider"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/facade/managed_viewset_hooks.py",
+   "name": "get_expected_views_provider"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/graph.py",
+   "name": "Graph"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/dag.py",
+   "name": "DEFAULT_DAG_NAME"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/dag.py",
+   "name": "RESERVED_DAG_NAMES"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/dag.py",
+   "name": "REVENUE_ANALYTICS_DAG_NAME"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "BoundedResolver"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "DEFAULT_RESOLUTION_DEADLINE_SECONDS"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "DEFAULT_RESOLUTION_MAX_VIEW_DEPTH"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "LabelTreeField"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "NodeType"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "ResolutionCycleError"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "ResolutionDepthExceededError"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "ResolutionTimeoutError"
+  },
+  {
+   "module": "products.data_modeling",
+   "file": "products/data_modeling/backend/models/modeling.py",
+   "name": "get_parents_from_model_query"
+  },
+  {
+   "module": "products.data_warehouse",
+   "file": "products/data_warehouse/backend/facade/contracts.py",
+   "name": "TeamDataWarehouseConfig"
+  },
+  {
+   "module": "products.data_warehouse",
+   "file": "products/data_warehouse/backend/logic/backfill_status.py",
+   "name": "get_months_in_range"
+  },
+  {
+   "module": "products.data_warehouse",
+   "file": "products/data_warehouse/backend/models/team_data_warehouse_config.py",
+   "name": "TeamDataWarehouseConfig"
+  },
+  {
+   "module": "products.demo",
+   "file": "products/demo/backend/facade/api.py",
+   "name": "infer_taxonomy_for_team"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/constants.py",
+   "name": "ENDPOINTS_LOG_SOURCE"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/constants.py",
+   "name": "ENDPOINT_NAME_REGEX"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/constants.py",
+   "name": "MaterializationFixStatus"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/api.py",
+   "name": "get_endpoint"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/api.py",
+   "name": "get_endpoint_version"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/api.py",
+   "name": "get_last_execution_times"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/api.py",
+   "name": "is_materialization_ready"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/api.py",
+   "name": "list_endpoints"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/contracts.py",
+   "name": "EndpointInfo"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/facade/contracts.py",
+   "name": "EndpointVersionInfo"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/ai_materialization_fix.py",
+   "name": "REWRITE_CONTRACT"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/ai_materialization_fix.py",
+   "name": "live_materialization_conditions_source"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/ai_materialization_fix.py",
+   "name": "materialization_fix_enabled"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/ai_materialization_fix.py",
+   "name": "suggest_materialization_fix"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/crud.py",
+   "name": "EndpointCrudService"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/execution.py",
+   "name": "EndpointExecutionService"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/materialization.py",
+   "name": "EndpointMaterializationService"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/materialization.py",
+   "name": "build_materialization_info"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/validation.py",
+   "name": "validate_bucket_overrides"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/validation.py",
+   "name": "validate_endpoint_request"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/logic/validation.py",
+   "name": "validate_update_request"
+  },
+  {
+   "module": "products.endpoints",
+   "file": "products/endpoints/backend/openapi.py",
+   "name": "generate_openapi_spec"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_broken_tests"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_ci_cards"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_ci_failure_logs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_current_branch_health"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_pr_cost"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_pr_lifecycle"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_quarantine"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_repo_overview"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_repo_run_activity"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_run_failure_logs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_team_ci_activity"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_team_merge_trend"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_workflow_run"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_workflow_run_activity"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "get_workflow_runner_costs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_author_workflow_costs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_flaky_tests"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_github_sources"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_job_aggregates"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_master_failures"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_pr_runs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_pull_requests"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_team_ci_health"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_workflow_health"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_workflow_jobs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "list_workflow_runs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "request_quarantine"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/api.py",
+   "name": "resolve_branch"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "Author"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "BROKEN_TEST_SPARKLINE_HOURS"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "BranchPRMatch"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "BrokenTestRow"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "BrokenTestState"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "BrokenTestsResult"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CICardSummary"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CIFailureLogLine"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CIFailureLogs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CIJobFailureLog"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CIStatusRollup"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CostPerMergeBucket"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "CurrentBranchHealth"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "ExpectedWarehouseView"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "FLAKY_TEST_SIGNAL_CAVEAT"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "FlakyTestItem"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "FlakyTestList"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "GitHubSource"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "GitHubSourceNotConnectedError"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "MasterFailureGroup"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "MetricQuality"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "OpenToMergeBucket"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRCostSummary"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRLLMSpend"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRLifecycle"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRLifecycleEvent"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRLifecycleEventKind"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PRState"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PassRateBucket"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PullRequest"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PullRequestList"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PullRequestListItem"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "PushCISample"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineEntry"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineFile"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineLifecycle"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineMode"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineRequest"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineRequestAction"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineRequestResult"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineSelectorKind"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "QuarantineWriteError"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "RepoOverview"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "RepoRef"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "RunCost"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "RunFailureLogs"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamCIActivity"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamCIHealthItem"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamCIHealthList"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamMergeTrend"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamMergeTrendPoint"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TeamTestSignal"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "TimeToGreenBucket"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowConclusion"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowCost"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowHealthBucket"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowHealthItem"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowHealthRunScope"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowJob"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowJobAggregate"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowRun"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowRunActivity"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowRunActivityPoint"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowRunDetail"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/contracts.py",
+   "name": "WorkflowRunnerCost"
+  },
+  {
+   "module": "products.engineering_analytics",
+   "file": "products/engineering_analytics/backend/facade/warehouse_views.py",
+   "name": "get_expected_warehouse_views"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "ExternalReferenceValidationError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "InvalidBytecodeError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "ReleaseHashInUseError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "SOURCE_MAPS_DOCS_URL"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "batch_get_stack_frames"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "build_ingestion_failures_url"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_assignment_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_bypass_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_external_reference"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_grouping_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_release"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "create_suppression_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "delete_assignment_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "delete_bypass_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "delete_grouping_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "delete_release"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "delete_suppression_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_assignment_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_bypass_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_client_safe_suppression_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_crash_free_sessions"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_daily_exception_counts"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_external_reference"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_fingerprint"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_fingerprint_by_value"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_grouping_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_issue_basics"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_issue_id_for_fingerprint"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_issue_values"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_new_issues_for_team"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_release"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_release_by_hash"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_settings"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_source_maps_recommendation_for_team"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_spike_detection_config"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_stack_frame"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_suppression_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "get_top_issues_for_team"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "has_filter_values"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "is_supported_external_issue_provider"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "issue_exists"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "issue_exists_by_id"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_assignment_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_bypass_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_external_references"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_fingerprints"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_grouping_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_issues"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_issues_detailed"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_releases"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_spike_events"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_stack_frames"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "list_suppression_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "reorder_assignment_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "reorder_bypass_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "reorder_grouping_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "reorder_suppression_rules"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "resolve_fingerprints"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_assignment_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_bypass_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_grouping_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_release"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_settings"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_spike_detection_config"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/api.py",
+   "name": "update_suppression_rule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingAssignmentRule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingBypassRule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingExternalReference"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingExternalReferenceIntegration"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingFingerprint"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingGroupingRule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingGroupingRuleIssue"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssueAssignee"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssueAssignmentNotification"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssueBasics"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssueCohort"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssueForAssignmentNotification"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingIssuePreview"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingRecommendation"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingRelease"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingRuleAssignee"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSettings"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSpikeDetectionConfig"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSpikeEvent"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSpikeEventIssue"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingStackFrame"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSuppressionRule"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSymbolSet"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/contracts.py",
+   "name": "ErrorTrackingSymbolSetDownload"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "AssigneeValidationError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "CohortNotFoundError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "InvalidIssueStatusError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "assign_issue"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "bulk_update_issues"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "merge_issues"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "set_issue_cohort"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "split_issue"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/issues.py",
+   "name": "update_issue"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/queries.py",
+   "name": "run_error_tracking_query"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "CONTEXT_EVENT_SELECTS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "DEFAULT_EVENT_CONTEXT_INCLUDES"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "EVENT_CONTEXT_PROPERTY_SELECTS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "EVENT_PROPERTY_SELECTS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "EVENT_SEARCH_PROPERTIES"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "EVENT_SELECTS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "ISSUE_FIELDS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "MAX_NORMALIZED_TEXT_CHARS"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "PROPERTY_COLUMN_NAMES"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "add_event_filter"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "add_event_search_where"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "add_release_filter"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "as_list"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "as_record"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_event_selects"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_fingerprint_event_where"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_fingerprint_where"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_impact"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_issue_filters"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_property_group"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_search_query"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_sparkline"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "build_top_in_app_frame"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "compact_dict"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "escape_hogql_like_pattern"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "extract_latest_release"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "get_frame_value"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "get_frames"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "map_context_event_properties"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "map_event_row"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_error_property"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_exception"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_exception_list"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_frame"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_stacktrace"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "normalize_string_array"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "parse_jsonish"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "property_name"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "strip_non_raw_fields"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "to_number"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/query_utils.py",
+   "name": "truncate_text"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "RecommendationNotFoundError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "UnknownRecommendationTypeError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "dismiss_recommendation"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "list_recommendations"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "refresh_recommendation"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "refresh_team_recommendations"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/recommendations.py",
+   "name": "restore_recommendation"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "SymbolSetNotFoundError"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "bulk_delete_symbol_sets"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "bulk_finish_upload"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "bulk_start_upload"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "create_deprecated_symbol_set"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "delete_symbol_set"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "finish_upload"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "get_download"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "get_symbol_set"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "list_symbol_sets"
+  },
+  {
+   "module": "products.error_tracking",
+   "file": "products/error_tracking/backend/facade/symbol_sets.py",
+   "name": "start_deprecated_upload"
+  },
+  {
+   "module": "products.experiments",
+   "file": "products/experiments/backend/facade/api.py",
+   "name": "create_experiment"
+  },
+  {
+   "module": "products.experiments",
+   "file": "products/experiments/backend/facade/contracts.py",
+   "name": "CreateExperimentInput"
+  },
+  {
+   "module": "products.experiments",
+   "file": "products/experiments/backend/facade/contracts.py",
+   "name": "Experiment"
+  },
+  {
+   "module": "products.experiments",
+   "file": "products/experiments/backend/facade/contracts.py",
+   "name": "FeatureFlag"
+  },
+  {
+   "module": "products.feature_flags",
+   "file": "products/feature_flags/backend/facade/rules.py",
+   "name": "HoldoutRef"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "LegalDocumentAlreadySigned"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "LegalDocumentDownloadFailed"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "LegalDocumentNotFound"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "LegalDocumentVoidFailed"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "create_document"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "delete_document"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "exists_for_organization_and_type"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "get_for_organization"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "get_signed_pdf_download_url"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "has_qualifying_baa_addon"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "list_for_organization"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "mark_envelope_ready_by_pandadoc_document_id"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "mark_signed_by_pandadoc_document_id"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/api.py",
+   "name": "verify_pandadoc_webhook_signature"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/contracts.py",
+   "name": "CreateLegalDocumentInput"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/contracts.py",
+   "name": "LegalDocumentCreator"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/contracts.py",
+   "name": "LegalDocumentDTO"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/enums.py",
+   "name": "DocumentType"
+  },
+  {
+   "module": "products.legal_documents",
+   "file": "products/legal_documents/backend/facade/enums.py",
+   "name": "LegalDocumentStatus"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "create_feedback_submission"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "create_missing_capability_submission"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "generate_intent_digest"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "generate_session_intent"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "get_activity_overview"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "get_intent_cluster_snapshot"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "list_feedback_submissions"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "list_mcp_sessions"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "list_mcp_tool_calls"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "list_missing_capability_submissions"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/api.py",
+   "name": "trigger_intent_cluster_recompute"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "ActivityClientRow"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "ActivityOverview"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "ActivityRecentCall"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "ActivityStats"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "ActivityToolRow"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "CreateFeedbackSubmission"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "CreateMissingCapabilitySubmission"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentCluster"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentClusterJourney"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentClusterJourneyPath"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentClusterSnapshot"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentClusterSnapshotMeta"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentClusterToolEntry"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentDigest"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "IntentGenerationUnavailable"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "MCPSession"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "MCPSessionsPage"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "MCPToolCall"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "MCPToolCallsPage"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "Submission"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/contracts.py",
+   "name": "SubmissionContext"
+  },
+  {
+   "module": "products.mcp_analytics",
+   "file": "products/mcp_analytics/backend/facade/enums.py",
+   "name": "SubmissionKind"
+  },
+  {
+   "module": "products.mcp_store",
+   "file": "products/mcp_store/backend/facade/api.py",
+   "name": "get_active_installations"
+  },
+  {
+   "module": "products.mcp_store",
+   "file": "products/mcp_store/backend/facade/api.py",
+   "name": "logger"
+  },
+  {
+   "module": "products.mcp_store",
+   "file": "products/mcp_store/backend/facade/contracts.py",
+   "name": "ActiveInstallationInfo"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "MAX_SERIES_PER_CLAUSE"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "characterize_metric_anomaly"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "investigate"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "investigate_incident"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "list_metric_attribute_keys"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "list_metric_attribute_values"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "list_metric_event_samples"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "list_metric_names"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "run_metric_query"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/api.py",
+   "name": "team_has_metrics"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "CompanionMetric"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "CompanionVerdict"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "IncidentContext"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "InvestigationChartSpec"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "InvestigationEvidence"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "InvestigationResult"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MAX_CLAUSES_PER_QUERY"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricAnomalyDimension"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricAnomalyReport"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricEventSample"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricFilter"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricGroupBy"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricPoint"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricQueryClause"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricQueryRequest"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "MetricSeries"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/contracts.py",
+   "name": "TraceExemplar"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/enums.py",
+   "name": "AttributeScope"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/enums.py",
+   "name": "FilterOp"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/enums.py",
+   "name": "MetricAggregation"
+  },
+  {
+   "module": "products.metrics",
+   "file": "products/metrics/backend/facade/enums.py",
+   "name": "MetricType"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/api.py",
+   "name": "get_notebook"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/api.py",
+   "name": "notebook_exists"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "AccountNote"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "AccountNotebook"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "MarkdownNotebookMigrationPreview"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "MarkdownNotebookMigrationResult"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "MarkdownNotebookMigrationStats"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "NotebookActivitySummary"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "NotebookRecent"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "NotebookUserInfo"
+  },
+  {
+   "module": "products.notebooks",
+   "file": "products/notebooks/backend/facade/contracts.py",
+   "name": "TeamAccountNote"
+  },
+  {
+   "module": "products.notifications",
+   "file": "products/notifications/backend/facade/enums.py",
+   "name": "AC_RESOURCE_TYPES"
+  },
+  {
+   "module": "products.notifications",
+   "file": "products/notifications/backend/facade/enums.py",
+   "name": "NotificationResourceType"
+  },
+  {
+   "module": "products.notifications",
+   "file": "products/notifications/backend/facade/enums.py",
+   "name": "RESOURCE_EDITED_EVENT_TYPE"
+  },
+  {
+   "module": "products.signals",
+   "file": "products/signals/backend/facade/api.py",
+   "name": "MAX_SIGNAL_DESCRIPTION_TOKENS"
+  },
+  {
+   "module": "products.signals",
+   "file": "products/signals/backend/facade/api.py",
+   "name": "MAX_SIGNAL_REMEDIATION_TOKENS"
+  },
+  {
+   "module": "products.signals",
+   "file": "products/signals/backend/facade/api.py",
+   "name": "OnboardingSource"
+  },
+  {
+   "module": "products.signals",
+   "file": "products/signals/backend/facade/api.py",
+   "name": "logger"
+  },
+  {
+   "module": "products.slack_app",
+   "file": "products/slack_app/backend/feature_flags.py",
+   "name": "SLACK_APP_HOME_FLAG"
+  },
+  {
+   "module": "products.slack_app",
+   "file": "products/slack_app/backend/services/slack_settings.py",
+   "name": "AIPreferences"
+  },
+  {
+   "module": "products.slack_app",
+   "file": "products/slack_app/backend/services/slack_settings.py",
+   "name": "validate_ai_preferences"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "create_review_run"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "get_digest_channel"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "get_digest_run"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "get_pull_request"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "get_repo_config"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/api.py",
+   "name": "get_review_run"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/contracts.py",
+   "name": "DigestChannelDTO"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/contracts.py",
+   "name": "DigestRunDTO"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/contracts.py",
+   "name": "PullRequestDTO"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/contracts.py",
+   "name": "RepoConfigDTO"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/contracts.py",
+   "name": "ReviewRunDTO"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "ChannelResolutionSource"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "DigestRunStatus"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "ReviewMode"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "ReviewRunStatus"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "ReviewVerdict"
+  },
+  {
+   "module": "products.stamphog",
+   "file": "products/stamphog/backend/facade/enums.py",
+   "name": "TERMINAL_STATUSES"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "AppNotFoundError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "AppNotRunningError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "ConcurrentUploadError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "ConnectUnavailableError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "InvalidZipError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "NoActiveVersionError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "VersionNotFoundError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "ZipTooLargeError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "activate_version"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "check_zip_size"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "create_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "delete_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "get_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "get_connect_info"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "get_status"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "list_apps"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "list_versions"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "logger"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "restart_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "start_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "stop_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "update_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/api.py",
+   "name": "upload_version"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "AppContract"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "AppRuntimeConcurrencyError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "AppRuntimeError"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "AppSandboxContract"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "AppVersionContract"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "ConnectInfoContract"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "CreateAppInput"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "StreamlitAppUserInfo"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "StreamlitConnectInfo"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/facade/contracts.py",
+   "name": "UpdateAppInput"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/logic/bridge.py",
+   "name": "execute_bridge_query"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/logic/oauth.py",
+   "name": "get_streamlit_oauth_app"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/logic/zip_validator.py",
+   "name": "MAX_ZIP_SIZE"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/models.py",
+   "name": "MAX_CPU_CORES"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/models.py",
+   "name": "MAX_MEMORY_GB"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/models.py",
+   "name": "MIN_CPU_CORES"
+  },
+  {
+   "module": "products.streamlit_apps",
+   "file": "products/streamlit_apps/backend/models.py",
+   "name": "MIN_MEMORY_GB"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/constants.py",
+   "name": "ALL_INITIAL_PERMISSION_MODE_CHOICES"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/constants.py",
+   "name": "CODEX_INITIAL_PERMISSION_MODE_CHOICES"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "AGENT_THREAD_UPDATES_FLAG"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CHANNEL_FEED_MAX_MESSAGES"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_HOME_ACTIVE_AGENT_WINDOW"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_INVITE_INVALID_CODE"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_INVITE_NOT_REDEEMABLE"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_INVITE_REDEEMED"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_WORKFLOW_CONFLICT"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_WORKFLOW_INVALID"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "CODE_WORKFLOW_SAVED"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "SandboxSnapshotStatus"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "WIZARD_PR_READY_EMAIL_FEATURE_FLAG"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "beacon_task_presence"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "bootstrap_task_run"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "build_sandbox_custom_image"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "capture_relay_command_telemetry"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "channel_queryset"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "check_task_run_startable"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "compute_repository_readiness"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_channel_feed_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_sandbox_custom_image"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_sandbox_environment"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_task"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_task_automation"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_task_run_connection_token"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_task_run_living_artifact"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_task_run_stream_read_token"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "create_thread_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "delete_channel"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "delete_sandbox_custom_image"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "delete_sandbox_environment"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "delete_task_automation"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "delete_thread_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "edit_task_run_living_artifact"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "ensure_sandbox_custom_image_builder_task"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "finalize_task_run_artifact_uploads"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "finalize_task_staged_artifacts"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "forward_thread_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_active_wizard_cloud_run"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_code_home"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_code_workflow_config"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_sandbox_custom_image"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_sandbox_environment"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_sandbox_snapshot"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_automation"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_detail"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_run_detail"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_run_living_artifact"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_run_sandbox_connection"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_run_stream_info"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "get_task_summaries"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "is_blocked_sandbox_env_var_key"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "is_internal_debug_team"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "is_reserved_sandbox_env_var_key"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "is_valid_sandbox_env_var_key"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "leave_task_presence"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_channel_feed_messages"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_channels"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_mentions"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_sandbox_custom_images"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_sandbox_environments"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_task_automations"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_task_repositories"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_task_run_living_artifacts"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_task_runs"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_tasks"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "list_thread_messages"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "logger"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "normalize_channel_name"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "post_turn_complete_thread_update"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "prepare_task_run_artifact_uploads"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "prepare_task_staged_artifacts"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "presign_task_run_artifact"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "read_task_run_artifact"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "read_task_run_logs"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "redeem_code_invite"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "refresh_team_code_workstreams"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "relay_task_run_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "rename_channel"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "reset_code_workflow_bindings"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "resolve_channel"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "resolve_slack_thread_context"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "resolve_stream_base_url"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "resolve_team_github_integration_id"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "resume_task_run_in_cloud"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "run_task"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "run_task_automation_now"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "sandbox_custom_images_enabled"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "save_code_workflow_bindings"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "set_task_run_output"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "signal_report_queryset"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "signal_task_run_user_message"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "signal_workflow_completion"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "soft_delete_task"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "start_task_run"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "task_accessible_for_run_view"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "task_run_has_slack_mapping"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "task_run_is_terminal"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "task_visible"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "update_sandbox_environment"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "update_task"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "update_task_automation"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "validate_set_output"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "validate_task_run_artifact_ids"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/api.py",
+   "name": "warm_task_sandbox"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/cancellation.py",
+   "name": "cancel_task_run"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/cancellation.py",
+   "name": "logger"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "ChannelDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "ChannelFeedMessageDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeHomeActiveAgentDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeHomeDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeHomeWorkstreamDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeHomeWorkstreamTaskDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeInviteRedeemResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeWorkflowConfigDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeWorkflowDiagnosticDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CodeWorkflowSaveResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "CreatedTaskDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SandboxCustomImageDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SandboxEnvironmentDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SandboxSnapshotDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SignalReportPrUrlDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextRepoResearchDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextRunDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextTaskDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "SlackThreadContextThreadDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "StagedArtifactFinalizeResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "StagedArtifactPrepareResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "StagedArtifactPreparedDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskAutomationDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskLatestRunSummaryDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskMentionDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunCreateResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunGaugeRow"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunResult"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunSandboxConnectionDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunStateMetricsDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunStreamInfoDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskRunValidationError"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskSummaryDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskThreadMessageDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "TaskValidationError"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "WarmRunDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "WarmTaskDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "WizardCloudRunDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/contracts.py",
+   "name": "WizardPrReadyEmailContextDTO"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/run_config.py",
+   "name": "TaskArtifactAdapter"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/run_config.py",
+   "name": "TaskArtifactStatus"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/facade/run_config.py",
+   "name": "TaskArtifactType"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/code_usage_gate.py",
+   "name": "cloud_usage_limit_response"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/code_usage_gate.py",
+   "name": "code_access_required_response"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/custom_prompt_internals.py",
+   "name": "EmptyAgentTurnError"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/custom_prompt_internals.py",
+   "name": "create_task_and_trigger"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/custom_prompt_internals.py",
+   "name": "poll_for_turn"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/local_skills.py",
+   "name": "ENV_LOCAL_SKILLS_HOST_PATH"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/local_skills.py",
+   "name": "LocalSkillsCache"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/sandbox.py",
+   "name": "SandboxResources"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/services/sandbox.py",
+   "name": "is_public_sandbox_repo"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/stream/redis_stream.py",
+   "name": "TASK_RUN_STREAM_WAIT_DELAY_INCREMENT_SECONDS"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/stream/redis_stream.py",
+   "name": "TASK_RUN_STREAM_WAIT_INITIAL_DELAY_SECONDS"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/stream/redis_stream.py",
+   "name": "TASK_RUN_STREAM_WAIT_MAX_DELAY_SECONDS"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/logic/stream/redis_stream.py",
+   "name": "TASK_RUN_STREAM_WAIT_TIMEOUT_SECONDS"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "StreamConnectionOutcome"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "observe_stream_connection_closed"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "observe_stream_connection_opened"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "observe_stream_length_on_connect"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "observe_stream_resume_gap"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/metrics.py",
+   "name": "origin_product_label"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/redis.py",
+   "name": "run_uses_dedicated_stream"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/client.py",
+   "name": "execute_posthog_code_agent_relay_workflow"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/client.py",
+   "name": "execute_task_processing_workflow_async"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/client.py",
+   "name": "resume_task_in_cloud_workflow"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/activities/post_slack_update.py",
+   "name": "PostSlackUpdateInput"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/activities/post_slack_update.py",
+   "name": "post_slack_update"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "GitHubCredentialSource"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "PrAuthorshipMode"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "RunSource"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "get_models_for_runtime_adapter"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "get_provider_for_runtime_adapter"
+  },
+  {
+   "module": "products.tasks",
+   "file": "products/tasks/backend/temporal/process_task/utils.py",
+   "name": "parse_run_state"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "FACET_COLUMNS"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "annotate_self_time"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "run_attribute_breakdown_query"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "run_count_query"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "run_duration_histogram_query"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "run_latency_heatmap_query"
+  },
+  {
+   "module": "products.tracing",
+   "file": "products/tracing/backend/facade/api.py",
+   "name": "run_symbol_stats_query"
+  },
+  {
+   "module": "products.user_interviews",
+   "file": "products/user_interviews/backend/classification.py",
+   "name": "derive_auto_classifications"
+  },
+  {
+   "module": "products.user_interviews",
+   "file": "products/user_interviews/backend/facade/contracts.py",
+   "name": "IntervieweeIdentity"
+  },
+  {
+   "module": "products.user_interviews",
+   "file": "products/user_interviews/backend/facade/enums.py",
+   "name": "SEARCH_DOCUMENT_TYPES"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "ArtifactNotFoundError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "BaselineFilePathNotConfiguredError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "GitHubCommitError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "GitHubIntegrationNotFoundError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "GitHubRateLimitError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "PRSHAMismatchError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "RepoNotFoundError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "RunNotFoundError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "RunNotFullyResolvedError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "StaleRunError"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "User"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "add_snapshots"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "approve_snapshots"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "complete_run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "create_repo"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "create_run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "expire_quarantine_entry"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "finalize_run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_baselines_overview"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_repo"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_review_state_counts"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_run_snapshots"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_snapshot_history"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_thumbnail_hash_for_identifier"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "get_tolerated_hashes"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "list_quarantined"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "list_repos"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "list_runs"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "mark_snapshot_as_tolerated"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "quarantine_identifier"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "read_thumbnail_bytes"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "recompute_run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "unquarantine_identifier"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/api.py",
+   "name": "update_repo"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "AddSnapshotsInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "AddSnapshotsResult"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "ApproveRunInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "ApproveRunRequestInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "ApproveSnapshotInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "Artifact"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BASELINE_DRIFT_RECENT_RUN_COUNT"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BASELINE_OVERVIEW_MAX_ENTRIES"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BaselineEntry"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BaselineOverview"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BaselineQuarantineSummary"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "BaselineTotals"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "ClusterSummary"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "CreateRepoInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "CreateRunInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "CreateRunResult"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "DiffCluster"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "FinalizeResult"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "FinalizeRunRequestInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "QuarantineInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "QuarantineSourceRun"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "QuarantinedIdentifierEntry"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "RecomputeResult"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "Repo"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "Run"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "RunSnapshots"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "RunSummary"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "Snapshot"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "SnapshotHistoryEntry"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "SnapshotManifestItem"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "ToleratedHashEntry"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "UpdateRepoInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "UpdateRepoRequestInput"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "UploadTarget"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/contracts.py",
+   "name": "UserBasicInfo"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ActorType"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ChangeKind"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ClassificationReason"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ReviewDecision"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ReviewState"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "RunPurpose"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "RunStatus"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "RunType"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "SnapshotResult"
+  },
+  {
+   "module": "products.visual_review",
+   "file": "products/visual_review/backend/facade/enums.py",
+   "name": "ToleratedReason"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "get_schema"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "get_source"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "get_table"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "list_jobs_for_source"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "list_schemas_for_source"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "list_sources"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/api.py",
+   "name": "list_tables_for_source"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "DataWarehouseCredential"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "DataWarehouseTable"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "ExternalDataJob"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "ExternalDataSchema"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "ExternalDataSource"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/facade/contracts.py",
+   "name": "WarehouseColumnAnnotation"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/models/custom_oauth2_integration.py",
+   "name": "get_custom_oauth2_integration"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/models/external_data_job.py",
+   "name": "get_latest_run_if_exists"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/models/external_data_schema.py",
+   "name": "get_all_schemas_for_source_id"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/models/ssh_tunnel.py",
+   "name": "SSHTunnel"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/temporal/data_imports/external_product_hooks.py",
+   "name": "person_property_projection_for"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/types.py",
+   "name": "IncrementalField"
+  },
+  {
+   "module": "products.warehouse_sources",
+   "file": "products/warehouse_sources/backend/types.py",
+   "name": "PartitionSettings"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "get"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "get_latest"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "list_for_team"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "record_latest_session_poll"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "serialize_dto"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "subscribe_to_updates"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/api.py",
+   "name": "upsert"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/contracts.py",
+   "name": "STALE_AFTER"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/contracts.py",
+   "name": "UpsertWizardSessionInput"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/contracts.py",
+   "name": "UpsertWizardSessionRequest"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/contracts.py",
+   "name": "WizardSessionDTO"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/contracts.py",
+   "name": "WizardTaskDTO"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/enums.py",
+   "name": "RunPhase"
+  },
+  {
+   "module": "products.wizard",
+   "file": "products/wizard/backend/facade/enums.py",
+   "name": "TaskStatus"
+  }
+ ],
+ "counts": {
+  "dead_symbols": 905,
+  "dead_symbols_referenced_outside_map": 24,
+  "declarations_in_named_modules": 35052,
+  "declarations_total": 60570,
+  "files_in_named_modules": 7594,
+  "files_in_residual": 47,
+  "files_outside_map": 2728,
+  "files_scanned": 10369,
+  "reference_pairs_bypassing": 1615,
+  "reference_pairs_to_named_module": 2527,
+  "references_bypassing": 5023,
+  "references_resolved": 56892,
+  "references_resolved_outside_map": 23,
+  "references_resolved_to_named_module": 7861,
+  "references_resolved_to_named_module_outside_convention_scope": 48993,
+  "references_resolved_to_residual": 15,
+  "references_total": 58717,
+  "references_unresolved": 1825,
+  "surface_symbols": 1307
+ },
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "The Python packages are not published; extensions run in a separate plugin server outside the mapped Python code.",
+ "sampled": false,
+ "script": "scripts/smells_symbols_py_dotnet_elixir.py",
+ "caveats": [
+  "A reference is every textual occurrence of a symbol's name that resolves, including the import, alias, or using statement when that statement names the symbol; counts.reference_pairs_* carry the same counts with one reference per (file, symbol).",
+  "Tests, generated, and vendored files are recognized by path (test and spec directories and file names, obj, bin, node_modules, vendor, deps, wwwroot, designer and generated files) in addition to the exclusions of the frozen map. Migrations are scanned when the map keeps them.",
+  "A file the frozen matcher assigns to no module is outside the map: it is not a consumer. Dead surface symbols that such a file references are counted in counts.dead_symbols_referenced_outside_map and stay dead.",
+  "Names are resolved for the whole file: a local name that shadows an imported or aliased name is read as the imported one.",
+  "A symbol is a top-level class, function, or assigned name of a file. A surface symbol is one without a leading underscore in a surface file, plus a same-module name that a surface file re-exports (imported in an __init__.py or listed in __all__), followed one level.",
+  "A reference is the import statement that names the symbol, each later use of the bound name, and each attribute access module.name through an imported module. A star import counts for the names used. An import from a repository package whose name cannot be resolved (a second level of re-export, a dynamic attribute, a file outside the scan) is unresolved.",
+  "Not read: string references (Django app labels, importlib, dotted paths in settings), __getattr__ hooks, names inside string annotations."
+ ]
+}

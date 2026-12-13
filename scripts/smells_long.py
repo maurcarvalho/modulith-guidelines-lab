@@ -30,6 +30,8 @@ def main() -> None:
     for c in load_corpus():
         row = c["row"]
         for path in sorted((c["raw"] / "smells").glob("values_*.json")):
+            if path.name == "values_symbols.json":  # per-ecosystem readings; values_i2.json is the uniform one
+                continue
             for v in json.loads(path.read_text())["rows"]:
                 if (row["name"], v["smell"]) not in eligible:
                     continue

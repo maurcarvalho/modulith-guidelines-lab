@@ -565,4 +565,10 @@ Append-only. Any departure from this plan is logged here with date and reason.
       extracted; (d) the public timestamp deposit is still not made, so the
       ordering evidence for this run is the local commit history after the
       public push of `995247d`.
+  32. Symbol graph (I2) run on the 15 repositories with a public surface:
+      EV3 and the symbol reading of BE1. EV3 is reported without the wiring
+      exclusion the plan asks for, because the wiring instrument has not run;
+      it is an upper bound and labeled as such. Amendment 11 records the
+      readings fixed after the run, including one that departs from the
+      registered text (re-exports followed to the declaration).
 

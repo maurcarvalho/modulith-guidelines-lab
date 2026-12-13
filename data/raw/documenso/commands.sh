@@ -173,3 +173,19 @@ python3.13 scripts/smells_gate_tsjs_a.py documenso
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_a.py --self-check
 python3.13 scripts/smells_gate_tsjs_a.py documenso
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_tsjs_a.py --selftest
+# mutation check on a copy outside workdir/ (destination: a new scratch directory)
+python3.13 scripts/smells_symbols_tsjs_a.py --mutate workdir/documenso "$SCRATCH/mut_tsjs_a_documenso_1"
+python3.13 scripts/smells_symbols_tsjs_a.py documenso
+# reader fix (one package per module: the manifest at the module root), then selftest, mutation check and run repeated
+python3.13 scripts/smells_symbols_tsjs_a.py --selftest
+python3.13 scripts/smells_symbols_tsjs_a.py --mutate workdir/documenso "$SCRATCH/mut_tsjs_a_documenso_2"
+python3.13 scripts/smells_symbols_tsjs_a.py documenso
+# kibana module assignment changed in the adapter (deepest module directory); selftest and mutation check repeated, values unchanged
+python3.13 scripts/smells_symbols_tsjs_a.py --selftest
+python3.13 scripts/smells_symbols_tsjs_a.py --mutate workdir/documenso "$SCRATCH/mut_tsjs_a_documenso_3"
+python3.13 scripts/smells_symbols_tsjs_a.py documenso
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

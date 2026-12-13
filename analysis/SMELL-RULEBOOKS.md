@@ -526,6 +526,41 @@ its output.
 12. **A table name declared in several schemas of one repository** is keyed by
     its schema; a link that names such a table is dropped and counted.
 
+### Amendment 11. Readings of the symbol graph fixed after its first run (2026-12-13)
+
+Written after the five symbol-graph scripts ran on the corpus and before the
+write-up. They were built per ecosystem and read three sentences of the I2
+section differently. The uniform values are computed by
+`scripts/smells_symbols.py` from the recorded counts; no repository was
+parsed again.
+
+1. **A reference is one pair of referencing file and symbol.** Three readers
+   counted pairs, one counted bound names per statement, and one counted every
+   occurrence of the name. The value of record uses pairs; the occurrence
+   counts stay in the note.
+2. **Re-exports are followed to the declaration.** The I2 section says one
+   level. On repositories that chain entry files, one level leaves most
+   references unresolved (75 percent in backstage, 59 percent in the kibana
+   frame), which is a reader that does not read. One script had applied one
+   level and the other the whole chain. The value of record follows the
+   chain. The one-level values are kept in the note where they were computed
+   (documenso, ghost, backstage, kibana). This changes a registered rule after
+   values existed; the reason is the unresolved share, and both readings are
+   published.
+3. **kibana is assigned by the rule of its frozen graph**, the deepest module
+   directory, as in Amendment 1. The generic matcher gives the files of 256
+   nested modules to one enclosing module.
+4. **`sampled`.** Where `metrics.json` marks a repository as sampled but the
+   frozen graph and ratio cover every module (elasticsearch, magento2,
+   backstage), the symbol graph covers every module. kibana uses its frozen
+   frame of 20 modules.
+5. **A symbol** is a public top-level declaration; where a language has no
+   re-export, the rule on re-exports does not apply. Imports that bind a name
+   never used in code count as a reference in the JVM and TypeScript readers
+   and not in the PHP reader, where the alternative is recorded in the output.
+6. One reader was changed after a corpus run because of an unresolved count
+   (PHP, namespace rule). BE1 and EV3 were identical before and after.
+
 ## Part 3. Detector definitions
 
 No detector runs before its section here is committed. A change after a

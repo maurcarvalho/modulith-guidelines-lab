@@ -1,0 +1,64 @@
+{
+ "repo": "xsreality/spring-modulith-with-ddd",
+ "sha": "bbbabe06d3af9ddd78c5699ca7b4dab36792ee8c",
+ "instrument": "scripts/smells_symbols_jvm.py",
+ "convention": "Spring Modulith API packages: public types in the base package of a module and in packages whose package-info.java carries @NamedInterface.",
+ "residual": "app-root",
+ "modules": {
+  "borrow": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "catalog": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 1,
+   "bypassing_references": 0
+  },
+  "useraccount": {
+   "surface_symbols": 3,
+   "dead_symbols": 0,
+   "inbound_references": 3,
+   "bypassing_references": 0
+  }
+ },
+ "dead": [],
+ "bypassing": [],
+ "counts": {
+  "ambiguous_type_names": 0,
+  "cross_module_by_import": 4,
+  "cross_module_by_qualified-name": 0,
+  "cross_module_by_same-package": 0,
+  "cross_module_by_wildcard-member": 0,
+  "declarations": 20,
+  "files_scanned": 28,
+  "java_files_skipped_as_tests": 8,
+  "primary_types_not_public_at_exposed_locations": 1,
+  "references_ambiguous": 0,
+  "references_cross_module": 4,
+  "references_into_modules_without_declared_surface": 0,
+  "references_into_residual": 0,
+  "references_resolved": 30,
+  "references_resolved_to_named_module": 4,
+  "references_total": 30,
+  "references_unresolved": 0,
+  "surface_symbols_in_generated_files": 0
+ },
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "A single application with no extension point: no META-INF/services file and no plugin contract in the tree.",
+ "sampled": false,
+ "caveats": [
+  "Symbol: the public top-level type a .java file is named after. Under the three JVM conventions an exposed package or module exposes its public types only, so a package-private type at an exposed location is not a surface symbol, and a reference to one counts as bypassing (counts.bypassing_exposed_location_not_public). Secondary top-level types of a file and nested types are not symbols; a reference to a nested type or a static member counts for the enclosing top-level type.",
+  "Reference: one pair of consumer file and symbol, however often the name is used in the file. An import statement is a reference even when the body does not use the name.",
+  "A member of the consumer's own package used by name is read as a reference (Java binds it without an import; packages split across modules make such references cross-module). A single-type import of the same simple name shadows it (JLS 7.5.1).",
+  "A wildcard import counts for each public or non-public type of that package whose name occurs as an identifier in the body, unless a single-type import or a type of the consumer's own package has the same name.",
+  "A fully qualified name is read where the body spells package segments in lower case followed by a capitalized type name that is a declared type of the repository.",
+  "Java has no re-exporting file, so the one-level re-export rule has no case here.",
+  "Tests are the gate's test globs (scripts/smells_gate_jvm.py TEST_GLOBS); generated files are those under a path segment that starts with `generated`. Neither is read as a consumer. Test files hold no symbols; generated files do (the definition excludes only references from them), counted in counts.surface_symbols_in_generated_files. No vendored Java source is identified by a path rule, so none is excluded.",
+  "A type name declared in two files is ambiguous: references to it are not resolved (counts.references_ambiguous). references_unresolved counts imports into a package of the repository that match no declared type.",
+  "EV3 is an upper bound: consumers outside the repository, reflection, service-loader registration, and dependency injection by type are invisible.",
+  "Type-level @NamedInterface and open application modules are not read; the reference repository uses neither."
+ ]
+}

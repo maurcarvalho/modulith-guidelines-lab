@@ -1,0 +1,96 @@
+{
+ "repo": "avosalmon/modular-monolith-laravel",
+ "sha": "10fa9e08c58468e5b0edb38a44b175cb542e5e46",
+ "convention": "Every top-level declaration of a file under a Contracts/ directory of a module (the Contracts layer of the repository's deptrac.yaml) is a surface symbol.",
+ "residual": "Common",
+ "modules": {
+  "Inventory": {
+   "surface_symbols": 6,
+   "dead_symbols": 4,
+   "inbound_references": 3,
+   "bypassing_references": 1
+  },
+  "Order": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 2,
+   "bypassing_references": 0
+  },
+  "Payment": {
+   "surface_symbols": 2,
+   "dead_symbols": 1,
+   "inbound_references": 1,
+   "bypassing_references": 0
+  },
+  "Shipping": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 2,
+   "bypassing_references": 0
+  }
+ },
+ "dead": [
+  {
+   "module": "Inventory",
+   "file": "src/Inventory/Contracts/DataTransferObjects/ProductDtoOld.php",
+   "name": "ProductDtoOld"
+  },
+  {
+   "module": "Inventory",
+   "file": "src/Inventory/Contracts/Exceptions/InactiveProductException.php",
+   "name": "InactiveProductException"
+  },
+  {
+   "module": "Inventory",
+   "file": "src/Inventory/Contracts/Exceptions/OutOfStockException.php",
+   "name": "OutOfStockException"
+  },
+  {
+   "module": "Inventory",
+   "file": "src/Inventory/Contracts/Exceptions/ProductNotFoundException.php",
+   "name": "ProductNotFoundException"
+  },
+  {
+   "module": "Payment",
+   "file": "src/Payment/Contracts/Exceptions/PaymentException.php",
+   "name": "PaymentException"
+  }
+ ],
+ "counts": {
+  "files_scanned": 86,
+  "files_in_named_modules": 68,
+  "files_in_residual": 18,
+  "declarations": 81,
+  "declarations_in_named_modules": 63,
+  "duplicate_declarations": 0,
+  "class_aliases_followed": 0,
+  "surface_symbols": 10,
+  "dead_symbols": 5,
+  "references_total": 12,
+  "references_resolved_to_named_module": 8,
+  "references_resolved_to_residual": 4,
+  "references_unresolved": 0,
+  "references_unresolved_generated_suffix": 0,
+  "references_from_residual_to_named_module": 0,
+  "bypassing_references": 1,
+  "reference_occurrences_to_named_module": 8,
+  "bypassing_occurrences": 1,
+  "with_import_only": {
+   "references": 8,
+   "bypassing_references": 1,
+   "dead_symbols": 5
+  }
+ },
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "A single application with no package manifest per module and no extension point for outside code.",
+ "sampled": false,
+ "caveats": [
+  "A reference is one pair of a referencing file and a referenced symbol: several uses of one symbol in one file are one reference. The count of single uses is in counts.reference_occurrences_to_named_module.",
+  "A use statement binds a name and is not itself a reference; a symbol that a file imports and never names in code is not referenced by that file. The values with such imports counted are in counts.with_import_only.",
+  "Names inside comments, docblocks, and string literals are not references.",
+  "A reference is unresolved when its name has no declaration in a scanned file (for example a class generated at build time) and its namespace is one in which exactly one module declares symbols, that module being named and not the module of the referencing file. It is in no numerator or denominator. A name in a namespace with no scanned declaration (vendor code, excluded directories) is not counted at all.",
+  "PHP has no re-export statement; class_alias(Original::class, 'Alias') at any depth of a file is read as the re-export and followed one level.",
+  "Not read: constants created with define(), functions and constants used by an unqualified name without a use function or use const statement, declarations nested in a conditional block, dynamic class names, and references made in XML, YAML, or template configuration.",
+  "Class names are matched without regard to case; where one qualified name is declared in two scanned files the first file in path order is the declaration (counts.duplicate_declarations)."
+ ]
+}

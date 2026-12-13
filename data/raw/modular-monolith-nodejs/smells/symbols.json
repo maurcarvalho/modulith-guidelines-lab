@@ -1,0 +1,217 @@
+{
+ "repo": "mgce/modular-monolith-nodejs",
+ "sha": "83adcbcf87f66668b4509c743a8907a7d35a0743",
+ "script": "scripts/smells_symbols_tsjs_b.py",
+ "convention": "Symbols exported from the package entry file (source twin of package.json main), through its re-export chains.",
+ "residual": null,
+ "frozen_api_boundary_ratio": 1.0,
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "A reference application: its packages are loaded by its own module loader and no extension interface is documented.",
+ "sampled": false,
+ "caveats": [
+  "Re-exports: the definition follows a re-exporting file one level. The frozen conventions read barrel closures, so chains are followed to the declaration; counts.surface_symbols_beyond_one_reexport_step gives the symbols a strict one-level reading would drop.",
+  "Wildcard subpaths expose files, so every exported top-level declaration of a matching source file is a symbol; counts.surface_symbols_wildcard_only and counts.dead_symbols_wildcard_only isolate them.",
+  "A reference is one (referencing file, symbol) pair; repeated uses in a file count once. An import, re-export or require statement that binds the name is itself the use.",
+  "A reference is classified by the declaration it resolves to, not by the import path: a deep import of a symbol that the entry file also exports is not bypassing, and a symbol reached through the entry file of a third module counts for the declaring module.",
+  "A namespace re-export is not a symbol; the declarations behind it are, and `ns.member` chains are resolved by name. A default import of a file without a default export is read as a namespace binding (module interop). A namespace binding without a member access gives no reference, and `export * from` another module gives none by itself.",
+  "The default export of a file is a symbol named default. `module.exports = <value>` is a default symbol; a name required from such a file resolves to it.",
+  "Out of scope as consumers and as subjects: files excluded by the frozen map and files outside the scope of the frozen reference graph (tests, fixtures, generated code, type declaration files, scaffold templates). A reference that resolves into such a file is counted in counts.references_resolved_outside_named_scope and enters no value.",
+  "Not read: require or import calls that are not bound by a declaration or followed by a member, TypeScript import types (`import('x').T`), template-only uses in .vue files, string references and registrations. tsconfig paths are read from the nearest tsconfig.json that declares them; `extends` is not followed. Shadowing is not modeled."
+ ],
+ "modules": {
+  "abstract-core": {
+   "surface_symbols": 15,
+   "dead_symbols": 3,
+   "inbound_references": 64,
+   "bypassing_references": 0
+  },
+  "app": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "booking": {
+   "surface_symbols": 1,
+   "dead_symbols": 1,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "couch": {
+   "surface_symbols": 1,
+   "dead_symbols": 1,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "infrastructure": {
+   "surface_symbols": 31,
+   "dead_symbols": 12,
+   "inbound_references": 67,
+   "bypassing_references": 0
+  },
+  "review": {
+   "surface_symbols": 1,
+   "dead_symbols": 1,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "scheduler": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "shared-kernel": {
+   "surface_symbols": 7,
+   "dead_symbols": 0,
+   "inbound_references": 41,
+   "bypassing_references": 0
+  },
+  "user": {
+   "surface_symbols": 1,
+   "dead_symbols": 1,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  }
+ },
+ "dead": [
+  {
+   "module": "booking",
+   "file": "src/modules/booking/src/api/booking.module.ts",
+   "name": "bookingModule",
+   "via": "entry"
+  },
+  {
+   "module": "couch",
+   "file": "src/modules/couch/src/api/couch.module.ts",
+   "name": "couchModule",
+   "via": "entry"
+  },
+  {
+   "module": "review",
+   "file": "src/modules/review/src/api/review.module.ts",
+   "name": "reviewModule",
+   "via": "entry"
+  },
+  {
+   "module": "user",
+   "file": "src/modules/user/src/api/user.module.ts",
+   "name": "userModule",
+   "via": "entry"
+  },
+  {
+   "module": "abstract-core",
+   "file": "src/shared/abstract-core/src/logger/logger.ts",
+   "name": "LeveledLogMethod",
+   "via": "entry"
+  },
+  {
+   "module": "abstract-core",
+   "file": "src/shared/abstract-core/src/logger/logger.ts",
+   "name": "LogMethod",
+   "via": "entry"
+  },
+  {
+   "module": "abstract-core",
+   "file": "src/shared/abstract-core/src/messaging/message.ts",
+   "name": "InternalAsyncMessage",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/command/command-dispatcher.ts",
+   "name": "InMemoryCommandDispatcher",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/container/middleware/scope-per-request.ts",
+   "name": "scopePerRequest",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/express/middleware/auth.ts",
+   "name": "auth",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/express/middleware/scheduler-token.ts",
+   "name": "checkSchedulerToken",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/logger/logger.ts",
+   "name": "obfuscateCircular",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/logger/types.ts",
+   "name": "LeveledLogMethod",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/logger/types.ts",
+   "name": "LogMethod",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/logger/types.ts",
+   "name": "Logger",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/messaging/redis.message-dispatcher.ts",
+   "name": "RedisMessageDispatcher",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/mikro-orm/entity-schema/aggregate-root.ts",
+   "name": "aggregateRootEntitySchema",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/module/app-module.factory.ts",
+   "name": "StandardAppModuleFactoryDependencies",
+   "via": "entry"
+  },
+  {
+   "module": "infrastructure",
+   "file": "src/shared/infrastructure/src/module/app-module.ts",
+   "name": "UseDependencies",
+   "via": "entry"
+  }
+ ],
+ "bypassing": [],
+ "unresolved": [],
+ "counts": {
+  "files_scanned": 229,
+  "entry_files": 8,
+  "wildcard_exposed_files": 0,
+  "modules_without_exposed_file": 1,
+  "modules_without_exposed_file_list": [
+   "app"
+  ],
+  "surface_symbols": 57,
+  "surface_symbols_wildcard_only": 0,
+  "surface_symbols_beyond_one_reexport_step": 53,
+  "dead_symbols": 19,
+  "dead_symbols_wildcard_only": 0,
+  "references_total": 172,
+  "references_resolved_to_named_module": 172,
+  "references_resolved_outside_named_scope": 0,
+  "references_unresolved": 0,
+  "references_bypassing": 0,
+  "tsconfig_unreadable": 0,
+  "cross_module_star_reexports": 0,
+  "require_or_import_calls_not_bound": 9
+ }
+}

@@ -1,4 +1,4 @@
-# Smell Study Findings (partial: core tier, data family and frozen-based detections)
+# Smell Study Findings (core tier)
 
 State on 2026-12-13. This file reports what has been measured under
 `analysis/SMELL-STUDY-PLAN.md` (version four) and names what has not. All
@@ -16,12 +16,12 @@ measured.
 | DC5 Multi-Owner Table | measured, lexical; one hop in two data layers only | 14 |
 | SC1 Cyclic Module Dependency | restated from the frozen graph; reading with wiring links not attempted | 27 |
 | SC4 God Module | restated from the frozen rule | 21 |
-| BE1 Encapsulation Leakage | restated from the frozen ratio; symbol reading not attempted | 15 |
+| BE1 Encapsulation Leakage | restated from the frozen ratio, and measured on the symbol graph | 15 |
 | SC2 Modular Monolith in Name Only | restated (BE1 and 12-month CCI) | 15 |
-| EV3 Dead Public Surface | defined (rulebook Part 3), not attempted | 15 |
+| EV3 Dead Public Surface | measured, without the wiring exclusion (upper bound) | 15 |
 | DC3, SC5, BE2, EV1 (second tier) | not attempted | |
 | BE3, BE4, EV2, SC3, DC2 (third tier) | not attempted | |
-| A2 redundancy | computed on the seven measures that exist | |
+| A2 redundancy | computed on the measures that exist | |
 | A3 lagged test, A4, A5, A6, held-out set | not attempted | |
 | Oracle | worksheet drawn for DC1, DC4, DC5 (110 items); not adjudicated | |
 
@@ -149,6 +149,75 @@ stands and the second is reported next to it.
 - **orchardcore**. The relational tables are index projections of a document
   store; no association or foreign key exists between them.
 
+## Symbol graph: EV3 and BE1 on the 15 repositories with a public surface
+
+EV3 is the share of surface symbols of named modules that no other module
+references. BE1, symbol reading, is the share of cross-module references that
+resolve to a declaration outside the surface of its module. A reference is one
+pair of referencing file and symbol, and re-exports are followed to the
+declaration (rulebook Amendment 11).
+
+| Repository | Ecosystem | EV3 dead public surface | BE1 symbol reading | BE1 frozen | Publishes a plugin API |
+|---|---|---|---|---|---|
+| analytics | elixir | 0.05 (1 of 21) | 0.629 (638 of 1015) | 0.689 | no |
+| backstage | ts-js | 0.60 (2608 of 4331) | 0.005 (57 of 10916) | 0.025 | yes |
+| documenso | ts-js | 0.43 (3 of 7) | 0.947 (7035 of 7427) | 0.926 | no |
+| elasticsearch | jvm | 0.59 (5254 of 8951) | 0.010 (696 of 70435) | 0.009 | yes |
+| Ghost | ts-js | 0.55 (926 of 1679) | 0.000 (0 of 3637) | 0.002 | yes |
+| keycloak | jvm | 0.28 (418 of 1517) | 0.027 (517 of 19153) | 0.027 | yes |
+| kibana | ts-js | 0.56 (605 of 1088) | 0.007 (179 of 23736) | 0.106 | yes |
+| magento2 | php | 0.52 (271 of 518) | 0.842 (9156 of 10870) | 0.781 | yes |
+| n8n | ts-js | 0.43 (2329 of 5379) | 0.004 (134 of 32512) | 0.013 | yes |
+| OrchardCore | dotnet | 0.52 (306 of 585) | 0.225 (537 of 2391) | 0.404 | yes |
+| posthog | python | 0.69 (905 of 1307) | 0.639 (1615 of 2527) | 0.710 | no |
+| shopware | php | 0.65 (2466 of 3799) | 0.274 (5123 of 18684) | 0.260 | yes |
+| strapi | ts-js | 0.69 (1040 of 1515) | 0.000 (0 of 2680) | 0.001 | yes |
+| Sylius | php | 0.29 (153 of 526) | 0.254 (750 of 2951) | 0.229 | yes |
+| vendure | ts-js | 0.96 (2631 of 2745) | 0.000 (0 of 817) | 0.002 | yes |
+
+| Measure | n | Minimum | First quartile | Median | Third quartile | Maximum |
+|---|---|---|---|---|---|---|
+| EV3 dead public surface | 15 | 0.05 | 0.43 | 0.55 | 0.65 | 0.96 |
+| BE1, symbol reading | 15 | 0.00 | 0.00 | 0.03 | 0.63 | 0.95 |
+
+- **About half of the declared public surface has no consumer in another
+  module** (median 0.55). The value is an upper bound for three reasons that
+  the data make concrete. Consumers outside the repository are invisible, and
+  12 of the 15 repositories publish a plugin or extension API. Use through a
+  registration or a container is not seen, since the wiring instrument has not
+  run. And a symbol consumed only by code outside the frozen map counts as
+  dead: on the canonical reference, 4 of the 34 dead symbols are the module
+  facades, which only the API layer outside the map calls.
+- **Much of the unused surface is exposed by a convention, not chosen symbol
+  by symbol.** In ghost one package with a wildcard export holds 262 of the
+  dead symbols; in elasticsearch the server module exports nearly all of its
+  packages and holds 2,207; on the canonical reference 25 of 34 are the same
+  five base types repeated in each module and used only inside it.
+- **vendure** (0.96) is dominated by two user-interface packages that no
+  package of the repository consumes; they are products for adopters.
+- **The symbol reading of BE1 agrees with the frozen ratio** (Spearman 0.96
+  over the 15 repositories; largest absolute difference 0.18, on
+  orchardcore). The two were measured by different scripts under different
+  units, so the agreement supports both. Where they differ, the cause was
+  read in code: in orchardcore the frozen ratio counted name matches between
+  modules that do not reference each other; in magento2 it counted import
+  statements only, and names written fully qualified bypass the service
+  contracts more often (0.93 against 0.78).
+- **BE1 is bimodal**: near zero where a package manager or a module system
+  enforces the entry points (ghost, strapi, vendure, n8n, backstage, kibana,
+  elasticsearch, keycloak), and above 0.6 where the surface is a convention
+  with nothing behind it (documenso, magento2, posthog, plausible).
+- kibana is measured on the frozen frame of 20 modules; its value is not
+  comparable with the frozen ratio, which covers the whole population.
+- EV3 and BE1 are not redundant (Spearman -0.38).
+
+Calibration: the four references with a readable convention were read item
+by item (JVM: no dead symbol, no bypass; Node: 19 dead of 57, all true, no
+bypass; Laravel: 5 dead of 10 and one bypass, all true; the canonical
+reference: 34 dead of 42 as described above, and the two bypasses the frozen
+study had found). The mutation check (a dead surface symbol, a used one, a
+bypassing reference) passed on 7 copies.
+
 ## Frozen-based detections
 
 Restated from values frozen in Study B and not new findings.
@@ -250,6 +319,12 @@ not computed yet, and with 10 to 15 repositories each coefficient is loose.
   migrations; 108 query sites name tables outside that list.
 - **No reference for ten data layers.** Their support is synthetic tests and
   the mutation check.
+- **EV3 and BE1, symbol reading.** Name-based resolution, no type inference.
+  Unresolved references stay out of both values; their share is large in
+  posthog and in the kibana frame. No dead symbol or bypassing reference of a
+  corpus repository was opened individually, and the mutation check ran on
+  references and on three corpus copies only. Generated files count as
+  symbols (665 in elasticsearch, 656 of them dead).
 - **Selection.** See SQ1. Rates hold for the 14 eligible repositories.
 - **Ordering evidence.** The plan was pushed to the public repository before
   these runs; the timestamp deposit the plan asks for has not been made.

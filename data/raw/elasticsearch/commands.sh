@@ -163,3 +163,9 @@ python3.13 scripts/smells_gate_jvm.py elasticsearch   # writes data/raw/elastics
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_jvm.py --selftest
 python3.13 scripts/smells_gate_jvm.py elasticsearch   # writes data/raw/elasticsearch/smells/gate.json
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_jvm.py --selftest
+python3.13 scripts/smells_symbols_jvm.py elasticsearch   # writes data/raw/elasticsearch/smells/symbols.json and values_symbols.json
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

@@ -219,3 +219,8 @@ python3.13 scripts/smells_data_magento.py --mutate workdir/magento2 <scratch>/mu
 python3.13 scripts/smells_data_magento.py magento2   # -> data/raw/magento2/smells/data.json
 # 2026-12-13 data-family rates from data.json and gate.json
 # python3.13 scripts/smells_data.py data/raw/magento2/smells data/raw/magento2/graph.json
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_php.py magento2   # -> data/raw/magento2/smells/symbols.json, values_symbols.json
+python3.13 scripts/smells_symbols_php.py magento2   # re-run after the unresolved-reference rule was narrowed; BE1 and EV3 rows identical
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

@@ -340,3 +340,30 @@ python3.13 scripts/smells_gate_tsjs_b.py vendure   # writes data/raw/vendure/sme
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_b.py --self-check
 python3.13 scripts/smells_gate_tsjs_b.py vendure   # writes data/raw/vendure/smells/gate.json
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_tsjs_b.py --selftest
+python3.13 scripts/smells_symbols_tsjs_b.py vendure   # writes data/raw/vendure/smells/symbols.json and values_symbols.json
+# Cross-check of the surface extraction against the frozen export lists (exports-head.json):
+# exported names of the exposed files per module. Prints one line per module and the totals
+# (frozen 4941, instrument 4959, common 4941; 10 of 11 modules identical, core has 18 more
+# names, re-exported from the common package).
+python3.13 -c "
+import json, sys
+from collections import Counter
+sys.path.insert(0, 'scripts')
+import smells_symbols_tsjs_b as S
+from smells_gate import frozen_matcher
+mm = json.load(open('data/module-maps/vendure.json'))
+g = S.Graph('workdir/vendure', mm, frozen_matcher('vendure', mm), S.REPOS['vendure']['scope'], S.REPOS['vendure']['exports'])
+frozen = json.load(open('data/raw/vendure/exports-head.json'))
+tot = Counter()
+for m in g.named:
+    mine = set().union(*[g.exported(f) for f in g.entries(m)])
+    fr = set(frozen[m]['exports'])
+    tot.update(frozen=len(fr), instrument=len(mine), common=len(fr & mine), identical=fr == mine)
+    print(m, len(fr), len(mine), sorted(fr - mine)[:8], sorted(mine - fr)[:8])
+print(dict(tot))
+"
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

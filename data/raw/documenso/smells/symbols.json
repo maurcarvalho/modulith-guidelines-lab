@@ -1,0 +1,131 @@
+{
+ "repo": "documenso",
+ "sha": "40472bc26c1a78f4c77507e967253a0b2a68d3e7",
+ "parser": "tree-sitter 0.26.1 + tree-sitter-language-pack 1.25.2",
+ "convention": "Bare `@documenso/<pkg>` specifier: the package.json main barrel (index.ts) of each workspace package; the two apps declare no entry and have an empty surface.",
+ "residual": null,
+ "sampled": false,
+ "frame": null,
+ "modules": {
+  "api": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 1,
+   "bypassing_references": 1
+  },
+  "auth": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 67,
+   "bypassing_references": 66
+  },
+  "ee": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 65,
+   "bypassing_references": 65
+  },
+  "email": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 43,
+   "bypassing_references": 43
+  },
+  "lib": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 3195,
+   "bypassing_references": 3195
+  },
+  "openpage-api": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 0,
+   "bypassing_references": 0
+  },
+  "prisma": {
+   "surface_symbols": 4,
+   "dead_symbols": 2,
+   "inbound_references": 435,
+   "bypassing_references": 45
+  },
+  "remix": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 3,
+   "bypassing_references": 3
+  },
+  "signing": {
+   "surface_symbols": 2,
+   "dead_symbols": 1,
+   "inbound_references": 1,
+   "bypassing_references": 0
+  },
+  "trpc": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 363,
+   "bypassing_references": 363
+  },
+  "ui": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 3254,
+   "bypassing_references": 3254
+  }
+ },
+ "dead": [
+  {
+   "module": "prisma",
+   "file": "packages/prisma/index.ts",
+   "name": "prismaWithLogging"
+  },
+  {
+   "module": "prisma",
+   "file": "packages/prisma/index.ts",
+   "name": "prismaWithReplicas"
+  },
+  {
+   "module": "signing",
+   "file": "packages/signing/index.ts",
+   "name": "SignOptions"
+  }
+ ],
+ "counts": {
+  "files_scanned": 1875,
+  "files_with_syntax_errors": 3,
+  "references_resolved_to_named_module": 7427,
+  "references_total": 7681,
+  "references_unresolved": 254,
+  "references_unresolved_name": 103,
+  "references_unresolved_target_file": 151,
+  "sites_without_symbol_name": 1,
+  "surface_files": 9
+ },
+ "variants": {
+  "full_reexport_chain": {
+   "bypassing_references": 7035,
+   "references_resolved_to_named_module": 7427,
+   "bypass_reference_share": 0.9472,
+   "dead_symbols": 3,
+   "surface_symbols": 7,
+   "dead_surface_share": 0.4286,
+   "references_total": 7681,
+   "references_unresolved": 254
+  }
+ },
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "Every workspace package is private and the repository declares no plugin or extension contract.",
+ "frozen_api_boundary_ratio": 0.0738,
+ "runtime_seconds": 0,
+ "caveats": [
+  "A reference is one name bound from a specifier by one import, export-from, require or destructured dynamic import statement; a namespace or whole-module binding gives one reference per distinct member accessed by name. Repeated uses of a bound name in the file body are not counted again.",
+  "Type-only imports count as references.",
+  "The one-level re-export rule is applied both to the surface and to the resolution of a reference: a name that the entry file reaches only through two or more re-exporting files is not a surface symbol and a reference to it through the entry file is unresolved. The variant full_reexport_chain follows re-exports to the end and is reported next to the registered reading, never in place of it.",
+  "A surface symbol is identified by its declaring file and name; a reference that reaches it by a deep path is a reference to a surface symbol, not a bypass. A symbol re-exported from another module belongs to the declaring module.",
+  "A default export is the symbol `default` of its file; `module.exports = {a, b}` declares a, b and default; `export * as ns from` declares ns.",
+  "Side-effect imports, unbound dynamic imports and `export * from` name no symbol and are counted apart as sites_without_symbol_name.",
+  "A reference whose target file is outside the frozen file scope (build output, data files, files under an excluded path) is unresolved.",
+  "Shadowing of an imported name by a local declaration is not detected."
+ ]
+}

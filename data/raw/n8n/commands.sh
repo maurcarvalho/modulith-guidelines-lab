@@ -221,3 +221,13 @@ python3.13 scripts/smells_data_typeorm.py n8n --root <scratch>/mut-n8n --out <sc
 python3.13 scripts/smells_data_typeorm.py n8n   # writes data/raw/n8n/smells/data.json
 # 2026-12-13 data-family rates from data.json and gate.json
 # python3.13 scripts/smells_data.py data/raw/n8n/smells data/raw/n8n/graph.json
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_tsjs_b.py --selftest
+python3.13 scripts/smells_symbols_tsjs_b.py n8n   # writes data/raw/n8n/smells/symbols.json and values_symbols.json
+# The first run was repeated once after two reader fixes that calibration and the run counts
+# exposed (member chains were matched inside string literals; the output gained the list of
+# modules without an exposed file). Selftest and the mutation check on the calibration
+# reference were re-run before the second run (data/raw/modular-monolith-nodejs/commands.sh).
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

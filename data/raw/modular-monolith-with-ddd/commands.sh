@@ -105,3 +105,9 @@ python3.13 scripts/smells_data_dotnet_elixir.py modular-monolith-with-ddd
 python3.13 scripts/smells_data.py data/raw/modular-monolith-with-ddd/smells data/raw/modular-monolith-with-ddd/graph.json
 # mutation check on a copy outside the repository (<scratch> is a temporary directory)
 python3.13 scripts/smells_data_dotnet_elixir.py --mutate workdir/modular-monolith-with-ddd <scratch>/mut_ddd
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_py_dotnet_elixir.py --selftest
+# mutation check on a copy outside the repository (<scratch> is a temporary directory); only the injected items are compared
+python3.13 scripts/smells_symbols_py_dotnet_elixir.py --mutate workdir/modular-monolith-with-ddd <scratch>/i2mut_ddd
+# calibration reading: every dead surface symbol and bypassing reference of the unmutated reference
+python3.13 scripts/smells_symbols_py_dotnet_elixir.py modular-monolith-with-ddd --list

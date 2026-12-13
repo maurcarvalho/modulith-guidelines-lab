@@ -145,3 +145,8 @@ python3.13 scripts/smells_data_dotnet_elixir.py --mutate workdir/orchardcore <sc
 python3.13 scripts/smells_data_dotnet_elixir.py orchardcore
 # 2026-12-13 data-family rates from data.json and gate.json
 # python3.13 scripts/smells_data.py data/raw/orchardcore/smells data/raw/orchardcore/graph.json
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+# (selftest and the C# mutation check ran on the calibration reference, see data/raw/modular-monolith-with-ddd/commands.sh)
+python3.13 scripts/smells_symbols_py_dotnet_elixir.py orchardcore
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

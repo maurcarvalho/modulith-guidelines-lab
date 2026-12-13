@@ -125,3 +125,9 @@ python3.13 scripts/smells_data.py data/raw/modular-monolith-laravel/smells data/
 # mutation check on a copy outside the lab tree ($SCRATCH is any empty directory)
 python3.13 scripts/smells_data_php_orm.py --mutate workdir/modular-monolith-laravel $SCRATCH/modular-monolith-laravel
 python3.13 scripts/smells_data_php_orm.py modular-monolith-laravel --root $SCRATCH/modular-monolith-laravel
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_php.py --selftest
+python3.13 scripts/smells_symbols_php.py --mutate workdir/modular-monolith-laravel $SCRATCH/symphp-laravel-mut   # mutated copy outside workdir/
+python3.13 scripts/smells_symbols_php.py modular-monolith-laravel --root $SCRATCH/symphp-laravel-mut   # mutation check (a)(b)(c)
+python3.13 scripts/smells_symbols_php.py modular-monolith-laravel --list-bypassing   # -> data/raw/modular-monolith-laravel/smells/symbols.json, values_symbols.json
+# the five commands above were repeated after the unresolved-reference rule was narrowed (same results)

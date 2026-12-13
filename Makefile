@@ -65,6 +65,8 @@ smells-values:
 	python3.13 scripts/smells_frozen.py
 	@# data-family rates: values_data.json is recomputed per repository with
 	@# scripts/smells_data.py after its extractor; commands are in data/raw/<repo>/commands.sh
+	python3.13 scripts/smells_symbols.py --selftest
+	python3.13 scripts/smells_symbols.py
 	python3.13 scripts/smells_long.py
 	python3 scripts/validate.py
 

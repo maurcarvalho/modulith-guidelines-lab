@@ -177,3 +177,9 @@ python3.13 scripts/smells_gate_tsjs_a.py kibana
 # rerun 2026-12-07 under Amendment 9 (ownership chain readings)
 python3.13 scripts/smells_gate_tsjs_a.py --self-check
 python3.13 scripts/smells_gate_tsjs_a.py kibana
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+# sampled frame of data/raw/kibana/sampled.json; whole-population and listed-order-matcher readings are variants in symbols.json
+python3.13 scripts/smells_symbols_tsjs_a.py kibana
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

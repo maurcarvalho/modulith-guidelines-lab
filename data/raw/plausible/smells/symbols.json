@@ -1,0 +1,191 @@
+{
+ "repo": "plausible/analytics",
+ "sha": "53c831a8416d3db221416cd5504b74edc609356b",
+ "convention": "Phoenix context entry modules: defined modules with exactly two name segments owned by a named module",
+ "residual": "core",
+ "modules": {
+  "annotations": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 10,
+   "bypassing_references": 1
+  },
+  "audit": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 14,
+   "bypassing_references": 12
+  },
+  "auth": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 342,
+   "bypassing_references": 270
+  },
+  "billing": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 320,
+   "bypassing_references": 285
+  },
+  "cache": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 24,
+   "bypassing_references": 14
+  },
+  "consolidated_view": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 24,
+   "bypassing_references": 4
+  },
+  "customer_support": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 13,
+   "bypassing_references": 13
+  },
+  "data_migration": {
+   "surface_symbols": 1,
+   "dead_symbols": 1,
+   "inbound_references": 2,
+   "bypassing_references": 2
+  },
+  "event": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 10,
+   "bypassing_references": 10
+  },
+  "funnel": {
+   "surface_symbols": 2,
+   "dead_symbols": 0,
+   "inbound_references": 35,
+   "bypassing_references": 6
+  },
+  "goals": {
+   "surface_symbols": 2,
+   "dead_symbols": 0,
+   "inbound_references": 85,
+   "bypassing_references": 7
+  },
+  "google": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 10,
+   "bypassing_references": 10
+  },
+  "help_scout": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 7,
+   "bypassing_references": 1
+  },
+  "imported": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 64,
+   "bypassing_references": 37
+  },
+  "ingestion": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 34,
+   "bypassing_references": 34
+  },
+  "installation_support": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 23,
+   "bypassing_references": 21
+  },
+  "plugins": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 13,
+   "bypassing_references": 13
+  },
+  "s3": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 8,
+   "bypassing_references": 0
+  },
+  "segments": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 28,
+   "bypassing_references": 7
+  },
+  "session": {
+   "surface_symbols": 0,
+   "dead_symbols": 0,
+   "inbound_references": 12,
+   "bypassing_references": 12
+  },
+  "shield": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 48,
+   "bypassing_references": 18
+  },
+  "site": {
+   "surface_symbols": 2,
+   "dead_symbols": 0,
+   "inbound_references": 527,
+   "bypassing_references": 144
+  },
+  "stats": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 168,
+   "bypassing_references": 149
+  },
+  "teams": {
+   "surface_symbols": 1,
+   "dead_symbols": 0,
+   "inbound_references": 424,
+   "bypassing_references": 286
+  }
+ },
+ "dead": [
+  {
+   "module": "data_migration",
+   "file": "lib/plausible/data_migration.ex",
+   "name": "Plausible.DataMigration"
+  }
+ ],
+ "counts": {
+  "dead_symbols": 1,
+  "dead_symbols_referenced_outside_map": 1,
+  "declarations_in_named_modules": 292,
+  "declarations_total": 892,
+  "files_in_named_modules": 273,
+  "files_in_residual": 424,
+  "files_outside_map": 351,
+  "files_scanned": 1048,
+  "reference_pairs_bypassing": 638,
+  "reference_pairs_to_named_module": 1015,
+  "references_bypassing": 1356,
+  "references_resolved": 3059,
+  "references_resolved_to_named_module": 2245,
+  "references_resolved_to_residual": 814,
+  "references_total": 3276,
+  "references_unresolved": 217,
+  "surface_symbols": 21
+ },
+ "publishes_plugin_api": false,
+ "publishes_plugin_api_evidence": "An application; its Plugins API is an HTTP API, and no Elixir package is published for outside code to call.",
+ "sampled": false,
+ "script": "scripts/smells_symbols_py_dotnet_elixir.py",
+ "caveats": [
+  "A reference is every textual occurrence of a symbol's name that resolves, including the import, alias, or using statement when that statement names the symbol; counts.reference_pairs_* carry the same counts with one reference per (file, symbol).",
+  "Tests, generated, and vendored files are recognized by path (test and spec directories and file names, obj, bin, node_modules, vendor, deps, wwwroot, designer and generated files) in addition to the exclusions of the frozen map. Migrations are scanned when the map keeps them.",
+  "A file the frozen matcher assigns to no module is outside the map: it is not a consumer. Dead surface symbols that such a file references are counted in counts.dead_symbols_referenced_outside_map and stay dead.",
+  "Names are resolved for the whole file: a local name that shadows an imported or aliased name is read as the imported one.",
+  "A symbol is a module (defmodule, nested names joined); functions are members, not symbols. Elixir has no re-export of a module.",
+  "A reference is a capitalized dotted token, with its first segment expanded through the alias statements of the file, that equals a defined module name exactly. A token under a root namespace of the repository that equals no defined module is unresolved (no longest-prefix fallback). Strings, heredocs, and comments are removed first.",
+  "Not read: __MODULE__-relative names, modules named only in strings or atoms, apply/3, import-only access to functions after the import line itself."
+ ]
+}

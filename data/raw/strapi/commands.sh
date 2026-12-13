@@ -206,3 +206,32 @@ python3.13 scripts/smells_data_strapi_knex.py --selftest
 python3.13 scripts/smells_data_strapi_knex.py strapi   # writes data/raw/strapi/smells/data.json
 # 2026-12-13 data-family rates from data.json and gate.json
 # python3.13 scripts/smells_data.py data/raw/strapi/smells data/raw/strapi/graph.json
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_tsjs_b.py --selftest
+python3.13 scripts/smells_symbols_tsjs_b.py strapi   # writes data/raw/strapi/smells/symbols.json and values_symbols.json
+# The first run was repeated once after a reader fix that its unresolved count exposed (a
+# default import of a file without a default export is read as a namespace binding). Selftest
+# and the mutation check on the calibration reference were re-run before the second run.
+# Cross-check of the surface extraction against the frozen export lists (surface_head.json):
+# exported names of the non-wildcard entry files per module. Prints the modules that differ
+# and the totals (frozen 408, instrument 558, common 390; 33 of 37 modules identical).
+python3.13 -c "
+import json, sys
+from collections import Counter
+sys.path.insert(0, 'scripts')
+import smells_symbols_tsjs_b as S
+from smells_gate import frozen_matcher
+mm = json.load(open('data/module-maps/strapi.json'))
+g = S.Graph('workdir/strapi', mm, frozen_matcher('strapi', mm), S.REPOS['strapi']['scope'])
+frozen = json.load(open('data/raw/strapi/surface_head.json'))['surfaces']
+tot = Counter()
+for m in g.named:
+    mine = set().union(*[g.exported(f) for f, via in g.entries(m).items() if via == 'entry'])
+    fr = set(frozen.get(m) or [])
+    tot.update(frozen=len(fr), instrument=len(mine), common=len(fr & mine), identical=fr == mine)
+    if fr != mine: print(m, len(fr), len(mine), sorted(fr - mine)[:8], sorted(mine - fr)[:8])
+print(dict(tot))
+"
+# 2026-12-13 uniform BE1 (symbol reading) and EV3 values, rulebook Amendment 11; all repositories in one run
+# python3.13 scripts/smells_symbols.py

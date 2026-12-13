@@ -124,3 +124,10 @@ python3.13 scripts/smells_data.py data/raw/spring-modulith-with-ddd/smells data/
 # mutation check on a scratch copy outside the repository ($S = a scratch directory)
 python3.13 scripts/smells_data_jvm.py --mutate workdir/spring-modulith-with-ddd $S/spring-mut
 python3.13 scripts/smells_data_jvm.py spring-modulith-with-ddd --tree $S/spring-mut $S/spring-out
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_jvm.py --selftest
+# mutation check on a scratch copy outside the repository ($S = a scratch directory)
+python3.13 scripts/smells_symbols_jvm.py --mutate workdir/spring-modulith-with-ddd $S/symjvm-spring-mut
+python3.13 scripts/smells_symbols_jvm.py spring-modulith-with-ddd --tree $S/symjvm-spring-mut $S/symjvm-spring-out
+python3.13 scripts/smells_symbols_jvm.py spring-modulith-with-ddd   # writes data/raw/spring-modulith-with-ddd/smells/symbols.json and values_symbols.json

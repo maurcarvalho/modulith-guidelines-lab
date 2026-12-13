@@ -139,3 +139,10 @@ python3.13 scripts/smells_data.py data/raw/modular-monolith-nodejs/smells   # wr
 # mutation check (instrument check; <scratch> is a directory outside the repository)
 python3.13 scripts/smells_data_typeorm.py --mutate workdir/modular-monolith-nodejs <scratch>/mut-mmn
 python3.13 scripts/smells_data_typeorm.py modular-monolith-nodejs --root <scratch>/mut-mmn --out <scratch>/out-mmn
+
+# 2026-12-13 symbol graph (I2): BE1 symbol reading and EV3
+python3.13 scripts/smells_symbols_tsjs_b.py --selftest
+# mutation check (instrument check; <scratch> is a directory outside the repository)
+python3.13 scripts/smells_symbols_tsjs_b.py --mutate workdir/modular-monolith-nodejs <scratch>/symb-mut-mmn
+python3.13 scripts/smells_symbols_tsjs_b.py modular-monolith-nodejs --root <scratch>/symb-mut-mmn --out <scratch>/symb-out-mmn
+python3.13 scripts/smells_symbols_tsjs_b.py modular-monolith-nodejs   # writes data/raw/modular-monolith-nodejs/smells/symbols.json and values_symbols.json
